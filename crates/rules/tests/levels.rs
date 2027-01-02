@@ -197,8 +197,8 @@ fn every_rival_of_the_first_galaxies_has_the_race_of_his_own() {
         for planet in planets().iter().filter(|planet| galaxy.planets.contains(&planet.id)) {
             for level in [Some(planet), planet.hard.as_deref()].into_iter().flatten() {
                 for side in &level.first.sides {
-                    let race = level.races.iter().find(|(of, _)| of == side).map(|(_, race)| race.as_str());
-                    let wanted = home.filter(|_| *side != Side::Red);
+                    let race = level.races.iter().find(|(of, _)| of == side).map(|(_, race)| race.clone());
+                    let wanted = home.filter(|_| *side != Side::Red).map(|home| [home; 2].map(String::from));
                     assert_eq!(race, wanted, "{}: {side:?}", planet.id);
                 }
             }
@@ -263,7 +263,9 @@ fn a_hard_line_takes_the_place_of_its_like() {
 #[test]
 fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
     let top = "say begin ring low\nsay loss machine calm\n";
-    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm drill\n")).unwrap().remove(0);
+    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm drill\nsay start siren calm\n"))
+        .unwrap()
+        .remove(0);
     let says = level.says.iter().map(|say| (say.moment.as_str(), say.who, say.mood, say.about));
     assert!(says.eq([
         ("begin", Figure::Ring, Mood::Low, None),
@@ -271,6 +273,7 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
         ("start", Figure::GUIDE, Mood::Calm, None),
         ("win", Figure::GUIDE, Mood::Glad, None),
         ("falls", Figure::Hood, Mood::Alarm, Some(Cover::Drill)),
+        ("start", Figure::Siren, Mood::Calm, None),
     ]));
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().what;
     assert!(wrong("say start hod calm").starts_with("`hod` is none of: ring"));
@@ -280,29 +283,103 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
 }
 
 #[test]
+fn a_level_says_what_happens_midway() {
+    let lines = "when round 5 give blue 14 12-13\nwhen land 40 clear 9\nwhen base 4 falls spires 8 9\nland 12-14\n\
+                 wave 4 blue rank1 7\nwhen round 5 blue rank1 14\nwhen land 40 tower 8\nwhen tile 9 taken\n\
+                 when land 40 ore red 5\nwhen land 40 energy blue 3\nwhen land 40 fog off\n\
+                 when land 40 colours ash\nsay midway machine calm\nsay midway3 ring alarm\n\
+                 say again hood calm\nsay hardstart hood worried\nsay visit hood glad\n";
+    let level = read_levels(&format!("{SMALL}{lines}hard when round 3 spires 7\n")).unwrap().remove(0);
+    let one = |when, then: &[Then]| Midway { when, then: then.to_vec() };
+    let land = [
+        Then::Clear(vec![9]),
+        Then::Tower(vec![8]),
+        Then::Ore(Side::Red, 5),
+        Then::Energy(Side::Blue, 3),
+        Then::FogOff,
+        Then::Colours("ash".into()),
+    ];
+    let round = [Then::Give(Side::Blue, vec![14, 12, 13]), Then::Units(Side::Blue, Rank::One, vec![14])];
+    let wave = one(When::Wave(4), &[Then::Units(Side::Blue, Rank::One, vec![7])]);
+    assert_eq!(
+        *level.first.midway,
+        [
+            one(When::Round(5), &round),
+            one(When::Land(40), &land),
+            one(When::Falls(4), &[Then::Spires(vec![8, 9])]),
+            wave.clone(),
+            one(When::Taken(9), &[]),
+        ]
+    );
+    assert_eq!(level.first.to_string().parse().as_ref(), Ok(&level.first));
+    // One line of hard takes the place of them all, but not of the waves.
+    let hard = level.hard.unwrap().first.midway;
+    assert_eq!(*hard, [wave, one(When::Round(3), &[Then::Spires(vec![7])])]);
+
+    let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().to_string();
+    assert_eq!(
+        wrong("when turn 5"),
+        "line 16: it happens when `round 5`, `land 40`, `base 31 falls` or `tile 12 taken`"
+    );
+    assert!(wrong("when round 5 rain 3").starts_with("line 16: then comes `spires 12`, `clear 12`"));
+    assert_eq!(wrong("when round 5 spires"), "line 16: here belong tiles");
+    assert_eq!(wrong("wave 4 spires 7"), "line 16: a wave is `wave 4 blue rank1 12 14`");
+    assert_eq!(wrong("when round 5 tower 20"), "line 1: `when round 5`: tile 20 is not land");
+    assert_eq!(wrong("when round 5 ore green 2"), "line 1: `when round 5`: green does not play here");
+    assert_eq!(wrong("when base 7 falls"), "line 1: `when base 7 falls`: no base stands there at the start");
+    assert_eq!(wrong("when tile 1 taken"), "line 1: `when tile 1 taken`: red cannot take it");
+    assert_eq!(
+        wrong("wave 1 blue rank1 7"),
+        "line 1: the first round is the start: what happens midway begins with round 2"
+    );
+    assert_eq!(
+        wrong("wave 4 blue rank1 7\nsay midway"),
+        "line 1: `say midway` has no line `when` of its own"
+    );
+}
+
+#[test]
+fn what_opens_a_cloud_opens_the_galaxies_that_name_none() {
+    let map = "cloud home\ngalaxy a\ngalaxy b after a\ngalaxy c after a\n\
+               cloud lost after 2 of home\ngalaxy d\ngalaxy e after d";
+    let files = ["a", "b", "c", "d", "e"].map(|name| (name, SMALL));
+    let map = read_map(&[&[("map", map)], &files[..]].concat()).unwrap();
+    let clouds: Vec<_> = map.clouds.iter().map(|cloud| (&*cloud.id, cloud.galaxies.clone())).collect();
+    assert_eq!(clouds, [("home", 0..3), ("lost", 3..5)]);
+    let opens = map.galaxies.iter().map(|one| format!("{} of {}", one.needs, one.after.concat()));
+    assert!(opens.eq(["0 of ", "1 of a", "1 of a", "2 of abc", "1 of d"]));
+}
+
+#[test]
 fn a_mistake_on_the_map_names_file_and_line() {
-    let map = "galaxy tuff\n";
-    let read = |map: &str, tuff: &str| read_map(&[("map", map), ("tuff", tuff)]).map(|(_, planets)| planets);
+    let map = "cloud home\ngalaxy tuff\n";
+    let read = |map: &str, tuff: &str| read_map(&[("map", map), ("tuff", tuff)]).map(|map| map.planets);
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
-    assert_eq!(of("planet 1", SMALL), "map.txt, line 1: a galaxy is `galaxy flint after obsidian`");
-    assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 1: there is no file `ruff.txt`");
-    assert_eq!(of(map, "checked"), "map.txt, line 1: `tuff.txt` holds no planet");
+    let first = "map.txt, line 1: first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+    assert_eq!([of("planet 1", SMALL), of("galaxy tuff", SMALL)], [first; 2]);
+    let next = |line: &str| of(&format!("{map}{line}"), SMALL);
+    assert_eq!(next("cloud lost"), "map.txt: the cloud `lost` has no galaxy");
+    assert_eq!(next("cloud lost after 1 of hone"), "map.txt, line 3: no cloud `hone` stands before this one");
+    assert_eq!(next("cloud lost after 2 of home"), "map.txt, line 3: 2 of 1 galaxies");
+    assert_eq!(next("cloud lost after home"), "map.txt, line 3: a cloud opens like this: `after 4 of home`");
+    assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 2: there is no file `ruff.txt`");
+    assert_eq!(of(map, "checked"), "map.txt, line 2: `tuff.txt` holds no planet");
     assert_eq!(of(map, "star hole"), "tuff.txt, line 1: a star is `star hole 16`");
     assert_eq!(
         of(map, &format!("{SMALL}after 2")),
         "tuff.txt, line 16: no planet 2 of this galaxy stands before this one"
     );
     let two = format!("star hole 9\n{SMALL}{}after 1\n", SMALL.replace("level 1", "level 2"));
-    let (galaxies, planets) = read_map(&[("map", map), ("tuff", &two)]).unwrap();
+    let Map { galaxies, planets, .. } = read_map(&[("map", map), ("tuff", &two)]).unwrap();
     assert_eq!((galaxies[0].star, &galaxies[0].planets), ((Star::Hole, 9), &vec![1, 2]));
     assert_eq!((&planets[0].after, &planets[1].after), (&vec![], &vec![1]));
     assert_eq!(
         of(&map.replace("tuff", "tuff after ruff"), SMALL),
-        "map.txt, line 1: no galaxy `ruff` stands before this one"
+        "map.txt, line 2: no galaxy `ruff` stands before this one"
     );
-    assert_eq!(of(&map.replace("tuff", "tuff after 2 of"), SMALL), "map.txt, line 1: 2 of 0 galaxies");
+    assert_eq!(of(&map.replace("tuff", "tuff after 2 of"), SMALL), "map.txt, line 2: 2 of 0 galaxies");
     let with = |line: &str| of(map, &format!("{SMALL}{line}"));
     assert_eq!(with("hard"), "tuff.txt, line 16: after `hard` comes a whole line");
     assert_eq!(
@@ -316,6 +393,6 @@ fn a_mistake_on_the_map_names_file_and_line() {
     assert_eq!(
         with("say never"),
         "tuff.txt, line 16: somebody speaks at one of: begin, start, claim, ore, skill, energy, dark, rival, base, \
-         falls, warn, holds, count, hold, founds, poor, win, loss"
+         falls, warn, holds, count, hold, founds, poor, win, loss, midway, midway2, midway3, again, hardstart, visit"
     );
 }

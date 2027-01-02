@@ -33,7 +33,7 @@ planet.36.again.1.ticket: Ini loket 1. Cap Anda berlaku untuk satu kunjungan. In
 planet.36.hardstart.1.ticket: Ini loket 1. Sejak kunjungan Anda, dua pulpen hilang. Sekarang di tiap meja ada dua petugas.
 planet.36.hardstart.2.ticket: Yang satu mengecap. Yang satu lagi mengawasi pulpen.
 planet.36.hardstart.3.hood: Habis, pulpennya bagus sekali.
-planet.36.visit.1.ticket: Loket 1 kurang dua pulpen.|Isi formulirnya perlu pulpen.
+planet.36.visit.1.ticket: Dua pulpen hilang. Formulir|laporannya perlu pulpen.
 
 planet.37: Loket 2
 planet.37.card: Satu cap dari loket 2.|Kamu mengantre di dua tempat.
@@ -65,5 +65,5 @@ planet.35.win.5.officer: Yang benar bisa Anda ambil di loket 1.
 planet.35.win.6.ring: Gerbangnya terbuka. Ayo jalan, sebelum ada formulir lagi.
 planet.35.again.1.officer: Gerbang terakhir lagi. Sekarang Anda nomor 9.215. Mohon tunggu sampai nomor Anda dipanggil.
 planet.35.hardstart.1.officer: Tidak ada formulir untuk menutup gerbang. Jadi dua petugas pangkat 3 berdiri di situ. Itu hampir sama dengan tertutup.
-planet.35.hardstart.2.ring: Dua unit pangkat 3, dan lebih banyak bijih untuk makannya. Tiap unit tetap makan 2 energi dan 1 bijih per giliran.
+planet.35.hardstart.2.ring: Dua unit pangkat 3, dan dia punya lebih banyak bijih untuk makannya. Tiap unit tetap makan 2 energi dan 1 bijih per giliran.
 planet.35.visit.1.officer: Gerbangnya terbuka. Tidak ada|formulir untuk menutupnya.

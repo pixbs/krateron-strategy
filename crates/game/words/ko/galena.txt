@@ -18,7 +18,7 @@ planet.38.win.2.ring: 누가 멈춰 줄 때까지 저 말만 할 거예요.
 planet.38.win.3.hood: 나보고 잡초래.
 planet.38.again.1.machine: 12번 밭에 확인된 물체. 그 잡초로 판정. 잡초 제거.
 planet.38.hardstart.1.machine: 밭 잃음. 이유: 밭 부족. 새 명령: 두 배 빠르게 심기.
-planet.38.hardstart.2.ring: 기계의 뾰족바위가 이제 두 배 빨리 퍼져요. 시작 광석은 양쪽 다 줄었어요.
+planet.38.hardstart.2.ring: 뾰족바위가 이제 두 배 빨리 퍼져요. 시작 광석은 양쪽 다 줄었어요.
 planet.38.visit.1.machine: 잡초 왔다 감. 지금은 없음.|잡초 자리 보관 중.
 
 planet.39: 정비소
@@ -53,6 +53,6 @@ planet.50.win.5.machine: 불 하나는 켜 둠. 이유: 누가 집에 돌아올�
 planet.50.win.6.hood: 바이저에 뭐가 들어갔어. 나 보지 마.
 planet.50.again.1.machine: 문 앞에 누군가 있음. 신원 확인됨. 보고: 불은 내내 켜져 있었음.
 planet.50.hardstart.1.machine: 불 하나는 켜 둠. 불은 전기 먹음. 전기는 패널이 줌. 명령: 패널 지키기.
-planet.50.hardstart.2.ring: 기계가 패널 두 개 옆에 탑을 세웠어요. 랭크 1은 이제 못 들어가요.
+planet.50.hardstart.2.ring: 기계가 패널 두 개 옆에 탑을 세웠어요. 랭크 1과 2는 이제 못 들어가요.
 planet.50.hardstart.3.hood: 작은 불 하나 지키려고 탑까지. 바이저에 또 뭐가 들어갔어.
-planet.50.visit.1.machine: 불 하나 켜짐. 아무도 안 옴.|불은 켜 둠. 이유: 같음.
+planet.50.visit.1.machine: 불 하나 있음. 아무도 안 옴.|불은 켜 둠. 이유: 같음.

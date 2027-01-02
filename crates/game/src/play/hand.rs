@@ -8,7 +8,7 @@ use rules::{
 
 use super::Play;
 use super::hud::{Chosen, MOST, Press, View, Way};
-use crate::match_::{Match, PLAYER, Ways, knows};
+use crate::match_::{Match, PLAYER, Ways, colour, knows};
 use crate::scenes::Scene;
 
 #[derive(Default)]
@@ -142,8 +142,9 @@ impl Hand {
         }
         let own = |at: &TileId| state.tiles[*at].side == Some(PLAYER);
         let tiles = neighbours(state.n, at).iter().copied().filter(own).chain([at]);
-        // Any side but the player's own is told the same.
-        tiles.map(|at| (at, needs(state, at, Side::Blue))).collect()
+        // The rival who gets in most easily counts: with Ram a tower stops less.
+        let rivals = || state.sides.iter().copied().filter(|side| *side != PLAYER).chain([Side::Blue]);
+        tiles.map(|at| (at, rivals().filter_map(|side| needs(state, at, side)).min())).collect()
     }
 
     /// Where a tap does something, for the keys.
@@ -163,12 +164,12 @@ impl Hand {
 
     pub fn marks(&self, game: &Match) -> Marks {
         let named = self.focus.or(self.named);
-        let mut marks = Marks { side: PLAYER as u8 + 1, named, ..Marks::default() };
+        let mut marks = Marks { side: colour(game.state(), PLAYER) + 1, named, ..Marks::default() };
         match self.chosen {
             Some(Chosen::Unit(at)) => {
                 marks.chosen = Some(at);
                 if let Some((_, side, ways)) = self.unit(game) {
-                    marks.side = side as u8 + 1;
+                    marks.side = colour(game.state(), side) + 1;
                     marks.reach = [&ways.claim[..], &ways.fight, &ways.walk].concat();
                 }
             }
@@ -252,6 +253,7 @@ impl Hand {
     pub fn starved(&self, game: &Match, pressed: Option<Press>) -> [Vec<TileId>; 2] {
         let next = match pressed {
             Some(Press::Again(at)) => apply(game.state(), Command::Again(at)).ok().map(|(next, _)| next),
+            Some(Press::Barter(at)) => apply(game.state(), Command::Barter(at)).ok().map(|(next, _)| next),
             Some(Press::Buy(what)) => self.bought(game, what),
             _ => self.buying.and_then(|what| self.bought(game, what)),
         };

@@ -45,7 +45,7 @@ planet.48.win.3.ring: Onun üssüne bir adım daha yaklaştın.
 planet.48.again.1.hood: Geri geldin. İyi oldu. Sessizlik gürültü yapmaya başlamıştı.
 planet.48.hardstart.1.hood: Burası öyle sessizleşti ki sivri kayaların büyüdüğü duyuluyor. Artık iki kat hızlı büyüyorlar.
 planet.48.hardstart.2.hood: Hırsızlar da döndü, hem de daha çok cevherle. Sessizlik için gelmişler. O sessizlik benim.
-planet.48.visit.1.hood: Çıt yok. Artık düşünüyorum.|Şimdilik hiç. Ama sessizce.
+planet.48.visit.1.hood: Çıt yok. Artık düşünüyorum.|Henüz bir şey yok. Ama sessiz.
 
 planet.49: Çalınan üs
 planet.49.card: Onun üssünü geri al. Tek kule|onu korur, ama kapıyı değil.

@@ -81,7 +81,7 @@ One camera for every planet. Fixed by pictures, not by numbers.
 | | |
 |---|---|
 | The middle | The middle of the whole ball lies in the middle of what the interface leaves free. Coming nearer, the picture goes to a spot 30° above it, and from Near on it stays there: there all that stands is upright. What is chosen and what a rival does come to this spot |
-| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it |
+| Height | Straight above the middle of the ball, from far to near. Nearer only makes the planet larger, nothing tilts. What a finger or the wheel holds stays under it. The planet is a ball in the hand: it turns in every direction, over the poles too, without a stop, and nothing pulls it back |
 | Whole | The ball and what stands on it fill 92 % of the free width or height, whichever is less |
 | Near | 3 pixels of the picture to a unit of ground. A tile is about 62 wide: 93 CSS pixels on a phone, 186 on a desktop. At least 1.5 times nearer than the whole planet |
 | The nearest | 9 pixels to a unit, three times nearer than Near. |
@@ -91,12 +91,14 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68° |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
-| Key M | The whole planet, and back |
+| All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
+| The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
+| Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
@@ -131,7 +133,7 @@ Each galaxy has a page, `docs/systems/flint.md`, with all that belongs to its pl
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
-- **Hard** opens for a planet when it is won. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
+- **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46 is not on the map. It waits for a later galaxy in `krateron.txt`. Who has won it keeps its coins.
 
@@ -143,7 +145,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
-- What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
+- What was heard is kept. On a planet that was won he is silent at the start, or says `again` once, and `hardstart` before the first second visit. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
 - The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
 - The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each galaxy, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
@@ -168,6 +170,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
 | `hold` | the own land is enough and has to be held. `{more}` is filled in |
 | `founds` | land of a rival without a base has founded one by itself for the first time |
+| `midway`, `midway2`, `midway3` | something happens on this planet: "A level as text". All that moves comes to rest, the planet turns to the place, then one sees it happen, then he speaks, in the middle of a turn too. Then it turns back, also where nobody speaks. Nothing but `holds` and `count` is said after it in the same turn |
 | `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
 | `warn` | a rival lacks two tiles or less, where the goal has not to be held, and a unit can take one of his now |
 | `win` | on the screen of the end, at the first win |
@@ -278,13 +281,15 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+What the player calls a galaxy is a `cloud` in the files and in the code, and what is a `galaxy` there he calls a solar system.
 
-A new galaxy brings files of its own and one line, so many can be made side by side:
+`crates/rules/levels/map.txt` holds both, `crates/rules/levels/<galaxy>.txt` the levels of one solar system, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+
+A new solar system brings files of its own and one line, so many can be made side by side:
 
 | What | Where |
 |---|---|
-| its line | `crates/rules/levels/map.txt`, a blank line before and behind it |
+| its line | `crates/rules/levels/map.txt`, below its cloud |
 | its planets | `crates/rules/levels/marble.txt` |
 | its words in all languages | `crates/game/words/<language>/marble.txt` |
 | its characters | `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}/marble.txt`, made by `art/source/letters/characters.py` |
@@ -294,19 +299,62 @@ All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
-| `galaxy flint after obsidian` | in `map.txt`: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them |
+| `cloud lost after 4 of home` | in `map.txt`: a galaxy of the player, and how many solar systems of an earlier one open it. Its own stand below it, six at most |
+| `galaxy flint after obsidian` | below it: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them. No `after`: it opens with its cloud |
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
+| `when round 5 spires 12 14` | something happens midway, below |
+| `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
-| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
-| `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs` |
-| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
+| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
+| `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
+| `fog` | it lies in fog, for the player and for the rivals: `docs/rules.md`, "Fog". No word stands behind it |
+| `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
+| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave` |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
+
+A planet is a place, not a board: something can happen there between the start and the end. Each `when` happens once in a match.
+
+| When | Means |
+|---|---|
+| `when round 5` | this round begins. 2 or later |
+| `when land 40` | the player has 40 % of the land or more |
+| `when base 31 falls` | somebody takes the base that stands there from the start |
+| `when tile 12 taken` | the player takes this tile |
+
+Behind it stands what happens, one thing in a line. Lines with the same `when` happen at once, in whatever order they stand.
+
+| Then | Means |
+|---|---|
+| `spires 12 14` | spires grow on these tiles, where they are free |
+| `clear 12` | what stands there is gone. Units and bases stay |
+| `tower 12` | a tower, on a free tile that belongs to somebody |
+| `give blue 14 15` | land, with what stands on it. Far from blue's other land a base is founded on the first of these tiles without a unit |
+| `blue rank1 14` | a unit, and its tile is blue's. Not where something stands |
+| `ore red 5`, `energy red 5` | into the store of the largest realm |
+| `fog off` | the fog is gone |
+| `colours ash` | the whole planet changes its colours, by the words of the line `colours` |
+| nothing | somebody only speaks |
+
+```
+when round 5 give blue 14 15
+when round 5 blue rank1 14
+when tile 40 taken
+say midway machine alarm
+say midway2 ring thinking
+```
+
+| Moment, `say` | When |
+|---|---|
+| `midway`, `midway2`, `midway3` | with the first, the second and the third `when` of the planet. The planet turns to the place first |
+| `again` | in place of `start` on a planet that was won. None: `start` |
+| `hardstart` | in place of `start` on the second visit, which is hard: why there is trouble again. No `hard` before it. None: `start` |
+| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters |
 
 - New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.
@@ -316,7 +364,7 @@ All lines of 1.1 stay, these are new:
 A race is how the base, the drills, the panels, the towers and the units of a side look. Nothing else: rules, prices, what a unit can do and what a rival does are the same for all.
 
 - Red is basalt until he buys another look. His units and his buildings are chosen apart. A new match shows what is chosen, and so does the near planet on the map. A match that runs keeps its look.
-- A planet's file gives the rivals theirs, free play by its number.
+- A planet's file gives the rivals theirs, units and buildings apart where it says two, free play by its number.
 - The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.
 - What is taken gets the look of its new side at once, on the same place. A unit keeps its clothes on any land.
 - The store shows a drill and panels as basalt has them.
@@ -325,7 +373,7 @@ How each is told from the others: `docs/interface.md`, "The six races".
 
 ## Music
 
-Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net.
+Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net. On the web it is made in parts and sounds from the first one on, while the rest is made: `shell/web/music.js`.
 
 | Where | Song |
 |---|---|
@@ -337,7 +385,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 | Against the white shell | Even |
 | Against the desert fortress | Welcome |
 
-- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
+- The units of the first rival count, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
 - Music and sound have a key each in the settings: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
 
 ## The language
@@ -382,6 +430,25 @@ A player with two devices has two saves. The game makes one of them that has the
 - On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
 - For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
+## The test menu
+
+Nobody can try all planets one after the other. So a game from TestFlight has one key more in both pauses, Test: `crates/game/src/test.rs`. **There is one build.** The same file goes to TestFlight and to the App Store, and the app asks the store where it came from: `shell/ios/Krateron/Tester.swift`. Only a verified `sandbox` calls `Game::tester`. Android, the web and the app from GitHub have no such answer and no menu.
+
+| Key | Does |
+|---|---|
+| Planets | a solar system, a planet: wins all up to this one. One that is won: closes it and all behind it |
+| Talks | a solar system, a planet, a moment: its match begins with this talk |
+| Win, Lose | ends the match that runs, or the one that was left |
+| 50 ore, 50 energy | for each own realm |
+| All skills, No skills | what can be learnt, in this match and in the next ones |
+| All coins, No coins | as many as there can be, or 0 |
+| Speed | the scene `speed`: `docs/engine.md` |
+| My own save | back to the player's own, as it was |
+
+- **It has a save of its own.** The first tap that changes something puts the player's aside. From then on nothing is kept, achieved, ranked, sent or joined: no Game Center, no iCloud, and the key in the pause is called Test save. What comes from outside meanwhile is for the player's own and waits.
+- It lasts until My own save, or until the app ends: then the player's own is there again.
+- Without a tester no key, no scene and no control leads there. `cargo x look test` shows it on a computer.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.
@@ -425,6 +492,19 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 **In bold: 3 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
+
+### Several people
+
+Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
+
+- Red has three places against it, of yellow, green and blue. At each sits a rival as sharp as chosen, each for itself, a person, or nobody: `Seat`. As many as the number of the planet says; who sits where changes only the names of the sides, never the land.
+- **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the land of that side comes into the middle of what the plate leaves of the planet, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
+- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
+- What was lost since the own turn is told to the one who lost it.
+- No lessons: nobody knows who has done them already.
+- The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
+- The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
+- A person without a base has no more turns. Once no person has one, the match is over.
 
 ## The weekly planet
 

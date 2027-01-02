@@ -16,7 +16,7 @@ planet.47.win.4.hood: Hoje de manhã.
 planet.47.again.1.hood: Psiu. Você de novo. Não acena. A gente nunca se viu.
 planet.47.hardstart.1.hood: Psiu. A minha tropa quer outra luta. Desde a primeira, ela treina todo dia.
 planet.47.hardstart.2.hood: Uma unidade já é patente 2. Que orgulho. Quer dizer: cuidado.
-planet.47.visit.1.hood: A tropa quer saber quem era.|Eu disse: aprendeu comigo.
+planet.47.visit.1.hood: A tropa perguntou quem é você.|Eu disse: aprendeu comigo.
 
 planet.34: Mirante
 planet.34.card: Do meio se veem todos os caminhos.|E no meio está o Azul.

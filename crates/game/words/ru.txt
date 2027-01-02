@@ -12,12 +12,12 @@
 #   side            красные, жёлтые, зелёные, синие      rival     соперник
 #   raise           повысить (a unit), надстроить (a tower)
 #   take            взять, брать         cut off         отрезать
-#   planet that is won   пройти          hard            сложно
+#   planet that is won   пройти          hard            второй визит
 #   sharp           хитрость             harvest         добыча
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -59,7 +59,7 @@ key.next-line: Дальше
 key.next-planet: Дальше
 key.again: Ещё раз
 key.easier: Легче +{ore}
-key.hard: Сложно
+key.hard: Второй визит
 key.language: Язык
 key.guide: Справка
 key.title: Krateron
@@ -83,6 +83,7 @@ key.rank: Ранг {rank}
 key.base: База
 key.build: Строить
 key.move-again: Ещё ход
+key.barter: Обмен
 key.skills: Навыки
 key.learn: Изучить
 key.achievements: Достижения
@@ -174,6 +175,7 @@ takes.spires: шпили
 takes.panels: панели
 takes.rank-1: отряды ранга 1
 takes.drills: буры
+takes.towers: башни
 takes.bases: базы
 takes.all: всё
 takes.all-but-high: всё, кроме высокой башни
@@ -187,7 +189,7 @@ unit.done: На этом ходу он уже сходил.
 
 buy.rank-2: Берёт {what}.
 buy.rank-3: Берёт {what}. Ест 1 руду за ход.
-buy.panels: Построй панели. Они дают 2 энергии за ход.
+buy.panels: Построй панели. Они дают {energy} энергии за ход.
 buy.drill: Построй бур. Он делает из 3 энергии {ore} руды.
 buy.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
 buy.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
@@ -220,12 +222,15 @@ base.gives-ore: Даёт 1 руду за ход.
 base.seat: Сердце твоей земли.
 base.units: Отсюда выходят отряды.
 base.new-unit: На своей земле новый отряд ходит сразу, на чужой — со следующего хода.
-panels.text: Дают 2 энергии за ход.
+base.lands: И на своей земле, и на чужой новый отряд ходит сразу.
+panels.text: Дают {energy} энергии за ход.
 drill.text: Делает из 3 энергии {ore} руды за ход.
 tower.text: Защищает эту клетку и соседние от отрядов рангов 1 и 2.
 high-tower.text: Не пускает никого сюда и рядом. Ест {energy} энергии за ход.
 again.name: Ещё ход
 again.text: Отряд ходит ещё раз за {energy} энергии.
+barter.name: Обмен
+barter.text: Даёт 1 руду за {energy} энергии.
 
 # Why a tap did nothing.
 far.name: Слишком далеко
@@ -245,6 +250,11 @@ dear.energy: Нужно {price} энергии, у тебя {energy}.
 
 # News of the match.
 turn.theirs: Их ход.
+turn.name side=red: Ходят красные
+turn.name side=yellow: Ходят жёлтые
+turn.name side=green: Ходят зелёные
+turn.name side=blue: Ходят синие
+turn.name: {side} ходят
 climbs.name: Цены растут
 climbs.text: Следующий {thing} стоит {price} руды. Каждый твой добавляет 1.
 climbs.text thing=panels: Следующие {thing} стоят {price} руды. Каждые твои добавляют 1.
@@ -420,6 +430,16 @@ skill.harvest: Добыча
 skill.deep-drill: Глубокий бур
 skill.tower: Башня
 skill.high-tower: Высокая башня
+skill.gate: Врата
+skill.long-walk: Дальний поход
+skill.ram: Таран
+skill.landing: Десант
+skill.bright-panels: Яркие панели
+skill.ember: Уголёк
+skill.gardener: Садовод
+skill.salvage: Трофеи
+skill.barter: Обмен
+skill.call-up: Рекруты
 skill-text.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
 skill-text.rank-3: Берёт всё и ест 1 руду за ход.
 skill-text.panels: Построй панели. Они дают 2 энергии за ход.
@@ -430,6 +450,16 @@ skill-text.harvest: Снос шпиля даёт 2 руды.
 skill-text.deep-drill: Каждый бур даёт 3 руды вместо 2.
 skill-text.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
 skill-text.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
+skill-text.gate: Отряд у твоей башни дойдёт до любой другой твоей башни.
+skill-text.long-walk: На своей земле отряды ходят на 6 клеток вместо 4.
+skill-text.ram: Отряд ранга 2 берёт и башни.
+skill-text.landing: Новый отряд ходит сразу и на чужой земле.
+skill-text.bright-panels: Панели дают 3 энергии вместо 2.
+skill-text.ember: Отряд без энергии гаснет на ход позже.
+skill-text.gardener: На твоей земле не растут шпили.
+skill-text.salvage: Взятие бура, башни или панелей даёт 2 руды.
+skill-text.barter: На базе можно обменять 4 энергии на 1 руду.
+skill-text.call-up: Новый отряд стоит не больше 4 руды.
 skill.learnt: Изучено.
 skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.
@@ -450,6 +480,7 @@ end.name side=red: {planet}|за тобой
 end.name side=yellow: {planet}:|победа жёлтых
 end.name side=green: {planet}:|победа зелёных
 end.name side=blue: {planet}:|победа синих
+end.won: {side}|победили
 end.turns: Ходы
 end.units-lost: Потеряно отрядов
 end.bases-lost: Потеряно баз
@@ -463,9 +494,9 @@ end.coins coins=one: {coins} монета
 end.coins coins=few: {coins} монеты
 end.of-all: {now} из {all}
 end.opens: Открыто: {galaxy}.
-end.open-more: Открыто {galaxies} галактик
-end.open-more galaxies=one: Открыта {galaxies} галактика
-end.open-more galaxies=few: Открыты {galaxies} галактики
+end.open-more: {galaxies} новых систем
+end.open-more galaxies=one: {galaxies} новая система
+end.open-more galaxies=few: {galaxies} новые системы
 end.open-names: {names}.
 end.more-turns: Уложись в {turns} ходов, и счёт будет выше.
 end.more-turns turns=one: Уложись в {turns} ход, и счёт будет выше.
@@ -514,11 +545,11 @@ week.ready: Есть новая попытка
 week.is-open: Попытка ещё идёт
 week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
-week.new: Странница, одна для всех
+week.new: Блуждающая планета, одна на всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Улетит через {days} день.
-week.ends days=few: Улетит через {days} дня.
-week.ends: Улетит через {days} дней.
+week.ends days=one: Пролетает мимо. Исчезнет через {days} день.
+week.ends days=few: Пролетает мимо. Исчезнет через {days} дня.
+week.ends: Пролетает мимо. Исчезнет через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.
@@ -594,6 +625,11 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Дама
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Рыцарь
+who.pilot: Пилот
+who.kettle: Чайник
+who.lamp: Фонарь
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
@@ -649,7 +685,7 @@ said.off: {what}: выключено
 said.go-on: Дальше
 said.skip: Пропустить
 said.easier: Легче, руда +{ore}
-said.hard-coin: Сложно, монета +1
+said.hard-coin: Второй визит, монета +1
 said.another-planet: Другая планета
 said.speaks: {who}: {words}
 said.count: {what}, счёт {less}.
@@ -658,7 +694,7 @@ said.points: Счёт {score}
 said.closed: закрыта
 said.open: открыта
 said.won: пройдена
-said.won-hard: пройдена на сложном
+said.won-hard: пройдена во второй визит
 said.final: последняя
 said.gives: даёт: {gift}
 said.coins: Монеты, {now}

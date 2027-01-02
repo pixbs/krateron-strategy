@@ -15,7 +15,7 @@ planet.40.win.1.commander: La primera página está llena. ¿Podrían repetirlo,
 planet.40.win.2.ring: No.
 planet.40.again.1.commander: ¿Otra vez? Maravilloso. Ahora más despacio, por favor. El soldado tiene página nueva.
 planet.40.hardstart.1.commander: Han vuelto. Igual que antes, por favor. El que toma notas ha entrenado. Ya escribe el doble de rápido.
-planet.40.hardstart.2.ring: No solo entrenaron la letra. El comandante juega con más astucia y puede aprender el Rango 2. Pero gastó el mineral en libretas.
+planet.40.hardstart.2.ring: No solo practicaron la letra. El comandante es más astuto y puede aprender el Rango 2. Pero gastó el mineral en libretas.
 planet.40.visit.1.commander: Cada noche leemos la primera|página. Adoro lo del hueco.
 
 planet.44: La puerta de atrás

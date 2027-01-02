@@ -52,6 +52,22 @@ Everybody here has lost something, and nobody admits it. Jet is first, Onyx last
 | [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
 | [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
 
+### Swapped houses, the third galaxy
+
+Once a year all peoples change houses. This year the keys were mixed up, so units of one people live in the houses of another. Salt is first, Quartz last, the four between in any order. Each solar system has a page in `docs/systems`.
+
+| System | First | Then | Last | Who receives you | Rival | In whose house |
+|---|---|---|---|---|---|---|
+| [Salt](systems/salt.md) | The kitchen | The cellar, The back garden, in any order | The hall | Kettle | her guests, who are ours | basalt in the inn of the station |
+| [Chalk](systems/chalk.md) | The notice | The sieve, Half and half, in any order | The last tile | Level | his surveyors | white shell in our houses |
+| [Opal](systems/opal.md) | The invitation | A little to the left, The caretaker, Wet paint, in any order | The white home | Lady | her painters | white shell in the homes of the saucer |
+| [Jasper](systems/jasper.md) | The open fortress | The parade, Homesick, in any order | Next door | Lady, Commander | her household, his soldiers | she in the desert fortress, he in the white shell |
+| [Gneiss](systems/gneiss.md) | The key office | Opening hours, Please try your key, in any order | The right key | Officer, Ticket | officers with a form of their own | officers in fortresses on the wrong ground |
+| [Quartz](systems/quartz.md) | Today | Today again, Still today, Today, once more, in any order | Tonight | Needle | the troop of Hood | stealth keep in white houses |
+
+- Who mixed up the keys is told at the end of Gneiss, and nowhere before.
+- A story that goes on never needs the one before it: a line that looks back also stands alone.
+
 How to read a page of `docs/systems`:
 
 - The first table is the system: who lives there, the story, its joke and its end, the sides and the look.
@@ -60,6 +76,22 @@ How to read a page of `docs/systems`:
 - Moments as in `docs/play.md`, "Who speaks", and four more: `midway` with its event, `again` before a planet that was won, in place of `start`, `hardstart` before a second visit, `visit` on the card of a planet that was won. `loss` is one line for the whole system.
 - Ring explains only what is new on that planet. A word in code marks behind his mood: the planet shows that thing of the rival.
 - A number that is left out: that planet had no idea of its own.
+
+### Far out, the fourth galaxy
+
+Larger planets, three and four sides. Marble is first, Krateron last and the end of the game, the four between in any order: three of them open Krateron. The pages read as those of Lost things.
+
+| System | First | Then | Last | Who receives you | Rival | Its joke |
+|---|---|---|---|---|---|---|
+| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Your wall in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
+| [Clay](systems/clay.md) | The fitting | A heavier one, The heaviest, in any order | The cold forge | Bellows | his customers, in armour | so safe that nothing happens at all |
+| [Agate](systems/agate.md) | The open cage | Tracks, Mist, White on white, in any order | Where it began | Cage | the watchers of the bird | a quiet search for a bird that cannot be found by looking |
+| [Coral](systems/coral.md) | The statue | The viewing, The away team, in any order | The exchange | Plug | whoever is on the line | each connection is wrong, and Plug is sure that the people are |
+| [Garnet](systems/garnet.md) | The count | The recount, Left and right, in any order | The odd one | the other Ring | the other half of basalt, and its halves | two of the same, and each has said it first |
+| [Krateron](systems/krateron.md) | none | The line, Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
+
+- "So it is not a no" is said when Hood joins, and as the last line of the game. Nowhere between.
+- The light: Galena leaves one on for somebody who may come home, Mica keeps it on for somebody who came, Krateron switches all on for everybody.
 
 ## Figures
 
@@ -71,10 +103,17 @@ How to read a page of `docs/systems`:
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
-| Lamp | Jet | `lamp`, #899 |
+| Lamp | Jet | yes, `lamp` |
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
+| Kettle | Salt | `kettle`, #901 |
+| Level | Chalk | `level`, #900 |
+| Needle | Quartz | `needle`, #902 |
+| Bellows | Clay: a smith of heavy armour | `bellows` |
+| Cage | Agate: the guard of a bird that is out | `cage` |
+| Plug | Coral: the exchange | `plug` |
+| The other Ring | Garnet: the other half of basalt | as Ring, its light blue |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -90,10 +129,17 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
-| Lamp, he | the lamp of a lighthouse: rings of glass in a housing, a cap above | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
+| Lamp, he | the lantern of a lighthouse on a seaman's jumper: a lens of glass rings, and its light falls inwards on an open book | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
 | Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
+| Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
+| Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
+| Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
+| Bellows, he | the bellows of a forge: folds between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
+| Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
+| Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
+| The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |
 
 ### Who says which "you"
 
@@ -113,6 +159,14 @@ For a language with two forms.
 | Pilot | everybody | formal, to his passengers as a whole. At the end to the player alone, still formal |
 | Knight | everybody | formal, with old courtesy. To his guards: a short order |
 | Machine | | speaks to nobody |
+| Kettle | everybody | close, as to guests at her own table |
+| Level, Needle | everybody | formal |
+| Ring | Kettle, Level, Needle | formal. To Level with respect: he counts too |
+| Bellows | everybody | close. A smith and his customers |
+| Cage, Plug | everybody | formal |
+| Ring | Bellows, Cage, Plug | formal, cool |
+| Ring | the other Ring, and back | close: they are the same |
+| The other Ring | the player | close, as to its own leader |
 | The interface | the player | close, one person |
 
 - No form gives the player a gender. But who is meant comes first: "the one who fought for you" stays one person.

@@ -5,6 +5,7 @@ use std::collections::VecDeque;
 
 use crate::act::Event;
 use crate::board::neighbours;
+use crate::fog::Fog;
 use crate::state::{Cover, Realm, Side, State, Store, TileId, flood, realm};
 
 /// A side has just claimed `at`: first the loser's land, then the mover's.
@@ -50,6 +51,9 @@ fn split(state: &mut State, at: TileId, side: Side, taken: Option<Store>, events
 
     // Units that crossed water alone never had a base that could be cut off: R-SKL-07.
     let cut = taken.is_some() || heir.is_some();
+    if !cut && matches!(state.fog, Some(Fog::Known { .. })) {
+        return;
+    }
 
     for part in parts.iter().filter(|part| part.base.is_none()) {
         let Some(site) = found(state, part) else {
@@ -168,7 +172,7 @@ fn sites(state: &State, realm: &Realm) -> Vec<TileId> {
 }
 
 /// Steps from a tile to each tile that a walk through `inside` meets.
-fn steps(n: usize, from: TileId, inside: impl Fn(TileId) -> bool) -> Vec<Option<u32>> {
+pub(crate) fn steps(n: usize, from: TileId, inside: impl Fn(TileId) -> bool) -> Vec<Option<u32>> {
     let mut steps = vec![None; 10 * n * n + 2];
     steps[from] = Some(0);
     let mut queue = VecDeque::from([(from, 0)]);

@@ -10,11 +10,12 @@ use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
 use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
-use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
+use planet::{Blanket, Camera, Colours, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
-use crate::match_::{Match, PLAYER, Scenery};
+use crate::free::scenery;
+use crate::match_::{Match, PLAYER, Scenery, colour};
 use crate::place::{self, Place, Shared};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
@@ -106,6 +107,7 @@ enum Last {
 
 pub(crate) struct Stage {
     globe: Globe,
+    colours: Colours,
     /// The tile of the planet for each tile of the rules, and back.
     places: Vec<usize>,
     ids: Vec<TileId>,
@@ -123,8 +125,8 @@ pub(crate) struct Stage {
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
     aside: (f64, f64),
-    /// Degrees further up than it opens.
-    north: f64,
+    /// A view it comes from, and how much of the way to how it opens is done.
+    from: Option<(View, f64)>,
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight: all of the first list that fits in.
@@ -159,18 +161,19 @@ impl Stage {
         Self::of(state, Scenery::default())
     }
 
-    pub(crate) fn of(state: &State, Scenery { looks, home }: Scenery) -> Self {
-        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state)
+    pub(crate) fn of(state: &State, Scenery { looks, home, north }: Scenery) -> Self {
+        let stage = Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, north);
+        Self { colours: home.colours, ..stage }
     }
 
     /// The same where something else than snow covers the planet.
     fn covered(blanket: Blanket, state: &State, looks: [Look; 4]) -> Self {
-        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state)
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state, false)
     }
 
-    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
+    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State, north: bool) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle } = Opening::of(state, &tiles);
+        let Opening { places, middle } = Opening::of(state, &tiles, north);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
@@ -188,6 +191,7 @@ impl Stage {
         let radius = radius(n) as f32;
         Self {
             globe,
+            colours: Colours::default(),
             places,
             ids,
             n,
@@ -199,7 +203,7 @@ impl Stage {
             near: None,
             untouched: true,
             aside: (0., 0.),
-            north: 0.,
+            from: None,
             chosen: None,
             wanted: Vec::new(),
             follows: None,
@@ -215,6 +219,16 @@ impl Stage {
             mouse: false,
             time: 0.,
         }
+    }
+
+    /// The planet has these colours now. True if they are others than before.
+    pub fn recolour(&mut self, colours: Colours) -> bool {
+        if std::mem::replace(&mut self.colours, colours) == colours {
+            return false;
+        }
+        self.globe.recolour(colours);
+        self.stale = true;
+        true
     }
 
     /// What is there now. A unit that is chosen out of sight is brought into it, with all its rings if they fit in.
@@ -261,7 +275,9 @@ impl Stage {
             // Under the finger nothing turns away.
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
-            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
+            let his = |id: &&TileId| {
+                state.tiles[**id].side.is_some_and(|side| colour(state, side) + 1 == marks.side)
+            };
             let takes = marks.reach.iter().filter(|id| !his(id)).map(|id| self.places[*id]);
             let all = [unit].into_iter().chain(takes).collect();
             self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
@@ -279,32 +295,56 @@ impl Stage {
         }
     }
 
-    /// The same, but so many degrees further up.
-    pub fn tilt(&mut self, north: f64) {
-        if self.north != north {
-            self.north = north;
-            self.room = None;
-        }
+    /// On the way from a view to how it opens, so much of it done.
+    pub fn comes_from(&mut self, view: View, part: f64) {
+        (self.from, self.room) = (Some((view, part)), None);
     }
 
-    /// Out to the whole planet, and from there back to where it was before.
+    /// As it opens again, whoever turned it.
+    pub fn restart(&mut self) {
+        (self.untouched, self.room) = (true, None);
+    }
+
+    /// Out to the whole planet as it opens, with the own base and north up, and from there back to where it was before.
     pub fn whole(&mut self) {
-        let view = self.control.heads();
-        let to = if view.zoom > WHOLE {
-            self.near = Some(view);
-            View { zoom: 0., ..view }
+        let (view, home) = (self.control.heads(), self.opens(0.));
+        let to = if view == home {
+            self.near.take().unwrap_or(View { zoom: 1., ..home })
         } else {
-            self.near.take().unwrap_or(View { zoom: 1., ..view })
+            self.near = Some(view);
+            home
         };
         self.taken();
-        self.control.fly_in(self.control.bound(to), OUT);
+        self.control.fly_in(to, OUT + planet::apart(view, to) / 360.);
     }
 
     /// Out to the whole planet, wherever it was.
     pub fn out(&mut self) {
-        if self.control.heads().zoom > WHOLE {
+        if !self.is_whole() {
             self.whole();
         }
+    }
+
+    /// Out to the whole planet with north up, and around to its land if nothing may move.
+    pub fn home(&mut self) {
+        let opens = self.opens(0.);
+        let lon = if self.still { opens.lon } else { self.control.level(self.control.heads(), 0.).lon };
+        self.taken();
+        self.control.fly(View { lon, ..opens });
+    }
+
+    pub fn is_whole(&self) -> bool {
+        self.control.heads().zoom <= WHOLE
+    }
+
+    /// Somebody has moved it.
+    pub fn is_taken(&self) -> bool {
+        !self.untouched
+    }
+
+    /// It is on its way to where it rests, or a finger is on it.
+    pub fn moves(&self) -> bool {
+        self.control.moves()
     }
 
     /// The planet is in the hand of the player: it goes nowhere by itself.
@@ -375,7 +415,7 @@ impl Stage {
             None => {
                 let ups = self.ups(least);
                 let sight = self.control.sight(from, &ups).filter(|view| view.zoom == from.zoom);
-                let facing = || Some(self.control.facing(between(&ups)?, from.zoom));
+                let facing = || Some(self.control.facing(from, between(&ups)?, from.zoom));
                 self.control.fly(sight.or_else(facing).unwrap_or(from));
             }
         }
@@ -406,10 +446,43 @@ impl Stage {
         let less = |count: &usize| (*count > 1).then_some(count / 2);
         let mut counts = std::iter::successors(Some(lost.len()), less);
         let clear = counts.find_map(|count| self.clear(from, &lost[..count]));
-        clear.unwrap_or(self.control.facing(first, from.zoom))
+        clear.unwrap_or(self.control.facing(from, first, from.zoom))
     }
 
-    /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
+    /// Fingers, wheel and arrows as they come from the screen.
+    pub fn touch(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
+        let place = |x, y| {
+            let (x, y) = zones.pixel(x, y);
+            (x as f32, y as f32)
+        };
+        let input = match input {
+            Input::Press { id, x, y } => {
+                let (x, y) = place(x, y);
+                Input::Press { id, x, y }
+            }
+            Input::Move { id, x, y } => {
+                let (x, y) = place(x, y);
+                Input::Move { id, x, y }
+            }
+            Input::Release { id, x, y } => {
+                let (x, y) = place(x, y);
+                // A quick finger may lift where it was never seen to go.
+                self.tap(Input::Move { id, x, y });
+                Input::Release { id, x, y }
+            }
+            Input::Wheel { x, y, notches } => {
+                let (x, y) = place(x, y);
+                Input::Wheel { x, y, notches }
+            }
+            Input::Slide { right, down } => {
+                Input::Slide { right: right / zones.points, down: down / zones.points }
+            }
+            other => other,
+        };
+        self.tap(input)
+    }
+
+    /// The same in pixels of the picture. Gives the tile that was tapped.
     pub fn input(&mut self, input: Input) -> Option<TileId> {
         self.tap(input)?.tile
     }
@@ -444,9 +517,14 @@ impl Stage {
                 let (x, y) = to(x, y);
                 self.control.wheel(x, y, notches);
             }
+            Input::Slide { right, down } => {
+                self.taken();
+                self.control.slide(right.into(), down.into());
+            }
             Input::Key(key) => {
                 self.taken();
                 match key {
+                    Key::Whole => self.whole(),
                     Key::Left => self.control.turn(-1., 0.),
                     Key::Right => self.control.turn(1., 0.),
                     Key::Up => self.control.turn(0., 1.),
@@ -485,7 +563,8 @@ impl Stage {
             if self.untouched {
                 let (east, near) = self.aside;
                 let view = self.opens(near);
-                self.control.jump(View { lon: view.lon + east, lat: view.lat + self.north, ..view });
+                let view = View { lon: view.lon + east, ..view };
+                self.control.jump(self.from.map_or(view, |(from, part)| planet::part(from, view, part)));
             }
         }
         self.go();
@@ -513,6 +592,18 @@ impl Stage {
         self.picture = self.globe.paint(self.seen, room.frame, time, !still, still);
         self.stale = false;
         true
+    }
+
+    /// Draws the planet without its sky over what is there, in its colours.
+    pub fn draw_over(&self, picture: &mut Picture) {
+        let Some(Room { x, y, .. }) = self.room else { return };
+        picture.palette = self.picture.palette;
+        for (i, tone) in self.picture.tones.iter().enumerate() {
+            let (across, down) = ((i % self.picture.width) as i32, (i / self.picture.width) as i32);
+            if !self.globe.is_sky(across, down) {
+                picture.set(x + across, y + down, *tone);
+            }
+        }
     }
 
     /// Copies the planet into the picture.
@@ -618,8 +709,8 @@ impl Stage {
         seen.filter_map(|spot| self.inside(spot)).collect()
     }
 
-    #[cfg(test)]
-    pub fn told(&self) -> View {
+    /// How it lies now.
+    pub fn view(&self) -> View {
         self.control.view()
     }
 
@@ -627,8 +718,16 @@ impl Stage {
     #[cfg(test)]
     pub fn far(&self, id: TileId) -> [f64; 2] {
         let view = self.control.view();
-        let to = self.control.facing(self.globe.up(self.places[id]), view.zoom);
+        let to = self.control.facing(view, self.globe.up(self.places[id]), view.zoom);
         [(to.lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, to.lat - view.lat]
+    }
+
+    /// The ground under a pixel of the picture, in pixels from the middle of the planet.
+    #[cfg(test)]
+    pub fn ground(&self, (x, y): (i32, i32)) -> Option<Vec3> {
+        let (room, radius) = (self.room?, radius(self.n) as f32);
+        let scale = Camera::new(self.control.view(), radius, room.frame, None).scale;
+        Some(self.control.ground([x - room.x, y - room.y].map(f64::from))? * (radius * scale))
     }
 
     /// How well this tile is seen: 1 from right above, 0 at the rim.
@@ -681,15 +780,24 @@ impl Stage {
         };
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
-        let view = |[i, j]: [i32; 2]| {
-            let lon = (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.;
-            self.control.bound(View { lon, lat: from.lat + f64::from(j) * 3., ..from })
-        };
+        let view = |[i, j]: [i32; 2]| self.control.beside(from, f64::from(i) * 3., f64::from(j) * 3.);
         let seen = ways.into_iter().map(view).filter_map(|view| Some((misses(&view)?, view)));
         let to = seen.min_by_key(|(misses, _)| *misses);
-        let to = to.map_or_else(|| self.control.facing(up, from.zoom), |(_, view)| view);
+        let to = to.map_or_else(|| self.control.facing(from, up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
+    }
+
+    /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
+    /// was before the rivals moved. A match that opens has it there at once.
+    pub fn land(&mut self, id: TileId, [x, y]: [i32; 2]) {
+        let (opens, zoom) = (self.untouched, self.left.unwrap_or(self.rests()).zoom);
+        self.taken();
+        self.control.fly(View { zoom, ..self.heads() });
+        self.bring(id, [x, y, x + 1, y + 1]);
+        if opens {
+            self.control.jump(self.heads());
+        }
     }
 
     /// The view it comes to rest at.
@@ -709,7 +817,7 @@ impl Stage {
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.facing(self.middle, part.min(self.control.most()))
+        self.control.upright(self.middle, part.min(self.control.most()))
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -724,7 +832,7 @@ impl Stage {
         let zoom = steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
         self.taken();
         let up = self.globe.up(self.places[id]);
-        self.control.fly(self.control.facing(up, zoom.unwrap_or(1.)));
+        self.control.fly(self.control.facing(view, up, zoom.unwrap_or(1.)));
         true
     }
 
@@ -756,7 +864,7 @@ pub(crate) fn stand(state: &State, id: TileId) -> Stand {
     let pose = |acted| if acted && tile.side == Some(state.side) { Pose::Done } else { Pose::Ready };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
     // A unit shows the colour of its tile; it always stands on land of its own side.
-    Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
+    Stand { kind, side: tile.side.map_or(0, |side| colour(state, side) + 1), unit }
 }
 
 /// How a level lies when it opens.
@@ -766,7 +874,7 @@ struct Opening {
 }
 
 impl Opening {
-    fn of(state: &State, tiles: &[Tile]) -> Self {
+    fn of(state: &State, tiles: &[Tile], north: bool) -> Self {
         let up = |id: TileId| tiles[id].ground.up;
         let all = |is: &dyn Fn(&rules::Tile) -> bool| -> Vec<Point3> {
             (0..tiles.len()).filter(|id| is(&state.tiles[*id])).map(up).collect()
@@ -780,6 +888,9 @@ impl Opening {
             let places: Vec<Vec3> = places.iter().map(|p| small(*p)).collect();
             between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
         };
+        if north {
+            return Self { places: (0..tiles.len()).collect(), middle: small(around(&land)) };
+        }
         let mut middle = around(if bases.len() > 1 { &bases } else { &land });
         while bases.iter().any(|b| dot(*b, middle) < REACH.to_radians().cos()) && bases.len() == 1 {
             middle = unit(lerp(middle, bases[0], 0.1));
@@ -853,8 +964,8 @@ pub struct FirstView {
     pub seen: bool,
 }
 
-pub fn first_view(state: &State, screen: &Screen) -> FirstView {
-    let mut stage = Stage::new(state);
+pub fn first_view(level: &Level, screen: &Screen) -> FirstView {
+    let (state, mut stage) = (&level.first, Stage::of(&level.first, scenery(level)));
     let room = Room::of(&Zones::new(screen));
     stage.step(0., room, true);
     let tiles = 0..state.tiles.len();
@@ -876,27 +987,8 @@ type Shown = (Stage, fn(&Zones) -> Room);
 impl Place for Planets {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         let zones = Zones::new(&shared.screen);
-        let at = |x, y| {
-            let (x, y) = zones.pixel(x, y);
-            (x as f32, y as f32)
-        };
-        let input = match input {
-            Input::Press { id, x, y } => {
-                let (x, y) = at(x, y);
-                Input::Press { id, x, y }
-            }
-            Input::Move { id, x, y } => {
-                let (x, y) = at(x, y);
-                Input::Move { id, x, y }
-            }
-            Input::Wheel { x, y, notches } => {
-                let (x, y) = at(x, y);
-                Input::Wheel { x, y, notches }
-            }
-            other => other,
-        };
         for (stage, _) in &mut self.0 {
-            stage.input(input);
+            stage.touch(&zones, input);
         }
     }
 
@@ -1210,12 +1302,12 @@ mod tests {
     #[test]
     fn every_level_shows_all_bases_from_afar_and_tiles_for_a_finger_when_near() {
         for level in campaign() {
-            let view = first_view(&level.first, &HAND);
+            let view = first_view(&level, &HAND);
             assert!(view.seen, "level {}: a base is out of sight", level.id);
             assert!(view.farthest <= RIM, "level {}: a base at {:.1} degrees", level.id, view.farthest);
             assert!(view.tile >= 44., "level {}: a tile of {:.1} points", level.id, view.tile);
             let view =
-                first_view(&level.first, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
+                first_view(&level, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
             assert!(view.seen && view.tile >= 44., "level {}: {:.1} points on a desk", level.id, view.tile);
             let stage = Stage::new(&level.first);
             let high = |own: bool| {
@@ -1272,7 +1364,7 @@ mod tests {
             let mut stage = Stage::new(&level.first);
             for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3)] {
                 stage.step(0., room, true);
-                stage.control.jump(View { lon, lat, zoom });
+                stage.control.jump(View { lon, lat, zoom, roll: 0. });
                 stage.stale = true;
                 stage.step(0., room, true);
                 let [x, y, radius] = stage.circle().unwrap();
@@ -1330,11 +1422,11 @@ mod tests {
     }
 
     #[test]
-    fn the_whole_planet_is_out_and_back_in_a_third_of_a_second() {
+    fn the_whole_planet_is_out_and_back_in_less_than_half_a_second() {
         let mut stage = Stage::new(&campaign()[16].first);
         stage.step(0., room(), false);
         let steps = |stage: &mut Stage| {
-            (0..19).for_each(|_| _ = stage.step(1. / 60., room(), false));
+            (0..28).for_each(|_| _ = stage.step(1. / 60., room(), false));
             assert!(!stage.control.moves());
             stage.control.view().zoom
         };
@@ -1360,7 +1452,7 @@ mod tests {
         let kinds =
             Free::digits(&[]).flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals)));
         for (size, rivals) in kinds {
-            let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level().first, &HAND);
+            let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level(), &HAND);
             let good = view.seen && view.farthest <= RIM && view.tile >= 44.;
             assert!(
                 good,
@@ -1382,6 +1474,21 @@ mod tests {
                 assert!(aside.abs() > 30, "level {}: {aside}", level.id);
             }
         }
+    }
+
+    #[test]
+    fn north_stays_up_whoever_plays_where() {
+        let opens = |red: &str, blue: &str| {
+            let text = format!(
+                "level 1\nplanet 4\nnorth\nrival blue short hostility 40\nland 141-146 54 94\nred {red}\nblue {blue}\n\
+                 base {red} {blue}"
+            );
+            let level = rules::read_levels(&text).unwrap().remove(0);
+            let stage = Stage::of(&level.first, scenery(&level));
+            assert!((0..162).eq(stage.places.iter().copied()));
+            stage.middle
+        };
+        assert_eq!(opens("54", "94"), opens("94", "54"));
     }
 
     #[test]
@@ -1440,7 +1547,7 @@ mod tests {
         let mut stage = Stage::new(&state);
         stage.step(0., room(), true);
         let east = View { lon: stage.control.view().lon + 60., ..stage.control.view() };
-        stage.control.jump(stage.control.bound(east));
+        stage.control.jump(east);
         let before = stage.control.view();
         assert!((0.2..0.5).contains(&stage.well(6)), "{}", stage.well(6));
         stage.show(&state, &marks);
@@ -1539,7 +1646,7 @@ mod tests {
                 let side = random.chance(60).then_some(side);
                 let unit = side.filter(|_| random.chance(30)).map(|side| {
                     let rank = random.pick(&[rules::Rank::One, rules::Rank::Two, rules::Rank::Three]);
-                    rules::Unit { side, rank, born: 0, acted: random.chance(50) }
+                    rules::Unit { side, rank, born: 0, acted: random.chance(50), ember: false }
                 });
                 let cover = random.pick(&covers[..few]);
                 let tile = Ground { land: true, side, cover, base_born: None, unit };

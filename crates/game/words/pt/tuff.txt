@@ -52,5 +52,5 @@ planet.33.win.3.ring: Uma mensagem. De um tal de Capuz. Diz que é urgente, e mu
 planet.33.again.1.ring: O líder azul parou para ver você chegar e perdeu a conta. Ele diz que a culpa é sua.
 planet.33.hardstart.1.ring: O líder azul desistiu de contar as agulhas. Diz que elas crescem pelas costas dele.
 planet.33.hardstart.2.ring: Agora ele quer o antigo emprego de volta. Já sabe a Patente 2, e uma das unidades dele já é uma patente 2.
-planet.33.hardstart.3.ring: Desta vez, é preciso segurar a terra por 3 turnos.
+planet.33.hardstart.3.ring: Desta vez, você precisa segurar terra suficiente por 3 turnos.
 planet.33.visit.1.ring: O líder azul conta agulhas.|Crescem, e ele não dá conta.

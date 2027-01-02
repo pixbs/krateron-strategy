@@ -493,21 +493,6 @@ nn.........
 .n...nnnn..
 ...........
 
-備 11 13
-...........
-..n..nn.nn.
-..nnnnnnnnn
-.n...nn.nn.
-.n.nnnnnnnn
-nn...nn....
-.n..nnnnnnn
-.n.nn..nn.n
-.nn.nnnnnnn
-.n..n..nn.n
-.n..nnnnnnn
-.n.n...nn.n
-...........
-
 先 11 13
 ...........
 ..nn.nn....
@@ -1903,21 +1888,6 @@ nn...nn.nn.
 nn..n...nn.
 ...........
 
-接 11 13
-...........
-.n.....n...
-.n..nnnnnnn
-nnn..n...n.
-.n....n.n..
-.n..nnnnnnn
-.nn....n...
-nn..nnnnnnn
-.n....n..n.
-.n...n..n..
-.n....nnn..
-nn..nn...nn
-...........
-
 控 11 13
 ...........
 .n.....n...
@@ -2081,21 +2051,6 @@ n.n..n..nn.
 n.n...n.nn.
 nnn.....nn.
 .......nnn.
-...........
-
-更 11 13
-...........
-nnnnnnnnnnn
-.....nn....
-.nnnnnnnnn.
-.nn..nn..n.
-.nnnnnnnnn.
-.nn..nn..n.
-.nnnnnnnnn.
-.nn..nn....
-..n..nn....
-...nn......
-nnn..nnnnnn
 ...........
 
 書 11 13
@@ -2501,21 +2456,6 @@ n....n..nn.
 .n....nnn..
 n....n.n.n.
 n..nn..n..n
-...........
-
-準 11 13
-...........
-.n...n.nn..
-..n.nnnnnnn
-n...n..nn..
-.n.nnnnnnnn
-....n..nn..
-..n.nnnnnnn
-.n..n..nn..
-n...nnnnnnn
-.....nn....
-nnnnnnnnnnn
-.....nn....
 ...........
 
 滿 11 13
@@ -3313,21 +3253,6 @@ nnnn.n...n.
 n...n...nnn
 ...........
 
-訂 11 13
-...........
-.n..nnnnnnn
-..n.....nn.
-nnnn....nn.
-........nn.
-nnnn....nn.
-........nn.
-nnnn....nn.
-........nn.
-nnnn....nn.
-n..n....nn.
-nnnn..nnnn.
-...........
-
 訪 11 13
 ...........
 n.....n....
@@ -3461,6 +3386,21 @@ nnnnnnnnnnn
 ..nn...nn..
 ..nn...nn..
 ..nnnnnnn..
+...........
+
+變 11 13
+...........
+.n...n...n.
+n.n.nnn.n.n
+.n.......n.
+n.n.nnn.n.n
+nnn.....nnn
+....nnn....
+n.n.n.n.n.n
+..nnnnnnnnn
+nn.n....n..
+....nnnn...
+nnnn....nnn
 ...........
 
 負 11 13

@@ -12,7 +12,7 @@ planet.40.start.2.ring: 哨塔守護這一格和相鄰的格子。找找看缺�
 planet.40.claim.1.commander: 太精彩了。記下來。
 planet.40.win.1.commander: 第一頁寫滿了。可以再來一次嗎？慢一點。
 planet.40.win.2.ring: 不行。
-planet.40.again.1.commander: 再來一次？太精彩了。這次請慢一點。他換了新的一頁。
+planet.40.again.1.commander: 再來一次？太精彩了。這次請慢一點。已經翻到新的一頁了。
 planet.40.hardstart.1.commander: 您回來了。請照上次那樣來。拿筆記本的那位練過了，現在寫得快一倍。
 planet.40.hardstart.2.ring: 他們不只練寫字。指揮官更聰明了，還能學「2級小隊」。礦石都買了筆記本。
 planet.40.visit.1.commander: 我們每天晚上都讀第一頁。|我最喜歡缺口那一段。

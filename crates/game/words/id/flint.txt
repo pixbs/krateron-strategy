@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Nah, ini baru pemandangan.
 
 planet.52: Tetangga baru
 planet.52.card: Dia lebih dulu di sini.|Kamu juga suka tempat ini.
-planet.52.start.1.ring: Galaksi baru. Kelihatannya kosong, dan tempat ini bagus untuk markas kita.
+planet.52.start.1.ring: Tata surya baru. Kelihatannya kosong, dan tempat ini bagus untuk markas kita.
 planet.52.start.2.lady: Permisi. Itu apa, ya?
 planet.52.start.3.ring: Markas kami. Kami baru saja tiba.
 planet.52.start.4.lady bought=1: Anda membelinya. Kelihatan sekali. Dan berdirinya di pemandangan saya.
@@ -14,7 +14,7 @@ planet.52.start.6.ring: Lahannya memanjang di sekitarmu. Potong, dan tiap bagian
 planet.52.win.1.lady: Masih ada di situ.
 planet.52.win.2.hood: Malah tambah besar.
 planet.52.win.3.lady: Anda akan menerima surat dari kami. Dengan tulisan tangan yang indah.
-planet.52.again.1.lady: Permisi. Itu lagi, ya. Padahal sudah mulai tidak kelihatan.
+planet.52.again.1.lady: Permisi. Itu lagi, ya. Padahal kami sudah mulai tidak memperhatikannya.
 planet.52.hardstart.1.lady: Kami sudah menulis surat. Dengan tangan. Tidak ada balasan. Sepatah kata pun tidak.
 planet.52.hardstart.2.ring: Itu biasa. Yang Anda surati memang belum pernah mengucapkan sepatah kata pun.
 planet.52.hardstart.3.lady: Kalau begitu, akan kami perjelas. Untuk itu kami sudah mempelajari Pangkat 2.
@@ -34,7 +34,7 @@ planet.42.win.2.hood: Aku tetap di jalan setapak.
 planet.42.win.3.lady: Tidak ada jalan setapak.
 planet.42.win.4.hood: Sekarang ada.
 planet.42.again.1.lady: Anda lagi, di taman saya. Sekarang pukul empat. Tentu saja.
-planet.42.hardstart.1.lady: Sejak ada jalan setapak itu, Kuning dan Hijau berselisih bangkunya harus di sisi yang mana.
+planet.42.hardstart.1.lady: Sejak ada jalan setapak itu, Kuning dan Hijau berselisih soal bangkunya harus di sisi mana.
 planet.42.hardstart.2.lady: Demi perselisihan itu keduanya mempelajari Pangkat 2. Bijih mereka habis. Sekali lagi, mohon jangan dilihat.
 planet.42.hardstart.3.ring: Mereka punya Pangkat 2, tapi tak punya bijih. Dan kali ini kita perlu lebih banyak lahan.
 planet.42.visit.1.lady: Ada jalan setapak di taman.|Sudah kami luruskan.
@@ -49,10 +49,10 @@ planet.43.win.1.lady bought=1: Dalam cahaya senja, markas Anda hampir...
 planet.43.win.1.lady: Dalam cahaya senja, tiang-tiang Anda hampir...
 planet.43.win.2.ring: Hampir apa?
 planet.43.win.3.lady: Bukan apa-apa. Silakan pergi.
-planet.43.again.1.lady: Anda lagi. Tadi sempat tidak terlihat apa-apa sama sekali. Indah sekali.
+planet.43.again.1.lady: Anda lagi. Sempat beberapa lama tidak terlihat apa-apa sama sekali. Indah sekali.
 planet.43.hardstart.1.lady: Ada yang bilang, saya duduk di sini tiap senja dan melihat ke arah Anda. Itu tidak benar.
 planet.43.hardstart.2.lady: Sebagai bukti, Kuning dan Hijau masing-masing mengirim satu unit pangkat 2. Saat senja nanti, Anda sudah pergi.
-planet.43.hardstart.3.ring: Tiap lawan mulai dengan satu unit pangkat 2. Punya kita tidak ikut. Dan kali ini kita perlu separuh lahan.
+planet.43.hardstart.3.ring: Tiap lawan mulai dengan satu unit pangkat 2. Kita mulai tanpa satu pun. Dan kali ini kita perlu separuh lahan.
 planet.43.visit.1.lady: Kursinya kini menghadap Anda.|Itu ulah angin.
 
 planet.45: Panorama indah

@@ -18,7 +18,7 @@ planet.38.win.2.ring: Elle dira ça jusqu’à ce que quelqu’un l’arrête.
 planet.38.win.3.hood: Elle m’a traité de mauvaise herbe.
 planet.38.again.1.machine: Objet connu dans le champ 12. C’est la mauvaise herbe. Arracher mauvaise herbe.
 planet.38.hardstart.1.machine: Champ perdu. Motif : pas assez de champ. Nouvel ordre : planter deux fois plus vite.
-planet.38.hardstart.2.ring: Ses aiguilles de roche s’étendent maintenant deux fois plus vite. Et chaque camp commence avec moins de minerai.
+planet.38.hardstart.2.ring: Les aiguilles de roche s’étendent maintenant deux fois plus vite. Et chaque camp commence avec moins de minerai.
 planet.38.visit.1.machine: Mauvaise herbe repartie.|Garder sa place réservée.
 
 planet.39: L’atelier
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Une lumière reste allumée. Motif : quelqu’un pourr
 planet.50.win.6.hood: J’ai une poussière dans la visière. Ne me regarde pas.
 planet.50.again.1.machine: Quelqu’un à la porte. Quelqu’un de connu. Rapport : la lumière est restée allumée tout le temps.
 planet.50.hardstart.1.machine: Une lumière reste allumée. Lumière mange énergie. Panneaux donnent énergie. Ordre : garder les panneaux.
-planet.50.hardstart.2.ring: Elle a mis un bastion à côté de deux de ses panneaux. Un rang 1 n’y entre plus.
+planet.50.hardstart.2.ring: Elle a mis un bastion à côté de deux de ses panneaux. Les rangs 1 et 2 n’y entrent plus.
 planet.50.hardstart.3.hood: Un bastion, pour une si petite lumière. J’ai encore une poussière dans la visière.
-planet.50.visit.1.machine: Personne venu. Une lumière|reste allumée. Même motif.
+planet.50.visit.1.machine: Aucune visite. Une lumière|reste allumée. Même motif.

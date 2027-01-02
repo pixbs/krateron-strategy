@@ -163,12 +163,13 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
         let pixels = tones.cells[row.clone()].iter().zip(&mut out.cells[row.clone()]);
         for (x, (i, (tone, out))) in row.zip(pixels).enumerate() {
             let (l, beside) = around.at(x);
-            // open ground that has only the same around it stays as it is
-            let other = |n: Look| n.number ^ l.number | n.height ^ l.height | !n.is & TOP;
-            let even = beside.into_iter().fold(l.is & RIM, |all, n| all | other(n)) == 0;
+            // a top that has only the same around it stays as it is
+            const SAME: u64 = TOP as u64 | 0xffff_ffff << 16;
+            let other = || beside.into_iter().fold(0, |all, n| all | n.whole() ^ l.whole());
+            let even = || !l.has(RIM) && other() & SAME == 0;
             *out = if l.is == 0 {
                 GLACIER
-            } else if l.has(TOP) && !even {
+            } else if l.has(TOP) && !even() {
                 ink_top(sight, &style, looks, tones, i)
             } else {
                 tone & TONE

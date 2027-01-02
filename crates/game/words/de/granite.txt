@@ -15,7 +15,7 @@ planet.40.win.1.commander: Seite eins ist voll. Könnten Sie es noch einmal mach
 planet.40.win.2.ring: Nein.
 planet.40.again.1.commander: Noch einmal? Wunderbar. Diesmal langsamer, bitte. Der mit dem Notizblock hat eine neue Seite.
 planet.40.hardstart.1.commander: Sie sind wieder da. Bitte genau wie letztes Mal. Der mit dem Notizblock hat geübt. Er schreibt jetzt doppelt so schnell.
-planet.40.hardstart.2.ring: Geübt haben sie nicht nur das Schreiben. Der Kommandant spielt schlauer und kann Rang 2 lernen. Aber sein Erz steckt in Notizblöcken.
+planet.40.hardstart.2.ring: Geübt haben sie nicht nur das Schreiben. Der Kommandant kämpft schlauer und kann Rang 2 lernen. Aber sein Erz steckt in Notizblöcken.
 planet.40.visit.1.commander: Abends lesen wir Seite eins.|Am liebsten mag ich die Lücke.
 
 planet.44: Die Hintertür

@@ -31,7 +31,7 @@ planet.36.win.3.ring: Rimettila a posto.
 planet.36.win.4.hood: Tutte e due?
 planet.36.again.1.ticket: Questo è lo sportello 1. Il vostro timbro vale per una visita. Questa è una seconda visita.
 planet.36.hardstart.1.ticket: Questo è lo sportello 1. Dalla vostra visita mancano due penne. Ogni sportello ha ora due impiegati.
-planet.36.hardstart.2.ticket: Uno timbra. Uno sorveglia la penna.
+planet.36.hardstart.2.ticket: Uno timbra. L'altro sorveglia la penna.
 planet.36.hardstart.3.hood: Era un'ottima penna.
 planet.36.visit.1.ticket: Qui mancano due penne.|Per la denuncia ne serve una.
 
@@ -65,5 +65,5 @@ planet.35.win.5.officer: Quello giusto si ritira allo sportello 1.
 planet.35.win.6.ring: Il cancello è aperto. Portaci di là, prima che spunti un altro modulo.
 planet.35.again.1.officer: Di nuovo l'ultimo cancello. Ora avete il numero 9.215. Si prega di attendere il proprio turno.
 planet.35.hardstart.1.officer: Non c'è un modulo per chiudere un cancello. Perciò ci stanno in mezzo due impiegati di grado 3. È quasi chiuso.
-planet.35.hardstart.2.ring: Due gradi 3, e più minerale per sfamarli. Ognuno mangia sempre 2 di energia e 1 di minerale a turno.
-planet.35.visit.1.officer: Il cancello è aperto. Manca|il modulo per chiuderlo.
+planet.35.hardstart.2.ring: Due gradi 3, e lui ha più minerale per sfamarli. Ognuno mangia sempre 2 di energia e 1 di minerale a turno.
+planet.35.visit.1.officer: Il cancello resta aperto.|Manca il modulo di chiusura.

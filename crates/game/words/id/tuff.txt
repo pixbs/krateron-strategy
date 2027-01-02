@@ -42,7 +42,7 @@ planet.32.hold.2.ring: Bertahan {turns} giliran lagi, lalu kamu menang.
 planet.32.founds.1.ring: Markas itu tak dibangun siapa pun. Lahan tanpa markas mendirikannya sendiri. Lahanmu juga.
 planet.32.win.1.ring: Ada panel tidur di bawah es ini. Satu memberi makan dua unit. Bawa saja.
 planet.32.win.2.ring: Ada unit mereka yang pindah ke kita. Mereka sudah lelah hidup begini.
-planet.32.again.1.ring: Gerbang ini lagi. Tertutupnya masih sama seperti dulu. Unit pangkat 2 tetap bisa membukanya.
+planet.32.again.1.ring: Gerbang ini lagi. Masih tertutup seperti dulu. Unit pangkat 2 tetap bisa membukanya.
 planet.32.hardstart.1.ring: Unit yang pindah ke kita sudah tidak lelah. Mereka kembali ke Biru, dan bor kita ikut dibawa.
 planet.32.hardstart.2.ring: Jadi gerbangnya tertutup lagi, dan bijih kita hampir tak ada. Tapi Pangkat 2 sudah kamu kuasai sejak awal.
 planet.32.visit.1.ring: Unit yang lelah itu tidur|di bekas tempat tidur panel.
@@ -60,5 +60,5 @@ planet.33.win.3.ring: Ada pesan. Dari yang namanya Tudung. Katanya mendesak, dan
 planet.33.again.1.ring: Pemimpin mereka menengok waktu kamu datang, lalu lupa hitungannya. Katanya itu salahmu.
 planet.33.hardstart.1.ring: Pemimpin mereka berhenti menghitung karang. Katanya karang itu tumbuh diam-diam di belakangnya.
 planet.33.hardstart.2.ring: Sekarang dia mau pekerjaan lamanya lagi. Dia sudah menguasai Pangkat 2, dan satu unitnya sudah pangkat 2.
-planet.33.hardstart.3.ring: Kali ini lahannya harus dipertahankan selama 3 giliran.
+planet.33.hardstart.3.ring: Kali ini kamu harus mempertahankan lahan yang cukup selama 3 giliran.
 planet.33.visit.1.ring: Pemimpin mereka hitung karang.|Dia kalah cepat dari karang.

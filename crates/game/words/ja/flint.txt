@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: ああ。いい眺め。
 
 planet.52: 新しいお隣さん
 planet.52.card: 先にいたのは、あちら。|でも、ここが気に入った。
-planet.52.start.1.ring: 新しい銀河だ。誰もいないようだし、基地を置くのにちょうどいい。
+planet.52.start.1.ring: 新しい星系だ。誰もいないようだし、基地を置くのにちょうどいい。
 planet.52.start.2.lady: あの、失礼。それは何ですの？
 planet.52.start.3.ring: 私たちの基地です。今、着いたところです。
 planet.52.start.4.lady: 黒い。角がある。しかも、わたくしの眺めの中に立っていますわ。
@@ -35,7 +35,7 @@ planet.42.win.3.lady: 道などございません。
 planet.42.win.4.hood: 今は、あるよ。
 planet.42.again.1.lady: また、わたくしの庭に。四時ですわ。ええ、もちろん四時ですとも。
 planet.42.hardstart.1.lady: 道ができて以来、黄色と緑が、ベンチをどちら側に置くかでもめておりますの。
-planet.42.hardstart.2.lady: 争うためにランク2を習得し、鉱石は空ですの。今度も見ないでくださいな。
+planet.42.hardstart.2.lady: 争ってランク2を習得し、鉱石も尽きましたの。今度も見ないでくださいな。
 planet.42.hardstart.3.ring: 黄色も緑もランク2を習得し、鉱石はない。今回は、もっと土地が必要だ。
 planet.42.visit.1.lady: 庭に道ができてしまいましたの。|まっすぐに直しておきましたわ。
 
@@ -51,9 +51,9 @@ planet.43.win.2.ring: ほとんど、何です？
 planet.43.win.3.lady: 何でもございません。お帰りになって。
 planet.43.again.1.lady: また、あなた方。しばらくは、何も見えませんでしたのに。すてきでしたわ。
 planet.43.hardstart.1.lady: わたくしが夕方、お宅を眺めているという噂がありますの。でたらめですわ。
-planet.43.hardstart.2.lady: その証拠に、黄色と緑がランク2をひとつずつ送ります。夕方にはお帰りを。
-planet.43.hardstart.3.ring: どちらもランク2が1体いる。こちらにはいない。今回は土地の半分が必要だ。
-planet.43.visit.1.lady: 椅子はそちらを向いていますわ。|風のせいです。
+planet.43.hardstart.2.lady: 証拠に、黄色と緑がランク2をひとつずつ送りますわ。夕方にはお帰りを。
+planet.43.hardstart.3.ring: どちらも最初からランク2がいる。こちらはなし。今回は土地の半分が必要だ。
+planet.43.visit.1.lady: 椅子はそちらを向いていますわ。|風ですのよ。
 
 planet.45: 最高の眺め
 planet.45.card: ここより良い眺めはない。|取れば、向こうも話に応じる。

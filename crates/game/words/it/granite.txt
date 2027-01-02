@@ -28,7 +28,7 @@ planet.44.win.1.commander: Cent'anni di mura. E tutte davanti.
 planet.44.win.2.ring: Adesso sa dove va il prossimo muro, Comandante.
 planet.44.win.3.commander: Lavoro per altri cent'anni. Grazie.
 planet.44.again.1.commander: Di nuovo la porta sul retro. Nel frattempo mi sono informato. Si può. Peccato.
-planet.44.hardstart.1.commander: Non di nuovo la porta sul retro. Il muro nuovo, lì, è alto una pietra. Ci servono ancora novantanove anni.
+planet.44.hardstart.1.commander: Oh no, ancora la porta sul retro. Il muro nuovo, lì, è alto una pietra. Ci servono ancora novantanove anni.
 planet.44.hardstart.2.commander: Nel frattempo sulla porta ci stanno i nostri migliori soldati. Hanno il Grado 2. Non spingete, per favore.
 planet.44.hardstart.3.ring: Un muro che cammina, e con il Grado 2. E qui c'è meno minerale, per loro e per noi.
 planet.44.visit.1.commander: Il muro sul retro è iniziato.|Una pietra. Non c'è fretta.
@@ -50,4 +50,4 @@ planet.41.again.1.commander: Il cuore, ancora una volta. Avete dormito bene? Io 
 planet.41.hardstart.1.commander: Siete tornati. Restano ottantanove pagine di domande. O preferite attaccare di nuovo?
 planet.41.hardstart.2.hood: Non dice niente. Vuol dire: attacco.
 planet.41.hardstart.3.commander: Splendido. Ora conosciamo il Grado 2, perciò ho lasciato del minerale alla vostra porta. Ci tengo che sia uno scontro leale.
-planet.41.visit.1.commander: La vostra risposta è in una|cornice. Pagina pulitissima.
+planet.41.visit.1.commander: La risposta è in cornice.|Una pagina pulitissima.

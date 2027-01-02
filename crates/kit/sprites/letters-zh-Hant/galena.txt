@@ -883,6 +883,21 @@ nn.nnnnn.nn
 ......n....
 ...........
 
+和 11 13
+...........
+....nn.....
+.nnn...nnnn
+...n...nn.n
+...n...nn.n
+nnnnnn.nn.n
+...n...nn.n
+..nn...nn.n
+.n.nn..nn.n
+n..n.n.nn.n
+...n...nnnn
+...n.......
+...........
+
 哈 11 13
 ...........
 .......n...
@@ -3101,6 +3116,21 @@ nnn.n.n.nn.
 nnn..nn..n.
 n.n.n.n..n.
 nnnn.nn.nn.
+...........
+
+變 11 13
+...........
+.n...n...n.
+n.n.nnn.n.n
+.n.......n.
+n.n.nnn.n.n
+nnn.....nnn
+....nnn....
+n.n.n.n.n.n
+..nnnnnnnnn
+nn.n....n..
+....nnnn...
+nnnn....nnn
 ...........
 
 賺 11 13

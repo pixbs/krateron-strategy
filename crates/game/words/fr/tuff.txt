@@ -35,7 +35,7 @@ planet.32.founds.1.ring: Cette base, personne ne l’a construite. Sans base, un
 planet.32.win.1.ring: Des panneaux solaires dormaient sous cette glace. Ils nourrissent deux unités. Emporte-les.
 planet.32.win.2.ring: Quelques-unes de leurs unités sont passées chez nous. Elles en ont assez, de tout ça.
 planet.32.again.1.ring: Encore la porte. Elle est aussi close que la première fois. Le Rang 2 l’ouvre toujours.
-planet.32.hardstart.1.ring: Les unités passées chez nous se sont reposées. Elles sont reparties, et notre foreuse avec.
+planet.32.hardstart.1.ring: Les unités passées chez nous se sont reposées. Elles sont retournées chez les Bleus, et notre foreuse avec.
 planet.32.hardstart.2.ring: La porte est donc de nouveau close, et on n’a presque pas de minerai. Mais tu connais le Rang 2 dès le départ.
 planet.32.visit.1.ring: Les anciens Bleus dorment là|où dormaient les panneaux.
 
@@ -52,5 +52,5 @@ planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urg
 planet.33.again.1.ring: À ton arrivée, leur chef a levé la tête, et il a perdu le compte. Il dit que c’est ta faute.
 planet.33.hardstart.1.ring: Leur chef ne compte plus les aiguilles de roche. Il dit qu’elles poussent dans son dos.
 planet.33.hardstart.2.ring: Maintenant, il veut reprendre son ancien travail. Il connaît le Rang 2, et une de ses unités est déjà au rang 2.
-planet.33.hardstart.3.ring: Cette fois, il faut tenir le terrain pendant 3 tours.
+planet.33.hardstart.3.ring: Cette fois, il faut tenir assez de terrain pendant 3 tours.
 planet.33.visit.1.ring: Leur chef compte encore.|Les aiguilles vont plus vite.

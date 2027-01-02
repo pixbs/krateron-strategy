@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. A vista.
 
 planet.52: Vizinhos novos
 planet.52.card: Ela chegou aqui primeiro.|Você também gosta daqui.
-planet.52.start.1.ring: Uma galáxia nova. Parece vazia, e aqui é um bom lugar para a nossa base.
+planet.52.start.1.ring: Um novo sistema solar. Parece vazio, e aqui é um bom lugar para a nossa base.
 planet.52.start.2.lady: Com licença. O que é isso?
 planet.52.start.3.ring: A nossa base. Acabamos de chegar.
 planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.
@@ -14,7 +14,7 @@ planet.52.start.6.ring: A terra da Senhora cerca você com uma longa faixa. Cort
 planet.52.win.1.lady: Isso continua aí.
 planet.52.win.2.hood: E até cresceu.
 planet.52.win.3.lady: Vocês terão notícias nossas. Em linda caligrafia.
-planet.52.again.1.lady: Com licença. É isso de novo. Já nem se reparava mais.
+planet.52.again.1.lady: Com licença. É isso de novo. Já nem se reparava mais nisso.
 planet.52.hardstart.1.lady: Nós escrevemos a vocês. À mão. Não veio resposta. Nem uma palavra.
 planet.52.hardstart.2.ring: É normal. Quem recebeu a carta da senhora nunca disse uma palavra.
 planet.52.hardstart.3.lady: Então seremos mais claros. Para isso aprendemos a Patente 2.
@@ -34,7 +34,7 @@ planet.42.win.2.hood: Eu fui só pelo caminho.
 planet.42.win.3.lady: Não há caminho nenhum.
 planet.42.win.4.hood: Agora tem.
 planet.42.again.1.lady: Vocês de novo no meu jardim. São quatro horas. Claro que são.
-planet.42.hardstart.1.lady: Desde que existe o caminho, o Amarelo e o Verde não se entendem sobre de que lado dele fica o banco.
+planet.42.hardstart.1.lady: Desde que existe o caminho, o Amarelo e o Verde não se entendem sobre o lado em que fica o banco.
 planet.42.hardstart.2.lady: Os dois aprenderam a Patente 2 só para discutir. Gastaram todo o minério. Mais uma vez, por favor: não olhem.
 planet.42.hardstart.3.ring: Eles têm a Patente 2 e nenhum minério. E desta vez precisamos de mais terra.
 planet.42.visit.1.lady: Há um caminho no meu jardim.|Mandamos endireitar.
@@ -52,7 +52,7 @@ planet.43.win.3.lady: Nada. Vão embora.
 planet.43.again.1.lady: Vocês de novo. Por um tempo não se viu absolutamente nada daqui. Foi adorável.
 planet.43.hardstart.1.lady: Dizem por aí que alguém se senta aqui ao entardecer e olha para vocês. Não é verdade.
 planet.43.hardstart.2.lady: Para provar, o Amarelo e o Verde mandam uma patente 2 cada um. Ao entardecer, vocês já terão ido embora.
-planet.43.hardstart.3.ring: Cada um deles começa com uma patente 2. A nossa não veio. E desta vez precisamos de metade da terra.
+planet.43.hardstart.3.ring: Cada um deles começa com uma patente 2. Nós começamos sem nenhuma. E desta vez precisamos de metade da terra.
 planet.43.visit.1.lady: As cadeiras viraram para aí.|Foi o vento.
 
 planet.45: Melhor vista

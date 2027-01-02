@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. Die Aussicht.
 
 planet.52: Neue Nachbarn
 planet.52.card: Sie war zuerst hier.|Dir gefällt es hier auch.
-planet.52.start.1.ring: Eine neue Galaxie. Sie sieht leer aus, und das hier ist ein guter Platz für unsere Basis.
+planet.52.start.1.ring: Ein neues Sonnensystem. Es sieht leer aus, und das hier ist ein guter Platz für unsere Basis.
 planet.52.start.2.lady: Verzeihung. Was ist das?
 planet.52.start.3.ring: Unsere Basis. Wir sind gerade angekommen.
 planet.52.start.4.lady: Sie ist schwarz. Sie hat Ecken. Und sie steht mir in der Aussicht.
@@ -15,8 +15,8 @@ planet.52.win.1.lady: Sie steht ja immer noch da.
 planet.52.win.2.hood: Sie ist sogar gewachsen.
 planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
 planet.52.again.1.lady: Verzeihung. Das da schon wieder. Man hatte gerade aufgehört, es zu sehen.
-planet.52.hardstart.1.lady: Wir haben Ihnen geschrieben. Mit der Hand. Es kam keine Antwort. Kein Wort.
-planet.52.hardstart.2.ring: Das ist normal. Von dort haben auch wir noch nie ein Wort gehört.
+planet.52.hardstart.1.lady: Wir haben Ihnen geschrieben. In Schönschrift. Es kam keine Antwort. Kein Wort.
+planet.52.hardstart.2.ring: Das ist normal. Auch wir haben noch nie ein Wort als Antwort bekommen.
 planet.52.hardstart.3.lady: Dann werden wir deutlicher. Wir haben eigens dafür Rang 2 gelernt.
 planet.52.visit.1.lady: Immer noch da. Wir sehen weg.|Es ist anstrengend.
 
@@ -34,7 +34,7 @@ planet.42.win.2.hood: Ich bin auf dem Weg geblieben.
 planet.42.win.3.lady: Da ist kein Weg.
 planet.42.win.4.hood: Jetzt schon.
 planet.42.again.1.lady: Sie sind wieder in meinem Garten. Es ist vier Uhr. Natürlich ist es vier Uhr.
-planet.42.hardstart.1.lady: Seit es Ihren Weg gibt, können Gelb und Grün sich nicht einigen, auf welche Seite davon die Bank gehört.
+planet.42.hardstart.1.lady: Seit es Ihren Weg gibt, können Gelb und Grün sich nicht einigen, auf welcher Seite die Bank stehen soll.
 planet.42.hardstart.2.lady: Beide haben für den Streit Rang 2 gelernt. Das hat sie ihr ganzes Erz gekostet. Sehen Sie bitte wieder weg.
 planet.42.hardstart.3.ring: Beide können Rang 2 und haben kein Erz. Und wir brauchen diesmal mehr Land.
 planet.42.visit.1.lady: In meinem Garten ist ein Weg.|Wir haben ihn begradigt.
@@ -49,11 +49,11 @@ planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe ...
 planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
 planet.43.win.2.ring: Beinahe was?
 planet.43.win.3.lady: Nichts. Gehen Sie.
-planet.43.again.1.lady: Ach, Sie. Eine kleine Weile sah man von hier aus gar nichts. Es war herrlich.
+planet.43.again.1.lady: Ach, Sie. Eine kleine Weile sah man von hier aus gar nichts. Es war vollkommen.
 planet.43.hardstart.1.lady: Jemand behauptet, man sitze abends hier und sehe zu Ihnen hinüber. Das ist nicht wahr.
 planet.43.hardstart.2.lady: Zum Beweis schicken Gelb und Grün je einen Rang 2. Bis zum Abend sind Sie fort.
-planet.43.hardstart.3.ring: Gelb und Grün beginnen mit je einem Rang 2. Unserer ist nicht dabei. Und wir brauchen diesmal die Hälfte des Landes.
-planet.43.visit.1.lady: Die Stühle sind umgedreht.|Das war der Wind.
+planet.43.hardstart.3.ring: Gelb und Grün beginnen mit je einem Rang 2. Wir beginnen ohne. Und wir brauchen diesmal die Hälfte des Landes.
+planet.43.visit.1.lady: Die Stühle zeigen zu Ihnen.|Das war der Wind.
 
 planet.45: Beste Aussicht
 planet.45.card: Die beste Aussicht. Nimm sie,|dann muss sie mit dir reden.

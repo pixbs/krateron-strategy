@@ -17,7 +17,7 @@ planet.38.win.1.machine: 畑、なし。畑へ行く。畑、なし。畑へ行�
 planet.38.win.2.ring: 誰かが止めるまで、ずっとああ言っている。
 planet.38.win.3.hood: ぼく、雑草って言われた。
 planet.38.again.1.machine: 12番の畑に既知の物体。例の雑草と判定。雑草、抜く。
-planet.38.hardstart.1.machine: 畑、失う。理由：畑が足りない。新しい命令：倍の速さで植える。
+planet.38.hardstart.1.machine: 畑、喪失。理由：畑が足りない。新しい命令：倍の速さで植える。
 planet.38.hardstart.2.ring: とがった岩は倍の速さで広がる。はじめの鉱石は、どちらも前より少ない。
 planet.38.visit.1.machine: 雑草、いた。雑草、今はなし。|雑草の場所、取ってある。
 
@@ -31,7 +31,7 @@ planet.39.claim.1.machine: 故障品あり。故障品あり。故障品あり�
 planet.39.win.1.machine: 故障品なし。探す。故障品なし。探す。
 planet.39.win.2.hood: ぼくのマント、穴があいてる。
 planet.39.win.3.machine: 故障品あり。
-planet.39.again.1.machine: 既知の物体あり。故障した部分なし。壊す。
+planet.39.again.1.machine: 既知の物体あり。故障箇所なし。壊す。
 planet.39.hardstart.1.machine: 全品、修理済み。壊す。直しすぎて、壊れない。ランク2を送って、壊す。
 planet.39.hardstart.2.ring: 機械はもうランク2を習得済みだ。今回は、毎ターン鉱石15で勝ちになる。
 planet.39.visit.1.machine: マントの穴、修理済み。|穴、なし。穴をあける。
@@ -53,6 +53,6 @@ planet.50.win.5.machine: 明かり、ひとつ残す。理由：誰か、帰っ�
 planet.50.win.6.hood: バイザーにごみが入っただけ。こっち見ないで。
 planet.50.again.1.machine: 扉に誰かいる。既知。報告：明かりは、ずっとついていた。
 planet.50.hardstart.1.machine: 明かり、ひとつ残す。電力を食う。電力はパネルから。命令：パネルを守る。
-planet.50.hardstart.2.ring: 機械が、パネル2枚のそばに塔を建てた。ランク1では、もう入れない。
-planet.50.hardstart.3.hood: 小さな明かりひとつのために、塔を建てたのか。またバイザーにごみが入った。
+planet.50.hardstart.2.ring: 機械が、パネル2枚のそばに塔を建てた。ランク1と2は、もう入れない。
+planet.50.hardstart.3.hood: 小さな明かりひとつのために、塔を建てたんだ。あ、またバイザーにごみが。
 planet.50.visit.1.machine: 明かり、ひとつ。誰も来なかった。|明かり、残す。理由：同じ。

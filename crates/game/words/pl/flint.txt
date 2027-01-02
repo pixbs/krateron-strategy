@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ach. Ten widok.
 
 planet.52: Nowi sąsiedzi
 planet.52.card: Ona była tu pierwsza.|Tobie też się tu podoba.
-planet.52.start.1.ring: Nowa galaktyka. Wygląda na pustą, a miejsce na bazę jest dobre.
+planet.52.start.1.ring: Nowy układ słoneczny. Wygląda na pusty, a miejsce na bazę jest dobre.
 planet.52.start.2.lady: Przepraszam. Co to jest?
 planet.52.start.3.ring: Nasza baza. Właśnie przybyliśmy.
 planet.52.start.4.lady bought=1: Państwo ją kupili. To widać. A do tego zasłania mi widok.
@@ -14,7 +14,7 @@ planet.52.start.6.ring: Jej ziemia otacza cię długą wstęgą. Przetnij ją, a
 planet.52.win.1.lady: Wciąż tu stoi.
 planet.52.win.2.hood: Nawet urosła.
 planet.52.win.3.lady: Odezwiemy się do Państwa. Pięknym pismem.
-planet.52.again.1.lady: Przepraszam. To znowu to. A już się tego nie zauważało.
+planet.52.again.1.lady: Przepraszam. To znowu to. A już przestaliśmy to zauważać.
 planet.52.hardstart.1.lady: Napisaliśmy do Państwa. Odręcznie. Odpowiedź nie nadeszła. Ani słowa.
 planet.52.hardstart.2.ring: To normalne. Pani list trafił do kogoś, kto nigdy nie mówi ani słowa.
 planet.52.hardstart.3.lady: W takim razie wyrazimy się jaśniej. Odblokowaliśmy w tym celu rangę 2.
@@ -34,8 +34,8 @@ planet.42.win.2.hood: Szedłem ścieżką.
 planet.42.win.3.lady: Tam nie ma ścieżki.
 planet.42.win.4.hood: Teraz jest.
 planet.42.again.1.lady: Znowu są Państwo w moim ogrodzie. Jest czwarta. No oczywiście.
-planet.42.hardstart.1.lady: Od czasu Państwa ścieżki żółci i zieloni nie mogą uzgodnić, po której jej stronie ma stać ławka.
-planet.42.hardstart.2.lady: Jedni i drudzy odblokowali do tej kłótni rangę 2. Wydali na to całą rudę. Proszę znowu nie patrzeć.
+planet.42.hardstart.1.lady: Odkąd jest tu Państwa ścieżka, żółci i zieloni nie mogą uzgodnić, po której jej stronie ma stać ławka.
+planet.42.hardstart.2.lady: Jedni i drudzy odblokowali do tej kłótni rangę 2. Wydali na to całą rudę. I tym razem proszę nie patrzeć.
 planet.42.hardstart.3.ring: Mają rangę 2, a rudy wcale. Nam za to potrzeba tym razem więcej ziemi.
 planet.42.visit.1.lady: W moim ogrodzie jest ścieżka.|Wyprostowaliśmy ją.
 
@@ -50,9 +50,9 @@ planet.43.win.1.lady: W wieczornym świetle Państwa kolumny są prawie...
 planet.43.win.2.ring: Prawie co?
 planet.43.win.3.lady: Nic. Proszę odejść.
 planet.43.again.1.lady: Znowu Państwo. Przez chwilę nie było stąd widać nic. Było uroczo.
-planet.43.hardstart.1.lady: Ktoś opowiada, że siaduje się tu wieczorami i patrzy w Państwa stronę. To nieprawda.
+planet.43.hardstart.1.lady: Ktoś opowiada, że siadujemy tu wieczorami i patrzymy w Państwa stronę. To nieprawda.
 planet.43.hardstart.2.lady: Na dowód żółci i zieloni wysyłają po oddziale rangi 2. Do wieczora Państwa tu nie będzie.
-planet.43.hardstart.3.ring: Jedni i drudzy zaczynają z oddziałem rangi 2. Naszego z nami nie ma. A tym razem trzeba nam połowy ziemi.
+planet.43.hardstart.3.ring: Jedni i drudzy zaczynają z oddziałem rangi 2. My zaczynamy bez takiego. A tym razem trzeba nam połowy ziemi.
 planet.43.visit.1.lady: Krzesła patrzą na Państwa.|To wiatr je obrócił.
 
 planet.45: Najlepszy widok
@@ -72,7 +72,7 @@ planet.45.win.6.hood: A gdzie ja mam stanąć?
 planet.45.win.7.lady bought=1: Za bazą.
 planet.45.win.7.lady: Za kolumną.
 planet.45.again.1.lady: O, są Państwo. Trochę w lewo, proszę. Ostatnim razem było już dobrze.
-planet.45.hardstart.1.lady: Pokazało się ten widok gościom. Niebieskim. Niebiescy uważają, że stoją Państwo za bardzo w lewo.
+planet.45.hardstart.1.lady: Pokazaliśmy ten widok gościom. Niebieskim. Niebiescy uważają, że stoją Państwo za bardzo w lewo.
 planet.45.hardstart.2.lady: Żółci i zieloni uważają inaczej, jedni i drudzy po swojemu. Teraz przesuwają Państwa z trzech stron. Co za nieporządek.
 planet.45.hardstart.3.ring: W środku siedzi trzeci rywal. Tym razem trzeba nam więcej ziemi i trzeba ją utrzymać przez 3 tury.
-planet.45.visit.1.lady: Gościom pokazuje się Państwa.|Proszę się nie ruszać.
+planet.45.visit.1.lady: Gościom pokazujemy Państwa.|Proszę się nie ruszać.

@@ -29,7 +29,7 @@ planet.44.win.2.ring: 次の壁をどこに築くか、これでおわかりで�
 planet.44.win.3.commander: もう百年分の仕事ができました。感謝いたします。
 planet.44.again.1.commander: また裏口ですか。あれから確かめました。ありだそうです。……残念です。
 planet.44.hardstart.1.commander: 裏口はご勘弁を。新しい壁はまだ石ひとつの高さです。あと九十九年要ります。
-planet.44.hardstart.2.commander: 今は戸口に精鋭が自ら立ちます。ランク2です。どうか押さないでください。
+planet.44.hardstart.2.commander: 今は裏口に精鋭が立っております。ランク2です。どうか押さないでください。
 planet.44.hardstart.3.ring: 歩く壁だ。しかもランク2。そして鉱石は、どちらも前より少ない。
 planet.44.visit.1.commander: 裏の壁に着手いたしました。|石ひとつ。急ぎはしません。
 

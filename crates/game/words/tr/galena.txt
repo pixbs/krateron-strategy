@@ -18,7 +18,7 @@ planet.38.win.2.ring: Biri durdurana kadar bunu söyleyecek.
 planet.38.win.3.hood: Bana yabani ot dedi.
 planet.38.again.1.machine: 12. tarlada bilinen cisim. O yabani ot. Otu sök.
 planet.38.hardstart.1.machine: Tarla kaybedildi. Sebep: Tarla az. Yeni emir: İki kat hızlı ek.
-planet.38.hardstart.2.ring: Onun sivri kayaları artık iki kat hızlı yayılıyor. İki taraf da daha az cevherle başlıyor.
+planet.38.hardstart.2.ring: Sivri kayalar artık iki kat hızlı yayılıyor. İki taraf da daha az cevherle başlıyor.
 planet.38.visit.1.machine: Yabani ot geldi. Ot gitti.|Ota yer ayır.
 
 planet.39: Atölye
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Bir ışık açık kalacak. Sebep: Eve dönen olabilir.
 planet.50.win.6.hood: Vizörüme bir şey kaçtı. Bana bakma.
 planet.50.again.1.machine: Kapıda biri var. Bilinen biri. Rapor: Işık bunca zaman açık kaldı.
 planet.50.hardstart.1.machine: Bir ışık açık kalacak. Işık enerji yer. Enerjiyi panel verir. Emir: Panelleri koru.
-planet.50.hardstart.2.ring: İki panelinin yanına bir kule dikmiş. 1. rütbe birim artık oraya giremez.
+planet.50.hardstart.2.ring: İki panelinin yanına bir kule dikmiş. 1. ve 2. rütbe birimler artık oraya giremez.
 planet.50.hardstart.3.hood: Küçücük bir ışık için koca kule. Vizörüme yine bir şey kaçtı.
 planet.50.visit.1.machine: Bir ışık açık. Dönen olmadı.|Açık kalacak. Sebep: Aynı.

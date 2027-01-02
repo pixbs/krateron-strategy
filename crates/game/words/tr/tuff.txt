@@ -35,7 +35,7 @@ planet.32.founds.1.ring: O üssü kimse kurmadı. Üssü olmayan toprak kendine 
 planet.32.win.1.ring: Bu buzun altında paneller uyuyormuş. Her biri iki birim doyurur. Al, yanında götür.
 planet.32.win.2.ring: Onların birimlerinden birkaçı bize geçti. Bu kavgadan bıkmışlar.
 planet.32.again.1.ring: Yine o kapı. İlk seferki kadar kapalı. Onu yine 2. rütbe birim açar.
-planet.32.hardstart.1.ring: Bize geçen birimler dinlenmiş. Geri dönmüşler, matkabımızı da yanlarında götürmüşler.
+planet.32.hardstart.1.ring: Bize geçen birimlerin bıkkınlığı geçmiş. Geri dönmüşler, matkabımızı da yanlarında götürmüşler.
 planet.32.hardstart.2.ring: Yani kapı yine kapalı, cevherimiz de yok denecek kadar az. Ama 2. rütbeyi baştan biliyorsun.
 planet.32.visit.1.ring: Bize geçenler, panellerin|uyuduğu yerde uyuyor.
 
@@ -52,5 +52,5 @@ planet.33.win.3.ring: Bir mesaj var. Kukuleta diye biri. Çok acilmiş, bir de �
 planet.33.again.1.ring: Sen gelince liderleri başını kaldırdı ve sayıyı şaşırdı. Suç seninmiş.
 planet.33.hardstart.1.ring: Liderleri sivri kayaları saymayı bıraktı. Arkasını döner dönmez büyüyorlarmış.
 planet.33.hardstart.2.ring: Şimdi eski işini geri istiyor. 2. rütbeyi biliyor, birimlerinden biri de şimdiden 2. rütbe.
-planet.33.hardstart.3.ring: Bu sefer toprağı 3 tur elde tutmak gerekiyor.
+planet.33.hardstart.3.ring: Bu sefer yeterli toprağı 3 tur elinde tutman gerekiyor.
 planet.33.visit.1.ring: Liderleri kayaları sayıyor.|Saymakla bitmiyor.

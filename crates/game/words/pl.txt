@@ -12,12 +12,12 @@
 #   side            czerwoni, żółci, zieloni, niebiescy  rival     rywal
 #   raise           awansować (a unit), podwyższyć (a tower)
 #   take            brać, wziąć; land: zająć             cut off   odciąć
-#   planet that is won   zdobyć          hard            trudno
+#   planet that is won   zdobyć          hard            druga wizyta
 #   sharp           spryt                harvest         urobek: stone, not crops
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
 #
-# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant. The galaxies are the rocks: pl-story.txt.
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The galaxies are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -59,7 +59,7 @@ key.next-line: Dalej
 key.next-planet: Dalej
 key.again: Od nowa
 key.easier: Łatwiej +{ore}
-key.hard: Trudniej
+key.hard: Druga wizyta
 key.language: Język
 key.guide: Poradnik
 key.title: Krateron
@@ -83,6 +83,7 @@ key.rank: Ranga {rank}
 key.base: Baza
 key.build: Buduj
 key.move-again: Drugi ruch
+key.barter: Wymiana
 key.skills: Zdolności
 key.learn: Odblokuj
 key.achievements: Osiągnięcia
@@ -172,6 +173,7 @@ takes.spires: iglice
 takes.panels: panele
 takes.rank-1: oddziały rangi 1
 takes.drills: świdry
+takes.towers: wieże
 takes.bases: bazy
 takes.all: wszystko
 takes.all-but-high: wszystko prócz wysokiej wieży
@@ -185,7 +187,7 @@ unit.done: W tej turze już się ruszył.
 
 buy.rank-2: Bierze {what}.
 buy.rank-3: Bierze {what}. Je 1 rudę na turę.
-buy.panels: Zbuduj panele. Dają 2 energii na turę.
+buy.panels: Zbuduj panele. Dają {energy} energii na turę.
 buy.drill: Zbuduj świder. Robi z 3 energii {ore} rudy.
 buy.tower: Zatrzymuje oddziały rangi 1 i 2 na swoim polu i sąsiednich.
 buy.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
@@ -218,12 +220,15 @@ base.gives-ore: Daje 1 rudę na turę.
 base.seat: Serce twojej ziemi.
 base.units: Stąd ruszają oddziały.
 base.new-unit: Na twojej ziemi nowy oddział rusza się od razu, na cudzej dopiero w następnej turze.
-panels.text: Dają 2 energii na turę.
+base.lands: Nowy oddział może się ruszyć od razu, na twojej ziemi i poza nią.
+panels.text: Dają {energy} energii na turę.
 drill.text: Robi z 3 energii {ore} rudy na turę.
 tower.text: Zatrzymuje oddziały rangi 1 i 2, tu i na sąsiednich polach.
 high-tower.text: Zatrzymuje każdego, tu i obok. Je {energy} energii na turę.
 again.name: Drugi ruch
 again.text: Oddział rusza się znowu za {energy} energii.
+barter.name: Wymiana
+barter.text: Za {energy} energii dostajesz 1 rudę.
 
 # Why a tap did nothing.
 far.name: Za daleko
@@ -243,6 +248,11 @@ dear.energy: Kosztuje {price} energii, masz {energy}.
 
 # News of the match.
 turn.theirs: Teraz ich ruch.
+turn.name side=red: Tura czerwonych
+turn.name side=yellow: Tura żółtych
+turn.name side=green: Tura zielonych
+turn.name side=blue: Tura niebieskich
+turn.name: Tura: {side}
 climbs.name: Ceny rosną
 climbs.text: Następny {thing} kosztuje {price} rudy. Każdy, który już masz, podnosi cenę o 1.
 climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, które już masz, podnoszą cenę o 1.
@@ -410,6 +420,16 @@ skill.harvest: Urobek
 skill.deep-drill: Głęboki świder
 skill.tower: Wieża
 skill.high-tower: Wysoka wieża
+skill.gate: Brama
+skill.long-walk: Daleki marsz
+skill.ram: Taran
+skill.landing: Desant
+skill.bright-panels: Pełne słońce
+skill.ember: Żar
+skill.gardener: Ogrodnik
+skill.salvage: Odzysk
+skill.barter: Wymiana
+skill.call-up: Zaciąg
 skill-text.rank-2: Awansuj oddział. Bierze oddziały rangi 1, świdry i bazy.
 skill-text.rank-3: Bierze wszystko i je 1 rudę na turę.
 skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
@@ -420,6 +440,16 @@ skill-text.harvest: Za skruszenie iglicy dostajesz 2 rudy.
 skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
 skill-text.tower: Zatrzymuje oddziały rangi 1 i 2 na swoim polu i sąsiednich.
 skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
+skill-text.gate: Oddział przy twojej wieży może przejść do dowolnej innej.
+skill-text.long-walk: Na twojej ziemi oddziały idą 6 pól zamiast 4.
+skill-text.ram: Oddziały rangi 2 biorą też wieże.
+skill-text.landing: Nowy oddział może się ruszyć od razu także poza twoją ziemią.
+skill-text.bright-panels: Panele dają 3 energii zamiast 2.
+skill-text.ember: Oddział bez energii gaśnie o turę później.
+skill-text.gardener: Na twojej ziemi nie rosną już iglice.
+skill-text.salvage: Za wzięcie świdra, wieży lub paneli dostajesz 2 rudy.
+skill-text.barter: W bazie wymieniasz 4 energii na 1 rudę.
+skill-text.call-up: Nowy oddział kosztuje najwyżej 4 rudy.
 skill.learnt: Odblokowana.
 skill.you-have: Masz {ore}.
 skill.learn-first: Najpierw odblokuj: {skill}.
@@ -437,6 +467,7 @@ gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}
 end.name side=red: {planet}:|wygrana!
+end.won: {side}|wygrali
 end.turns: Tury
 end.units-lost: Stracone oddziały
 end.bases-lost: Stracone bazy
@@ -449,9 +480,9 @@ end.coins coins=few: {coins} monety
 end.coins coins=one: Moneta
 end.of-all: {now} z {all}
 end.opens: {galaxy} stoi otworem.
-end.open-more: {galaxies} galaktyk stoi otworem
-end.open-more galaxies=one: {galaxies} galaktyka stoi otworem
-end.open-more galaxies=few: {galaxies} galaktyki stoją otworem
+end.open-more: {galaxies} nowych układów
+end.open-more galaxies=one: {galaxies} nowy układ
+end.open-more galaxies=few: {galaxies} nowe układy
 end.open-names: {names}.
 end.more-turns: W {turns} tur wynik będzie wyższy.
 end.more-turns turns=one: W {turns} turę wynik będzie wyższy.
@@ -491,11 +522,11 @@ week.ready: Dzisiejsza próba czeka
 week.is-open: Próba wciąż trwa
 week.best: Twój rekord tego tygodnia: {score}
 week.last: Twój rekord zeszłego tygodnia: {score}
-week.new: Wędrowiec, ten sam dla wszystkich
+week.new: Wędrowna planeta, ta sama dla wszystkich
 week.a-day: Jedna próba dziennie. Liczy się najlepszy wynik.
-week.ends days=one: Odleci za {days} dzień.
-week.ends days=few: Odleci za {days} dni.
-week.ends: Odleci za {days} dni.
+week.ends days=one: Przelatuje obok. Zniknie za {days} dzień.
+week.ends days=few: Przelatuje obok. Zniknie za {days} dni.
+week.ends: Przelatuje obok. Zniknie za {days} dni.
 week.next hours=one: Następna próba za {hours} godzinę.
 week.next hours=few: Następna próba za {hours} godziny.
 week.next: Następna próba za {hours} godzin.
@@ -571,6 +602,11 @@ who.officer: Urzędnik
 who.ticket: Urzędnik
 who.lady: Dama
 who.commander: Komendant
+who.siren: Syrena
+who.knight: Rycerz
+who.pilot: Pilot
+who.kettle: Czajnik
+who.lamp: Latarnia
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
@@ -626,7 +662,7 @@ said.off: {what}: wyłączone
 said.go-on: Dalej
 said.skip: Pomiń
 said.easier: Łatwiej, ruda +{ore}
-said.hard-coin: Trudno, moneta +1
+said.hard-coin: Druga wizyta, moneta +1
 said.another-planet: Inna planeta
 said.speaks: {who}: {words}
 said.count: {what}, wynik {less}.
@@ -635,7 +671,7 @@ said.points: Wynik {score}
 said.closed: zamknięta
 said.open: otwarta
 said.won: zdobyta
-said.won-hard: zdobyta na trudno
+said.won-hard: zdobyta przy drugiej wizycie
 said.final: ostatnia
 said.gives: daje: {gift}
 said.coins: Monety, {now}

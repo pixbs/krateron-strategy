@@ -15,7 +15,7 @@ planet.40.win.1.commander: 첫 장이 다 찼습니다. 한 번 더 해 주시�
 planet.40.win.2.ring: 사양합니다.
 planet.40.again.1.commander: 또 오셨습니까? 훌륭합니다. 이번엔 부디 천천히. 새 장을 펴 두었습니다.
 planet.40.hardstart.1.commander: 돌아오셨군요. 그때처럼 해 주십시오. 수첩 병사도 훈련해 두 배 빨리 적습니다.
-planet.40.hardstart.2.ring: 사령관도 똑똑해졌고 랭크 2도 배울 수 있어요. 대신 광석을 수첩에 썼어요.
+planet.40.hardstart.2.ring: 사령관도 똑똑해졌고 랭크 2도 배울 수 있어요. 대신 광석은 수첩 사느라 썼어요.
 planet.40.visit.1.commander: 저녁마다 첫 장을 읽습니다.|틈 대목이 제일 좋습니다.
 
 planet.44: 뒷문

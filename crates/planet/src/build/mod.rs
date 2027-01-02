@@ -46,8 +46,8 @@ use tower::{Moments, Turning};
 use world::{Kind, Look, Looks, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter, Planet, Scene,
-    Vec3, View,
+    Blanket, Camera, Colours, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter,
+    Planet, Scene, Vec3, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -133,6 +133,12 @@ impl Globe {
         (globe.stands, globe.looks) = (stands, looks);
         globe.lay();
         globe
+    }
+
+    /// The same planet in other colours from now on.
+    pub fn recolour(&mut self, colours: Colours) {
+        self.world.home.colours = colours;
+        self.planet.home.colours = colours;
     }
 
     /// A planet nobody has seen yet: dark, nothing but its tiles.
@@ -473,11 +479,7 @@ impl Globe {
         let mut ways: Vec<[i32; 2]> =
             (-STEPS..=STEPS).flat_map(|i| (-STEPS..=STEPS).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
-        let level = crate::maths::cos(from.lat.to_radians()).max(0.2);
-        let view = |[i, j]: [i32; 2]| {
-            let (lon, lat) = (from.lon + f64::from(i) * STEP / level, from.lat + f64::from(j) * STEP);
-            control.bound(View { lon, lat, ..from })
-        };
+        let view = |[i, j]: [i32; 2]| control.beside(from, f64::from(i) * STEP, f64::from(j) * STEP);
         ways.into_iter().map(view).find(|view| {
             control.sees(*view, &ups) && {
                 let eye = Camera::new(*view, self.planet.radius, frame, None).eye;

@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. Manzara.
 
 planet.52: Yeni komşu
 planet.52.card: Önce o buradaydı.|Burası senin de hoşuna gitti.
-planet.52.start.1.ring: Yeni bir galaksi. Boş görünüyor, üssümüz için de güzel bir yer.
+planet.52.start.1.ring: Yeni bir güneş sistemi. Boş görünüyor, üssümüz için de güzel bir yer.
 planet.52.start.2.lady: Affedersiniz. O nedir?
 planet.52.start.3.ring: Üssümüz. Daha yeni geldik.
 planet.52.start.4.lady bought=1: Onu satın almışsınız. Belli oluyor. Üstelik manzaramın önünde duruyor.
@@ -37,7 +37,7 @@ planet.42.again.1.lady: Yine bahçemdesiniz. Saat de dört. Tabii ki dört.
 planet.42.hardstart.1.lady: Yolunuz açılalı beri Sarı ile Yeşil, bankın yolun hangi yanında duracağı konusunda anlaşamıyor.
 planet.42.hardstart.2.lady: Bu tartışma için ikisi de 2. rütbeyi öğrendi. Bütün cevherleri gitti. Siz yine bakmayın, lütfen.
 planet.42.hardstart.3.ring: 2. rütbeyi biliyorlar ama cevherleri yok. Bu sefer bize daha çok toprak gerek.
-planet.42.visit.1.lady: Bahçemde bir yol var.|Onu düzelttik.
+planet.42.visit.1.lady: Bahçemde bir yol var.|Eğriydi, düzelttik.
 
 planet.43: Teras
 planet.43.card: Burada hiçliği seyrederdi.|Şimdi seni görüyor.
@@ -50,9 +50,9 @@ planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
 planet.43.win.2.ring: Neredeyse ne?
 planet.43.win.3.lady: Hiç. Gidin buradan.
 planet.43.again.1.lady: Yine siz. Bir süre buradan hiçbir şey görünmedi. Pek hoştu.
-planet.43.hardstart.1.lady: Güya akşamları burada oturulup sizden yana bakılıyormuş. Doğru değil.
+planet.43.hardstart.1.lady: Güya akşamları burada oturulup size doğru bakılıyormuş. Doğru değil.
 planet.43.hardstart.2.lady: Kanıt olarak Sarı da Yeşil de 2. rütbe birer birim gönderiyor. Akşama kalmadan gitmiş olursunuz.
-planet.43.hardstart.3.ring: İkisi de 2. rütbe bir birimle başlıyor. Bizimki yanımızda değil. Bu sefer de toprağın yarısı gerek.
+planet.43.hardstart.3.ring: İkisi de 2. rütbe bir birimle başlıyor. Biz onsuz başlıyoruz. Bu sefer toprağın yarısı gerek.
 planet.43.visit.1.lady: Sandalyeler size dönmüş.|Rüzgâr yapmıştır.
 
 planet.45: En güzel manzara

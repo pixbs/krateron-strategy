@@ -18,7 +18,7 @@ planet.38.win.2.ring: Lo ripeterà finché qualcuno non la ferma.
 planet.38.win.3.hood: Mi ha dato dell'erbaccia.
 planet.38.again.1.machine: Oggetto conosciuto in campo 12. È l'erbaccia. Togliere erbaccia.
 planet.38.hardstart.1.machine: Campo perso. Motivo: troppo poco campo. Nuovo ordine: piantare al doppio della velocità.
-planet.38.hardstart.2.ring: Adesso le sue guglie si diffondono al doppio della velocità. E da entrambe le parti si comincia con meno minerale.
+planet.38.hardstart.2.ring: Adesso le guglie si diffondono al doppio della velocità. E da entrambe le parti si comincia con meno minerale.
 planet.38.visit.1.machine: Erbaccia era qui. Andata via.|Riservare posto a erbaccia.
 
 planet.39: Officina
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Una luce resta accesa. Motivo: qualcuno potrebbe tornar
 planet.50.win.6.hood: Mi è entrato qualcosa nella visiera. Non guardarmi.
 planet.50.again.1.machine: Qualcuno alla porta. Qualcuno di conosciuto. Rapporto: luce rimasta accesa tutto il tempo.
 planet.50.hardstart.1.machine: Una luce resta accesa. Luce mangia energia. Pannelli danno energia. Ordine: proteggere pannelli.
-planet.50.hardstart.2.ring: Ha messo una torre accanto a due dei suoi pannelli. Lì un grado 1 non entra più.
+planet.50.hardstart.2.ring: Ha messo una torre accanto a due dei suoi pannelli. Lì i gradi 1 e 2 non entrano più.
 planet.50.hardstart.3.hood: Una torre, per una lucina sola. Mi è entrato di nuovo qualcosa nella visiera.
 planet.50.visit.1.machine: Luce accesa. Nessuno venuto.|Resta accesa. Stesso motivo.

@@ -18,7 +18,7 @@ planet.38.win.2.ring: Va a decir eso hasta que alguien la pare.
 planet.38.win.3.hood: Me llamó mala hierba.
 planet.38.again.1.machine: Objeto conocido en el campo 12. Es la mala hierba. Arrancar mala hierba.
 planet.38.hardstart.1.machine: Campo perdido. Motivo: poco campo. Nueva orden: plantar el doble de rápido.
-planet.38.hardstart.2.ring: Ahora las agujas de la máquina se extienden el doble de rápido. Y los dos lados empezamos con menos mineral.
+planet.38.hardstart.2.ring: Ahora las agujas se extienden el doble de rápido. Y los dos lados empezamos con menos mineral.
 planet.38.visit.1.machine: Hubo mala hierba. Ya no hay.|Guardar sitio a mala hierba.
 
 planet.39: El taller
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Una luz queda encendida. Motivo: alguien puede volver a
 planet.50.win.6.hood: Se me metió algo en la visera. No me mires.
 planet.50.again.1.machine: Alguien en la puerta. Visita conocida. Informe: la luz estuvo encendida todo el tiempo.
 planet.50.hardstart.1.machine: Una luz queda encendida. La luz come energía. Los paneles dan energía. Orden: proteger paneles.
-planet.50.hardstart.2.ring: Puso una torre junto a dos de sus paneles. Un rango 1 ya no entra ahí.
+planet.50.hardstart.2.ring: Puso una torre junto a dos de sus paneles. Los rangos 1 y 2 ya no entran ahí.
 planet.50.hardstart.3.hood: Una torre, por una lucecita. Se me volvió a meter algo en la visera.
 planet.50.visit.1.machine: Luz encendida. No vino nadie.|Dejar encendida. Mismo motivo.

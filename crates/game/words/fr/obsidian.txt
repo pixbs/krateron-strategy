@@ -64,7 +64,7 @@ planet.49.win.8.ring: Ce n’est pas à moi de décider. C’est toi qui nous m�
 planet.49.win.9.hood: Tu ne dis rien.
 planet.49.win.10.hood: Donc, ce n’est pas un non. Je vais chercher ma cape.
 planet.49.again.1.hood: De la visite ! La même que la dernière fois. Ça compte quand même. Attention à la porte, s’il te plaît.
-planet.49.hardstart.1.hood: Bonne nouvelle. Ma base est de nouveau volée. J’ai demandé à ma troupe, et elle a été ravie de m’aider.
+planet.49.hardstart.1.hood: Bonne nouvelle. Ma base a encore été volée. J’ai demandé à ma troupe, et elle a été ravie de m’aider.
 planet.49.hardstart.2.ring: Tu as demandé à ta troupe de voler ta base.
 planet.49.hardstart.3.hood: Une base volée, on vient la voir. Mais la troupe a pris ça au sérieux. Elle a appris le Rang 3.
 planet.49.visit.1.hood: Encore un jour sans voleur.|J’avais ouvert la porte. Rien.

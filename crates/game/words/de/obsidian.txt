@@ -16,7 +16,7 @@ planet.47.win.4.hood: Heute Morgen.
 planet.47.again.1.hood: Pst. Du schon wieder. Nicht winken. Wir kennen uns nicht.
 planet.47.hardstart.1.hood: Pst. Meine Truppe will noch einen Kampf. Seit dem ersten hat sie jeden Tag geübt.
 planet.47.hardstart.2.hood: Eine Einheit hat es auf Rang 2 geschafft. Ich bin so stolz. Ich meine: Vorsicht.
-planet.47.visit.1.hood: Die Truppe fragt, wer das war.|Ich sagte: mein Schützling.
+planet.47.visit.1.hood: Die Truppe fragt, wer das war.|Ich sage: mein Schützling.
 
 planet.34: Der Ausguck
 planet.34.card: Wer die Mitte hat, sieht jeden|Weg. Noch hat sie Blau.

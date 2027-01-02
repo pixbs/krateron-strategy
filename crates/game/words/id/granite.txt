@@ -13,10 +13,10 @@ planet.40.start.2.ring: Menara menjaga petaknya dan petak di sebelahnya. Cari ce
 planet.40.claim.1.commander: Luar biasa. Catat itu.
 planet.40.win.1.commander: Halaman satu sudah penuh. Bisa diulang, tapi lebih pelan?
 planet.40.win.2.ring: Tidak.
-planet.40.again.1.commander: Lagi? Luar biasa. Kali ini lebih pelan, ya. Dia sudah buka halaman baru.
+planet.40.again.1.commander: Lagi? Luar biasa. Kali ini lebih pelan, ya. Pencatatnya sudah buka halaman baru.
 planet.40.hardstart.1.commander: Anda kembali. Seperti dulu saja, ya. Si pencatat sudah berlatih. Sekarang dia menulis dua kali lebih cepat.
-planet.40.hardstart.2.ring: Bukan cuma menulis yang dilatih. Komandan main lebih tangguh dan bisa belajar Pangkat 2. Tapi bijihnya habis untuk buku catatan.
-planet.40.visit.1.commander: Tiap malam kami baca halaman|satu. Saya suka bagian celah.
+planet.40.hardstart.2.ring: Bukan cuma menulis yang dilatih. Komandan sekarang lebih tangguh dan bisa belajar Pangkat 2. Tapi bijihnya habis untuk buku catatan.
+planet.40.visit.1.commander: Tiap malam kami baca halaman|satu. Saya suka celahnya.
 
 planet.44: Pintu belakang
 planet.44.card: Jalan lebar dijaga tembok.|Jalan sempit tak ada penjaganya.
@@ -29,7 +29,7 @@ planet.44.win.2.ring: Sekarang Anda tahu tembok berikutnya harus di mana.
 planet.44.win.3.commander: Pekerjaan untuk seratus tahun lagi. Terima kasih.
 planet.44.again.1.commander: Pintu belakang lagi. Sudah saya tanyakan. Ternyata boleh. Sayang sekali.
 planet.44.hardstart.1.commander: Jangan pintu belakang lagi. Tembok barunya baru setinggi satu batu. Masih kurang sembilan puluh sembilan tahun.
-planet.44.hardstart.2.commander: Sementara itu, prajurit terbaik kami yang berdiri di pintu. Mereka punya Pangkat 2. Mohon jangan dorong-dorong.
+planet.44.hardstart.2.commander: Sementara itu, prajurit terbaik kami sendiri yang jadi tembok di pintu. Mereka punya Pangkat 2. Mohon jangan dorong-dorong.
 planet.44.hardstart.3.ring: Tembok yang bisa jalan, dengan Pangkat 2. Dan bijih di sini lebih sedikit untuk kedua pihak.
 planet.44.visit.1.commander: Tembok belakang sudah dimulai.|Satu batu. Tidak buru-buru.
 
@@ -46,7 +46,7 @@ planet.41.win.4.ring: Satu pertanyaan saja. Tanyakan pada yang merebut tembok An
 planet.41.win.5.commander: Tembok mana yang paling Anda suka?
 planet.41.win.6.hood: Dia diam saja. Memang selalu begitu.
 planet.41.win.7.commander: Sampai kehabisan kata-kata. Catat itu.
-planet.41.again.1.commander: Jantung benteng, sekali lagi. Tidurnya nyenyak? Saya tidak. Saya terlalu menanti hari ini.
+planet.41.again.1.commander: Jantung benteng, sekali lagi. Tidurnya nyenyak? Saya tidak. Saya tidak sabar menunggu hari ini.
 planet.41.hardstart.1.commander: Anda kembali. Masih ada delapan puluh sembilan halaman pertanyaan. Atau Anda lebih suka menyerang lagi?
 planet.41.hardstart.2.hood: Dia diam saja. Artinya serang.
 planet.41.hardstart.3.commander: Bagus sekali. Kami sudah menguasai Pangkat 2, jadi saya taruh sedikit bijih di pintu Anda. Saya ingin pertarungan yang adil.

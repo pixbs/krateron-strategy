@@ -36,7 +36,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 ### 15. The new neighbour, entrance
 | When | Who | Words |
 |---|---|---|
-| before | Ring, glad | A new galaxy. It looks empty, and this is a good place for our base. |
+| before | Ring, glad | A new solar system. It looks empty, and this is a good place for our base. |
 | before | Lady, surprised | Excuse me. What is that? |
 | before | Ring, calm | Our base. We have just arrived. |
 | before | Lady, worried | It is black. It has corners. And it stands in my view. |

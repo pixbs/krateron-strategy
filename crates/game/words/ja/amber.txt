@@ -13,8 +13,8 @@ planet.51.claim.1.officer: 線の内側でお待ちください。線の！内�
 planet.51.win.1.officer: 勝手にお入りになっては困ります。
 planet.51.win.2.ring: もう入りました。
 planet.51.win.3.officer: では、窓口へどうぞ。どの窓口でも結構です。
-planet.51.again.1.officer: 再びようこそ。許可証をどうぞ。「もう入りました」は許可証になりません。
-planet.51.hardstart.1.officer: 再びようこそ。ご到着以来、線に規則ができました。警備も2名増えました。
+planet.51.again.1.officer: 本日も許可証をご提示ください。「もう入りました」は許可証になりません。
+planet.51.hardstart.1.officer: またお越しですね。ご到着以来、線に規則ができ、警備も2名増えました。
 planet.51.hardstart.2.ring: どんな規則です？
 planet.51.hardstart.3.officer: 線の内側でお待ちください。以前からの規則です。このたび書面になりました。
 planet.51.visit.1.officer: お客様のご到着を記録しました。|分類：お待ちにならなかった方。
@@ -30,7 +30,7 @@ planet.36.win.2.hood: ペン、もらってきちゃった。
 planet.36.win.3.ring: 返してこい。
 planet.36.win.4.hood: 2本とも？
 planet.36.again.1.ticket: 1番窓口です。ハンコはご訪問1回限り有効です。今回は2回目です。
-planet.36.hardstart.1.ticket: 1番窓口です。前回からペンが2本ありません。今は係員が机ごとに2名です。
+planet.36.hardstart.1.ticket: 1番窓口です。前回以来ペンが2本足りません。今は係員が机ごとに2名です。
 planet.36.hardstart.2.ticket: 1名はハンコを押し、1名はペンを見張ります。
 planet.36.hardstart.3.hood: だって、すごくいいペンだったんだよ。
 planet.36.visit.1.ticket: 1番窓口、ペン2本不足。|届け出用紙は、ペンでご記入を。
@@ -44,11 +44,11 @@ planet.37.start.4.ring: 基地がふたつなら鉱石も倍だ。土地はつ�
 planet.37.win.1.ticket: 窓口ごとお取りになるとは。そのための用紙はございません。
 planet.37.win.2.hood: じゃあ、作れば？
 planet.37.win.3.ticket: 新しい用紙……。この日を、何年も待っておりました。
-planet.37.again.1.ticket: 2番窓口です。またお客様ですね。今度こそ、1番窓口からのご案内ですか？
+planet.37.again.1.ticket: 2番窓口です。またお越しですね。今度こそ、1番窓口からのご案内ですか？
 planet.37.hardstart.1.ticket: 2番窓口です。窓口をお取りの際は新しい用紙が必要です。当窓口で配布中。
 planet.37.hardstart.2.hood: つまり、窓口を取る用紙をもらうために、窓口を取るんだね。
 planet.37.hardstart.3.ticket: そのとおりです。用紙を作った者は皆昇進し、ランク2を習得しました。
-planet.37.visit.1.ticket: 新しい用紙「窓口を取られた」。|使用1件。ありがとうございます。
+planet.37.visit.1.ticket: 新しい用紙「窓口取得届」。|使用1件。ありがとうございます。
 
 planet.35: 最後のゲート
 planet.35.card: 次の星々へのゲート。|ランク3がひとつ、立ちふさがる。
@@ -65,5 +65,5 @@ planet.35.win.5.officer: 正しい用紙は、1番窓口でお渡ししており
 planet.35.win.6.ring: ゲートは開いている。先頭を頼む。次の用紙が出てくる前に。
 planet.35.again.1.officer: またゲートですね。お客様は9215番です。呼ばれるまでお待ちください。
 planet.35.hardstart.1.officer: ゲートを閉める用紙はございません。代わりにランク3が2名。ほぼ閉鎖です。
-planet.35.hardstart.2.ring: ランク3はふたつ。鉱石も増えた。それぞれ毎ターン、電力2と鉱石1を食う。
+planet.35.hardstart.2.ring: ランク3は2体。1体で毎ターン電力2と鉱石1を食う。相手の鉱石も増えた。
 planet.35.visit.1.officer: ゲートは開いたままです。|閉める用紙がございません。

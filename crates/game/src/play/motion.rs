@@ -16,11 +16,12 @@ use planet::build::moving::{LEAVES, Move};
 use planet::build::run::{Goes, Times};
 use planet::build::world::{Pose, Unit};
 use rules::{
-    Command, Cover, Event, HARVEST, Purchase, Rank, STEPS, Side, Skill, State, Store, TileId, apply,
-    neighbours, realm,
+    Command, Cover, Event, HARVEST, Purchase, Rank, SALVAGE, Side, Skill, State, Store, TileId, apply,
+    neighbours, realm, steps,
 };
 
 use super::stage::{Room, Stage};
+use crate::match_::colour;
 use crate::place::Still;
 use crate::scenes::Scene;
 
@@ -109,7 +110,7 @@ impl Motion {
                 | Event::Made { at, .. }
                 | Event::Spread { to: at, .. } => (vec![*at], 6),
                 Event::Idle { .. } | Event::Income { .. } => (Vec::new(), 6),
-                Event::Turn { .. } | Event::Won { .. } => continue,
+                Event::Turn { .. } | Event::Won { .. } | Event::Midway { .. } => continue,
             };
             let struck = strikes(slice::from_ref(event));
             let clears = matches!(event, Event::Cleared { at, .. } if target == Some(*at));
@@ -147,16 +148,30 @@ impl Motion {
     }
 
     fn harvest(&mut self, side: Side, events: &[Event], from: u32, to: u32) {
-        if !self.after.learnt[side as usize].contains(&Skill::Harvest) {
-            return;
-        }
-        let spires =
-            |e: &Event| if let Event::Cleared { at, cover: Cover::Spires } = e { Some(*at) } else { None };
-        for at in events.iter().filter_map(spires) {
-            if let Some(base) = realm(&self.after, at).and_then(|realm| realm.base) {
-                self.acts.push(Act { what: What::Harvest { at, base, ore: HARVEST }, from, to });
+        let knows = |skill| self.after.learnt[side as usize].contains(&skill);
+        let (spires, built) = (knows(Skill::Harvest), knows(Skill::Salvage));
+        for event in events {
+            let Event::Cleared { at, cover } = *event else { continue };
+            let ore = match cover {
+                Cover::Spires if spires => HARVEST,
+                Cover::Panels | Cover::Drill | Cover::Tower | Cover::High if built => SALVAGE,
+                _ => continue,
+            };
+            // What falls with the land of a rival brings nothing.
+            let realm = realm(&self.after, at).filter(|realm| realm.side == side);
+            if let Some(base) = realm.and_then(|realm| realm.base) {
+                self.acts.push(Act { what: What::Harvest { at, base, ore }, from, to });
             }
         }
+    }
+
+    /// So many pictures later, and with so many after it in which nothing moves.
+    pub fn later(mut self, lead: u32, rest: u32) -> Self {
+        for act in &mut self.acts {
+            (act.from, act.to) = (act.from + lead, act.to + lead);
+        }
+        self.long += lead + rest;
+        self
     }
 
     /// Where ore hops over a tile at this moment, and how high.
@@ -337,7 +352,12 @@ impl Motion {
             Event::BaseMoved { from, to, side } => {
                 // The light is there after half of the time, then the base rises.
                 if i < 3 {
-                    moves.push(Move::Fly { from, to, side: side as u8 + 1, share: 1.3 * part(3) - 0.1 });
+                    moves.push(Move::Fly {
+                        from,
+                        to,
+                        side: colour(&self.before, side) + 1,
+                        share: 1.3 * part(3) - 0.1,
+                    });
                 } else {
                     finish(state, event);
                     moves.push(Move::Rise { at: to, share: f64::from(i - 2) / 4. });
@@ -372,7 +392,7 @@ impl Motion {
                 state.tiles[at].unit = None;
                 moves.push(stand(at, rank, Pose::Growing(i as u8)));
             }
-            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } | Event::Midway { .. } => {}
         }
     }
 }
@@ -391,7 +411,7 @@ fn grown(cover: Cover, share: f64) -> f64 {
 }
 
 /// What an event leaves on the tiles.
-fn finish(state: &mut State, event: &Event) {
+pub(super) fn finish(state: &mut State, event: &Event) {
     let tiles = &mut state.tiles;
     match *event {
         Event::Taken { at, .. } | Event::Dark { at, .. } => tiles[at].unit = None,
@@ -412,23 +432,56 @@ fn finish(state: &mut State, event: &Event) {
             Purchase::Drill => tiles[at].cover = Cover::Drill,
             Purchase::Tower => tiles[at].cover = Cover::Tower,
             Purchase::High => tiles[at].cover = Cover::High,
-            _ => tiles[at].unit = Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false }),
+            _ => {
+                tiles[at].unit =
+                    Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false, ember: false })
+            }
         },
         Event::Ranked { at, rank, .. } => {
             tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });
         }
         Event::Spread { to, .. } => tiles[to].cover = Cover::Spires,
-        Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+        Event::Idle { .. }
+        | Event::Income { .. }
+        | Event::Turn { .. }
+        | Event::Won { .. }
+        | Event::Midway { .. } => {}
     }
 }
 
-/// The shortest way over land of a side; the last tile may be anybody's, and lie behind one tile of water.
+/// The shortest way over land of a side; the last tile may be anybody's, and lie behind one tile of water. Through a gate
+/// it is as long as the land is.
 pub(super) fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<TileId> {
+    // so many through its own land, and one out of it
+    let (mut last, shores) = walked(state, from, to, side, steps(state, side) as usize + 1);
+    if !last.contains_key(&to) {
+        let water = |at: &TileId| !state.tiles[*at].land && neighbours(state.n, *at).contains(&to);
+        let shore = shores.into_iter().find(|at| neighbours(state.n, *at).iter().any(water));
+        last.extend(shore.map(|shore| (to, shore)));
+    }
+    if !last.contains_key(&to) {
+        last = walked(state, from, to, side, state.tiles.len()).0;
+    }
+    let mut way = vec![to];
+    while let Some(at) = last.get(&way[way.len() - 1]).filter(|at| **at != way[way.len() - 1]) {
+        way.push(*at);
+    }
+    way.reverse();
+    way
+}
+
+/// For each tile up to so many steps away the one before it, and where the last step may begin.
+fn walked(
+    state: &State,
+    from: TileId,
+    to: TileId,
+    side: Side,
+    steps: usize,
+) -> (HashMap<TileId, TileId>, Vec<TileId>) {
     let mut last = HashMap::from([(from, from)]);
     let mut edge = vec![from];
     let mut shores = vec![from];
-    // so many through its own land, and one out of it
-    for _ in 0..=STEPS {
+    for _ in 0..steps {
         for at in std::mem::take(&mut edge) {
             for near in neighbours(state.n, at) {
                 if !last.contains_key(near) && (*near == to || state.tiles[*near].side == Some(side)) {
@@ -442,17 +495,7 @@ pub(super) fn way(state: &State, from: TileId, to: TileId, side: Side) -> Vec<Ti
         }
         shores.extend(&edge);
     }
-    if !last.contains_key(&to) {
-        let water = |at: &TileId| !state.tiles[*at].land && neighbours(state.n, *at).contains(&to);
-        let shore = shores.into_iter().find(|at| neighbours(state.n, *at).iter().any(water));
-        last.extend(shore.map(|shore| (to, shore)));
-    }
-    let mut way = vec![to];
-    while let Some(at) = last.get(&way[way.len() - 1]).filter(|at| **at != way[way.len() - 1]) {
-        way.push(*at);
-    }
-    way.reverse();
-    way
+    (last, shores)
 }
 
 pub(crate) const SCENES: &[Scene] = &[("events", || Box::new(Still(events)))];

@@ -14,10 +14,10 @@ planet.51.win.1.officer: Tu nie można tak po prostu wejść.
 planet.51.win.2.ring: Właśnie weszliśmy.
 planet.51.win.3.officer: To proszę podejść do okienka. Obojętnie którego.
 planet.51.again.1.officer: Witamy ponownie na stacji. Poproszę przepustkę. „Właśnie weszliśmy” to nie przepustka.
-planet.51.hardstart.1.officer: Witamy ponownie. Od Państwa przybycia linia ma swój przepis. I dwóch strażników więcej.
+planet.51.hardstart.1.officer: Witamy ponownie. Od Państwa wizyty jest na tę linię przepis. I dwóch strażników więcej.
 planet.51.hardstart.2.ring: Jaki to przepis?
 planet.51.hardstart.3.officer: Proszę czekać za linią. Ten przepis był zawsze. Teraz jest na piśmie.
-planet.51.visit.1.officer: Państwa wizytę mamy w aktach.|Dział: nie czekali za linią.
+planet.51.visit.1.officer: Państwa wizytę mamy w aktach.|Teczka: nie czekali za linią.
 
 planet.36: Okienko 1
 planet.36.card: Pieczątka z okienka 1.|Jeden urzędnik, dwa biurka.
@@ -65,5 +65,5 @@ planet.35.win.5.officer: Właściwy wydaje okienko 1.
 planet.35.win.6.ring: Brama otwarta. Prowadź nas, zanim znajdzie się następny formularz.
 planet.35.again.1.officer: Znowu ostatnia brama. Teraz mają Państwo numer 9215. Proszę czekać na swoją kolej.
 planet.35.hardstart.1.officer: Na zamknięcie bramy nie ma formularza. Stoi więc w niej dwóch urzędników rangi 3. Jest prawie zamknięta.
-planet.35.hardstart.2.ring: Dwa oddziały rangi 3 i więcej rudy na ich wyżywienie. Każdy nadal je 2 energii i 1 rudę na turę.
+planet.35.hardstart.2.ring: Dwa oddziały rangi 3, a on ma więcej rudy na ich wyżywienie. Każdy nadal je 2 energii i 1 rudę na turę.
 planet.35.visit.1.officer: Brama otwarta. Na zamknięcie|nie ma formularza.

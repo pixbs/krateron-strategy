@@ -1,5 +1,5 @@
 # Home. You fight the other half of your people.
-# A galaxy is named after a kind of rock, in each language by the everyday name of that rock.
+# A solar system is named after a kind of rock, in each language by the everyday name of that rock.
 galaxy.tuff: Tuff
 
 planet.31: First steps

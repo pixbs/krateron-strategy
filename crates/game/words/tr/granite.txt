@@ -29,7 +29,7 @@ planet.44.win.2.ring: Sıradakini nereye öreceğinizi artık biliyorsunuz.
 planet.44.win.3.commander: Yüz yıllık iş daha çıktı. Teşekkür ederim.
 planet.44.again.1.commander: Yine arka kapı. Bu arada sordum. İzin varmış. Ne yazık.
 planet.44.hardstart.1.commander: Yine mi arka kapı? Oradaki yeni duvar bir taş boyunda. Bize doksan dokuz yıl daha lazım.
-planet.44.hardstart.2.commander: O zamana dek kapıda en iyi askerlerimiz duruyor. 2. rütbeyi biliyorlar. Lütfen itmeyin.
+planet.44.hardstart.2.commander: O zamana dek kapıda duvar yerine en iyi askerlerimiz duruyor. 2. rütbeyi biliyorlar. Lütfen itmeyin.
 planet.44.hardstart.3.ring: Yürüyen bir duvar, üstelik 2. rütbeyi biliyor. Burada iki tarafa da daha az cevher var.
 planet.44.visit.1.commander: Arkadaki duvara başladık.|Bir taş. Acelemiz yok.
 

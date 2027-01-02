@@ -30,7 +30,7 @@ planet.34.again.1.hood: Teraz to już naprawdę nie twój pierwszy raz. Wiem, bo
 planet.34.hardstart.1.hood: Złodzieje wrócili na czatownię. I wiedzą, jak udało ci się ją zdobyć.
 planet.34.hardstart.2.hood: Może parę razy o tym opowiadałem. Głośno. To dobra historia.
 planet.34.hardstart.3.ring: Tym razem w środku stoi oddział rangi 2. Twój oddział rangi 2 go nie ruszy. Zajmij ziemię, która go żywi.
-planet.34.visit.1.hood: Nikt mnie tu nie widzi.|Machałem im, żeby sprawdzić.
+planet.34.visit.1.hood: Nikt mnie tu nie widzi.|Machałem, żeby sprawdzić.
 
 planet.48: Cicha planeta
 planet.48.card: Tu liczy się energia: 13 na turę,|zanim niebiescy wezmą ziemię.

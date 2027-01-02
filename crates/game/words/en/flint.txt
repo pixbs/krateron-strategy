@@ -5,7 +5,7 @@ galaxy.flint.loss.1.lady: Ah. The view.
 
 planet.52: The new neighbour
 planet.52.card: She was here first.|You like it here too.
-planet.52.start.1.ring: A new galaxy. It looks empty, and this is a good place for our base.
+planet.52.start.1.ring: A new solar system. It looks empty, and this is a good place for our base.
 planet.52.start.2.lady: Excuse me. What is that?
 planet.52.start.3.ring: Our base. We have just arrived.
 # "It": the player's base, black basalt.

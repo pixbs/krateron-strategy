@@ -12,7 +12,7 @@ planet.40.start.2.ring: 哨塔守着本格和相邻的格子。找找缺口。
 planet.40.claim.1.commander: 精彩。记下来。
 planet.40.win.1.commander: 第一页记满了。能再来一遍吗？慢一点。
 planet.40.win.2.ring: 不能。
-planet.40.again.1.commander: 还来？太好了。这次请慢一点。他翻到新的一页了。
+planet.40.again.1.commander: 还来？太好了。这次请慢一点。已经翻到新的一页了。
 planet.40.hardstart.1.commander: 您回来了。请照上次那样来。做笔记的那位练过了，现在记得快一倍。
 planet.40.hardstart.2.ring: 练的不光是写字。指挥官更聪明了，还能学“2级小队”。矿石都买了本子。
 planet.40.visit.1.commander: 我们每晚都读第一页。|我最爱缺口那一段。
@@ -27,7 +27,7 @@ planet.44.win.1.commander: 一百年的城墙。全修在了正面。
 planet.44.win.2.ring: 现在您知道下一道该修在哪儿了。
 planet.44.win.3.commander: 又有一百年的活儿了。谢谢您。
 planet.44.again.1.commander: 又是后门。后来我去问过了。还真能这样。可惜啊。
-planet.44.hardstart.1.commander: 别又走后门啊。那边的新墙才一块石头高。还要再修九十九年。
+planet.44.hardstart.1.commander: 请您别再走后门了。那边的新墙才一块石头高。还要再修九十九年。
 planet.44.hardstart.2.commander: 墙修好之前，由我们最好的小队亲自站在门口。都是2级。请您别推。
 planet.44.hardstart.3.ring: 一堵会走路的墙，还是2级。而且这次，双方的矿石都少了。
 planet.44.visit.1.commander: 后面的墙动工了。|一块石头。不着急。

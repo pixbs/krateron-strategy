@@ -26,7 +26,7 @@ planet.34.start.3.ring: Semua jalan bertemu di tengah. Unit pangkat 2 mengusir m
 planet.34.claim.1.hood: Wah, kamu sudah sering begini, ya.
 planet.34.win.1.ring: Kerja bagus. Dari sisi ini jalan ke markasnya sudah terbuka.
 planet.34.win.2.hood: Ingatkan aku: jangan pernah mencuri darimu.
-planet.34.again.1.hood: Nah, sekarang kamu memang sudah pernah begini. Aku tahu. Aku menonton.
+planet.34.again.1.hood: Nah, sekarang kamu memang sudah sering begini. Aku tahu. Aku menonton.
 planet.34.hardstart.1.hood: Para maling kembali ke pos pantau. Dan mereka tahu caramu merebutnya.
 planet.34.hardstart.2.hood: Mungkin ceritanya sudah kuulang beberapa kali. Keras-keras. Habis, ceritanya bagus.
 planet.34.hardstart.3.ring: Kali ini ada unit pangkat 2 di tengah. Pangkat 2 tak bisa merebut pangkat 2. Rebut lahan yang memberinya makan.

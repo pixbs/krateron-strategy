@@ -18,7 +18,7 @@ planet.38.win.2.ring: Das sagt sie so lange, bis jemand sie abschaltet.
 planet.38.win.3.hood: Sie hat mich Unkraut genannt.
 planet.38.again.1.machine: Bekanntes Ding auf Acker 12. Es ist das Unkraut. Unkraut entfernen.
 planet.38.hardstart.1.machine: Acker verloren. Grund: zu wenig Acker. Neuer Befehl: doppelt so schnell säen.
-planet.38.hardstart.2.ring: Ihre Felsnadeln breiten sich jetzt doppelt so schnell aus. Und beide Seiten beginnen mit weniger Erz.
+planet.38.hardstart.2.ring: Die Felsnadeln breiten sich jetzt doppelt so schnell aus. Und beide Seiten beginnen mit weniger Erz.
 planet.38.visit.1.machine: Unkraut war hier. Ist weg.|Platz für Unkraut freihalten.
 
 planet.39: Die Werkstatt
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Ein Licht bleibt an. Grund: Es könnte jemand heimkomme
 planet.50.win.6.hood: Mir ist etwas ins Visier geflogen. Sieh nicht her.
 planet.50.again.1.machine: Jemand ist an der Tür. Jemand ist bekannt. Meldung: Das Licht war die ganze Zeit an.
 planet.50.hardstart.1.machine: Ein Licht bleibt an. Licht frisst Energie. Solarzellen geben Energie. Befehl: Solarzellen bewachen.
-planet.50.hardstart.2.ring: Sie hat einen Turm neben zwei ihrer Solarzellen gestellt. Da kommt Rang 1 nicht mehr hin.
+planet.50.hardstart.2.ring: Sie hat einen Turm neben zwei ihrer Solarzellen gestellt. Da kommen Rang 1 und 2 nicht mehr hin.
 planet.50.hardstart.3.hood: Ein Turm, für ein einziges kleines Licht. Mir ist schon wieder etwas ins Visier geflogen.
 planet.50.visit.1.machine: Ein Licht ist an. Niemand kam.|Bleibt an. Grund: derselbe.

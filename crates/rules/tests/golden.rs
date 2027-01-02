@@ -75,6 +75,7 @@ fn tile(code: &str) -> Tile {
         side: side(unit.chars().nth(1).unwrap()),
         born: unit[2..].parse().unwrap(),
         acted,
+        ember: false,
     });
     tile
 }
@@ -126,12 +127,15 @@ fn patch(state: &mut State, value: &Value) {
 fn first(game: &Value) -> State {
     let settings = &game["settings"];
     let mut state = State {
+        midway: Default::default(),
+        happened: Vec::new(),
         n: number(&game["n"]) as usize,
         tiles: Vec::new(),
         stores: BTreeMap::new(),
         turn: 0,
         side: Side::Red,
         sides: text(&settings["sides"]).chars().map(side).collect(),
+        people: vec![Side::Red],
         allow: vec![Purchase::Unit, Purchase::Rank2, Purchase::Rank3, Purchase::Panels, Purchase::Drill],
         skills: Vec::new(),
         own_skills: Default::default(),
@@ -150,6 +154,7 @@ fn first(game: &Value) -> State {
         shut: false,
         winner: None,
         random: Random(0),
+        fog: None,
     };
     patch(&mut state, &game["start"]);
     state
@@ -178,7 +183,9 @@ fn old(command: &Command) -> String {
         Command::Panels(at) => format!("f {at}"),
         Command::Drill(at) => format!("t {at}"),
         Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
-        Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
+        Command::Learn(..) | Command::Again(_) | Command::Barter(_) => {
+            unreachable!("the old game has no skills")
+        }
         Command::End => "e".into(),
     }
 }
@@ -224,7 +231,9 @@ fn stars(state: &State) -> Value {
             }
             Command::Beyond { base, .. } => bases.push(base),
             Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
-            Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
+            Command::Learn(..) | Command::Again(_) | Command::Barter(_) => {
+                unreachable!("the old game has no skills")
+            }
             Command::End => {}
         }
     }

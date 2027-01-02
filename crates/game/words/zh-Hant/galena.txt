@@ -17,7 +17,7 @@ planet.38.win.2.ring: 它會一直這樣說，直到有人叫它停。
 planet.38.win.3.hood: 它說我是雜草。
 planet.38.again.1.machine: 12號田偵測到已知物體。判定：同一株雜草。清除雜草。
 planet.38.hardstart.1.machine: 田地遺失。原因：田地不足。新指令：播種速度加倍。
-planet.38.hardstart.2.ring: 它的石林現在蔓延得快一倍。而且雙方一開始的礦石都比上次少。
+planet.38.hardstart.2.ring: 石林現在蔓延得快一倍。而且雙方一開始的礦石都比上次少。
 planet.38.visit.1.machine: 雜草來過。雜草已離開。|雜草位置已保留。
 
 planet.39: 維修廠
@@ -52,6 +52,6 @@ planet.50.win.5.machine: 保留一盞燈。原因：可能有人回家。
 planet.50.win.6.hood: 我的面罩進沙子了。不要看我。
 planet.50.again.1.machine: 門口有人。身分已知。回報：燈一直亮著。
 planet.50.hardstart.1.machine: 保留一盞燈。燈吃能量。光能板產出能量。指令：守住光能板。
-planet.50.hardstart.2.ring: 它在兩片光能板旁邊蓋了一座哨塔。1級小隊現在進不去了。
+planet.50.hardstart.2.ring: 它在兩片光能板旁邊蓋了一座哨塔。1級和2級小隊現在都進不去了。
 planet.50.hardstart.3.hood: 為了一盞小小的燈，蓋了一座哨塔。我的面罩又進沙子了。
-planet.50.visit.1.machine: 一盞燈亮著。無人回家。|燈繼續保留。原因：同上。
+planet.50.visit.1.machine: 一盞燈亮著。無人回家。|燈繼續保留。原因：不變。

@@ -142,7 +142,7 @@ impl Shelf {
 
 /// Basalt, then all races in the order of the list.
 fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
-    let basalt = [Skin::Units(Dress::Basalt), Skin::Buildings(Race::Basalt), Skin::Planet(Home::Ice)];
+    let basalt = [Skin::Units(Dress::Basalt), Skin::Buildings(Race::Basalt), Skin::Planet(Home::ICE)];
     let things = basalt.map(|skin| Thing { skin, ware: None }).into();
     let mut all = vec![Shelf { galaxy: &galaxies()[0].id, things }];
     let mut races: Vec<&str> = Vec::new();
@@ -364,7 +364,7 @@ impl Scenery {
         [width, height]: [i32; 2],
         time: Option<f64>,
     ) -> Picture {
-        let view = View { lon: self.at[0] + east, lat: self.at[1] + north, zoom };
+        let view = View { lon: self.at[0] + east, lat: self.at[1] + north, zoom, roll: 0. };
         let frame =
             Space { width: width as usize, height: height as usize, above: 0., below: 0., point: 1.5 };
         self.globe.paint(view, frame, time.unwrap_or(0.) as f32, time.is_some(), time.is_none())
@@ -403,7 +403,7 @@ impl Scenery {
 
 /// The base of a race as it looks out of its hexagon.
 fn house(race: Race) -> Picture {
-    let mut scenery = Scenery::new(race.into(), Home::Ice, true);
+    let mut scenery = Scenery::new(race.into(), Home::ICE, true);
     let whole = scenery.paint([0., -16., 0.12], [260; 2], None);
     let [x, y] = scenery.globe.at(scenery.base, 0.).unwrap_or([130; 2]);
     let [width, height] = HOUSE;

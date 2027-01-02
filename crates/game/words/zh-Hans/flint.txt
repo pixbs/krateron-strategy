@@ -3,7 +3,7 @@ galaxy.flint.loss.1.lady: 啊，风景又回来了。
 
 planet.52: 新邻居
 planet.52.card: 她先来的。|你也喜欢这里。
-planet.52.start.1.ring: 新的星系。看上去没有人，正好给基地安家。
+planet.52.start.1.ring: 新的恒星系。看上去没有人，正好给基地安家。
 planet.52.start.2.lady: 打扰一下。那是什么？
 planet.52.start.3.ring: 我们的基地。我们刚到。
 planet.52.start.4.lady bought=1: 这是您买来的。看得出来。还挡住了我的风景。
@@ -50,8 +50,8 @@ planet.43.win.2.ring: 几乎什么？
 planet.43.win.3.lady: 没什么。您请回吧。
 planet.43.again.1.lady: 又是您。前阵子从这里望出去，什么都没有。多好啊。
 planet.43.hardstart.1.lady: 有人说，我每到傍晚就坐在这里，朝您那边看。没有的事。
-planet.43.hardstart.2.lady: 为了证明，黄方和绿方各派一支2级小队。到了傍晚，您就搬走了。
-planet.43.hardstart.3.ring: 他们开局各有一支2级小队，我们的那支不在。这次要占住一半土地。
+planet.43.hardstart.2.lady: 为证清白，黄方和绿方各派一支2级小队。到了傍晚，您就搬走了。
+planet.43.hardstart.3.ring: 他们开局各有一支2级小队，我们一支也没有。这次要占住一半土地。
 planet.43.visit.1.lady: 椅子现在朝着您那边。|是风吹的。
 
 planet.45: 最美的风景

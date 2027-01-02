@@ -52,4 +52,4 @@ planet.33.again.1.ring: 你一来，他们的首领抬头一看，数到哪儿�
 planet.33.hardstart.1.ring: 他们的首领不数石林了。他说，一转身，它们就偷偷长。
 planet.33.hardstart.2.ring: 他想干回老本行，当首领。他学会了“2级小队”，手下已经有一支了。
 planet.33.hardstart.3.ring: 这次占够了地，还得守住3回合。
-planet.33.visit.1.ring: 他们的首领在数石林。|他数得没有它们长得快。
+planet.33.visit.1.ring: 他们的首领在数石林。|它们长得比他数得还快。

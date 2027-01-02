@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. La vista.
 
 planet.52: Vecinos nuevos
 planet.52.card: Ella estaba aquí primero.|Pero a ti también te gusta.
-planet.52.start.1.ring: Una galaxia nueva. Parece vacía, y este es un buen lugar para nuestra base.
+planet.52.start.1.ring: Un nuevo sistema solar. Parece vacío, y este es un buen lugar para nuestra base.
 planet.52.start.2.lady: Disculpen. ¿Qué es eso?
 planet.52.start.3.ring: Nuestra base. Acabamos de llegar.
 planet.52.start.4.lady: Es negra. Tiene esquinas. Y me tapa la vista.
@@ -52,7 +52,7 @@ planet.43.win.3.lady: Nada. Váyanse.
 planet.43.again.1.lady: Otra vez ustedes. Por un tiempo no se vio absolutamente nada. Fue precioso.
 planet.43.hardstart.1.lady: Alguien dice que una se sienta aquí por la tarde a mirar hacia ustedes. No es cierto.
 planet.43.hardstart.2.lady: Para demostrarlo, los amarillos y los verdes envían un rango 2 cada uno. Por la tarde ustedes ya no estarán.
-planet.43.hardstart.3.ring: Cada rival empieza con un rango 2. El nuestro no vino. Y esta vez nos hace falta la mitad del terreno.
+planet.43.hardstart.3.ring: Cada rival empieza con un rango 2. Nosotros, sin ninguno. Y esta vez nos hace falta la mitad del terreno.
 planet.43.visit.1.lady: Ahora las sillas los miran.|Fue cosa del viento.
 
 planet.45: La mejor vista
@@ -72,7 +72,7 @@ planet.45.win.6.hood: ¿Y yo dónde me pongo?
 planet.45.win.7.lady: Detrás de la columna.
 planet.45.win.7.lady bought=1: Detrás de la base.
 planet.45.again.1.lady: Ya están aquí. Un poco más a la izquierda, por favor. La otra vez estaban justo ahí.
-planet.45.hardstart.1.lady: Una enseñó la vista a unos invitados. Los azules. Opinan que ustedes están demasiado a la izquierda.
+planet.45.hardstart.1.lady: Enseñé la vista a unos invitados. Los azules. Opinan que ustedes están demasiado a la izquierda.
 planet.45.hardstart.2.lady: Los amarillos y los verdes opinan otra cosa, y cada cual la suya. Ahora los tres los mueven a ustedes. Qué desorden.
 planet.45.hardstart.3.ring: Hay un tercer rival en el centro. Esta vez nos hace falta más terreno, y hay que mantenerlo 3 turnos.
-planet.45.visit.1.lady: Una los muestra a las visitas.|No se muevan, por favor.
+planet.45.visit.1.lady: Los enseño a mis visitas.|No se muevan, por favor.

@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. La vista.
 
 planet.52: Nuovi vicini
 planet.52.card: La Signora era qui da prima.|Ma qui piace anche a te.
-planet.52.start.1.ring: Una galassia nuova. Sembra vuota, e questo è un buon posto per la nostra base.
+planet.52.start.1.ring: Un nuovo sistema solare. Sembra vuoto, e questo è un buon posto per la nostra base.
 planet.52.start.2.lady: Chiedo scusa. Quello che cos'è?
 planet.52.start.3.ring: La nostra base. Siamo appena arrivati.
 planet.52.start.4.lady: È nera. Ha gli spigoli. E mi rovina la vista.
@@ -15,10 +15,10 @@ planet.52.win.1.lady: È ancora lì.
 planet.52.win.2.hood: È perfino cresciuta.
 planet.52.win.3.lady: Riceverete nostre notizie. In bella calligrafia.
 planet.52.again.1.lady: Chiedo scusa. Ancora quello. Si era appena smesso di vederlo.
-planet.52.hardstart.1.lady: Vi abbiamo scritto. A mano. Nessuna risposta. Nemmeno una parola.
-planet.52.hardstart.2.ring: È normale, Signora. Da lì non è mai arrivata una parola nemmeno a noi.
+planet.52.hardstart.1.lady: Vi abbiamo scritto. In bella calligrafia. Nessuna risposta. Nemmeno una parola.
+planet.52.hardstart.2.ring: È normale, Signora. Nemmeno noi abbiamo mai avuto una parola in risposta.
 planet.52.hardstart.3.lady: Allora parleremo più chiaro. Abbiamo imparato apposta il Grado 2.
-planet.52.visit.1.lady: Siete ancora lì. Noi guardiamo|altrove. È faticoso.
+planet.52.visit.1.lady: Siete ancora lì.|Guardare altrove è faticoso.
 
 planet.42: Giardino
 planet.42.card: Le tue colonne le fanno ombra.|Lei arriva da due lati.
@@ -34,8 +34,8 @@ planet.42.win.2.hood: Io sono rimasto sul sentiero.
 planet.42.win.3.lady: Non c'è nessun sentiero.
 planet.42.win.4.hood: Adesso sì.
 planet.42.again.1.lady: Siete di nuovo nel mio giardino. Sono le quattro. Naturalmente sono le quattro.
-planet.42.hardstart.1.lady: Da quando c'è il vostro sentiero, i Gialli e i Verdi non si accordano su che lato mettere la panchina.
-planet.42.hardstart.2.lady: Per questa lite hanno imparato tutti il Grado 2. Ci hanno speso tutto il minerale. Di nuovo, non guardate, per cortesia.
+planet.42.hardstart.1.lady: Da quando c'è il vostro sentiero, i Gialli e i Verdi non si accordano sul lato in cui mettere la panchina.
+planet.42.hardstart.2.lady: Per questa lite hanno imparato tutti il Grado 2. Ci hanno speso tutto il minerale. Anche stavolta non guardate, per cortesia.
 planet.42.hardstart.3.ring: Hanno il Grado 2 e niente minerale. E a noi stavolta serve più terra.
 planet.42.visit.1.lady: C'è un sentiero nel giardino.|L'abbiamo raddrizzato.
 
@@ -49,11 +49,11 @@ planet.43.win.1.lady: Alla luce della sera, le vostre colonne sono quasi...
 planet.43.win.1.lady bought=1: Alla luce della sera, la vostra base è quasi...
 planet.43.win.2.ring: Quasi cosa?
 planet.43.win.3.lady: Niente. Andate via.
-planet.43.again.1.lady: Ah, voi. Per un po' da qui non si è visto più nulla. Era delizioso.
+planet.43.again.1.lady: Ah, voi. Per un po' da qui non si è visto più nulla. Era perfetto.
 planet.43.hardstart.1.lady: Qualcuno dice che la sera ci si siede qui e si guarda dalla vostra parte. Non è vero.
 planet.43.hardstart.2.lady: Per dimostrarlo, i Gialli e i Verdi mandano un grado 2 ciascuno. Entro sera non ci sarete più.
-planet.43.hardstart.3.ring: Partono con un grado 2 ciascuno. Il nostro non c'è. E stavolta ci serve metà della terra.
-planet.43.visit.1.lady: Le sedie si sono girate.|È stato il vento.
+planet.43.hardstart.3.ring: Partono con un grado 2 ciascuno. Noi partiamo senza. E stavolta ci serve metà della terra.
+planet.43.visit.1.lady: Ora le sedie guardano voi.|È stato il vento.
 
 planet.45: Belvedere
 planet.45.card: La vista più bella. Prendila,|e lei dovrà parlare con te.
@@ -73,6 +73,6 @@ planet.45.win.7.lady: Dietro la colonna.
 planet.45.win.7.lady bought=1: Dietro la base.
 planet.45.again.1.lady: Eccovi. Un po' più a sinistra, per cortesia. L'altra volta era perfetto.
 planet.45.hardstart.1.lady: Abbiamo mostrato la vista a degli ospiti. I Blu. I Blu vi trovano troppo a sinistra.
-planet.45.hardstart.2.lady: I Gialli e i Verdi la pensano diversamente, ognuno a modo suo. Adesso vi spostano tutti e tre. È un disordine indecoroso.
+planet.45.hardstart.2.lady: I Gialli e i Verdi la pensano diversamente, ognuno a modo suo. Adesso tutti e tre vi spostano di qua e di là. È un disordine indecoroso.
 planet.45.hardstart.3.ring: Un terzo rivale sta al centro. Stavolta ci serve più terra, e va tenuta per 3 turni.
 planet.45.visit.1.lady: Ora vi mostriamo agli ospiti.|Non muovetevi, per cortesia.

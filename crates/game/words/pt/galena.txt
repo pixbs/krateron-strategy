@@ -18,7 +18,7 @@ planet.38.win.2.ring: Ela vai repetir isso até que alguém a faça parar.
 planet.38.win.3.hood: Ela me chamou de erva daninha.
 planet.38.again.1.machine: Coisa conhecida no campo 12. É a erva daninha. Remover erva daninha.
 planet.38.hardstart.1.machine: Campo perdido. Motivo: pouco campo. Nova ordem: plantar no dobro da velocidade.
-planet.38.hardstart.2.ring: Agora as agulhas dela se espalham no dobro da velocidade. E os dois lados começam com menos minério.
+planet.38.hardstart.2.ring: Agora as agulhas se espalham no dobro da velocidade. E os dois lados começam com menos minério.
 planet.38.visit.1.machine: Erva daninha veio. Foi embora.|Guardar lugar da erva daninha.
 
 planet.39: Oficina
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Uma luz fica acesa. Motivo: alguém pode voltar para ca
 planet.50.win.6.hood: Caiu um cisco no meu visor. Não olha para mim.
 planet.50.again.1.machine: Alguém na porta. Visita conhecida. Relatório: a luz ficou acesa o tempo todo.
 planet.50.hardstart.1.machine: Uma luz fica acesa. Luz come energia. Painéis dão energia. Ordem: proteger painéis.
-planet.50.hardstart.2.ring: Ela pôs uma torre ao lado de dois dos painéis dela. Uma patente 1 não entra mais ali.
+planet.50.hardstart.2.ring: Ela pôs uma torre ao lado de dois dos painéis dela. Patentes 1 e 2 não entram mais ali.
 planet.50.hardstart.3.hood: Uma torre, por causa de uma luzinha. Caiu outro cisco no meu visor.
 planet.50.visit.1.machine: Uma luz acesa. Ninguém veio.|Luz continua. Motivo: o mesmo.

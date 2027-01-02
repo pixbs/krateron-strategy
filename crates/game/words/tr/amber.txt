@@ -31,9 +31,9 @@ planet.36.win.3.ring: Yerine koy.
 planet.36.win.4.hood: İki kalemi de mi?
 planet.36.again.1.ticket: Burası 1. gişe. Damganız tek ziyaret için geçerli. Bu ikinci ziyaretiniz.
 planet.36.hardstart.1.ticket: Burası 1. gişe. Ziyaretinizden beri iki kalem kayıp. Artık her masada iki memur var.
-planet.36.hardstart.2.ticket: Biri damgalıyor. Öteki kalemi gözlüyor.
+planet.36.hardstart.2.ticket: Biri damgalıyor. Öbürü de kalemi gözlüyor.
 planet.36.hardstart.3.hood: Ama çok iyi bir kalemdi.
-planet.36.visit.1.ticket: 1. gişede iki kalem eksik.|Formu için bir kalem gerek.
+planet.36.visit.1.ticket: 1. gişede iki kalem eksik.|Formu doldurmaya kalem gerek.
 
 planet.37: 2. gişe
 planet.37.card: 2. gişeden bir damga.|Aynı sırada iki kez bekliyorsun.
@@ -65,5 +65,5 @@ planet.35.win.5.officer: Doğrusunu 1. gişeden alabilirsiniz.
 planet.35.win.6.ring: Kapı açık. Sen öne geç, başka bir form daha çıkmadan.
 planet.35.again.1.officer: Yine son kapı. Yeni sıra numaranız 9.215. Lütfen sıranızı bekleyin.
 planet.35.hardstart.1.officer: Kapı kapatmak için formumuz yok. Bu yüzden kapıda 3. rütbe iki memur duruyor. Neredeyse kapalı sayılır.
-planet.35.hardstart.2.ring: İki tane 3. rütbe birim, onları doyuracak cevher de daha çok. Her biri yine turda 2 enerji ve 1 cevher yer.
+planet.35.hardstart.2.ring: 3. rütbe iki birim. Onları doyuracak cevheri de daha çok. Her biri yine turda 2 enerji ve 1 cevher yer.
 planet.35.visit.1.officer: Kapı açık duruyor. Kapatmak|için formumuz yok.

@@ -16,7 +16,7 @@ planet.47.win.4.hood: Esta mañana.
 planet.47.again.1.hood: Psst. Tú otra vez. No saludes. No nos conocemos de nada.
 planet.47.hardstart.1.hood: Psst. Mi tropa quiere otra pelea. Desde la primera, entrena todos los días.
 planet.47.hardstart.2.hood: Una de mis unidades ya es un rango 2. Qué orgullo. Quiero decir: con cuidado.
-planet.47.visit.1.hood: Mi tropa pregunta quién eras.|Les dije: aprendió conmigo.
+planet.47.visit.1.hood: Mi tropa preguntó quién eras.|Le dije: aprendió conmigo.
 
 planet.34: La atalaya
 planet.34.card: Desde el centro se ve todo.|Y el centro es de los azules.
@@ -30,7 +30,7 @@ planet.34.again.1.hood: Ahora sí que no es tu primera vez. Lo sé. Estuve miran
 planet.34.hardstart.1.hood: Los ladrones volvieron a la atalaya. Y saben cómo la tomaste.
 planet.34.hardstart.2.hood: Puede que yo haya contado la historia un par de veces. En voz alta. Es que es muy buena.
 planet.34.hardstart.3.ring: Esta vez hay un rango 2 en el centro. Un rango 2 no puede tomar otro rango 2. Toma el terreno que lo alimenta.
-planet.34.visit.1.hood: Aquí arriba no me ve nadie.|Les hice señas para confirmar.
+planet.34.visit.1.hood: Aquí arriba no me ve nadie.|Hice señas para confirmarlo.
 
 planet.48: El planeta tranquilo
 planet.48.card: Aquí manda la energía: 13 por|turno, antes que los azules.
@@ -45,7 +45,7 @@ planet.48.win.3.ring: Estás un paso más cerca de su base.
 planet.48.again.1.hood: Volviste. Qué bien. El silencio ya hacía mucho ruido.
 planet.48.hardstart.1.hood: Esto está tan tranquilo que se oyen crecer las agujas. Ahora crecen el doble de rápido.
 planet.48.hardstart.2.hood: Y los ladrones volvieron, con más mineral. Dicen que vienen por la tranquilidad. La tranquilidad es mía.
-planet.48.visit.1.hood: Todo tranquilo. Ahora pienso.|Por ahora, nada. Pero bajito.
+planet.48.visit.1.hood: Todo tranquilo. Ahora pienso.|De momento, nada. Pero bajito.
 
 planet.49: La base robada
 planet.49.card: Recupera su base. Una torre|la protege, pero no la puerta.

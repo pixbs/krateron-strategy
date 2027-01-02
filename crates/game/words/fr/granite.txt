@@ -28,7 +28,7 @@ planet.44.win.1.commander: Cent ans de murs. Et tous devant.
 planet.44.win.2.ring: Maintenant, vous savez où mettre le prochain.
 planet.44.win.3.commander: Du travail pour cent ans de plus. Merci.
 planet.44.again.1.commander: Encore la porte de derrière. Je me suis renseigné entre-temps. On a le droit. Quel dommage.
-planet.44.hardstart.1.commander: Oh non, pas la porte de derrière. Le nouveau mur n’y a qu’une pierre de haut. Il nous faut encore quatre-vingt-dix-neuf ans.
+planet.44.hardstart.1.commander: Oh non, pas la porte de derrière. Le nouveau mur ne fait qu’une pierre de haut. Il nous faut encore quatre-vingt-dix-neuf ans.
 planet.44.hardstart.2.commander: En attendant, nos meilleurs soldats bouchent la porte eux-mêmes. Ils ont le Rang 2. Ne poussez pas, je vous prie.
 planet.44.hardstart.3.ring: Un mur qui marche, et qui connaît le Rang 2. Et il y a moins de minerai ici, pour eux comme pour nous.
 planet.44.visit.1.commander: Le mur de derrière avance.|Une pierre. Rien ne presse.

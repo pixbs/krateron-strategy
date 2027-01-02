@@ -1573,6 +1573,21 @@ nn.nnnnnn.n
 nn.......nn
 ...........
 
+喪 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+.nnn.n.nnn.
+.n.n.n.n.n.
+.nnn.n.nnn.
+.....n.....
+nnnnnnnnnnn
+..n...n....
+..n....n.n.
+..n.nn..n..
+.nnn.....nn
+...........
+
 回 11 13
 ...........
 nnnnnnnnnnn
@@ -2533,6 +2548,21 @@ nn.......nn
 n.........n
 ...........
 
+箇 11 13
+...........
+.n....n....
+.nnnn.nnnnn
+n..n.nn.n..
+nnnnnnnnnnn
+nn...nn..nn
+nnnnnnnnnnn
+nn...nn..nn
+nn.nnnnn.nn
+nn.nn.nn.nn
+nn.nn.nn.nn
+nnnnnnnnnnn
+...........
+
 終 11 13
 ...........
 .n....n....
@@ -2771,21 +2801,6 @@ nn..n..n..n
 .n.nn..n..n
 n.n....n...
 n..nnnnnnnn
-...........
-
-部 11 13
-...........
-...n...nnnn
-.nnnnn.n.nn
-.......n.nn
-.n...n.n.n.
-..n.n..n.n.
-nnnnnnnn.nn
-.......n.nn
-.nnnnn.n.nn
-.nn.nn.nnn.
-.nn.nn.n...
-.nnnnn.n...
 ...........
 
 鉛 11 13

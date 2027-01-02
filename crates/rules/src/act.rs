@@ -2,7 +2,9 @@
 
 use crate::ask::{enter, order, range, touches};
 use crate::base::{root, settle};
-use crate::skill::{HARVEST, Skill, again, knows, learn};
+use crate::fog::look;
+use crate::midway::happen;
+use crate::skill::{HARVEST, SALVAGE, Skill, again, barter, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
 
@@ -30,6 +32,8 @@ pub enum Command {
     Learn(TileId, Skill),
     /// The unit on this tile gets its move back.
     Again(TileId),
+    /// Energy of the base on this tile becomes ore.
+    Barter(TileId),
     End,
 }
 
@@ -120,6 +124,10 @@ pub enum Event {
     Won {
         side: Side,
     },
+    /// What the level lets happen, by its place in `State::midway`. All behind it comes of it.
+    Midway {
+        nth: usize,
+    },
 }
 
 /// Why a command is not legal. The first that fits, in the order of `tests/golden/README.md`.
@@ -133,6 +141,8 @@ pub enum Refusal {
     /// The unit has its move still.
     NotActed,
     OutOfRange,
+    /// The side does not see this tile: R-FOG-03.
+    Unseen,
     Occupied,
     /// No unit stands on a base or a tower of its own side.
     NoRoom,
@@ -162,13 +172,26 @@ pub enum Refusal {
 
 /// The new state and what happened.
 pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
+    let (mut next, events) = act(state, command)?;
+    look(&mut next, (command == Command::End).then_some(state.side));
+    Ok((next, events))
+}
+
+fn act(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     if state.winner.is_some() {
         return Err(Refusal::GameOver);
     }
+    let (mut next, mut events) = obey(state, command)?;
+    happen(&mut next, &mut events);
+    Ok((next, events))
+}
+
+fn obey(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     match command {
         Command::Move { from, to } => walk(state, from, to),
         Command::Learn(base, skill) => learn(state, base, skill),
         Command::Again(at) => again(state, at),
+        Command::Barter(base) => barter(state, base),
         Command::End => Ok(end(state)),
         Command::Unit(at)
         | Command::Rank(at)
@@ -204,10 +227,11 @@ fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(St
     let order = order(state, realm, command, at)?;
     let mut state = state.clone();
     let (side, born) = (state.side, state.turn);
+    let lands = knows(&state, side, Skill::Landing);
     state.stores.entry(order.base).or_default().ore -= order.price;
     let tile = &mut state.tiles[at];
     let mut rise = |rank| {
-        tile.unit = Some(Unit { side, rank, born: tile.unit.map_or(born, |u| u.born), acted: true });
+        tile.unit = tile.unit.map(|unit| Unit { rank, acted: true, ..unit });
         Event::Ranked { at, rank, side }
     };
     let mut events = Vec::new();
@@ -221,8 +245,8 @@ fn buy(state: &State, realm: &Realm, command: Command, at: TileId) -> Result<(St
                 Purchase::Tower => tile.cover = Cover::Tower,
                 Purchase::High => tile.cover = Cover::High,
                 _ => {
-                    let acted = tile.side != Some(side);
-                    tile.unit = Some(Unit { side, rank: Rank::One, born, acted });
+                    let acted = tile.side != Some(side) && !lands;
+                    tile.unit = Some(Unit { side, rank: Rank::One, born, acted, ember: false });
                     arrive(&mut state, at, side, &mut events);
                 }
             }
@@ -264,7 +288,7 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
 }
 
 /// All that happens once a unit is on its tile, whether it came or was bought there.
-fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
+pub(crate) fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
     let tile = &mut state.tiles[to];
     let (before, cover) = (tile.side, tile.cover);
     let claims = before != Some(side);
@@ -281,12 +305,14 @@ fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
     if claims {
         settle(state, to, before, events);
     }
-    // R-SKL-09. Only now it is sure which realm the tile belongs to.
-    if cover == Cover::Spires
-        && knows(state, side, Skill::Harvest)
-        && let Some(base) = realm(state, to).and_then(|realm| realm.base)
-    {
-        state.stores.entry(base).or_default().ore += HARVEST;
-        state.earned[side as usize] += HARVEST;
+    // R-SKL-09, R-SKL-18. Only now it is sure which realm the tile belongs to.
+    let brings = match cover {
+        Cover::Spires if knows(state, side, Skill::Harvest) => HARVEST,
+        _ if claims && built && knows(state, side, Skill::Salvage) => SALVAGE,
+        _ => return,
+    };
+    if let Some(base) = realm(state, to).and_then(|realm| realm.base) {
+        state.stores.entry(base).or_default().ore += brings;
+        state.earned[side as usize] += brings;
     }
 }

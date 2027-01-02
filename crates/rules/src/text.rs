@@ -1,11 +1,14 @@
 //! A state as text, for saved matches and for the levels: a word at the start of each line, then values.
-//! Tiles are ids and spans, `0-12 15`. `@3` is the turn of birth, `!` a unit that has acted.
+//! Tiles are ids and spans, `0-12 15`. `@3` is the turn of birth, `~` a unit that glows on without energy, `!` one
+//! that has acted.
 
 use std::fmt;
 use std::ops::RangeInclusive;
 use std::str::FromStr;
 
 use crate::board::SIZES;
+use crate::fog::{Fog, Sight};
+use crate::midway::{read_wave, read_when};
 use crate::random::Random;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
@@ -27,7 +30,8 @@ impl std::error::Error for Mistake {}
 
 const SIDES: [(&str, Side); 4] =
     [("red", Side::Red), ("yellow", Side::Yellow), ("green", Side::Green), ("blue", Side::Blue)];
-const RANKS: [(&str, Rank); 3] = [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
+pub(crate) const RANKS: [(&str, Rank); 3] =
+    [("rank1", Rank::One), ("rank2", Rank::Two), ("rank3", Rank::Three)];
 pub(crate) const COVERS: [(&str, Cover); 6] = [
     ("base", Cover::Base),
     ("panels", Cover::Panels),
@@ -45,7 +49,7 @@ const PURCHASES: [(&str, Purchase); 7] = [
     ("tower", Purchase::Tower),
     ("high", Purchase::High),
 ];
-const SKILLS: [(&str, Skill); 10] = [
+const SKILLS: [(&str, Skill); 20] = [
     ("rank2", Skill::Rank2),
     ("rank3", Skill::Rank3),
     ("panels", Skill::Panels),
@@ -56,11 +60,21 @@ const SKILLS: [(&str, Skill); 10] = [
     ("deep", Skill::Deep),
     ("tower", Skill::Tower),
     ("high", Skill::High),
+    ("gate", Skill::Gate),
+    ("walk", Skill::Walk),
+    ("ram", Skill::Ram),
+    ("landing", Skill::Landing),
+    ("bright", Skill::Bright),
+    ("ember", Skill::Ember),
+    ("gardener", Skill::Gardener),
+    ("salvage", Skill::Salvage),
+    ("barter", Skill::Barter),
+    ("callup", Skill::Callup),
 ];
 
 const WATER: Tile = Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };
 
-fn name<T: PartialEq>(names: &[(&'static str, T)], value: T) -> &'static str {
+pub(crate) fn name<T: PartialEq>(names: &[(&'static str, T)], value: T) -> &'static str {
     names.iter().find(|(_, v)| *v == value).expect("every value has a name").0
 }
 
@@ -74,6 +88,14 @@ pub(crate) fn named<T: Copy>(names: &[(&str, T)], word: &str) -> Result<T, Strin
 
 pub(crate) fn side(word: &str) -> Result<Side, String> {
     named(&SIDES, word)
+}
+
+pub(crate) fn name_of_side(side: Side) -> &'static str {
+    name(&SIDES, side)
+}
+
+pub(crate) fn name_of_rank(rank: Rank) -> &'static str {
+    name(&RANKS, rank)
 }
 
 pub(crate) fn number<T: FromStr>(word: &str) -> Result<T, String> {
@@ -126,6 +148,7 @@ pub(crate) fn blank() -> State {
         turn: 0,
         side: Side::Red,
         sides: vec![Side::Red],
+        people: vec![Side::Red],
         // Towers exist only where a level lists them.
         allow: PURCHASES[..5].iter().map(|(_, purchase)| *purchase).collect(),
         skills: Vec::new(),
@@ -134,6 +157,8 @@ pub(crate) fn blank() -> State {
         again: Default::default(),
         spires: 10,
         goal: Goal::Land { percent: 60, turns: 3 },
+        midway: Default::default(),
+        happened: Vec::new(),
         taken: [0; 4],
         lost: [0; 4],
         earned: [0; 4],
@@ -142,18 +167,21 @@ pub(crate) fn blank() -> State {
         shut: false,
         winner: None,
         random: Random(0),
+        fog: None,
     }
 }
 
 /// One word of a list of tiles.
-struct Entry {
-    tiles: RangeInclusive<TileId>,
+pub(crate) struct Entry {
+    pub tiles: RangeInclusive<TileId>,
     born: u32,
+    ember: bool,
     acted: bool,
 }
 
-fn entry(state: &State, word: &str) -> Result<Entry, String> {
+pub(crate) fn entry(state: &State, word: &str) -> Result<Entry, String> {
     let (rest, acted) = word.strip_suffix('!').map_or((word, false), |rest| (rest, true));
+    let (rest, ember) = rest.strip_suffix('~').map_or((rest, false), |rest| (rest, true));
     let (ids, born) = rest.split_once('@').unwrap_or((rest, "0"));
     let (first, last) = ids.split_once('-').unwrap_or((ids, ids));
     let (first, last): (TileId, TileId) = (number(first)?, number(last)?);
@@ -163,7 +191,7 @@ fn entry(state: &State, word: &str) -> Result<Entry, String> {
     if first > last || last >= state.tiles.len() {
         return Err(format!("`{ids}`: the tiles of this planet are 0 to {}", state.tiles.len() - 1));
     }
-    Ok(Entry { tiles: first..=last, born: number(born)?, acted })
+    Ok(Entry { tiles: first..=last, born: number(born)?, ember, acted })
 }
 
 /// Changes every tile of a list. `put` says what is wrong with a tile.
@@ -181,6 +209,20 @@ fn each(
     Ok(())
 }
 
+/// What a side knows of a tile: first `land` or `water`, then whose it was and what stood there.
+fn remember(known: &mut Option<Tile>, key: &str) -> Result<(), String> {
+    match (key, known) {
+        ("water", known) => *known = Some(WATER),
+        ("land", known) => *known = Some(Tile { land: true, ..WATER }),
+        (_, None) => return Err("`land` comes before what stands there".into()),
+        (_, Some(tile)) => match named(&COVERS, key) {
+            Ok(cover) => tile.cover = cover,
+            Err(_) => tile.side = Some(side(key)?),
+        },
+    }
+    Ok(())
+}
+
 /// Reads one line that levels and states share.
 pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String> {
     let (key, rest) = (words[0], &words[1..]);
@@ -194,6 +236,7 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
             state.tiles = vec![WATER; 10 * n * n + 2];
         }
         "sides" => state.sides = rest.iter().map(|word| side(word)).collect::<Result<_, _>>()?,
+        "people" => state.people = rest.iter().map(|word| side(word)).collect::<Result<_, _>>()?,
         "allow" if rest == ["nothing"] => state.allow.clear(),
         "allow" => {
             state.allow = rest.iter().map(|word| named(&PURCHASES, word)).collect::<Result<_, _>>()?;
@@ -221,6 +264,11 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
                 _ => return Err("a goal is `land 60 turns 3`, `energy 2` or `ore 5`".into()),
             };
         }
+        "when" => read_when(state, rest)?,
+        "wave" => read_wave(state, rest)?,
+        "happened" => {
+            state.happened = rest.iter().map(|word| number(word)).collect::<Result<_, _>>()?;
+        }
         "turn" => match rest {
             [turn, word] => (state.turn, state.side) = (number(turn)?, side(word)?),
             _ => return Err("a turn is a number and a side".into()),
@@ -233,6 +281,22 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "streak" => state.streak = numbers(rest)?,
         "since" => [state.since] = numbers(rest)?,
         "shut" => state.shut = true,
+        "fog" if !rest.is_empty() => return Err("`fog` stands alone".into()),
+        "fog" => state.fog = Some(Fog::blank(state.tiles.len())),
+        "known" => {
+            let [word, key, rest @ ..] = rest else { return Err("a side, what it knows and where".into()) };
+            let side = side(word)?;
+            let Some(Fog::Lies(mut all)) = state.fog.take() else {
+                return Err("the line `fog` comes before what is known".into());
+            };
+            let sight = &mut all[side as usize];
+            for word in rest {
+                for at in entry(state, word)?.tiles {
+                    if *key == "now" { sight.now[at] = true } else { remember(&mut sight.last[at], key)? }
+                }
+            }
+            state.fog = Some(Fog::Lies(all));
+        }
         "again" => {
             let [at, given] = numbers::<u32, 2>(rest)?;
             state.again.insert(at as TileId, given);
@@ -263,11 +327,11 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
             }
             let side = side(key).map_err(|_| format!("no line starts with `{key}`"))?;
             if let Some(rank) = rest.first().and_then(|word| named(&RANKS, word).ok()) {
-                return each(state, &rest[1..], |tile, &Entry { born, acted, .. }| match tile {
+                return each(state, &rest[1..], |tile, &Entry { born, ember, acted, .. }| match tile {
                     Tile { land: false, .. } => Err("is not land"),
                     Tile { unit: Some(_), .. } => Err("holds a unit already"),
                     _ => {
-                        tile.unit = Some(Unit { side, rank, born, acted });
+                        tile.unit = Some(Unit { side, rank, born, acted, ember });
                         Ok(())
                     }
                 });
@@ -309,14 +373,9 @@ impl FromStr for State {
 }
 
 /// A line of the tiles that fit, neighbours by number as one span. No tiles, no line.
-fn write_spans(
-    f: &mut fmt::Formatter,
-    key: &str,
-    state: &State,
-    fits: impl Fn(&Tile) -> bool,
-) -> fmt::Result {
+fn write_spans<T>(f: &mut fmt::Formatter, key: &str, tiles: &[T], fits: impl Fn(&T) -> bool) -> fmt::Result {
     let mut spans: Vec<(TileId, TileId)> = Vec::new();
-    for at in (0..state.tiles.len()).filter(|&at| fits(&state.tiles[at])) {
+    for at in (0..tiles.len()).filter(|&at| fits(&tiles[at])) {
         match spans.last_mut() {
             Some((_, last)) if *last + 1 == at => *last = at,
             _ => spans.push((at, at)),
@@ -338,6 +397,9 @@ impl fmt::Display for State {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         writeln!(f, "planet {}", self.n)?;
         write_list(f, "sides", self.sides.iter().map(|&s| name(&SIDES, s).into()))?;
+        if self.people != [Side::Red] {
+            write_list(f, "people", self.people.iter().map(|&s| name(&SIDES, s).into()))?;
+        }
         match self.allow[..] {
             [] => writeln!(f, "allow nothing")?,
             _ => write_list(f, "allow", self.allow.iter().map(|&p| name(&PURCHASES, p).into()))?,
@@ -360,6 +422,8 @@ impl fmt::Display for State {
             Goal::Energy(more) => writeln!(f, "goal energy {more}")?,
             Goal::Ore(more) => writeln!(f, "goal ore {more}")?,
         }
+        self.midway.iter().try_for_each(|midway| write!(f, "{midway}"))?;
+        write_list(f, "happened", self.happened.iter().map(usize::to_string))?;
         writeln!(f, "turn {} {}", self.turn, name(&SIDES, self.side))?;
         writeln!(f, "random {}", self.random.0)?;
         write_list(f, "winner", self.winner.iter().map(|&s| name(&SIDES, s).into()))?;
@@ -374,21 +438,23 @@ impl fmt::Display for State {
             writeln!(f, "shut")?;
         }
 
-        write_spans(f, "land", self, |t| t.land)?;
+        write_spans(f, "land", &self.tiles, |t| t.land)?;
         for (word, side) in SIDES {
-            write_spans(f, word, self, |t| t.side == Some(side))?;
+            write_spans(f, word, &self.tiles, |t| t.side == Some(side))?;
         }
         let tiles = || self.tiles.iter().enumerate();
         let bases = tiles().filter_map(|(at, t)| t.base_born.map(|born| format!("{at}@{born}")));
         write_list(f, "base", bases)?;
         for (word, cover) in &COVERS[1..] {
-            write_spans(f, word, self, |t| t.cover == *cover)?;
+            write_spans(f, word, &self.tiles, |t| t.cover == *cover)?;
         }
         for (side_word, side) in SIDES {
             for (rank_word, rank) in RANKS {
                 let units = tiles().filter_map(|(at, t)| {
                     let unit = t.unit.filter(|u| u.side == side && u.rank == rank)?;
-                    Some(format!("{at}@{}{}", unit.born, if unit.acted { "!" } else { "" }))
+                    let (ember, acted) =
+                        (if unit.ember { "~" } else { "" }, if unit.acted { "!" } else { "" });
+                    Some(format!("{at}@{}{ember}{acted}", unit.born))
                 });
                 write_list(f, &format!("{side_word} {rank_word}"), units)?;
             }
@@ -398,6 +464,26 @@ impl fmt::Display for State {
         }
         for (at, given) in &self.again {
             writeln!(f, "again {at} {given}")?;
+        }
+        if let Some(Fog::Lies(all)) = &self.fog {
+            writeln!(f, "fog")?;
+            for (word, side) in SIDES {
+                let Sight { now, last } = &all[side as usize];
+                write_spans(f, &format!("known {word} now"), now, |now| *now)?;
+                let mut write = |key: &str, fits: &dyn Fn(&Tile) -> bool| {
+                    write_spans(f, &format!("known {word} {key}"), last, |last| {
+                        last.as_ref().is_some_and(fits)
+                    })
+                };
+                write("water", &|tile| !tile.land)?;
+                write("land", &|tile| tile.land)?;
+                for (key, side) in SIDES {
+                    write(key, &|tile| tile.side == Some(side))?;
+                }
+                for (key, cover) in COVERS {
+                    write(key, &|tile| tile.cover == cover)?;
+                }
+            }
         }
         Ok(())
     }

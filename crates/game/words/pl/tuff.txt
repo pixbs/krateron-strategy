@@ -17,7 +17,7 @@ planet.31.again.1.ring: Pierwsza planeta, jeszcze raz. Wiesz, czego dotknąć.
 planet.31.hardstart.1.ring: O, już nie śpisz. Dobrze. Tym razem oni też nie śpią.
 planet.31.hardstart.2.ring: Część tutejszych wróciła do niebieskiego światła. Mówią, że w czerwonym im nie do twarzy.
 planet.31.hardstart.3.ring: Na początku mają więcej ziemi i o jeden oddział więcej. Za to my przywieźliśmy więcej rudy.
-planet.31.visit.1.ring: Znów same czerwone światła.|Jedno z nawyku miga niebiesko.
+planet.31.visit.1.ring: Znów czerwone światła. Jedno|z nawyku miga na niebiesko.
 
 planet.32: Zamknięta brama
 planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
@@ -55,5 +55,5 @@ planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i b
 planet.33.again.1.ring: Ich przywódca podniósł głowę na twój widok i stracił rachubę. Mówi, że to twoja wina.
 planet.33.hardstart.1.ring: Ich przywódca rzucił liczenie iglic. Twierdzi, że rosną mu za plecami.
 planet.33.hardstart.2.ring: Teraz chce odzyskać dawną pracę. Zna rangę 2, a jeden z jego oddziałów już ją ma.
-planet.33.hardstart.3.ring: Tym razem trzeba utrzymać ziemię przez 3 tury.
+planet.33.hardstart.3.ring: Tym razem trzeba utrzymać dość ziemi przez 3 tury.
 planet.33.visit.1.ring: Ich przywódca liczy iglice.|Rosną szybciej, niż on liczy.

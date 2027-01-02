@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: 아, 이제야 전망이 트이는군요.
 
 planet.52: 새 이웃
 planet.52.card: 저쪽이 먼저 살고 있었다.|그래도 여기가 마음에 든다.
-planet.52.start.1.ring: 새 은하예요. 비어 있는 것 같고, 기지를 두기 좋은 자리예요.
+planet.52.start.1.ring: 새 행성계예요. 비어 있는 것 같고, 기지를 두기 좋은 자리예요.
 planet.52.start.2.lady: 실례지만, 저게 뭐죠?
 planet.52.start.3.ring: 우리 기지입니다. 방금 도착했습니다.
 planet.52.start.4.lady: 까맣고, 각지고. 게다가 제 전망 한가운데 서 있군요.
@@ -51,8 +51,8 @@ planet.43.win.2.ring: 거의... 뭡니까?
 planet.43.win.3.lady: 아무것도 아니에요. 그만 가 보세요.
 planet.43.again.1.lady: 또 오셨군요. 잠깐이나마 아무것도 안 보였는데. 참 좋았답니다.
 planet.43.hardstart.1.lady: 제가 저녁마다 여기 앉아 댁을 바라본다는 말이 있더군요. 사실이 아니에요.
-planet.43.hardstart.2.lady: 그 증거로 노랑과 초록이 랭크 2를 하나씩 보내요. 저녁이면 떠나셨겠네요.
-planet.43.hardstart.3.ring: 둘 다 랭크 2가 하나 있어요. 우린 없어요. 이번엔 땅 절반이 필요해요.
+planet.43.hardstart.2.lady: 그 증거로 노랑과 초록이 랭크 2를 하나씩 보내요. 저녁 전에는 떠나시겠지요.
+planet.43.hardstart.3.ring: 둘 다 랭크 2 하나로 시작하지만 우리는 없어요. 이번엔 땅 절반이 필요해요.
 planet.43.visit.1.lady: 의자가 그쪽을 향해 있네요.|바람이 그런 거예요.
 
 planet.45: 최고의 전망

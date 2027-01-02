@@ -1348,6 +1348,21 @@ nn......nnn
 nnnnnnnnnnn
 ...........
 
+已 11 13
+...........
+.nnnnnnnnnn
+.........nn
+.........nn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+.nn........
+.nn........
+.nn......nn
+.nn......nn
+..nnnnnnnnn
+...........
+
 希 11 13
 ...........
 ..nn...nnn.
@@ -1766,21 +1781,6 @@ nn..nn..nn.
 .n..nn..nn.
 .n..nn..nn.
 nn..nnnnnnn
-...........
-
-換 11 13
-...........
-.n...nnnnn.
-.n..n...n..
-nnnnnnnnnnn
-.n..n.n.n.n
-.n..n.n.n.n
-.n..nn..nnn
-.nn.n..n..n
-nn.nnnnnnnn
-.n....n.n..
-.n...n...n.
-nn.nn.....n
 ...........
 
 揮 11 13
@@ -2683,6 +2683,21 @@ n.n.nn...nn
 n.n.nnnnnnn
 ...........
 
+經 11 13
+...........
+.n..nnnnnnn
+.n.........
+n....n.n.n.
+nnn.n.n.n..
+.n..n.n.n..
+n.n..n.n.n.
+nnn........
+.....nnnnn.
+n.n....nn..
+n.n....nn..
+n.n.nnnnnnn
+...........
+
 練 11 13
 ...........
 .n.....n...
@@ -2711,6 +2726,21 @@ n.n.n.nn...
 n.n.n.nn...
 n.n.n.n.n..
 nnnnnn...nn
+...........
+
+翻 11 13
+...........
+...nn.nn.nn
+nnn....n..n
+n.n.nn.nn.n
+nnnnn.nn.nn
+.nnn...n..n
+n.n.n..n..n
+nnnnn.nn.nn
+n.n.nn.nn.n
+nnnnn..n..n
+n.n.n..n..n
+nnnnn.nn.nn
 ...........
 
 而 11 13

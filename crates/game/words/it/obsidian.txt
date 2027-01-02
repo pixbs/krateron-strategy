@@ -26,7 +26,7 @@ planet.34.start.3.ring: Tutte le strade si incontrano al centro. Il grado 2 cacc
 planet.34.claim.1.hood: Non è la tua prima volta, vedo.
 planet.34.win.1.ring: Ben fatto. Da questo lato la strada per la sua base è libera.
 planet.34.win.2.hood: Ricordami di non rubarti mai niente.
-planet.34.again.1.hood: Adesso non è davvero la tua prima volta. Lo so. Ho guardato.
+planet.34.again.1.hood: Adesso è sicuro: non è la tua prima volta. Lo so. Ho guardato.
 planet.34.hardstart.1.hood: I ladri sono tornati alla vedetta. E sanno come l'hai presa.
 planet.34.hardstart.2.hood: Forse ho raccontato la storia un paio di volte. Ad alta voce. È una bella storia.
 planet.34.hardstart.3.ring: Stavolta al centro c'è un grado 2. Un grado 2 non prende un grado 2. Prendi la terra che lo sfama.
@@ -64,7 +64,7 @@ planet.49.win.8.ring: Non sta a me dirlo. Sei tu che ci guidi.
 planet.49.win.9.hood: Non dici niente.
 planet.49.win.10.hood: Quindi non è un no. Vado a prendere il mantello.
 planet.49.again.1.hood: Una visita! La stessa dell'altra volta. Vale comunque. Attenzione alla porta, per favore.
-planet.49.hardstart.1.hood: Buone notizie. La mia base è di nuovo rubata. L'ho chiesto alla mia truppa, e mi ha aiutato volentieri.
+planet.49.hardstart.1.hood: Buone notizie. Mi hanno rubato di nuovo la base. L'ho chiesto io alla mia truppa, e mi ha aiutato volentieri.
 planet.49.hardstart.2.ring: Hai chiesto alla tua truppa di rubarti la base.
-planet.49.hardstart.3.hood: Una base rubata la vanno a trovare. Ma la truppa ha preso la cosa sul serio. Ha imparato il Grado 3.
+planet.49.hardstart.3.hood: Una base rubata, la gente va a trovarla. Ma la truppa ha preso la cosa sul serio. Ha imparato il Grado 3.
 planet.49.visit.1.hood: Anche oggi nessun furto.|Avevo aperto la porta. Niente.

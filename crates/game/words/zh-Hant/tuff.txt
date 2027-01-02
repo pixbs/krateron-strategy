@@ -35,7 +35,7 @@ planet.32.win.1.ring: 光能板在這冰層下沉睡。一片能養兩支小隊�
 planet.32.win.2.ring: 他們有幾支小隊來投靠我們。他們也累了。
 planet.32.again.1.ring: 又是這道大門。跟第一次一樣緊閉。能打開它的，還是2級小隊。
 planet.32.hardstart.1.ring: 來投靠我們的那幾支小隊休息夠了。他們回去了，還帶走我們的鑽機。
-planet.32.hardstart.2.ring: 所以大門又擋住了，礦石也幾乎沒有。不過你一開始就會「2級小隊」。
+planet.32.hardstart.2.ring: 所以大門又被擋住了，礦石也幾乎沒有。不過你一開始就會「2級小隊」。
 planet.32.visit.1.ring: 來投靠的小隊睡著了，|就睡在光能板睡過的地方。
 
 planet.33: 另一個首領
@@ -48,8 +48,8 @@ planet.33.poor.1.ring: 你能量很多，礦石很少。鑽機每回合把3點�
 planet.33.win.1.ring: 玄武岩的族人又是一家人了。鑽機是你的了。
 planet.33.win.2.ring: 他們的首領來找工作。我說：去數石林吧，一根一根數。
 planet.33.win.3.ring: 有人傳訊息來，自稱兜帽。說事情很急，而且非常傷心。
-planet.33.again.1.ring: 你一來，他們的首領抬頭看，就忘了數到哪裡。他說都是你害的。
+planet.33.again.1.ring: 你一來，他們的首領抬頭一看，就忘了數到哪裡。他說都是你害的。
 planet.33.hardstart.1.ring: 他們的首領不數石林了。他說，只要一轉身，它們就偷偷長。
-planet.33.hardstart.2.ring: 他想做回老本行，當首領。他學會了「2級小隊」，手下也已經有一支了。
+planet.33.hardstart.2.ring: 他想重操舊業，當首領。他學會了「2級小隊」，手下也已經有一支了。
 planet.33.hardstart.3.ring: 這次佔夠了地，還要守住3回合。
-planet.33.visit.1.ring: 他們的首領在數石林。|他數的速度，比不上它們長。
+planet.33.visit.1.ring: 他們的首領在數石林。|它們長得比他數得還快。

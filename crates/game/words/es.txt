@@ -6,6 +6,7 @@
 #   Hood       Capucha, he: `un tal Capucha`. His cloak is `capa`
 #   Machine    Máquina, `ella`       Officer    Funcionario, at a counter too
 #   Lady       Señora                Commander  Comandante
+#   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
 # The galaxies, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
@@ -76,7 +77,7 @@ key.next-line: Seguir
 key.next-planet: Siguiente
 key.again: Repetir
 key.easier: Más fácil +{ore}
-key.hard: Difícil
+key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guía
 key.title: Krateron
@@ -100,6 +101,7 @@ key.rank: Rango {rank}
 key.base: Base
 key.build: Construir
 key.move-again: Mover otra vez
+key.barter: Trueque
 key.skills: Habilidades
 key.learn: Aprender
 key.achievements: Logros
@@ -206,6 +208,7 @@ takes.spires: agujas
 takes.panels: paneles
 takes.rank-1: rango 1
 takes.drills: taladros
+takes.towers: torres
 takes.bases: bases
 takes.all: todo
 takes.all-but-high: todo menos una torre alta
@@ -219,7 +222,7 @@ unit.done: Ya jugó este turno.
 
 buy.rank-2: Podrá tomar {what}.
 buy.rank-3: Podrá tomar {what}, y comerá 1 de mineral por turno.
-buy.panels: Construye paneles. Dan 2 de energía por turno.
+buy.panels: Construye paneles. Dan {energy} de energía por turno.
 buy.drill: Construye un taladro. Convierte 3 de energía en {ore} de mineral.
 buy.tower: Detiene a los rangos 1 y 2 en su casilla y en las vecinas.
 buy.high-tower: Eleva una torre. Detiene a todos mientras tengas energía.
@@ -267,12 +270,15 @@ base.gives-ore: Da 1 de mineral por turno.
 base.seat: El corazón de tu territorio.
 base.units: De aquí salen tus unidades.
 base.new-unit: Si la unidad sale en tu territorio, aún puede moverse. Si sale fuera, ya no.
-panels.text: Dan 2 de energía por turno.
+base.lands: Una unidad nueva aún puede moverse, dentro o fuera de tu territorio.
+panels.text: Dan {energy} de energía por turno.
 drill.text: Convierte 3 de energía en {ore} de mineral por turno.
 tower.text: Detiene a los rangos 1 y 2, aquí y en las casillas vecinas.
 high-tower.text: Detiene a todos, aquí y al lado. Come {energy} de energía por turno.
 again.name: Mover otra vez
 again.text: Una unidad se mueve una vez más por {energy} de energía.
+barter.name: Trueque
+barter.text: Cambia {energy} de energía por 1 de mineral.
 
 far.name: Demasiado lejos
 far.text: Una unidad cruza tu territorio y da un paso fuera.
@@ -289,6 +295,11 @@ dear.ore: Cuesta {price} de mineral, tienes {ore}.
 dear.energy: Cuesta {price} de energía, tienes {energy}.
 
 turn.theirs: Es su turno.
+turn.name side=red: Turno de los rojos
+turn.name side=yellow: Turno de los amarillos
+turn.name side=green: Turno de los verdes
+turn.name side=blue: Turno de los azules
+turn.name: {side} juegan
 climbs.name: Suben los precios
 climbs.text: La próxima {thing} cuesta {price} de mineral. Cada una que tienes suma 1.
 climbs.text thing=drill: El próximo {thing} cuesta {price} de mineral. Cada uno que tienes suma 1.
@@ -412,6 +423,16 @@ skill.harvest: Cantera
 skill.deep-drill: Taladro profundo
 skill.tower: Torre
 skill.high-tower: Torre alta
+skill.gate: Portal
+skill.long-walk: Paso largo
+skill.ram: Ariete
+skill.landing: Avanzada
+skill.bright-panels: Pleno sol
+skill.ember: Rescoldo
+skill.gardener: Sin maleza
+skill.salvage: Chatarra
+skill.barter: Trueque
+skill.call-up: Reclutas
 skill-text.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
 skill-text.rank-3: Puede tomarlo todo, y come 1 de mineral por turno.
 skill-text.panels: Construye paneles. Dan 2 de energía por turno.
@@ -422,6 +443,16 @@ skill-text.harvest: Despejar agujas paga 2 de mineral.
 skill-text.deep-drill: Cada taladro da 3 de mineral en vez de 2.
 skill-text.tower: Detiene a los rangos 1 y 2 en su casilla y en las vecinas.
 skill-text.high-tower: Eleva una torre. Detiene a todos mientras tengas energía.
+skill-text.gate: Una unidad junto a una torre tuya puede ir a cualquier otra.
+skill-text.long-walk: Tus unidades recorren 6 casillas por tu territorio en vez de 4.
+skill-text.ram: El rango 2 también puede tomar torres.
+skill-text.landing: Una unidad que compres fuera de tu territorio aún puede moverse.
+skill-text.bright-panels: Los paneles dan 3 de energía en vez de 2.
+skill-text.ember: Una unidad sin energía aguanta un turno más.
+skill-text.gardener: En tu territorio ya no crecen agujas.
+skill-text.salvage: Cada taladro, torre o panel que tomes paga 2 de mineral.
+skill-text.barter: En tu base puedes cambiar 4 de energía por 1 de mineral.
+skill-text.call-up: Una unidad nueva nunca cuesta más de 4 de mineral.
 skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
@@ -439,6 +470,7 @@ gift-text.sharp: Los rivales más astutos en juego libre.
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
 end.name side=red: {planet}|te pertenece
+end.won: {side}|han ganado
 end.turns: Turnos
 end.units-lost: Unidades perdidas
 end.bases-lost: Bases perdidas
@@ -450,7 +482,7 @@ end.coins: {coins} monedas
 end.coins coins=1: Moneda
 end.of-all: {now} de {all}
 end.opens: Se abre {galaxy}.
-end.open-more: Se abren {galaxies} galaxias
+end.open-more: Se abren {galaxies} sistemas
 end.open-names: {names}.
 end.more-turns: Gana en {turns} turnos y tendrás más puntos.
 end.more-bases: No pierdas bases y tendrás más puntos.
@@ -471,7 +503,7 @@ map.tap-galaxy: Tienes {won} de {all} planetas. Toca una galaxia.
 map.tap-planet: Tienes {won} de {all} planetas. Toca un planeta.
 map.closed: Cerrado
 map.win-first: Gana antes: {planets}.
-map.win-some: Gana {needs} de estas galaxias: {names}.|Llevas {won}.
+map.win-some: Gana {needs} de estos sistemas: {names}.|Llevas {won}.
 map.of-all: {now} de {all}
 map.win: Gana {galaxy}
 map.win-of: Gana {needs} de {all}
@@ -488,8 +520,8 @@ week.best: Tu récord de esta semana: {score}
 week.last: Tu récord de la semana pasada: {score}
 week.new: Un planeta errante, el mismo para todos
 week.a-day: Un intento al día. Vale la mejor puntuación.
-week.ends days=one: Está de paso {days} día más.
-week.ends: Está de paso {days} días más.
+week.ends days=one: Está de paso. Se va en {days} día.
+week.ends: Está de paso. Se va en {days} días.
 week.next hours=one: Próximo intento en {hours} hora.
 week.next: Próximo intento en {hours} horas.
 week.open ago=0: El intento de hoy sigue abierto.
@@ -560,6 +592,11 @@ who.officer: Funcionario
 who.ticket: Funcionario
 who.lady: Señora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Caballero
+who.pilot: Piloto
+who.kettle: Tetera
+who.lamp: Farol
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
@@ -615,7 +652,7 @@ said.off: {what}: no
 said.go-on: Continuar
 said.skip: Saltar
 said.easier: Más fácil, mineral +{ore}
-said.hard-coin: Difícil, moneda +1
+said.hard-coin: Segunda visita, moneda +1
 said.another-planet: Otro planeta
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -625,7 +662,7 @@ said.points: Puntos {score}
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado
-said.won-hard: ganado en difícil
+said.won-hard: ganado en la segunda visita
 said.final: final
 said.gives: da {gift}
 said.coins: Monedas, {now}

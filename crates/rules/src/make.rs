@@ -3,9 +3,10 @@
 use std::collections::{HashSet, VecDeque};
 
 use crate::board::neighbours;
-use crate::level::{Level, read_levels};
+use crate::level::{LOGICS, Level, Logic, Rival, read_levels};
 use crate::random::Random;
-use crate::state::{State, TileId};
+use crate::state::{Side, State, TileId};
+use crate::text::name;
 
 /// The lowest number of a free planet. No level of the campaign comes near it.
 pub const FREE: u32 = 1_000_000;
@@ -19,6 +20,9 @@ const LAND: [u32; 5] = [36, 38, 40, 42, 44];
 const WILD: usize = 9;
 /// Groups of spires that are tried, where there is hardly room for them.
 const TRIES: usize = 20;
+
+/// How the rivals think and how hostile they are, by how sharp they are.
+const SHARP: [(Logic, u32); 3] = [(Logic::Random, 30), (Logic::Short, 40), (Logic::Greedy, 50)];
 
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
 const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
@@ -92,8 +96,8 @@ impl Free {
             2 => &["red", "yellow", "green"],
             _ => &["red", "yellow", "green", "blue"],
         };
-        let logic =
-            ["random hostility 30", "short hostility 40", "greedy hostility 50"][self.sharp as usize - 1];
+        let (logic, hostility) = SHARP[self.sharp as usize - 1];
+        let logic = name(&LOGICS, logic);
         let list =
             |tiles: &mut dyn Iterator<Item = TileId>| tiles.map(|at| format!(" {at}")).collect::<String>();
         let marked = |marks: &[bool]| list(&mut (0..marks.len()).filter(|at| marks[*at]));
@@ -107,11 +111,17 @@ impl Free {
             let own = list(&mut neighbours(n, base).iter().copied().chain([base]));
             text += &format!("{side}{own}\nbase {base}\n{side} rank1 {unit}\n");
             if *side != "red" {
-                text += &format!("rival {side} {logic}\n");
+                text += &format!("rival {side} {logic} hostility {hostility}\n");
             }
         }
         read_levels(&text).expect("a made planet is a level").remove(0)
     }
+}
+
+/// Who plays this side of a free planet, as sharp as this: 1 to 3.
+pub fn rival(side: Side, sharp: u32) -> Rival {
+    let (logic, hostility) = SHARP[sharp as usize - 1];
+    Rival { side, hostility, logic }
 }
 
 struct Map {
@@ -342,7 +352,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills, Skill::ALL);
+                assert_eq!(first.skills, Skill::FIRST);
             }
         }
     }

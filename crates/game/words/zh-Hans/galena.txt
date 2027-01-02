@@ -17,7 +17,7 @@ planet.38.win.2.ring: 它会一直这么说，直到有人让它停下。
 planet.38.win.3.hood: 它管我叫杂草。
 planet.38.again.1.machine: 12号田发现已知物体。判定：还是那棵杂草。清除杂草。
 planet.38.hardstart.1.machine: 田地丢失。原因：田地太少。新命令：播种速度加倍。
-planet.38.hardstart.2.ring: 它的石林现在蔓延得快一倍。而且双方开局的矿石都比上次少。
+planet.38.hardstart.2.ring: 石林现在蔓延得快一倍。而且双方开局的矿石都比上次少。
 planet.38.visit.1.machine: 杂草来过。杂草已离开。|杂草位置已保留。
 
 planet.39: 工坊
@@ -52,6 +52,6 @@ planet.50.win.5.machine: 保留一盏灯。原因：也许有人回家。
 planet.50.win.6.hood: 我面罩里进沙子了。别看我。
 planet.50.again.1.machine: 门口有人。身份已知。报告：灯一直亮着。
 planet.50.hardstart.1.machine: 保留一盏灯。灯吃能量。光能板产出能量。命令：守住光能板。
-planet.50.hardstart.2.ring: 它在两块光能板旁边建了座哨塔。1级小队现在进不去了。
+planet.50.hardstart.2.ring: 它在两块光能板旁边建了座哨塔。1级和2级小队现在都进不去了。
 planet.50.hardstart.3.hood: 为了一盏小灯，建了座哨塔。我面罩里又进沙子了。
-planet.50.visit.1.machine: 一盏灯亮着。无人回家。|灯继续保留。原因：同上。
+planet.50.visit.1.machine: 一盏灯亮着。无人回家。|灯继续保留。原因：不变。

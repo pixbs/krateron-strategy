@@ -1,10 +1,14 @@
 //! The planets of the galaxies, from `levels/map.txt` and a file for each galaxy, and the levels of 1.1,
 //! from `levels/campaign.txt`.
 
+use std::cell::Cell;
 use std::fmt;
+use std::ops::Range;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
+use crate::fog::Fog;
+use crate::midway::{When, check};
 use crate::random::Random;
 use crate::skill::Skill;
 use crate::state::{Cover, Side, State, Store, TileId};
@@ -23,16 +27,41 @@ pub enum Logic {
     Greedy,
 }
 
-const LOGICS: [(&str, Logic); 4] =
+pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
 /// When somebody speaks.
-const MOMENTS: [&str; 18] = [
-    "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
-    "count", "hold", "founds", "poor", "win", "loss",
+const MOMENTS: [&str; 24] = [
+    "begin",
+    "start",
+    "claim",
+    "ore",
+    "skill",
+    "energy",
+    "dark",
+    "rival",
+    "base",
+    "falls",
+    "warn",
+    "holds",
+    "count",
+    "hold",
+    "founds",
+    "poor",
+    "win",
+    "loss",
+    "midway",
+    "midway2",
+    "midway3",
+    "again",
+    "hardstart",
+    "visit",
 ];
+
+/// What is said when the first, the second and the third thing happens midway.
+pub const MIDWAY: [&str; 3] = ["midway", "midway2", "midway3"];
 
 /// Who speaks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -45,6 +74,12 @@ pub enum Figure {
     Ticket,
     Lady,
     Commander,
+    Siren,
+    Knight,
+    Pilot,
+    Kettle,
+    /// The keeper of a lighthouse.
+    Lamp,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -55,6 +90,11 @@ const FIGURES: &[(&str, Figure)] = &[
     ("ticket", Figure::Ticket),
     ("lady", Figure::Lady),
     ("commander", Figure::Commander),
+    ("siren", Figure::Siren),
+    ("knight", Figure::Knight),
+    ("pilot", Figure::Pilot),
+    ("kettle", Figure::Kettle),
+    ("lamp", Figure::Lamp),
 ];
 
 impl fmt::Display for Figure {
@@ -145,12 +185,21 @@ impl Rival {
     }
 }
 
-/// Planets that tell one story.
+/// What the player calls a galaxy. What is called so here is a solar system to him.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Cloud {
+    pub id: String,
+    /// Its solar systems, by their places among the galaxies.
+    pub galaxies: Range<usize>,
+}
+
+/// Planets that tell one story: a solar system.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Galaxy {
     /// The name of its file.
     pub id: String,
-    /// So many of these galaxies must be won before it opens, by their ids.
+    /// So many of these galaxies must be won before it opens, by their ids. What opens a cloud opens those that name
+    /// none of their own.
     pub needs: usize,
     pub after: Vec<String>,
     /// What burns in its middle, and the radius where there is room for it.
@@ -173,11 +222,14 @@ pub struct Level {
     /// The one new thing it teaches.
     pub idea: Option<String>,
     pub rivals: Vec<Rival>,
-    /// What sides look like, by the words of the planet that draws them. The rules never ask for it.
-    pub races: Vec<(Side, String)>,
+    /// What the buildings and the units of sides look like, by the words of the planet that draws them. The rules never
+    /// ask for it.
+    pub races: Vec<(Side, [String; 2])>,
     /// What the planet is made of and which colours it has, by its words too. None: the races of the rivals decide.
     pub ground: Option<String>,
     pub colours: Option<String>,
+    /// It opens with north up and its land in the middle. Else the base of the player lies low.
+    pub north: bool,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -205,59 +257,115 @@ pub fn campaign() -> Vec<Level> {
     read_levels(include_str!("../levels/campaign.txt")).expect("a test reads the campaign")
 }
 
-/// The galaxies, in the order of the map.
+/// All of the map, in its order.
+#[derive(Clone, Debug, Default)]
+pub struct Map {
+    pub clouds: Vec<Cloud>,
+    pub galaxies: Vec<Galaxy>,
+    /// Those of all galaxies.
+    pub planets: Vec<Level>,
+}
+
+pub fn clouds() -> &'static [Cloud] {
+    &map().clouds
+}
+
 pub fn galaxies() -> &'static [Galaxy] {
-    &map().0
+    &map().galaxies
 }
 
-/// The planets of all galaxies, in the order of the map.
 pub fn planets() -> &'static [Level] {
-    &map().1
+    &map().planets
 }
 
-fn map() -> &'static (Vec<Galaxy>, Vec<Level>) {
-    static MAP: OnceLock<(Vec<Galaxy>, Vec<Level>)> = OnceLock::new();
-    MAP.get_or_init(|| read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}")))
+thread_local! {
+    static OTHER: Cell<Option<&'static Map>> = const { Cell::new(None) };
 }
 
-/// The galaxies and planets of these files, each a name and a text. A mistake names its file and line.
-pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), String> {
+/// From now on this thread has another map: for tests and pictures, the game never asks for it.
+pub fn take_map(other: Map) {
+    OTHER.set(Some(Box::leak(Box::new(other))));
+}
+
+fn map() -> &'static Map {
+    static MAP: OnceLock<Map> = OnceLock::new();
+    let own = || MAP.get_or_init(|| read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}")));
+    OTHER.get().unwrap_or_else(own)
+}
+
+/// The map of these files, each a name and a text. A mistake names its file and line.
+pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
     let text = |name: &str| {
         let file = files.iter().find(|(file, _)| *file == name);
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
-    let (mut galaxies, mut planets) = (Vec::<Galaxy>::new(), Vec::new());
+    let mut map = Map::default();
+    // What opens the last cloud.
+    let mut opens = (0, Vec::new());
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
         let (head, after) = match words.iter().position(|word| *word == "after") {
             Some(at) => (&words[..at], &words[at + 1..]),
             None => (&words[..], &[][..]),
         };
-        let ["galaxy", id] = head else {
-            return Err(mistake("a galaxy is `galaxy flint after obsidian`".into()));
-        };
         let (needs, after) = match after {
-            [needs, "of", after @ ..] => (number(needs).map_err(mistake)?, after),
-            _ => (after.len(), after),
+            [needs, "of", after @ ..] => (Some(number(needs).map_err(mistake)?), after),
+            _ => (None, after),
         };
-        let known = |id: &&&str| galaxies.iter().any(|galaxy| galaxy.id == **id);
-        if let Some(id) = after.iter().find(|id| !known(id)) {
-            return Err(mistake(format!("no galaxy `{id}` stands before this one")));
+        let enough = |after: Vec<String>| {
+            let needs = needs.unwrap_or(after.len());
+            if needs > after.len() {
+                return Err(mistake(format!("{needs} of {} galaxies", after.len())));
+            }
+            Ok((needs, after))
+        };
+        match (head, map.clouds.last_mut()) {
+            (["cloud", id], _) => {
+                opens = match after {
+                    [] => (0, Vec::new()),
+                    [before] if needs.is_some() => {
+                        let cloud = map.clouds.iter().find(|cloud| cloud.id == *before);
+                        let cloud = cloud
+                            .ok_or_else(|| mistake(format!("no cloud `{before}` stands before this one")))?;
+                        enough(
+                            map.galaxies[cloud.galaxies.clone()].iter().map(|one| one.id.clone()).collect(),
+                        )?
+                    }
+                    _ => return Err(mistake("a cloud opens like this: `after 4 of home`".into())),
+                };
+                let begins = map.galaxies.len();
+                map.clouds.push(Cloud { id: id.to_string(), galaxies: begins..begins });
+            }
+            (["galaxy", id], Some(cloud)) => {
+                let known = |id: &&&str| map.galaxies.iter().any(|galaxy| galaxy.id == **id);
+                if let Some(id) = after.iter().find(|id| !known(id)) {
+                    return Err(mistake(format!("no galaxy `{id}` stands before this one")));
+                }
+                let (needs, after) = match (needs, after) {
+                    (None, []) => opens.clone(),
+                    _ => enough(after.iter().map(|id| id.to_string()).collect())?,
+                };
+                let (star, levels) =
+                    read_galaxy(text(id).map_err(mistake)?).map_err(|what| format!("{id}.txt, {what}"))?;
+                if levels.is_empty() {
+                    return Err(mistake(format!("`{id}.txt` holds no planet")));
+                }
+                let planets = levels.iter().map(|level| level.id).collect();
+                map.galaxies.push(Galaxy { id: id.to_string(), needs, after, star, planets });
+                map.planets.extend(levels);
+                cloud.galaxies.end = map.galaxies.len();
+            }
+            _ => {
+                let what =
+                    "first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+                return Err(mistake(what.into()));
+            }
         }
-        if needs > after.len() {
-            return Err(mistake(format!("{needs} of {} galaxies", after.len())));
-        }
-        let (star, levels) =
-            read_galaxy(text(id).map_err(mistake)?).map_err(|what| format!("{id}.txt, {what}"))?;
-        if levels.is_empty() {
-            return Err(mistake(format!("`{id}.txt` holds no planet")));
-        }
-        let (after, own) =
-            (after.iter().map(|id| id.to_string()).collect(), levels.iter().map(|level| level.id).collect());
-        galaxies.push(Galaxy { id: id.to_string(), needs, after, star, planets: own });
-        planets.extend(levels);
     }
-    Ok((galaxies, planets))
+    match map.clouds.iter().find(|cloud| cloud.galaxies.is_empty()) {
+        Some(cloud) => Err(format!("map.txt: the cloud `{}` has no galaxy", cloud.id)),
+        None => Ok(map),
+    }
 }
 
 /// A line that says something: its number and its words.
@@ -303,6 +411,8 @@ fn read_galaxy(text: &str) -> Result<((Star, u32), Vec<Level>), Mistake> {
             let what = format!("no planet {id} of this galaxy stands before this one");
             return Err(Mistake { line: after.map_or(head.0, |(line, _)| *line), what });
         }
+        // Played hard less may happen: what is said of it is not said then.
+        speaks(&level).map_err(|what| Mistake { line: head.0, what })?;
         if !hard.is_empty() {
             let mut harder = read_level(&head, &replace(plain, &hard), checked)?;
             let told = |rival: &Rival| {
@@ -350,6 +460,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         races: Vec::new(),
         ground: None,
         colours: None,
+        north: false,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -365,7 +476,18 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         read_level_line(&mut level, &mut stock, words).map_err(mistake(*line))?;
     }
     fill(&mut level.first, stock).map_err(mistake(*head))?;
+    check(&level.first).map_err(mistake(*head))?;
     Ok(level)
+}
+
+/// What is said midway belongs to something that happens.
+fn speaks(level: &Level) -> Result<(), String> {
+    let count = level.first.midway.iter().filter(|midway| !matches!(midway.when, When::Wave(_))).count();
+    let told = |moment: &&&str| level.says.iter().any(|say| say.moment == ***moment);
+    match MIDWAY.iter().skip(count).find(told) {
+        Some(moment) => Err(format!("`say {moment}` has no line `when` of its own")),
+        None => Ok(()),
+    }
 }
 
 fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) -> Result<(), String> {
@@ -391,12 +513,16 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
             let (logic, hostility) = (named(&LOGICS, logic)?, number(hostility)?);
             level.rivals.push(Rival { side, hostility, logic });
         }
-        ["race", word, race] => level.races.push((side(word)?, race.to_string())),
-        ["race", ..] => return Err("a race is `race yellow saucer`".into()),
+        ["race", word, race] => level.races.push((side(word)?, [race; 2].map(|race| race.to_string()))),
+        ["race", word, buildings, units] => {
+            level.races.push((side(word)?, [buildings, units].map(|race| race.to_string())));
+        }
+        ["race", ..] => return Err("a race is `race yellow saucer` or `race yellow saucer keep`".into()),
         ["ground", ground] => level.ground = Some(ground.to_string()),
         ["ground", ..] => return Err("a ground is `ground moss`".into()),
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
+        ["north"] => level.north = true,
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }
@@ -457,7 +583,9 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
     match state.sides.iter().find(|&&side| !has_base(side)) {
-        Some(side) => Err(format!("this level has no base for {side:?}")),
-        None => Ok(()),
+        Some(side) => return Err(format!("this level has no base for {side:?}")),
+        None if state.fog.is_some() => Fog::lay(state),
+        None => {}
     }
+    Ok(())
 }

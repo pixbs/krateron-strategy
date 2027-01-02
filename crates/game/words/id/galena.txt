@@ -18,7 +18,7 @@ planet.38.win.2.ring: Ia akan bilang begitu terus sampai ada yang menghentikanny
 planet.38.win.3.hood: Aku dibilang gulma.
 planet.38.again.1.machine: Benda dikenal di ladang 12. Itu gulmanya. Cabut gulma.
 planet.38.hardstart.1.machine: Ladang hilang. Alasan: ladang kurang banyak. Perintah baru: tanam dua kali lebih cepat.
-planet.38.hardstart.2.ring: Sekarang karangnya menyebar dua kali lebih cepat. Dan kedua pihak mulai dengan lebih sedikit bijih.
+planet.38.hardstart.2.ring: Sekarang karang menyebar dua kali lebih cepat. Dan kedua pihak mulai dengan lebih sedikit bijih.
 planet.38.visit.1.machine: Gulma pernah ada. Gulma pergi.|Simpan tempat untuk gulma.
 
 planet.39: Bengkel
@@ -53,6 +53,6 @@ planet.50.win.5.machine: Satu lampu tetap menyala. Alasan: mungkin ada yang pula
 planet.50.win.6.hood: Visorku kelilipan. Jangan lihat aku.
 planet.50.again.1.machine: Ada yang di pintu. Sudah dikenal. Laporan: selama ini lampu terus menyala.
 planet.50.hardstart.1.machine: Satu lampu tetap menyala. Lampu makan energi. Panel memberi energi. Perintah: jaga panel.
-planet.50.hardstart.2.ring: Ia mendirikan menara di dekat dua panelnya. Unit pangkat 1 sekarang tak bisa masuk ke situ.
+planet.50.hardstart.2.ring: Ia mendirikan menara di dekat dua panelnya. Unit pangkat 1 dan 2 sekarang tak bisa masuk ke situ.
 planet.50.hardstart.3.hood: Satu menara, demi satu lampu kecil. Visorku kelilipan lagi.
 planet.50.visit.1.machine: Belum ada yang pulang. Lampu|tetap menyala. Alasan: sama.

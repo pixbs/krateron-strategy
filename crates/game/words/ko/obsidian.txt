@@ -29,7 +29,7 @@ planet.34.win.2.hood: 네 물건은 절대 훔치지 말아야겠다.
 planet.34.again.1.hood: 이젠 진짜로 한두 번 해 본 솜씨가 아니네. 알아. 내가 다 봤거든.
 planet.34.hardstart.1.hood: 도둑들이 망루에 돌아왔어. 게다가 네가 어떻게 빼앗았는지도 알아.
 planet.34.hardstart.2.hood: 내가 그 얘기를 몇 번 했나 봐. 큰 소리로. 얘기가 재밌잖아.
-planet.34.hardstart.3.ring: 이번엔 가운데가 랭크 2라 랭크 2로도 못 뺏어요. 먹여 살리는 땅을 빼앗으세요.
+planet.34.hardstart.3.ring: 이번엔 가운데가 랭크 2라 우리 랭크 2도 막혀요. 그걸 먹여 살리는 땅을 빼앗으세요.
 planet.34.visit.1.hood: 여기선 아무도 날 못 봐.|확인하려고 손도 흔들어 봤어.
 
 planet.48: 조용한 별
@@ -44,8 +44,8 @@ planet.48.win.2.hood: 조용한 게 이렇게 심심한 거였나.
 planet.48.win.3.ring: 후드의 기지에 한 걸음 더 다가섰어요.
 planet.48.again.1.hood: 왔구나. 잘됐다. 조용한 게 슬슬 시끄러워지던 참이야.
 planet.48.hardstart.1.hood: 너무 조용해서 뾰족바위 자라는 소리가 다 들려. 이젠 두 배로 빨리 자라.
-planet.48.hardstart.2.hood: 도둑들도 또 왔어. 광석도 늘었어. 조용한 게 좋대. 그거 내 건데.
-planet.48.visit.1.hood: 조용해. 여기서 생각 중이야.|소득은 없어. 그래도 조용히.
+planet.48.hardstart.2.hood: 도둑들도 또 왔어. 광석도 더 들고. 조용한 게 좋대. 그거 내 건데.
+planet.48.visit.1.hood: 조용해. 여기서 생각 중이야.|생각은 안 나. 조용하긴 해.
 
 planet.49: 도둑맞은 기지
 planet.49.card: 기지를 되찾자. 탑 하나가|지키지만, 문까진 못 지킨다.
