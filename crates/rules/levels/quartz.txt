@@ -147,6 +147,7 @@ panels 53 112 143
 red rank1 65 66 69
 blue rank1 57 113
 when round 4 blue rank1 56 110
+hard stock red 7 8
 hard blue rank2 57 113
 hard blue rank1 53 112 143
 hard rival blue greedy hostility 0
