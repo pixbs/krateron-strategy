@@ -5,7 +5,7 @@ mod hive;
 mod organ;
 mod sky;
 
-use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+use std::cell::Cell;
 
 use kit::column;
 use kit::key::{ALONE, Form, Key as Cap, State as Next, Touch};
@@ -48,19 +48,21 @@ const LETTERS_BIG: i32 = 18;
 /// So far a finger goes before it turns the sky.
 const DRAGS: i32 = 4;
 
-/// 0 sky, 1 organ, 2 hive.
-static LOOK: AtomicUsize = AtomicUsize::new(0);
-static ASKED: AtomicBool = AtomicBool::new(false);
+thread_local! {
+    /// 0 sky, 1 organ, 2 hive.
+    static LOOK: Cell<usize> = const { Cell::new(0) };
+    static ASKED: Cell<bool> = const { Cell::new(false) };
+}
 
 /// Another version, and the screen opens if it is not there.
 pub(crate) fn sketch(look: usize) {
-    LOOK.store(look.min(2), Ordering::Relaxed);
-    ASKED.store(true, Ordering::Relaxed);
+    LOOK.set(look.min(2));
+    ASKED.set(true);
 }
 
 /// Whether the screen was asked for from outside, once.
 pub(crate) fn asked() -> bool {
-    ASKED.swap(false, Ordering::Relaxed)
+    ASKED.replace(false)
 }
 
 /// So many skills each chain has: rank, energy, ore, towers, ways, care, trade.
@@ -482,7 +484,7 @@ pub(crate) struct Tree {
 }
 
 fn look() -> usize {
-    LOOK.load(Ordering::Relaxed)
+    LOOK.get()
 }
 
 impl Tree {
@@ -956,7 +958,12 @@ impl Tree {
             }
             let radius = layout.spots[chain(at).start].radius;
             organ::pillar(picture, *foot, top, radius, lit);
-            shape::hexagon(picture, [foot[0], top], radius, if lit { [Tone::Snow; 2] } else { [Tone::Night, Tone::Shade] });
+            shape::hexagon(
+                picture,
+                [foot[0], top],
+                radius,
+                if lit { [Tone::Snow; 2] } else { [Tone::Night, Tone::Shade] },
+            );
         }
     }
 
@@ -978,7 +985,14 @@ impl Tree {
         let sign = sprite(if big { Sheet::SignsBig } else { Sheet::Signs }, "ore");
         let up = sign.height / 2 + if big { 6 } else { 5 };
         sign.draw(picture, x - sign.width / 2, y - up, Paint::default());
-        text::centred(picture, &self.ore(game).to_string(), *x, y + if big { 9 } else { 3 }, false, Tone::Snow);
+        text::centred(
+            picture,
+            &self.ore(game).to_string(),
+            *x,
+            y + if big { 9 } else { 3 },
+            false,
+            Tone::Snow,
+        );
     }
 
     /// Hive: the doors between the cells of a chain. Light goes through them.
@@ -1029,14 +1043,20 @@ impl Tree {
             let at = if moment.id == id { TURNS } else { OPENS };
             if moment.was[id] != state && moment.ms >= at { moment.ms - at } else { f64::INFINITY }
         });
-        if since < 400.0 && matches!(state, State::Learnt | State::Open) {
+        let opened = self.moment.as_ref().is_some_and(|moment| matches!(moment.was[id], State::Closed(_)));
+        if since < 400.0 && (opened || state == State::Learnt) {
             let out = radius + 2 + (since / 30.0) as i32;
             ring(picture, [x, y], out, if since < 200.0 { Tone::Snow } else { Tone::Glacier });
         }
         motion::flap(picture, [x - radius, y - radius, 2 * radius, 2 * radius], since, |picture| {
             if chosen {
                 shape::hexagon(picture, [x, y], radius + 2, [Tone::Night, Tone::Snow]);
-                shape::hexagon(picture, [x, y], radius, [face, if state == State::Learnt { Tone::Snow } else { Tone::Night }]);
+                shape::hexagon(
+                    picture,
+                    [x, y],
+                    radius,
+                    [face, if state == State::Learnt { Tone::Snow } else { Tone::Night }],
+                );
             } else {
                 shape::hexagon(picture, [x, y], radius, [face, border]);
             }
@@ -1080,7 +1100,8 @@ impl Tree {
             let (words, y) = (self.ore(game).to_string(), y + (LETTERS_BIG - LETTERS) / 2);
             let left = 10 + sign.width + 4;
             text::line(picture, &words, left, y, false, Tone::Snow);
-            if next != 0 {
+            // On a low screen a name stands there.
+            if next != 0 && (look() != 0 || !plan.upright || plan.field[3] >= 220) {
                 let left = left + text::width(&words, false) + 2;
                 text::line(picture, &column::signed(next), left, y, false, Tone::Glacier);
             }
@@ -1229,7 +1250,7 @@ fn scene(look: Option<usize>, at: At) -> Box<Play> {
             let learnt = "learnt red rank2 panels crossing drill\nlearnt blue rank2 drill";
             let blue = "skills blue rank2 rank3 drill harvest";
             let found = format!("{red}\nred rank2 63\n{found}\n{blue}\n{learnt}");
-            (13, found, &[11, 14], &[11, 12, 14, 15, 17, 18])
+            (15, found, &[11, 14], &[11, 12, 14, 15, 17, 18])
         }
         At::End => {
             let all = "rank2 rank3 panels crossing again drill harvest deep tower high";
@@ -1263,3 +1284,76 @@ pub(crate) const SCENES: &[Scene] = &[
     ("hive-middle", || scene(Some(2), At::Middle)),
     ("hive-all", || scene(Some(2), At::End)),
 ];
+
+#[cfg(test)]
+mod tests {
+    use rules::{Level, campaign};
+
+    use super::*;
+    use crate::Screen;
+
+    /// No name touches another one, a skill or an edge, whatever is in hand, on all three.
+    #[test]
+    fn names_stand_apart_on_every_screen() {
+        let learnt =
+            "skills red rank2 rank3 panels crossing again drill harvest deep tower high\nlearnt red rank2";
+        let first = hand::land(&format!("{}\n{learnt}\nstore 40 13 7", hand::RED));
+        let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+        let screens = [
+            (780, 1688, 2.0, 47.0, 34.0),
+            (1170, 2400, 3.0, 47.0, 34.0),
+            (390, 800, 1.0, 0.0, 0.0),
+            (1170, 1402, 2.0, 0.0, 0.0),
+            (585, 701, 1.0, 0.0, 0.0),
+            (520, 740, 2.0, 0.0, 0.0),
+            (640, 1136, 2.0, 20.0, 0.0),
+            (1440, 856, 1.0, 0.0, 0.0),
+            (1920, 1036, 1.0, 0.0, 0.0),
+            (2532, 1082, 3.0, 0.0, 21.0),
+        ];
+        let mut wrong = Vec::new();
+        for (look, (width, height, density, above, below)) in
+            (0..3).flat_map(|look| screens.map(|screen| (look, screen)))
+        {
+            LOOK.set(look);
+            let screen = Screen { width, height, density, covered: [above, 0.0, below, 0.0] };
+            let zones = Zones::new(&screen);
+            for id in 0..ALL {
+                let mut tree = Tree::with(Some(id), Own { found: [true; ALL], ..Own::default() });
+                tree.step(&game, &zones, 1.0, true);
+                let mut picture = screen.picture();
+                let plan = Plan::new(&zones);
+                let words = text::written(|| tree.draw(&mut picture, &game, &zones));
+                let spots = tree.layout(&plan).spots;
+                let case = format!("{look} {}x{} {}", zones.width, zones.height, NODES[id].name());
+                for (i, (one, [x, y, w, h])) in words.iter().enumerate() {
+                    if *x < 0 || x + w > zones.width || *y < zones.top {
+                        wrong.push(format!("{case}: {one} leaves the picture"));
+                    }
+                    for (other, [u, v, a, b]) in &words[..i] {
+                        let apart = x + w < *u || u + a < *x || y + h < *v || v + b < *y;
+                        if !apart && one != other {
+                            wrong.push(format!("{case}: {one} on {other}"));
+                        }
+                    }
+                    let own = (0..ALL).any(|id| NODES[id].name().contains(one.as_str()));
+                    for (at, spot) in spots.iter().enumerate().filter(|_| own) {
+                        let [u, v] = spot.at;
+                        let near = [u.clamp(*x, x + w) - u, v.clamp(*y, y + h) - v];
+                        if near[0].pow(2) + near[1].pow(2) < (spot.radius * 86 / 100).pow(2) {
+                            wrong.push(format!("{case}: {one} on the sign of {}", NODES[at].name()));
+                        }
+                    }
+                }
+                for spot in &spots {
+                    let [x, y] = spot.at;
+                    let low = if zones.upright { plan.plate[1] } else { zones.height };
+                    if x < spot.radius * 86 / 100 || y + spot.radius > low {
+                        wrong.push(format!("{case}: a sign at {x} {y} leaves its field"));
+                    }
+                }
+            }
+        }
+        assert!(wrong.is_empty(), "{} faults\n{}", wrong.len(), wrong[..wrong.len().min(40)].join("\n"));
+    }
+}

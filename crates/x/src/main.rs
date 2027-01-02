@@ -197,7 +197,8 @@ fn moment(scene: &str, size: &str, control: &str) -> Outcome {
     let mut all: Option<kit::Picture> = None;
     for at in 0..10 {
         let one = game.picture().clone();
-        let mut wide = all.unwrap_or_else(|| kit::Picture::new(one.width * 5, one.height * 2, kit::Tone::Night));
+        let mut wide =
+            all.unwrap_or_else(|| kit::Picture::new(one.width * 5, one.height * 2, kit::Tone::Night));
         for (i, tone) in one.tones.iter().enumerate() {
             let (x, y) = (i % one.width + at % 5 * one.width, i / one.width + at / 5 * one.height);
             wide.set(x as i32, y as i32, *tone);

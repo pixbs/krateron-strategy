@@ -61,7 +61,13 @@ pub(super) fn pillar(picture: &mut Picture, [x, foot]: [i32; 2], top: i32, radiu
         let far = if aside < 0 { -aside - 1 } else { aside };
         let edge = radius - (f64::from(far) * 0.5774) as i32;
         let tone = match aside {
-            _ if far == half - 1 => if lit { Tone::Snow } else { Tone::Shade },
+            _ if far == half - 1 => {
+                if lit {
+                    Tone::Snow
+                } else {
+                    Tone::Shade
+                }
+            }
             _ if aside < 0 => light,
             _ => dark,
         };

@@ -986,7 +986,12 @@ impl Place for Play {
             }
         }
         if !paused {
-            if !self.talk.speaks() && self.moving.is_none() && !watches && skills::asked() && !self.tree.is_open() {
+            if !self.talk.speaks()
+                && self.moving.is_none()
+                && !watches
+                && skills::asked()
+                && !self.tree.is_open()
+            {
                 self.tree.open(game);
                 self.hand = Hand::default();
                 self.changed = true;

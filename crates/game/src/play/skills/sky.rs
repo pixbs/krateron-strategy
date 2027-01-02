@@ -17,7 +17,8 @@ const ASIDE: [f64; 4] = [-4.0, 5.0, -3.0, 4.0];
 fn bent(angle: f64) -> f64 {
     let angle = (angle + PI).rem_euclid(TAU) - PI;
     let far = angle.abs();
-    let out = if far < APART { far * FRONT / APART } else { FRONT + (far - APART) * (PI - FRONT) / (PI - APART) };
+    let out =
+        if far < APART { far * FRONT / APART } else { FRONT + (far - APART) * (PI - FRONT) / (PI - APART) };
     out * angle.signum()
 }
 
@@ -48,7 +49,11 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], turn: f64) -> Layout 
         let out = first + (high - first) * node.tier as f64 / long;
         let (sin, cos) = bent(angle).sin_cos();
         let beside = ASIDE[node.tier] * if near > 0.0 { 1.0 } else { 0.6 };
-        let round = if high > wide { 1.0 - (1.0 - wide / high) * sin.abs() } else { 1.0 + (wide / high - 1.0) * sin.abs() };
+        let round = if high > wide {
+            1.0 - (1.0 - wide / high) * sin.abs()
+        } else {
+            1.0 + (wide / high - 1.0) * sin.abs()
+        };
         let out = if cos < 0.0 { out * (1.0 + (deep / high - 1.0) * -cos) } else { out };
         let at = [
             x + (sin * out * round + cos * beside).round() as i32,
