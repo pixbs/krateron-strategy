@@ -5,7 +5,7 @@ use crate::board::neighbours;
 use crate::midway::waits;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Realm, Side, State, TileId, living, realms};
-use crate::turn::settle;
+use crate::turn::{feeds, settle};
 
 /// After so many turns the drills leave over the same again: `DRILL_EATS`.
 const ROUND: u32 = 3;
@@ -107,9 +107,8 @@ fn overgrow(state: &mut State) {
         && let Some(from) = spires.pop()
     {
         for &at in neighbours(state.n, from) {
-            let tile = &mut state.tiles[at];
-            if tile.land && tile.cover == Cover::Empty && tile.unit.is_none() {
-                tile.cover = Cover::Spires;
+            if feeds(state, at) {
+                state.tiles[at].cover = Cover::Spires;
                 spires.push(at);
             }
         }

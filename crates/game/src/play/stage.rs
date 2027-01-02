@@ -1552,7 +1552,7 @@ mod tests {
                 let side = random.chance(60).then_some(side);
                 let unit = side.filter(|_| random.chance(30)).map(|side| {
                     let rank = random.pick(&[rules::Rank::One, rules::Rank::Two, rules::Rank::Three]);
-                    rules::Unit { side, rank, born: 0, acted: random.chance(50) }
+                    rules::Unit { side, rank, born: 0, acted: random.chance(50), ember: false }
                 });
                 let cover = random.pick(&covers[..few]);
                 let tile = Ground { land: true, side, cover, base_born: None, unit };

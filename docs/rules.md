@@ -105,11 +105,11 @@ Panels and drills can be built under an own unit. Towers exist only where a leve
 | R-UNIT-10 | The tile a unit ends on becomes its side's. |
 | R-UNIT-11 | No unit stands on a base or a tower of its own side: it cannot end its move there and cannot be bought there. |
 
-Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm, then the ore of Harvest, then the land it left (R-SKL-07). The random draws follow this order. A new unit is paid for first, then the same steps follow from the claim on.
+Order inside one move: rival unit gone, unit moved, tile claimed, cover cleared, share of the ore paid, base gone, the loser's parts settled, then the mover's realm, then the ore of Harvest or Salvage, then the land it left (R-SKL-07). The random draws follow this order. A new unit is paid for first, then the same steps follow from the claim on.
 
 ## Skills
 
-Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing again`, `drill harvest deep`, `tower high`.
+Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing again`, `drill harvest deep`, `tower high gate`, `walk ram landing`, `bright ember gardener`, `salvage barter callup`.
 
 | Id | Rule |
 |---|---|
@@ -122,6 +122,16 @@ Only in a level that lists them. Four chains: `rank2 rank3`, `panels crossing ag
 | R-SKL-08 | Again. A unit that has used its move gets it back: 3 energy from its realm, +3 for each Again of this realm in this turn. Realms that join add up what they gave. |
 | R-SKL-09 | Harvest. A unit that clears spires (R-FOR-02) brings 2 ore to the realm the tile then belongs to. It counts as ore earned (R-STAT-01). A realm without a base gets nothing. |
 | R-SKL-10 | Deep drill. A drill that runs gives 3 ore instead of 2. |
+| R-SKL-11 | Gate. A unit that stands beside a tower of its realm, a high one too, may end its move on any tile of this realm beside one of its towers, however far. It walks there only if the tile has room for it (R-UNIT-11). |
+| R-SKL-12 | Long walk. 6 steps through own land, not 4 (R-UNIT-04). |
+| R-SKL-13 | Ram. A tower stops only rank 1 (R-GRD-02): rank 2 enters it and walks past it, as rank 3 does. A high tower with energy lets nobody in, as before. |
+| R-SKL-14 | Landing. A new unit bought onto land that is not its own (R-UNIT-01) has not used its move. |
+| R-SKL-15 | Bright panels. Panels give 3 energy, not 2 (R-ECO-03). |
+| R-SKL-16 | Ember. A unit that would go dark (R-UNIT-03) stays and takes nothing. Can the store not pay for it at the end of the next own turn either, it goes dark. Once it was paid for it can glow again. |
+| R-SKL-17 | Gardener. No spires seed a tile of this side (R-FOR-03). Those that stand there stay. |
+| R-SKL-18 | Salvage. A unit that enters panels, a drill or a tower of another side, a high one too, brings 2 ore to the realm the tile then belongs to. Otherwise as R-SKL-09. |
+| R-SKL-19 | Barter. A command of the own turn, for a base: 4 energy of its store become 1 ore, as often as there is energy. It counts as ore earned (R-STAT-01). Undo takes it back. |
+| R-SKL-20 | Call-up. A new unit costs 4 ore at most (R-UNIT-01). |
 
 ## Bases and realms
 

@@ -6,7 +6,7 @@ use crate::act::Event;
 use crate::board::neighbours;
 use crate::midway::happen;
 use crate::skill::{Skill, knows};
-use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, living, realms};
+use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, Unit, living, realms};
 use crate::tie::{shut_in, tie};
 
 /// Energy a drill takes a turn: R-ECO-04.
@@ -22,6 +22,13 @@ pub const RIVAL_WINS: (u32, u32) = (60, 3);
 /// Ore a running drill of this side gives a turn: R-SKL-10.
 pub fn drill_gives(state: &State, side: Side) -> i32 {
     DRILL_GIVES + i32::from(knows(state, side, Skill::Deep))
+}
+
+/// What a tile of this side gives a turn by itself: `income`, and R-SKL-15.
+pub fn yields(state: &State, side: Side, cover: Cover) -> Store {
+    let mut gives = income(cover);
+    gives.energy += i32::from(cover == Cover::Panels && knows(state, side, Skill::Bright));
+    gives
 }
 
 /// What a tile gives a turn by itself: R-ECO-01 to R-ECO-03, R-ECO-06. A high tower takes: R-BLD-06.
@@ -109,7 +116,7 @@ pub(crate) fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mu
     let mut units = Vec::new();
     for &at in &realm.tiles {
         let tile = state.tiles[at];
-        let gain = income(tile.cover);
+        let gain = yields(state, side, tile.cover);
         store += gain;
         state.earned[side as usize] += gain.ore;
         match tile.cover {
@@ -125,11 +132,18 @@ pub(crate) fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mu
     for (_, unit) in &units {
         store -= unit.rank.upkeep();
     }
+    let embers = knows(state, side, Skill::Ember);
     for (at, unit) in units {
-        if store.ore >= 0 && store.energy >= 0 {
-            break;
+        let pays = store.ore >= 0 && store.energy >= 0;
+        let ember = !pays && embers && !unit.ember;
+        state.tiles[at].unit = Some(Unit { ember, ..unit });
+        if pays {
+            continue;
         }
         store += unit.rank.upkeep();
+        if ember {
+            continue;
+        }
         state.tiles[at].unit = None;
         state.lost[side as usize] += 1;
         events.push(Event::Dark { at, unit });
@@ -151,6 +165,13 @@ pub(crate) fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mu
     events.push(Event::Income { at: base, side, change: store });
 }
 
+/// Whether spires can grow here: R-FOR-03, R-SKL-17.
+pub(crate) fn feeds(state: &State, at: TileId) -> bool {
+    let tile = state.tiles[at];
+    let tended = tile.side.is_some_and(|side| knows(state, side, Skill::Gardener));
+    tile.land && tile.cover == Cover::Empty && tile.unit.is_none() && !tended
+}
+
 /// R-FOR-03.
 fn grow(state: &mut State, events: &mut Vec<Event>) {
     let spires: Vec<TileId> =
@@ -159,11 +180,8 @@ fn grow(state: &mut State, events: &mut Vec<Event>) {
         if !state.random.chance(state.spires) {
             continue;
         }
-        let free = |t: &TileId| {
-            let tile = state.tiles[*t];
-            tile.land && tile.cover == Cover::Empty && tile.unit.is_none()
-        };
-        let free: Vec<TileId> = neighbours(state.n, from).iter().copied().filter(free).collect();
+        let near = neighbours(state.n, from).iter().copied();
+        let free: Vec<TileId> = near.filter(|&at| feeds(state, at)).collect();
         if !free.is_empty() {
             let to = state.random.pick(&free);
             state.tiles[to].cover = Cover::Spires;

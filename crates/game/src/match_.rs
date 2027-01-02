@@ -518,7 +518,7 @@ impl Lost {
         let taker = events.iter().find_map(|event| match event {
             Event::Moved { unit, .. } => Some(*unit),
             Event::Made { what: Purchase::Unit, side, .. } => {
-                Some(Unit { side: *side, rank: Rank::One, born: before.turn, acted: true })
+                Some(Unit { side: *side, rank: Rank::One, born: before.turn, acted: true, ember: false })
             }
             _ => None,
         });
