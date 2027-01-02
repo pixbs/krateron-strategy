@@ -156,6 +156,8 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
+key.follow: Follow
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -512,6 +514,9 @@ skill.learnt: Learnt.
 skill.you-have: You have {ore}.
 skill.learn-first: Learn {skill} first.
 skill.win-planet: Win {planet} to get it.
+# Which rivals have learnt it: one by the name of its side, before several stand their stones.
+skill.has-it: {side} has it.
+skill.have-it: They have it.
 
 # What a planet gives besides skills: more choice in free play.
 gift.free: Free

@@ -126,6 +126,7 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 鏡頭跟隨
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
@@ -387,6 +388,8 @@ skill.learnt: 學會了。
 skill.you-have: 你有{ore}塊。
 skill.learn-first: 要先學會{skill}。
 skill.win-planet: 攻下「{planet}」就能得到。
+skill.has-it: {side}學會了。
+skill.have-it: 他們學會了。
 
 gift.free: 自由模式
 gift.size-6: 大小6

@@ -124,6 +124,7 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Folgen
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
@@ -415,6 +416,8 @@ skill.learnt: Gelernt.
 skill.you-have: Du hast {ore}.
 skill.learn-first: Lerne erst {skill}.
 skill.win-planet: Gewinne dafür: {planet}.
+skill.has-it: {side} kann es.
+skill.have-it: Sie können es.
 
 gift.free: Frei
 gift.size-6: Größe 6
