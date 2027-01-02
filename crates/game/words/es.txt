@@ -659,6 +659,7 @@ logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa
 logbook.tether: Sellan formularios, y hay un formulario para el sello.
 logbook.shell: Mantienen la vista despejada, y tú estás en medio.
 logbook.fortress: Llevan cien años levantando murallas, a ver si viene alguien.
+logbook.planets: Planetas
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo

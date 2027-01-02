@@ -504,6 +504,7 @@ In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the
 
 - **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
 - **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
+- **Planets**: the last page. Each galaxy the map shows, with how many of its planets are won and a dot for each planet, red once it is won, apart by solar system. Ring stands behind it: it keeps the count. A new galaxy is there by itself.
 - A new figure is there by itself as soon as a level lets it speak, and a test asks for its lines: `logbook.<figure>.1` for the first meeting, more once more of its story is over. A new people comes with its things in the store.
 
 ## Free play

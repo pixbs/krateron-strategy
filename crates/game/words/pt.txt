@@ -614,6 +614,7 @@ logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
 logbook.tether: Carimbam formulários, e há um formulário para o carimbo.
 logbook.shell: Mantêm a vista limpa, e você está bem no meio dela.
 logbook.fortress: Há cem anos constroem muralhas e torcem por uma visita.
+logbook.planets: Planetas
 
 who.ring: Anel
 who.hood: Capuz
