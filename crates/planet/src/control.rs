@@ -587,24 +587,6 @@ impl Control {
         }
     }
 
-    /// Where a place lies that is out of sight: the way to it from the middle, right and up. None if it is seen.
-    pub fn points(&self, up: Vec3) -> Option<[f64; 2]> {
-        let camera = Camera::new(self.view, self.radius, self.frame, None);
-        let (w, h) = (self.frame.width as f64, self.frame.height as f64);
-        let p = up * self.radius;
-        let spot = camera.place(p);
-        let (x, y) = (f64::from(spot.x), h - f64::from(spot.y));
-        let inside = x > 4. && x < w - 4. && y > self.frame.above - 12. && y < h - self.frame.below;
-        if inside && up.dot((camera.eye - p).unit()) > 0. { None } else { Some(self.toward(up)) }
-    }
-
-    /// The way to a place from the middle, right and up.
-    pub fn toward(&self, up: Vec3) -> [f64; 2] {
-        let [x, y, _] = turn::seen(self.lines(), turn::seen(turn::of(self.view), exact(up)));
-        let far = x.hypot(y);
-        if far < 0.01 { [0., 1.] } else { [x / far, y / far] }
-    }
-
     /// Takes hold of the ground under the fingers.
     fn grab(&mut self) {
         self.grip = (!self.fingers.is_empty()).then(|| {

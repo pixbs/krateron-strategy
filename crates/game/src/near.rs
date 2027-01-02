@@ -156,7 +156,6 @@ impl Near {
         if let Some(stage) = self.mine() {
             stage.step(0., full(zones, at, radius), still);
             stage.draw_over(picture);
-            stage.draw_marks(picture);
         }
     }
 

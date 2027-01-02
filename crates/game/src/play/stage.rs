@@ -5,7 +5,7 @@
 
 use kit::bar;
 use kit::plate::Told;
-use kit::{Picture, Tone, shape};
+use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
@@ -14,7 +14,6 @@ use planet::turn::{self, FOLLOW, NEAR};
 use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
-use std::cell::RefCell;
 use std::sync::atomic::Ordering::Relaxed;
 
 use super::hud::Zones;
@@ -108,25 +107,6 @@ enum Last {
     LeftOut,
 }
 
-/// At the rim: a base that is out of sight.
-#[derive(Clone, Copy)]
-struct Mark {
-    place: usize,
-    side: u8,
-    spot: [f64; 2],
-    /// Right and down.
-    way: [f64; 2],
-}
-
-/// From the middle of a mark to its point, back to its flat side, and half of how wide that is: longer than wide, else
-/// nobody sees which corner points. How far outside of the air it lies, and at least from the edge of the picture.
-const LONG: [f64; 3] = [11., 7., 7.5];
-const LARGE: f64 = 9.;
-const OUTSIDE: f64 = 7.;
-const INSIDE: f64 = 11.;
-/// Degrees the picture is turned at which the mark of the own base is there though one sees the base.
-const LEANS: f64 = 25.;
-
 pub(crate) struct Stage {
     globe: Globe,
     /// The tile of the planet for each tile of the rules, and back.
@@ -176,14 +156,10 @@ pub(crate) struct Stage {
     part: f64,
     /// A match opens near the own base.
     at_home: bool,
-    in_match: bool,
     /// Where the way to how it opens begins, and how much of it is done.
     start: Option<(View, f64)>,
     /// The tiles of the planet with a base, and whose they are.
     bases: Vec<(usize, u8)>,
-    /// The marks in the last picture, and one that a finger is on, with where it came down.
-    marks: RefCell<Vec<Mark>>,
-    aimed: Option<(u32, [f32; 2], Mark)>,
     /// The shell tells of a pointer without a button: a mouse, more exact than a finger.
     mouse: bool,
     time: f64,
@@ -199,7 +175,6 @@ impl Stage {
     pub fn played(state: &State, scenery: Scenery) -> Self {
         let mut new = Self::of(state, scenery);
         new.at_home = NEAR.load(Relaxed);
-        new.in_match = true;
         new
     }
 
@@ -261,11 +236,8 @@ impl Stage {
             rolls: false,
             part: 0.,
             at_home: false,
-            in_match: false,
             start: None,
             bases: Vec::new(),
-            marks: RefCell::default(),
-            aimed: None,
             mouse: false,
             time: 0.,
         }
@@ -412,105 +384,6 @@ impl Stage {
         self.control.view()
     }
 
-    /// Nobody has touched it: no mark points anywhere while it turns by itself.
-    fn find_marks(&self, picture: &Picture) -> Vec<Mark> {
-        let (Some(Room { x, y, frame }), Some([a, b, radius])) = (self.room, self.circle()) else {
-            return Vec::new();
-        };
-        if self.rolls {
-            return Vec::new();
-        }
-        let free = (frame.below - frame.above) / 2.;
-        let middle = [frame.width as f64 / 2. + f64::from(x), frame.height as f64 / 2. - free + f64::from(y)];
-        let radius = radius - bar::FAR + OUTSIDE;
-        let low = (f64::from(y) + frame.height as f64 - frame.below + if self.in_match { -8. } else { 14. }).min(picture.height as f64 - INSIDE);
-        let edges = [
-            [INSIDE, picture.width as f64 - INSIDE],
-            [(f64::from(y) + frame.above - 14.).max(INSIDE), low],
-        ];
-        let mark = |&(place, side): &(usize, u8)| {
-            let up = self.globe.up(place);
-            let leans = side == PLAYER as u8 && turn::is_free() && self.control.tilt().abs() > LEANS;
-            let [right, up] = self.control.points(up).or(leans.then(|| self.control.toward(up)))?;
-            let way = [right, -up];
-            // To the circle around the planet, or to the edge of what is free, whatever comes first.
-            let from = [middle[0] - a, middle[1] - b];
-            let along = from[0] * way[0] + from[1] * way[1];
-            let rest = along * along - from[0] * from[0] - from[1] * from[1] + radius * radius;
-            let mut far = -along + rest.max(0.).sqrt();
-            for i in 0..2 {
-                if way[i].abs() > 1e-6 {
-                    far = far.min((edges[i][usize::from(way[i] > 0.)] - middle[i]) / way[i]);
-                }
-            }
-            Some(Mark { place, side, spot: [0, 1].map(|i| middle[i] + way[i] * far), way })
-        };
-        let mut marks: Vec<Mark> = self.bases.iter().filter_map(mark).collect();
-        // Two never lie on each other.
-        for _ in 0..12 {
-            for i in 0..marks.len() {
-                for k in i + 1..marks.len() {
-                    let [p, q] = [marks[i].spot, marks[k].spot];
-                    let (u, v) = (q[0] - p[0], q[1] - p[1]);
-                    let apart = u.hypot(v);
-                    if apart < 2.2 * LARGE {
-                        let (u, v) = if apart < 0.1 { (1., 0.) } else { (u / apart, v / apart) };
-                        let goes = (2.2 * LARGE - apart) / 2. + 0.1;
-                        marks[i].spot = [p[0] - u * goes, p[1] - v * goes];
-                        marks[k].spot = [q[0] + u * goes, q[1] + v * goes];
-                    }
-                }
-            }
-            for mark in &mut marks {
-                mark.spot = [0, 1].map(|i| mark.spot[i].clamp(edges[i][0], edges[i][1].max(edges[i][0])));
-            }
-        }
-        marks
-    }
-
-    /// Marks at the rim point to the bases that are out of sight, with the cuts of their side.
-    pub fn draw_marks(&self, picture: &mut Picture) {
-        let marks = self.find_marks(picture);
-        for Mark { side, spot, way: [right, down], .. } in &marks {
-            let [x, y] = spot.map(|v| v.round() as i32);
-            let [point, back, wide] = LONG;
-            let half = point as i32 + 1;
-            let inside = |u: f64, v: f64| {
-                let (along, across) = (u * right + v * down, v * right - u * down);
-                // A notch in the flat side makes an arrow of it.
-                let notch = (1. - across.abs() / wide) * 3.;
-                along >= notch - back && across.abs() * (point + back) <= wide * (point - along)
-            };
-            let place = [x - half, y - half, 2 * half, 2 * half];
-            shape::trace(picture, place, inside, [Tone::side(*side), Tone::Night]);
-            let cuts = f64::from(*side);
-            for (i, k) in (0..2 * half).flat_map(|i| (0..2 * half).map(move |k| (i, k))) {
-                let [u, v] = [i, k].map(|at| f64::from(at - half) + 0.5);
-                let along = u * right + v * down;
-                let is_cut = (0..*side).any(|cut| (along - (f64::from(cut) - cuts / 2.) * 3. + 0.3).abs() < 0.5);
-                if is_cut && inside(u, v) {
-                    picture.set(place[0] + i, place[1] + k, Tone::Night);
-                }
-            }
-        }
-        *self.marks.borrow_mut() = marks;
-    }
-
-    fn mark_at(&self, x: f32, y: f32) -> Option<Mark> {
-        let point = self.room?.frame.point;
-        let away = |mark: &Mark| (mark.spot[0] - f64::from(x)).hypot(mark.spot[1] - f64::from(y)) * point;
-        let marks = self.marks.borrow();
-        marks.iter().filter(|mark| away(mark) < FINGER / 2.).min_by(|a, b| away(a).total_cmp(&away(b))).copied()
-    }
-
-    /// To a base: the own one stands upright then.
-    fn go_to(&mut self, mark: Mark) {
-        let (up, zoom) = (self.globe.up(mark.place), self.control.heads().zoom);
-        self.taken();
-        let own = mark.side == PLAYER as u8;
-        self.control.fly(if own { self.control.upright(up, zoom) } else { self.control.facing(up, zoom) });
-    }
-
     /// The planet is in the hand of the player: it goes nowhere by itself.
     fn taken(&mut self) {
         self.rolls = false;
@@ -624,24 +497,6 @@ impl Stage {
         let room = self.room?;
         let to = |x: f32, y: f32| (x - room.x as f32, y - room.y as f32);
         match input {
-            Input::Press { id, x, y } if !self.control.held() && self.mark_at(x, y).is_some() => {
-                self.aimed = self.mark_at(x, y).map(|mark| (id, [x, y], mark));
-            }
-            Input::Release { id, .. } if self.aimed.is_some_and(|(finger, ..)| finger == id) => {
-                let (.., mark) = self.aimed.take()?;
-                self.go_to(mark);
-            }
-            Input::Cancel { id } if self.aimed.is_some_and(|(finger, ..)| finger == id) => self.aimed = None,
-            Input::Move { id, x, y } if self.aimed.is_some_and(|(finger, ..)| finger == id) => {
-                let (_, [a, b], _) = self.aimed?;
-                if f64::from((x - a).hypot(y - b)) * room.frame.point > 10. {
-                    self.aimed = None;
-                    self.tap(Input::Press { id, x: a, y: b });
-                    self.aimed = None;
-                    let (a, b) = to(a, b);
-                    self.control.press(id, a, b, !self.mouse);
-                }
-            }
             Input::Slide { right, down } => {
                 self.taken();
                 self.control.slide(right.into(), down.into());

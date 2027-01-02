@@ -1027,7 +1027,6 @@ impl Place for Play {
                 self.sky.draw(picture, stage);
                 if !self.talk.speaks() {
                     view.draw_goal(picture, stage);
-                    stage.draw_marks(picture);
                 }
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);

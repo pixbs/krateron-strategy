@@ -811,7 +811,6 @@ impl Ending {
             self.turns.draw(picture, zones, (&self.says, self.said), still);
             return;
         }
-        stage.draw_marks(picture);
         self.print(picture, zones);
         let last = self.items.len() - 1;
         for (i, (item, place)) in self.items.iter().zip(self.keys(zones)).enumerate() {
