@@ -30,7 +30,7 @@ skills blue rank2 panels drill
 learnt red rank2
 learnt blue rank2
 spread 0
-stock red 11 6
+stock red 10 6
 stock yellow 5 6
 stock blue 5 6
 rival yellow short hostility 40
@@ -41,16 +41,16 @@ ground pearl
 colours pearl
 land 0 4 6-9 11-12 15 22-23 25-28 30-31 33 35-37 42 45-46 49-51 66-67 70 76-78 81-82 85 88 150 247-248 250
 red 22-23 26-28 30-31
-yellow 0 6-7 11 66-67 70
-blue 25 76-77 81 247-248 250
-base 27 66 248
+yellow 0 6-7 51 66-67 70
+blue 25 76-77 81-82 247-248
+base 27 51 82
 red rank1 23 31
 yellow rank1 0 7
 blue rank1 25 81
 wave 2 yellow rank1 70 67
 wave 4 yellow rank1 70 67
 wave 6 yellow rank1 70 67
-wave 6 blue rank2 250
+wave 6 blue rank2 247
 wave 6 blue rank3 49
 wave 8 blue rank3 88
 when round 5
@@ -60,11 +60,10 @@ hard wave 2 yellow rank1 70 67
 hard wave 4 yellow rank1 70 67
 hard wave 6 yellow rank1 70 67
 hard wave 8 yellow rank1 70 67
-hard wave 2 blue rank2 250
-hard wave 4 blue rank2 250
+hard wave 2 blue rank2 247
+hard wave 4 blue rank2 247
 hard wave 6 blue rank3 49
 hard wave 9 blue rank3 88
-hard stock red 10 6
 
 level 122
 after 121
@@ -176,7 +175,7 @@ hard when base 229 falls ore blue 5
 hard stock yellow 7 8
 hard stock green 7 8
 hard stock blue 7 8
-hard par 10
+hard par 9
 
 level 124
 after 122 123

@@ -794,6 +794,10 @@ logbook.lady.2: A little to the left. Yes. One gets used to you.
 logbook.commander.1: Have you seen our walls? Please, take your time.
 # He wrote down ninety pages of questions about the attack.
 logbook.commander.2: Page two of ninety. Which tower did you like best?
+# Plug, the exchange. It has no idea with whom it will connect you, and that does not worry it.
+logbook.plug.1: One moment. I connect you. With whom, we will hear.
+# Its line home is free and nobody has spoken. To the player, who never says a word. Friendly, no reproach.
+logbook.plug.2: I keep your line open. You only have to say something.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.

@@ -568,6 +568,8 @@ logbook.lady.1: 您要是不在，能看见的会更多。
 logbook.lady.2: 往左一点。对。看着看着，也就习惯您了。
 logbook.commander.1: 我们的城墙，您看过了吗？请慢慢看。
 logbook.commander.2: 第二页，一共九十页。您最喜欢哪一座哨塔？
+logbook.plug.1: 请稍等，为您转接。是谁接，听了就知道。
+logbook.plug.2: 您的线，我一直留着。您只要说句话就行。
 logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
 logbook.keep: 他们什么都藏，连没人找的东西也藏。
 logbook.saucer: 主人早就不在了，机器还在接着干活。

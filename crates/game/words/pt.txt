@@ -608,6 +608,8 @@ logbook.lady.1: Sem vocês se veria melhor.
 logbook.lady.2: Um pouco à esquerda. Isso. Acaba-se acostumando com vocês.
 logbook.commander.1: Já viram as nossas muralhas? Olhem sem pressa, por favor.
 logbook.commander.2: Página dois de noventa. De qual torre você mais gostou?
+logbook.plug.1: Um momento. Vou transferir. Para quem, já vamos saber.
+logbook.plug.2: Deixo a sua linha aberta. É só dizer alguma coisa.
 logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
 logbook.keep: Escondem tudo, até o que ninguém procura.
 logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
