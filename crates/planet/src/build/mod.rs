@@ -439,7 +439,10 @@ impl Globe {
     }
 
     fn pixel(&self, id: usize, place: Point3) -> Option<[i32; 2]> {
-        let camera = self.camera.as_ref()?;
+        self.pixel_in(self.camera.as_ref()?, id, place)
+    }
+
+    fn pixel_in(&self, camera: &Camera, id: usize, place: Point3) -> Option<[i32; 2]> {
         if self.up(id).dot(camera.toward) < FACING {
             return None;
         }
@@ -475,14 +478,43 @@ impl Globe {
     /// what keeps away from it does not tremble with its breath.
     pub fn figures(&self, id: usize) -> Vec<[i32; 4]> {
         let Some((_, rank, _)) = self.stances.iter().find(|(at, ..)| *at == id) else { return Vec::new() };
-        let Some(camera) = &self.camera else { return Vec::new() };
+        self.camera.as_ref().map_or(Vec::new(), |camera| self.squad(camera, id, *rank))
+    }
+
+    fn squad(&self, camera: &Camera, id: usize, rank: u8) -> Vec<[i32; 4]> {
         let (big, wide) = (f64::from(camera.big()), (camera.head() + 0.15) as i32);
-        let heads = units::tops(&self.world, id, *rank, &Default::default())[0];
+        let heads = units::tops(&self.world, id, rank, &Default::default())[0];
+        let pixel = |place| self.pixel_in(camera, id, place);
         let figure = |[x, y, z]: Point3| {
-            let ([middle, head], [_, foot]) = (self.pixel(id, [x, y, z * big])?, self.pixel(id, [x, y, 0.])?);
+            let ([middle, head], [_, foot]) = (pixel([x, y, z * big])?, pixel([x, y, 0.])?);
             Some([middle - wide, head - wide, middle + wide, foot.max(head + wide)])
         };
         heads.into_iter().filter_map(figure).collect()
+    }
+
+    /// The first of these views in which these tiles, what is built there and the units on them lie above a row of pixels,
+    /// and none of them is turned away.
+    pub fn above(
+        &self,
+        mut views: impl Iterator<Item = View>,
+        frame: Frame,
+        tiles: &[usize],
+        row: i32,
+    ) -> Option<View> {
+        let mesh = &self.ground.mesh;
+        let faces = mesh.faces.iter().filter(|f| f.only != Only::Near && tiles.contains(&f.tile.into()));
+        let points = faces.flat_map(|f| &mesh.points[f.first as usize..][..f.count.into()]);
+        let points: Vec<Vec3> = points.map(|point| point.at).collect();
+        views.find(|view| {
+            let camera = Camera::new(*view, self.planet.radius, frame, None);
+            let stands = |id: &usize| {
+                let unit = self.world.sites[*id].unit;
+                let squad = unit.map_or(Vec::new(), |unit| self.squad(&camera, *id, unit.rank));
+                self.up(*id).dot(camera.toward) >= FACING && squad.iter().all(|[.., foot]| *foot < row)
+            };
+            let high = |at: &Vec3| camera.height as f32 - camera.place(*at).y < row as f32;
+            tiles.iter().all(stands) && points.iter().all(high)
+        })
     }
 
     /// The direction of a tile.
