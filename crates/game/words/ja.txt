@@ -245,6 +245,9 @@ guarded.tower: 隣に塔がある。
 guarded.high-tower: 隣に高い塔がある。
 guarded.needs: ランク{rank}が必要。
 guarded.never: 電力があるうちは、誰も入れない。
+fog.name: 霧
+fog.text: まだ行ったことのない場所。霧が晴れるまで、ユニットは入れない。
+fog.before: 最後に見たときの様子。もう一度見えるまで、ユニットは入れない。
 guarded.nobody: 入れない
 missed.name: そこには置けない
 missed.text: 何も買っていない。
@@ -273,6 +276,7 @@ stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
 rival.lost-base-text ore=0: 相手には新しい基地ができた。
 rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
+rival.lost-base-fog: 相手の新しい基地は、あるとしても霧の中。
 rival.cut: {side}の土地が分断された
 rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
@@ -549,6 +553,7 @@ who.pilot: パイロット
 who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
+who.level: 水準器
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

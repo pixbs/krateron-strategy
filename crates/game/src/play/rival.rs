@@ -10,7 +10,6 @@ use rules::{
     gate,
 };
 
-use super::Play;
 use super::hand;
 use super::hud::Zones;
 use super::lost::Loss;
@@ -18,6 +17,7 @@ use super::midway::Comes;
 use super::motion::Motion;
 use super::skills;
 use super::stage::{Stage, Tap};
+use super::{Play, fog};
 use crate::match_::{Ahead, Match, PLAYER};
 use crate::place::{Frame, Place, Shared};
 use crate::scenes::Scene;
@@ -180,12 +180,19 @@ impl Watch {
     }
 
     fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
-        // What nobody can see takes no time.
-        while game.ahead().front().is_some_and(|first| !seen(first)) {
+        // What nobody can see takes no time, but a whole turn in the fog is no flash of night.
+        let fog = game.state().fog.is_some();
+        while let Some(first) = game.ahead().front().filter(|first| !seen(first)) {
+            if fog && first.command == Command::End && self.time < fog::HOLDS {
+                return;
+            }
             self.obey(game);
         }
-        // The planet turns for the next move too.
-        while game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {}
+        // The planet turns for the next move too. In fog that may be far off.
+        let mut more = if fog { 2 } else { usize::MAX };
+        while more > 0 && game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {
+            more -= 1;
+        }
         let quiet: Vec<bool> = {
             let states = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
             let seen = states.zip(game.ahead()).filter(|(_, ahead)| seen(ahead));
@@ -202,12 +209,9 @@ impl Watch {
         let steps = if quiet.len() as f64 * slot > left { groups } else { quiet.len() };
         let slot = slot.min(left / steps as f64).max(0.02);
         let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
-        let way = match first.command {
-            Command::Move { from, to } if count == 1 => {
-                Some(gate(game.state(), from, to, game.state().side).unwrap_or([from, to]))
-            }
-            _ => None,
-        };
+        let side = game.state().side;
+        let way = moved(first).filter(|_| count == 1);
+        let way = way.map(|[from, to]| gate(game.state(), from, to, side).unwrap_or([from, to]));
         let learnt = match first.command {
             Command::Learn(_, skill) if count == 1 => Some(skill),
             _ => None,
@@ -304,9 +308,19 @@ impl Watch {
     }
 }
 
-/// The planet shows it, or the edge.
+/// The planet shows it, or the edge. In fog what he learns is told only if the player has met him: R-FOG-05.
 fn seen(ahead: &Ahead) -> bool {
-    matches!(ahead.command, Command::Learn(..)) || !places(his(ahead)).is_empty()
+    let knows = |skill| ahead.next.learnt[ahead.next.side as usize].contains(skill);
+    let learns = matches!(&ahead.command, Command::Learn(_, skill) if knows(skill));
+    learns || !places(his(ahead)).is_empty()
+}
+
+/// From where to where a unit goes, as far as it is seen.
+fn moved(ahead: &Ahead) -> Option<[TileId; 2]> {
+    ahead.events.iter().find_map(|event| match event {
+        Event::Moved { from, to, .. } => Some([*from, *to]),
+        _ => None,
+    })
 }
 
 /// Stones from one tile to another in the colour of a side, `laid` of them at most.
@@ -397,7 +411,7 @@ fn lists(game: &Match, count: usize, more: usize) -> Vec<Vec<TileId>> {
     let before = std::iter::once(game.state()).chain(game.ahead().iter().map(|ahead| &ahead.next));
     let mut moves = before.zip(game.ahead()).map(|(state, ahead)| (look(state, ahead), ahead));
     let ends: Vec<TileId> = moves.by_ref().take(count).flat_map(|(look, _)| look).collect();
-    let from = |ahead: &Ahead| if let Command::Move { from, .. } = ahead.command { Some(from) } else { None };
+    let from = |ahead: &Ahead| moved(ahead).map(|[from, _]| from);
     let mut lists = vec![ends.clone()];
     lists.push(ends.into_iter().chain(from(&game.ahead()[0]).filter(|_| count == 1)).collect());
     for (look, ahead) in moves.filter(|(_, ahead)| seen(ahead)).take(more) {
