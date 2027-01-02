@@ -25,8 +25,8 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Harp, "harp", HEIGHTS),
     (Who::Level, "level", 2 * HEIGHTS),
 ];
-/// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass. The machine has two tones for
-/// seven of its own.
+/// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass.
+/// The machine has two tones for seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine.
 const MARK: u8 = HEIGHTS;
