@@ -21,6 +21,7 @@ use rules::{
 };
 
 use super::stage::{Room, Stage};
+use crate::match_::colour;
 use crate::place::Still;
 use crate::scenes::Scene;
 
@@ -351,7 +352,12 @@ impl Motion {
             Event::BaseMoved { from, to, side } => {
                 // The light is there after half of the time, then the base rises.
                 if i < 3 {
-                    moves.push(Move::Fly { from, to, side: side as u8 + 1, share: 1.3 * part(3) - 0.1 });
+                    moves.push(Move::Fly {
+                        from,
+                        to,
+                        side: colour(&self.before, side) + 1,
+                        share: 1.3 * part(3) - 0.1,
+                    });
                 } else {
                     finish(state, event);
                     moves.push(Move::Rise { at: to, share: f64::from(i - 2) / 4. });

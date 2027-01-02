@@ -254,6 +254,7 @@ dear.ore: 광석이 {price} 필요하다. 지금은 {ore}.
 dear.energy: 전기가 {price} 필요하다. 지금은 {energy}.
 
 turn.theirs: 상대 차례다.
+turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
@@ -407,6 +408,7 @@ gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있�
 # THE END
 end.name: {planet},|{side}이 차지
 end.name side=red: {planet}|차지!
+end.won: {side}|승리
 end.turns: 턴
 end.units-lost: 잃은 유닛
 end.bases-lost: 잃은 기지

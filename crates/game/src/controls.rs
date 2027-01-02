@@ -5,7 +5,7 @@ use rules::{
     Command, Cover, Goal, Level, Purchase, Rank, Side, State, TileId, apply, campaign, guard, neighbours,
 };
 
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, called};
 use crate::place::{Frame, Place, Shared};
 use crate::play::hand::{self, Hand};
 use crate::play::hud::{Chosen, Zones};
@@ -129,14 +129,14 @@ fn tile(state: &State, at: TileId) -> String {
         None => word!("said.free"),
         Some(PLAYER) if !land => "",
         Some(PLAYER) => word!("said.yours"),
-        Some(side) => whose(side).text,
+        Some(side) => whose(state, side).text,
     };
     words::commas(&[cover, &unit, whose])
 }
 
 /// `blue`, where no sentence starts.
-pub(crate) fn whose(side: Side) -> Named {
-    match side {
+pub(crate) fn whose(state: &State, side: Side) -> Named {
+    match called(state, side) {
         Side::Red => named!("whose.red"),
         Side::Yellow => named!("whose.yellow"),
         Side::Green => named!("whose.green"),
@@ -161,7 +161,7 @@ pub(crate) fn tiles(stops: Vec<Stop>, n: usize, stage: &Stage, zones: &Zones) ->
 pub(crate) fn said(game: &Match, hand: &Hand) -> Vec<String> {
     let state = game.state();
     if state.side != PLAYER {
-        return vec![String::new(), word!("said.turn-of", side = whose(state.side))];
+        return vec![String::new(), word!("said.turn-of", side = whose(state, state.side))];
     }
     vec![chosen(game, hand), word!("said.turn", turn = state.turn + 1), news(game), goal(game)]
 }
@@ -209,7 +209,7 @@ fn news(game: &Match) -> String {
     for &side in state.sides.iter().filter(|side| **side != PLAYER) {
         let own = || state.tiles.iter().filter(|tile| tile.side == Some(side));
         let units = own().filter(|tile| tile.unit.is_some()).count();
-        parts.push(word!("said.rival", side = whose(side), land = own().count(), units = units));
+        parts.push(word!("said.rival", side = whose(state, side), land = own().count(), units = units));
     }
     if let Some(lost) = lost::open(game) {
         let (units, land, bases) = (lost.units.len(), lost.land.len(), lost.bases.len());

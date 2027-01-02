@@ -308,9 +308,9 @@ impl Teach {
         }
     }
 
-    /// Whether lessons come here: where somebody speaks, and in free play.
+    /// Whether lessons come here: where somebody speaks, and in free play of one person.
     pub fn has_lessons(shared: &Shared) -> bool {
-        let level = shared.save.playing.as_ref().map(Match::level);
+        let level = shared.save.playing.as_ref().filter(|game| !game.is_shared()).map(Match::level);
         level.is_some_and(|id| {
             id >= FREE || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
         })
@@ -381,7 +381,7 @@ impl Teach {
             let at = moment.seen(game, &here.first)?;
             let mut given = Vec::new();
             if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
-                given = vec![("who", line::side(side).into()), ("turns", left.into())];
+                given = vec![("who", line::side(game.state(), side).into()), ("turns", left.into())];
             }
             if let Some(left) = line::left(game).filter(|_| moment == Moment::Hold) {
                 given = vec![("turns", left.into())];

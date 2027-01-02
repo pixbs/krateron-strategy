@@ -135,6 +135,7 @@ fn first(game: &Value) -> State {
         turn: 0,
         side: Side::Red,
         sides: text(&settings["sides"]).chars().map(side).collect(),
+        people: vec![Side::Red],
         allow: vec![Purchase::Unit, Purchase::Rank2, Purchase::Rank3, Purchase::Panels, Purchase::Drill],
         skills: Vec::new(),
         own_skills: Default::default(),
