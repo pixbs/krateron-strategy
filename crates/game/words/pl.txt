@@ -671,6 +671,7 @@ logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.
 logbook.tether: Stemplują formularze. Na pieczątkę też jest formularz.
 logbook.shell: Dbają, by nic nie psuło widoku, a ty w nim stoisz.
 logbook.fortress: Od stu lat budują mury i marzą choćby o jednym gościu.
+logbook.planets: Planety
 
 # WHO SPEAKS
 who.ring: Pierścień

@@ -701,6 +701,7 @@ logbook.saucer: Машини працюють далі, хоч удома нік
 logbook.tether: Вони ставлять печатки на бланки. На печатку теж є бланк.
 logbook.shell: Вони бережуть чистий краєвид, а посеред нього стоїш ти.
 logbook.fortress: Вони сто років будують мури й мріють хоча б про одного гостя.
+logbook.planets: Планети
 
 # WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце

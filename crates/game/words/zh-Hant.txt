@@ -577,6 +577,7 @@ logbook.saucer: 主人早就不在了，機器還在繼續工作。
 logbook.tether: 他們在表格上蓋章，蓋章也要填表格。
 logbook.shell: 他們把風景打理得整整齊齊，而你就站在正中間。
 logbook.fortress: 他們蓋了一百年的城牆，一直希望有客人來。
+logbook.planets: 星球
 
 who.ring: 小環
 who.hood: 兜帽
