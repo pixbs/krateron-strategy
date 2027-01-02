@@ -53,14 +53,17 @@ fn search(cloud: usize) {
                 if upright {
                     kinds[nth] = if is_low { "low" } else { "tall" };
                 }
-                let spot = |[x, y]: [f64; 2]| {
-                    let parts = if upright { [x, y] } else { [y, x] };
-                    [0, 1].map(|i| (from[i] + to[i]) / 2. + parts[i] * (to[i] - from[i]) / 2.)
+                let lies = if !upright { 2 } else { usize::from(is_low) };
+                let turned = |[x, y]: [f64; 2]| if upright { [x, y] } else { [y, x] };
+                let [p, q] = crate::space::WAYS[cloud][lies].map(turned);
+                let spot = |at: [f64; 2]| {
+                    let parts = turned(at);
+                    [0, 1].map(|i| from[i] + (parts[i] - p[i]) * (to[i] - from[i]) / (q[i] - p[i]))
                 };
                 let mut fixed: Vec<[i32; 4]> = corners(&zones, map.coins).to_vec();
                 fixed.extend(map.plate(&zones));
                 fixed.extend(map.dots(&zones, &space).iter().map(|([x, y], _)| [x - 4, y - 4, 9, 9]));
-                let own = space.frees[cloud];
+                let was = space.frees[cloud];
                 let rows = |space: &Space| -> Vec<(usize, [i32; 4])> {
                     let labels = map.galaxy_labels((&zones, space, &camera), cloud);
                     labels.iter().map(|(_, label)| (label.rows.len(), label.place)).collect()
@@ -70,7 +73,7 @@ fn search(cloud: usize) {
                     if score[nth] >= 900. {
                         continue;
                     }
-                    space.frees[cloud] = free.map_or(own, spot);
+                    space.frees[cloud] = free.map_or(was, spot);
                     let mut suns: Vec<[i32; 2]> = clouds()[cloud]
                         .galaxies
                         .clone()
@@ -144,7 +147,9 @@ fn search(cloud: usize) {
                                     || seen(x + 7) && is_free([x + 7, y - h / 2, w, h])
                                     || seen(x - 6 - w) && is_free([x - 6 - w, y - h / 2, w, h])
                             };
-                            let small = w0.min(56);
+                            let (one, two) = text::broken(own(Item::Week), NARROW, false);
+                            let long = |words: &str| text::width(words, false) + 4;
+                            let small = long(one).max(two.map_or(0, long));
                             all += match () {
                                 () if fits(w0, h0) => 0.,
                                 () if fits(small, 50) => 1.,

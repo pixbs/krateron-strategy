@@ -31,7 +31,7 @@ const FORMS: [[[f64; 2]; 6]; 3] = [
 const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [0.1, 1.]];
 /// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
 /// keeps clear of their suns and names. Upright, in a low window, lying.
-const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
+pub const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
     [[[-1.35, 0.75], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
     [[[-1.2, 1.2], [0.9, -1.05]], [[-1.2, 1.5], [1.2, 0.]], [[-0.9, 1.2], [1.35, -1.2]]],
     [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.45], [1.35, -1.2]]],
