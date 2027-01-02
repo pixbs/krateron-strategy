@@ -406,8 +406,8 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/plug.bin"))),
         rest: 2,
         half: 38,
-        high: 30.0,
-        bend: 8.0,
+        high: 26.0,
+        bend: 11.0,
         seed: 3,
         upright: false,
         lifted: 0,
@@ -746,20 +746,20 @@ fn cage_moves(play: &mut Play, now: &Now) -> usize {
     play.lean(1, to, 4) * 3 + swing(now.seconds / if speaks { 0.25 } else { 0.7 }, 3)
 }
 
-/// A call: it rings along the wire from the socket to the plug, then nothing, then it rings again.
+/// A call: it rings from one end to the other, then nothing, then it rings again.
 fn plug_wave(q: f64, t: f64) -> f64 {
     let rings = (q * 0.07 - t * 2.4).rem_euclid(1.0) < 0.6;
     if rings { 0.35 + 0.65 * (q * 1.7 + t * 23.0).sin().abs() } else { 0.04 }
 }
 
-/// The plug looks around on its cord, and reaches out on some words: five turns, drawn back and reaching.
+/// It looks around, and on some words the receiver hops: five turns, on its hook and higher.
 fn plug_moves(play: &mut Play, now: &Now) -> usize {
     if now.mood != Mood::Calm {
         // Glad and low go as with the pilot.
         return pilot_moves(play, now);
     }
-    let reaches = now.speech.loud.is_some() && now.speech.words % 3 == 1;
-    five_turns(play, now, 0.8, (now.seconds * 0.6).sin() * 1.6) + if reaches { 5 } else { 0 }
+    let hops = now.speech.loud.is_some() && now.speech.words % 3 == 1;
+    five_turns(play, now, 0.8, (now.seconds * 0.6).sin() * 1.6) + if hops { 5 } else { 0 }
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.
