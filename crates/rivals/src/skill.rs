@@ -2,8 +2,8 @@
 //! so a skill is scored by what it opens, less its price.
 
 use rules::{
-    BARTER, CALLUP, Command, Cover, Event, Purchase, Rank, Rival, SALVAGE, Skill, State, TileId, apply, beside,
-    forecast, learnable, neighbours, price, reach, realm, skill_price,
+    BARTER, CALLUP, Command, Cover, Event, Purchase, Rank, Rival, SALVAGE, Skill, State, TileId, apply,
+    beside, forecast, learnable, neighbours, price, reach, realm, skill_price,
 };
 
 use crate::value::{self, EVEN, ORE, TILE, closes, threats, value};
