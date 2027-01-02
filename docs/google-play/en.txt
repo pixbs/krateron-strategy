@@ -1,16 +1,17 @@
-Turn-based strategy on a small planet. Claim land, drill ore, take their bases.
+Turn-based strategy on small planets. Claim land, drill ore, take their bases.
 
-Every match is one small planet, and all of it is land to take.
+Every match is one small planet. Somebody lives there, and all of it is land to take.
 
 Your squads step onto new tiles, and the tiles are yours. Land and panels give energy, bases and drills give ore. Ore buys units, energy keeps them lit. Spend too much, and a squad goes dark.
 
-- Six galaxies with 21 planets. The first ones are small and teach one thing at a time.
-- Six races, each with buildings, squads and a planet of its own.
-- Seven figures with something to say, from Ring, your guide, to a machine stuck in a loop.
-- Ten skills. A planet you win can give you one for good.
-- Free play: a new planet every time. Its number gives a friend the same one.
+- {galaxies} galaxies, {systems} solar systems, {planets} planets. The first ones are small and teach one thing at a time.
+- A story on every planet. Meet a lighthouse keeper whose lamp points inwards, an innkeeper whose guests are too full to get up, and a machine stuck in a loop.
+- Six races, each with buildings and squads of its own. Some of them have swapped houses.
+- Some planets lie in fog. On others you hold out until the last turn is over.
+- Skills: a planet you win can give you one for good.
+- Free play: a new planet every time, for one to four people on one device. Its number gives a friend the same planet. The game plays whoever is missing.
 - The weekly planet: the same for everybody, one try a day, a new one every Sunday.
-- 32 achievements, two leaderboards and one progress on all your devices, with Play Games.
+- Achievements, two leaderboards and one progress on all your devices, with Play Games.
 - Undo takes back everything in your turn.
 - A score for every planet, and a hard mode for those you know.
 

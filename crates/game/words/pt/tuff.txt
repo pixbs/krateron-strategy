@@ -22,9 +22,9 @@ planet.32: Portão fechado
 planet.32.card: A broca do Azul tranca o portão.|Sob o gelo dormem painéis solares.
 planet.32.start.1.ring: A broca do Azul fecha a única saída que você tem. Uma patente 1 não toma brocas. Uma patente 2, sim.
 planet.32.start.2.ring: Pague minério para aprender a Patente 2 e promova uma unidade. O que você aprende vale para este planeta.
-planet.32.start.3.ring: Unidades comem energia, e a terra dá energia. Se você promover as suas duas unidades, a luz de uma se apaga.
+planet.32.start.3.ring: Unidades comem energia, e a terra dá energia. Se você promover as suas duas unidades, falta energia: uma se apaga e some.
 planet.32.skill.1.ring: Você já tem minério para uma técnica. Elas ficam no botão Técnicas.
-planet.32.energy.1.ring: Olhe o raio. No próximo turno a energia acaba, e uma unidade se apaga.
+planet.32.energy.1.ring: O raio, a sua energia, acaba no próximo turno, e uma unidade se apaga. Limpe as agulhas, a rocha selvagem: assim você ganha terra.
 planet.32.dark.1.ring: Aquela luz se apagou. Menos unidades, ou mais terra.
 planet.32.count.1.ring turns=1: O {who} vence no próximo turno. Tome mais terra do que ele consegue retomar.
 planet.32.count.1.ring: O {who} vence em {turns} turnos. Tome mais terra do que ele consegue retomar.
