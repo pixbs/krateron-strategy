@@ -125,7 +125,11 @@ A base is found after 4 turns on size 4, 3 in the best tenth, by units that only
 Four galaxies, each has six solar systems, each of them three to five planets. So far Home is written, with 21 planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
 - One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
-- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a solar system that one.
+- From the title the next planet is near: two taps to its match. Map after a match shows its sun, and after a win that opens a solar system that one.
+- **After a win the star is the next planet**, `follows` in `crates/game/src/play/ending.rs`. One flight leads there and its talk begins: over the sun, or out to all suns where it has another one. Was it the last planet of a galaxy, the flight goes out to this galaxy first and then over to the new one. A touch ends the flight, and one stays at the planet.
+  - Next is the next open planet of this solar system that was not won, then one before it, then the first open one of the solar system that opened last: the one with the longest way to it, of several the first.
+  - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
+  - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
 - Free play and the weekly planet stand in every galaxy at the same place, and are the same everywhere.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
