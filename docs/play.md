@@ -143,7 +143,7 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 | Chain | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|
 | Units | Rank 2, 31 | none | Rank 3, 35 |
-| Energy | Panels, 32 | Crossing, no planet | Again, no planet |
+| Energy | Panels, 32 | Crossing, 73 | Again, no planet |
 | Ore | Drill, 33 | Harvest, 38 | Deep drill, 50 |
 | Towers | Tower, 40 | High tower, 41 | none |
 
