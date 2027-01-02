@@ -184,6 +184,12 @@ pub extern "C" fn frame(seconds: f64) -> bool {
     })
 }
 
+/// So many seconds the last [`frame`] with a picture took.
+#[unsafe(no_mangle)]
+pub extern "C" fn took(seconds: f64) {
+    with(|shell| shell.game.took(seconds));
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn picture() -> *const u8 {
     SHELL.with_borrow(|shell| shell.as_ref().map_or(std::ptr::null(), |shell| shell.rgba.as_ptr()))

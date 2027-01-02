@@ -70,6 +70,7 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 | 6 | 260 × 563 | 2.4 / 2.6 | 5.0 / 5.2 | 2.8 / 3.4 | 5.2 / 5.5 |
 
 - No phone was measured. Reckoned at three times an i7-12800H, on the camera of 1.1: about 20 ms native, 27 in a browser at n = 4.
+- **How fast a device is, it says itself**: `?scene=speed`. Two matches of size 4, near, with 12 squads, ten seconds each, while the planet turns: a usual one on basalt, then the worst that is known, buildings of the white shell with six high towers and panels on all other land. For both the usual picture in milliseconds, the worst one, and pictures a second. The first second of each does not count: a browser runs new code in haste. A tap begins again, with less motion it begins only then. The shell measures each picture, `Game::took`, until its pixels are ready and not until they are on the glass.
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
 - All the pictures of `cargo x times` together take 1 % fewer instructions than on the camera of 1.1, which stood at 35.264° and 2.667 pixels.
 - While only the glow moves, solids and shadows are kept: at n = 4 near 1.8 native, 2.4 in the browser build.

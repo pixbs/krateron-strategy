@@ -26,6 +26,7 @@ mod settings;
 mod shown;
 pub mod sound;
 mod space;
+mod speed;
 mod store;
 mod story;
 mod title;
@@ -513,6 +514,11 @@ impl Game {
         self.shared.came += 1;
         self.shared.stale = true;
         self.shared.output.save = Some(self.shared.save.to_string());
+    }
+
+    /// Seconds the shell needed for the last [`Game::frame`] that gave a picture: the game has no clock.
+    pub fn took(&mut self, seconds: f64) {
+        self.shared.took = Some(seconds);
     }
 
     /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins. Who is not connected is
