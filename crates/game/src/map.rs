@@ -1154,25 +1154,37 @@ impl Map {
         labels
     }
 
-    /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun. The
-    /// two that are no galaxies stay.
+    /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun, but for
+    /// the two that are no galaxies. At rest the next cloud has only its own name, at the edge.
     fn names_out(&self, space: &Space, camera: &Camera) -> Vec<Label> {
-        let (at, all) = (cloud_of(self.galaxy), (0..clouds().len()).filter(|cloud| self.is_there(*cloud)));
-        let names = all.flat_map(|cloud| {
+        let (at, rests) = (cloud_of(self.galaxy), self.pull == 0. && self.flight.is_none());
+        let mut names = Vec::new();
+        for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud)) {
             let rest = space.stand(At::Cloud(cloud), self.time);
             let [right, down] = [0, 1].map(|i| ((rest.at[i] - camera.at[i]) * camera.zoom).round() as i32);
-            let labels = self.galaxy_labels(space, &rest, cloud).into_iter();
-            labels.filter_map(move |(item, mut label)| match item {
-                Item::Galaxy(galaxy) if !space.is_covered(camera, space.sun(galaxy)) => {
-                    label.place[0] += right;
-                    label.place[1] += down;
-                    Some(label)
+            if rests && cloud != at {
+                let [x, y] = space.seen(camera, space.sun(clouds()[cloud].galaxies.start));
+                let (first, second) = text::broken(story::cloud(&clouds()[cloud]), NARROW, false);
+                let rows = [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), NIGHT[1]));
+                if cloud == at + 1 {
+                    names.push(Label::new(rows.collect(), [x, y], 14, false, space.window));
                 }
-                Item::Galaxy(_) => None,
-                _ => (cloud == at).then_some(label),
-            })
-        });
-        names.collect()
+                continue;
+            }
+            for (item, mut label) in self.galaxy_labels(space, &rest, cloud) {
+                if let Item::Galaxy(galaxy) = item {
+                    let [x, y] = space.seen(camera, space.sun(galaxy));
+                    label.place =
+                        [label.place[0] + right, label.place[1] + down, label.place[2], label.place[3]];
+                    if x > 0 && y > 0 && !space.is_covered(camera, space.sun(galaxy)) {
+                        names.push(label);
+                    }
+                } else if cloud == at {
+                    names.push(label);
+                }
+            }
+        }
+        names
     }
 
     /// The names below the suns of a cloud, as it stands at rest, and how each one opens.
@@ -1181,6 +1193,8 @@ impl Map {
         let suns = clouds()[cloud].galaxies.clone();
         // Behind the galaxies free play and the weekly planet.
         let [free, week] = [suns.len(), suns.len() + 1];
+        // In a low window free play and Tuff stand close beside each other, and one row of suns close below the other.
+        let low = space.is_upright() && space.name > NARROW;
         // These stand in every cloud where they do in the first one.
         let stays = [0, 1].map(|k| camera.at[k] - space.hubs[cloud][k] + space.along[k]);
         let sun = |i: usize| match i {
@@ -1240,11 +1254,9 @@ impl Map {
             let far = (space.orbit(within(galaxy).last().unwrap_or(0))[1] * camera.zoom) as i32 + 8;
             // Three rows stand closer: there is little room above the next galaxy.
             let step = if second.is_some() { ROW - 2 } else { ROW };
-            Label::close(step, rows, sun(i), far.max(12), above, space.window)
+            Label::close(step, rows, sun(i), far.max(if low { 11 } else { 12 }), above, space.window)
         };
         let all = 0..week + 1;
-        // In a low window free play and Tuff stand close beside each other.
-        let low = space.is_upright() && space.name > NARROW;
         let room = |i: usize| if i == free && low { LEAST } else { SAYS };
         let mut labels: Vec<Label> = all.clone().map(|i| label(i, room(i), false)).collect();
         let lowest = space.window[1] + space.window[3];
@@ -2147,6 +2159,11 @@ pub(crate) const SCENES: &[Scene] = &[
     ("galaxy-next", || farther(1, 6)),
     ("galaxy-third", || farther(2, 14)),
     ("galaxy-last", || farther(3, usize::MAX)),
+    // A finger pulls.
+    ("galaxy-swipe", || {
+        let won = (0..14.min(galaxies().len())).flat_map(within).count();
+        changed(At::Cloud(1.min(clouds().len() - 1)), shown(won, 0), |map| Map { pull: 90., ..map })
+    }),
     ("progress-map", || {
         settings::once(rests(At::Cloud(0), some()), |shared| {
             (shared.news, shared.now) = (Some(News::More), week::SHOWN);
@@ -2593,7 +2610,6 @@ mod tests {
         {
             let (mut map, ..) = begin(shown(won, 0), screen, far);
             let zones = Zones::new(&screen);
-            let space = map.space(&zones);
             let all = places.iter().copied();
             for (at, turn) in all.flat_map(|at| (0..150).step_by(3).map(move |turn| (at, turn))) {
                 (map.at, map.time) = (at, f64::from(turn));

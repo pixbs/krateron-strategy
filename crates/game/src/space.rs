@@ -342,10 +342,13 @@ impl Space {
         (camera.zoom / self.all.zoom - 1.).abs() < 1e-6
     }
 
-    /// Whether the plate and the keys stand there: what belongs to a cloud goes out of sight behind them.
+    /// Whether what belongs to a cloud is out of sight there: behind the plate and the keys, and upright below the lowest
+    /// sun, where the cloud before would begin at once.
     pub fn is_covered(&self, camera: &Camera, place: [f64; 2]) -> bool {
-        let k = usize::from(self.upright);
-        self.is_out(camera) && self.seen(camera, place)[k] >= self.window[k] + self.window[k + 2] - 8
+        let (at, k) = (self.seen(camera, place), usize::from(self.upright));
+        let end = self.window[k] + self.window[k + 2] - 8;
+        let below = self.seen(&self.all, [0., APART * 0.6])[1];
+        self.is_out(camera) && at[k] >= if self.upright { end.min(below) } else { end }
     }
 
     /// Where one stands to see it.
@@ -758,12 +761,15 @@ mod tests {
                 let mut space = Space::new(&zones, ends, [100; 2], 80., true);
                 let [left, top, wide, high] = space.window;
                 let inside = |[x, y]: [i32; 2]| {
-                    (left..left + wide).contains(&x) && (top - 12..top + high - 8).contains(&y)
+                    (left..left + wide).contains(&x) && (top - 14..top + high - 8).contains(&y)
                 };
                 for cloud in 0..clouds().len() {
                     space.along = space.hubs[cloud];
                     let out = space.stand(At::Cloud(cloud), 0.);
-                    let sees = |galaxy: &usize| inside(space.seen(&out, space.sun(*galaxy)));
+                    let sees = |galaxy: &usize| {
+                        let sun = space.sun(*galaxy);
+                        inside(space.seen(&out, sun)) && !space.is_covered(&out, sun)
+                    };
                     let seen: Vec<usize> = (0..galaxies().len()).filter(sees).collect();
                     let here = clouds()[cloud].galaxies.clone();
                     let end = (here.end + 1).min(galaxies().len());
