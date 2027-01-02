@@ -220,7 +220,8 @@ mod tests {
         for (what, name) in [
             (format!("drill {there}\nbase {base} {blue}"), "Your drill works again"),
             (format!("base {base} {there} {blue}\nstore {there} 1 1"), "Your land is one again"),
-            (format!("panels {there}\nbase {base} {blue}"), ""),
+            // Panels change nothing at once: what is said is that it is enough land.
+            (format!("panels {there}\nbase {base} {blue}"), "Enough land"),
         ] {
             let first = format!(
                 "planet 3\nland {base} {free} {there} {unit} {blue}\nsides red blue\nred {base} {there} {unit}\n\
@@ -232,7 +233,7 @@ mod tests {
             let events = apply(game.state(), join).unwrap().1;
             game.send(join).unwrap();
             let words = line::brought(&game, join, &events).map(|words| words.name);
-            assert_eq!(words.unwrap_or_default(), name, "{first}", first = game.state());
+            assert_eq!(words.unwrap_or_default(), name);
         }
     }
 
