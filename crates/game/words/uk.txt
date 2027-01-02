@@ -344,6 +344,7 @@ goal.hold-out: Утримуй базу {turns} ходів.
 goal.turns-left left=0: База вистояла.
 goal.turns-left: Лишилося ходів: {left}.
 wave.text: Прийде сюди наступного ходу, якщо тут нічого не стоятиме.
+asleep.text: Спить тут. Не прокинеться, якщо тут щось стоятиме.
 
 # What was lost: "1 загін та 2 клітинки. Напав синій загін рангу 2." Not "Забрав синій ранг 2": that also means somebody took it.
 lost.name: Втрати

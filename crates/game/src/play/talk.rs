@@ -12,7 +12,7 @@ use rules::{
 
 use super::figure::{self, Turns};
 use super::hand::Hand;
-use super::hud::{self, Zones};
+use super::hud::{self, Chosen, Zones};
 use super::sheet::{self, Sheet};
 use super::stage::Stage;
 use super::{Begin, Play};
@@ -455,6 +455,15 @@ pub(crate) const SCENES: &[Scene] = &[
             level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), or: None, then }]);
         };
         other(34, asks, &[])
+    }),
+    // One of the day shift sleeps near the base, and a tap asks who it is.
+    ("asleep", || {
+        let mut level = find(&[], 54).expect("a planet of the map").clone();
+        let (when, or) = (When::Land(40), Some(When::Round(12)));
+        let then = vec![Then::Units(Side::Blue, Rank::Two, vec![66])];
+        level.first.midway = Arc::new(vec![Midway { when, or, then }]);
+        let hand = Hand { chosen: Some(Chosen::Tile(66)), ..Hand::default() };
+        Box::new(Play::holding(Match::start(&level), hand))
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {

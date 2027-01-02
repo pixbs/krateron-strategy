@@ -311,6 +311,7 @@ goal.hold-out: 守住基地{turns}回合就贏。
 goal.turns-left left=0: 守住了。
 goal.turns-left: 還剩{left}回合。
 wave.text: 下回合會來到這裡。要是這裡已經有小隊或建築，就來不了。
+asleep.text: 正在這裡睡覺。要是這裡有別的小隊或建築，就不會醒。
 
 # What rivals took since the last turn.
 lost.name: 你的損失

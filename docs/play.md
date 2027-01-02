@@ -393,7 +393,7 @@ A planet is a place, not a board: something can happen there between the start a
 | `when land 40` | the player has 40 % of the land or more |
 | `when base 31 falls` | somebody takes the base that stands there from the start |
 | `when tile 12 taken` | the player takes this tile |
-| `when land 40 or round 12` | two of them, whichever comes first |
+| `when land 40 or round 12` | two of them, whichever comes first. Units that come with `land` or a round sleep there until then: a mark in their colour lies on the tile as soon as it is in sight, and a tap says that they sleep |
 
 Behind it stands what happens, one thing in a line. Lines with the same `when` happen at once, in whatever order they stand.
 

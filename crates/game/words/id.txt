@@ -314,6 +314,7 @@ goal.hold-out: Pertahankan markasmu selama {turns} giliran.
 goal.turns-left left=0: Kamu berhasil bertahan.
 goal.turns-left: Tersisa {left} giliran.
 wave.text: Muncul di sini giliran berikutnya, kecuali petak ini terisi.
+asleep.text: Sedang tidur di sini. Tidak bangun kalau petak ini terisi.
 
 # The plate at the start of a turn, when rivals took something: "1 unit dan 2 petak. Direbut Biru pangkat 2."
 lost.name: Kerugianmu

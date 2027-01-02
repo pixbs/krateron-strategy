@@ -34,6 +34,8 @@ enum Moves {
     Up(i32),
     /// It comes down here: it hops in the middle of its tile, for higher it would hang over the next one.
     Lands,
+    /// It lies there, where one that lands hops.
+    Sleeps,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -62,9 +64,13 @@ impl Sign {
         (x - middle).abs() <= sprite.width / 2 + 1 && (top - tall..top - foot.min(0)).contains(&y)
     }
 
+    fn on_tile(&self) -> bool {
+        matches!(self.moves, Moves::Lands | Moves::Sleeps)
+    }
+
     /// So far its lower edge is above what stands on the tile.
     fn foot(&self, sprite: &Sprite) -> i32 {
-        if self.moves == Moves::Lands { -sprite.height / 2 } else { ABOVE }
+        if self.on_tile() { -sprite.height / 2 } else { ABOVE }
     }
 }
 
@@ -180,11 +186,14 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
             }
         }
     }
-    // What comes with the next round, wherever nothing else calls.
-    let waves = fog::coming(state).into_iter().filter(|(at, ..)| !signs.iter().any(|sign| sign.at == *at));
-    let wave =
-        |(at, side, rank)| Sign { side: colour(state, side), ..own(self::rank(rank), Moves::Lands)(&at) };
-    signs.extend(waves.map(wave).collect::<Vec<_>>());
+    // What comes with the next round, and who sleeps, wherever nothing else calls.
+    for (units, moves) in [(fog::coming(state), Moves::Lands), (fog::sleepers(state), Moves::Sleeps)] {
+        for (at, side, rank) in units {
+            if !signs.iter().any(|sign| sign.at == at) {
+                signs.push(Sign { side: colour(state, side), ..own(self::rank(rank), moves)(&at) });
+            }
+        }
+    }
     signs
 }
 
@@ -268,7 +277,7 @@ pub(crate) fn missed(stage: &Stage, game: &Match, [x, y]: [i32; 2]) -> Option<Ti
 
 /// The tile whose target, or whose unit that comes down, is seen at a pixel: it hangs before the land behind it.
 pub(crate) fn hangs(stage: &Stage, signs: &[Sign], high: i32, spot: [i32; 2]) -> Option<TileId> {
-    let hangs = |sign: &&Sign| sign.name == "target" || sign.moves == Moves::Lands;
+    let hangs = |sign: &&Sign| sign.name == "target" || sign.on_tile();
     signs.iter().rev().filter(hangs).find(|sign| sign.shows(stage, high, spot)).map(|sign| sign.at)
 }
 

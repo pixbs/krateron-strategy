@@ -344,6 +344,7 @@ goal.hold-out: Удержи базу {turns} ходов.
 goal.turns-left left=0: База выстояла.
 goal.turns-left: Осталось ходов: {left}.
 wave.text: Придёт сюда на следующем ходу, если здесь будет пусто.
+asleep.text: Спит здесь. Не проснётся, если здесь будет что-то стоять.
 
 # The plate at the start of a turn: «1 отряд и 2 клетки. Напал отряд синих ранга 2.»
 # The sides always come in this order: blue, green, yellow.

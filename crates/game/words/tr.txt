@@ -302,6 +302,7 @@ goal.hold-out: Bir üssünü {turns} tur ayakta tut.
 goal.turns-left left=0: Dayandın.
 goal.turns-left: {left} tur kaldı.
 wave.text: Sonraki tur buraya gelir. Karo doluysa gelmez.
+asleep.text: Burada uyuyor. Karo doluysa uyanmaz.
 
 # The plate at the start of a turn, when rivals took something: "1 birim ve 2 karo. Mavi, 2. rütbe birimle aldı."
 lost.name: Kayıpların

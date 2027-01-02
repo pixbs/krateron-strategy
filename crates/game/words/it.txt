@@ -333,6 +333,7 @@ goal.turns-left left=0: Hai resistito.
 goal.turns-left left=one: Ne resta {left}.
 goal.turns-left: Ne restano {left}.
 wave.text: Arriva qui al prossimo turno. Se c'è già qualcosa sulla casella, non arriva.
+asleep.text: Dorme qui. Se c'è già qualcosa sulla casella, non si sveglia.
 
 lost.name: Le tue perdite
 lost.all: {list}.

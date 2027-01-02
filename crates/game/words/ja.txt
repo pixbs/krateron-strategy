@@ -313,6 +313,7 @@ goal.hold-out: 基地を{turns}ターン守りきれば勝ち。
 goal.turns-left left=0: 守りきった。
 goal.turns-left: あと{left}ターン。
 wave.text: 次のターンにここへ来る。先にユニットか建物があれば来ない。
+asleep.text: ここで寝ている。別のユニットか建物があれば起きない。
 
 # One plate, read from top to bottom: 失ったもの / ユニット1体と土地2マス。青のランク2に取られた。
 lost.name: 損失

@@ -360,6 +360,7 @@ goal.hold-out: Tiens une base pendant {turns} tours.
 goal.turns-left left=0: Tu as tenu bon.
 goal.turns-left: Il en reste {left}.
 wave.text: Arrive ici au prochain tour, sauf s’il y a déjà quelque chose sur la case.
+asleep.text: Dort ici. Ne se réveille pas s’il y a déjà quelque chose sur la case.
 
 # What is lost is always feminine: une unité, une case, une base.
 lost.name: Tes pertes

@@ -427,6 +427,8 @@ goal.turns-left: {left} to go.
 # Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
 # a building stands on the tile by then, it stays away.
 wave.text: Comes here next turn. Not if something stands here.
+# The same name: this unit sleeps on the tile until something wakes it, and a unit or a building there keeps it away.
+asleep.text: Asleep here. Does not wake if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
