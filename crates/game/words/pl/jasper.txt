@@ -14,7 +14,7 @@ planet.93.claim.1.ring: Ani jednej wieży i krótka droga do środka. Jak na twi
 planet.93.midway.1.commander: Proszę wybaczyć. Nie mogłem na to patrzeć. Trzy wieże posłałem z powrotem, na krótką drogę. Takie małe.
 planet.93.midway.2.ring: Sam pan prosił, żebyśmy zaatakowali. A teraz krótka droga jest zamknięta.
 planet.93.midway.3.commander: Prosiłem o prawdziwy atak. Kiedy nikt się nie broni, to tylko spacer.
-planet.93.win.1.commander: Są Państwo w środku. A ona wcale się nie broniła. Ani jednego rozkazu.
+planet.93.win.1.commander: Są Państwo w środku. A ona nawet nie kiwnęła palcem. Ani jednego rozkazu.
 planet.93.win.2.lady: We własnym domu się nie krzyczy.
 planet.93.win.3.commander: To mój dom.
 planet.93.win.4.lady: Był. Nawiasem mówiąc, pana żołnierze stoją na moim tarasie. W rzędach. Ktoś powinien coś z tym zrobić.

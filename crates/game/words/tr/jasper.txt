@@ -14,7 +14,7 @@ planet.93.claim.1.ring: Tek bir kule yok, giriş yolu da kısa. Kaleye benzemiyo
 planet.93.midway.1.commander: Kusura bakmayın. Seyretmeye dayanamadım. Kısa yola üç kule geri gönderdim. Küçük olanlardan.
 planet.93.midway.2.ring: Saldırmamızı siz istediniz. Şimdi kısa yol kapandı.
 planet.93.midway.3.commander: Gerçek bir saldırı istedim. Karşı koyan yoksa bu sadece bir gezinti.
-planet.93.win.1.commander: İçeridesiniz. O ise hiç karşı koymadı. Tek bir emir bile vermedi.
+planet.93.win.1.commander: İçeridesiniz. O ise parmağını bile oynatmadı. Tek bir emir bile vermedi.
 planet.93.win.2.lady: Biz kendi evimizde bağırmayız.
 planet.93.win.3.commander: Orası benim evim.
 planet.93.win.4.lady: Öyleydi. Bu arada askerleriniz benim terasımda duruyor. Sıra sıra. Biri bununla ilgilense iyi olur.

@@ -14,7 +14,7 @@ planet.93.claim.1.ring: Kein Turm, und ein kurzer Weg hinein. Das passt nicht zu
 planet.93.midway.1.commander: Verzeihen Sie. Ich konnte nicht zusehen. Ich habe drei Türme zurück~geschickt, auf den kurzen Weg. Ganz kleine.
 planet.93.midway.2.ring: Sie wollten doch, dass wir angreifen. Jetzt ist der kurze Weg zu.
 planet.93.midway.3.commander: Ein richtiger Angriff sollte es sein. Ohne Türme ist es nur ein Spaziergang.
-planet.93.win.1.commander: Sie sind drin. Und die Dame hat sich nicht einmal gewehrt. Kein einziger Befehl.
+planet.93.win.1.commander: Sie sind drin. Und die Dame hat keinen Finger gerührt. Kein einziger Befehl.
 planet.93.win.2.lady: Im eigenen Haus schreit man nicht.
 planet.93.win.3.commander: Es ist mein Haus.
 planet.93.win.4.lady: Es war Ihr Haus. Übrigens stehen Ihre Soldaten auf meiner Terrasse. In Reih und Glied. Jemand sollte sich darum kümmern.

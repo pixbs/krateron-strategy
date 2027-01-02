@@ -22,7 +22,7 @@ planet.93.claim.1.ring: No tower, and a short way in. That is not like a fortres
 planet.93.midway.1.commander: Forgive me. I could not watch. I have sent three towers back, to the short way. Small ones.
 planet.93.midway.2.ring: You asked us to attack. Now the short way is shut.
 planet.93.midway.3.commander: A real attack. Against nothing it is only a walk.
-planet.93.win.1.commander: You are in. And she did not defend it at all. Not one order.
+planet.93.win.1.commander: You are in. And she did not lift a finger. Not one order.
 # "One's own house": she means the fortress.
 planet.93.win.2.lady: One does not shout in one's own house.
 planet.93.win.3.commander: It is my house.

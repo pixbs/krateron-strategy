@@ -504,6 +504,12 @@ impl Play {
             && stage.circle().is_some_and(|circle| Bar::hits(circle, spot))
     }
 
+    /// Whether a unit or a sign is seen there, before the sky: at the rim a target lies over the bar.
+    fn hangs(&self, shared: &Shared, tap: Tap) -> bool {
+        let (Some(game), Some(stage)) = (&shared.save.playing, &self.stage) else { return false };
+        means(game, stage, &self.hand, &self.teach, tap).is_some()
+    }
+
     /// The bar of land, where a finger finds it: in its middle, or as near to it as nothing stands before it.
     fn goal(&self, game: &Match, zones: &Zones) -> Option<Control> {
         if self.covered() || game.state().side != PLAYER || game.state().winner.is_some() {
@@ -983,7 +989,7 @@ impl Place for Play {
                 }
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.touch(stage, input, tap);
-                } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
+                } else if tap.is_some_and(|tap| self.on_bar(tap.spot) && !self.hangs(shared, tap)) {
                     // The goal says itself in words.
                     self.line.answer(shared.save.playing.as_ref().map(|game| (line::goal(game), true)));
                     shared.output.sounds.push(Sound::Tap);
