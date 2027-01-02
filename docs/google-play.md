@@ -49,7 +49,7 @@ All from `.look`, drawn by the game. Which ones, in which order: `PAGE` in `crat
 
 | Form | Answer | Why |
 |---|---|---|
-| Privacy policy | https://krateron.com/privacy | Google wants a link to it in the app too: a key in the pause of the map |
+| Privacy policy | https://krateron.com/privacy | Google wants a link to it in the app too: a key in the settings |
 | Ads | none | |
 | App access | everything is open, no sign-in | |
 | Data safety | up to 1.4.0: collects nothing, shares nothing. From 1.5.0 on: "Data safety" below | Google counts what a library sends as collected by the app |
@@ -86,5 +86,5 @@ The app on the releases of GitHub has none of it.
 
 ## What the page may say
 
-- "No account" and "It never goes online" are true up to 1.4.0 only. The texts in `docs/google-play` are those for 1.5.0: they are imported with that version, not before.
+- "No account" and "It never goes online" are true up to 1.4.0 only. The texts in `docs/google-play` tell of 2.0.0: they are imported with that version, not before.
 - No word of the App Store or of what the game uses there.

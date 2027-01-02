@@ -2,7 +2,7 @@ Krateron has no account of its own and needs no sign-in. The campaign, free play
 
 How to test:
 1. Open the app. On the first start the first planet opens by itself, and a figure named Ring explains the goal. Tap to go on, or Skip.
-2. Tap a unit (a light hops over it), then a raised tile. The unit goes there and the tile is yours.
+2. Tap a unit (a light hops over it), then a bright tile. The unit goes there and the tile is yours.
 3. Tap your base to buy a unit.
 4. Tap End turn. The rival moves.
 5. Hold enough land for the number of turns the game asks for, and you win the planet. The other planets open one after another.
@@ -19,6 +19,6 @@ Test menu: a copy of the app that runs in the sandbox of the App Store, as all c
 
 The progress is kept on the device and in the player's own iCloud key-value store, if iCloud is on. The game has no server of its own: scores and achievements go to Game Center and saves to the player's own iCloud, both from Apple.
 
-Privacy policy inside the app: the key Privacy in the pause of the map. It opens https://krateron.com/privacy in the browser.
+Privacy policy inside the app: the key Privacy in the settings. It opens https://krateron.com/privacy in the browser.
 
 The app follows the language of the device. The key Language in the settings changes it. It runs on iPhone and iPad.

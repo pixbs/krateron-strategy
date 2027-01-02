@@ -13,7 +13,7 @@ use super::hand::Hand;
 use super::hud::{Chosen, Press, Zones};
 use super::line::Words;
 use super::teach::Teach;
-use super::{Play, hand, skills};
+use super::{Play, hand, line, skills};
 use crate::match_::{Match, PLAYER, Ways};
 use crate::place::Shared;
 use crate::save::Save;
@@ -221,14 +221,17 @@ fn on_foot(state: &State, from: TileId) -> Vec<TileId> {
     reach(&state, from)
 }
 
-/// A unit that goes dark with the end of this turn, or of the next one if the land stays as it is.
+/// A unit that goes dark for want of energy with the end of this turn, or of the next one if the land stays as it is.
 pub(crate) fn hungry(game: &Match) -> Option<TileId> {
     let (state, answers) = (game.state(), game.answers());
+    if line::lacks_ore(game) {
+        return None;
+    }
     let next = || {
         // Only the stores are those of the next turn: what spires and rivals do until then nobody can know.
         let next = State { stores: answers.forecast.state.stores.clone(), ..state.clone() };
         let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
-        forecast(&next).events.iter().find_map(dark)
+        forecast(&next).events.iter().find_map(dark).filter(|at| !rules::lacks_ore(&next, *at))
     };
     answers.dark.first().copied().or_else(|| next().filter(|_| !answers.forecast.wins))
 }
@@ -469,8 +472,9 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Screen;
+    use crate::place::Place as _;
     use crate::play::table::{PHONE, Table};
+    use crate::{Input, Screen};
 
     /// The lesson that can be read now.
     fn read(table: &Table) -> Option<Lesson> {
@@ -660,6 +664,25 @@ mod tests {
             let stage = table.play.stage.as_ref().unwrap();
             let ([_, y], [_, middle, radius]) = (stage.at(base, 0.0).unwrap(), stage.air().unwrap());
             assert!(f64::from(y) > middle - radius / 4.0, "{planet}: {y} of {middle}, {radius}");
+        }
+    }
+
+    #[test]
+    fn who_turns_the_planet_in_a_low_window_sees_what_lies_under_the_plate() {
+        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
+        for (screen, goes) in [(window, true), (PHONE, false)] {
+            let mut table = Table::on(screen, None, Play::start(32, false));
+            assert_eq!(read(&table), Some(Lesson::Unit));
+            let ((x, y), (to, _)) = (table.place([100, 120]), table.place([150, 120]));
+            for input in [Input::Press { id: 1, x, y }, Input::Move { id: 1, x: to, y }] {
+                table.play.input(&mut table.shared, input);
+            }
+            table.play.input(&mut table.shared, Input::Release { id: 1, x: to, y });
+            table.wait();
+            assert_eq!(table.play.says(table.game()).is_none(), goes, "{screen:?}");
+            table.play.act(&mut table.shared, Some(Command::End));
+            table.wait();
+            assert!(table.play.says(table.game()).is_some(), "the next turn speaks again");
         }
     }
 

@@ -167,6 +167,19 @@ pub(crate) fn settle(state: &mut State, realm: &Realm, base: TileId, events: &mu
     events.push(Event::Income { at: base, side, change: store });
 }
 
+/// Whether a unit on this tile lacks ore at the end of this turn, and not energy: a rank 3 eats both, R-UNIT-02.
+pub fn lacks_ore(state: &State, at: TileId) -> bool {
+    let Some(realm) = crate::realm(state, at) else { return false };
+    let mut store = realm.base.and_then(|base| state.stores.get(&base).copied()).unwrap_or_default();
+    for tile in realm.tiles.iter().map(|at| state.tiles[*at]) {
+        store += yields(state, realm.side, tile.cover);
+        if let Some(unit) = tile.unit.filter(|unit| unit.side == realm.side) {
+            store -= unit.rank.upkeep();
+        }
+    }
+    store.energy >= 0 && store.ore < 0
+}
+
 /// Whether spires can grow here: R-FOR-03, R-SKL-17.
 pub(crate) fn feeds(state: &State, at: TileId) -> bool {
     let tile = state.tiles[at];
