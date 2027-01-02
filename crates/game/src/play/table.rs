@@ -46,6 +46,11 @@ impl Table {
         self.play.ending.as_ref().and_then(|_| self.shared.save.won.get(&level))
     }
 
+    /// The same for a planet of the open sky, of which no state is kept.
+    pub fn is_won(&self, level: u32) -> bool {
+        self.won(level).is_some() || self.play.ending.is_some() && self.shared.save.best.contains_key(&level)
+    }
+
     /// A unit that still has something to do.
     fn unit(&self) -> Option<TileId> {
         self.shared.save.playing.as_ref()?.answers().useful.units.first().copied()

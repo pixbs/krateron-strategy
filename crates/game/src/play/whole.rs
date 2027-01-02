@@ -1,7 +1,7 @@
 //! Whole matches on the screen of a phone, played with nothing but presses.
 
 use rivals::Mind;
-use rules::{Logic, Random, Rival, TileId, apply, legal};
+use rules::{Logic, Random, Rival, TileId, apply, legal, sky};
 
 use super::table::{PHONE, Table};
 use super::*;
@@ -363,7 +363,12 @@ fn between(table: &mut Table, count: u32) {
 
 /// Planets of the map one after the other on one screen: Tuff by who follows the lights, then by the good bot.
 fn campaign(screen: Screen, levels: &[u32]) {
-    let mut table = Table::on(screen, Some("rival 3"), Play::start(levels[0], false));
+    campaign_from("rival 3", screen, levels);
+}
+
+/// The same with a save that has come farther.
+fn campaign_from(saved: &str, screen: Screen, levels: &[u32]) {
+    let mut table = Table::on(screen, Some(saved), Play::start(levels[0], false));
     let (mut count, mut random) = (0, Random(1));
     for (i, &level) in levels.iter().enumerate() {
         for lost in 0.. {
@@ -400,7 +405,7 @@ fn campaign(screen: Screen, levels: &[u32]) {
                 }
                 between(&mut table, count);
             }
-            if table.won(level).is_some() {
+            if table.is_won(level) {
                 break;
             }
             if table.runs() {
@@ -437,6 +442,21 @@ macro_rules! campaigns {
                         // So a fault says where it is.
                         let thread = std::thread::Builder::new().name(galaxy.id.clone());
                         thread.spawn_scoped(scope, || campaign($size, &galaxy.planets)).unwrap();
+                    }
+                });
+            }
+
+            /// The second galaxy of the open sky: all its planets are made from their numbers.
+            #[test]
+            #[ignore = "the end of a milestone"]
+            fn open_sky() {
+                std::thread::scope(|scope| {
+                    for system in 0..sky::SYSTEMS {
+                        let of = move |place: &sky::Place| place.system == system;
+                        let levels: Vec<u32> = sky::Place::all(1).filter(of).map(sky::Place::id).collect();
+                        let thread = std::thread::Builder::new().name(format!("system {system} of the sky"));
+                        let play = move || campaign_from("rival 3\nsky 1", $size, &levels);
+                        thread.spawn_scoped(scope, play).unwrap();
                     }
                 });
             }
