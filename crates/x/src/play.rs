@@ -347,7 +347,11 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         lines.push((line, faults, false));
         if level.first.fog.is_some() {
             let found = shared(FREE, None, |game| finds(level, seed(level.id, game)));
-            lines.push((format!("fog: who looks for a base finds one in turn {}", between(found)), Vec::new(), false));
+            lines.push((
+                format!("fog: who looks for a base finds one in turn {}", between(found)),
+                Vec::new(),
+                false,
+            ));
         }
         for (at, row) in rows.iter().enumerate().filter(|(_, row)| row.bot == Bot::Good) {
             // Shut in by a drill the good bot never learns rank 2. There it is a turn less than the lights need.
@@ -464,7 +468,8 @@ fn play_fog(planets: u32) {
         };
         let found = between(shared(planets, None, |planet| finds(&in_fog(planet), planet)));
         let wins = |level: &(dyn Fn(u32) -> Level + Sync)| {
-            let all = Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
+            let all =
+                Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
             format!("{} % in {} turns", all.percent(&all.won), middle(&all.won).unwrap_or(0))
         };
         println!("{size:>4} {:>5}  {found:<23}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
@@ -501,7 +506,8 @@ fn finds(level: &Level, seed: u32) -> Option<u32> {
             }
         }
         while state.side != Side::Red && state.winner.is_none() {
-            let rival = *level.rivals.iter().find(|rival| rival.side == state.side).expect("only red has none");
+            let rival =
+                *level.rivals.iter().find(|rival| rival.side == state.side).expect("only red has none");
             let (side, mut mind) = (state.side, Mind::new(&state, rival, seed));
             while state.side == side && state.winner.is_none() {
                 state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;

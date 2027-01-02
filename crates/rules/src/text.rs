@@ -428,9 +428,12 @@ impl fmt::Display for State {
             writeln!(f, "fog")?;
             for (word, side) in SIDES {
                 let mut write = |key: &str, fits: &dyn Fn(&Tile) -> bool| {
-                    write_spans(f, &format!("known {word} {key}"), &memory[side as usize], |known: &Option<Tile>| {
-                        known.as_ref().is_some_and(fits)
-                    })
+                    write_spans(
+                        f,
+                        &format!("known {word} {key}"),
+                        &memory[side as usize],
+                        |known: &Option<Tile>| known.as_ref().is_some_and(fits),
+                    )
                 };
                 write("water", &|tile| !tile.land)?;
                 write("land", &|tile| tile.land)?;

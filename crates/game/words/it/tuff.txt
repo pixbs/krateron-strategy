@@ -1,0 +1,42 @@
+galaxy.tuff: Tufo
+
+planet.31: Primi passi
+planet.31.card: Mezzo popolo se n'è andato.|Riprendi il primo pianeta.
+planet.31.start.1.ring: Bene, eccoti. Io sono Anello. Ti aiuto a guidare il nostro popolo.
+planet.31.start.2.ring: Metà del popolo segue un altro capo, adesso. Cerca la luce blu.
+planet.31.start.3.ring: Questa è la tua unità. Toccala. Può andare su ogni casella accesa.
+planet.31.claim.1.ring: Quella terra ora è tua. Un'unità si muove una volta a turno.
+planet.31.claim.2.ring: Trascina il pianeta per girarlo. C'è terra anche dall'altra parte.
+planet.31.ore.1.ring: Questa base è tua. Dà 1 di minerale a turno, e col minerale compri unità.
+planet.31.rival.1.ring: Anche i Blu prendono terra. Tieni 9 caselle su 14 prima di loro.
+planet.31.warn.1.ring: A loro manca poco. Prendigli della terra, subito.
+planet.31.win.1.ring: Il primo pianeta è di nuovo nostro. Da ora in poi puoi imparare il Grado 2.
+planet.31.win.2.ring: Ne mancano due. Adesso sanno che stiamo arrivando.
+
+planet.32: Cancello chiuso
+planet.32.card: Trivella blu davanti al cancello.|Sotto il ghiaccio, pannelli solari.
+planet.32.start.1.ring: Una trivella dei Blu chiude la tua unica uscita. Un grado 1 non può prenderla. Un grado 2 sì.
+planet.32.start.2.ring: Paga in minerale per imparare il Grado 2, poi promuovi un'unità. Quello che impari vale per questo pianeta.
+planet.32.start.3.ring: Le unità mangiano energia, la terra la dà. Se promuovi tutte e due le tue unità, a una si spegne la luce.
+planet.32.skill.1.ring: Hai minerale per un'abilità. Le trovi sotto il tasto Abilità.
+planet.32.energy.1.ring: Guarda il fulmine. Al prossimo turno l'energia finisce, e un'unità si spegne.
+planet.32.dark.1.ring: Quella luce si è spenta. Servono meno unità, o più terra.
+planet.32.count.1.ring turns=1: I {who} vincono al prossimo turno. Prendi più terra di quella che possono riprendersi.
+planet.32.count.1.ring: I {who} vincono tra {turns} turni. Prendi più terra di quella che possono riprendersi.
+planet.32.hold.1.ring: La terra basta. Ora tienila finché non vinci.
+planet.32.hold.2.ring turns=one: Tienila ancora per {turns} turno e vinci.
+planet.32.hold.2.ring: Tienila ancora per {turns} turni e vinci.
+planet.32.founds.1.ring: Nessuno ha costruito quella base. Una terra senza base ne riceve una da sola. Anche la tua.
+planet.32.win.1.ring: Sotto questo ghiaccio dormivano pannelli solari. Ognuno sfama due unità. Portali con te.
+planet.32.win.2.ring: Alcune unità dei Blu sono passate con noi. Sono stanche di questa lite.
+
+planet.33: L'altro capo
+planet.33.card: Qui c'è il capo dei Blu.|Cade la sua base, o la tua.
+planet.33.start.1.ring: Qui il capo dei Blu ha la base principale. Un grado 2 entra nelle basi. Un grado 2 dei Blu entra anche nella tua.
+planet.33.start.2.ring: Impara il Grado 2 anche qui, promuovi un'unità e prendi la loro base prima che prendano la tua.
+planet.33.start.3.ring: La tua trivella cambia 3 di energia in 2 di minerale. Qui conosci già i Pannelli: ognuno sfama due unità.
+planet.33.base.1.ring: La tua base è caduta. Ce n'è una nuova, più povera. Proteggila.
+planet.33.poor.1.ring: Hai energia in più, e poco minerale. Una trivella cambia 3 di energia in 2 di minerale a ogni turno.
+planet.33.win.1.ring: Il basalto è di nuovo un popolo solo. La trivella è tua.
+planet.33.win.2.ring: Il capo dei Blu ha chiesto un lavoro. Gli ho detto: «Conta le guglie di roccia».
+planet.33.win.3.ring: Un messaggio. Di un certo Cappuccio. Dice che è urgente, e molto triste.

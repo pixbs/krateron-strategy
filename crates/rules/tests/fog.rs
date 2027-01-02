@@ -81,7 +81,11 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     assert_eq!((sees(&state, 0), sees(&state, out)), (Seen::Before, Seen::Before));
     assert_eq!(sees(&state, 40), Seen::Now);
     let knows = known(&state, Side::Red);
-    assert_eq!((knows.tiles[out].side, knows.tiles[out].unit), (Some(Side::Blue), None), "who loses it knows");
+    assert_eq!(
+        (knows.tiles[out].side, knows.tiles[out].unit),
+        (Some(Side::Blue), None),
+        "who loses it knows"
+    );
     assert_eq!(knows.tiles[drill].cover, Cover::Drill);
 
     // What comes later stays hidden.
@@ -103,7 +107,8 @@ fn a_unit_stops_before_what_nobody_saw() {
         .unwrap();
     let red = neighbours(4, 40).iter().copied();
     let unit = red.clone().find(|&at| steps(&[at])[shore] == 2).unwrap();
-    let blue = format!("blue {shore} {tower}\nbase {tower}\nlearnt red panels crossing tower\nstock red 20 20");
+    let blue =
+        format!("blue {shore} {tower}\nbase {tower}\nlearnt red panels crossing tower\nstock red 20 20");
     let open = level(&water, &format!("{blue}\nred rank2 {unit}"));
     let mut shut = open.clone();
     shut.tiles[tower] = Tile { cover: Cover::Tower, base_born: None, ..shut.tiles[tower] };

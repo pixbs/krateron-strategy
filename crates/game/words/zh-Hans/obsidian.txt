@@ -1,0 +1,51 @@
+galaxy.obsidian: 黑曜石
+galaxy.obsidian.loss.1.hood: 刚才那是练习，对吧？
+
+planet.47: 碰头
+planet.47.card: 一片湖，两条路。|一座基地，一个对手。
+planet.47.start.1.hood: 嘘。这边。别，别看我。装得自然点。
+planet.47.start.2.ring: 谁都看得见你，兜帽。这里只有你在说悄悄话。
+planet.47.start.3.hood: 我要找个能打的。你能打吗？跟我的队伍过两招，就两招。
+planet.47.start.4.ring: 绕湖有两条路。一条进攻，一条防守。
+planet.47.rival.1.hood: 小心点啊。那可是我最好的小队。
+planet.47.win.1.hood: 你真能打。录用了。
+planet.47.win.2.hood: 我的基地被贼偷了。我漂亮的基地啊。从那以后，我就没合过眼。
+planet.47.win.3.ring: 什么时候的事？
+planet.47.win.4.hood: 今天早上。
+
+planet.34: 瞭望台
+planet.34.card: 占住中间，条条路都看得见。|现在蓝方占着。
+planet.34.start.1.hood: 那帮贼就在这颗星球上，盯着去我基地的路。
+planet.34.start.2.ring: 他说得对。没了这里，贼就成了瞎子。该你出手了。
+planet.34.start.3.ring: 所有的路都在中间会合。用2级小队把蓝方的小队赶出去。
+planet.34.claim.1.hood: 看得出来，你不是头一回了。
+planet.34.win.1.ring: 干得好。这一侧，去兜帽基地的路通了。
+planet.34.win.2.hood: 以后偷谁的，也不能偷你的。
+
+planet.48: 安静的星球
+planet.48.card: 这里靠能量取胜：每回合13点，|要赶在蓝方占够地之前。
+planet.48.start.1.hood: 这颗星球本来也是我的。图个清静。我来这儿想事情。
+planet.48.start.2.ring: 也被他们抢走了？
+planet.48.start.3.hood: 基地没了，连清静也没了。求你了，帮我拿回来吧。
+planet.48.start.4.ring: 每回合产出13点能量就能赢。石林会长到空地上，但长不到光能板上。
+planet.48.claim.1.hood: 小声点。这可是安静的星球。
+planet.48.win.1.hood: 你听。又安静了。
+planet.48.win.2.hood: 我都忘了，安静有多无聊。
+planet.48.win.3.ring: 离兜帽的基地又近了一步。
+
+planet.49: 被偷的基地
+planet.49.card: 帮他夺回基地。一座哨塔|守着它，门却没人守。
+planet.49.start.1.hood: 就是那儿。我的基地。你看它，多可怜啊。
+planet.49.start.2.ring: 守得很严。别急，先拿下周围的土地。
+planet.49.start.3.ring: 哨塔脚下和旁边的格子，1级和2级小队都进不去。门和基地它管不着。
+planet.49.falls.1.hood: 门！轻点儿，那可是我的门啊。
+planet.49.win.1.ring: 成了。我去翻翻记录，也许能查出贼是谁。
+planet.49.win.2.ring: 奇怪。从第一天到现在，这座基地只有过一个主人。
+planet.49.win.3.ring: 兜帽。根本没人偷它。你让我们打的，是你自己的队伍。
+planet.49.win.4.hood: “偷”字说重了。我就是一时没看住。
+planet.49.win.5.ring: 别跟我说。跟替你打仗的那位说。
+planet.49.win.6.hood: 你说得对。对不起。基地好好的，没人来看。说被偷了，才有人来。
+planet.49.win.7.hood: 再说，你打得多好啊。带上我吧？
+planet.49.win.8.ring: 这我说了不算，兜帽。领头的另有其人。你说呢？
+planet.49.win.9.hood: 你一个字也没说。
+planet.49.win.10.hood: 那就是没说不行。我去拿斗篷。

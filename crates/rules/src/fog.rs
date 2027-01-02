@@ -56,7 +56,11 @@ pub fn seen(state: &State, side: Side) -> Vec<Seen> {
         Some(Fog::Lies(memory)) => memory,
     };
     let before = memory[side as usize].iter().map(|known| known.map_or(Seen::Never, |_| Seen::Before));
-    sight(state, side).into_iter().zip(before).map(|(now, before)| if now { Seen::Now } else { before }).collect()
+    sight(state, side)
+        .into_iter()
+        .zip(before)
+        .map(|(now, before)| if now { Seen::Now } else { before })
+        .collect()
 }
 
 /// The state as this side knows it. All questions of a player or a rival go here: R-FOG-03.
@@ -64,7 +68,8 @@ pub fn known(state: &State, side: Side) -> Cow<'_, State> {
     let Some(Fog::Lies(memory)) = &state.fog else { return Cow::Borrowed(state) };
     let seen = seen(state, side);
     let now: Vec<bool> = seen.iter().map(|seen| *seen == Seen::Now).collect();
-    let tile = |at: TileId| if now[at] { state.tiles[at] } else { memory[side as usize][at].unwrap_or(NEVER) };
+    let tile =
+        |at: TileId| if now[at] { state.tiles[at] } else { memory[side as usize][at].unwrap_or(NEVER) };
     let mut known = State {
         tiles: (0..state.tiles.len()).map(tile).collect(),
         stores: BTreeMap::new(),
@@ -191,6 +196,7 @@ fn before(state: &State, from: TileId, to: TileId) -> TileId {
         let tile = state.tiles[*at];
         *at == from || (tile.unit.is_none() && tile.cover != Cover::Spires && !shut(tile, state.side))
     };
-    let own = range(state, from, state.side).into_iter().filter(|at| state.tiles[*at].side == Some(state.side));
+    let own =
+        range(state, from, state.side).into_iter().filter(|at| state.tiles[*at].side == Some(state.side));
     [from].into_iter().chain(own).filter(free).find(beside).unwrap_or(from)
 }

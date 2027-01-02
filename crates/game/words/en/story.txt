@@ -1,0 +1,49 @@
+# The story in English: the names of galaxies and planets, the cards and all that is said.
+# The form of a line: docs/words.md. Who the figures are and how each of them talks: docs/story.md.
+#
+#   galaxy.tuff                  the name of a galaxy, one word
+#   planet.47                    the name of a planet
+#   planet.47.card               beside the planet on the map: two rows, `|` between them, about 30 letters each
+#   planet.47.start.2.ring       what is said: at which moment, its place in the talk, who says it
+#   galaxy.galena.begin.1.ring   the same for a whole galaxy
+#
+# The lines of a moment are one talk: who comes next answers. 136 letters at most in a line.
+# ticket is an officer behind a counter. You are the player, who never speaks.
+# A `#` above a line says to whom it is said and what a word points at, where the words alone do not.
+#
+#   begin    the first time in a galaxy, right before `start`
+#   start    a match begins                        claim   the first tile was taken
+#   ore      there is ore for a unit               skill   there is ore for a skill
+#   energy   it runs out next turn                 dark    units went dark for want of it
+#   rival    after your first turn                 base    your base fell, a poorer one stands for it
+#   falls    you took the base of a rival          founds  land without a base founded one by itself
+#   warn     a rival has almost enough land        holds   he has enough, right before `count`
+#   count    he wins in so many turns              hold    you have enough and must hold it
+#   poor     much energy, little ore               win     you won, for the first time
+#   loss     you lost, on any planet of the galaxy
+#            the rival says it, polite and pleased, to the player who just lost
+
+# Real places with columns of rock. Seen only in a match that was left in version 1.1.
+planet.1: Stolpen
+planet.2: Garni
+planet.3: Fingal
+planet.4: Hirtstein
+planet.5: Hofsos
+planet.6: Detunata
+planet.7: Penghu
+planet.8: Genbudo
+planet.9: Causeway
+planet.10: Boyabat
+planet.11: Huasca
+planet.12: Svartifoss
+planet.13: Postpile
+planet.14: Aldeyjar
+planet.15: Sheepeater
+planet.16: Postpile
+planet.17: Jusangjeolli
+planet.18: Panska
+planet.19: Tojinbo
+planet.20: Studlagil
+planet.21: Takachiho
+planet.22: Alcantara
+planet.23: Reynisfjara
