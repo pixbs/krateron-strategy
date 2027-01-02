@@ -471,7 +471,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Keys outside a match | Play, Second visit, Galaxy, Back, Map, Again, Easier, Give up. Free play: Planet, None, Person, AI, Sharp 1, Units, Buildings, Small, Middle, Large, New, Land 60%, Ground, Colours, Find, Undo |
 | Free play, below the name or the number | First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
 | Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, Barter. Skills: Back, Learn. Guide: Back, Before, Next |
-| The goal is met | Win. The plate: You can win. Win now, or play on for the whole planet. More turns cost no points. |
+| The goal is met | Win. The plate: You can win. Win now, or play on for the whole planet. Turns from here on cost no points. |
 | The turn of a rival | Blue. They move now. |
 | Several people | Blue's turn. 1 unit and 2 tiles. Red's rank 2 took them. / Blue has won. 24 tiles. Units lost 3 |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
