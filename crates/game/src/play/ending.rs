@@ -512,7 +512,11 @@ impl Ending {
             return Self::tried(&level, winner, shared);
         }
         if game.is_shared() {
-            return Self::shared(&level, winner, shared);
+            let new = Self::shared(&level, game, winner);
+            shared.save.playing = None;
+            shared.output.save = Some(shared.save.to_string());
+            shared.output.sounds.push(Sound::Win);
+            return Some(new);
         }
         if winner != PLAYER {
             shared.output.sounds.push(Sound::Loss);
@@ -582,10 +586,7 @@ impl Ending {
     }
 
     /// The end of a match of several people: one receipt for all, and nothing of it is kept.
-    fn shared(level: &Level, winner: Side, shared: &mut Shared) -> Option<Self> {
-        let game = shared.save.playing.take()?;
-        shared.output.save = Some(shared.save.to_string());
-        shared.output.sounds.push(Sound::Win);
+    fn shared(level: &Level, game: &Match, winner: Side) -> Self {
         let state = game.state();
         let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
         let mut sides = state.sides.clone();
@@ -601,13 +602,13 @@ impl Ending {
             Line::Side(called(state, side), Box::new(line))
         };
         let name = Line::Name(word!("end.won", side = line::side(state, winner)));
-        Some(Self {
+        Self {
             again: Some(game.terms().clone()),
             won: true,
             lines: [name, Line::Rule].into_iter().chain(sides.into_iter().map(row)).collect(),
             items: vec![Item::Map, Item::Again],
             ..Self::new(level, winner, state.clone())
-        })
+        }
     }
 
     fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
@@ -1319,6 +1320,7 @@ mod tests {
 
     use super::*;
     use crate::Screen;
+    use crate::match_::Seat;
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
     const WINDOW: Screen = Screen { width: 1100, height: 800, density: 1.0, covered: [0.0; 4] };
@@ -1569,7 +1571,10 @@ mod tests {
         assert!(paper.x >= 0 && paper.x + paper.width <= zones.width, "{name}");
         let wide = |words: &str| text::width(words, false);
         for line in &ending.lines {
+            let (line, room) =
+                if let Line::Side(_, line) = line { (&**line, room - SIGN) } else { (line, room) };
             let widest = match line {
+                Line::Side(..) => unreachable!("a side has one thing"),
                 Line::Name(name) => whose(name, room).iter().map(|row| text::width(row, true)).max().unwrap(),
                 Line::Count(what, less) => wide(what) + 6 + wide(less),
                 Line::Rule | Line::Score(_) => 0,
@@ -1613,6 +1618,12 @@ mod tests {
                 let air = paper.low - paper.high - y - radius;
                 assert!(air >= ROOM, "{}: {air}", level.id);
             }
+        }
+        let level = Free { size: 5, rivals: 3, sharp: 1, planet: 471 }.level();
+        let terms = Terms { seats: Some([Seat::Person; 3]), ..Terms::default() };
+        let several = Ending::shared(&level, &Match::with(&level, terms), Side::Yellow);
+        for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
+            is_whole(&several, &Zones::new(&screen));
         }
         for (is_won, later) in [(true, 0.), (false, 0.), (true, 7. * 86_400.)] {
             for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {

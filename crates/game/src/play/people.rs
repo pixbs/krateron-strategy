@@ -112,7 +112,7 @@ mod tests {
         assert_eq!((state.side, called(state, PLAYER), state.turn), (PLAYER, Side::Green, 0));
         assert!(says(&table).contains("Green's turn. "), "{}", says(&table));
         let base = state.stores.keys().copied().find(|at| state.tiles[*at].side == Some(PLAYER)).unwrap();
-        assert!(table.stage().well(base) > 0.7, "the planet has turned there");
+        assert!(table.play.stage.as_ref().unwrap().well(base) > 0.7, "the planet has turned there");
         for side in [Side::Red, Side::Yellow, Side::Green] {
             assert!(table.picture.tones.contains(&Tone::side(side as u8)), "{side:?} keeps its colour");
         }
@@ -152,7 +152,7 @@ mod tests {
             let save = &table.shared.save;
             assert!(save.playing.is_none() && save.done.is_empty() && save.counts.is_empty());
             let again = table.play.controls(&table.shared).len() - 1;
-            table.play.press(&mut table.shared, again);
+            Place::press(&mut table.play, &mut table.shared, again);
             assert_eq!(table.game().terms(), &terms);
             assert!(table.game().kept().is_empty() && table.game().winner().is_none());
         }
