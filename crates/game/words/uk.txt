@@ -474,6 +474,8 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
