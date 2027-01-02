@@ -1,0 +1,109 @@
+# Pyrite. Hood sold four hundred maps to his base, and all are empty. His buyers want their ore back. Three planets with
+# the same land. Here only Hood and Ring speak, mostly with each other. Hood is vain and lies badly, Ring is dry.
+galaxy.pyrite: Pyrite
+# To the player who just lost. "They": his buyers.
+galaxy.pyrite.loss.1.hood: They want their ore back for this fight as well.
+
+# The price is fair: what was paid, paid back. All three planets of this sun have the same land, tile for tile.
+planet.66: A fair price
+# The first row is the same on all three cards, as the land is: same words, same order.
+planet.66.card: A moor, a lake, a thin neck.|Buyers want their ore back.
+# "Customers": who bought something of him. "They have seen me": he would like to hide.
+planet.66.start.1.hood: A small matter, on our way. Some customers of mine live here. Do not turn round. They have seen me.
+planet.66.start.2.ring: Customers? What did you sell them?
+planet.66.start.3.hood: A map to my base. Nobody visits it. So I made it easy to find.
+# "Empty": nothing is drawn on it. "They": the customers.
+planet.66.start.4.ring: This map is empty, Hood. They want their ore back.
+# "Put away": he says it is safe. He has forgotten where. This "somewhere safe" comes back on all three planets.
+planet.66.start.5.hood: It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe.
+# "Take it back in kind": things in place of ore. To the player, whose drills and panels they take.
+planet.66.start.6.ring: They take it back in kind: 2 ore for each drill and each panels of ours that they take.
+# A boat with more customers lands.
+planet.66.midway.1.hood: More of them. That is the boat from the south. I sold a great many maps.
+planet.66.midway.2.ring: How many?
+# Four hundred maps, all alike, all empty. He is proud of it.
+planet.66.midway.3.hood: Four hundred. It is always the same map. That saved a lot of drawing.
+# The second map is empty too, and larger.
+planet.66.win.1.hood: They have calmed down. I promised them a second map. With more room to draw.
+planet.66.win.2.ring: You will pay them back.
+# "Where safe is": he takes "somewhere safe" for the name of a place. Keep the word of start.5.
+planet.66.win.3.hood: As soon as I know where safe is. But look what they left. Drills, panels. Nobody wants those.
+# "Salvage": the name of the skill, as in skill.salvage. "A small share": a cut for himself.
+planet.66.win.4.hood: I call it Salvage. 2 ore a piece. You may have it. I take only a small share.
+# To Hood first, then to the player. "Salvage" as in skill.salvage.
+planet.66.win.5.ring: He takes no share. Salvage is yours: 2 ore for each drill, panels or tower you take.
+# "Another one": somebody else. "Hoods": his own kind, all in the same hood. To the player.
+planet.66.again.1.hood: Them again. Tell them I am another one. There are many hoods.
+# "Small print": the tiny lines under a contract. "Twice as cross": very angry.
+planet.66.hardstart.1.hood: They looked for the small print on the map. There is none. Now they are twice as cross.
+planet.66.hardstart.2.ring: A second boat lands early. And they have saved ore for this.
+# Seen on the map beside a planet that was won. Two rows.
+planet.66.visit.1.hood: My best customers. They|bought the second map too.
+
+planet.67: The straight line
+planet.67.card: A moor, a lake, a thin neck.|They drew a straight line.
+# He is wrong: it is the same land once more, and nothing of it is on the left.
+planet.67.start.1.hood: A new planet. Completely different. Look, here the lake is on the left.
+planet.67.start.2.ring: It looks exactly like the last one. Moor, lake, neck. Every planet of this sun does.
+planet.67.start.3.hood: That is why one map does for all of them. I am not wasteful.
+# "These buyers": others than on the planet before. "Theirs": their empty map. "Toll": what one pays to use a road.
+planet.67.start.4.hood: These buyers drew a straight line on theirs and built it. They take a toll, for the way to my base.
+# Two things: a row of buildings, and it goes on into the water as if no lake were there.
+planet.67.start.5.ring: Six buildings in a row across the moor, drills and panels. The line runs straight into the lake.
+# To the player. "It pays for itself": what it brings is what it costs.
+planet.67.start.6.ring: You know Salvage now: each building you take is 2 ore. Take the line apart. It pays for itself.
+planet.67.midway.1.ring: Here the line stops at the water. It goes on at the far shore.
+# "Toll box": the box with what was paid on the road.
+planet.67.midway.2.hood: They are waiting for the lake to dry. Look, they left the toll box. 4 ore.
+# The line on the map ended in the lake, so everybody thought his base was there.
+planet.67.win.1.hood: The line is gone. Now nobody thinks my base lies in a lake.
+planet.67.win.2.ring: They drew that line themselves, and walked it to the end. They were proud of it.
+# He envies them, and means it.
+planet.67.win.3.hood: It was a good line. Very straight. I could not have drawn it.
+planet.67.win.4.ring: You have drawn nothing at all, Hood. Where is the map these were copied from?
+# "Exact": he is proud. On the next planet one sees why.
+planet.67.win.5.hood: In my print shop. On the wall. It is very exact.
+# The line is gone, and now he sees lines where there are none.
+planet.67.again.1.hood: Is the line back? No. I see lines everywhere now.
+planet.67.hardstart.1.hood: They drew the line again. And now somebody stands on it, so that it stays.
+planet.67.hardstart.2.ring: A unit on every second building. Rank 2 first, then the line.
+# "A start": a beginning. They walk, and that is how one draws a map.
+planet.67.visit.1.hood: No line any more. They walk|in circles now. It is a start.
+
+planet.68: The print shop
+planet.68.card: A moor, a lake, a thin neck.|In fog. You know the way.
+# The first map: the one all others are copies of.
+planet.68.start.1.hood: My base is here now. I moved. The print shop is in the cellar, with the first map on its wall.
+planet.68.start.2.ring: I want to see that map. But I see nothing. It is fog from the ground to the sky.
+# "My old troop": his soldiers of before. They print the maps in the fog.
+planet.68.start.3.hood: It is always like this. My old troop prints in it. They will think we came to complain.
+# "You": the player. Who has won the two planets before knows this land.
+planet.68.start.4.ring: The same moor, the same lake, the same neck. We have taken this land twice. You know the way without a map.
+# The player never speaks. To Ring, about the player.
+planet.68.start.5.hood: Not a word. That is a yes.
+planet.68.midway.1.hood: My shop. And there, on the wall: the first map. Every copy is made from it.
+planet.68.midway.2.ring: It is empty too.
+# He drew what he saw from the window: fog. So the sheet is white and right.
+planet.68.midway.3.hood: It is not empty. It is exact. I drew it here, at this window. That is what I saw.
+planet.68.midway.4.ring: You drew the fog. And what is this box under the window?
+# "The till": the box for the money of a shop. "Where safe is", "put it somewhere": the words of A fair price.
+planet.68.midway.5.hood: The till. So that is where safe is. 8 ore. I knew I had put it somewhere.
+# The land the player took is lit red. To Hood.
+planet.68.win.1.ring: Look at the planet. One red line through the fog, from the landing to his door.
+# To the player.
+planet.68.win.2.hood: That is a map. You drew a map. On my planet.
+# To Hood. "The one who fights for you": the player. Nothing tells whether a man or a woman.
+planet.68.win.3.ring: You sold them paper. The one who fights for you drew the way.
+# Four hundred buyers, and now there is a map that works.
+planet.68.win.4.hood: Then they can find me now. All four hundred. I have one chair.
+planet.68.win.5.ring: And you have their ore again. Pay them back.
+planet.68.win.6.hood: All of it?
+planet.68.win.7.ring: All of it.
+# "The tour": a walk with a guide. He has found the next business.
+planet.68.win.8.hood: Then the tour is free. The chair costs 1 ore.
+planet.68.again.1.hood: You know the way. I walk behind you. As always.
+# "The presses": the machines that print.
+planet.68.hardstart.1.hood: They have moved the presses. They say the light is better there. It is fog.
+planet.68.hardstart.2.ring: The land is as you know it. Where they sit now, nobody knows.
+# "The chair": the one chair he has.
+planet.68.visit.1.hood: Visitors, every day. The|chair is taken. I stand.
