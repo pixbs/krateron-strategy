@@ -2,7 +2,6 @@
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
 use std::cmp::Reverse;
-use std::collections::BTreeSet;
 
 use kit::Picture;
 use kit::plate::Told;
@@ -736,7 +735,7 @@ fn all() -> Vec<Words> {
     all.extend([again(3), starves(1), starves(12)]);
     all.push(Words::new(word!("dear.name"), word!("dear.ore", price = 14, ore = 12)));
     all.push(Words::new(word!("dear.name"), word!("dear.energy", price = 3, energy = 1)));
-    let yellow = side(state, Side::Yellow);
+    let yellow = side(&state, Side::Yellow);
     all.push(Words::new(word!("wins.name", side = yellow, turns = 1), word!("wins.text")));
     all.push(Words::new(word!("rival.cut", side = yellow), word!("rival.cut-energy")));
     all.push(Words::new(word!("rival.lost-base", side = yellow), word!("rival.lost-base-text", ore = 1)));
@@ -763,13 +762,13 @@ fn all() -> Vec<Words> {
         let bases = vec![(HERE, HERE); takers.len()];
         let taken = takers.into_iter().map(|taker| (HERE, stood, taker)).collect();
         let (cut_off, dark) = (vec![HERE; cut_off], vec![HERE; dark]);
-        all.extend(told(state, &Lost { units, land, bases, taken, cut_off, dark, ..Lost::default() }));
+        all.extend(told(&state, &Lost { units, land, bases, taken, cut_off, dark, ..Lost::default() }));
     }
     let takes = |thing: Named| word!("taken.rank", thing = thing, rank = 3);
-    let since = |there, thing| words::sentences([&took(state, &stood, &yellow, there), &takes(thing)]);
-    let name = word!("name.their-rank", side = side(state, Side::Yellow), rank = 3);
+    let since = |there, thing| words::sentences([&took(&state, &stood, &yellow, there), &takes(thing)]);
+    let name = word!("name.their-rank", side = side(&state, Side::Yellow), rank = 3);
     all.push(Words::new(name, since(true, named!("thing.unit"))));
-    let name = word!("name.theirs", side = side(state, Side::Yellow), thing = named!("thing.high-tower"));
+    let name = word!("name.theirs", side = side(&state, Side::Yellow), thing = named!("thing.high-tower"));
     all.push(Words::new(name, since(false, named!("thing.high-tower"))));
     // Yellow has tile 41, and a tower that guards it on 42.
     for at in [HERE, 42] {

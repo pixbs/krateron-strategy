@@ -73,8 +73,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     }
     let allows = |list: &[Purchase]| list.iter().any(|what| knows(state, *what));
     let mine = colour(state, PLAYER);
-    let own =
-        |name, moves| move |at: &TileId| Sign { at: *at, name, side: mine, moves, look: Look::Plain };
+    let own = |name, moves| move |at: &TileId| Sign { at: *at, name, side: mine, moves, look: Look::Plain };
     let target = |at: &TileId, side: Side| Sign {
         at: *at,
         name: "target",

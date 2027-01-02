@@ -1000,7 +1000,11 @@ impl Place for Play {
         if calm && game.state().side == PLAYER {
             fresh |= self.lessons.look(game, &shared.save);
             // The goal comes first, the lesson after it.
-            if !self.tapped && !game.is_shared() && game.kept().is_empty() && !std::mem::replace(&mut self.aimed, true) {
+            if !self.tapped
+                && !game.is_shared()
+                && game.kept().is_empty()
+                && !std::mem::replace(&mut self.aimed, true)
+            {
                 self.line.goal(line::goal(game));
             }
             // Only before the first tap of a turn: later it would turn under his fingers.

@@ -261,7 +261,9 @@ impl Stage {
             // Under the finger nothing turns away.
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
-            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| colour(state, side) + 1 == marks.side);
+            let his = |id: &&TileId| {
+                state.tiles[**id].side.is_some_and(|side| colour(state, side) + 1 == marks.side)
+            };
             let takes = marks.reach.iter().filter(|id| !his(id)).map(|id| self.places[*id]);
             let all = [unit].into_iter().chain(takes).collect();
             self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
