@@ -28,5 +28,5 @@ pub use home::{Colours, Ground, Home, Style};
 pub use maths::Vec3;
 pub use painter::{Fresh, Painter};
 pub use scene::*;
-pub use turn::part;
+pub use turn::{apart, part};
 pub use veil::Known;
