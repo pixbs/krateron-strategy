@@ -4,6 +4,7 @@ use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
 use crate::skill::{CALLUP, Skill, barters, energy, exists, knows, lessons, steps};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Tile, TileId, Unit, realm, realms};
+use crate::turn::end;
 
 /// Every command the side to move may give, in the order the golden logs use.
 pub fn legal(state: &State) -> Vec<Command> {
@@ -357,6 +358,7 @@ pub struct Forecast {
 }
 
 pub fn forecast(state: &State) -> Forecast {
-    let (next, events) = apply(state, Command::End).unwrap_or_else(|_| (state.clone(), Vec::new()));
+    // What the level lets happen then is not foretold.
+    let (next, events) = if state.winner.is_some() { (state.clone(), Vec::new()) } else { end(state) };
     Forecast { wins: next.winner == Some(state.side), state: next, events }
 }
