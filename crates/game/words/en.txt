@@ -789,7 +789,7 @@ favour.lose-base: Lose a base and still win. A stolen base gets visitors.
 favour.lose-base.thanks: Stolen is a big word. Say you looked away.
 # Commander. He has a notepad of ninety pages with questions about the attack on his walls, and loves to be attacked. No
 # panels, drills or towers are built in the whole match. His own people have done nothing but build, for a hundred years.
-favour.build-nothing: Question 12. Can you win and build nothing but units? I always wanted to.
+favour.build-nothing: Question 12. Can you win and build only units? I always wanted to.
 favour.build-nothing.thanks: Nothing built at all. And we have built for a hundred years.
 # Officer. Everything needs a stamp and a form, and takes for ever.
 favour.three-bases: Please take three bases in one match. We need three stamps.

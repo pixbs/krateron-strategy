@@ -125,8 +125,7 @@ impl Save {
             Some(Stand::Asked(sent)) => Some((sent, false)),
             _ => None,
         };
-        let mut asks: Vec<_> =
-            all().iter().filter(|favour| asked(favour).is_some()).filter(can).collect();
+        let mut asks: Vec<_> = all().iter().filter(|favour| asked(favour).is_some()).filter(can).collect();
         asks.sort_by_key(|favour| asked(favour));
         asks
     }
@@ -177,8 +176,7 @@ impl Save {
 
     /// Those that were done since the last receipt: this one says it.
     pub(crate) fn tell_favours(&mut self) -> Vec<&'static Favour> {
-        let new: Vec<_> =
-            all().iter().filter(|favour| self.stand(favour) == Some(Stand::Done)).collect();
+        let new: Vec<_> = all().iter().filter(|favour| self.stand(favour) == Some(Stand::Done)).collect();
         for favour in &new {
             self.favours.insert(favour.id.into(), Stand::Told);
         }
@@ -378,9 +376,8 @@ impl Deeds {
 
     /// A word of `favours.txt`.
     fn count(&self, what: &str, state: &State) -> u32 {
-        let sides = |list: &[u32; 4]| {
-            self.rivals.iter().filter(|side| list[**side as usize] == 0).count() as u32
-        };
+        let sides =
+            |list: &[u32; 4]| self.rivals.iter().filter(|side| list[**side as usize] == 0).count() as u32;
         let land = state.tiles.iter().filter(|tile| tile.land).count();
         match what {
             "won" => u32::from(state.winner == Some(PLAYER)),
@@ -748,7 +745,13 @@ green 10 27 28",
             "on, end, move 3 5, end",
         ),
         ("build-nothing", 2, "", "unit 3, end", "panels 3, end"),
-        ("three-bases", 4, "base 0 10 15 21|red rank2 3 4 9", "move 4 21, move 3 15, move 9 10", "move 4 21, move 3 15"),
+        (
+            "three-bases",
+            4,
+            "base 0 10 15 21|red rank2 3 4 9",
+            "move 4 21, move 3 15, move 9 10",
+            "move 4 21, move 3 15",
+        ),
         (
             "one-hunter",
             2,
@@ -777,7 +780,13 @@ green 10 27 28",
             "unit 1, unit 3, unit 5, unit 6, unit 8, unit 9, unit 12, unit 19 0, end",
         ),
         ("stay-put", 2, "", "end", "move 4 3, on, end, move 3 4, end"),
-        ("second-base", 2, "land 0-6 8 9 12 19-21 27 28 34", "move 4 27, on, end, move 27 28", "move 4 27, on, end, unit 5 0"),
+        (
+            "second-base",
+            2,
+            "land 0-6 8 9 12 19-21 27 28 34",
+            "move 4 27, on, end, move 27 28",
+            "move 4 27, on, end, unit 5 0",
+        ),
         (
             "equal-build",
             2,
@@ -803,13 +812,7 @@ green 10 27 28",
         ),
         ("high-tower", 2, "", "tower 3, high 3", "tower 3"),
         ("spare-spires", 2, "spires 5", "move 4 19, end", "move 4 5, end"),
-        (
-            "three-quarters",
-            2,
-            "red 0-6 8 9 12|blue 20 21 34|blue rank1 20",
-            "move 4 19, end",
-            "end",
-        ),
+        ("three-quarters", 2, "red 0-6 8 9 12|blue 20 21 34|blue rank1 20", "move 4 19, end", "end"),
         ("spare-buildings", 2, "panels 19", "move 4 2, end", "move 4 19, end"),
         ("three-rivals", 4, "", "end", "drill 1"),
         ("exact-tiles", 2, "", "end", "move 4 5, end"),
@@ -839,7 +842,8 @@ green 10 27 28",
 
     /// The match after these commands, written as in a save, by a player to whom all favours are open.
     fn played(level: &Level, commands: &str) -> Save {
-        let commands: String = commands.split_terminator(", ").map(|command| format!("{command}\n")).collect();
+        let commands: String =
+            commands.split_terminator(", ").map(|command| format!("{command}\n")).collect();
         Save::read(&format!("map 2\nrules 13\nmatch 900\n{commands}.\n"), std::slice::from_ref(level))
     }
 
