@@ -45,6 +45,35 @@ pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
+/// Somebody who stands there and says nothing just now.
+#[derive(Default)]
+pub(crate) struct Portrait(Option<(Who, Character)>);
+
+impl Portrait {
+    /// With his upper left corner there. `seconds`: any clock that goes on, None for less motion.
+    pub fn draw(
+        &mut self,
+        picture: &mut Picture,
+        at: [i32; 2],
+        who: Figure,
+        mood: Mood,
+        seconds: Option<f64>,
+    ) {
+        let Some(who) = known(who).1 else { return };
+        let (_, figure) = match self.0.take_if(|(is, _)| *is == who) {
+            Some(drawn) => self.0.insert(drawn),
+            None => self.0.insert((who, Character::new(who))),
+        };
+        let now = Now {
+            seconds: seconds.unwrap_or(0.0),
+            mood: drawn(mood),
+            speech: Speech::default(),
+            still: seconds.is_none(),
+        };
+        figure.draw(picture, at, false, picture.sky, &now);
+    }
+}
+
 /// Whether the one who says the last of these stands at the right. Who comes first stands at the left, who answers at
 /// the right. A third one takes the place of the one who spoke longer ago.
 pub(super) fn is_right(says: &[Page]) -> bool {

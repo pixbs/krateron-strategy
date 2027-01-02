@@ -16,6 +16,8 @@ const LIST: &str = include_str!("../achievements.txt");
 pub(crate) struct Feats {
     pub done: Vec<&'static str>,
     pub spires: u32,
+    /// Favours that the match has done by the end of this turn, by their ids.
+    pub favours: Vec<&'static str>,
 }
 
 impl Feats {
@@ -47,7 +49,8 @@ impl Save {
     /// Keeps what the turns of the match have brought since the last time.
     pub(crate) fn note(&mut self) {
         let Some(game) = &mut self.playing else { return };
-        let Feats { done, spires } = std::mem::take(&mut game.feats);
+        let Feats { done, spires, favours } = std::mem::take(&mut game.feats);
+        self.do_favours(&favours);
         self.done.extend(done.into_iter().map(String::from));
         if spires > 0 {
             *self.counts.entry("spires".into()).or_default() += spires;

@@ -19,6 +19,7 @@ use super::hud::Zones;
 use super::stage::{Room, Stage};
 use super::{line, lost, people, sheet, skills};
 use crate::ball;
+use crate::favours::Favour;
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
 use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
@@ -457,6 +458,17 @@ struct Brought {
     coin: bool,
 }
 
+/// The favours that the match has done, and what they pay.
+fn favours(done: &[&Favour]) -> Option<Line> {
+    let name = match done {
+        [] => return None,
+        [one] => word!("end.favour", who = figure::name(one.who)),
+        more => word!("end.favours", favours = more.len()),
+    };
+    let number = format!("+{}", done.len());
+    Some(Line::Thing { sign: "coin-flat", name, number, words: String::new(), page: None })
+}
+
 /// Once, as soon as the first galaxy is won and nobody has tapped yet: where achievements can be kept.
 fn ring_tells(shared: &mut Shared) -> Option<Page> {
     let (service, _) = shared.service?;
@@ -503,6 +515,18 @@ impl Ending {
 
     /// The end of the match that is played, None as long as nobody has won. A win is saved here.
     pub fn of(shared: &mut Shared) -> Option<Self> {
+        let mut new = Self::ended(shared)?;
+        if let Some(line) = favours(&shared.save.tell_favours()) {
+            // Behind the coins of the planet.
+            let coins = |line: &Line| matches!(line, Line::Score(_) | Line::Thing { sign: "coin-flat", .. });
+            let at = new.lines.iter().rposition(coins).map_or(new.lines.len(), |at| at + 1);
+            new.lines.insert(at, line);
+            shared.output.save = Some(shared.save.to_string());
+        }
+        Some(new)
+    }
+
+    fn ended(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
         let (winner, hard) = (game.winner()?, game.is_hard());
         let level = find(&shared.levels, game.level())?.clone();

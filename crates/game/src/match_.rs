@@ -13,6 +13,7 @@ use rules::{
 };
 
 use crate::achievements::Feats;
+use crate::favours::{self, Deeds};
 use crate::free::scenery;
 use crate::place::Shared;
 use crate::week;
@@ -84,7 +85,7 @@ pub struct Match {
     begun: usize,
     tally: Tally,
     /// What was there before each command of this turn. Empty while a rival thinks.
-    undo: Vec<(State, Tally)>,
+    undo: Vec<(State, Tally, Deeds)>,
     /// The rival whose turn it is.
     mind: Option<Mind>,
     ahead: VecDeque<Ahead>,
@@ -95,6 +96,7 @@ pub struct Match {
     /// A rival has held enough land at the end of his turn.
     late: bool,
     pub(crate) feats: Feats,
+    deeds: Deeds,
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
@@ -305,6 +307,7 @@ impl Match {
             level: level.id,
             terms,
             rivals,
+            deeds: Deeds::new(&state),
             state,
             commands: Vec::new(),
             passed: Vec::new(),
@@ -462,6 +465,7 @@ impl Match {
         }
         if met {
             self.tally.met.get_or_insert(self.tally.turns);
+            self.deeds.pass();
         }
         Ok(events)
     }
@@ -480,8 +484,9 @@ impl Match {
     fn take(&mut self, command: Command, next: State, events: &[Event]) {
         let side = self.state.side;
         let before = std::mem::replace(&mut self.state, next);
-        let tally = self.tally;
+        let (tally, deeds) = (self.tally, self.deeds.clone());
         self.tally.add(command, events, &before);
+        self.deeds.add(command, events, (side, &self.state));
         self.answers.take();
         self.commands.push(command);
         if command == Command::End {
@@ -500,7 +505,7 @@ impl Match {
             self.before = None;
             self.begin();
         } else if self.mind.is_none() {
-            self.undo.push((before, tally));
+            self.undo.push((before, tally, deeds));
         }
     }
 
@@ -511,10 +516,12 @@ impl Match {
             return;
         }
         let commands = self.commands[self.begun..].iter().copied();
-        self.feats.add(self.undo.iter().map(|(before, _)| before).zip(commands));
+        self.feats.add(self.undo.iter().map(|(before, ..)| before).zip(commands));
         if self.state.learnt[PLAYER as usize].len() >= self.knew + 5 {
             self.feats.done.push("learn5");
         }
+        let done = favours::all().iter().filter(|favour| favour.is_done(&self.deeds, &self.state));
+        self.feats.favours = done.map(|favour| favour.id).collect();
     }
 
     /// The rival whose turn it is chooses one more command, after those he has chosen. False: his turn has its end.
@@ -552,11 +559,11 @@ impl Match {
 
     /// Takes the last command of this turn back, or a new start. False if there is none.
     pub fn undo(&mut self) -> bool {
-        let Some((state, tally)) = self.undo.pop() else {
+        let Some((state, tally, deeds)) = self.undo.pop() else {
             let left = self.before.take();
             return left.map(|left| *self = *left).is_some();
         };
-        (self.state, self.tally) = (state, tally);
+        (self.state, self.tally, self.deeds) = (state, tally, deeds);
         self.answers.take();
         self.commands.pop();
         true
@@ -565,7 +572,7 @@ impl Match {
     /// Where the last command took the base of a rival.
     pub fn fell(&self) -> Option<TileId> {
         let Some(Command::Move { to, .. }) = self.commands.last() else { return None };
-        self.undo.last().filter(|(before, _)| before.tiles[*to].cover == Cover::Base).map(|_| *to)
+        self.undo.last().filter(|(before, ..)| before.tiles[*to].cover == Cover::Base).map(|_| *to)
     }
 
     /// The commands to save. The open turn of a rival is left out: it comes again the same.

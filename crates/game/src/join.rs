@@ -82,6 +82,10 @@ impl Save {
             let paid = self.bought.entry(ware).or_insert(price);
             *paid = price.min(*paid);
         }
+        for (id, stand) in other.favours {
+            let mine = self.favours.entry(id).or_insert(stand);
+            *mine = stand.max(*mine);
+        }
         self.kept.append(&mut other.kept);
         self.parts.append(&mut other.parts);
         self.open.append(&mut other.open);
