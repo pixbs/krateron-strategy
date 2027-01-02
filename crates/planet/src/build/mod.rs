@@ -46,8 +46,8 @@ use tower::{Moments, Turning};
 use world::{Kind, Look, Looks, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter, Planet, Scene,
-    Vec3, View,
+    Blanket, Camera, Colours, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter,
+    Planet, Scene, Vec3, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -133,6 +133,12 @@ impl Globe {
         (globe.stands, globe.looks) = (stands, looks);
         globe.lay();
         globe
+    }
+
+    /// The same planet in other colours from now on.
+    pub fn recolour(&mut self, colours: Colours) {
+        self.world.home.colours = colours;
+        self.planet.home.colours = colours;
     }
 
     /// A planet nobody has seen yet: dark, nothing but its tiles.

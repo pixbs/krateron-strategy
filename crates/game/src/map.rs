@@ -356,7 +356,8 @@ impl Map {
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
             let scenery = scenery(level).with(save.look);
-            World { level, stands, state: save.stands(level).clone(), scenery, score, words }
+            let state = save.stands(level).clone();
+            World { level, stands, scenery: scenery.at(&state), state, score, words }
         };
         let worlds: Vec<World> = planets().iter().map(world).collect();
         let gate = |galaxy: usize| {

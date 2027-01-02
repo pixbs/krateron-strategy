@@ -199,6 +199,12 @@ fn is_due(state: &State, nth: usize, when: When, events: &[Event]) -> bool {
     !state.happened.contains(&nth) && due()
 }
 
+/// The colours that the planet has taken on midway, if it has.
+pub fn colours(state: &State) -> Option<&str> {
+    let then = state.happened.iter().rev().flat_map(|nth| &state.midway[*nth].then);
+    then.into_iter().find_map(|then| if let Then::Colours(name) = then { Some(name.as_str()) } else { None })
+}
+
 /// Whether a round is still to come in which the planet changes by itself: until then nobody is stuck, R-VIC-07.
 pub(crate) fn waits(state: &State) -> bool {
     let to_come = |(nth, one): (usize, &Midway)| {

@@ -676,6 +676,10 @@ impl Play {
             marks
         });
         let Some(stage) = &mut self.stage else { return false };
+        // What is to come midway brings its colours with it.
+        if self.comes.is_none() {
+            self.changed |= stage.recolour(game.scenery().home.colours);
+        }
         let had = self.ghost.is_some();
         if let Some(marks) = marks {
             if game.state().side == PLAYER {

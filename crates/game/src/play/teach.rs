@@ -669,6 +669,7 @@ mod tests {
     use super::*;
     use crate::play::hud::{Hud, Zones};
     use crate::play::{begin, signs};
+    use crate::save::Save;
     use crate::{Input, Key, Screen};
 
     const PHONE: Screen = Screen { width: 780, height: 1688, density: 2.0, covered: [47.0, 0.0, 34.0, 0.0] };
@@ -890,8 +891,9 @@ mod tests {
     const PLACE: &str = "level 900\nplanet 2\nland 0-15\nspread 0\nallow unit\nred 0-1 3\nblue 10-11\nbase 0 10\n\
         spires 4\nred rank2 3\nrival blue still hostility 0\ngoal land 100 turns 9\n\
         when tile 5 taken clear 4\nwhen tile 5 taken ore red 5\nwhen round 2 blue rank1 9\n\
-        wave 2 blue rank2 12\nwhen round 3\n\
-        say start\nsay again\nsay hardstart\nsay midway\nsay midway2\nsay midway3\nhard stock red 9 9\n";
+        wave 2 blue rank2 12\nwhen round 3 colours sand\n\
+        say start\nsay again\nsay hardstart\nsay midway\nsay midway2\nsay midway3\n\
+        say visit\nhard stock red 9 9\n";
 
     fn said(moment: &str) -> Option<String> {
         Some(format!("planet.900.{moment}.1.ring"))
@@ -926,10 +928,15 @@ mod tests {
         seat.go_on();
         seat.press("End turn");
         assert_eq!(seat.words(), said("midway3"));
+        let colours = |game: &Match| game.scenery().home.colours;
+        assert_eq!(colours(seat.game()), planet::Colours::Sand);
         // The same commands bring the same again.
         let mut again = Match::start(&level);
         seat.game().kept().iter().for_each(|command| drop(again.send(*command).unwrap()));
-        assert_eq!(again.state(), seat.game().state());
+        assert_eq!((again.state(), colours(&again)), (seat.game().state(), planet::Colours::Sand));
+        // And they do so from a save.
+        let save = Save::read(&seat.shared.save.to_string(), &[level]);
+        assert_eq!(save.playing.unwrap().state(), again.state());
     }
 
     #[test]
@@ -943,6 +950,8 @@ mod tests {
         }
         let known = Seat::new(Play::start(900, true), Some("best 900 90\nheard hardstart900\n"), level());
         assert_eq!(known.words(), None);
+        let visit = story::visit(&level().unwrap(), Race::Basalt);
+        assert_eq!(visit, said("visit").map(|words| format!("Ring: {words}")));
     }
 
     #[test]
