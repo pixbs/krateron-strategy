@@ -1,7 +1,7 @@
 //! What a finger does to the planet: turn, swing out, come near, fly to a place, tap.
 //! Places are pixels of the picture from the upper left, angles are degrees.
 
-use crate::build::sphere::{Point3, atan2, length, mul};
+use crate::build::sphere::{Point3, acos, atan2, length, mul};
 use crate::maths::{cos, sin};
 use crate::turn::{self, Axes, exact, rough};
 use crate::{Camera, Frame, Near, Vec3, View, camera};
@@ -28,6 +28,16 @@ const DOUBLE: f64 = 2.;
 const SLIDE: f64 = 100.;
 /// Degrees two fingers twist before the planet goes along: who pinches does not mean it.
 const TWIST: f64 = 7.;
+/// With north up: so many degrees from a pole north begins to let go, and nearer than the second it has let go.
+const LETS: [f64; 2] = [38., 10.];
+/// How tightly it comes up again there and elsewhere, and the most degrees a second.
+const RIGHTS: [f64; 2] = [7., 47.];
+const RUSH: f64 = 260.;
+/// The same under a finger, and so few degrees are made good at once.
+const HELD: f64 = 60.;
+const LITTLE: f64 = 6.;
+/// Seconds after two fingers on a trackpad have moved in which they still hold the planet.
+const SLID: f64 = 0.15;
 /// Zoom of one step by keys and of one notch of a wheel.
 const STEP: f64 = 1. / 3.;
 const NOTCH: f64 = 1. / 6.;
@@ -82,6 +92,8 @@ pub struct Control {
     /// Points for each pixel of the picture.
     /// Less motion: nothing swings or glides.
     pub still: bool,
+    /// North comes up again by itself. Else the planet is a free ball.
+    pub north_up: bool,
     /// So many of the places asked for, the first ones, have to be seen well and not only seen.
     pub well: usize,
     fingers: Vec<Finger>,
@@ -91,6 +103,8 @@ pub struct Control {
     trail: Vec<(f64, Axes)>,
     clock: f64,
     pinched: f64,
+    /// When a trackpad turned it last.
+    slid: f64,
     /// Degrees that two fingers have twisted.
     twist: f64,
     /// When and where the last tap was.
@@ -116,6 +130,7 @@ impl Control {
             radius,
             frame,
             still: false,
+            north_up: false,
             well: 0,
             fingers: Vec::new(),
             grip: None,
@@ -123,6 +138,7 @@ impl Control {
             trail: Vec::new(),
             clock: 0.,
             pinched: f64::NEG_INFINITY,
+            slid: f64::NEG_INFINITY,
             twist: 0.,
             tapped: None,
             slides: None,
@@ -166,6 +182,7 @@ impl Control {
             || self.flight.is_some()
             || self.swing != [0.; 3]
             || self.view.zoom != self.goal
+            || self.leans().abs() > 0.05
             || self.view != self.shown
     }
 
@@ -222,7 +239,7 @@ impl Control {
             self.goal = zoom;
         }
         self.carry(self.middle(), zoom);
-        if let Some((before, now)) = slant.zip(self.slant()) {
+        if let Some((before, now)) = slant.zip(self.slant()).filter(|_| !self.north_up) {
             let more = atan2(sin(now - before), cos(now - before));
             self.twist += more.to_degrees();
             if self.twist.abs() > TWIST {
@@ -297,6 +314,9 @@ impl Control {
             && b.0 > a.0
         {
             self.swing = mul(turn::parts(turn::way(a.1, b.1), self.lines()), FADE / (b.0 - a.0));
+            if self.north_up {
+                self.swing[2] = 0.;
+            }
         }
         self.trail.clear();
         if self.speed() < FLICK {
@@ -336,7 +356,9 @@ impl Control {
     pub fn slide(&mut self, right: f64, down: f64) {
         if !self.held() {
             self.rest();
+            self.slid = self.clock;
             self.push(right, down);
+            self.rights(0.);
         }
     }
 
@@ -417,6 +439,9 @@ impl Control {
 
     /// The view so near that has this ground in the middle of what is free, by the shortest turn from another one.
     pub fn facing(&self, from: View, ground: Vec3, zoom: f64) -> View {
+        if self.north_up {
+            return self.upright(ground, zoom);
+        }
         let axes = turn::of(self.nearby(from, zoom));
         let way = turn::between(turn::parts(exact(ground), axes), self.free(zoom));
         turn::view(turn::turned(axes, way), zoom)
@@ -449,7 +474,12 @@ impl Control {
             return view;
         }
         let way = turn::sum([up.to_radians(), -right.to_radians(), 0.], self.lines_at(view.zoom));
-        turn::view(turn::turned(turn::of(view), way), view.zoom)
+        self.righted(turn::view(turn::turned(turn::of(view), way), view.zoom))
+    }
+
+    /// This view as the setting has it: with north up, or as it is.
+    fn righted(&self, view: View) -> View {
+        if self.north_up { self.level(view, view.zoom) } else { view }
     }
 
     /// Ends all that the planet does by itself.
@@ -472,7 +502,8 @@ impl Control {
         let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
         let to = zooms.map(|zoom| self.facing(from, middle, zoom)).find(|v| self.sees(*v, tiles))?;
         let from = self.nearby(from, to.zoom);
-        (0..50).map(|i| turn::part(from, to, f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
+        let part = |i: i32| if i == 0 { from } else { self.righted(turn::part(from, to, f64::from(i) / 50.)) };
+        (0..50).map(part).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
 
     /// Whether all these places lie in what the interface leaves free, and not at the rim of the planet.
@@ -579,6 +610,54 @@ impl Control {
             self.push(to[0] - at[0], to[1] - at[1]);
             self.grip = Some(Grip { at: to, ground: self.ground(to) });
         }
+        self.rights(0.);
+    }
+
+    /// Degrees by which north is turned away from above, and how many the nearer pole is from the middle.
+    fn north(&self) -> [f64; 2] {
+        let [x, up, middle] = turn::parts(turn::parts([0., 1., 0.], turn::of(self.view)), self.lines());
+        [atan2(x, up).to_degrees(), acos(middle.abs().min(1.)).to_degrees()]
+    }
+
+    /// What has still to be turned until north is up. 0 on a free ball, and over a pole.
+    fn leans(&self) -> f64 {
+        let [leans, pole] = self.north();
+        if self.north_up && pole > 0.5 { leans } else { 0. }
+    }
+
+    /// North comes up again. Under a finger only around the finger, so its ground stays; near a pole it waits until the
+    /// finger has gone. That is why there is no stop, and nothing whirls.
+    fn rights(&mut self, seconds: f64) {
+        if !self.north_up || self.flight.is_some() {
+            return;
+        }
+        let [_, pole] = self.north();
+        let t = ((pole - LETS[1]) / (LETS[0] - LETS[1])).clamp(0., 1.);
+        let (firm, still) = (t * t * (3. - 2. * t), self.still);
+        // little is made good at once, much only so fast
+        let goes = |leans: f64, tight: f64| {
+            if still || leans.abs() < 0.05 || firm == 1. && leans.abs() < LITTLE {
+                return leans;
+            }
+            let most = RUSH * seconds;
+            (leans * (1. - (-seconds * tight).exp())).clamp(-most, most)
+        };
+        let [_, up, middle] = self.lines();
+        if self.held() || self.clock - self.slid < SLID {
+            let at = self.grip.as_ref().and_then(|grip| self.spot(grip.at)).unwrap_or(middle);
+            let north = turn::parts([0., 1., 0.], turn::of(self.view));
+            if let Some(angle) = turn::righting(at, north, up) {
+                self.by(mul(at, goes(angle.to_degrees(), HELD * firm * firm).to_radians()));
+            }
+            if firm < 1. {
+                return;
+            }
+        }
+        let leans = self.leans();
+        if leans != 0. {
+            let tight = RIGHTS[0] + (RIGHTS[1] - RIGHTS[0]) * firm;
+            self.by(mul(middle, goes(leans, tight).to_radians()));
+        }
     }
 
     // ------------------------------------------------------------ time
@@ -586,6 +665,7 @@ impl Control {
     /// Goes this part of what the swing has left.
     fn swung(&mut self, part: f64) {
         self.by(turn::sum(mul(self.swing, part), self.lines()));
+        self.rights(0.);
         self.swing = mul(self.swing, 1. - part);
         if self.speed() < HALT {
             self.swing = [0.; 3];
@@ -623,6 +703,7 @@ impl Control {
             }
             self.carry(self.grip.as_ref().map_or([0.; 2], |grip| grip.at), zoom);
         }
+        self.rights(seconds);
         if self.dragged() {
             self.trail.retain(|t| self.clock - t.0 < 2. * TRAIL);
             self.trail.push((self.clock, turn::of(self.view)));
