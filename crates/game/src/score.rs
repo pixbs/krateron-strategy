@@ -80,12 +80,12 @@ pub static WARES: [Ware; 27] = [
     colours("colours-violet", Colours::Violet, 12, "pyrite"),
     colours("colours-rust", Colours::Rust, 12, "pumice"),
     colours("colours-brass", Colours::Brass, 12, "onyx"),
-    colours("colours-copper", Colours::Copper, 12, "salt"),
-    colours("colours-rose", Colours::Rose, 12, "chalk"),
-    colours("colours-bone", Colours::Bone, 12, "opal"),
-    colours("colours-mint", Colours::Mint, 12, "gneiss"),
-    colours("colours-ember", Colours::Ember, 12, "clay"),
-    colours("colours-garnet", Colours::Garnet, 12, "garnet"),
+    colours("colours-copper", Colours::Copper, 18, "salt"),
+    colours("colours-rose", Colours::Rose, 18, "chalk"),
+    colours("colours-bone", Colours::Bone, 18, "opal"),
+    colours("colours-mint", Colours::Mint, 18, "gneiss"),
+    colours("colours-ember", Colours::Ember, 24, "clay"),
+    colours("colours-garnet", Colours::Garnet, 24, "garnet"),
 ];
 
 /// So many of one thing, and what they take from 100.
@@ -162,10 +162,20 @@ impl Save {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Command, read_levels};
+    use rules::{Command, galaxies, read_levels};
 
     use super::*;
     use crate::match_::Tally;
+
+    /// Counted from the map: each solar system brings its coins and what it puts up for sale.
+    #[test]
+    fn the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them() {
+        let here = |ware: &&Ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after);
+        let earned: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
+        let asked: u32 = WARES.iter().filter(here).map(|ware| ware.price).sum();
+        let share = 100 * earned / asked;
+        assert!((45..=80).contains(&share), "{earned} coins buy {share} % of {asked}");
+    }
 
     /// Blue stands beside the base of red, who cannot feed two units of rank 3.
     const LEVEL: &str = "level 1

@@ -139,7 +139,7 @@ impl Shelf {
         let is_closed = |i: &usize| self.is_colours() && self.things[*i].state(save) == State::Closed;
         let all = 0..self.things.len();
         let next = all.clone().find(is_closed);
-        all.filter(|i| !is_closed(i) || Some(*i) == next).collect()
+        all.filter(|i| !is_closed(i)).chain(next).collect()
     }
 
     /// The colours are open once there are more than those of ice.
@@ -873,7 +873,11 @@ impl Store {
         let [ink, _] =
             Picture { palette: colours.palette(), sky: ball.sky, ..Picture::new(1, 1, ball.sky) }.ink();
         if thing.ware.is_some_and(|ware| !save.bought.contains_key(ware.name)) {
-            mark(picture, "coin-flat", [x, y + radius - 9], ink);
+            let at = [x, y + radius - 9];
+            for [aside, down] in [[-1, 0], [1, 0], [0, -1], [0, 1]] {
+                mark(picture, "coin-flat", [at[0] + aside, at[1] + down], Tone::Night);
+            }
+            mark(picture, "coin-flat", at, Tone::Snow);
         }
         if state == State::Used {
             picture.fill(x - 1, y - radius + 4, 3, 3, ink);
@@ -1252,8 +1256,13 @@ mod tests {
                 let mut shared = rich(screen);
                 for race in 0..store.shelves.len() {
                     for thing in 0..store.shelves[race].things.len() {
-                        // Each thing costs all there is anew.
+                        // Each thing costs all there is anew, and a set of colours is tried on a ground that suits it.
                         shared.save.bought.clear();
+                        if let Skin::Colours(colours) = store.shelves[race].things[thing].skin {
+                            let mut homes = Ground::ALL.iter().map(|(_, ground)| ground.home());
+                            let fits = |home: &Home| !Home { colours, ..*home }.is_refused();
+                            shared.save.home = homes.find(fits).unwrap();
+                        }
                         if keys {
                             while store.race != race {
                                 store.key(Key::Right, &mut shared);
@@ -1305,6 +1314,31 @@ mod tests {
         assert_eq!((store.told(&shared.save).as_str(), store.shaken.is_some()), ("3 coins short", true));
         store.key(Key::Accept, &mut shared);
         assert!(shared.save.bought.is_empty() && shared.output.save.is_none());
+    }
+
+    #[test]
+    fn colours_mix_with_the_ground_and_those_that_do_not_suit_it_are_told() {
+        let mut shared = rich(screens().next().unwrap());
+        let mut store = Store { inside: true, ..Store::of(full()) };
+        store.race = store.shelves.len() - 1;
+        let at = |store: &Store, colours| {
+            store.shelf().things.iter().position(|thing| thing.skin == Skin::Colours(colours)).unwrap()
+        };
+        shared.save.home = Home::MOSS;
+        for (colours, gate) in [(Colours::Ember, Some("Not on this ground")), (Colours::Deep, None)] {
+            store.thing = at(&store, colours);
+            assert_eq!(store.gate(&shared.save).as_deref(), gate);
+            store.key(Key::Accept, &mut shared);
+            store.key(Key::Accept, &mut shared);
+        }
+        assert_eq!(shared.save.home, Home { colours: Colours::Deep, ..Home::MOSS });
+        assert_eq!(shared.save.bought.keys().collect::<Vec<_>>(), ["colours-deep"]);
+        // Before any solar system is won but the first two: what can be had, then the next that cannot.
+        let start = crate::map::shown(7, 0).save;
+        let states = store.shelf().shown(&start).into_iter().map(|i| store.shelf().things[i].state(&start));
+        let states: Vec<_> = states.collect();
+        assert_eq!(states.iter().filter(|state| **state == State::Closed).count(), 1, "{states:?}");
+        assert_eq!(states.last(), Some(&State::Closed));
     }
 
     #[test]
@@ -1385,8 +1419,14 @@ mod tests {
                                 word!("store.in-use").into(),
                             ];
                             let told = told.iter().map(|told| text::width(told, false)).max().unwrap();
-                            let all = text::width(store.shelf().name(), false) + told;
-                            assert!(all + 8 <= width, "{} {all} of {width}, {name}", store.shelf().name());
+                            let of_colours = Colours::ALL.iter().map(|(_, colours)| super::name(*colours));
+                            let is_colours = store.shelf().is_colours();
+                            for title in
+                                [store.shelf().name()].into_iter().chain(of_colours.filter(|_| is_colours))
+                            {
+                                let all = text::width(title, false) + told;
+                                assert!(all + 8 <= width, "{title} {all} of {width}, {name}");
+                            }
                         }
                     }
                 }

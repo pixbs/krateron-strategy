@@ -999,8 +999,16 @@ mod tests {
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
-            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+            assert!(read.uses(ware.skin), "{}", ware.name);
+            let is_later = matches!(ware.skin, Skin::Colours(_));
+            assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
+        let mix =
+            |more: &str| read(&format!("chosen saucer-planet colours-lava\nbought saucer-planet 4\n{more}"));
+        let mixed = mix("bought keep-planet 4\n");
+        assert_eq!(mixed.home, Home { colours: Colours::Lava, ..Home::MOSS });
+        assert_eq!(Save::read(&mixed.to_string(), &[]).home, mixed.home);
+        assert_eq!(mix("").home, Home::MOSS, "the colours of a planet that was not bought");
     }
 
     #[test]
