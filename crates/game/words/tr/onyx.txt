@@ -1,0 +1,89 @@
+# Onyx, the last system of Lost things. The Knight says "siz" to everybody, in short sentences; to his guards "kaldırın".
+# "I have sworn it": "Yemin ettim". "Almost sure": "Neredeyse eminim", the same words in 75 and at the end of 78.
+galaxy.onyx: Oniks
+galaxy.onyx.loss.1.knight: Dayandı. Biraz. Buyurun, bir daha deneyin.
+
+planet.75: Yemin
+planet.75.card: Dört küçük karakol, dört kule.|Hepsini biraz koruyor.
+planet.75.start.1.knight: Durun. Bu gezegen benim korumam altında. Bir gezegeni bütün kalbimle korumaya yemin ettim.
+planet.75.start.2.ring: Bu gezegeni mi?
+planet.75.start.3.knight: Neredeyse eminim. Yuvarlaktı. Bu yüzden hepsini koruyorum. Biraz.
+planet.75.start.4.hood: Hangisi olduğunu unuttun.
+planet.75.start.5.knight: Unutmadım. İşi sağlama alıyorum.
+planet.75.start.6.ring: Yeminli bir şövalye, kendi gezegeni düştüğünde bunu göğsünde hisseder. Bu gezegeni sizden alalım. O zaman anlarsınız.
+planet.75.start.7.ring: Dört küçük karakol, her birinde ayrı bir üs. Şövalye de 4 enerji verip 1 cevher alıyor. Karakolları tek tek al.
+planet.75.claim.1.knight: Hiç yakışık almıyor. Buyurun, devam edin.
+planet.75.midway.1.knight: Cevherim azaldı. Mutfağımın ısısını verip cevher aldım. Bu akşam yemek soğuk.
+planet.75.midway.2.ring: Enerjisini cevhere çevirdi. Karakollarında yeni birimler göreceksin.
+planet.75.win.1.ring: Gezegen bizim. Bir şey hissediyor musunuz?
+planet.75.win.2.knight: Bir dakika. Hayır. Hiçbir şey. Biraz acıkmışım.
+planet.75.win.3.hood: Demek bu değilmiş.
+planet.75.win.4.knight: Bu değilmiş. İçim rahatladı. Onu çok kötü korumuştum.
+planet.75.win.5.knight: Geriye ikisi kaldı. Onları elimde kalan her şeyle koruyacağım. Her seferinde daha az kalıyor.
+planet.75.again.1.knight: Durun. Ah. Sizsiniz. Bu gezegen canımı acıtmamıştı. Geçebilirsiniz. Biraz.
+# "Yemin tutmak" is to keep an oath.
+planet.75.hardstart.1.knight: Ne olur ne olmaz, yalnız bu gezegen için bir yemin daha ettim. Şimdi onu tutmam gerekiyor.
+planet.75.hardstart.2.ring: Bu sefer her karakolda daha çok cevher var. Şövalye onu daha iyi de harcıyor.
+planet.75.visit.1.knight: Canım acımadı. Yine de uğrar,|biraz korurum.
+
+planet.76: Mızrak dövüşü
+planet.76.card: Kural kuraldır: dörder birim.|Kimse yenisini satın alamaz.
+planet.76.start.1.knight: Bu gezegeni eski kurallara göre savunuyorum. Mızrak dövüşü. Benden dört, sizden dört.
+planet.76.start.2.hood: Ya beş birimle gelirsek?
+planet.76.start.3.knight: Kimse beş birimle gelmez. Haksızlık olur. Buna da yemin ettim, sanırım.
+planet.76.start.4.ring: Burada kimse birim alamaz, yükseltemez: ne o ne biz. Hiç birim kaybetme. İki yolun arasında onun üç kulesi duruyor.
+planet.76.midway.1.knight: Durun. Devre arası. Geleneğe göre iki taraf da doyurulur. Taraf başına 4 enerji.
+planet.76.midway.2.hood: Bu geleneği sevdim. Başka var mı?
+planet.76.midway.3.knight: Kukuletalar hakkında bir tane var. Şu an aklıma gelmiyor. Şanslısınız.
+planet.76.win.1.ring: Meydan bizim. Bir şey hissediyor musunuz?
+planet.76.win.2.knight: Bir sızı. Yok. O sadece pas. Hiçbir şey.
+planet.76.win.3.knight: Adil bir dövüştü, üstelik benim gezegenim bile değilmiş. En güzeli böylesi.
+planet.76.win.4.hood: Kimin gezegeni o zaman?
+planet.76.win.5.knight: Soran çıkana kadar onu ben koruyacağım.
+planet.76.again.1.knight: Rövanş mı? Kurallar değişmedi. Açıp baktım.
+planet.76.hardstart.1.knight: Kuralları yeniden okudum. Ev sahibi beş birimle çıkarmış. Üzgünüm. Öyle yazıyor.
+planet.76.hardstart.2.ring: Yani dörde karşı beş. Ama bizim iki birimimiz 2. rütbede.
+planet.76.visit.1.knight: Daha soran olmadı.|Meydanın otunu biçiyorum.
+
+planet.77: Uzun nöbet
+planet.77.card: İki kule kuzeyi kapatıyor.|Şövalye unutkan. Bekle.
+planet.77.start.1.knight: Buradan geçemezsiniz. İki kule, hiç gedik yok. Her şeyi düşündüm.
+planet.77.start.2.hood: İki kule mi? O zaman aradığın gezegen bu olmalı.
+planet.77.start.3.knight: Ben de tam bunu düşünüyordum. Olsa olsa budur.
+planet.77.start.4.ring: Kule 1. ve 2. rütbe birimleri durdurur. Güneyi tutup bekleyelim. Şövalye bir sürü gezegeni tek hafızayla koruyor.
+planet.77.midway.1.knight: Şu kule neye yarıyor? Hiç tanımıyorum. Muhafızlar, kaldırın onu.
+planet.77.midway.2.ring: Kendi kulesini kaldırttı. Kuzey yolu açık.
+planet.77.midway.3.hood: Her gezegende onu biraz daha seviyorum.
+planet.77.win.1.ring: Gezegen bizim. Bir şey hissediyor musunuz?
+planet.77.win.2.knight: Hiçbir şey. Oysa burayı ne güzel korumuştum. İki kule vardı.
+planet.77.win.3.hood: Bir tane. Ötekini sen kaldırttın.
+planet.77.win.4.knight: Öyle mi? O hâlde doğrusu buydu. Ben yanlış yapmam. Yemin ettim.
+planet.77.again.1.knight: Yine iki kule. Saydım. Arada bir siz de sayın, lütfen.
+planet.77.hardstart.1.knight: Her kulenin üstüne neye yaradığını yazdım. Artık gözümden hiçbir şey kaçmaz.
+planet.77.hardstart.2.ring: Tebeşirle yazmış. Hafızasından uzun dayanır, ama sonsuza kadar değil.
+planet.77.visit.1.knight: Burada hâlâ bir kule var.|Neye yaradığı üstünde yazılı.
+
+# "Uydu", not "ay": "bir ay" is also one month.
+planet.78: Uydu
+planet.78.card: Sadece bir uydu. Kulesi yok,|muhafızı az. Geçerken al.
+planet.78.start.1.knight: Gezegenlerin sonuncusu da düştü, hiçbiri canımı acıtmadı. Belki de bir köprüyü korumaya yemin etmişimdir.
+planet.78.start.2.hood: Hangi köprü olduğunu da bilmezsin sen.
+planet.78.start.3.ring: Burada bir tek bu uydu kaldı. Geçerken onu da alalım, sonra köprüsünü ararız.
+planet.78.start.4.knight: O mu? Buyurun, alın. Orada kulem bile yok. İki muhafız var, onlar da sessizliği seviyor.
+planet.78.midway.1.knight: Ah. İşte. Göğsümde. Acıyor. Ama bu bir uydu.
+# Not "pirinç": that is brass and also rice.
+planet.78.midway.2.ring: Tozu dökülüyor. Altında sarı metal parlıyor, bütün gezegenlerinde olduğu gibi. Bu da onlardan biri. Küçük bir tanesi.
+planet.78.midway.3.knight: Benim gezegenim. Onu buldum. Muhafızlar! Bütün kulelerim buraya, bütün kalbimle!
+planet.78.midway.4.ring: Kuleleri kimin toprağına koyduğuna bakmadı. Kule, karosu kiminse onu korur.
+planet.78.win.1.knight: Düştü. O tek gezegen. Hem de benim nöbetimde.
+planet.78.win.2.ring: Düşmedi. Yeni komşuları oldu. Toprak bizde kalsın, nöbet sizde.
+planet.78.win.3.knight: Tek bir gezegen mi? Bütünüyle mi? Artık biraz biraz korumak yok mu?
+planet.78.win.4.ring: Bütünüyle.
+planet.78.win.5.knight: İçim rahatladı. Ötekiler çok uğraştırıyordu.
+planet.78.win.6.knight: Şövalye borcunu öder, ama cevherim yok. Takas sizin olsun: 4 enerji 1 cevher eder.
+planet.78.win.7.hood: Hangi gezegendi demiştin?
+planet.78.win.8.knight: Bu. Neredeyse eminim.
+planet.78.again.1.knight: Durun. Bu gezegen benim korumam altında. Bu gezegen. Bir yere yazdım.
+planet.78.hardstart.1.knight: Anlaştığımız gibi, onu artık bütünüyle koruyorum. Biraz abartmış olabilirim. Bir sınar mısınız?
+planet.78.hardstart.2.ring: Baştan beri bir kule var, yanında da en iyi birimi. Hiçbir şeyi bu kadar korumamıştı.
+planet.78.visit.1.knight: Tek gezegen, bütünüyle. Küçük.|Her gün çevresini dolaşıyorum.

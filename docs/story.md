@@ -50,7 +50,7 @@ Everybody here has lost something, and nobody admits it. Jet is first, Onyx last
 | [Mica](systems/mica.md) | The window | The search, Three lamps, in any order | The dark house | Machine | its own crews | a switch |
 | [Pyrite](systems/pyrite.md) | A fair price | The straight line | The print shop | Hood | his buyers, then his old troop | his visitors |
 | [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
-| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
+| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The moon | Knight | his own guard | a planet |
 
 ### Swapped houses, the third galaxy
 
