@@ -1,0 +1,152 @@
+# Obsidian, the stealth keep. The form of the lines: `map.txt`.
+# 47: a ring around a lake. 34: a middle of seven tiles, Blue's, and four arms, two by two joined at their ends.
+# 48: a round wood without water, 13 energy a turn. 49: two keeps, each with one door. 70 % is all that lies outside.
+# The tower reaches five of his eight tiles: the door, the base and two tiles behind it stay open for rank 2.
+checked
+say loss hood calm
+
+level 47
+coins 1
+par 4
+say start hood calm
+say start ring calm
+say start hood thinking
+say start
+say rival hood surprised
+say win hood glad
+say win hood low
+say win ring thinking
+say win hood calm
+planet 3
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+race blue keep
+rival blue random hostility 40
+goal land 60 turns 3
+stock red 8 5
+stock blue 0 5
+land 0-3 6 8-10 13 16 22-25 29-30 40 42-43 46
+red 0-1 10 16 22
+blue 8-9 29 42-43
+base 0 9
+red rank1 1 22
+blue rank1 8 29
+hard rival blue greedy hostility 40
+hard par 5
+hard stock blue 4 5
+hard blue rank1 29
+hard blue rank2 8
+
+level 34
+coins 1
+par 8
+was 4
+say start hood calm
+say start ring calm
+say start
+say claim hood glad
+say win ring glad
+say win hood thinking
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+race blue keep
+rival blue short hostility 40
+goal land 60 turns 3
+stock red 6 8
+stock blue 1 6
+land 0-4 6-7 9 11-13 16-17 19 21-23 25 32-33 35 39 45-46 55 58 60-61 68-69 148
+red 0 25 35 39
+blue 1-4 6-7 19 22 60-61 148
+base 35 60
+red rank1 0 25
+blue rank1 2-3
+hard par 8
+hard stock blue 2 6
+hard blue rank1 3
+hard blue rank2 2
+
+level 48
+coins 1
+par 5
+say start hood low
+say start ring thinking
+say start hood angry
+say start
+say claim hood worried
+say win hood glad
+say win hood thinking
+say win ring calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue panels
+learnt red rank2
+learnt blue panels
+spread 15
+race blue keep
+rival blue greedy hostility 0
+goal energy 13
+stock red 8 6
+stock blue 8 6
+land 0-13 15-17 19-25 29 35 45 58 60-61 65
+red 0 25 35
+blue 4 60-61
+base 35 60
+spires 1-3 5-13 15-17 19-24 29 45 58 65
+red rank1 0
+blue rank1 4
+hard stock blue 13 6
+hard par 7
+hard spread 30
+hard rival blue greedy hostility 0
+
+level 49
+gives free
+coins 1
+par 7
+say start hood low
+say start ring calm
+say start
+say falls hood alarm
+say win ring glad
+say win ring thinking
+say win ring angry
+say win hood worried
+say win ring angry
+say win hood low
+say win hood glad
+say win ring calm
+say win hood thinking
+say win hood glad
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+race blue keep
+rival blue short hostility 40
+goal land 70 turns 3
+stock red 6 8
+stock blue 3 6
+land 0-4 6-7 9-11 16 19-20 22-23 25-26 35-36 39-40 42 59-62 147-149
+red 0 25-26 35-36 39-40 42
+blue 4 59-62 147-149
+base 35 60
+tower 62
+red rank1 0 25
+blue rank1 61 148
+hard stock red 9 8
+hard par 7
+hard skills blue rank2 rank3
+hard learnt blue rank2 rank3
+hard stock blue 4 6

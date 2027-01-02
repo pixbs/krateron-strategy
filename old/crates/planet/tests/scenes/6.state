@@ -1,0 +1,364 @@
+# One line for each tile, by id: sea, or cover, side (0 nobody, 1 red, 2 yellow, 3 green, 4 blue), rank of the unit (0 none),
+# then the neighbours to which a wire leaves, in the order of the original.
+sea
+sea
+sea
+empty 1 0
+panels 1 0 11
+empty 0 0
+empty 0 0
+sea
+sea
+sea
+empty 0 0
+empty 1 1 4 17
+empty 1 1
+sea
+sea
+panels 1 0
+empty 1 2
+empty 1 1 11 21
+sea
+sea
+panels 1 0
+panels 1 0 142 17
+sea
+empty 0 0
+empty 1 2 26 142
+sea
+panels 1 0 24
+sea
+sea
+sea
+sea
+sea
+spires 0 0
+empty 3 2
+sea
+empty 0 0
+spires 0 0
+empty 0 0
+empty 0 0
+empty 1 1
+empty 0 0
+empty 0 0
+empty 3 0
+empty 1 0
+empty 3 1
+empty 3 1
+spires 0 0
+empty 0 0
+spires 0 0
+sea
+sea
+sea
+panels 2 0
+empty 1 2
+empty 1 0
+sea
+sea
+sea
+panels 1 0 59
+empty 1 2 58 196
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+panels 2 0
+panels 2 0 86
+sea
+drill 2 0 88
+base 2 0 89 83
+empty 2 0
+panels 2 0 85
+panels 2 0 86 184
+empty 2 1
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+panels 3 0 112 210
+empty 3 0
+base 3 0 114 354
+empty 3 2
+sea
+empty 0 0
+panels 3 0 106
+panels 3 0
+panels 3 0 108
+empty 0 0
+spires 0 0
+panels 3 0
+panels 3 0 122
+empty 0 0
+panels 2 0
+empty 3 3
+empty 3 1 124 118
+panels 2 0
+drill 3 0 122
+panels 2 0 318 315
+spires 0 0
+drill 1 0 133
+panels 2 0 315 129
+drill 2 0 128 130
+panels 2 0 129
+empty 0 0
+empty 0 0
+drill 1 0 138 127
+empty 1 1
+spires 0 0
+spires 0 0
+empty 0 0
+base 1 0 142 133
+empty 1 2
+spires 0 0
+empty 0 0
+panels 1 0 138 21 24
+empty 0 0
+empty 0 0
+empty 1 0
+spires 0 0
+empty 4 1
+sea
+panels 4 0 150 325
+base 4 0 151 149
+panels 4 0 150
+empty 4 3
+empty 4 2 246 158
+sea
+empty 4 0
+panels 4 0 160
+panels 4 0 158
+panels 4 0 157 153
+sea
+panels 4 0 156
+empty 4 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 2 0
+panels 2 0
+empty 2 0
+sea
+panels 2 0 89 187
+panels 1 0 186
+drill 1 0 185
+drill 2 0 184
+panels 1 0 345
+panels 1 0 190
+empty 1 1 196 189
+empty 1 1
+sea
+sea
+sea
+sea
+drill 1 0 190 59
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+drill 3 0 106
+sea
+sea
+sea
+sea
+sea
+spires 0 0
+sea
+sea
+sea
+empty 0 0
+empty 2 0
+empty 0 0
+sea
+sea
+empty 0 0
+panels 2 0 227
+drill 2 0 226
+sea
+empty 0 0
+spires 0 0
+panels 2 0 319
+sea
+empty 0 0
+empty 2 2
+empty 0 0
+panels 2 0 321
+sea
+sea
+sea
+sea
+empty 4 1
+sea
+sea
+sea
+empty 4 1
+panels 4 0 153 250
+sea
+sea
+panels 4 0 250
+empty 4 3 249 246
+sea
+empty 0 0
+spires 0 0
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+empty 0 0
+empty 0 0
+empty 2 0
+empty 2 0 128 125
+empty 2 1
+panels 2 0
+panels 2 0 125
+base 2 0 231 321
+panels 2 0
+panels 2 0 319 236
+empty 4 2
+panels 4 0
+empty 0 0
+drill 4 0 149
+spires 0 0
+empty 0 0
+empty 0 0
+spires 0 0
+empty 0 0
+empty 0 0
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+sea
+base 1 0 188
+sea
+sea
+empty 1 0
+sea
+empty 1 2
+sea
+sea
+empty 3 3
+panels 3 0 108
+empty 3 2
+sea
+sea
+spires 0 0
+sea
+sea
+sea

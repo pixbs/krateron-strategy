@@ -1,0 +1,71 @@
+# The galaxies, in the order of the map. A new one is a file and a few lines here.
+#
+#   galaxy flint after obsidian       its file, and the galaxy that opens it once it is won
+#   galaxy flint after 2 of a b c     any two of these three. No `after`: it is open from the start
+#   planet 45 after 42 43             a planet, and those of its galaxy that must be won first
+#
+# The last planet of a galaxy is the final one: who has won it has won the galaxy.
+#
+# No words stand here: names, cards and all that is said are in `crates/game/words/en-story.txt`, by the number of the
+# planet, the moment, the place in the talk and who speaks.
+#
+# The planets of a galaxy stand in its own file, `flint.txt` for `galaxy flint`, in the same order. A planet is a
+# level: the lines at the top of `campaign.txt`, and these.
+#
+#   checked                           at the top of a galaxy's file: its planets are finished, the bots test them
+#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, end
+#   coins 1                           for the win; hard is always 1 more
+#   par 13                            the good number of turns
+#   was 4                             a level of 1.1: who has won it has won this planet
+#   say start hood calm               who speaks and his mood. Several of one moment follow each other. Without a
+#                                     name it is ring, in the mood of the moment. `say start ring calm drill`: the
+#                                     planet turns to a drill of the rival
+#                                     Who: ring hood machine officer ticket lady commander
+#                                     Moods: calm glad low thinking surprised worried angry alarm
+#                                     Moments: start claim ore skill energy dark rival base falls warn holds count
+#                                     hold win. Only ring speaks at warn, count and hold
+#   say begin ring calm               at the top of a galaxy's file: before `start` on the planet that is opened first
+#   say loss machine calm             there too: after a loss on any of its planets, before the advice
+#   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
+#                                     Red's is what is found for certain: in the game all that was found takes its place
+#   tower 12 14, high 15              towers on a tile
+#   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
+#   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
+#                                     word. Where a side, a rank or a moment comes next, that is the same too:
+#                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
+#                                     No such line: it is one more. All hard lines may stand in any order
+#
+# Played hard, every rival is one step sharper by itself. A `hard rival` line is taken as it stands.
+
+galaxy tuff
+planet 31
+planet 32 after 31
+planet 33 after 32
+
+galaxy obsidian after tuff
+planet 47
+planet 34 after 47
+planet 48 after 47
+planet 49 after 34 48
+
+galaxy galena after obsidian
+planet 38
+planet 39
+planet 50 after 38 39
+
+galaxy amber after obsidian
+planet 51
+planet 36 after 51
+planet 37 after 51
+planet 35 after 36 37
+
+galaxy flint after obsidian
+planet 52
+planet 42 after 52
+planet 43 after 52
+planet 45 after 42 43
+
+galaxy granite after 2 of galena amber flint
+planet 40
+planet 44
+planet 41 after 40 44

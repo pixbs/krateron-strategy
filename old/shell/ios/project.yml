@@ -1,0 +1,77 @@
+# The Xcode project. `xcodegen` in this folder writes Krateron.xcodeproj, which is not kept.
+# Building needs Xcode and the Rust target of the script below. .github/workflows/phones.yml has all.
+name: Krateron
+options:
+  preGenCommand: |
+    {
+      sed -n 's/^version = "\(.*\)"/MARKETING_VERSION = \1/p' ../../Cargo.toml
+      echo "CURRENT_PROJECT_VERSION = $(git rev-list --count HEAD)"
+    } > version.xcconfig
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  Krateron:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: version.xcconfig
+      Release: version.xcconfig
+    sources:
+      - Krateron
+      - path: ../sounds
+        buildPhase: resources
+      - path: ../../LICENSE-LETTERS
+        buildPhase: resources
+      - path: ../../crates/game/achievements.txt # Game Center wants percent: how many steps each one has
+        buildPhase: resources
+    info:
+      path: Info.plist # not in build: xcodebuild keeps one of its own there
+      properties:
+        CFBundleDisplayName: Krateron
+        CFBundleLocalizations: [de, en, es, fr, id, it, ja, ko, pl, pt-BR, ru, tr, uk, zh-Hans, zh-Hant]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.strategy-games
+        ITSAppUsesNonExemptEncryption: false # TestFlight asks for each build without it
+        UILaunchScreen:
+          UIColorName: Glacier
+        UIStatusBarHidden: true
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Krateron
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).SceneDelegate
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: Krateron.entitlements # in the archive of phones.yml too: entitlements.sh puts them into the signature
+      properties:
+        com.apple.developer.game-center: true
+        com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier) # iCloud
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: co.dimm.krateron
+      SWIFT_VERSION: 6.0
+      TARGETED_DEVICE_FAMILY: "1,2"
+      ARCHS: arm64
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      SWIFT_OBJC_BRIDGING_HEADER: ../../crates/phone/phone.h
+      OTHER_LDFLAGS: -lphone
+      LIBRARY_SEARCH_PATHS[sdk=iphoneos*]: $(SRCROOT)/../../target/aarch64-apple-ios/release
+      LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]: $(SRCROOT)/../../target/aarch64-apple-ios-sim/release
+      ENABLE_USER_SCRIPT_SANDBOXING: false # cargo reads and writes outside this folder
+    preBuildScripts:
+      - name: Rust
+        basedOnDependencyAnalysis: false
+        script: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          target=aarch64-apple-ios
+          [ "$PLATFORM_NAME" = iphonesimulator ] && target=aarch64-apple-ios-sim
+          cargo rustc --release --package phone --target "$target" --crate-type staticlib

@@ -1,0 +1,129 @@
+# Galena, the saucer: the machines. The form of the lines: `map.txt`.
+checked
+say begin ring calm
+say begin hood worried
+say begin ring thinking
+say loss machine calm
+
+level 38
+gives harvest
+coins 1
+par 6
+was 20
+say start machine calm
+say start hood calm
+say start machine calm
+say start ring thinking
+say start ring calm
+say claim machine calm
+say win machine low
+say win ring low
+say win hood worried
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue drill harvest
+learnt red rank2
+learnt blue drill harvest
+spread 10
+goal land 60 turns 3
+stock red 14 8
+stock blue 8 8
+rival blue short hostility 0
+race blue saucer
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58-62 65 68 148
+red 0 25-26 35-36 39
+blue 4 59-62 148
+base 0 4
+spires 1-3 6-7 10 12-13 17 19-22
+red rank1 25
+hard spread 20
+hard stock red 11 8
+hard stock blue 2 8
+hard rival blue greedy hostility 50
+hard par 8
+
+level 39
+coins 1
+par 5
+was 21
+say start machine calm
+say start hood surprised
+say start ring thinking
+say start ring calm
+say claim machine glad
+say win machine low
+say win hood thinking
+say win machine glad
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue drill harvest deep
+learnt red rank2
+learnt blue drill harvest deep
+spread 10
+goal ore 12
+stock red 12 0
+stock blue 5 8
+rival blue short hostility 0
+race blue saucer
+land 0-9 11-13 15-17 19 21-26 35-36 39 59-62 148
+red 0 15 25-26 35-36 39
+blue 4 8 59-62 148
+base 0 4
+spires 1-3
+drill 26 62
+panels 36 39 148
+red rank1 15
+blue rank1 8
+hard goal ore 15
+hard stock red 11 8
+hard skills blue rank2 drill harvest deep
+hard learnt blue rank2 drill harvest deep
+hard stock blue 2 8
+hard rival blue greedy hostility 0
+hard par 6
+
+level 50
+gives deep
+coins 1
+par 8
+say start machine calm
+say start ring surprised
+say start hood calm
+say start machine calm
+say start ring thinking base
+say start ring calm panels
+say claim machine worried
+say win machine calm
+say win ring calm
+say win machine surprised
+say win machine calm
+say win machine low
+say win hood low
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 drill harvest deep
+learnt red rank2
+learnt blue rank2 drill harvest deep
+spread 5
+goal land 60 turns 3
+stock red 8 8
+stock blue 0 3
+rival blue short hostility 20
+race blue saucer
+land 0 1 3 5 7 9 10 12-15 17 19 20 22 23 25-28 30-32 35-38 40-44 46-50
+red 37 38 40 41 48 50
+blue 0 1 5 9 12-15 25-28 31 35
+base 0 37
+panels 12-14
+drill 27 28 31
+spires 7 20 22 23 32
+red rank1 40 48
+blue rank1 5 25
+hard rival blue short hostility 40
+hard blue 0 1 5 9 12-15 25-28 31 35 47
+hard stock red 4 8
+hard tower 47
+hard par 11

@@ -1,0 +1,56 @@
+# Krateron. The form of the lines: `map.txt`.
+checked
+#
+# Its words, until it stands on the map. Then they go to `crates/game/words/en-story.txt`.
+#   name    Krateron
+#   card    The great organ.|All three wait there.
+#   start   Here the light broke. Each of them holds a part.
+#   start   Bring it together, red one, before Blue does.
+#   win     Listen.
+#   win     All columns, one light.
+
+level 46
+gives end
+coins 2
+par 28
+say start
+say start
+say win
+say win
+planet 6
+allow unit
+skills red rank2 panels drill
+skills yellow panels crossing again
+skills green drill harvest deep
+skills blue rank2 rank3
+learnt red rank2
+learnt yellow panels crossing again
+learnt green drill harvest deep
+learnt blue rank2 rank3
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock yellow 5 8
+rival yellow greedy hostility 20
+stock green 5 8
+rival green greedy hostility 20
+stock blue 31 16
+rival blue greedy hostility 50
+land 1-5 8-11 13-17 22 24-26 29 31-32 34-35 38-40 42-44 46-47 50-52 55-58 60-69 71-73 76-78 81 85 91-104 106-109 112-115 117-125 128-130 133-136 138-147 313-315 318 320
+red 55-56 60-61 64
+yellow 91-93 96-97
+green 117-118 121-122 124
+blue 133-134 138-139 142
+base 60 92 121 138
+spires 1-5 9-10 14 16 35 39 43-44 57 66 100 102 108 119 135 144
+red rank1 55
+yellow rank1 91
+green rank1 124
+blue rank1 133 139 142
+panels 96
+drill 122
+hard goal land 60 turns 5
+hard stock yellow 1 8
+hard stock green 1 8
+hard stock blue 42 20
+hard par 31

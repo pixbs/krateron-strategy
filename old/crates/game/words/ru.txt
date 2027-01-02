@@ -1,0 +1,673 @@
+# All words of the game in Russian. What each line is for and how much room it has: en.txt.
+#
+# The words for things, one for each:
+#   base            база                 unit            отряд. Three figures on a tile
+#   panels          панели               rank            ранг. A unit of it: отряд ранга 2
+#   drill           бур                  ore             руда
+#   tower           башня                energy          энергия
+#   high tower      высокая башня        skill           навык. Learn: изучить
+#   spires          шпили. Clear: снести coin            монета
+#   realm, land     твоя земля           turn, move      ход, ходить
+#   tile            клетка               goes dark       гаснет
+#   side            красные, жёлтые, зелёные, синие      rival     соперник
+#   raise           повысить (a unit), надстроить (a tower)
+#   take            взять, брать         cut off         отрезать
+#   planet that is won   пройти          hard            сложно
+#   sharp           хитрость             harvest         добыча
+#   again           ещё раз (the planet), ещё ход (the skill)
+#   eat, feed       ест, кормит: the pictures of the game stay
+#
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант. The galaxies are the rocks: ru-story.txt.
+#
+# The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
+
+list.commas: {text}, {next}
+list.last: {list} и {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Красные
+side.yellow: Жёлтые
+side.green: Зелёные
+side.blue: Синие
+whose.red: красные
+whose.yellow: жёлтые
+whose.green: зелёные
+whose.blue: синие
+
+thing.land: земля
+thing.spires: шпили
+thing.base: база
+thing.panels: панели
+thing.drill: бур
+thing.tower: башня
+thing.high-tower: высокая башня
+thing.unit: отряд
+
+# KEYS
+key.end: Конец хода
+key.faster: Быстрее
+key.win: Победа
+key.close: Закрыть
+key.undo: Отменить
+key.back: Назад
+key.map: Карта
+key.give-up: Сдаться
+key.go-on: Играть
+key.next-line: Дальше
+key.next-planet: Дальше
+key.again: Ещё раз
+key.easier: Легче +{ore}
+key.hard: Сложно
+key.language: Язык
+key.guide: Справка
+key.title: Krateron
+key.play: Играть
+key.free: Свободная игра
+key.galaxies: Галактики
+key.page-before: Раньше
+key.next-page: Дальше
+key.find: Найти
+key.size: Размер
+key.rivals: Соперники
+key.sharp: Хитрость
+key.new: Новая
+key.unit: Отряд
+key.rank-up: Повысить
+key.panels: Панели
+key.drill: Бур
+key.tower: Башня
+key.high-tower: Высокая башня
+key.rank: Ранг {rank}
+key.base: База
+key.build: Строить
+key.move-again: Ещё ход
+key.skills: Навыки
+key.learn: Изучить
+key.achievements: Достижения
+key.leaderboards: Таблицы лидеров
+key.game-center: Game Center
+key.play-games: Play Игры
+service.new: Ещё не подключено
+service.tap: Подключит кнопка «Достижения» или «Таблицы лидеров».
+service.apple: Apple узнает, когда ты играешь, твои достижения и счёт.
+service.google: Google узнает, когда ты играешь, твои достижения и счёт и сохранит копию твоего прогресса.
+service.seen: Другие видят твоё имя, аватар и счёт.
+service.ends: В опциях это можно выключить.
+service.ask: Подключить {service}?
+key.connect: Подключить
+service.other: Здесь другой аккаунт
+service.other-text: Этот прогресс принадлежит не ему.
+service.ring: Сервис {service} может хранить твои достижения. Кнопка в паузе карты.
+progress.map: Твой прогресс с другого устройства уже здесь. Твои планеты: {won} из {all}.
+progress.ring: Твой прогресс с другого устройства уже здесь. Твои планеты: {won} из {all}.
+progress.line: Планеты: {won} из {all}
+key.sound: Звук
+key.music: Музыка
+key.motion: Анимация
+key.speed-1: Темп 1
+key.speed-2: Темп 2
+key.speed-3: Темп 3
+key.talks-once: Диалоги один раз
+key.talks-every: Диалоги всегда
+key.unhear: Повторить диалоги
+said.unheard: Все диалоги прозвучат снова
+talks.name: Повторить все диалоги?
+talks.then: Всё расскажут ещё раз, и на пройденных планетах тоже. Планеты, монеты и навыки останутся.
+# A link to a page.
+key.privacy: Данные
+pause.privacy: Политика конфиденциальности
+key.settings: Опции
+settings.picture: Звук и картинка
+settings.words: Текст
+settings.about: Об игре
+settings.game: Игра
+key.anew: Начать заново
+key.yes: Да
+key.hold: Держать
+anew.name: Начать игру заново?
+anew.gone: Пропадёт навсегда: {all}.
+anew.planets planets=one: {planets} планета
+anew.planets planets=few: {planets} планеты
+anew.planets: {planets} планет
+anew.coins coins=one: {coins} монета
+anew.coins coins=few: {coins} монеты
+anew.coins: {coins} монет
+anew.skills skills=one: {skills} навык
+anew.skills skills=few: {skills} навыка
+anew.skills: {skills} навыков
+anew.bought things=one: {things} покупка из магазина
+anew.bought things=few: {things} покупки из магазина
+anew.bought: {things} покупок из магазина
+anew.match: партия на планете {planet}
+anew.all: На всех твоих устройствах. Достижения останутся.
+anew.only: Только на этом устройстве.
+anew.hold: Держи 3 секунды
+anew.then: Всё станет как при первом запуске. Отменить это нельзя.
+anew.sure: Точно?
+language.name: Русский
+language.system: Язык системы
+
+# PLATE above the keys
+name.unit: Отряд
+name.rank: Ранг {rank}
+name.their-rank: {side}, ранг {rank}
+name.base: База
+name.panels: Панели
+name.drill: Бур
+name.tower: Башня
+name.high-tower: Высокая башня
+name.free: Ничьи {thing}
+name.free thing=drill: Ничей {thing}
+name.free thing=unit: Ничей {thing}
+name.free thing=land: Ничья {thing}
+name.free thing=base: Ничья {thing}
+name.free thing=tower: Ничья {thing}
+name.free thing=high-tower: Ничья {thing}
+name.theirs: {side}: {thing}
+
+# After «берёт».
+takes.land: землю
+takes.spires: шпили
+takes.panels: панели
+takes.rank-1: отряды ранга 1
+takes.drills: буры
+takes.bases: базы
+takes.all: всё
+takes.all-but-high: всё, кроме высокой башни
+
+unit.takes: Берёт {what}.
+unit.tower-stops: Башня его остановит.
+unit.eats: Ест 2 энергии и 1 руду.
+unit.raising: Повышение тратит ход.
+unit.raised: Повышение потратило ход. На следующем он снова пойдёт.
+unit.done: На этом ходу он уже сходил.
+
+buy.rank-2: Берёт {what}.
+buy.rank-3: Берёт {what}. Ест 1 руду за ход.
+buy.panels: Построй панели. Они дают 2 энергии за ход.
+buy.drill: Построй бур. Он делает из 3 энергии {ore} руды.
+buy.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
+buy.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
+
+taken.any: Хватит любого отряда.
+taken.any thing=base: Хватит любого отряда. Четверть её руды твоя.
+taken.rank: Возьмёт отряд ранга {rank}.
+taken.rank thing=base: Возьмёт отряд ранга {rank}. Четверть её руды твоя.
+taken.only: Возьмёт только отряд ранга {rank}.
+taken.only thing=base: Возьмёт только отряд ранга {rank}. Четверть её руды твоя.
+taken.none-here: Возьмёт только отряд ранга {rank}. Здесь у тебя такого нет.
+taken.never: Никому не взять, пока у высокой башни есть энергия.
+yours.done units=1: Твой на этом ходу уже сходил.
+yours.done: Твои на этом ходу уже сходили.
+yours.far units=1: Твой слишком далеко.
+yours.far: Твои слишком далеко.
+
+water.name: Вода
+water.text: Здесь никто не ходит.
+water.crossing: Брод ведёт через одну клетку.
+spires.name: Шпили
+spires.text: Ничего не дают и растут. Войди, чтобы снести их.
+land.name: Пустая земля
+land.gives: Даёт 1 энергию за ход.
+land.walk: Здесь ходят твои отряды.
+land.tower: Башня охраняет соседние клетки.
+
+base.gives-both: Даёт 1 руду и 1 энергию за ход.
+base.gives-ore: Даёт 1 руду за ход.
+base.seat: Сердце твоей земли.
+base.units: Отсюда выходят отряды.
+base.new-unit: На своей земле новый отряд ходит сразу, на чужой — со следующего хода.
+panels.text: Дают 2 энергии за ход.
+drill.text: Делает из 3 энергии {ore} руды за ход.
+tower.text: Защищает эту клетку и соседние от отрядов рангов 1 и 2.
+high-tower.text: Не пускает никого сюда и рядом. Ест {energy} энергии за ход.
+again.name: Ещё ход
+again.text: Отряд ходит ещё раз за {energy} энергии.
+
+# Why a tap did nothing.
+far.name: Слишком далеко
+far.text: Отряд идёт по твоей земле, потом ещё один шаг.
+guarded.name: Под охраной
+guarded.tower: Рядом стоит башня.
+guarded.high-tower: Рядом стоит высокая башня.
+guarded.needs: Нужен отряд ранга {rank}.
+guarded.never: Никто не войдёт, пока у неё есть энергия.
+guarded.nobody: Никто
+missed.name: Не сюда
+missed.text: Ничего не куплено.
+dear.name: Слишком дорого
+dear.ore price=1: Нужна {price} руда, у тебя {ore}.
+dear.ore: Нужно {price} руды, у тебя {ore}.
+dear.energy: Нужно {price} энергии, у тебя {energy}.
+
+# News of the match.
+turn.theirs: Их ход.
+climbs.name: Цены растут
+climbs.text: Следующий {thing} стоит {price} руды. Каждый твой добавляет 1.
+climbs.text thing=panels: Следующие {thing} стоят {price} руды. Каждые твои добавляют 1.
+climbs.text thing=tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
+climbs.text thing=high-tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
+starves.name: Мало энергии
+starves.text units=one: {units} отряд погаснет в конце этого хода.
+starves.text units=few: {units} отряда погаснут в конце этого хода.
+starves.text: {units} отрядов погаснут в конце этого хода.
+wins.name turns=1: {side} победят на следующем ходу
+wins.name turns=one: {side} победят через {turns} ход
+wins.name turns=few: {side} победят через {turns} хода
+wins.name: {side} победят через {turns} ходов
+wins.text: Возьми больше земли, чем они смогут отбить.
+can-win.name: Можно победить
+can-win.text: Победи сейчас или играй дальше, пока вся планета не станет твоей.
+hold.name: Земли достаточно
+hold.text turns=one: Удержи её ещё {turns} ход, и победа твоя.
+hold.text turns=few: Удержи её ещё {turns} хода, и победа твоя.
+hold.text: Удержи её ещё {turns} ходов, и победа твоя.
+cut.name: Земля разрезана
+cut.text: У каждой части своя база и свой запас. Соедини их.
+stuck.name: Дальше никому не пройти
+stuck.text: После этого хода ты проиграешь.
+stuck.open: Отведи отряд назад, и игра продолжится.
+rival.lost-base: {side} потеряли базу
+rival.lost-base-text ore=0: Они ставят новую базу.
+rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.cut: {side} разрезаны надвое
+rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
+rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
+rival.lost-units: {side} потеряли {units} отрядов
+rival.lost-units units=one: {side} потеряли {units} отряд
+rival.lost-units units=few: {side} потеряли {units} отряда
+rival.lost-units-text: Их отрезали, а базу поставить было негде.
+
+# What wins. The number of tiles stands alone: «из 14 клеток», but «из 21 клетки».
+goal.name: Цель
+goal.hold turns=1 land=one: Удержи {wanted} из {land} клетки.
+goal.hold turns=1 land=few: Удержи {wanted} из {land} клеток.
+goal.hold turns=1: Удержи {wanted} из {land} клеток.
+goal.hold turns=one land=one: Удержи {wanted} из {land} клетки {turns} ход.
+goal.hold turns=one land=few: Удержи {wanted} из {land} клеток {turns} ход.
+goal.hold turns=one: Удержи {wanted} из {land} клеток {turns} ход.
+goal.hold turns=few land=one: Удержи {wanted} из {land} клетки {turns} хода.
+goal.hold turns=few land=few: Удержи {wanted} из {land} клеток {turns} хода.
+goal.hold turns=few: Удержи {wanted} из {land} клеток {turns} хода.
+goal.hold land=one: Удержи {wanted} из {land} клетки {turns} ходов.
+goal.hold land=few: Удержи {wanted} из {land} клеток {turns} ходов.
+goal.hold: Удержи {wanted} из {land} клеток {turns} ходов.
+goal.you-hold: У тебя {own}.
+goal.ore: Добывай {wanted} руды за ход.
+goal.you-make-ore: Сейчас {ore}.
+goal.energy: Получай {wanted} энергии за ход.
+goal.you-make-energy: Сейчас {energy}.
+goal.take-all: Возьми все клетки: {side}.
+goal.take-all side=yellow: Возьми все клетки жёлтых.
+goal.take-all side=green: Возьми все клетки зелёных.
+goal.take-all side=blue: Возьми все клетки синих.
+goal.take-all-others: Возьми все чужие клетки.
+goal.left: Осталось {tiles} клеток.
+goal.left tiles=one: Осталась {tiles} клетка.
+goal.left tiles=few: Осталось {tiles} клетки.
+
+# The plate at the start of a turn: «1 отряд и 2 клетки. Напал отряд синих ранга 2.»
+# The sides always come in this order: blue, green, yellow.
+lost.name: Твои потери
+lost.all: {list}.
+lost.units units=one: {units} отряд
+lost.units units=few: {units} отряда
+lost.units: {units} отрядов
+lost.tiles tiles=one: {tiles} клетка
+lost.tiles tiles=few: {tiles} клетки
+lost.tiles: {tiles} клеток
+lost.bases bases=one: {bases} база
+lost.bases bases=few: {bases} базы
+lost.bases: {bases} баз
+lost.took: Напал отряд ранга {rank}: {side}.
+lost.took side=yellow: Напал отряд жёлтых ранга {rank}.
+lost.took side=green: Напал отряд зелёных ранга {rank}.
+lost.took side=blue: Напал отряд синих ранга {rank}.
+lost.took-two: Взяли: {side}, ранг {rank}, и {other}, ранг {other_rank}.
+lost.took-two side=blue other=blue: Напали отряды синих рангов {rank} и {other_rank}.
+lost.took-two side=green other=green: Напали отряды зелёных рангов {rank} и {other_rank}.
+lost.took-two side=yellow other=yellow: Напали отряды жёлтых рангов {rank} и {other_rank}.
+lost.took-two side=blue other=green: Напали отряд синих ранга {rank} и отряд зелёных ранга {other_rank}.
+lost.took-two side=blue other=yellow: Напали отряд синих ранга {rank} и отряд жёлтых ранга {other_rank}.
+lost.took-two side=green other=yellow: Напали отряд зелёных ранга {rank} и отряд жёлтых ранга {other_rank}.
+lost.took-many: Напали {units} отрядов соперника.
+lost.took-many units=one: Напал {units} отряд соперника.
+lost.took-many units=few: Напали {units} отряда соперника.
+lost.cut: Отрезали: {side}, ранг {rank}. Базу поставить было негде.
+lost.cut side=yellow: Землю отрезал отряд жёлтых ранга {rank}. Базу поставить было негде.
+lost.cut side=green: Землю отрезал отряд зелёных ранга {rank}. Базу поставить было негде.
+lost.cut side=blue: Землю отрезал отряд синих ранга {rank}. Базу поставить было негде.
+lost.cut-two: Отрезали: {side}, ранг {rank}, и {other}, ранг {other_rank}. Базу поставить было негде.
+lost.cut-two side=blue other=blue: Землю отрезали отряды синих рангов {rank} и {other_rank}. Базу поставить было негде.
+lost.cut-two side=green other=green: Землю отрезали отряды зелёных рангов {rank} и {other_rank}. Базу поставить было негде.
+lost.cut-two side=yellow other=yellow: Землю отрезали отряды жёлтых рангов {rank} и {other_rank}. Базу поставить было негде.
+lost.cut-two side=blue other=green: Землю отрезали отряд синих ранга {rank} и отряд зелёных ранга {other_rank}. Базу поставить было негде.
+lost.cut-two side=blue other=yellow: Землю отрезали отряд синих ранга {rank} и отряд жёлтых ранга {other_rank}. Базу поставить было негде.
+lost.cut-two side=green other=yellow: Землю отрезали отряд зелёных ранга {rank} и отряд жёлтых ранга {other_rank}. Базу поставить было негде.
+lost.cut-many: Их отрезали {units} отрядов соперника. Базу поставить было негде.
+lost.cut-many units=one: Их отрезал {units} отряд соперника. Базу поставить было негде.
+lost.cut-many units=few: Их отрезали {units} отряда соперника. Базу поставить было негде.
+lost.cut-some units=one: {units} отряд отрезан, базу поставить было негде.
+lost.cut-some units=few: {units} отряда отрезаны, базу поставить было негде.
+lost.cut-some: {units} отрядов отрезаны, базу поставить было негде.
+lost.dark: Не хватило энергии.
+lost.dark-some: Без энергии: {units}.
+
+# After «взяли».
+since.took: {side}: отряд ранга {rank} взял твой {thing}.
+since.took thing=panels: {side}: отряд ранга {rank} взял твои {thing}.
+since.took thing=land: {side}: отряд ранга {rank} взял твою землю.
+since.took thing=base: {side}: отряд ранга {rank} взял твою базу.
+since.took thing=tower: {side}: отряд ранга {rank} взял твою башню.
+since.took thing=high-tower: {side}: отряд ранга {rank} взял твою высокую башню.
+since.took-unit: {side}: отряд ранга {rank} взял твой отряд ранга {lost}.
+since.took-both: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и {thing}.
+since.took-both thing=land: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и землю.
+since.took-both thing=base: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и базу.
+since.took-both thing=tower: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и башню.
+since.took-both thing=high-tower: {side}: отряд ранга {rank} взял твой отряд ранга {lost} и высокую башню.
+since.it-took: Он взял твой {thing}.
+since.it-took thing=panels: Он взял твои {thing}.
+since.it-took thing=land: Он взял твою землю.
+since.it-took thing=base: Он взял твою базу.
+since.it-took thing=tower: Он взял твою башню.
+since.it-took thing=high-tower: Он взял твою высокую башню.
+since.it-took-unit: Он взял твой отряд ранга {lost}.
+since.it-took-both: Он взял твой отряд ранга {lost} и {thing}.
+since.it-took-both thing=land: Он взял твой отряд ранга {lost} и землю.
+since.it-took-both thing=base: Он взял твой отряд ранга {lost} и базу.
+since.it-took-both thing=tower: Он взял твой отряд ранга {lost} и башню.
+since.it-took-both thing=high-tower: Он взял твой отряд ранга {lost} и высокую башню.
+since.base: Твоя база пала. Новая стоит здесь.
+since.dark: Твоему отряду не хватило энергии.
+since.cut-off: Твой отряд отрезали, а базу поставить было негде.
+since.land: Ход назад она была твоей.
+
+# LESSONS
+lesson-name.land: Земля
+lesson-name.unit: Отряд
+lesson-name.energy: Энергия
+lesson-name.skills: Навыки
+lesson-name.bases: Базы
+lesson.land: Отряд берёт одну клетку за ход. Коснись его, потом светлой клетки.
+lesson.unit: База продаёт отряды за руду. Каждый берёт клетку за ход.
+lesson.energy: Отряды её едят, земля даёт. Бери землю, или отряд погаснет.
+lesson.skills: Потрать руду и изучи навык. Он действует на этой планете.
+lesson.bases: Отряд ранга 2 входит в базу. Четверть её руды твоя.
+lesson.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
+lesson.rank-3: Повысь отряд ранга 2. Он берёт всё и ест 1 руду за ход.
+lesson.panels: Дают 2 энергии за ход. Построй их на пустой земле.
+lesson.drill: Делает из 3 энергии 2 руды за ход. Построй его на пустой земле.
+lesson.tower: Защищает эту клетку и соседние от отрядов рангов 1 и 2.
+lesson.high-tower: Надстрой башню. Она не пускает никого и ест 3 энергии за ход.
+lesson.harvest: Снос шпиля даёт 2 руды. Отправь туда отряд.
+lesson.crossing: Отряды переходят одну клетку воды. Переберись на тот берег.
+lesson.again: Отряд уже сходил, но за 3 энергии пойдёт ещё раз.
+lesson.deep-drill: Твои буры дают 3 руды вместо 2. Закончи ход.
+
+# SKILLS
+skills.title: Навыки
+skill.rank-2: Ранг 2
+skill.rank-3: Ранг 3
+skill.panels: Панели
+skill.crossing: Брод
+skill.again: Ещё ход
+skill.drill: Бур
+skill.harvest: Добыча
+skill.deep-drill: Глубокий бур
+skill.tower: Башня
+skill.high-tower: Высокая башня
+skill-text.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
+skill-text.rank-3: Берёт всё и ест 1 руду за ход.
+skill-text.panels: Построй панели. Они дают 2 энергии за ход.
+skill-text.crossing: Отряды переходят одну клетку воды.
+skill-text.again: Отряд ходит ещё раз за 3 энергии.
+skill-text.drill: Построй бур. Он делает из 3 энергии 2 руды.
+skill-text.harvest: Снос шпиля даёт 2 руды.
+skill-text.deep-drill: Каждый бур даёт 3 руды вместо 2.
+skill-text.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
+skill-text.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
+skill.learnt: Изучено.
+skill.you-have: У тебя {ore}.
+skill.learn-first: Сначала изучи: {skill}.
+skill.win-planet: Награда за планету «{planet}».
+
+gift.free: Свобод~ная игра
+gift.size-6: Размер 6
+gift.rivals-3: 3 соперника
+gift.sharp: Хитрость
+gift-text.free: Планеты без имени.
+gift-text.size-6: Размер 6 в свободной игре.
+gift-text.rivals-3: Третий соперник в свободной игре.
+gift-text.sharp: Самые хитрые соперники в свободной игре.
+
+# THE END. «Сад за тобой»: the planet is yours, whatever its name is.
+end.name: {planet}:|{side}
+end.name side=red: {planet}|за тобой
+end.name side=yellow: {planet}:|победа жёлтых
+end.name side=green: {planet}:|победа зелёных
+end.name side=blue: {planet}:|победа синих
+end.turns: Ходы
+end.units-lost: Потеряно отрядов
+end.bases-lost: Потеряно баз
+end.turns-of: Ходы: {turns}, норма {par}
+end.units-lost-of: Потеряно отрядов: {units}
+end.bases-lost-of: Потеряно баз: {bases}
+end.score: Счёт
+end.coins coins=1: Монета
+end.coins: {coins} монет
+end.coins coins=one: {coins} монета
+end.coins coins=few: {coins} монеты
+end.of-all: {now} из {all}
+end.opens: Открыто: {galaxy}.
+end.open-more: Открыто {galaxies} галактик
+end.open-more galaxies=one: Открыта {galaxies} галактика
+end.open-more galaxies=few: Открыты {galaxies} галактики
+end.open-names: {names}.
+end.more-turns: Уложись в {turns} ходов, и счёт будет выше.
+end.more-turns turns=one: Уложись в {turns} ход, и счёт будет выше.
+end.more-turns turns=few: Уложись в {turns} хода, и счёт будет выше.
+end.more-bases: Если не терять базы, счёт будет выше.
+end.more-units: Если не терять отряды, счёт будет выше.
+end.held turns=1 land=one: {side} удержали {wanted} из {land} клетки.
+end.held turns=1 land=few: {side} удержали {wanted} из {land} клеток.
+end.held turns=1: {side} удержали {wanted} из {land} клеток.
+end.held turns=one land=one: {side} {turns} ход держали {wanted} из {land} клетки.
+end.held turns=one land=few: {side} {turns} ход держали {wanted} из {land} клеток.
+end.held turns=one: {side} {turns} ход держали {wanted} из {land} клеток.
+end.held turns=few land=one: {side} {turns} хода держали {wanted} из {land} клетки.
+end.held turns=few land=few: {side} {turns} хода держали {wanted} из {land} клеток.
+end.held turns=few: {side} {turns} хода держали {wanted} из {land} клеток.
+end.held land=one: {side} {turns} ходов держали {wanted} из {land} клетки.
+end.held land=few: {side} {turns} ходов держали {wanted} из {land} клеток.
+end.held: {side} {turns} ходов держали {wanted} из {land} клеток.
+end.last-base: Ход {turn}: отряд ранга {rank} взял твою последнюю базу.|Свободной клетки для новой не осталось.
+end.stuck: Никто больше не мог взять ни клетки. Поэтому ты проигрываешь.
+advice.starved: Твоим отрядам не хватило энергии. Считай её, прежде чем покупать.
+advice.base: Они прошли мимо твоих отрядов ранга 1. Держи у базы отряд ранга 2 или бей раньше них.
+advice.units: У них было больше отрядов. Каждый берёт клетку за ход.
+advice.ore: Ты копишь руду. В запасе от неё нет толку.
+advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
+
+# THE MAP
+map.galaxies: Галактики
+map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
+map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
+map.closed: Закрыто
+map.win-first: Сначала пройди: {planets}.
+map.win-some: Пройди любые {needs}: {names}.|Уже пройдено: {won}.
+map.of-all: {now} из {all}
+map.win: Пройди {galaxy}
+map.win-of: Пройди {needs} из {all}
+map.you-have: Уже твоё
+map.you-get: Награда
+
+# THE WEEKLY PLANET
+week.name: Планета недели
+week.left days=one: Ещё {days} день
+week.left days=few: Ещё {days} дня
+week.left: Ещё {days} дней
+week.ready: Есть новая попытка
+week.is-open: Попытка ещё идёт
+week.best: Твой рекорд этой недели: {score}
+week.last: Твой рекорд прошлой недели: {score}
+week.new: Одна планета для всех
+week.a-day: Одна попытка в день. В зачёт идёт лучшая.
+week.ends days=one: Конец через {days} день.
+week.ends days=few: Конец через {days} дня.
+week.ends: Конец через {days} дней.
+week.next hours=one: Новая попытка через {hours} час.
+week.next hours=few: Новая попытка через {hours} часа.
+week.next: Новая попытка через {hours} часов.
+week.open ago=0: Сегодняшняя попытка ещё идёт.
+week.open ago=1: Вчерашняя попытка ещё идёт.
+week.open: Твоя последняя попытка ещё идёт.
+week.waits: Доиграй её. Сегодняшняя не пропадёт.
+week.pause ago=1: Вчерашняя попытка. Сегодняшняя ждёт.
+week.pause: Прежняя попытка. Сегодняшняя ждёт.
+week.give-up: Сдаться?
+week.give-up-text hours=0: Это будет поражение. Новую попытку можно начать сразу.
+week.give-up-text hours=one: Это будет поражение. Новая попытка через {hours} час.
+week.give-up-text hours=few: Это будет поражение. Новая попытка через {hours} часа.
+week.give-up-text: Это будет поражение. Новая попытка через {hours} часов.
+week.lost: {planet}:|поражение
+week.best-of: Рекорд недели
+week.again hours=0: Новую попытку можно начать сразу.
+week.again hours=one: Новая попытка через {hours} час.
+week.again hours=few: Новая попытка через {hours} часа.
+week.again: Новая попытка через {hours} часов.
+week.over: Неделя кончилась посреди партии. Эта попытка не в счёт.
+week.opens: По воскресеньям, для всех.
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Магазин
+store.units: Отряды
+store.buildings: Здания
+store.planet: Планета
+store.buy: Купить
+store.use: Выбрать
+store.in-use: Выбрано
+store.yours: Уже твоё
+store.short coins=one: Не хватает {coins} монеты
+store.short coins=few: Не хватает {coins} монет
+store.short: Не хватает {coins} монет
+store.price coins=one: {coins} монета
+store.price coins=few: {coins} монеты
+store.price: {coins} монет
+
+# FREE PLAY
+free.planet: Планета {number}
+free.number: Под этим номером всегда одна и та же планета.
+free.size: Сначала её размер.
+free.rivals: Потом сколько соперников.
+free.sharp: Дальше — хитрость соперников.
+free.digits: Потом любые четыре цифры.
+
+# THE GUIDE
+guide.title: Справка
+guide.page: {page} из {all}
+guide-name.land: Земля
+guide-name.ore: Руда
+guide-name.units: Отряды
+guide-name.energy: Энергия
+guide-name.skills: Навыки
+guide-name.bases: Базы
+guide-name.towers: Башни
+guide-name.win: Победа
+guide.land: Отряд берёт одну клетку за ход, рядом с твоей землёй. По дороге он проходит до 4 своих клеток.
+guide.ore: База даёт 1 руду за ход, бур — 2. Чем больше у тебя чего-то, тем дороже следующее.
+guide.units: Отряд ранга 1, одна полоска, берёт пустую землю, чужую тоже. Ранга 2, две полоски, берёт отряды ранга 1, буры и базы. Ранга 3 берёт и башни, и любой отряд.
+guide.energy: Свободная клетка даёт 1, панели — 2. Отряды едят 1 или 2, бур — 3. Не хватит, и отряды погаснут.
+guide.skills: Пройденная планета даёт навык навсегда. В партии его изучают за руду. Каждый следующий стоит дороже.
+guide.bases: Отряд ранга 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
+guide.towers: Башня охраняет себя и твои клетки рядом: отряды рангов 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
+guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Соперник побеждает так же. Если дальше никому не пройти, ты проиграешь.
+
+# WHO SPEAKS
+who.ring: Кольцо
+who.hood: Капюшон
+who.machine: Машина
+who.officer: Чиновник
+who.ticket: Чиновник
+who.lady: Дама
+who.commander: Комендант
+
+# SCREEN READER
+said.unit: отряд, ранг {rank}
+said.free: без хозяина
+said.yours: твоя
+said.chosen: выбрано
+said.can-move: может ходить
+said.can-build: можно строить
+said.goes-dark: погаснет
+said.can-be-taken: можно взять
+said.lost: потеряно
+said.no-energy: без энергии
+said.takes-energy: берёт 1 энергию
+said.joins: соединяет твою землю
+said.guarded: под охраной
+said.guarded-rank-2: под охраной, нужен ранг 2
+said.guarded-rank-3: под охраной, нужен ранг 3
+said.guarded-never: под охраной, никто не войдёт
+said.needs-rank-2: нужен ранг 2
+said.needs-rank-3: нужен ранг 3
+said.price ore=1: {thing} {ore} руда
+said.price: {thing} {ore} руды
+said.choose: выбери клетку
+said.choose-for: {thing}: выбери клетку
+said.turn: Ход {turn}
+said.turn-of: Ходят {side}
+said.rival: {side}: земля {land}, отряды {units}
+said.lost-units: потеряно отрядов: {units}
+said.lost-land: потеряно земли: {land}
+said.lost-bases: потеряно баз: {bases}
+said.goal-last: Цель: взять последнюю землю соперника, клеток {land}
+said.goal-land turns=1: Цель: земля, {own} из {wanted}
+said.goal-land: Цель: земля, {own} из {wanted}, ходы, {held} из {turns}
+said.goal-ore wanted=1: Цель: ещё {wanted} руда за один ход
+said.goal-ore: Цель: ещё {wanted} руды за один ход
+said.goal-energy wanted=1: Цель: ещё {wanted} энергия за один ход
+said.goal-energy: Цель: ещё {wanted} энергии за один ход
+said.can-win: Можно победить
+said.has-it: {side} его изучили
+said.costs ore=1: {ore} руда
+said.costs: {ore} руды
+said.learnt: изучено
+said.can-learn: можно изучить
+said.too-dear: слишком дорого
+said.needs-before: сначала нужен навык перед ним
+said.not-found: не найдено
+said.stock: {what} {now} {next}
+stock.ore: Руда
+stock.energy: Энергия
+said.pause: Пауза
+said.on: {what}: включено
+said.off: {what}: выключено
+said.go-on: Дальше
+said.skip: Пропустить
+said.easier: Легче, руда +{ore}
+said.hard-coin: Сложно, монета +1
+said.another-planet: Другая планета
+said.speaks: {who}: {words}
+said.count: {what}, счёт {less}.
+said.score: Счёт {score}.
+said.points: Счёт {score}
+said.closed: закрыта
+said.open: открыта
+said.won: пройдена
+said.won-hard: пройдена на сложном
+said.final: последняя
+said.gives: даёт: {gift}
+said.coins: Монеты, {now}
+said.page-before: Предыдущая страница
+said.next-page: Следующая страница
+said.size: Размер {size}
+said.rivals: Соперники {rivals}
+said.sharp: Хитрость {sharp}
+said.number: Номер {number}
+
+# The web page.
+page.name: Krateron
+page.text: Пошаговая стратегия на маленькой планете изо льда и базальта.

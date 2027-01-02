@@ -1,0 +1,33 @@
+# Id, points, and steps where it has some, in the order players see them. An id and its points never change once the stores have them.
+first 10
+skill 5
+base 10
+whole 10
+tuff 15
+obsidian 20
+galena 20
+amber 20
+flint 20
+granite 30
+planets21 50 steps 21
+hard1 15
+hard10 30 steps 10
+hard21 50 steps 21
+full1 15
+full10 40 steps 10
+coins30 20 steps 30
+skills8 25 steps 8
+look 15
+land 15
+cut 15
+three 15
+late 15
+moved 15
+learn5 15
+spires50 20 steps 50
+free1 10
+free10 25 steps 10
+rivals3 20
+sharp3 25
+week1 10
+week5 30 steps 5

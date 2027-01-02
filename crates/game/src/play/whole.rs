@@ -9,6 +9,8 @@ use crate::Screen;
 use crate::controls::tests::Blind;
 use crate::save::Save;
 
+mod both;
+
 const LEVEL: usize = 12;
 /// The good bot of `cargo x play`.
 const GOOD: Rival = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
@@ -362,7 +364,7 @@ fn between(table: &mut Table, count: u32) {
 }
 
 /// Planets of the map one after the other on one screen: Tuff by who follows the lights, then by the good bot.
-fn campaign(screen: Screen, levels: &[u32]) {
+fn campaign(screen: Screen, levels: &[u32]) -> String {
     let mut table = Table::on(screen, Some("rival 3"), Play::start(levels[0], false));
     let (mut count, mut random) = (0, Random(1));
     for (i, &level) in levels.iter().enumerate() {
@@ -417,6 +419,7 @@ fn campaign(screen: Screen, levels: &[u32]) {
             table.start(next);
         }
     }
+    table.shared.save.to_string()
 }
 
 /// The campaign in parts that run side by side, on each kind of screen.

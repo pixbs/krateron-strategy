@@ -1,0 +1,595 @@
+# All words of the game in Portuguese, as it is spoken in Brazil. What a line is for and how much room it has stands
+# in en.txt, how a line looks in docs/words.md. The world: docs/story.md.
+#
+# Who speaks, by what one sees or by the role:
+#   Ring       Anel. No article: "Eu sou Anel"
+#   Hood       Capuz, he. His cloak is "capa"
+#   Machine    Máquina, "ela"         Officer    Funcionário, at a counter too
+#   Lady       Senhora                Commander  Comandante
+#
+# The galaxies, by the everyday name of the rock:
+#   Tufo, Obsidiana, Galena, Âmbar, Sílex (flint), Granito
+#
+# The words for things, one word for one thing:
+#   base            base                  ore       minério, counted "2 de minério"
+#   panels          painéis               energy    energia, counted "2 de energia"
+#   drill           broca                 skill     técnica
+#   tower           torre                 coin      moeda
+#   high tower      torreão               land      terra: "sua terra"
+#   spires          agulhas, of rock      tile      casa
+#   unit            unidade               turn      turno; "jogada" is the one move of a unit
+#   rank            patente: "uma patente 2". Never "nível", that reads as how hard a planet is
+#   take            tomar                 raise     promover a unit, aumentar a tower
+#   stop            barrar                guard     proteger
+#   clear           limpar                leader    líder
+#   columns         colunas               counter   guichê
+#   line            linha, of panels and to wait behind      permit   autorização
+#
+# The pictures: units and buildings "comem" energy, panels "alimentam", a unit without energy "se apaga".
+# Two words: the planet once more is "Reiniciar", the skill is "Jogada dupla", its key "Jogar de novo".
+# Harvest is "Pedreira", a quarry, not crops. Crossing is "Travessia". Deep drill is "Broca funda".
+# Sharp is "Astúcia", "astuto": how cleverly rivals play.
+#
+# Who says what: everybody says "você". Close is the plain verb: Ring and Hood to the player and to each other,
+# Hood to everybody, at a counter too ("Então faz um."). Formal is the wording: Officer, Lady and Commander say
+# "vocês" to the party with "por favor" and whole forms. Ring says "a senhora" to the Lady, "o comandante" to the Commander.
+# The Commander to his soldier: "Anote isso, soldado." The Machine speaks to nobody: infinitives, no "eu", no "você".
+# A side is somebody, as at a board game: "o Azul", "a base do Azul", "ele". Never "eles" for one side.
+# The player has no gender: no word says whether he or she.
+
+list.commas: {text}, {next}
+list.last: {list} e {last}
+list.sentences: {text} {next}
+list.rows: {text} {next}
+list.said: {text}. {next}
+
+side.red: Vermelho
+side.yellow: Amarelo
+side.green: Verde
+side.blue: Azul
+whose.red: Vermelho
+whose.yellow: Amarelo
+whose.green: Verde
+whose.blue: Azul
+
+thing.land: terra
+thing.spires: agulhas
+thing.base: base
+thing.panels: painéis
+thing.drill: broca
+thing.tower: torre
+thing.high-tower: torreão
+thing.unit: unidade
+
+key.end: Passar a vez
+key.faster: Acelerar
+key.win: Vencer
+key.close: Fechar
+key.undo: Desfazer
+key.back: Voltar
+key.map: Mapa
+key.give-up: Desistir
+key.go-on: Jogar
+key.next-line: Continuar
+key.next-planet: Próximo
+key.again: Reiniciar
+key.easier: Mais fácil +{ore}
+key.hard: Difícil
+key.language: Idioma
+key.guide: Guia
+key.title: Krateron
+key.play: Jogar
+key.free: Jogo livre
+key.galaxies: Galáxias
+key.page-before: Anterior
+key.next-page: Próxima
+key.find: Buscar
+key.size: Tamanho
+key.rivals: Rivais
+key.sharp: Astúcia
+key.new: Sortear
+key.unit: Unidade
+key.rank-up: Promover
+key.panels: Painéis
+key.drill: Broca
+key.tower: Torre
+key.high-tower: Torreão
+key.rank: Patente {rank}
+key.base: Base
+key.build: Construir
+key.move-again: Jogar de novo
+key.skills: Técnicas
+key.learn: Aprender
+key.achievements: Conquistas
+key.leaderboards: Placares
+key.game-center: Game Center
+key.play-games: Play Games
+service.new: Ainda falta conectar
+service.tap: Um toque em Conquistas ou Placares conecta você.
+service.apple: A Apple passa a saber quando você joga, suas conquistas e seus pontos.
+service.google: O Google passa a saber quando você joga, suas conquistas e pontos, e copia seu progresso.
+service.seen: Os outros veem seu nome, sua imagem e seus pontos.
+service.ends: Dá para desligar nos ajustes.
+service.ask: Conectar ao {service}?
+key.connect: Conectar
+service.other: Outra pessoa está conectada
+service.other-text: Este progresso não é dela.
+service.ring: O {service} pode guardar suas conquistas. O botão fica na pausa do mapa.
+progress.map: Seu progresso de outro dispositivo chegou. Seus planetas: {won} de {all}.
+progress.ring: Seu progresso de outro dispositivo chegou. Seus planetas: {won} de {all}.
+progress.line: {won} de {all} planetas
+key.sound: Som
+key.music: Música
+key.motion: Animação
+key.speed-1: Ritmo 1
+key.speed-2: Ritmo 2
+key.speed-3: Ritmo 3
+key.talks-once: Diálogos uma vez
+key.talks-every: Diálogos toda vez
+key.unhear: Ouvir de novo
+said.unheard: Todos os diálogos voltam
+talks.name: Ouvir todos os diálogos de novo?
+talks.then: Tudo será contado outra vez, também nos planetas já vencidos. Planetas, moedas e técnicas ficam.
+key.privacy: Dados
+pause.privacy: Política de Privacidade
+key.settings: Ajustes
+settings.picture: Som e imagem
+settings.words: Textos
+settings.about: Sobre
+settings.game: Jogo
+key.anew: Começar do zero
+key.yes: Sim
+key.hold: Segurar
+anew.name: Começar do zero?
+anew.gone: Você perde para sempre: {all}.
+anew.planets planets=one: {planets} planeta
+anew.planets: {planets} planetas
+anew.coins coins=one: {coins} moeda
+anew.coins: {coins} moedas
+anew.skills skills=one: {skills} técnica
+anew.skills: {skills} técnicas
+anew.bought things=one: {things} compra na loja
+anew.bought: {things} compras na loja
+anew.match: a partida em {planet}
+anew.all: Em todos os seus dispositivos. As conquistas ficam.
+anew.only: Só neste dispositivo.
+anew.hold: Segure por 3 segundos
+anew.then: Tudo volta a ser como na primeira vez. Não dá para desfazer.
+anew.sure: Tem certeza?
+language.name: Português
+language.system: Idioma do sistema
+
+name.unit: Unidade
+name.rank: Patente {rank}
+name.their-rank: Patente {rank} do {side}
+name.base: Base
+name.panels: Painéis
+name.drill: Broca
+name.tower: Torre
+name.high-tower: Torreão
+name.free thing=spires: Agulhas livres
+name.free thing=base: Base livre
+name.free thing=panels: Painéis livres
+name.free thing=drill: Broca livre
+name.free thing=tower: Torre livre
+name.free thing=high-tower: Torreão livre
+name.free thing=unit: Unidade livre
+name.free thing=land: Terra livre
+name.free: Livre: {thing}
+name.theirs thing=spires: Agulhas do {side}
+name.theirs thing=base: Base do {side}
+name.theirs thing=panels: Painéis do {side}
+name.theirs thing=drill: Broca do {side}
+name.theirs thing=tower: Torre do {side}
+name.theirs thing=high-tower side=yellow: Torreão amarelo
+name.theirs thing=high-tower: Torreão do {side}
+name.theirs thing=unit: Unidade do {side}
+name.theirs thing=land: Terra do {side}
+name.theirs: {side}: {thing}
+
+takes.land: terra
+takes.spires: agulhas
+takes.panels: painéis
+takes.rank-1: patente 1
+takes.drills: brocas
+takes.bases: bases
+takes.all: tudo
+takes.all-but-high: tudo, menos torreão
+
+unit.takes: Toma {what}.
+unit.tower-stops: Uma torre barra a passagem.
+unit.eats: Come 2 de energia e 1 de minério.
+unit.raising: Promover gasta a jogada.
+unit.raised: Foi promovida e gastou a jogada. Ela joga de novo no próximo turno.
+unit.done: Ela já jogou neste turno.
+
+buy.rank-2: Passa a tomar {what}.
+buy.rank-3: Toma {what} e come 1 de minério por turno.
+buy.panels: Construa painéis. Eles dão 2 de energia por turno.
+buy.drill: Construa brocas. Elas transformam 3 de energia em {ore} de minério.
+buy.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
+buy.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
+
+taken.any: Basta qualquer unidade.
+taken.any thing=base: Basta qualquer unidade. Um quarto do minério vem junto.
+taken.rank: Basta uma patente {rank}.
+taken.rank thing=base: Basta uma patente {rank}. Um quarto do minério vem junto.
+taken.only: Só com uma patente {rank}.
+taken.only thing=base: Só com uma patente {rank}. Um quarto do minério vem junto.
+taken.none-here: Só com uma patente {rank}. Você não tem nenhuma aqui.
+taken.never: Ninguém passa enquanto o torreão tiver energia.
+yours.done: As suas unidades já jogaram neste turno.
+yours.done units=1: A sua unidade já jogou neste turno.
+yours.far: As suas unidades estão longe demais.
+yours.far units=1: A sua unidade está longe demais.
+
+water.name: Água
+water.text: Ninguém anda aqui.
+water.crossing: A Travessia pula uma casa.
+spires.name: Agulhas
+spires.text: Rocha selvagem: não dá nada e se espalha. Entre para limpar.
+land.name: Terra vazia
+land.gives: Gera 1 de energia por turno.
+land.walk: Suas unidades andam aqui.
+land.tower: Uma torre protege as casas vizinhas.
+
+base.gives-both: Gera 1 de minério e 1 de energia por turno.
+base.gives-ore: Gera 1 de minério por turno.
+base.seat: O coração da sua terra.
+base.units: Suas unidades surgem aqui.
+base.new-unit: Na sua terra, a unidade nova já pode jogar. Em terra recém-tomada, só no próximo turno.
+panels.text: Dão 2 de energia por turno.
+drill.text: Transforma 3 de energia em {ore} de minério por turno.
+tower.text: Barra patentes 1 e 2, aqui e nas casas vizinhas.
+high-tower.text: Barra todos, aqui e ao lado. Come {energy} de energia por turno.
+again.name: Jogar de novo
+again.text: Uma unidade joga mais uma vez por {energy} de energia.
+
+far.name: Longe demais
+far.text: Uma unidade anda pela sua terra e dá um passo para fora.
+guarded.name: Protegida
+guarded.tower: Há uma torre ao lado.
+guarded.high-tower: Há um torreão ao lado.
+guarded.needs: Precisa de patente {rank}.
+guarded.never: Ninguém entra enquanto ele tiver energia.
+guarded.nobody: Ninguém
+missed.name: Aí não
+missed.text: Nada foi comprado.
+dear.name: Caro demais
+dear.ore: Custa {price} de minério, você tem {ore}.
+dear.energy: Custa {price} de energia, você tem {energy}.
+
+turn.theirs: Agora é a vez dele.
+climbs.name: Os preços sobem
+climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
+climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
+starves.name: Falta energia
+starves.text units=one: {units} unidade se apaga no fim deste turno.
+starves.text: {units} unidades se apagam no fim deste turno.
+wins.name: O {side} vence em {turns} turnos
+wins.name turns=1: O {side} vence no próximo turno
+wins.text: Tome mais terra do que ele consegue retomar.
+can-win.name: Você pode vencer
+can-win.text: Vença agora ou jogue até o planeta ser todo seu.
+hold.name: Terra suficiente
+hold.text turns=one: Segure por mais {turns} turno e você vence.
+hold.text: Segure por mais {turns} turnos e você vence.
+cut.name: Terra dividida
+cut.text: Cada parte tem base e estoque próprios. Junte as partes.
+stuck.name: Ninguém avança mais
+stuck.text: Após este turno, você perde.
+stuck.open: Recue uma unidade e o jogo continua.
+rival.lost-base: O {side} perdeu uma base
+rival.lost-base-text ore=0: Ele funda outra.
+rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
+rival.cut: O {side} foi dividido em dois
+rival.cut-energy: Mais 1 de minério para ele. Bom, se as unidades de lá ficarem sem energia.
+rival.cut-ore: Ruim para você: a nova base dá a ele mais 1 de minério.
+rival.lost-units units=one: O {side} perdeu {units} unidade
+rival.lost-units: O {side} perdeu {units} unidades
+rival.lost-units-text: Unidades isoladas, sem espaço para uma base.
+
+goal.name: Objetivo
+goal.hold: Segure {wanted} de {land} casas por {turns} turnos.
+goal.hold turns=1: Segure {wanted} de {land} casas.
+goal.you-hold: Você tem {own}.
+goal.ore: Produza {wanted} de minério por turno.
+goal.you-make-ore: Você produz {ore}.
+goal.energy: Produza {wanted} de energia por turno.
+goal.you-make-energy: Você produz {energy}.
+goal.take-all: Tome todas as casas do {side}.
+goal.take-all-others: Tome todas as casas dos outros.
+goal.left: Faltam {tiles}.
+goal.left tiles=1: Falta {tiles}.
+
+lost.name: Suas perdas
+lost.all: {list}.
+lost.units units=one: {units} unidade
+lost.units: {units} unidades
+lost.tiles tiles=one: {tiles} casa
+lost.tiles: {tiles} casas
+lost.bases bases=one: {bases} base
+lost.bases: {bases} bases
+lost.took: Foram tomadas por uma patente {rank} do {side}.
+lost.took count=1: Foi tomada por uma patente {rank} do {side}.
+lost.took-two: Foram tomadas por uma patente {rank} do {side} e uma patente {other_rank} do {other}.
+lost.took-many: Foram tomadas por {units} unidades.
+lost.cut: Uma patente {rank} do {side} isolou as suas unidades. Não havia espaço para outra base.
+lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} isolaram as suas unidades. Não havia espaço para outra base.
+lost.cut-many: {units} unidades isolaram as suas. Não havia espaço para outra base.
+lost.cut-some units=one: {units} unidade ficou isolada, sem espaço para uma base.
+lost.cut-some: {units} unidades ficaram isoladas, sem espaço para uma base.
+lost.dark: Elas ficaram sem energia.
+lost.dark count=1: Ela ficou sem energia.
+lost.dark-some units=one: Faltou energia para {units} delas.
+lost.dark-some: Faltou energia para {units} delas.
+
+since.took thing=panels: Uma patente {rank} do {side} tomou seus {thing}.
+since.took thing=high-tower: Uma patente {rank} do {side} tomou seu {thing}.
+since.took: Uma patente {rank} do {side} tomou sua {thing}.
+since.took-unit: Uma patente {rank} do {side} tomou sua patente {lost}.
+since.took-both thing=panels: Uma patente {rank} do {side} tomou sua patente {lost} e seus {thing}.
+since.took-both thing=high-tower: Uma patente {rank} do {side} tomou sua patente {lost} e seu {thing}.
+since.took-both: Uma patente {rank} do {side} tomou sua patente {lost} e sua {thing}.
+since.it-took thing=panels: Tomou seus {thing}.
+since.it-took thing=high-tower: Tomou seu {thing}.
+since.it-took: Tomou sua {thing}.
+since.it-took-unit: Tomou sua patente {lost}.
+since.it-took-both thing=panels: Tomou sua patente {lost} e seus {thing}.
+since.it-took-both thing=high-tower: Tomou sua patente {lost} e seu {thing}.
+since.it-took-both: Tomou sua patente {lost} e sua {thing}.
+since.base: Sua base caiu. Há uma nova aqui.
+since.dark: Faltou energia para sua unidade.
+since.cut-off: Sua unidade ficou isolada, sem espaço para uma base.
+since.land: Era sua um turno atrás.
+
+lesson-name.land: Terra
+lesson-name.unit: Unidade
+lesson-name.energy: Energia
+lesson-name.skills: Técnicas
+lesson-name.bases: Bases
+lesson.land: Uma unidade toma uma casa por turno. Toque nela, depois numa casa acesa.
+lesson.unit: Sua base vende unidades por minério. Cada uma toma uma casa por turno.
+lesson.energy: As unidades comem energia, a terra dá. Tome terra, ou uma unidade se apaga.
+lesson.skills: Pague minério para aprender uma. Ela vale neste planeta.
+lesson.bases: A patente 2 entra em bases. Um quarto do minério fica com você.
+lesson.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
+lesson.rank-3: Promova uma patente 2. Ela toma tudo e come 1 de minério por turno.
+lesson.panels: Dão 2 de energia por turno. Construa em terra vazia.
+lesson.drill: Transforma 3 de energia em 2 de minério por turno. Construa em terra vazia.
+lesson.tower: Barra patentes 1 e 2, aqui e ao lado.
+lesson.high-tower: Aumente uma torre. Ela vira torreão e barra todos, por 3 de energia por turno.
+lesson.harvest: Agulhas rendem 2 de minério. Mande uma unidade até lá.
+lesson.crossing: Unidades pulam uma casa de água. Tente a outra margem.
+lesson.again: Uma unidade que já jogou joga mais uma vez por 3 de energia.
+lesson.deep-drill: Suas brocas dão 3 de minério em vez de 2. Passe a vez.
+
+skills.title: Técnicas
+skill.rank-2: Patente 2
+skill.rank-3: Patente 3
+skill.panels: Painéis
+skill.crossing: Travessia
+skill.again: Jogada dupla
+skill.drill: Broca
+skill.harvest: Pedreira
+skill.deep-drill: Broca funda
+skill.tower: Torre
+skill.high-tower: Torreão
+skill-text.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
+skill-text.rank-3: Toma tudo e come 1 de minério por turno.
+skill-text.panels: Construa painéis. Eles dão 2 de energia por turno.
+skill-text.crossing: Unidades pulam uma casa de água.
+skill-text.again: Uma unidade joga mais uma vez por 3 de energia.
+skill-text.drill: Construa brocas. Elas transformam 3 de energia em 2 de minério.
+skill-text.harvest: Limpar agulhas rende 2 de minério.
+skill-text.deep-drill: Cada broca dá 3 de minério em vez de 2.
+skill-text.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
+skill-text.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
+skill.learnt: Já aprendida.
+skill.you-have: Você tem {ore}.
+skill.learn-first: Aprenda {skill} primeiro.
+skill.win-planet: Vença {planet} para ganhar.
+
+gift.free: Livre
+gift.size-6: Tamanho 6
+gift.rivals-3: 3 rivais
+gift.sharp: Astúcia
+gift-text.free: Planetas sem nome.
+gift-text.size-6: Tamanho 6 no jogo livre.
+gift-text.rivals-3: Um terceiro rival no jogo livre.
+gift-text.sharp: Os rivais mais astutos no jogo livre.
+
+end.name: {planet}|ficou com o {side}
+end.name side=red: {planet}|está com você
+end.turns: Turnos
+end.units-lost: Unidades perdidas
+end.bases-lost: Bases perdidas
+end.turns-of: Turnos: {turns}. O ideal é {par}
+end.units-lost-of: Unidades perdidas {units}
+end.bases-lost-of: Bases perdidas {bases}
+end.score: Pontos
+end.coins: {coins} moedas
+end.coins coins=1: Moeda
+end.of-all: {now} de {all}
+end.opens: {galaxy} está aberta.
+end.open-more: {galaxies} galáxias abertas
+end.open-names: {names}.
+end.more-turns: Em {turns} turnos você faz mais pontos.
+end.more-bases: Sem perder base você faz mais pontos.
+end.more-units: Sem perder unidade você faz mais pontos.
+end.held: O {side} dominou {wanted} de {land} casas por {turns} turnos.
+end.held turns=1: O {side} dominou {wanted} de {land} casas.
+end.last-base: Turno {turn}: uma patente {rank} tomou sua última base.|Não sobrou casa livre para outra.
+end.stuck: Ninguém podia mais tomar uma casa. Por isso você perdeu.
+advice.starved: Faltou energia para suas unidades. Faça as contas antes de comprar.
+advice.base: Ele passou pela patente 1. Deixe uma patente 2 ao lado da base ou ataque primeiro.
+advice.units: Ele tinha mais unidades. Cada uma toma uma casa por turno.
+advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para nada.
+advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o lado vazio.
+
+map.galaxies: Galáxias
+map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
+map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
+map.closed: Bloqueado
+map.win-first: Vença {planets} primeiro.
+map.win-some: Vença {needs} destas galáxias: {names}.|Você venceu {won}.
+map.of-all: {now} de {all}
+map.win: Vença {galaxy}
+map.win-of: Vença {needs} de {all}
+map.you-have: Você tem
+map.you-get: Prêmio
+
+# THE WEEKLY PLANET
+week.name: Planeta semanal
+week.left days=one: Falta {days} dia
+week.left: Faltam {days} dias
+week.ready: Tentativa de hoje pronta
+week.is-open: Tentativa em aberto
+week.best: Seu recorde desta semana: {score}
+week.last: Seu recorde da semana passada: {score}
+week.new: O mesmo planeta para todo mundo
+week.a-day: Uma tentativa por dia. Vale a melhor pontuação.
+week.ends days=one: Termina em {days} dia.
+week.ends: Termina em {days} dias.
+week.next hours=one: Próxima tentativa em {hours} hora.
+week.next: Próxima tentativa em {hours} horas.
+week.open ago=0: A tentativa de hoje ainda está aberta.
+week.open ago=1: A tentativa de ontem ainda está aberta.
+week.open: Sua última tentativa ainda está aberta.
+week.waits: Acabar não custa nada. A de hoje te espera.
+week.pause ago=1: Tentativa de ontem. A de hoje te espera.
+week.pause: Tentativa anterior. A de hoje te espera.
+week.give-up: Desistir desta tentativa?
+week.give-up-text hours=0: Ela conta como derrota. A próxima já pode começar.
+week.give-up-text hours=one: Ela conta como derrota. A próxima é em {hours} hora.
+week.give-up-text: Ela conta como derrota. A próxima é em {hours} horas.
+week.lost: {planet}|perdido
+week.best-of: Recorde da semana
+week.again hours=0: A próxima tentativa já pode começar.
+week.again hours=one: Próxima tentativa em {hours} hora.
+week.again: Próxima tentativa em {hours} horas.
+week.over: A semana acabou no meio da partida. Esta tentativa não conta.
+week.opens: Novo todo domingo, para todos.
+
+# THE STORE. Coins buy another look for his own side: units, buildings, planet.
+key.store: Loja
+store.units: Unidades
+store.buildings: Edifícios
+store.planet: Planeta
+store.buy: Comprar
+store.use: Usar
+store.in-use: Em uso
+store.yours: Você já tem
+store.short coins=one: Falta {coins} moeda
+store.short: Faltam {coins} moedas
+store.price coins=one: {coins} moeda
+store.price: {coins} moedas
+
+free.planet: Planeta {number}
+free.number: Este número sempre gera o mesmo planeta.
+free.size: Primeiro, o tamanho.
+free.rivals: Depois, quantos rivais.
+free.sharp: Depois, a astúcia deles.
+free.digits: Por fim, quatro algarismos quaisquer.
+
+guide.title: Guia
+guide.page: {page} de {all}
+guide-name.land: Terra
+guide-name.ore: Minério
+guide-name.units: Unidades
+guide-name.energy: Energia
+guide-name.skills: Técnicas
+guide-name.bases: Bases
+guide-name.towers: Torres
+guide-name.win: Vencer e perder
+guide.land: Uma unidade toma uma casa por turno, ao lado da sua terra. No caminho, ela anda até 4 casas pela sua terra.
+guide.ore: Sua base dá 1 de minério por turno, uma broca dá 2. Quanto mais você tem de uma coisa, mais cara fica a próxima.
+guide.units: A patente 1, um traço, toma terra vazia, também a dos rivais. A patente 2, dois traços, toma patente 1, brocas e bases. A patente 3 toma também torres e qualquer unidade.
+guide.energy: Uma casa vazia dá 1, painéis dão 2. Unidades comem 1 ou 2, uma broca come 3. Se faltar, unidades se apagam.
+guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você paga minério para aprendê-la. Cada uma encarece a próxima.
+guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
+guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
+guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, você perde.
+
+who.ring: Anel
+who.hood: Capuz
+who.machine: Máquina
+who.officer: Funcionário
+who.ticket: Funcionário
+who.lady: Senhora
+who.commander: Comandante
+
+said.unit: unidade, patente {rank}
+said.free: livre
+said.yours: sua
+said.chosen: em foco
+said.can-move: pode andar
+said.can-build: pode construir
+said.goes-dark: vai se apagar
+said.can-be-taken: dá para tomar
+said.lost: perdida
+said.no-energy: sem energia
+said.takes-energy: gasta 1 de energia
+said.joins: une a sua terra
+said.guarded: protegida
+said.guarded-rank-2: protegida, precisa de patente 2
+said.guarded-rank-3: protegida, precisa de patente 3
+said.guarded-never: protegida, ninguém entra
+said.needs-rank-2: precisa de patente 2
+said.needs-rank-3: precisa de patente 3
+said.price: {thing} {ore} de minério
+said.choose: escolha uma casa
+said.choose-for: {thing}: escolha uma casa
+said.turn: Turno {turn}
+said.turn-of: Vez do {side}
+said.rival units=one: {side}: {land} de terra, {units} unidade
+said.rival: {side}: {land} de terra, {units} unidades
+said.lost-units units=one: perdeu {units} unidade
+said.lost-units: perdeu {units} unidades
+said.lost-land: perdeu {land} de terra
+said.lost-bases bases=one: perdeu {bases} base
+said.lost-bases: perdeu {bases} bases
+said.goal-last: Objetivo: tome a última terra do rival, faltam {land}
+said.goal-land: Objetivo: {own} de {wanted} de terra, por {held} de {turns} turnos
+said.goal-land turns=1: Objetivo: {own} de {wanted} de terra
+said.goal-ore: Objetivo: mais {wanted} de minério em um turno
+said.goal-energy: Objetivo: mais {wanted} de energia em um turno
+said.can-win: Você pode vencer
+said.has-it: o {side} tem
+said.costs: {ore} de minério
+said.learnt: já aprendida
+said.can-learn: dá para aprender
+said.too-dear: cara demais
+said.needs-before: precisa da técnica anterior
+said.not-found: ainda não encontrada
+said.stock: {what} {now} {next}
+stock.ore: Minério
+stock.energy: Energia
+said.pause: Pausa
+said.on: {what}: sim
+said.off: {what}: não
+said.go-on: Continuar
+said.skip: Pular
+said.easier: Mais fácil, minério +{ore}
+said.hard-coin: Difícil, moeda +1
+said.another-planet: Outro planeta
+said.speaks: {who}: {words}
+said.count: {what}: {less}.
+said.score: Pontos: {score}.
+said.points: Pontos {score}
+said.closed: acesso fechado
+said.open: acesso aberto
+said.won: vencido
+said.won-hard: vencido no difícil
+said.final: final
+said.gives: dá {gift}
+said.coins: Moedas, {now}
+said.page-before: Página anterior
+said.next-page: Próxima página
+said.size: Tamanho {size}
+said.rivals: Rivais {rivals}
+said.sharp: Astúcia {sharp}
+said.number: Número {number}
+
+page.name: Krateron
+page.text: Estratégia por turnos num pequeno planeta de gelo e basalto.
