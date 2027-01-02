@@ -140,13 +140,14 @@ fn a_side_knows_why_it_cannot_enter() {
 #[test]
 fn the_bar_shows_what_is_known_and_the_win_the_truth() {
     let mut state = level("goal land 60 turns 1");
-    let all = Share { land: 162, sides: [7, 0, 0, 0], open: 162 - 1 - 5 - 10 - 15 };
     let far = steps(&[red()]);
     let open = far.iter().filter(|steps| **steps > 3).count();
-    assert_eq!(share(&state, Side::Red), Share { open, ..all });
+    // Red stands on a corner of the planet, which has five tiles around it.
+    let known = Share { land: 162, sides: [6, 0, 0, 0], open };
+    assert_eq!(share(&state, Side::Red), known);
     // Blue takes nearly all of it, out of sight.
     (0..162).filter(|at| far[*at] > 3).for_each(|at| state.tiles[at].side = Some(Side::Blue));
-    assert_eq!(share(&state, Side::Red), Share { open, ..all });
+    assert_eq!(share(&state, Side::Red), known);
     assert_eq!(share(&state, Side::Blue).sides[0], 0);
     let over = send(&state, &[Command::End, Command::End]);
     assert_eq!((over.winner, &over.fog), (Some(Side::Blue), &None));
