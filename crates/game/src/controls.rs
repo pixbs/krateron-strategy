@@ -361,8 +361,8 @@ pub(crate) mod tests {
                 self.game.input(Input::Control(at.unwrap_or_else(|| panic!("there is {name}"))));
                 return self.wait();
             }
-            let places = ["Map", "Play"].contains(&name);
-            for _ in 0..if places { 0 } else { 60 } {
+            // On the map that is the star, and the place has the focus.
+            for _ in 0..if name == "Play" { 0 } else { 60 } {
                 if self.game.said().lines().next() == Some(name) {
                     break;
                 }

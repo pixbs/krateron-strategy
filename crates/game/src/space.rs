@@ -52,19 +52,19 @@ pub(crate) struct Camera {
     pub zoom: f64,
 }
 
-/// A way from where one stands now. `over`: to another galaxy, out until its cloud is seen, over, and down.
+/// A way from where one stands now. `over`: out until this is seen, over, and down.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Flight {
     pub from: Camera,
     pub to: At,
     pub ms: f64,
-    pub over: bool,
+    pub over: Option<At>,
 }
 
 impl Flight {
     pub fn long(&self) -> f64 {
         match self.to {
-            _ if self.over => 1500.,
+            _ if self.over.is_some() => 1500.,
             // On from a finger that has let go.
             At::Cloud(_) if self.from.zoom < 0.5 => 450.,
             At::Planet(_) | At::Free | At::Week => 700.,
@@ -121,7 +121,7 @@ pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
 }
 
 /// How many have to be won one after the other before each of them.
-fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
+pub(crate) fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
     let mut ranks = vec![0; all.len()];
     for _ in all {
         for (i, one) in all.iter().enumerate() {
@@ -377,13 +377,13 @@ impl Space {
         let (from, to) = (flight.from, self.stand(flight.to, seconds));
         let time = (flight.ms / flight.long()).clamp(0., 1.);
         let way = |k: f64| [0, 1].map(|i| mix(from.at[i], to.at[i], k));
-        if flight.over && !matches!(flight.to, At::Cloud(_)) {
+        if let Some(over) = flight.over.filter(|_| !matches!(flight.to, At::Cloud(_))) {
+            let top = self.stand(over, seconds);
             let out = soft(time.min(1. - time) / 0.36);
             let (over, k) = (way(soft((time - 0.3) / 0.4)), out.powi(6));
             let near = if time < 0.5 { from.zoom } else { to.zoom };
-            let all = self.over(flight);
-            let at = [0, 1].map(|i| mix(over[i], all[i], k));
-            return Camera { at, zoom: near * (self.all.zoom / near).powf(out) };
+            let at = [0, 1].map(|i| mix(over[i], top.at[i], k));
+            return Camera { at, zoom: near * (top.zoom / near).powf(out) };
         }
         let part = soft(time);
         let zoom = from.zoom * (to.zoom / from.zoom).powf(part);
@@ -393,19 +393,26 @@ impl Space {
         Camera { at: way(part), zoom }
     }
 
-    /// The middle of the cloud over which a flight to another galaxy leads.
-    fn over(&self, flight: &Flight) -> [f64; 2] {
-        let cloud = if let At::Sun(galaxy) = flight.to { cloud_of(galaxy) } else { 0 };
-        self.stand(At::Cloud(cloud), 0.).at
-    }
-
-    /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer.
-    pub fn opened(&self, camera: &Camera) -> Option<usize> {
+    /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer, nor
+    /// the planet of free play or that of the week.
+    pub fn opened(&self, camera: &Camera, seconds: f64) -> Option<usize> {
         let far = |[x, y]: &[f64; 2]| (x - camera.at[0]).hypot(y - camera.at[1]);
-        let own = self.own();
+        let [free, week] = self.own();
+        let own = [free, week, self.belt(0, seconds), self.weekly(seconds)];
         let suns = self.suns.iter().chain(&own).map(far).enumerate();
         let (sun, _) = suns.min_by(|a, b| a.1.total_cmp(&b.1))?;
         (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
+    }
+
+    /// The planet that is near: nearer than the middle of the flight from its sun, and no other one is nearer.
+    pub fn approached(&self, camera: &Camera, seconds: f64) -> Option<usize> {
+        let stand = |planet: usize| self.stand(At::Planet(planet), seconds);
+        let far = |planet: usize| {
+            let [x, y] = stand(planet).at;
+            (x - camera.at[0]).hypot(y - camera.at[1])
+        };
+        let planet = within(self.opened(camera, seconds)?).min_by(|a, b| far(*a).total_cmp(&far(*b)))?;
+        (camera.zoom > stand(planet).zoom.sqrt()).then_some(planet)
     }
 
     pub fn is_upright(&self) -> bool {
@@ -764,9 +771,13 @@ mod tests {
                 let orbits = within(galaxy).flat_map(|planet| space.orbit(planet));
                 assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
             }
-            for (to, over) in
-                [(At::Cloud(0), false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
-            {
+            for (to, over) in [
+                (At::Cloud(0), None),
+                (At::Planet(5), None),
+                (At::Planet(5), Some(At::Sun(1))),
+                (At::Sun(4), Some(At::Cloud(0))),
+                (At::Free, None),
+            ] {
                 let from = space.stand(At::Sun(1), 9.);
                 let flight = |ms| space.flies(&Flight { from, to, ms, over }, 9.);
                 for (ms, camera) in [(0., from), (f64::MAX, space.stand(to, 9.))] {

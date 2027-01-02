@@ -1,0 +1,87 @@
+# Siren: "Attenzione.", the form of an announcement, "Siete pregati di", "Avviso alle guglie", "voi" to all at once. Somebody: "qualcuno", "c'è ancora qualcuno".
+# Her warning: "allarme". The danger "ruggisce", he. The helpers: "i soccorsi". Her post: "postazione". Ring says "Lei" to her.
+galaxy.slate: Ardesia
+galaxy.slate.loss.1.siren: Grazie per aver lasciato il pianeta. Ora siete al sicuro.
+
+planet.58: Allarme
+planet.58.card: Un grande pericolo, dice lei.|Resta 8 turni e lo vedrai.
+planet.58.start.1.siren: Attenzione. Attenzione. Si avvicina un grande pericolo. Siete pregati di lasciare subito il pianeta.
+planet.58.start.2.hood: Che tipo di pericolo?
+planet.58.start.3.siren: Grande. Ruggisce. Sono andati via tutti, come richiesto. È stato un allarme molto chiaro.
+planet.58.start.4.ring: Quattro pianeti pieni di case, e dentro nessuno. Volevamo sapere perché. Noi restiamo.
+planet.58.start.5.siren: Allora verranno i soccorsi. Sono macchine. Se c'è ancora qualcuno, lo portano al sicuro, e voi siete qualcuno.
+planet.58.start.6.ring: Quindi qui si vince restando. Dopo 8 turni, una nostra base deve essere ancora in piedi.
+planet.58.midway.1.siren: Ecco. L'avete sentito ruggire? È più vicino di ieri.
+planet.58.midway.2.hood: L'ho sentito. Non voglio più essere qualcuno.
+planet.58.win.1.ring: Otto turni. Siamo ancora qui, e non è arrivato nessun pericolo.
+planet.58.win.2.siren: Avrà cambiato strada. Ogni tanto lo fa.
+planet.58.win.3.siren: Adesso ruggisce sul pianeta accanto. Devo andare là ad avvertire la gente.
+planet.58.win.4.hood: Quale gente? Hai detto che sono andati via tutti.
+planet.58.win.5.siren: Attenzione. Attenzione.
+planet.58.again.1.siren: Attenzione. Siete ancora qui. Ciò è contrario alle istruzioni.
+planet.58.hardstart.1.siren: I soccorsi hanno una lista di chi non è voluto andare via. C'è un solo nome. Il vostro.
+planet.58.hardstart.2.ring: Quindi stavolta arrivano prima, e subito con un grado 2.
+planet.58.visit.1.siren: Attenzione. Nessun pericolo.|Non saprei dire perché.
+
+planet.59: Rifugio
+planet.59.card: Due porte ben protette.|Nessuno ha mai aspettato qui.
+planet.59.start.1.siren: Questo è il rifugio. Mura spesse, due porte, una torre per ciascuna. C'è posto per tutti.
+planet.59.start.2.hood: È vuoto.
+planet.59.start.3.siren: L'allarme diceva: lasciate subito il pianeta. Non diceva: aspettate nel rifugio. Hanno ascoltato tutti molto bene.
+planet.59.start.4.hood: Un rifugio tutto per noi. Io prendo la camera con vista.
+planet.59.start.5.siren: Non c'è nessuna vista. È un rifugio.
+planet.59.start.6.ring: Qui aspettiamo il suo pericolo, 10 turni. Le due torri sono nostre: i gradi 1 e 2 non passano. Sul retro non c'è nessuna torre.
+planet.59.start.7.ring: Ma non restare sempre dentro. Se tengono la maggior parte della terra per 3 turni, vincono loro.
+planet.59.midway.1.siren: Attenzione. Avviso alle guardie della porta ovest. Si avvicina un grande pericolo. Siete pregate di lasciare subito la torre.
+planet.59.midway.2.ring: Se ne sono andate. Sirena ha svuotato la nostra stessa torre.
+planet.59.midway.3.siren: Ora sono al sicuro.
+planet.59.win.1.siren: Dieci turni nel rifugio, e non è arrivato niente. È un ottimo rifugio.
+planet.59.win.2.ring: Non è arrivato niente nemmeno sul pianeta senza rifugio.
+planet.59.win.3.siren: Questo non prova niente. Non aveva un rifugio.
+planet.59.again.1.siren: Attenzione. Il rifugio è aperto. Siete pregati di non venire tutti insieme.
+planet.59.hardstart.1.siren: Ho parlato anche con le guardie della porta est. Hanno capito subito.
+planet.59.hardstart.2.ring: Una torre in meno prima ancora di iniziare. L'altra avrà presto sue notizie.
+planet.59.visit.1.siren: Il rifugio è ancora vuoto.|Non è mai stato così sicuro.
+
+planet.60: Strada deserta
+planet.60.card: Qui non spazza più nessuno.|Alle guglie piace così.
+planet.60.start.1.siren: Ha ruggito qui, ne sono certa. Di quaranta case ne resta una. Meno case, meno gente in pericolo.
+planet.60.start.2.ring: I soccorsi arrivano di rado fin qui. Nessuno cura questa terra, e le guglie si prendono una strada all'anno.
+planet.60.start.3.siren: Attenzione. Avviso alle guglie. Si avvicina un grande pericolo. Siete pregate di lasciare subito la strada.
+planet.60.start.4.hood: Ma ti ascoltano mai?
+planet.60.start.5.siren: No. Sono molto coraggiose.
+planet.60.start.6.ring: Le guglie non danno energia, e qui crescono in fretta. Abbattile sulla nostra terra per 10 turni, o le unità si spengono.
+planet.60.midway.1.ring: Guglie, proprio accanto alla nostra base. Sono spuntate in mezzo alla strada.
+planet.60.midway.2.siren: Vedete? Non hanno paura di niente.
+planet.60.win.1.siren: Dieci turni. Nessun pericolo. Solo guglie.
+planet.60.win.2.hood: Ho spazzato una strada intera. Con un mantello.
+planet.60.win.3.siren: Ha ruggito di nuovo. Stavolta dalla mia vecchia postazione. Prima o poi dovrò tornare là.
+planet.60.again.1.siren: Attenzione. Ultimo avviso alle guglie. Anche il primo era l'ultimo.
+planet.60.hardstart.1.siren: Non c'è più nemmeno l'ultima casa. Se la sono presa le guglie.
+planet.60.hardstart.2.ring: Crescono più in fretta di prima. Abbattile fin dal primo turno.
+planet.60.visit.1.siren: La strada è spazzata. Nessuno|ci passa. È molto sicura.
+
+planet.61: Ultima postazione
+planet.61.card: Qui ruggisce più forte.|Lei non lascia la postazione.
+planet.61.start.1.siren: Questa è la mia postazione. Da qui ho dato il primo allarme. Qui il pericolo ruggisce più forte.
+planet.61.start.2.siren: Arrivano i soccorsi, perché c'è ancora qualcuno. Sono io.
+planet.61.start.3.hood: Allora vai via. È quello che dici a tutti.
+planet.61.start.4.siren: Io sono l'allarme. L'allarme non se ne va.
+planet.61.start.5.ring: Allora difendiamo noi la sua postazione. 12 turni. Arrivano da entrambi i lati della valle.
+planet.61.midway.1.ring: Ruggisce quattro secondi dopo di lei. Ogni volta. Dica qualcos'altro. Qualunque cosa.
+planet.61.midway.2.hood: Di': Cappuccio è bellissimo.
+planet.61.midway.3.siren: Attenzione. Cappuccio è bellissimo.
+planet.61.midway.4.hood: Avete sentito? Lo pensa anche il pericolo.
+planet.61.midway.5.ring: È la sua eco, Sirena. Lo è sempre stata. Richiami tutti a casa. Voce ne ha da vendere.
+planet.61.midway.6.siren: Attenzione. Attenzione. Siete pregati di tornare a casa. Non c'è pericolo. Questo non è un allarme.
+planet.61.win.1.siren: Sono tornati tutti. Li ho contati. Due volte.
+planet.61.win.2.hood: Li hai fatti scappare tutti dalla tua stessa voce.
+planet.61.win.3.siren: Non ho perso nessuno. Ho dato l'allarme, e tutti erano al sicuro. Solo che non erano qui.
+planet.61.win.4.ring: I soccorsi si sono fermati. Non c'è più nessuno da salvare.
+planet.61.win.5.siren: Senza il pericolo c'è un gran silenzio. È sempre così?
+planet.61.win.6.hood: Bella giornata. Sole, niente vento.
+planet.61.win.7.siren: Attenzione. Attenzione. C'è il sole.
+planet.61.again.1.siren: Attenzione. Sono tutti a casa. Siete pregati di restare dove siete.
+planet.61.hardstart.1.siren: Devo tenermi in esercizio. Così ho dato un piccolo allarme. Piccolo piccolo.
+planet.61.hardstart.2.ring: I soccorsi ci hanno creduto, e sono scappati tutti di nuovo. Stavolta nessuno torna a casa prima della fine.
+planet.61.visit.1.siren: Attenzione. Nessuna novità.|Lo comunico ogni ora.
