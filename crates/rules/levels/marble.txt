@@ -161,7 +161,6 @@ hard yellow 69 202-210
 hard tower 33 69 106-109 204 207 209-210
 hard learnt blue rank2
 hard learnt yellow rank2
-hard goal land 42 turns 3
 hard stock red 11 8
 hard par 8
 

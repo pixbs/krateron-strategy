@@ -35,7 +35,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 |---|---|---|
 | 107 | They read the notes | The gap shuts when round 3 begins, and a unit of Blue stands in it. Blue has Rank 2 and 40 ore, Red one unit and 5 ore |
 | 108 | They learn too | Both walls are two towers deep, and Blue has Ram: the mended wall does not stop him. He plays greedy. Red has 13 ore |
-| 109 | The companies made peace on the first day | The wall between them stands from the start, and nothing happens midway. Both have Rank 2 and play greedy. Red has 11 ore, 42 % win |
+| 109 | The companies made peace on the first day | The wall between them stands from the start, and nothing happens midway. Both have Rank 2 and play greedy. Red has 11 ore |
 | 110 | His men have grown quick | The second wall comes when round 3 begins, the third with round 5. Blue has Rank 2 and plays greedy |
 | 111 | The doors let too many people in | The desk stands inside from the start, with a unit of rank 2, and nothing happens midway. Blue has a third unit and hostility 60 |
 
