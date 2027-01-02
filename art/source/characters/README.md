@@ -22,7 +22,7 @@ The figures of the stories:
 | Bellows | the smith | an iron hat over a face of leather in the folds of a bellows, a riveted board for a jaw, on shoulders of heavy plate. The voice stands in the widest fold | Clay |
 | Level | a surveyor | a theodolite with its handle, its telescope and its keys, on the shoulders of a vest with pale bands. The voice stands on its screen | Chalk |
 | Needle | a collector of sounds | the sound box of an old gramophone on its bent arm, over a record. The voice stands in the groove under the needle | Quartz |
-| Plug | an operator | a plug on its cord over an old telephone exchange, the voice is the bare wire between cord and plug | Coral |
+| Plug | an operator | an old telephone that stands like a candlestick, on a uniform whose braid is the cords of an exchange. The voice stands in the cup one speaks into | Coral |
 
 ![the figures of the stories, calm](look/calm-story.png)
 
@@ -74,7 +74,7 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Bellows | 45 | 15: it breathes, three steps from narrow to wide × five turns |
 | Level | 40 | 10: five turns, the telescope level and raised a little |
 | Needle | 46 | 15: five turns × three of the label |
-| Plug | 40 | 10: five turns, drawn back and reaching out |
+| Plug | 40 | 10: five turns, the receiver on its hook and a hop higher |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
@@ -103,7 +103,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Bellows | 24 | 9.5 | 4 | 4 | on glass, the widest fold | gusts that run through it, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
 | Level | 16 | 9 | 0 | 4 | on glass, the screen | a rule. One column of three is a mark, each fifth mark a long one, the rest .7 as high. They rise by quarters, from the middle to both ends alike: `i = abs(2q)`, `abs(sin(.25i - 6t)) · (.65 + .35 abs(sin(.1i + 2.3t)))` |
 | Needle | 25 | 10 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
-| Plug | 19 | 15 | 3 | 4 | in the open | a call that rings, then nothing, along the wire to the plug: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
+| Plug | 19 | 13 | 3 | 5.5 | on glass, the cup one speaks into | a call that rings, then nothing, from one end to the other: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
