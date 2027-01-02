@@ -52,7 +52,7 @@ planet.115.card: Kuźnia jest zimna, a Kaptur|utknął w swojej zbroi.
 planet.115.start.1.bellows: Kuźnia wystygła. Dmucham, ale nikt nie może podejść i dołożyć do ognia. Wszyscy są o wiele za bezpieczni.
 planet.115.start.2.hood: Pierścieniu. Chciałbym już stąd wyjść. Proszę.
 planet.115.start.3.ring: Jego kuźnia stoi pośrodku, pod szklanymi iglicami. Zajmij ją, a ogień znów zapłonie. Ciepło otwiera zbroję.
-planet.115.start.4.ring: Potem trzeba 25 energii na turę, żeby nie zgasł. Ci w lekkich zbrojach chcą tej samej ziemi.
+planet.115.start.4.ring: Potem trzeba 24 energii na turę, żeby nie zgasł. Ci w lekkich zbrojach chcą tej samej ziemi.
 planet.115.midway.1.bellows: Pali się! Słyszysz? Zbroje się otwierają. Trzech już wyszło. Chcą pomóc. Jacy oni są szybcy.
 planet.115.midway.2.ring: Reszta stoi przy swoich domach. Weź dom oddziałem rangi 2, a tamta zbroja też się otworzy.
 planet.115.win.1.bellows: Pali się i już nie zgaśnie. Wszyscy wyszli. Weź trochę żaru do swojego sklepu.

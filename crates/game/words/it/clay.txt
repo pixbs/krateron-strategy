@@ -52,7 +52,7 @@ planet.115.card: La fucina è fredda. Cappuccio|non esce più dall'armatura.
 planet.115.start.1.bellows: La fucina è fredda. Io soffio, ma nessuno può venire ad alimentarla. Sono tutti fin troppo al sicuro.
 planet.115.start.2.hood: Anello. Adesso vorrei uscire. Per favore.
 planet.115.start.3.ring: La sua fucina è al centro, sotto guglie di vetro. Prendila, e si accende. Il calore apre le armature.
-planet.115.start.4.ring: Poi le servono 25 di energia a turno per restare accesa. E le armature leggere vogliono la stessa terra.
+planet.115.start.4.ring: Poi le servono 24 di energia a turno per restare accesa. E le armature leggere vogliono la stessa terra.
 planet.115.midway.1.bellows: Si è riaccesa! La senti? Le armature si aprono. Tre sono già fuori. Vogliono aiutare. Come sono veloci.
 planet.115.midway.2.ring: Gli altri stanno davanti alle loro case. Prendi una casa con un grado 2, e si apre anche quell'armatura.
 planet.115.win.1.bellows: È accesa, e resterà accesa. Sono tutti fuori. Porta via un po' di brace, per il tuo negozio.

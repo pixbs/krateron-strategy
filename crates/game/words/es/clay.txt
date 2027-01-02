@@ -52,7 +52,7 @@ planet.115.card: La fragua está fría, y Capucha|no puede salir de la armadura.
 planet.115.start.1.bellows: La fragua está fría. Yo soplo, pero nadie puede venir a alimentarla. Ahí dentro están todos demasiado seguros.
 planet.115.start.2.hood: Anillo. Ahora quisiera salir. Por favor.
 planet.115.start.3.ring: La fragua está en el centro, bajo agujas de cristal. Tómala, y se enciende. El calor abre las armaduras.
-planet.115.start.4.ring: Luego necesita 25 de energía por turno para seguir encendida. Los de armadura ligera quieren el mismo terreno.
+planet.115.start.4.ring: Luego necesita 24 de energía por turno para seguir encendida. Los de armadura ligera quieren el mismo terreno.
 planet.115.midway.1.bellows: ¡Arde! ¿Oyes eso? Las armaduras se abren. Ya salieron tres. Quieren ayudar. Qué rápidos son.
 planet.115.midway.2.ring: Los demás están delante de sus casas. Toma una casa con un rango 2, y esa armadura también se abre.
 planet.115.win.1.bellows: Arde, y seguirá ardiendo. Ya salieron todos. Llévate unas brasas, para tu tienda.

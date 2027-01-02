@@ -42,7 +42,7 @@ red rank1 182 154 183
 blue rank1 101
 blue rank3 98 222
 when land 40 red rank3 179
-par 9
+par 8
 hard rival blue random hostility 100
 hard blue rank1 100
 hard blue rank3 98 222 101 225
@@ -170,7 +170,7 @@ skills yellow rank2
 learnt red rank2
 learnt yellow rank2
 spread 0
-goal energy 25
+goal energy 24
 stock red 10 8
 stock blue 2 2
 stock yellow 4 6

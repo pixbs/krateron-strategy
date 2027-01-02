@@ -52,7 +52,7 @@ planet.115.card: Ocak söndü, Kukuleta da|zırhının içinde kaldı.
 planet.115.start.1.bellows: Ocak söndü. Üflüyorum ama kimse gelip onu besleyemiyor. Hepsi fazlasıyla güvende.
 planet.115.start.2.hood: Çember. Artık çıkmak istiyorum. Lütfen.
 planet.115.start.3.ring: Ocağı ortada, camdan sivri kayaların altında. Orayı al, ocak yanar. Isı zırhı açar.
-planet.115.start.4.ring: Sonra sönmemek için turda 25 enerji ister. Hafif zırhlılar da aynı toprağı istiyor.
+planet.115.start.4.ring: Sonra sönmemek için turda 24 enerji ister. Hafif zırhlılar da aynı toprağı istiyor.
 planet.115.midway.1.bellows: Yanıyor! Duyuyor musun? Zırhlar açılıyor. Üçü çıktı bile. Yardım etmek istiyorlar. Ne kadar da hızlılar.
 planet.115.midway.2.ring: Ötekiler evlerinin önünde duruyor. Bir evi 2. rütbe birimle al, oradaki zırh da açılır.
 planet.115.win.1.bellows: Yanıyor, hep de yanacak. Hepsi çıktı. Mağazan için biraz kor al.

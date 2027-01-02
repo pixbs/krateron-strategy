@@ -52,7 +52,7 @@ planet.115.card: Die Schmiede ist kalt. Kapuze|steckt in der Rüstung fest.
 planet.115.start.1.bellows: Die Schmiede ist kalt. Ich puste und puste, aber keiner kann herkommen und nachlegen. Sie sind alle viel zu sicher.
 planet.115.start.2.hood: Ring. Ich würde jetzt gern rauskommen. Bitte.
 planet.115.start.3.ring: Seine Schmiede liegt in der Mitte, unter Felsnadeln aus Glas. Nimm sie, dann brennt das Feuer. Die Hitze öffnet die Rüstungen.
-planet.115.start.4.ring: Danach braucht das Feuer 25 Energie pro Zug, sonst geht es aus. Die in den leichten Rüstungen wollen dasselbe Land.
+planet.115.start.4.ring: Danach braucht das Feuer 24 Energie pro Zug, sonst geht es aus. Die in den leichten Rüstungen wollen dasselbe Land.
 planet.115.midway.1.bellows: Das Feuer brennt! Hörst du das? Die Rüstungen gehen auf. Drei sind schon draußen. Sie wollen helfen. Sie sind so schnell.
 planet.115.midway.2.ring: Die anderen stehen vor ihren Häusern. Nimm mit einem Rang 2 ein Haus, dann geht auch die Rüstung davor auf.
 planet.115.win.1.bellows: Das Feuer brennt, und es brennt weiter. Alle sind draußen. Nimm etwas Glut mit, für deinen Shop.

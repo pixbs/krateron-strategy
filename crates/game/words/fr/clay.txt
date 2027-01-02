@@ -52,7 +52,7 @@ planet.115.card: La forge est froide. Capuche|est coincé dans son armure.
 planet.115.start.1.bellows: La forge est froide. Je souffle, mais personne ne peut venir la nourrir. Ils sont tous beaucoup trop en sécurité.
 planet.115.start.2.hood: Anneau. Je voudrais sortir, maintenant. S’il te plaît.
 planet.115.start.3.ring: Sa forge est au milieu, sous des aiguilles de verre. Prends-la, et elle se rallume. La chaleur ouvre les armures.
-planet.115.start.4.ring: Ensuite, il lui faut 25 d’énergie par tour pour rester allumée. Et les armures légères veulent le même terrain.
+planet.115.start.4.ring: Ensuite, il lui faut 24 d’énergie par tour pour rester allumée. Et les armures légères veulent le même terrain.
 planet.115.midway.1.bellows: Le feu reprend ! Tu entends ça ? Les armures s’ouvrent. Trois sont déjà dehors. Ils veulent aider. Ils vont si vite.
 planet.115.midway.2.ring: Les autres sont devant leur maison. Prends une maison avec un rang 2, et l’armure devant s’ouvre aussi.
 planet.115.win.1.bellows: Le feu a pris, et il ne s’éteindra plus. Ils sont tous dehors. Emporte un peu de braise, pour ta boutique.

@@ -52,7 +52,7 @@ planet.115.card: A forja está fria, e Capuz|está preso na armadura.
 planet.115.start.1.bellows: A forja está fria. Eu sopro, mas ninguém consegue vir alimentar o fogo. Estão todos seguros demais.
 planet.115.start.2.hood: Anel. Agora eu queria sair. Por favor.
 planet.115.start.3.ring: A forja dele fica no meio, sob agulhas de vidro. Tome a forja, e ela se acende. O calor abre as armaduras.
-planet.115.start.4.ring: Depois ela precisa de 25 de energia por turno para ficar acesa. E quem usa a armadura leve quer a mesma terra.
+planet.115.start.4.ring: Depois ela precisa de 24 de energia por turno para ficar acesa. E quem usa a armadura leve quer a mesma terra.
 planet.115.midway.1.bellows: Acendeu! Está ouvindo? As armaduras estão abrindo. Três já saíram. Eles querem ajudar. Como são rápidos.
 planet.115.midway.2.ring: Cada um dos outros está diante da própria base. Tome uma base com uma patente 2, e essa armadura também se abre.
 planet.115.win.1.bellows: Está acesa, e vai continuar acesa. Todos já saíram. Leva um pouco de brasa, para a sua loja.

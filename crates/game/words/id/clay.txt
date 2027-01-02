@@ -52,7 +52,7 @@ planet.115.card: Tungkunya dingin, dan Tudung|terjebak di dalam zirahnya.
 planet.115.start.1.bellows: Tungkunya dingin. Aku meniup, tapi tak ada yang bisa datang memberinya makan. Mereka semua terlalu aman.
 planet.115.start.2.hood: Cincin. Aku mau keluar sekarang. Tolong.
 planet.115.start.3.ring: Tungkunya di tengah, di bawah pilar kaca. Rebut, dan tungkunya menyala. Panas membuka zirah.
-planet.115.start.4.ring: Setelah itu perlu 25 energi per giliran supaya tetap menyala. Yang zirahnya ringan mengincar lahan yang sama.
+planet.115.start.4.ring: Setelah itu perlu 24 energi per giliran supaya tetap menyala. Yang zirahnya ringan mengincar lahan yang sama.
 planet.115.midway.1.bellows: Menyala! Kamu dengar itu? Zirahnya terbuka. Tiga sudah keluar. Mereka mau membantu. Cepat sekali mereka.
 planet.115.midway.2.ring: Yang lain berdiri di depan rumahnya. Rebut satu rumah dengan unit pangkat 2, dan zirah itu juga terbuka.
 planet.115.win.1.bellows: Menyala, dan akan terus menyala. Semuanya sudah keluar. Bawalah sedikit bara, untuk tokomu.

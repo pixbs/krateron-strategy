@@ -90,7 +90,7 @@ planet.115.start.2.hood: Ring. I would like to come out now. Please.
 # To the player. "Spires of glass": the wild rock of the planet, as it looks here.
 planet.115.start.3.ring: His forge lies in the middle, under spires of glass. Take it, and it is lit. Heat opens the armour.
 # "It": the forge. Keep the number as a digit.
-planet.115.start.4.ring: Then it needs 25 energy a turn to stay lit. The ones in light armour want the same land.
+planet.115.start.4.ring: Then it needs 24 energy a turn to stay lit. The ones in light armour want the same land.
 # The player has taken the forge. Three units come to him: customers who were in there.
 planet.115.midway.1.bellows: It burns! Do you hear that? The armour opens. Three are out already. They want to help. They are so fast.
 # To the player. Each of the others stands before his own house, shut in. "House": a base of the rival, rank 2 takes it. "Opens": he is out and no longer in the way.
