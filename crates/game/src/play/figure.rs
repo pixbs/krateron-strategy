@@ -1,7 +1,7 @@
 //! Who speaks: the figure at the left or at the right edge, behind the sheet with its words.
 
-use kit::{Picture, Tone};
 use kit::character::{self, Character, Now, Speech, Who};
+use kit::{Picture, Tone};
 use rules::{Figure, Mood};
 
 use super::hud::Zones;
@@ -44,7 +44,14 @@ pub(crate) struct Portrait(Option<(Who, Character)>);
 
 impl Portrait {
     /// With his upper left corner there. `dark`: only his shape. `seconds`: any clock that goes on.
-    pub fn draw(&mut self, picture: &mut Picture, [x, y]: [i32; 2], who: Figure, dark: bool, seconds: Option<f64>) {
+    pub fn draw(
+        &mut self,
+        picture: &mut Picture,
+        [x, y]: [i32; 2],
+        who: Figure,
+        dark: bool,
+        seconds: Option<f64>,
+    ) {
         let Some(who) = known(who).1 else { return };
         let (_, figure) = match self.0.take_if(|(is, _)| *is == who) {
             Some(drawn) => self.0.insert(drawn),

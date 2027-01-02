@@ -13,9 +13,9 @@ use crate::play::figure::{self, Portrait};
 use crate::play::hud::Zones;
 use crate::save::Save;
 use crate::scenes::Scene;
+use crate::score::WARES;
 use crate::settings::with;
 use crate::space::{Camera, draw_stars};
-use crate::score::WARES;
 use crate::store::{Scenery, Shelf, shelves};
 use crate::words::{self, word};
 use crate::{Control, Input, Sound};
@@ -224,7 +224,14 @@ impl Logbook {
     }
 
     /// Its base and its units on the planet it comes from. Before one was there: night, and a question mark.
-    fn draw_people(&mut self, picture: &mut Picture, place: Area, race: usize, seen: bool, time: Option<f64>) {
+    fn draw_people(
+        &mut self,
+        picture: &mut Picture,
+        place: Area,
+        race: usize,
+        seen: bool,
+        time: Option<f64>,
+    ) {
         let [x, y, wide, high] = place;
         if !seen {
             picture.fill(x, y, wide, high, Tone::Night);
@@ -317,7 +324,10 @@ mod tests {
         let all = crate::map::shown(planets().len(), 0).save;
         for page in Logbook::pages() {
             assert!(Logbook::told(&all, page).0.is_some(), "{page:?}");
-            assert_eq!(Logbook::told(&new, page).0.is_some(), matches!(page, Page::Figure(Figure::Ring) | Page::People(0)));
+            assert_eq!(
+                Logbook::told(&new, page).0.is_some(),
+                matches!(page, Page::Figure(Figure::Ring) | Page::People(0))
+            );
         }
         assert_eq!(told(&all, Figure::Hood).1, word!("logbook.hood.3"));
     }
@@ -368,7 +378,8 @@ mod tests {
         let mut game = Game::scene("pause-map").unwrap();
         game.input(Input::Still(true));
         game.frame(0.);
-        let (before, at) = (game.said(), game.controls().iter().position(|control| control.name == "Logbook"));
+        let (before, at) =
+            (game.said(), game.controls().iter().position(|control| control.name == "Logbook"));
         game.input(Input::Control(at.expect("it has a key")));
         game.frame(0.);
         game.frame(0.);
