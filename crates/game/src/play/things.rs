@@ -1,4 +1,4 @@
-//! The scenes of the four things that skills bring, and what is seen of them.
+//! The scenes of things that skills bring, and what is seen of them.
 
 use kit::Picture;
 use rules::{Command, Level, TileId, campaign};
@@ -58,7 +58,18 @@ fn again(more: &str) -> Play {
     play
 }
 
+/// The base in hand, where energy can become ore. `store`: its ore and its energy.
+fn barter(store: &str) -> Play {
+    let skills = "skills salvage barter\nlearnt red salvage barter";
+    let first = hand::land(&format!("{RED}\n{skills}\nstore 40 {store}"));
+    let mut play = Play::scene(Match::start(&Level { first, ..campaign().swap_remove(10) }));
+    play.hand.chosen = Some(Chosen::Tile(40));
+    play
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("barter", || Box::new(barter("3 9"))),
+    ("barter-dear", || Box::new(barter("3 2"))),
     ("crossing", || Box::new(scene(&format!("{BAY}\nlearnt red panels crossing\nstore 40 5 7"), Some(88)))),
     ("again", || Box::new(again("store 40 5 7"))),
     ("again-dear", || Box::new(again("again 40 1\nstore 40 5 4"))),
@@ -140,6 +151,22 @@ mod tests {
         assert!(dear.control("Move again").is_none());
         let words = line::refused(dear.game(), &dear.play.hand, Press::Again(39));
         assert_eq!(words, Some(Words::new("Too dear", "Costs 6 energy, you have 4.")));
+    }
+
+    #[test]
+    fn a_base_barters_as_often_as_it_has_energy() {
+        let mut table = table(barter("3 9"));
+        for store in [Store { ore: 4, energy: 5 }, Store { ore: 5, energy: 1 }] {
+            table.press("Barter");
+            assert_eq!(table.game().state().stores[&40], store);
+            assert_eq!(table.play.hand.chosen, Some(Chosen::Tile(40)), "once more with one tap");
+        }
+        assert!(table.control("Barter").is_none());
+        let words = line::refused(table.game(), &table.play.hand, Press::Barter(40));
+        assert_eq!(words, Some(Words::new("Too dear", "Costs 4 energy, you have 1.")));
+        table.press("Close");
+        table.press("Undo");
+        assert_eq!(table.game().state().stores[&40], Store { ore: 4, energy: 5 });
     }
 
     #[test]

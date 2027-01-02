@@ -26,10 +26,13 @@ mod settings;
 mod shown;
 pub mod sound;
 mod space;
+mod speed;
 mod store;
 mod story;
 mod title;
 mod trails;
+#[cfg(test)]
+mod unwritten;
 pub mod week;
 mod words;
 
@@ -43,7 +46,7 @@ pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
 pub use words::proof::{Proof, prove};
-pub use words::{about, languages, speak, speak_long, speak_only};
+pub use words::{about, lacks, languages, pack, speak, speak_long, speak_only};
 
 use kit::character::Who;
 use kit::text::BREAK;
@@ -386,6 +389,17 @@ impl Game {
         self.reword(before);
     }
 
+    /// The words of a language have come, made by [`pack`], or only its name: then there was no net. Asked for by
+    /// [`lacks`].
+    pub fn bring(&mut self, pack: String) {
+        let before = words::spoken();
+        if let Some(came) = words::bring(pack) {
+            self.place.brought(&mut self.shared, came);
+            self.shared.stale = true;
+        }
+        self.reword(before);
+    }
+
     /// After the language may have changed: what holds words of the one before takes new ones. A talk that stands there,
     /// or was the last thing that happened, is said once more.
     fn reword(&mut self, before: &str) {
@@ -513,6 +527,19 @@ impl Game {
         self.shared.came += 1;
         self.shared.stale = true;
         self.shared.output.save = Some(self.shared.save.to_string());
+    }
+
+    /// A tester plays, not a player: the shell knows that this copy came from TestFlight. No other shell ever says it.
+    pub fn tester(&mut self) {
+        if !self.is_scene {
+            self.shared.tester = true;
+            self.shared.stale = true;
+        }
+    }
+
+    /// Seconds the shell needed for the last [`Game::frame`] that gave a picture: the game has no clock.
+    pub fn took(&mut self, seconds: f64) {
+        self.shared.took = Some(seconds);
     }
 
     /// Shows the weekly planet, wherever the game is. A match waits as it is, and none begins. Who is not connected is

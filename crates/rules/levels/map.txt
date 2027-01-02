@@ -1,7 +1,12 @@
-# The galaxies, in the order of the map. A new one is a file and one line here.
+# The map, in its order. What the player calls a galaxy is a cloud here, and what is a galaxy here he calls a solar
+# system. A new one of these is a file and one line here.
 #
+#   cloud lost after 4 of home        its name, and how many galaxies of an earlier cloud open it. No `after`: it is open
+#                                     from the start. Its galaxies stand below it, six at most
 #   galaxy flint after obsidian       its file, and the galaxy that opens it once it is won
-#   galaxy flint after 2 of a b c     any two of these three. No `after`: it is open from the start
+#   galaxy flint after 2 of a b c     any two of these three. No `after`: it opens with its cloud
+#
+# A new cloud has one galaxy that opens with it, four `after` that one, and a last one `after 3 of` these four.
 #
 # The planets stand in the file, in the order of the map. The last one is the final planet: who has won it has won the
 # galaxy.
@@ -31,10 +36,13 @@
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
+#   race yellow saucer keep           the buildings of the first race, the units of the second
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
 #                                     home of the first rival that is not basalt decides
 #   colours sand                      its colours, by the same words, or deep, ash, ink, violet, rust, brass, copper,
 #                                     rose, bone, mint, ember, garnet. No line: the same
+#   north                             it opens with north up and its land in the middle, so planets with the same land
+#                                     look the same. No line: the base of the player lies low
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
@@ -42,6 +50,7 @@
 #
 # Played hard, every rival is one step sharper by itself. A `hard rival` line is taken as it stands.
 
+cloud home
 galaxy tuff
 galaxy obsidian after tuff
 galaxy galena after obsidian

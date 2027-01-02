@@ -23,7 +23,8 @@ use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::{
-    Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, title,
+    Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, speed,
+    title,
 };
 
 /// A name, and what stands there.
@@ -104,6 +105,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::line::SCENES,
         play::talk::SCENES,
         controls::SCENES,
+        speed::SCENES,
     ];
     modules.into_iter().flatten()
 }
@@ -279,7 +281,7 @@ impl Place for Grounds {
             picture.palette = colours.palette();
             for (row, (ground, globe)) in self.globes.iter_mut().enumerate() {
                 let home = Home { ground: *ground, colours };
-                for (near, zoom) in [0., 0.8].into_iter().enumerate() {
+                for (near, zoom) in [0., 0.4].into_iter().enumerate() {
                     let view = View { lon: EAST, lat: SOUTH[near], zoom };
                     let mut whole = globe.paint(view, frame, 0., false, true);
                     whole.palette = picture.palette;

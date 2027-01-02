@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. Die Aussicht.
 
 planet.52: Neue Nachbarn
 planet.52.card: Sie war zuerst hier.|Dir gefällt es hier auch.
-planet.52.start.1.ring: Eine neue Galaxie. Sie sieht leer aus, und das hier ist ein guter Platz für unsere Basis.
+planet.52.start.1.ring: Ein neues Sonnensystem. Es sieht leer aus, und das hier ist ein guter Platz für unsere Basis.
 planet.52.start.2.lady: Verzeihung. Was ist das?
 planet.52.start.3.ring: Unsere Basis. Wir sind gerade angekommen.
 planet.52.start.4.lady: Sie ist schwarz. Sie hat Ecken. Und sie steht mir in der Aussicht.

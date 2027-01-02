@@ -83,6 +83,7 @@ key.rank: Ranga {rank}
 key.base: Baza
 key.build: Buduj
 key.move-again: Drugi ruch
+key.barter: Wymiana
 key.skills: Zdolności
 key.learn: Odblokuj
 key.achievements: Osiągnięcia
@@ -148,6 +149,7 @@ anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się co
 anew.sure: Na pewno?
 language.name: Polski
 language.system: Język systemu
+language.no-net: Brak sieci. Język bez zmian.
 
 # PLATE above the keys
 name.unit: Oddział
@@ -171,6 +173,7 @@ takes.spires: iglice
 takes.panels: panele
 takes.rank-1: oddziały rangi 1
 takes.drills: świdry
+takes.towers: wieże
 takes.bases: bazy
 takes.all: wszystko
 takes.all-but-high: wszystko prócz wysokiej wieży
@@ -184,7 +187,7 @@ unit.done: W tej turze już się ruszył.
 
 buy.rank-2: Bierze {what}.
 buy.rank-3: Bierze {what}. Je 1 rudę na turę.
-buy.panels: Zbuduj panele. Dają 2 energii na turę.
+buy.panels: Zbuduj panele. Dają {energy} energii na turę.
 buy.drill: Zbuduj świder. Robi z 3 energii {ore} rudy.
 buy.tower: Zatrzymuje oddziały rangi 1 i 2 na swoim polu i sąsiednich.
 buy.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
@@ -217,12 +220,15 @@ base.gives-ore: Daje 1 rudę na turę.
 base.seat: Serce twojej ziemi.
 base.units: Stąd ruszają oddziały.
 base.new-unit: Na twojej ziemi nowy oddział rusza się od razu, na cudzej dopiero w następnej turze.
-panels.text: Dają 2 energii na turę.
+base.lands: Nowy oddział może się ruszyć od razu, na twojej ziemi i poza nią.
+panels.text: Dają {energy} energii na turę.
 drill.text: Robi z 3 energii {ore} rudy na turę.
 tower.text: Zatrzymuje oddziały rangi 1 i 2, tu i na sąsiednich polach.
 high-tower.text: Zatrzymuje każdego, tu i obok. Je {energy} energii na turę.
 again.name: Drugi ruch
 again.text: Oddział rusza się znowu za {energy} energii.
+barter.name: Wymiana
+barter.text: Za {energy} energii dostajesz 1 rudę.
 
 # Why a tap did nothing.
 far.name: Za daleko
@@ -409,6 +415,16 @@ skill.harvest: Urobek
 skill.deep-drill: Głęboki świder
 skill.tower: Wieża
 skill.high-tower: Wysoka wieża
+skill.gate: Brama
+skill.long-walk: Daleki marsz
+skill.ram: Taran
+skill.landing: Desant
+skill.bright-panels: Pełne słońce
+skill.ember: Żar
+skill.gardener: Ogrodnik
+skill.salvage: Odzysk
+skill.barter: Wymiana
+skill.call-up: Zaciąg
 skill-text.rank-2: Awansuj oddział. Bierze oddziały rangi 1, świdry i bazy.
 skill-text.rank-3: Bierze wszystko i je 1 rudę na turę.
 skill-text.panels: Zbuduj panele. Dają 2 energii na turę.
@@ -419,6 +435,16 @@ skill-text.harvest: Za skruszenie iglicy dostajesz 2 rudy.
 skill-text.deep-drill: Każdy świder daje 3 rudy zamiast 2.
 skill-text.tower: Zatrzymuje oddziały rangi 1 i 2 na swoim polu i sąsiednich.
 skill-text.high-tower: Podwyższ wieżę. Zatrzyma każdego, póki masz energię.
+skill-text.gate: Oddział przy twojej wieży może przejść do dowolnej innej.
+skill-text.long-walk: Na twojej ziemi oddziały idą 6 pól zamiast 4.
+skill-text.ram: Oddziały rangi 2 biorą też wieże.
+skill-text.landing: Nowy oddział może się ruszyć od razu także poza twoją ziemią.
+skill-text.bright-panels: Panele dają 3 energii zamiast 2.
+skill-text.ember: Oddział bez energii gaśnie o turę później.
+skill-text.gardener: Na twojej ziemi nie rosną już iglice.
+skill-text.salvage: Za wzięcie świdra, wieży lub paneli dostajesz 2 rudy.
+skill-text.barter: W bazie wymieniasz 4 energii na 1 rudę.
+skill-text.call-up: Nowy oddział kosztuje najwyżej 4 rudy.
 skill.learnt: Odblokowana.
 skill.you-have: Masz {ore}.
 skill.learn-first: Najpierw odblokuj: {skill}.
@@ -448,9 +474,9 @@ end.coins coins=few: {coins} monety
 end.coins coins=one: Moneta
 end.of-all: {now} z {all}
 end.opens: {galaxy} stoi otworem.
-end.open-more: {galaxies} galaktyk stoi otworem
-end.open-more galaxies=one: {galaxies} galaktyka stoi otworem
-end.open-more galaxies=few: {galaxies} galaktyki stoją otworem
+end.open-more: {galaxies} nowych układów
+end.open-more galaxies=one: {galaxies} nowy układ
+end.open-more galaxies=few: {galaxies} nowe układy
 end.open-names: {names}.
 end.more-turns: W {turns} tur wynik będzie wyższy.
 end.more-turns turns=one: W {turns} turę wynik będzie wyższy.

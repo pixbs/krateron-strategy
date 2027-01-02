@@ -7,9 +7,9 @@ use std::collections::BTreeSet;
 use kit::Picture;
 use kit::plate::Told;
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
-    State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, legal, needs,
-    neighbours, range, tie,
+    BARTER, Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side,
+    Skill, State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, legal,
+    needs, neighbours, range, tie, yields,
 };
 
 use super::figure;
@@ -119,6 +119,10 @@ fn has(state: &State, what: Purchase, cover: Cover) -> bool {
     knows(state, what) || state.tiles.iter().any(|tile| tile.cover == cover)
 }
 
+fn learnt(state: &State, skill: Skill) -> bool {
+    state.learnt[PLAYER as usize].contains(&skill)
+}
+
 fn has_ore(state: &State) -> bool {
     !state.allow.is_empty() || !learnable(state, PLAYER).is_empty()
 }
@@ -152,6 +156,9 @@ fn takes(state: &State, rank: Rank) -> String {
             if has(state, Purchase::Drill, Cover::Drill) {
                 parts.push(word!("takes.drills"));
             }
+            if learnt(state, Skill::Ram) && has(state, Purchase::Tower, Cover::Tower) {
+                parts.push(word!("takes.towers"));
+            }
             parts.push(word!("takes.bases"));
         }
         Rank::Three if has(state, Purchase::High, Cover::High) => parts.push(word!("takes.all-but-high")),
@@ -163,6 +170,7 @@ fn takes(state: &State, rank: Rank) -> String {
 /// An own unit that can still act.
 fn unit(state: &State, rank: Rank) -> String {
     let more = match rank {
+        Rank::Two if learnt(state, Skill::Ram) => "",
         Rank::One | Rank::Two if has(state, Purchase::Tower, Cover::Tower) => word!("unit.tower-stops"),
         Rank::Three => word!("unit.eats"),
         _ => "",
@@ -269,7 +277,10 @@ fn own(state: &State, cover: Cover) -> Words {
             let units = if knows(state, Purchase::Unit) { word!("base.units") } else { "" };
             Words::new(word!("name.base"), words::sentences([gives, units]))
         }
-        Cover::Panels => Words::new(word!("name.panels"), word!("panels.text")),
+        Cover::Panels => {
+            let energy = yields(state, PLAYER, Cover::Panels).energy;
+            Words::new(word!("name.panels"), word!("panels.text", energy = energy))
+        }
         Cover::Drill => {
             Words::new(word!("name.drill"), word!("drill.text", ore = drill_gives(state, PLAYER)))
         }
@@ -287,7 +298,10 @@ fn thing(state: &State, what: Purchase) -> Words {
         Purchase::Unit => (word!("name.unit").to_owned(), unit(state, Rank::One)),
         Purchase::Rank2 => raised(2, word!("buy.rank-2", what = takes(state, Rank::Two))),
         Purchase::Rank3 => raised(3, word!("buy.rank-3", what = takes(state, Rank::Three))),
-        Purchase::Panels => (word!("name.panels").into(), word!("buy.panels").into()),
+        Purchase::Panels => {
+            let energy = yields(state, PLAYER, Cover::Panels).energy;
+            (word!("name.panels").into(), word!("buy.panels", energy = energy))
+        }
         Purchase::Drill => (word!("name.drill").into(), word!("buy.drill", ore = drill_gives(state, PLAYER))),
         Purchase::Tower => (word!("name.tower").into(), word!("buy.tower").into()),
         Purchase::High => (word!("name.high-tower").into(), word!("buy.high-tower").into()),
@@ -309,7 +323,7 @@ fn change(state: &State, what: Purchase) -> Store {
         Purchase::Rank2 => eats(Rank::Two, Some(Rank::One)),
         Purchase::Rank3 => eats(Rank::Three, Some(Rank::Two)),
         Purchase::Panels => {
-            change += income(Cover::Panels);
+            change += yields(state, PLAYER, Cover::Panels);
             change -= income(Cover::Empty);
         }
         Purchase::Drill => {
@@ -508,7 +522,9 @@ pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
     match chosen {
         Chosen::Unit(at) => since(game, at, foe(game, None, at).unwrap_or_else(|| about(game.state(), at))),
         Chosen::Tile(at) if game.state().tiles[at].cover == Cover::Base && pays(game, at) => {
-            since(game, at, Words::new(word!("name.base"), word!("base.new-unit")))
+            let lands = learnt(game.state(), Skill::Landing);
+            let text = if lands { word!("base.lands") } else { word!("base.new-unit") };
+            since(game, at, Words::new(word!("name.base"), text))
         }
         Chosen::Tile(at) => since(game, at, ground(game.state(), at)),
     }
@@ -538,6 +554,9 @@ pub(crate) fn pressed(game: &Match, hand: &Hand, press: Option<Press>) -> Option
             let (next, _) = apply(game.state(), Command::Again(at)).ok()?;
             again(energy(game.state()) - energy(&next))
         }
+        (Some(Press::Barter(_)), _) => {
+            Words::new(word!("barter.name"), word!("barter.text", energy = BARTER))
+        }
         (_, Some(what)) => thing(game.state(), what),
         _ => return None,
     };
@@ -553,13 +572,15 @@ fn energy(state: &State) -> i32 {
 /// Why this key did nothing.
 pub(crate) fn refused(game: &Match, hand: &Hand, press: Press) -> Option<Words> {
     let state = game.state();
+    let lacks = |command| match apply(state, command) {
+        Err(Refusal::LacksEnergy { price, energy }) => {
+            Some(Words::new(word!("dear.name"), word!("dear.energy", price = price, energy = energy)))
+        }
+        _ => None,
+    };
     match press {
-        Press::Again(at) => match apply(state, Command::Again(at)) {
-            Err(Refusal::LacksEnergy { price, energy }) => {
-                Some(Words::new(word!("dear.name"), word!("dear.energy", price = price, energy = energy)))
-            }
-            _ => None,
-        },
+        Press::Again(at) => lacks(Command::Again(at)),
+        Press::Barter(at) => lacks(Command::Barter(at)),
         Press::Buy(what) => {
             let (Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen?;
             let holding = game.answers().holding(at)?;
@@ -708,7 +729,7 @@ fn all() -> Vec<Words> {
         for (rank, acted) in
             [(Rank::One, false), (Rank::Two, false), (Rank::Three, false), (Rank::Three, true)]
         {
-            state.tiles[HERE].unit = side.map(|side| Unit { side, rank, born: 0, acted });
+            state.tiles[HERE].unit = side.map(|side| Unit { side, rank, born: 0, acted, ember: false });
             all.push(about(&state, HERE));
         }
         state.tiles[HERE].unit = None;
@@ -737,7 +758,7 @@ fn all() -> Vec<Words> {
     let text = words::sentences([word!("stuck.text"), word!("stuck.open")]);
     all.push(Words::new(word!("stuck.name"), text));
     all.push(offer());
-    let by = |side, rank| Unit { side, rank, born: 0, acted: true };
+    let by = |side, rank| Unit { side, rank, born: 0, acted: true, ember: false };
     let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
     let stood = Tile { unit: Some(by(PLAYER, Rank::One)), cover: Cover::High, ..state.tiles[HERE] };
     let losses = [
