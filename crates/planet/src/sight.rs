@@ -27,6 +27,8 @@ pub struct Ground {
     pub day: bool,
     /// Whether all that it carries keeps its whole height: `Sight::left` is 1 there.
     pub stands: bool,
+    /// Clouds hide all of it: of what it carries only the last layer is drawn, where its lid is.
+    pub under: bool,
 }
 
 pub struct Sight<'a> {
@@ -80,7 +82,7 @@ fn heights(scene: &Scene) -> Vec<f32> {
 }
 
 /// The direction of the ground that a ray meets, or of the place where it passes the planet; and whether it meets it.
-fn meet(eye: Vec3, radius: f32, ray: Vec3) -> (Vec3, bool) {
+pub(crate) fn meet(eye: Vec3, radius: f32, ray: Vec3) -> (Vec3, bool) {
     let s = -eye.dot(ray);
     let d = radius * radius - eye.dot(eye) + s * s;
     ((eye + ray * if d > 0. { s - d.sqrt() } else { s }).unit(), d > 0.)
@@ -148,6 +150,7 @@ impl<'a> Sight<'a> {
                     turns: tall == TOWER,
                     day,
                     stands: day && (camera.upright == 0. || flat(radius) == 0. || steep),
+                    under: false,
                 }
             })
             .collect();

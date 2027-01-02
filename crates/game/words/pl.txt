@@ -17,7 +17,7 @@
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
 #
-# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The galaxies are the rocks: pl-story.txt.
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The solar systems are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -66,7 +66,7 @@ key.logbook: Dziennik
 key.title: Krateron
 key.play: Graj
 key.free: Wolna gra
-key.galaxies: Galaktyki
+key.galaxy: Galaktyka
 key.page-before: Wstecz
 key.next-page: Dalej
 key.find: Znajdź
@@ -240,6 +240,9 @@ guarded.tower: Obok stoi wieża.
 guarded.high-tower: Obok stoi wysoka wieża.
 guarded.needs: Trzeba oddziału rangi {rank}.
 guarded.never: Nikt nie wejdzie, póki wieża ma energię.
+fog.name: Mgła
+fog.text: Twoich tu nie było. Oddział nie wejdzie, póki mgła nie opadnie.
+fog.before: To ostatnie, co było widać. Oddział nie wejdzie, zanim znów to zobaczysz.
 guarded.nobody: Nikt
 missed.name: Nie tutaj
 missed.text: Nic nie kupiono.
@@ -282,6 +285,7 @@ stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
 rival.lost-base-text ore=0: Stawiają nową bazę.
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.lost-base-fog: Jeśli mają nową, to stoi we mgle.
 rival.cut: {side} rozcięci na dwoje
 rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
 rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
@@ -308,6 +312,12 @@ goal.take-all-others: Weź wszystkie pola rywali.
 goal.left: Zostało {tiles} pól.
 goal.left tiles=one: Zostało {tiles} pole.
 goal.left tiles=few: Zostały {tiles} pola.
+goal.hold-out turns=one: Utrzymaj bazę przez {turns} turę.
+goal.hold-out turns=few: Utrzymaj bazę przez {turns} tury.
+goal.hold-out: Utrzymaj bazę przez {turns} tur.
+goal.turns-left left=0: Baza przetrwała.
+goal.turns-left: Do końca jeszcze {left}.
+wave.text: Zjawi się tu w następnej turze, chyba że coś tu stoi.
 
 # The plate at the start of a turn: „1 oddział i 2 pola. Zadał je oddział niebieskich rangi 2.”
 # The sides always come in this order: blue, green, yellow.
@@ -505,8 +515,8 @@ advice.ore: Ruda leżała w zapasie. Tam nic nie daje.
 advice.faster: Byli szybsi. Obejrzyj całą planetę i zacznij od pustej strony.
 
 # THE MAP
-map.galaxies: Galaktyki
-map.tap-galaxy: Twoje planety: {won} z {all}. Dotknij galaktyki.
+map.tap-system: Twoje planety: {won} z {all}. Dotknij układu słonecznego.
+map.swipe: Twoje planety: {won} z {all}. Przesuń do innych galaktyk.
 map.tap-planet: Twoje planety: {won} z {all}. Dotknij planety.
 map.closed: Zamknięte
 map.win-first: Najpierw zdobądź: {planets}.
@@ -516,6 +526,11 @@ map.win: Zdobądź {galaxy}
 map.win-of: Zdobądź {needs} z {all}
 map.you-have: Masz
 map.you-get: Nagroda
+cloud.home: Rodzinne strony
+cloud.lost: Zguby
+cloud.swapped: Zamiana domów
+cloud.far: Hen daleko
+cloud.sky: Bezkres
 
 # THE WEEKLY PLANET
 week.name: Planeta tygodnia
@@ -526,11 +541,11 @@ week.ready: Dzisiejsza próba czeka
 week.is-open: Próba wciąż trwa
 week.best: Twój rekord tego tygodnia: {score}
 week.last: Twój rekord zeszłego tygodnia: {score}
-week.new: Ta sama planeta dla wszystkich
+week.new: Wędrowiec, ten sam dla wszystkich
 week.a-day: Jedna próba dziennie. Liczy się najlepszy wynik.
-week.ends days=one: Koniec za {days} dzień.
-week.ends days=few: Koniec za {days} dni.
-week.ends: Koniec za {days} dni.
+week.ends days=one: Zniknie za {days} dzień.
+week.ends days=few: Zniknie za {days} dni.
+week.ends: Zniknie za {days} dni.
 week.next hours=one: Następna próba za {hours} godzinę.
 week.next hours=few: Następna próba za {hours} godziny.
 week.next: Następna próba za {hours} godzin.
@@ -559,6 +574,26 @@ key.store: Sklep
 store.units: Oddziały
 store.buildings: Budynki
 store.planet: Planeta
+store.colours: Kolory
+colours.ice: Lód
+colours.pearl: Perła
+colours.moss: Mech
+colours.lava: Lawa
+colours.sand: Piasek
+colours.moor: Bagno
+colours.deep: Szafir
+colours.ash: Popiół
+colours.ink: Atrament
+colours.violet: Fiołek
+colours.rust: Rdza
+colours.brass: Mosiądz
+colours.copper: Miedź
+colours.rose: Róża
+colours.bone: Kość
+colours.mint: Mięta
+colours.ember: Żar
+colours.garnet: Bordo
+store.unfit: Nie pasuje do tego podłoża
 store.buy: Kup
 store.use: Użyj
 store.in-use: W użyciu
@@ -589,6 +624,7 @@ guide-name.skills: Zdolności
 guide-name.bases: Bazy
 guide-name.towers: Wieże
 guide-name.win: Wygrana
+guide-name.hold-out: Przetrwanie
 guide.land: Oddział zajmuje jedno pole na turę, obok twojej ziemi. Po drodze przechodzi do 4 twoich pól.
 guide.ore: Baza daje 1 rudę na turę, świder 2. Im więcej czegoś masz, tym więcej kosztuje następne.
 guide.units: Oddział rangi 1, jedna kreska, bierze pustą ziemię, też cudzą. Rangi 2, dwie kreski, bierze oddziały rangi 1, świdry i bazy. Rangi 3 bierze też wieże i każdy oddział.
@@ -597,6 +633,7 @@ guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze odblokowujesz j�
 guide.bases: Oddział rangi 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
 guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
+guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
 
 # THE LOGBOOK
 logbook.title: Dziennik
@@ -638,6 +675,8 @@ who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
+who.level: Poziomica
+who.needle: Igła
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
@@ -675,6 +714,7 @@ said.goal-ore: Cel: {wanted} rudy więcej w jednej turze
 said.goal-ore wanted=1: Cel: {wanted} ruda więcej w jednej turze
 said.goal-energy: Cel: {wanted} energii więcej w jednej turze
 said.goal-energy wanted=1: Cel: {wanted} energia więcej w jednej turze
+said.goal-hold-out: Cel: utrzymać bazę, tury do końca: {left} z {turns}
 said.can-win: Możesz wygrać
 said.has-it: {side} ją znają
 said.costs: {ore} rudy

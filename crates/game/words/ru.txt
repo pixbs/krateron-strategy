@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The solar systems are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -66,7 +66,7 @@ key.logbook: Журнал
 key.title: Krateron
 key.play: Играть
 key.free: Свободная игра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
@@ -242,6 +242,9 @@ guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
 guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
+fog.name: Туман
+fog.text: Твоих здесь ещё не было. Отряд не войдёт, пока туман не рассеется.
+fog.before: Это последнее, что было видно. Отряд не войдёт, пока снова не станет видно.
 guarded.nobody: Никто
 missed.name: Не сюда
 missed.text: Ничего не куплено.
@@ -285,6 +288,7 @@ stuck.open: Отведи отряд назад, и игра продолжитс
 rival.lost-base: {side} потеряли базу
 rival.lost-base-text ore=0: Они ставят новую базу.
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.lost-base-fog: Если у них есть новая, то она в тумане.
 rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
@@ -320,6 +324,12 @@ goal.take-all-others: Возьми все чужие клетки.
 goal.left: Осталось {tiles} клеток.
 goal.left tiles=one: Осталась {tiles} клетка.
 goal.left tiles=few: Осталось {tiles} клетки.
+goal.hold-out turns=one: Удержи базу {turns} ход.
+goal.hold-out turns=few: Удержи базу {turns} хода.
+goal.hold-out: Удержи базу {turns} ходов.
+goal.turns-left left=0: База выстояла.
+goal.turns-left: Осталось ходов: {left}.
+wave.text: Придёт сюда на следующем ходу, если здесь будет пусто.
 
 # The plate at the start of a turn: «1 отряд и 2 клетки. Напал отряд синих ранга 2.»
 # The sides always come in this order: blue, green, yellow.
@@ -528,8 +538,8 @@ advice.ore: Ты копишь руду. В запасе от неё нет то�
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
+map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
+map.swipe: Твои планеты: {won} из {all}. Листай к другим галактикам.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
@@ -539,6 +549,11 @@ map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
+cloud.home: Родные края
+cloud.lost: Пропажи
+cloud.swapped: Обмен домами
+cloud.far: На отшибе
+cloud.sky: Открытое небо
 
 # THE WEEKLY PLANET
 week.name: Планета недели
@@ -549,11 +564,11 @@ week.ready: Есть новая попытка
 week.is-open: Попытка ещё идёт
 week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
-week.new: Одна планета для всех
+week.new: Блуждающая планета, одна на всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Конец через {days} день.
-week.ends days=few: Конец через {days} дня.
-week.ends: Конец через {days} дней.
+week.ends days=one: Исчезнет через {days} день.
+week.ends days=few: Исчезнет через {days} дня.
+week.ends: Исчезнет через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.
@@ -582,6 +597,26 @@ key.store: Магазин
 store.units: Отряды
 store.buildings: Здания
 store.planet: Планета
+store.colours: Цвета
+colours.ice: Лёд
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Песок
+colours.moor: Болото
+colours.deep: Сапфир
+colours.ash: Пепел
+colours.ink: Чернила
+colours.violet: Фиалка
+colours.rust: Ржавчина
+colours.brass: Латунь
+colours.copper: Медь
+colours.rose: Роза
+colours.bone: Кость
+colours.mint: Мята
+colours.ember: Уголёк
+colours.garnet: Гранатовый
+store.unfit: Не для этого грунта
 store.buy: Купить
 store.use: Выбрать
 store.in-use: Выбрано
@@ -612,6 +647,7 @@ guide-name.skills: Навыки
 guide-name.bases: Базы
 guide-name.towers: Башни
 guide-name.win: Победа
+guide-name.hold-out: Выстоять
 guide.land: Отряд берёт одну клетку за ход, рядом с твоей землёй. По дороге он проходит до 4 своих клеток.
 guide.ore: База даёт 1 руду за ход, бур — 2. Чем больше у тебя чего-то, тем дороже следующее.
 guide.units: Отряд ранга 1, одна полоска, берёт пустую землю, чужую тоже. Ранга 2, две полоски, берёт отряды ранга 1, буры и базы. Ранга 3 берёт и башни, и любой отряд.
@@ -620,6 +656,7 @@ guide.skills: Пройденная планета даёт навык навсе
 guide.bases: Отряд ранга 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
 guide.towers: Башня охраняет себя и твои клетки рядом: отряды рангов 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
 guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Соперник побеждает так же. Если дальше никому не пройти, ты проиграешь.
+guide.hold-out: Иногда надо выстоять: удержи базу до конца последнего хода. Шкала вокруг планеты покажет, сколько прошло. На метку следующим ходом придёт отряд соперника, если там пусто.
 
 # THE LOGBOOK
 logbook.title: Журнал
@@ -661,6 +698,8 @@ who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
+who.level: Ватерпас
+who.needle: Игла
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
@@ -698,6 +737,7 @@ said.goal-ore wanted=1: Цель: ещё {wanted} руда за один ход
 said.goal-ore: Цель: ещё {wanted} руды за один ход
 said.goal-energy wanted=1: Цель: ещё {wanted} энергия за один ход
 said.goal-energy: Цель: ещё {wanted} энергии за один ход
+said.goal-hold-out: Цель: удержать базу, осталось ходов {left} из {turns}
 said.can-win: Можно победить
 said.has-it: {side} его изучили
 said.costs ore=1: {ore} руда

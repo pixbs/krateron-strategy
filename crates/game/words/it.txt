@@ -8,7 +8,7 @@
 #   Lady       Signora                Commander  Comandante
 #   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -82,7 +82,7 @@ key.logbook: Diario
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
-key.galaxies: Galassie
+key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
 key.find: Cerca
@@ -260,6 +260,9 @@ guarded.tower: Accanto c'è una torre.
 guarded.high-tower: Accanto c'è un torrione.
 guarded.needs: Serve il grado {rank}.
 guarded.never: Finché ha energia, non entra nessuno.
+fog.name: Nebbia
+fog.text: Nessuno è mai stato qui. Nessuna unità entra finché non si dirada.
+fog.before: Era così l'ultima volta. Nessuno entra finché non rivedi la casella.
 guarded.nobody: Nessuno
 missed.name: Lì no
 missed.text: Non hai comprato nulla.
@@ -291,6 +294,7 @@ stuck.open: Ritira un'unità e si continua.
 rival.lost-base: I {side} hanno perso una base
 rival.lost-base-text ore=0: Ne fondano un'altra.
 rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
+rival.lost-base-fog: Se ne hanno una nuova, è nella nebbia.
 rival.cut: I {side} sono divisi in due
 rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
 rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
@@ -310,6 +314,11 @@ goal.take-all: Prendi tutte le caselle dei {side}.
 goal.take-all-others: Prendi tutte le caselle degli altri.
 goal.left: Ne restano {tiles}.
 goal.left tiles=1: Ne resta {tiles}.
+goal.hold-out: Tieni in piedi una base per {turns} turni.
+goal.turns-left left=0: Hai resistito.
+goal.turns-left left=one: Ne resta {left}.
+goal.turns-left: Ne restano {left}.
+wave.text: Arriva qui al prossimo turno. Se c'è già qualcosa sulla casella, non arriva.
 
 lost.name: Le tue perdite
 lost.all: {list}.
@@ -459,8 +468,8 @@ advice.units: Avevano più unità. Ognuna prende una casella a turno.
 advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
 
-map.galaxies: Galassie
-map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
+map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
+map.swipe: Pianeti tuoi: {won} su {all}. Scorri verso altre galassie.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
@@ -470,6 +479,11 @@ map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
 map.you-have: Hai
 map.you-get: Premio
+cloud.home: Casa
+cloud.lost: Oggetti smarriti
+cloud.swapped: Case scambiate
+cloud.far: Lontano lontano
+cloud.sky: Cielo aperto
 
 # THE WEEKLY PLANET
 week.name: Pianeta settimanale
@@ -479,10 +493,10 @@ week.ready: Il tentativo di oggi è pronto
 week.is-open: Tentativo in corso
 week.best: Il tuo record di questa settimana: {score}
 week.last: Il tuo record della settimana scorsa: {score}
-week.new: Lo stesso pianeta per tutti
+week.new: Un pianeta errante, lo stesso per tutti
 week.a-day: Un tentativo al giorno. Conta il punteggio migliore.
-week.ends days=one: Finisce tra {days} giorno.
-week.ends: Finisce tra {days} giorni.
+week.ends days=one: Tra {days} giorno se ne va.
+week.ends: Tra {days} giorni se ne va.
 week.next hours=one: Prossimo tentativo tra {hours} ora.
 week.next: Prossimo tentativo tra {hours} ore.
 week.open ago=0: Il tentativo di oggi è ancora aperto.
@@ -508,6 +522,26 @@ key.store: Negozio
 store.units: Unità
 store.buildings: Edifici
 store.planet: Pianeta
+store.colours: Colori
+colours.ice: Ghiaccio
+colours.pearl: Madreperla
+colours.moss: Muschio
+colours.lava: Lava
+colours.sand: Sabbia
+colours.moor: Torbiera
+colours.deep: Blu profondo
+colours.ash: Cenere
+colours.ink: Inchiostro
+colours.violet: Viola
+colours.rust: Ruggine
+colours.brass: Ottone
+colours.copper: Rame
+colours.rose: Rosa
+colours.bone: Osso
+colours.mint: Menta
+colours.ember: Brace
+colours.garnet: Granata
+store.unfit: Non si abbina a questo suolo
 store.buy: Compra
 store.use: Usa
 store.in-use: In uso
@@ -534,6 +568,7 @@ guide-name.skills: Abilità
 guide-name.bases: Basi
 guide-name.towers: Torri
 guide-name.win: Vincere e perdere
+guide-name.hold-out: Resistere
 guide.land: Un'unità prende una casella a turno, accanto alla tua terra. Prima può fare fino a 4 passi sulle tue caselle.
 guide.ore: La base dà 1 di minerale a turno, una trivella 2. Più ne hai di un tipo, più costa la prossima.
 guide.units: Il grado 1, una linea, prende terra vuota, anche dei rivali. Il grado 2, due linee, prende grado 1, trivelle e basi. Il grado 3 prende anche torri e ogni unità.
@@ -542,6 +577,7 @@ guide.skills: Un pianeta vinto dà un'abilità per sempre. In partita la impari 
 guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagliata fuori ne fonda una dove non c'è un'unità. Se non può, è tutto perso, unità comprese.
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
 guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, perdi.
+guide.hold-out: A volte basta tenere in piedi una base fino all'ultimo turno. La barra attorno al pianeta conta i turni. Se una casella segnata è vuota, al prossimo turno arriva un'unità rivale.
 
 logbook.title: Diario
 logbook.nobody: Non vi conoscete ancora.
@@ -581,6 +617,8 @@ who.pilot: Pilota
 who.kettle: Bollitore
 who.lamp: Lanterna
 who.bellows: Mantice
+who.level: Livella
+who.needle: Puntina
 
 said.unit: unità, grado {rank}
 said.free: libera
@@ -617,6 +655,8 @@ said.goal-land: Obiettivo: {own} di terra su {wanted}, tenuta per {held} turni s
 said.goal-land turns=1: Obiettivo: {own} di terra su {wanted}
 said.goal-ore: Obiettivo: {wanted} di minerale in più in un turno
 said.goal-energy: Obiettivo: {wanted} di energia in più in un turno
+said.goal-hold-out left=one: Obiettivo: tieni in piedi una base per {turns} turni, ne resta {left}
+said.goal-hold-out: Obiettivo: tieni in piedi una base per {turns} turni, ne restano {left}
 said.can-win: Puoi vincere
 said.has-it: i {side} l'hanno
 said.costs: {ore} di minerale

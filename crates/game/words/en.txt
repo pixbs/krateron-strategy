@@ -63,8 +63,9 @@ key.title: Krateron
 key.play: Play
 # To free play. Room: 66 pixels, 2 rows.
 key.free: Free play
-# To all galaxies, beside the long name of a planet. Room: 60 pixels, 2 rows.
-key.galaxies: Galaxies
+# From one sun out to its galaxy, beside the long name of a planet. A galaxy has six solar systems, each of them three to
+# five planets around a sun. Room: 60 pixels, 2 rows.
+key.galaxy: Galaxy
 # In the guide. Room: 72 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
@@ -142,7 +143,7 @@ service.other-text: This progress is not theirs.
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
-# planets. On a plate of the map, under the name Galaxies. Room: 172 pixels, 4 rows.
+# planets. On a plate of the map, under the name of a galaxy. Room: 172 pixels, 4 rows.
 progress.map: Your progress from another device is here. {won} of {all} planets are yours.
 # Ring says it in the first match on a new device. The key below leads to the map. 136 letters at most.
 progress.ring: Your progress from another device is here: {won} of {all} planets are yours.
@@ -324,6 +325,11 @@ guarded.high-tower: A high tower stands beside it.
 guarded.needs: Needs rank {rank}.
 guarded.never: Nobody gets in while it has energy.
 # On a small plate over a tile that no unit can enter.
+# A tile under the clouds of a planet in fog. No unit goes there before the clouds are gone.
+fog.name: Fog
+fog.text: You have not been here yet. No unit goes in before it clears.
+# Behind what is known of a tile that the player has seen before and does not see now: a base, a drill, free land.
+fog.before: As you last saw it. No unit goes there before you see it again.
 # Short for: nobody gets in.
 guarded.nobody: Nobody
 missed.name: Not there
@@ -361,6 +367,8 @@ stuck.open: Pull a unit back, and it goes on.
 rival.lost-base: {side} lost a base
 rival.lost-base-text ore=0: They found a new one.
 rival.lost-base-text: Good: some of their ore is yours. They found a new one.
+# A planet in fog: you took their base and do not see what came of it.
+rival.lost-base-fog: If they have a new one, it is in the fog.
 rival.cut: {side} is cut in two
 rival.cut-energy: 1 ore more for them. Good if their units starve there.
 rival.cut-ore: Bad for you: the new base gives them 1 ore more.
@@ -382,6 +390,14 @@ goal.take-all: Take every tile of {side}.
 goal.take-all-others: Take every tile of the others.
 goal.left: {tiles} are left.
 goal.left tiles=1: {tiles} is left.
+# A planet where one wins by holding out: a base of the player has to stand for so many turns.
+goal.hold-out: Keep a base for {turns} turns.
+# So many of them are still to come. It stands right behind `goal.hold-out`. 0: the player can win now.
+goal.turns-left left=0: You have held out.
+goal.turns-left: {left} to go.
+# Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
+# a building stands on the tile by then, it stays away.
+wave.text: Comes here next turn. Not if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -560,10 +576,12 @@ advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.
 
 # THE MAP. {won} of {all}: planets. On a plate, two rows of about 40 letters.
-map.galaxies: Galaxies
 # On a plate, small on a desktop. Room: 118 pixels, 3 rows.
-map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
+map.tap-system: {won} of {all} planets are yours. Tap a solar system.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
+# In place of the first one as long as nobody has swiped: a finger pulls the next galaxy onto the screen. Room: 118
+# pixels, 3 rows.
+map.swipe: {won} of {all} planets are yours. Swipe to other galaxies.
 # How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
@@ -577,8 +595,20 @@ map.win-of: Win {needs} of {all}
 map.you-have: You have
 map.you-get: You get
 
+# The galaxies, one after the other: on the plate, and on the key that leads from one to the next. Home: where one's own
+# people live, not the home screen. Lost things: everybody there has lost something and does not admit it. Swapped
+# houses: once a year all peoples change houses, and somebody has mixed up the keys. Far out: the farthest away, and a
+# little odd. Room: 100 pixels.
+cloud.home: Home
+cloud.lost: Lost things
+cloud.swapped: Swapped houses
+cloud.far: Far out
+# Behind the last of them: nobody has a map of it, there is always one more sun. Room: 92 pixels.
+cloud.sky: Open sky
+
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
-# counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
+# counts. It is a wanderer: a planet that belongs to no sun and passes by, until Sunday.
+# Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
 # Room: 118 pixels.
 week.name: Weekly planet
 # Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
@@ -591,12 +621,13 @@ week.is-open: A try is open
 # as long as no try has begun, else what the planet is. Room: 200 pixels, 2 rows.
 week.best: Your best score this week: {score}
 week.last: Your best score last week: {score}
-week.new: The same planet for everybody
+week.new: A wanderer, the same for everybody
 # Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that. The best score: of all tries of a
-# week it is the one that counts, on the leaderboards too.
+# week it is the one that counts, on the leaderboards too. `week.ends`: so long the wanderer is still near, then it
+# is gone.
 week.a-day: One try a day. The best score counts.
-week.ends days=one: Ends in {days} day.
-week.ends: Ends in {days} days.
+week.ends days=one: Gone in {days} day.
+week.ends: Gone in {days} days.
 week.next hours=one: Next try in {hours} hour.
 week.next: Next try in {hours} hours.
 # A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.
@@ -636,6 +667,32 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Dark red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
@@ -668,6 +725,7 @@ guide-name.skills: Skills
 guide-name.bases: Bases
 guide-name.towers: Towers
 guide-name.win: Win and lose
+guide-name.hold-out: Hold out
 guide.land: A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.
 guide.ore: Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.
 guide.units: Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit.
@@ -676,6 +734,7 @@ guide.skills: A planet you win gives a skill for good. In a match you pay ore to
 guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
 guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
 guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose.
+guide.hold-out: Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free.
 
 # THE LOGBOOK, from the pause of the map: a page for each figure that was met and for each people. Nothing in it has to be
 # done. Title in the big letters.
@@ -747,6 +806,10 @@ who.kettle: Kettle
 who.lamp: Lamp
 # The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
 who.bellows: Bellows
+# The tool of a builder: a bar with a bubble in a glass. Not a level of a game, not a pair of scales. He.
+who.level: Level
+# The needle of a gramophone, not one to sew with. He.
+who.needle: Needle
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
@@ -787,6 +850,7 @@ said.goal-land: Goal: {own} of {wanted} land, held {held} of {turns} turns
 said.goal-land turns=1: Goal: {own} of {wanted} land
 said.goal-ore: Goal: {wanted} ore more in one turn
 said.goal-energy: Goal: {wanted} energy more in one turn
+said.goal-hold-out: Goal: keep a base for {turns} turns, {left} to go
 said.can-win: You can win
 # A skill that a rival has learnt.
 said.has-it: {side} has it

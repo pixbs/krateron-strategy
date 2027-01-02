@@ -1,8 +1,9 @@
 # The map, in its order. What the player calls a galaxy is a cloud here, and what is a galaxy here he calls a solar
 # system. A new one of these is a file and one line here.
 #
-#   cloud lost after 4 of home        its name, and how many galaxies of an earlier cloud open it. No `after`: it is open
-#                                     from the start. Its galaxies stand below it, six at most
+#   cloud lost after home             its name, and the cloud before: it opens, and is not to be seen before, once the last
+#                                     galaxy of that one is won. No `after`: from the start. Its galaxies stand below it,
+#                                     six at most
 #   galaxy flint after obsidian       its file, and the galaxy that opens it once it is won
 #   galaxy flint after 2 of a b c     any two of these three. No `after`: it opens with its cloud
 #
@@ -53,7 +54,9 @@
 #                                       nothing           somebody only speaks
 #   say midway machine calm           what is said then: `midway` with the first `when` of the planet, `midway2` with the
 #                                     second, `midway3` with the third. The planet turns to the place first
-#   wave 4 blue rank1 12 14           when round 4 begins these units stand there, as with `when`. Nobody speaks of it
+#   wave 4 blue rank1 12 14           when round 4 begins these units stand there, as with `when`. Nobody speaks of it, but a
+#                                     mark shows it a round before. Who stands there first keeps it out
+#   goal hold 12                      a base of red still stands after 12 rounds. Its `par` is 13 by itself
 #   say again hood calm               in place of `start` on a planet that was won
 #   say hardstart hood worried        in place of `start` on the second visit, which is hard. No `hard` before it
 #   say visit hood calm               one line in place of the card of a planet that was won, by who lives there

@@ -11,6 +11,9 @@ const SPAN: f64 = 2.2;
 /// The line of the goal: half of how wide it is, and how far it reaches out of the middle of the bar to both sides.
 const LINE: [f64; 2] = [2.5, 9.0];
 
+/// A part that nobody knows: the sky is seen through it.
+pub const OPEN: u8 = u8::MAX;
+
 /// Land or income from the left to the right, 0 to 1.
 #[derive(Clone, Copy, Debug)]
 pub struct Bar<'a> {
@@ -22,6 +25,8 @@ pub struct Bar<'a> {
     pub goals: &'a [(f64, Option<u8>)],
     /// Sides are told apart by their cuts too.
     pub cut: bool,
+    /// It counts in so many steps, with a line between two of them. 0: it does not.
+    pub steps: u32,
     pub border: Tone,
 }
 
@@ -38,12 +43,20 @@ impl Bar<'_> {
         let tone = |u: f64, v: f64| {
             let at = (u.atan2(v) + SPAN / 2.0) / SPAN;
             let side = self.parts.iter().find(|(end, _)| at < *end).and_then(|(_, side)| *side);
+            if side == Some(OPEN) {
+                return None;
+            }
+            let step = at * f64::from(self.steps);
+            let (next, long) = (step.round(), SPAN * radius / f64::from(self.steps.max(1)));
+            if next > 0.0 && next < f64::from(self.steps) && (step - next).abs() * long <= 0.5 {
+                return Some(self.border);
+            }
             let cuts = side.filter(|_| self.cut).map_or(0.0, f64::from);
             // As many lines along the bar as a side has cuts, evenly across it.
             let (step, across) = ((THICK + 1.0) / (cuts + 1.0), u.hypot(v) - inner - 0.5);
             let line = (across / step).round();
             let is_cut = (1.0..=cuts).contains(&line) && (across - line * step).abs() <= 0.5;
-            if is_cut { self.border } else { side.map_or(Tone::Snow, Tone::side) }
+            Some(if is_cut { self.border } else { side.map_or(Tone::Snow, Tone::side) })
         };
         // Only the two pieces of each row between the circles are looked at.
         let low = (y - inner * (SPAN / 2.0).cos()).min(picture.height as f64 + 1.0);
@@ -75,7 +88,7 @@ impl Bar<'_> {
             let [left, top] = spot.map(|at| at as i32 - 11);
             for (column, row) in (0..23 * 23).map(|i| (left + i % 23, top + i / 23)) {
                 let [u, v] = [f64::from(column) + 0.5 - x, y - f64::from(row) - 0.5];
-                let tone = || side.map_or(Tone::Snow, Tone::side);
+                let tone = || Some(side.map_or(Tone::Snow, Tone::side));
                 set(picture, [column, row], [u, v], inside, &is_sky, tone, Tone::Night);
             }
         }
@@ -95,13 +108,15 @@ fn set(
     [u, v]: [f64; 2],
     inside: impl Fn(f64, f64) -> bool,
     is_sky: impl Fn(i32, i32) -> bool,
-    tone: impl Fn() -> Tone,
+    tone: impl Fn() -> Option<Tone>,
     border: Tone,
 ) {
     if inside(u, v) && is_sky(x, y) {
         let beside = [(1.0, 0.0), (-1.0, 0.0), (0.0, 1.0), (0.0, -1.0)];
         let within = beside.iter().all(|(a, b)| inside(u + a, v + b));
-        picture.set(x, y, if within { tone() } else { border });
+        if let Some(tone) = if within { tone() } else { Some(border) } {
+            picture.set(x, y, tone);
+        }
     }
 }
 
@@ -127,7 +142,7 @@ mod tests {
     fn drawn(circle: [f64; 3]) -> Picture {
         let mut picture = Picture::new(300, 300, SKY);
         let parts = [(0.4, Some(0)), (0.7, None), (1.0, Some(3))];
-        let bar = Bar { circle, parts: &parts, goals: &[], cut: false, border: Tone::Night };
+        let bar = Bar { circle, parts: &parts, goals: &[], cut: false, steps: 0, border: Tone::Night };
         bar.draw(&mut picture, |_, _| true);
         picture
     }
@@ -164,7 +179,8 @@ mod tests {
         });
         assert_eq!(tones, [0, 9, 3].map(|side| Some(if side == 9 { Tone::Snow } else { Tone::side(side) })));
         let mut hidden = Picture::new(300, 300, SKY);
-        let bar = Bar { circle, parts: &[], goals: &[(0.5, None)], cut: false, border: Tone::Night };
+        let bar =
+            Bar { circle, parts: &[], goals: &[(0.5, None)], cut: false, steps: 0, border: Tone::Night };
         bar.draw(&mut hidden, |_, _| false);
         assert!(hidden.tones.iter().all(|tone| *tone == SKY));
     }

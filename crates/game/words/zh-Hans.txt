@@ -7,7 +7,7 @@
 #   Hood 兜帽            the hood of a coat      Machine 机器
 #   Officer 办事员, at a counter too             Lady 夫人             Commander 指挥官
 #   Siren 警笛            the one that warns, not the one of the sea     Knight 骑士           Pilot 飞行员
-# Galaxies: the six rocks by their Chinese names.
+# Solar systems: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方铅矿
 #   Amber 琥珀            Flint 燧石                  Granite 花岗岩
 # Things: one word each, with the word that counts it.
@@ -18,7 +18,7 @@
 #   ore 矿石 块           energy 能量 点              store 仓库            skill 技能, learn 学习, learnt 学会
 #   tile 格               land 土地, 地, empty 空地. No second word for the land of a side
 #   turn 回合             side 红方 蓝方              rival 对手            leader 首领
-#   planet 星球 颗        galaxy 星系                 free play 自由模式
+#   planet 星球 颗        galaxy 银河, solar system 恒星系                 free play 自由模式
 #   people 族人           the people who left the machines 主人: owners, not 人, there are no humans
 #   troop 队伍: only Hood's      counter 窗口          stamp 章              form 表格
 #   the line of panels and of the waiting room (51) 线, 一米线
@@ -74,7 +74,7 @@ key.hard: 再次造访
 key.title: Krateron
 key.play: 开始
 key.free: 自由模式
-key.galaxies: 星系
+key.galaxy: 银河
 key.page-before: 上一页
 key.next-page: 下一页
 key.find: 查找
@@ -239,6 +239,9 @@ guarded.tower: 旁边有哨塔。
 guarded.high-tower: 旁边有高塔。
 guarded.needs: 要{rank}级小队才行。
 guarded.never: 它有能量时，谁也进不去。
+fog.name: 迷雾
+fog.text: 你还没到过这里。迷雾散去前，小队进不去。
+fog.before: 这是你上次看到的样子。再次看到这里之前，小队进不去。
 guarded.nobody: 进不去
 missed.name: 这里放不了
 missed.text: 什么也没买。
@@ -270,6 +273,7 @@ stuck.open: 让一支小队远离对手，就能继续。
 rival.lost-base: {side}丢了基地
 rival.lost-base-text ore=0: 他们有了一座新基地。
 rival.lost-base-text: 好事：一部分矿石归你了。他们有了一座新基地。
+rival.lost-base-fog: 就算他们有了新基地，也藏在迷雾里。
 rival.cut: {side}被切成两块
 rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是能量不足，对你就是好事。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
@@ -287,6 +291,10 @@ goal.you-make-energy: 现在{energy}点。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下对手的每一格土地。
 goal.left: 还剩{tiles}格。
+goal.hold-out: 守住基地{turns}回合就赢。
+goal.turns-left left=0: 守住了。
+goal.turns-left: 还剩{left}回合。
+wave.text: 下回合会来到这里。要是这里已经有小队或建筑，就来不了。
 
 # What rivals took since the last turn.
 lost.name: 你的损失
@@ -425,8 +433,8 @@ advice.ore: 矿石堆着没用，花出去才算数。
 advice.faster: 他们更快。先看看整颗星球，从没人的一边占起。
 
 # The map.
-map.galaxies: 星系
-map.tap-galaxy: 已赢下{won}/{all}颗。请选择星系。
+map.tap-system: 已赢下{won}/{all}颗。请选择恒星系。
+map.swipe: 已赢下{won}/{all}颗。滑动可前往其他银河。
 map.tap-planet: 已赢下{won}/{all}颗。请选择星球。
 map.closed: 未开放
 map.win-first: 先赢下{planets}。
@@ -436,6 +444,11 @@ map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
 map.you-have: 已获得
 map.you-get: 奖励
+cloud.home: 家乡
+cloud.lost: 弄丢的东西
+cloud.swapped: 换来换去的家
+cloud.far: 远得离谱
+cloud.sky: 无尽的星空
 
 # THE WEEKLY PLANET
 week.name: 每周星球
@@ -444,9 +457,9 @@ week.ready: 今天的机会还在
 week.is-open: 有一局没打完
 week.best: 你本周的最高分：{score}
 week.last: 你上周的最高分：{score}
-week.new: 大家同玩一颗星球
+week.new: 流浪星球，大家玩的是同一颗
 week.a-day: 每天一次机会。取最高得分。
-week.ends: {days}天后结束。
+week.ends: 再过{days}天，它就飘远了。
 week.next: {hours}小时后可再试一次。
 week.open ago=0: 今天的这局还没打完。
 week.open ago=1: 昨天的那局还没打完。
@@ -469,6 +482,26 @@ key.store: 商店
 store.units: 小队
 store.buildings: 建筑
 store.planet: 星球
+store.colours: 配色
+colours.ice: 冰
+colours.pearl: 珍珠
+colours.moss: 青苔
+colours.lava: 熔岩
+colours.sand: 黄沙
+colours.moor: 湿地
+colours.deep: 青金石
+colours.ash: 火山灰
+colours.ink: 水墨
+colours.violet: 紫水晶
+colours.rust: 铁锈
+colours.brass: 黄铜
+colours.copper: 红铜
+colours.rose: 玫瑰
+colours.bone: 骨头
+colours.mint: 薄荷
+colours.ember: 余烬
+colours.garnet: 石榴红
+store.unfit: 不适合~现在的地面
 store.buy: 购买
 store.use: 使用
 store.in-use: 使用中
@@ -495,6 +528,7 @@ guide-name.skills: 技能
 guide-name.bases: 基地
 guide-name.towers: 塔
 guide-name.win: 赢和输
+guide-name.hold-out: 坚守
 guide.land: 小队每回合能拿下一格，要挨着你的土地。途中最多能在自己的土地上走4格。
 guide.ore: 基地每回合产出1块矿石，钻机给2块。同样的东西，你有得越多，下一个就越贵。
 guide.units: 1级，一道杠：能拿下空着的土地，对手的也行。2级，两道杠：能拿下1级小队、钻机和基地。3级还能拿下哨塔和所有小队。
@@ -503,6 +537,7 @@ guide.skills: 赢下一颗星球，就解锁它的技能。每一局都要花矿
 guide.bases: 2级小队能拿下基地。丢了基地或被切断的土地，会在没有小队的格子上冒出一座。没地方建，这片土地和上面的小队就全没了。
 guide.towers: 哨塔守护它那一格，还有旁边属于你的格子，1级和2级小队进不来。高塔让所有小队都进不来，每回合要3点能量。能量没了，就什么都拦不住。
 guide.win: 占地占到目标线，多半要守3回合，就能获胜。打掉对手所有基地也行。之后可以接着玩。对手先做到，或者你一座基地都不剩，你就输了。谁也无法前进时，你就输了。
+guide.hold-out: 有的星球守得住就赢：最后一回合结束，还剩一座基地就行。守了几回合，看星球周围的进度条。有标记的格子，下回合对手小队会来。那里先有小队或建筑，就来不了。
 
 # The logbook.
 logbook.title: 日志
@@ -543,6 +578,8 @@ who.pilot: 飞行员
 who.kettle: 水壶
 who.lamp: 提灯
 who.bellows: 风箱
+who.level: 水平尺
+who.needle: 唱针
 
 # Screen reader.
 said.unit: {rank}级小队
@@ -577,6 +614,7 @@ said.goal-land: 目标：{wanted}格土地，现有{own}格。要守{turns}回�
 said.goal-land turns=1: 目标：{wanted}格土地，现有{own}格
 said.goal-ore: 目标：一回合多赚{wanted}块矿石
 said.goal-energy: 目标：一回合多赚{wanted}点能量
+said.goal-hold-out: 目标：守住基地{turns}回合，还剩{left}回合
 said.can-win: 你可以获胜了
 said.has-it: {side}已学会
 said.costs: {ore}块矿石

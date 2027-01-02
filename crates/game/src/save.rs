@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 
-use planet::Home;
 use planet::build::world::{Dress, Look, Race};
+use planet::{Colours, Home};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
@@ -243,6 +243,9 @@ impl Save {
                 save.choose(ware.skin);
             }
         }
+        let mixed =
+            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
+        save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         let is_known =
@@ -413,12 +416,6 @@ impl Save {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
     }
 
-    /// The four lights of a planet: won, in good time, no unit lost, won hard.
-    pub fn lights(&self, planet: &Level) -> [bool; 4] {
-        let id = &planet.id;
-        [self.has_won(planet), self.swift.contains(id), self.intact.contains(id), self.hard.contains_key(id)]
-    }
-
     /// The planet as the map shows it: as the best match left it, else as it begins.
     pub fn stands<'a>(&'a self, planet: &'a Level) -> &'a State {
         self.won.get(&planet.id).unwrap_or(&planet.first)
@@ -470,7 +467,19 @@ impl Save {
             Skin::Units(units) => self.look.units = units,
             Skin::Buildings(buildings) => self.look.buildings = buildings,
             Skin::Planet(home) => self.home = home,
+            Skin::Colours(colours) => self.home.colours = colours,
         }
+    }
+
+    /// Those of ice are there for nothing, those of a race come with its planet.
+    pub fn has_colours(&self, colours: Colours) -> bool {
+        let gives = |ware: &&Ware| match ware.skin {
+            Skin::Planet(home) => home.colours == colours,
+            Skin::Colours(one) => one == colours,
+            _ => false,
+        };
+        colours == Colours::default()
+            || WARES.iter().filter(gives).any(|ware| self.bought.contains_key(ware.name))
     }
 
     /// Whether it is the one that is chosen.
@@ -478,7 +487,8 @@ impl Save {
         match skin {
             Skin::Units(units) => self.look.units == units,
             Skin::Buildings(buildings) => self.look.buildings == buildings,
-            Skin::Planet(home) => self.home == home,
+            Skin::Planet(home) => self.home.ground == home.ground,
+            Skin::Colours(colours) => self.home.colours == colours,
         }
     }
 
@@ -775,8 +785,11 @@ impl fmt::Display for Save {
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;
         }
-        let chosen = WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| ware.name);
-        write_list(f, "chosen", chosen)?;
+        let is_colours = |ware: &&Ware| matches!(ware.skin, Skin::Colours(_));
+        let chosen = WARES.iter().filter(|ware| !is_colours(ware) && self.uses(ware.skin));
+        let mixed =
+            (self.home != self.home.ground.home()).then(|| format!("colours-{}", self.home.colours.name()));
+        write_list(f, "chosen", chosen.map(|ware| ware.name.to_owned()).chain(mixed))?;
         f.write_str(&self.progress())?;
         for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
             game.iter().try_for_each(|game| write_match(f, key, game))?;
@@ -846,7 +859,6 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use planet::Colours;
     use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18
@@ -989,8 +1001,16 @@ mod tests {
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
-            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+            assert!(read.uses(ware.skin), "{}", ware.name);
+            let is_later = matches!(ware.skin, Skin::Colours(_));
+            assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
+        let mix =
+            |more: &str| read(&format!("chosen saucer-planet colours-lava\nbought saucer-planet 4\n{more}"));
+        let mixed = mix("bought keep-planet 4\n");
+        assert_eq!(mixed.home, Home { colours: Colours::Lava, ..Home::MOSS });
+        assert_eq!(Save::read(&mixed.to_string(), &[]).home, mixed.home);
+        assert_eq!(mix("").home, Home::MOSS, "the colours of a planet that was not bought");
     }
 
     #[test]
@@ -1151,12 +1171,18 @@ mod tests {
             assert!(save.is_open(planet), "{} is open in its turn", planet.id);
             let win = win(&mut save, planet, false, 2);
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
-            gifts.extend(win.gives);
+            // The end of all comes with the last planet, whatever that one gives.
+            gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
-        assert_eq!((gifts.len(), save.coins()), (12, 25));
+        let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
+        assert_eq!(
+            (gifts.len(), save.coins()),
+            (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
+        );
         save.opened.sort_unstable();
-        let all = (32..=45).chain(47..=52);
-        assert!(save.opened.iter().copied().eq(all), "each opened once: {:?}", save.opened);
+        let mut all: Vec<u32> = planets()[1..].iter().map(|planet| planet.id).collect();
+        all.sort_unstable();
+        assert_eq!(save.opened, all, "each opened once");
         assert!(save.given().contains(&"end"), "every galaxy is won");
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {
@@ -1165,7 +1191,7 @@ mod tests {
             }
         }
         let read = Save::read(&save.to_string(), &[]);
-        assert_eq!(read.coins(), 46);
+        assert_eq!(read.coins(), planets().iter().map(|planet| planet.coins + 1).sum::<u32>());
         for planet in planets() {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
@@ -1210,13 +1236,16 @@ mod tests {
         let one = [&keep[..], &[38, 39, 50]].concat();
         assert!(!open(&one).contains(&40));
         let two = [&one[..], &[52, 42, 43, 45]].concat();
-        assert!(open(&two).ends_with(&[40, 44]) && !open(&two).contains(&36));
+        assert!([40, 44].iter().all(|id| open(&two).contains(id)) && !open(&two).contains(&36));
         assert_eq!(Save::read("best 31 9\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
     }
 
     #[test]
-    fn four_of_six_open_the_next_cloud_and_three_of_four_its_last() {
-        crate::unwritten::take_whole_map();
+    fn the_last_galaxy_opens_the_next_cloud_and_three_of_four_its_last() {
+        crate::unwritten::on_whole_map(opens_in_turn);
+    }
+
+    fn opens_in_turn() {
         let open = |won: &[&str]| {
             let won = galaxies().iter().filter(|galaxy| won.contains(&&*galaxy.id));
             let won: String = won.flat_map(|one| &one.planets).map(|id| format!("best {id} 90\n")).collect();
@@ -1226,12 +1255,13 @@ mod tests {
         };
         let home = ["tuff", "obsidian", "galena", "amber", "flint", "granite"];
         assert_eq!(open(&home[..3]), home[..5]);
-        assert_eq!(open(&home[..4]), [&home[..], &["jet"]].concat());
+        assert_eq!(open(&home[..5]), home);
         let lost = ["jet", "slate", "mica", "pyrite", "pumice", "onyx"];
-        let won = |more: usize| open(&[&home[..4], &lost[..more]].concat());
+        let won = |more: usize| open(&[&home[..], &lost[..more]].concat());
         assert_eq!(won(1), [&home[..], &lost[..5]].concat());
         assert_eq!(won(3), won(1));
-        assert_eq!(won(4), [&home[..], &lost[..], &["salt"]].concat());
+        assert_eq!(won(4), [&home[..], &lost[..]].concat());
+        assert_eq!(won(6), [&home[..], &lost[..], &["salt"]].concat());
     }
 
     /// The lines as 1.5 wrote them.
@@ -1255,12 +1285,7 @@ mod tests {
             assert_eq!(save.best, [(31, 100), (32, 88), (33, 97), (47, 75)].into());
             assert_eq!(save.hard, [(31, 91)].into());
             assert_eq!(open(save), [31, 32, 33, 47, 34, 48]);
-            let lights: Vec<_> = planets()[..5].iter().map(|planet| save.lights(planet)).collect();
-            let [yes, no] = [true, false];
-            assert_eq!(
-                lights,
-                [[yes; 4], [yes, no, yes, no], [yes, yes, no, no], [yes, no, no, no], [no; 4]]
-            );
+            assert_eq!((&save.swift, &save.intact), (&[31, 33].into(), &[31, 32].into()));
         };
         same(&save);
         same(&Save::read(&save.to_string(), &[]));

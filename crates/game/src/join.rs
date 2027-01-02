@@ -39,8 +39,12 @@ impl Save {
                     Skin::Units(_) => Skin::Units(Dress::default()),
                     Skin::Buildings(_) => Skin::Buildings(Race::default()),
                     Skin::Planet(_) => Skin::Planet(Home::default()),
+                    Skin::Colours(_) => Skin::Colours(self.home.ground.home().colours),
                 });
             }
+        }
+        if !self.has_colours(self.home.colours) {
+            self.home = self.home.ground.home();
         }
     }
 
@@ -547,9 +551,7 @@ mod tests {
         while names(&game).contains(&"Back".into()) {
             tap(&mut game, "Back");
         }
-        while names(&game).contains(&"Galaxies".into()) {
-            tap(&mut game, "Galaxies");
-        }
+        tap(&mut game, "Galaxy");
         game.join(&format!("{THERE}best 33 80\n"));
         settle(&mut game);
         assert!(game.said().contains(&format!("{NEWS}. {} are yours.", planets_are(3))), "{}", game.said());

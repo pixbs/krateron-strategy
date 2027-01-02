@@ -22,16 +22,16 @@ With three sides nobody gets half of the land before another one falls: the shar
 | 43 | She liked to see nothing here. Now she sees you. | They start larger than you. The spires in the middle stop nobody. | |
 | 45 | The best view of all. Take it, and she has to talk to you. | Who holds the middle holds all three. | `claim`, the lady: You are standing in the picture! |
 
-| Planet | Hard, the second time |
-|---|---|
-| 52 | Blue plays greedy, has Rank 2, and starts with 1 ore more |
-| 42 | Both start with Rank 2, but without ore. 55 % |
-| 43 | Both start with a unit of rank 2, Red without its own. 50 % |
-| 45 | A third rival in the middle, and Yellow and Green start with more. 60 % for 3 turns |
+| Planet | Why there is trouble again | Hard, the second time |
+|---|---|---|
+| 52 | Her letter got no answer, so she will be clearer | Blue plays greedy, has Rank 2, and starts with 1 ore more |
+| 42 | Yellow and Green cannot agree on which side of the new path the bench belongs | Both start with Rank 2, but without ore. 55 % |
+| 43 | Somebody says that she sits here in the evening and looks. To prove that she does not, you have to go | Both start with a unit of rank 2, Red without its own. 50 % |
+| 45 | She showed the view to a guest, Blue, who wants you moved as well | A third rival in the middle, and Yellow and Green start with more. 60 % for 3 turns |
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. `again`: before a planet that was won, in place of `before`. `hardstart`: before the second visit, in place of `before`. `visit`: on its card once it is won, two rows with " / " between them. Behind a name stands the mood.
 
 ### 15. The new neighbour, entrance
 | When | Who | Words |
@@ -44,6 +44,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Lady, surprised | It is still there. |
 | after | Hood, glad | It has even grown. |
 | after | Lady, angry | You will hear from us. In beautiful handwriting. |
+| again | Lady, surprised | Excuse me. It is that again. One had just stopped seeing it. |
+| hardstart | Lady, angry | We wrote to you. By hand. No answer came. Not a word. |
+| hardstart | Ring, calm | That is normal. The one you wrote to has never said a word. |
+| hardstart | Lady, calm | Then we will be clearer. We have learnt Rank 2 for it. |
+| visit | Lady | You are still there. We look / the other way. It is tiring. |
 
 ### 16. The garden, free
 | When | Who | Words |
@@ -55,6 +60,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, calm | I stayed on the path. |
 | after | Lady, angry | There is no path. |
 | after | Hood, glad | There is now. |
+| again | Lady, low | You are back in my garden. It is four o'clock. Of course it is. |
+| hardstart | Lady, low | Since your path, Yellow and Green cannot agree on which side of it the bench belongs. |
+| hardstart | Lady, worried | Both have learnt Rank 2 for the argument. It cost them all their ore. Please look away again. |
+| hardstart | Ring, thinking | They have Rank 2 and no ore. And we need more of the land this time. |
+| visit | Lady | There is a path in my garden. / We have made it straight. |
 
 ### 17. The terrace, free
 | When | Who | Words |
@@ -65,6 +75,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Lady, thinking | In the evening light, your columns are almost... |
 | after | Ring, surprised | Almost what? |
 | after | Lady, calm | Nothing. Go away. |
+| again | Lady, low | You again. For a short while one saw nothing from here. It was lovely. |
+| hardstart | Lady, angry | Somebody says that one sits here in the evening and looks your way. It is not true. |
+| hardstart | Lady, calm | To prove it, Yellow and Green each send a rank 2. You will be gone by the evening. |
+| hardstart | Ring, calm | They each start with a rank 2. We start without one. And we need half of the land this time. |
+| visit | Lady | The chairs face your way now. / That was the wind. |
 
 ### 18. The best view, final
 | When | Who | Words |
@@ -80,6 +95,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Lady, glad | Look. Your column is not in the view any more. It is the view. |
 | after | Hood, glad | And where do I stand? |
 | after | Lady, calm | Behind the column. |
+| again | Lady, calm | There you are. A little to the left, please. You had it right last time. |
+| hardstart | Lady, low | One showed the view to a guest. Blue. Blue finds that you stand too far to the left. |
+| hardstart | Lady, worried | Yellow and Green find otherwise. Now all three are moving you. It is most untidy. |
+| hardstart | Ring, calm | A third rival sits in the middle. We need more land this time, and have to hold it for 3 turns. |
+| visit | Lady | One shows you to visitors now. / Please do not move. |
 
 ### With bought buildings
 If the player's buildings were bought, there are no columns. Then these words take the place of the lady's, whatever race the buildings are of. Moods and all other lines stay. The match that is played decides, on the map the choice of now.

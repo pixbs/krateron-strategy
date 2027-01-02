@@ -20,6 +20,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
+| `veil` | The clouds of a planet in fog. They are found on a net of 2 or 4 pixels from noise that is made once, and lie over the ground but under all that is higher than 3 units |
 | `home` | What a planet is like: its ground with its sky, and its colours, chosen apart. `Home::of` finds both by the races of the rivals, `Home::told` by the words of a level |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
@@ -92,6 +93,7 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 - After 30 seconds without an input nothing moves by itself and no picture is drawn, until the next input: `Shared::quiet`.
 - A device that misses two steps of the screen for a picture, more than 34 ms, leaves out every second one while the planet turns: `Stage::step`.
 - A rival chooses one command between two pictures. That takes half a millisecond at most on an Apple M4, level 15 and 16.
+- **Fog** costs nothing over all: the clouds take 0.9 to 1.5, but what lies wholly under them, two tiles and more from their edge, is one flat lid without ground, water and shadows. n = 4, three tiles of four under clouds, 260 × 563, native on a runner of GitHub, x86: ice whole 4.2, without fog 4.9, near 5.1 and 5.9, lava near 5.2 and 7.4, moor near 8.7 and 8.7. The limit is the same view without fog plus 1 (as of 2027-01-02).
 - **Old against new while the machine is busy**: both versions of the crate in one program that draws each view with both, in turn, on a runner of GitHub, ARM and x86. What did not change then agrees within one percent, and the same program compares the pictures pixel by pixel. Times of one version alone say nothing there: each run gets another processor.
 - Tried in #880 without gain: the ends of a row in floating point (slower on ARM), asking each pixel of triangles up to eight wide instead of four, no search for the sky in the middle of the planet. Vector instructions in the browser build, `simd128`: 6 % less for a picture near, and Safari only from 16.4 on. Not done.
 - Tried in #142 without gain: sharing the points between faces (finding a corner is cheap, short rows of pixels are not), fewer tiles in the view of the sun. Leaving out all faces that look away changes pictures: the houses of the races have open walls. The pieces of fields are whole bodies, `Face::shut`: there it is done, and a picture changes by a few single pixels.

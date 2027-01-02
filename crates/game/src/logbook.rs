@@ -86,6 +86,11 @@ fn line(save: &Save, who: Figure) -> &'static str {
     now.map_or("", |(_, line)| line)
 }
 
+/// The peoples in the order of the store. Its last shelf has colours and belongs to nobody.
+fn peoples() -> Vec<Shelf> {
+    shelves(&WARES).into_iter().filter(|shelf| !shelf.galaxy.is_empty()).collect()
+}
+
 /// Whether the player was on a planet of its galaxy.
 fn has_seen(save: &Save, people: &Shelf) -> bool {
     let galaxy = galaxies().iter().find(|galaxy| galaxy.id == people.galaxy);
@@ -160,7 +165,7 @@ impl Plan {
 /// Every text that can stand on a plate here.
 fn all() -> Vec<&'static str> {
     let figures = figures().into_iter().flat_map(lines).map(|(_, line)| line);
-    let peoples = shelves(&WARES).into_iter().map(|shelf| sentence(shelf.race()));
+    let peoples = peoples().into_iter().map(|shelf| sentence(shelf.race()));
     figures.chain(peoples).chain([word!("logbook.nobody"), word!("logbook.nowhere")]).collect()
 }
 
@@ -180,7 +185,7 @@ pub(crate) struct Logbook {
 impl Logbook {
     fn pages() -> Vec<Page> {
         let figures = figures().into_iter().map(Page::Figure);
-        figures.chain((0..shelves(&WARES).len()).map(Page::People)).collect()
+        figures.chain((0..peoples().len()).map(Page::People)).collect()
     }
 
     /// A name, None for what one has not met, and words.
@@ -189,7 +194,7 @@ impl Logbook {
             Page::Figure(who) if has_met(save, who) => (Some(figure::name(who)), line(save, who)),
             Page::Figure(_) => (None, word!("logbook.nobody")),
             Page::People(race) => {
-                let shelf = &shelves(&WARES)[race];
+                let shelf = &peoples()[race];
                 match has_seen(save, shelf) {
                     true => (Some(shelf.name()), sentence(shelf.race())),
                     false => (None, word!("logbook.nowhere")),
@@ -252,7 +257,7 @@ impl Logbook {
             let ink = Paint { ink: Some(Tone::Shade), ..Paint::default() };
             return sign.draw(picture, x + (wide - sign.width) / 2, y + (high - sign.height) / 2, ink);
         }
-        let shelf = &shelves(&WARES)[race];
+        let shelf = &peoples()[race];
         let old = self.scenery.take_if(|(of, _)| *of == race);
         let new = || (race, Scenery::new(shelf.look(), shelf.home(), false));
         let (_, scenery) = self.scenery.insert(old.unwrap_or_else(new));
