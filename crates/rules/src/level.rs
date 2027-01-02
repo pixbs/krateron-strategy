@@ -84,6 +84,7 @@ pub enum Figure {
     Lamp,
     /// The smith.
     Bellows,
+    Level,
     Cage,
 }
 
@@ -102,6 +103,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("kettle", Figure::Kettle),
     ("lamp", Figure::Lamp),
     ("bellows", Figure::Bellows),
+    ("level", Figure::Level),
     ("cage", Figure::Cage),
 ];
 

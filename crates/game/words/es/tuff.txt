@@ -12,6 +12,11 @@ planet.31.rival.1.ring: Los azules también toman terreno. Llega a 9 de 14 casil
 planet.31.warn.1.ring: Ya casi tienen suficiente. Quítales terreno, ahora.
 planet.31.win.1.ring: Recuperamos el primer planeta. Desde ahora puedes aprender el Rango 2.
 planet.31.win.2.ring: Quedan dos. Y ahora saben que vamos.
+planet.31.again.1.ring: El primer planeta, otra vez. Ya sabes dónde tocar.
+planet.31.hardstart.1.ring: Bien, ya despertaste. Esta vez, los azules también.
+planet.31.hardstart.2.ring: Algunos de aquí volvieron a la luz azul. Dicen que el rojo no les favorece.
+planet.31.hardstart.3.ring: Empiezan con más terreno y una unidad más. Nosotros trajimos más mineral.
+planet.31.visit.1.ring: Las luces vuelven a ser rojas.|Una parpadea azul. Costumbre.
 
 planet.32: La puerta cerrada
 planet.32.card: Un taladro azul bloquea la puerta.|Bajo el hielo, paneles solares.
@@ -29,6 +34,10 @@ planet.32.hold.2.ring: Mantenlo {turns} turnos más y ganas.
 planet.32.founds.1.ring: Esa base no la construyó nadie. Un territorio sin base funda una por su cuenta. El tuyo también.
 planet.32.win.1.ring: Bajo este hielo dormían paneles solares. Alimentan a dos unidades. Llévalos contigo.
 planet.32.win.2.ring: Algunas unidades azules se pasaron a nuestro lado. Están hartas de todo esto.
+planet.32.again.1.ring: Otra vez la puerta. Está tan cerrada como la primera vez. Un rango 2 la sigue abriendo.
+planet.32.hardstart.1.ring: Las unidades que se pasaron a nuestro lado ya no están hartas. Volvieron con los azules y se llevaron nuestro taladro.
+planet.32.hardstart.2.ring: Así que la puerta está cerrada otra vez, y casi no tenemos mineral. Pero el Rango 2 ya lo tienes desde el principio.
+planet.32.visit.1.ring: Las unidades hartas duermen|donde dormían los paneles.
 
 planet.33: El otro líder
 planet.33.card: Aquí está el líder azul.|Cae su base, o cae la tuya.
@@ -40,3 +49,8 @@ planet.33.poor.1.ring: Te sobra energía y te falta mineral. Un taladro conviert
 planet.33.win.1.ring: El basalto vuelve a ser un solo pueblo. El taladro es tuyo.
 planet.33.win.2.ring: El líder azul pidió trabajo. Le dije: «Cuenta las agujas de roca».
 planet.33.win.3.ring: Un mensaje. De un tal Capucha. Dice que es urgente, y muy triste.
+planet.33.again.1.ring: El líder azul levantó la vista al oírte llegar y perdió la cuenta. Dice que es culpa tuya.
+planet.33.hardstart.1.ring: El líder azul dejó de contar las agujas. Dice que crecen a traición, cuando no mira.
+planet.33.hardstart.2.ring: Ahora quiere recuperar su antiguo trabajo. Ya sabe el Rango 2, y una de las unidades azules ya es un rango 2.
+planet.33.hardstart.3.ring: Esta vez tienes que mantener terreno suficiente durante 3 turnos.
+planet.33.visit.1.ring: El líder azul cuenta agujas.|Crecen más de la cuenta.

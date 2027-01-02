@@ -531,11 +531,11 @@ week.ready: Dzisiejsza próba czeka
 week.is-open: Próba wciąż trwa
 week.best: Twój rekord tego tygodnia: {score}
 week.last: Twój rekord zeszłego tygodnia: {score}
-week.new: Ta sama planeta dla wszystkich
+week.new: Wędrowiec, ten sam dla wszystkich
 week.a-day: Jedna próba dziennie. Liczy się najlepszy wynik.
-week.ends days=one: Koniec za {days} dzień.
-week.ends days=few: Koniec za {days} dni.
-week.ends: Koniec za {days} dni.
+week.ends days=one: Zniknie za {days} dzień.
+week.ends days=few: Zniknie za {days} dni.
+week.ends: Zniknie za {days} dni.
 week.next hours=one: Następna próba za {hours} godzinę.
 week.next hours=few: Następna próba za {hours} godziny.
 week.next: Następna próba za {hours} godzin.
@@ -639,6 +639,7 @@ who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
+who.level: Poziomica
 who.cage: Klatka
 
 # SCREEN READER

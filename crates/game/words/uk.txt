@@ -561,11 +561,11 @@ week.ready: Сьогоднішня спроба чекає
 week.is-open: Спроба ще триває
 week.best: Твій рекорд цього тижня: {score}
 week.last: Твій рекорд минулого тижня: {score}
-week.new: Одна планета для всіх
+week.new: Мандрівна планета, одна на всіх
 week.a-day: Одна спроба на день. Зараховується найкраща.
-week.ends days=one: Кінець через {days} день.
-week.ends days=few: Кінець через {days} дні.
-week.ends: Кінець через {days} днів.
+week.ends days=one: Зникне через {days} день.
+week.ends days=few: Зникне через {days} дні.
+week.ends: Зникне через {days} днів.
 week.next hours=one: Наступна спроба через {hours} годину.
 week.next hours=few: Наступна спроба через {hours} години.
 week.next: Наступна спроба через {hours} годин.
@@ -669,6 +669,7 @@ who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
 who.bellows: Міх
+who.level: Ватерпас
 who.cage: Клітка
 
 # SCREEN READER

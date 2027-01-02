@@ -13,6 +13,10 @@ planet.40.start.2.ring: Wieża strzeże swojego pola i sąsiednich. Szukaj luki.
 planet.40.claim.1.commander: Cudownie. Zapisać to.
 planet.40.win.1.commander: Pierwsza strona pełna. Czy można prosić jeszcze raz, tylko wolniej?
 planet.40.win.2.ring: Nie.
+planet.40.again.1.commander: Jeszcze raz? Cudownie. Tylko wolniej, proszę. Ten z notesem ma nową stronę.
+planet.40.hardstart.1.commander: Wrócili Państwo. Proszę tak samo jak wtedy. Ten z notesem trenował. Pisze teraz dwa razy szybciej.
+planet.40.hardstart.2.ring: Trenowali nie tylko pisanie. Komendant gra sprytniej i może odblokować rangę 2. Ale ruda poszła mu na notesy.
+planet.40.visit.1.commander: Co wieczór czytamy stronę|pierwszą. Uwielbiam tę lukę.
 
 planet.44: Tylne drzwi
 planet.44.card: Szerokie wejście ma mury.|Wąskiego nie pilnuje nikt.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: A tak wolno?
 planet.44.win.1.commander: Sto lat murów. I wszystkie z przodu.
 planet.44.win.2.ring: Teraz już pan wie, gdzie postawić następny.
 planet.44.win.3.commander: Pracy na kolejne sto lat. Dziękuję.
+planet.44.again.1.commander: Znowu tylne drzwi. Zapytałem w międzyczasie. Tak, wolno. Wielka szkoda.
+planet.44.hardstart.1.commander: Tylko nie znowu tylne drzwi. Nowy mur ma tu wysokość jednego kamienia. Trzeba jeszcze dziewięćdziesięciu dziewięciu lat.
+planet.44.hardstart.2.commander: Do tego czasu w drzwiach stoją nasi najlepsi. Mają rangę 2. Proszę się nie pchać.
+planet.44.hardstart.3.ring: Mur, który chodzi, i to z rangą 2. A rudy jest tu mniej, i dla nich, i dla nas.
+planet.44.visit.1.commander: Zaczęliśmy mur z tyłu.|Jeden kamień. Mamy czas.
 
 planet.41: Serce
 planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele i ziemia.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Jedno pytanie. Do tego, kto zdobył pana mury.
 planet.41.win.5.commander: Który mur podobał się najbardziej?
 planet.41.win.6.hood: Milczy. To normalne.
 planet.41.win.7.commander: Brak słów. Zapisać to.
+planet.41.again.1.commander: Znowu serce. Dobrze się spało? Mnie nie. Nie mogłem się Państwa doczekać.
+planet.41.hardstart.1.commander: Wrócili Państwo. Zostało osiemdziesiąt dziewięć stron pytań. A może wolą Państwo znowu na nas napaść?
+planet.41.hardstart.2.hood: Milczy. To znaczy: napaść.
+planet.41.hardstart.3.commander: Wspaniale. Mamy już rangę 2, więc zostawiłem trochę rudy pod Państwa drzwiami. Chcę, żeby było uczciwie.
+planet.41.visit.1.commander: Państwa odpowiedź wisi u nas|w ramce. Bardzo czysta strona.
