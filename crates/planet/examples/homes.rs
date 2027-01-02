@@ -65,7 +65,7 @@ fn weight() {
             let (mut sum, mut most, mut wide) = (0., 0_f64, 0.);
             let sky = kind.style().sky;
             for turn in 0..8 {
-                let view = View { lon: lon + 45. * f64::from(turn) + 90., lat: 0., zoom: 0. };
+                let view = View { lon: lon + 45. * f64::from(turn) + 90., ..View::default() };
                 let empty = {
                     let bare = tiles.iter().map(|_| Stand { kind: Kind::Sea, side: 0, unit: None }).collect();
                     planet::Globe::at_home(kind, N, bare, [Race::Basalt, race, race, race])
@@ -88,7 +88,7 @@ fn weight() {
                     }
                 }
             }
-            let above = globe.paint(View { lon, lat, zoom: 0. }, frame, 0., false, true);
+            let above = globe.paint(View { lon, lat, ..View::default() }, frame, 0., false, true);
             let mut parts = [0.; 3];
             for (y, x) in (180..240).flat_map(|y| (180..240).map(move |x| (y, x))) {
                 let place =
@@ -124,7 +124,7 @@ fn times(n: usize) {
         let mut paint = |zoom| {
             best(&mut || {
                 lon += 7.;
-                globe.paint(View { lon, lat: -10., zoom }, frame, 0., true, true);
+                globe.paint(View { lon, lat: -10., zoom, roll: 0. }, frame, 0., true, true);
             })
         };
         let (whole, near) = (paint(0.), paint(1.));
@@ -140,7 +140,7 @@ fn times(n: usize) {
         let mut time = 0.;
         let rest = best(&mut || {
             time += 1. / 12.;
-            globe.paint(View { lon: 4., lat: -10., zoom: 0. }, frame, time, true, false);
+            globe.paint(View { lon: 4., lat: -10., ..View::default() }, frame, time, true, false);
         });
         stages(n, home, race);
         println!(
@@ -195,7 +195,7 @@ fn main() {
         (w.parse().expect("a width"), h.parse().expect("a height"))
     });
     let zoom = number("zoom", if has("far") { 0. } else { 1. });
-    let view = View { lon: number("lon", 0.), lat: number("lat", if zoom > 0. { -30. } else { 0. }), zoom };
+    let view = View { lon: number("lon", 0.), lat: number("lat", if zoom > 0. { -30. } else { 0. }), zoom, roll: 0. };
     let named = Home::ALL.iter().any(|(name, _)| has(name));
     let chosen: Vec<(Home, Race)> = Home::ALL
         .iter()

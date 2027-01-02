@@ -33,17 +33,13 @@ fn spots(n: usize, control: &Control) -> [[f32; 2]; 5] {
         .map(|[x, y]| [left + x * unit, top + y * unit])
 }
 
-/// Gives the highest latitude in the middle on the way.
-fn drag(n: usize, control: &mut Control, a: [f32; 2], b: [f32; 2], steps: usize, seconds: f64) -> f64 {
-    let mut highest = 0_f64;
+fn drag(control: &mut Control, a: [f32; 2], b: [f32; 2], steps: usize, seconds: f64) {
     control.press(1, a[0], a[1], true);
     for i in 1..=steps {
         let t = i as f32 / steps as f32;
         control.shift(1, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
         control.step(seconds / steps as f64);
-        highest = highest.max((control.view().lat + camera(n, control).rises).abs());
     }
-    highest
 }
 
 /// Until nothing moves; the seconds it took.
@@ -59,40 +55,53 @@ fn settle(control: &mut Control, rate: f64) -> f64 {
 
 #[test]
 fn the_ground_stays_under_the_finger() {
-    let mut near_poles = 0;
     for n in 2..=6 {
         for zoom in [0., 0.25, 0.5, 0.75, 1.] {
-            for lat in [-75., -50., 0., 50., 75.] {
-                let start = || open(n, View { lon: 170., lat, zoom });
+            for (lat, roll) in [(-90., 0.), (-75., 30.), (-50., 180.), (0., 0.), (50., -90.), (75., 0.), (90., 0.)]
+            {
+                let start = || open(n, View { lon: 170., lat, zoom, roll });
                 let spots = spots(n, &start());
                 for (a, b) in spots.iter().flat_map(|a| spots.iter().map(move |b| (*a, *b))) {
                     let mut control = start();
                     let held = under(n, &control, a).unwrap();
-                    let highest = drag(n, &mut control, a, b, 30, 0.5);
-                    let there = under(n, &control, b).unwrap();
-                    // the view stops before the poles and never rolls, so no view has the ground around a pole far aside,
-                    // and the tiles beside it would whirl
-                    let (aside, ring) = (there.dot(camera(n, &control).right).abs(), held.x.hypot(held.z));
-                    if highest > 83.9 || aside > ring || ring < 18. {
-                        continue;
-                    }
-                    near_poles += usize::from(lat.abs() == 75.);
-                    let off = (there - held).length();
+                    drag(&mut control, a, b, 30, 0.5);
+                    let off = (under(n, &control, b).unwrap() - held).length();
                     assert!(
-                        off < 4.,
+                        off < 2.,
                         "size {n}, zoom {zoom}, latitude {lat}, {a:?} to {b:?}: {off} units off"
                     );
                 }
             }
         }
     }
-    assert!(near_poles > 500, "{near_poles} drags near the poles");
+}
+
+/// In pixels of the picture, with every step of the way.
+#[test]
+fn a_drag_goes_over_each_pole_and_the_ground_stays_under_the_finger() {
+    for (zoom, way) in [0., 0.5, 1.].into_iter().flat_map(|zoom| [(zoom, 1.), (zoom, -1.)]) {
+        let mut control = open(6, View::default());
+        control.jump(control.upright(Vec3::new(0., 0.77 * way, 0.64), zoom));
+        let (mut is_over, scale) = (false, camera(6, &control).scale);
+        control.press(1, MIDDLE[0], MIDDLE[1] - 60. * way, true);
+        let held = under(6, &control, [MIDDLE[0], MIDDLE[1] - 60. * way]).unwrap();
+        for i in 1..=120 {
+            let to = [MIDDLE[0] + i as f32 * 0.2, MIDDLE[1] + (i as f32 - 60.) * way];
+            control.shift(1, to[0], to[1]);
+            control.step(1. / 60.);
+            // The camera itself goes by whole pixels.
+            let off = (under(6, &control, to).unwrap() - held).length() * scale;
+            assert!(off < 1.5, "zoom {zoom}, {way}, step {i}: {off} pixels off");
+            is_over |= camera(6, &control).up.y < 0.;
+        }
+        assert!(is_over, "zoom {zoom}, {way}: {:?}", control.view());
+    }
 }
 
 #[test]
 fn the_ground_between_two_fingers_and_under_the_wheel_stays() {
     for n in 2..=6 {
-        let start = || open(n, View { lon: 20., lat: 10., zoom: 0.3 });
+        let start = || open(n, View { lon: 20., lat: 10., zoom: 0.3, roll: 0. });
         let at = spots(n, &start())[4];
         let held = under(n, &start(), at).unwrap();
         let mut pinch = start();
@@ -146,7 +155,7 @@ fn a_tap_hits_the_tile_under_the_finger_at_every_zoom() {
     let world = load::world(include_bytes!("scenes/4.mesh"));
     let [a, b, c] = &world.layers;
     for part in [0., 0.25, 0.5, 0.75, 1.] {
-        let mut control = open(4, View { lon: 30., lat: 20., zoom: 0. });
+        let mut control = open(4, View { lon: 30., lat: 20., ..View::default() });
         control.still = true;
         control.wheel(195., 372., (6. * control.most() * part) as f32);
         let camera = camera(4, &control);
@@ -177,7 +186,7 @@ fn a_tap_hits_the_tile_under_the_finger_at_every_zoom() {
 fn a_swing_is_the_same_at_60_and_120_pictures() {
     let swing = |rate: f64| {
         let mut control = open(4, View::default());
-        drag(4, &mut control, [150., 372.], [240., 372.], (0.2 * rate) as usize, 0.2);
+        drag(&mut control, [150., 372.], [240., 372.], (0.2 * rate) as usize, 0.2);
         let left = control.view();
         control.release(1);
         let seconds = settle(&mut control, rate);
@@ -199,9 +208,9 @@ fn a_flight_shows_both_bases() {
                 let (s, c) = (f32::to_radians(45. * turn as f32)).sin_cos();
                 let (far, near) = (f32::to_radians(100.)).sin_cos();
                 let bases = [Vec3::new(0., 0., -1.), Vec3::new(far * s, far * c, -near)];
-                let mut control = open(n, View { lon: 10., lat: 5., zoom });
+                let mut control = open(n, View { lon: 10., lat: 5., zoom, roll: 0. });
                 control.fly_to(&bases);
-                let mut jump = open(n, View { lon: 10., lat: 5., zoom });
+                let mut jump = open(n, View { lon: 10., lat: 5., zoom, roll: 0. });
                 jump.still = true;
                 jump.fly_to(&bases);
                 let seconds = settle(&mut control, 60.);
@@ -224,8 +233,8 @@ fn a_flight_to_a_place_brings_it_to_the_middle() {
     for (n, zoom) in [(2, 0.), (4, 0.), (6, 0.45), (6, 1.)] {
         for tile in sphere(n).iter().filter(|t| t.ground.up[1].abs() < 0.7) {
             let up = Vec3::new(tile.ground.up[0] as f32, tile.ground.up[1] as f32, tile.ground.up[2] as f32);
-            let mut control = open(n, View { lon: 20., lat: 10., zoom: 0. });
-            control.fly(control.facing(up, zoom));
+            let mut control = open(n, View { lon: 20., lat: 10., ..View::default() });
+            control.fly(control.facing(control.view(), up, zoom));
             settle(&mut control, 60.);
             let middle = under(n, &control, MIDDLE).expect("the planet lies in the middle");
             let apart = (middle - up * radius(n) as f32).length();

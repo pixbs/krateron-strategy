@@ -18,6 +18,7 @@ mod shadow;
 mod sight;
 mod solid;
 mod steps;
+mod turn;
 
 pub use build::Globe;
 pub use camera::{Camera, Detail, Frame, Near, View};
@@ -26,3 +27,4 @@ pub use home::{Home, Style};
 pub use maths::Vec3;
 pub use painter::{Fresh, Painter};
 pub use scene::*;
+pub use turn::part;
