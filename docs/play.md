@@ -162,7 +162,7 @@ Each solar system has a page, `docs/systems/flint.md`, with all that belongs to 
 - All land is in reach on foot, but for towers that stand apart as a wall: The joust. Every base lies within 50° of the middle, so that the first picture shows them all.
 - **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
-- 46 is not on the map. It waits for a later solar system in `krateron.txt`. Who has won it keeps its coins.
+- 46, Krateron, is the last planet of the game. Who won it on the map of eight systems has won it.
 
 ## Who speaks
 
@@ -323,7 +323,7 @@ The same on every device. The game finds out what was achieved and tells its she
 | `week1` | This week | Win the weekly planet | 10 | | match |
 | `week5` | Regular | Win the weekly planet in 5 different weeks | 30 | 5 | match |
 
-- **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
+- **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 counts as any other. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
 - `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play too. The weekly planet has neither.

@@ -583,16 +583,6 @@ impl Save {
         given
     }
 
-    /// The coins of a planet that is not on the map now.
-    pub fn coins_kept(&self) -> u32 {
-        let (id, coins) = AWAY;
-        let [best, hard] = [&self.best, &self.hard].map(|list| list.contains_key(&id));
-        if find(planets(), id).is_some() {
-            return 0;
-        }
-        u32::from(best || hard) * coins + u32::from(hard)
-    }
-
     /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
     /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
@@ -680,9 +670,6 @@ fn favour(value: &str) -> Option<(String, Stand)> {
     let (id, stand) = value.split_once(' ')?;
     Some((id.into(), stand.parse().ok()?))
 }
-
-/// The planet that waits for a later galaxy, and its coins.
-const AWAY: (u32, u32) = (46, 2);
 
 /// The map before the line `map`: how many planets had to be won for a system, its planets in the order they
 /// opened, and what each gave.
@@ -1365,7 +1352,11 @@ mod tests {
             // The end of all comes with the last planet, whatever that one gives.
             gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
-        let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
+        let all = planets()
+            .iter()
+            .filter_map(|planet| planet.gives.as_deref())
+            .filter(|gift| *gift != "end")
+            .count();
         assert_eq!(
             (gifts.len(), save.coins()),
             (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
@@ -1513,7 +1504,7 @@ mod tests {
         assert_eq!(skills, all);
         assert!(save.given().contains(&"free") && save.given().contains(&"size6"));
         assert_eq!(save.coins(), 10);
-        // The planet that is not on the map any more.
+        // The last planet of all was on that map too.
         let save = twice(&format!("{}hard 46 70\n", old(&[46])));
         assert_eq!((save.coins(), save.given()), (3, vec!["end"]));
     }

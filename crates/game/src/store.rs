@@ -127,11 +127,7 @@ impl Thing {
 
 impl Shelf {
     pub fn name(&self) -> &'static str {
-        match () {
-            () if self.is_colours() => word!("store.colours"),
-            () if self.race() == Race::Every => word!("gift.end"),
-            () => galaxy(self.galaxy),
-        }
+        if self.is_colours() { word!("store.colours") } else { galaxy(self.galaxy) }
     }
 
     fn is_colours(&self) -> bool {

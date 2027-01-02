@@ -151,7 +151,6 @@ impl Save {
         planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
             + hard as u32
             + self.systems_of_sky()
-            + self.coins_kept()
             + self.favour_coins()
     }
 
@@ -162,7 +161,7 @@ impl Save {
 
     /// As many as there can be: one more for each hard win, and one for each favour.
     pub fn all_coins(&self) -> u32 {
-        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept() + favours::coins()
+        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + favours::coins()
     }
 }
 

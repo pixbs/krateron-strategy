@@ -1531,7 +1531,13 @@ impl Map {
             sky::of_cloud(&cloud.id).filter(|_| !is_own).map(|_| cloud.galaxies.start)
         };
         let first = || within(space.opened(&camera, self.time).or_else(far)?).next();
-        if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
+        // From one planet to the next the nearer one counts. Between a sun and a planet the way may lead close by
+        // another one: there it is the one in hand.
+        let goes_on = self.flight.as_ref().is_some_and(|flight| {
+            matches!(flight.to, At::Planet(_)) && space.approached(&flight.from, self.time).is_some()
+        });
+        let near = space.approached(&camera, self.time).map(|near| if goes_on { near } else { self.hand });
+        if let Some(planet) = near.or_else(first) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
