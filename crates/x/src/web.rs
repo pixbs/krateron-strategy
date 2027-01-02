@@ -28,6 +28,8 @@ pub fn build() -> Outcome {
         fs::write(file, game::pack(language)).map_err(|why| why.to_string())?;
     }
     copy(target.join("wasm32-unknown-unknown/release/web.wasm"), "krateron.wasm")?;
+    fs::create_dir_all(root().join(".look")).map_err(|why| why.to_string())?;
+    fs::copy(dist.join("krateron.wasm"), root().join(".look/coral.wasm")).map_err(|why| why.to_string())?;
     for (from, to) in [("shell/web", ""), ("shell/sounds", "sounds/")] {
         for file in fs::read_dir(root().join(from)).map_err(|why| why.to_string())?.flatten() {
             copy(file.path(), &format!("{to}{}", file.file_name().to_string_lossy()))?;
