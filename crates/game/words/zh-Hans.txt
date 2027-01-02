@@ -377,7 +377,7 @@ end.score: 得分
 end.coins: {coins}枚金币
 end.of-all: {now}/{all}
 end.opens: {galaxy}开放了。
-end.open-more: {galaxies}个星系开放了
+end.open-more: {galaxies}个恒星系开放了
 end.open-names: {names}。
 end.more-turns: {turns}回合内赢，得分更高。
 end.more-bases: 不丢基地，得分更高。
