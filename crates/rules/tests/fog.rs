@@ -104,6 +104,12 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     assert_eq!((knows.tiles[out].side, knows.tiles[out].unit), (Some(Side::Blue), None));
     assert_eq!((knows.tiles[drill].cover, knows.tiles[0].cover), (Cover::Drill, Cover::Base));
 
+    // Where several people play, each one's fog goes with the side.
+    let mut other = state.clone();
+    other.swap(Side::Red, Side::Blue);
+    assert_eq!(seen(&other, Side::Blue), seen(&state, Side::Red));
+    assert_eq!(known(&other, Side::Blue).tiles[out].side, Some(Side::Red));
+
     // What comes later stays hidden.
     let mut later = state.clone();
     later.tiles[drill].cover = Cover::Empty;

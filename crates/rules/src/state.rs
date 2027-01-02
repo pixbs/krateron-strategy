@@ -208,6 +208,7 @@ impl State {
             shut: _,
             winner,
             random: _,
+            fog,
         } = self;
         for tile in tiles {
             tile.swap(one, other);
@@ -222,6 +223,9 @@ impl State {
         lost.swap(one, other);
         earned.swap(one, other);
         streak.swap(one, other);
+        if let Some(fog) = fog {
+            fog.swap(Side::ALL[one], Side::ALL[other]);
+        }
     }
 }
 

@@ -43,6 +43,18 @@ impl Fog {
         state.fog = Some(Fog::blank(state.tiles.len()));
         state.sides.clone().into_iter().for_each(|side| look(state, Some(side)));
     }
+
+    /// As [`State::swap`].
+    pub(crate) fn swap(&mut self, one: Side, other: Side) {
+        match self {
+            Fog::Lies(all) => {
+                all.swap(one as usize, other as usize);
+                let tiles = all.iter_mut().flat_map(|sight| sight.last.iter_mut().flatten());
+                tiles.for_each(|tile| tile.swap(one, other));
+            }
+            Fog::Known { side, .. } => *side = side.swapped(one, other),
+        }
+    }
 }
 
 impl Sight {
