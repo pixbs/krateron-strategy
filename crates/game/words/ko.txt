@@ -531,6 +531,7 @@ who.knight: 기사
 who.pilot: 조종사
 who.kettle: 주전자
 who.lamp: 랜턴
+who.bellows: 풀무
 who.level: 수평계
 
 # SCREEN READER

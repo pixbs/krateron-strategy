@@ -608,6 +608,7 @@ who.knight: Chevalier
 who.pilot: Pilote
 who.kettle: Bouilloire
 who.lamp: Lanterne
+who.bellows: Soufflet
 who.level: Niveau
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.

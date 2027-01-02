@@ -555,6 +555,7 @@ who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
 who.lamp: Laterne
+who.bellows: Blasebalg
 who.level: Wasserwaage
 
 # SCREEN READER
