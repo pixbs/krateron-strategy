@@ -234,6 +234,10 @@ const SMALL: &str = "level 1\nplanet 2\nland 0-9\nspread 10\nred 0-1\nblue 3-5\n
 fn a_hard_line_takes_the_place_of_its_like() {
     let read = |lines: &str| read_levels(&format!("{SMALL}{lines}")).unwrap().remove(0);
     assert!(read("").hard.is_none());
+    let level = read("ground moss\ncolours sand\nhard colours ice\n");
+    let words = |level: &Level| [&level.ground, &level.colours].map(|word| word.clone().unwrap());
+    assert_eq!(words(&level), ["moss", "sand"]);
+    assert_eq!(words(&level.hard.unwrap()), ["moss", "ice"]);
     let level = read(
         "hard blue rank1 4\nhard stock blue 9 9\nhard say win hood low\nhard base 0 3 8\nhard green 7-8\n\
          hard rival green short hostility 5\n",

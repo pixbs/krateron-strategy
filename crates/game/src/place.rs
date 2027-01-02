@@ -32,6 +32,9 @@ pub(crate) trait Place {
     /// more.
     fn reword(&mut self, _shared: &Shared, _again: bool) {}
 
+    /// The words of another language have come, or not: `Game::bring`.
+    fn brought(&mut self, _shared: &mut Shared, _came: bool) {}
+
     /// One of the controls is pressed by its name.
     fn press(&mut self, shared: &mut Shared, control: usize) {
         touch(self, shared, control);
