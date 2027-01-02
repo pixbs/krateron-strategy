@@ -54,7 +54,7 @@ Other tones for the same sprite, no second drawing:
 
 ## Poses of a character
 
-`node crates/kit/sprites/characters.mjs ring` writes `characters/ring.bin`. `crates/kit/src/character.rs` reads it. Bytes, one part after the other:
+`node crates/kit/sprites/characters.mjs ring` writes `characters/ring.bin`. `crates/kit/src/character.rs` reads it, in the apps after it is unpacked: `docs/engine.md`, "What lies packed". Bytes, one part after the other:
 
 1. How many poses.
 2. For glad, low, thinking, surprised, worried, angry, alarm: the pose on the way in, and how many the loop after it has. All before the first are calm.

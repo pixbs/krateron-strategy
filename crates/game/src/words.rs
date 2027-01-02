@@ -444,7 +444,7 @@ mod tests {
     const UNITS: usize = find("lost.units", &["units"]);
 
     fn counts(language: &'static str, file: &'static str) -> String {
-        let words = Words::new(language, [file]);
+        let words = Words::new(language, file);
         let count = |units: i32| words.filled(UNITS, &[("units", units.into())]);
         [0, 1, 2, 5, 11, 21, 22, 100].map(count).join(" ")
     }
@@ -474,8 +474,8 @@ mod tests {
         const TOOK: usize = find("lost.took", &["side", "rank", "count"]);
         let words = Words::new(
             "uk",
-            ["lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
-               lost.took side=blue count=1: B1"],
+            "lost.took: {rank} / {side}\nlost.took side=blue: B{rank}\nlost.took side=blue rank=2: B2\n\
+             lost.took side=blue count=1: B1",
         );
         let took = |side: Named, rank: u8, count: usize| {
             words.filled(TOOK, &[("side", side.into()), ("rank", rank.into()), ("count", count.into())])

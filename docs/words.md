@@ -151,7 +151,7 @@ How one finds out that a language sounds right. For a whole language, or after m
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
 
-The apps have all languages inside. The web game has only English inside and loads the one it speaks, `words/uk.txt`: `cargo x web` makes it of all files of that language and its characters, `words::pack`. If it does not come, the game speaks English at the start, and in the list it says so and the language before stays. `shell/web/sw.js` keeps what was spoken, for a start without a net.
+The apps have all languages inside, packed and without comments, and unpack the one they speak: `docs/engine.md`, "What lies packed". The web game has only English inside and loads the one it speaks, `words/uk.txt`: `cargo x web` makes it of all files of that language and its characters, `words::pack`. If it does not come, the game speaks English at the start, and in the list it says so and the language before stays. `shell/web/sw.js` keeps what was spoken, for a start without a net.
 
 The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else.
 
