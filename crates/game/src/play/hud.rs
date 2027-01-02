@@ -1,7 +1,7 @@
 //! What stands on the screen during a turn: stock, goal and pause above, keys below.
 //! A key is there only while it can be used. All in the hand of the player decides which ones.
 
-use kit::bar::Bar;
+use kit::bar::{self, Bar};
 use kit::column::{Place, finger, signed};
 use kit::key::{ALONE, Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
@@ -10,8 +10,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, shape, text};
 use rules::{
-    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Skill, State, Store, TileId, apply,
-    campaign, forecast, learnable,
+    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Share, Side, Skill, State, Store, TileId,
+    apply, campaign, forecast, learnable, share,
 };
 
 use super::hand::{Hand, sells};
@@ -515,14 +515,13 @@ impl View<'_> {
         };
         let (parts, goals) = match state.goal {
             Goal::Land { percent, .. } => {
-                let land = state.tiles.iter().filter(|tile| tile.land).count() as f64;
-                let own = |side| {
-                    let own = state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-                    own as f64 / land
-                };
+                let Share { land, sides, open } = share(state, PLAYER);
+                let land = land as f64;
+                let own = |side: Side| sides[side as usize] as f64 / land;
                 let rivals = || state.sides.iter().copied().filter(|side| *side != PLAYER);
                 let mut end = 1.0 - rivals().map(own).sum::<f64>();
-                let mut parts = vec![(own(PLAYER), mine), (end, None)];
+                let free = end - open as f64 / land;
+                let mut parts = vec![(own(PLAYER), mine), (free, None), (end, Some(bar::OPEN))];
                 let goal = (f64::from(percent) * land / 100.0).ceil() / land;
                 let mut goals = vec![(goal, mine.filter(|_| own(PLAYER) >= goal))];
                 let counts = super::rival::counts(state).map(|(side, _)| side);

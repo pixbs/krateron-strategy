@@ -2,11 +2,17 @@
 
 use std::borrow::Cow;
 
-use planet::Known;
-use rules::{Event, Seen, State, TileId, seen};
+use kit::Picture;
+use planet::{Home, Known};
+use rivals::Mind;
+use rules::{Event, Fog, Free, Logic, Rival, Seen, State, Tile, TileId, seen};
 
-use super::motion;
-use crate::match_::PLAYER;
+use super::{Play, motion};
+use crate::free::scenery;
+use crate::match_::{Match, PLAYER, Scenery, Terms};
+use crate::place::{Frame, Place, Shared};
+use crate::scenes::Scene;
+use crate::{Control, Input};
 
 /// Seconds that the turn of a rival takes at least, or night would only flash where all of it lies in the fog.
 pub(crate) const HOLDS: f64 = 1.0;
@@ -119,17 +125,14 @@ impl Place for Clouds {
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
-        if self.near > 0.0 {
-            self.play.frame(shared, 0.0, picture);
-            self.play.stands().expect("a match has a planet").aside(0.0, std::mem::take(&mut self.near));
+        self.play.ready(shared);
+        if let Some(stage) = self.play.stage.as_mut().filter(|_| self.near > 0.0) {
+            stage.aside(0.0, std::mem::take(&mut self.near));
         }
         if std::mem::take(&mut self.tap) {
-            self.play.frame(shared, 0.0, picture);
             let state = shared.save.playing.as_ref().expect("it is played").state();
-            let stage = self.play.stands().expect("a match has a planet");
-            let never = (0..state.tiles.len()).filter(|at| has(state, *at) == Seen::Never);
-            let spot = never.filter_map(|at| stage.at(at, 0.0)).next().expect("some of it is seen");
-            self.play.tap(shared, spot);
+            let never = (0..state.tiles.len()).find(|at| has(state, *at) == Seen::Never);
+            self.play.hand(shared, never);
         }
         self.play.frame(shared, seconds, picture)
     }
@@ -148,3 +151,103 @@ pub(crate) const SCENES: &[Scene] = &[
     ("fog-moor-near", || scene(5_220_007, 4, Home::MOOR, 1.0, false)),
     ("fog-tap", || scene(4_120_007, 1, Home::ICE, 0.0, true)),
 ];
+
+#[cfg(test)]
+mod tests {
+    use rules::{Command, Cover};
+
+    use super::*;
+    use crate::Screen;
+    use crate::play::line;
+
+    fn start(planet: u32) -> Match {
+        let mut level = Free { size: 4, rivals: 1, sharp: 3, planet }.level();
+        Fog::lay(&mut level.first);
+        Match::start(&level)
+    }
+
+    /// What one turn of a bot for red gives, and what it sees of that.
+    fn turn(game: &mut Match) -> Vec<Event> {
+        let mut mind =
+            Mind::new(game.state(), Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy }, 1);
+        let mut events = Vec::new();
+        while game.state().side == PLAYER && game.winner().is_none() {
+            let before = veil(game.state());
+            let command = mind.choose(game.state());
+            events.extend(game.send(command).expect("what it knows to be legal is legal"));
+            assert!(command == Command::End || veil(game.state()) == before, "{command:?} lifts the fog");
+        }
+        events
+    }
+
+    #[test]
+    fn nothing_out_of_sight_is_shown_or_told() {
+        let (mut hidden, mut seen) = (0, 0);
+        for planet in 0..3 {
+            let mut game = start(planet);
+            while game.state().turn < 25 && game.winner().is_none() {
+                turn(&mut game);
+                let now = veil(game.state());
+                let sees = |at: &TileId| now.is_empty() || now[*at] == Known::Now;
+                while game.winner().is_none() && game.state().side != PLAYER && game.think() {
+                    let ahead = game.ahead().back().unwrap();
+                    for (at, tile) in ahead.next.tiles.iter().enumerate() {
+                        assert!(tile.unit.is_none() || sees(&at), "a unit in the fog on {at}");
+                    }
+                    for event in &ahead.events {
+                        let at = match event {
+                            Event::Moved { to: at, .. }
+                            | Event::Claimed { at, .. }
+                            | Event::BaseFounded { at, .. }
+                            | Event::BaseMoved { to: at, .. }
+                            | Event::Made { at, .. }
+                            | Event::Spread { to: at, .. } => at,
+                            _ => continue,
+                        };
+                        assert!(sees(at), "{event:?}");
+                        seen += 1;
+                    }
+                    hidden +=
+                        usize::from(matches!(ahead.command, Command::Move { .. }) && ahead.events.is_empty());
+                    game.rival();
+                }
+            }
+        }
+        assert!(hidden > 20 && seen > 20, "{hidden} moves in the fog, {seen} things seen");
+    }
+
+    #[test]
+    fn a_tile_in_the_fog_says_so_whatever_is_in_hand() {
+        let game = start(1);
+        let never = (0..162).find(|at| has(game.state(), *at) == Seen::Never).unwrap();
+        let unit = game.answers().useful.units[0];
+        for from in [None, Some(unit)] {
+            let (words, _) = line::tapped(&game, from, never, false).unwrap();
+            assert_eq!(words.name, crate::words::word!("fog.name"));
+        }
+        // The base of blue is not among what is known.
+        let bases = game.state().tiles.iter().filter(|tile| tile.cover == Cover::Base);
+        assert_eq!(bases.count(), 1);
+    }
+
+    #[test]
+    fn a_turn_in_the_fog_takes_a_second_and_the_planet_stays() {
+        let mut shared = Shared::new(None);
+        shared.screen = Screen { width: 780, height: 1688, density: 2.0, covered: [0.0; 4] };
+        let mut picture = shared.screen.picture();
+        let mut play = Play::scene(start(1));
+        for _ in 0..40 {
+            play.frame(&mut shared, 0.05, &mut picture);
+        }
+        play.act(&mut shared, Some(Command::End));
+        let view = play.stage.as_ref().unwrap().heads();
+        let mut seconds = 0.0;
+        while shared.save.playing.as_ref().unwrap().state().side != PLAYER {
+            play.frame(&mut shared, 0.05, &mut picture);
+            seconds += 0.05;
+            assert!(seconds < 3.0, "blue is far away, and his turn does not end");
+        }
+        assert!(seconds >= HOLDS, "{seconds} seconds");
+        assert_eq!(play.stage.as_ref().unwrap().heads(), view);
+    }
+}

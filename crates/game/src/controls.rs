@@ -234,7 +234,7 @@ fn goal(game: &Match) -> String {
             let held = answers.forecast.state.streak[PLAYER as usize].min(turns);
             let rival =
                 state.tiles.iter().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)).count();
-            if percent == 100 && rival > 0 {
+            if percent == 100 && rival > 0 && state.fog.is_none() {
                 word!("said.goal-last", land = rival)
             } else {
                 word!("said.goal-land", own = own, wanted = wanted, held = held, turns = turns)

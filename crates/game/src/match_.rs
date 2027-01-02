@@ -1,5 +1,6 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
+use std::borrow::Cow;
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
@@ -7,14 +8,15 @@ use planet::Home;
 use planet::build::world::{Dress, Look, Looks};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price,
-    range, reach, realms, useful,
+    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Seen, Side, Skill,
+    State, Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets,
+    price, range, reach, realms, seen, useful,
 };
 
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::place::Shared;
+use crate::play::fog;
 use crate::week;
 
 /// Who holds the device. Where several people play that is another side each turn, and the match is seen with red in its
@@ -664,7 +666,9 @@ impl Lost {
                 }
                 Event::BaseMoved { from, to, side } if side == own => self.bases.push((from, to)),
                 Event::BaseFounded { at, side } if side == own => self.cut = Some(at),
-                Event::BaseFounded { at, .. } => self.founded = Some(at),
+                Event::BaseFounded { at, .. } if seen(before, own)[at] == Seen::Now => {
+                    self.founded = Some(at)
+                }
                 Event::Spread { to, .. } if before.tiles[to].side == Some(own) => self.grown.push(to),
                 _ => {}
             }
