@@ -91,7 +91,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 76°: a base is tall and still seen there, and the own land does not lie under the plate. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
