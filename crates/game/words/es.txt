@@ -319,6 +319,7 @@ climbs.text: La próxima {thing} cuesta {price} de mineral. Cada una que tienes 
 climbs.text thing=drill: El próximo {thing} cuesta {price} de mineral. Cada uno que tienes suma 1.
 climbs.text thing=panels: Los próximos {thing} cuestan {price} de mineral. Cada uno que tienes suma 1.
 starves.name: Falta energía
+starves.ore: Falta mineral
 starves.text units=one: {units} unidad se apaga al final de este turno y la pierdes.
 starves.text: {units} unidades se apagan al final de este turno y las pierdes.
 wins.name: {side} ganan en {turns} turnos
@@ -395,8 +396,12 @@ lost.cut-some units=one: {units} unidad quedó aislada. No había casillas libre
 lost.cut-some: {units} unidades quedaron aisladas. No había casillas libres para una base.
 lost.dark count=1: No tenía energía.
 lost.dark: No tenían energía.
+lost.no-ore count=1: No tenía mineral.
+lost.no-ore: No tenían mineral.
 lost.dark-some units=one: {units} no tenía energía.
 lost.dark-some: {units} no tenían energía.
+lost.no-ore-some units=one: {units} no tenía mineral.
+lost.no-ore-some: {units} no tenían mineral.
 
 since.took: {side} tomaron tu {thing} con un rango {rank}.
 since.took thing=panels: {side} tomaron tus {thing} con un rango {rank}.
@@ -410,6 +415,7 @@ since.it-took-both: Tomó tu rango {lost} y tu {thing}.
 since.it-took-both thing=panels: Tomó tu rango {lost} y tus {thing}.
 since.base: Tu base cayó. Aquí se levanta una nueva.
 since.dark: Tu unidad no tenía energía.
+since.no-ore: Tu unidad no tenía mineral.
 since.cut-off: Tu unidad quedó aislada. No había casillas libres para una base.
 since.land: Era tuyo hace un turno.
 

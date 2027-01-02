@@ -278,6 +278,7 @@ climbs.text thing=panels: Наступні {thing} коштують {price} ру
 climbs.text thing=tower: Наступна {thing} коштує {price} руди. Кожна твоя додає 1.
 climbs.text thing=high-tower: Наступна {thing} коштує {price} руди. Кожна твоя додає 1.
 starves.name: Бракує енергії
+starves.ore: Бракує руди
 starves.text units=one: {units} загін згасне після цього ходу й зникне.
 starves.text units=few: {units} загони згаснуть після цього ходу й зникнуть.
 starves.text: {units} загонів згаснуть після цього ходу й зникнуть.
@@ -390,7 +391,10 @@ lost.cut-some units=few: {units} загони відрізано, а вільн�
 lost.cut-some: {units} загонів відрізано, а вільної клітинки для бази не було.
 lost.dark count=1: Йому забракло енергії.
 lost.dark: Їм забракло енергії.
+lost.no-ore count=1: Йому забракло руди.
+lost.no-ore: Їм забракло руди.
 lost.dark-some: Без енергії згасло: {units}.
+lost.no-ore-some: Без руди згасло: {units}.
 
 since.took: Тут була твоя {thing}. Її забрали {side}, ранг {rank}.
 since.took side=yellow: Тут була твоя {thing}. Її забрав жовтий загін рангу {rank}.
@@ -428,6 +432,7 @@ since.it-took-both thing=tower: Забрав твій загін рангу {los
 since.it-took-both thing=high-tower: Забрав твій загін рангу {lost} і високу вежу.
 since.base: Твоя база впала. Тут стоїть нова.
 since.dark: Твоєму загону забракло енергії.
+since.no-ore: Твоєму загону забракло руди.
 since.cut-off: Твій загін відрізали, а вільної клітинки для бази не було.
 since.land: Минулого ходу ця земля ще була твоя.
 

@@ -13,7 +13,7 @@ use super::hand::Hand;
 use super::hud::{Chosen, Press, Zones};
 use super::line::Words;
 use super::teach::Teach;
-use super::{Play, hand, skills};
+use super::{Play, hand, line, skills};
 use crate::match_::{Match, PLAYER, Ways};
 use crate::place::Shared;
 use crate::save::Save;
@@ -221,14 +221,17 @@ fn on_foot(state: &State, from: TileId) -> Vec<TileId> {
     reach(&state, from)
 }
 
-/// A unit that goes dark with the end of this turn, or of the next one if the land stays as it is.
+/// A unit that goes dark for want of energy with the end of this turn, or of the next one if the land stays as it is.
 pub(crate) fn hungry(game: &Match) -> Option<TileId> {
     let (state, answers) = (game.state(), game.answers());
+    if line::lacks_ore(game) {
+        return None;
+    }
     let next = || {
         // Only the stores are those of the next turn: what spires and rivals do until then nobody can know.
         let next = State { stores: answers.forecast.state.stores.clone(), ..state.clone() };
         let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
-        forecast(&next).events.iter().find_map(dark)
+        forecast(&next).events.iter().find_map(dark).filter(|at| !rules::lacks_ore(&next, *at))
     };
     answers.dark.first().copied().or_else(|| next().filter(|_| !answers.forecast.wins))
 }

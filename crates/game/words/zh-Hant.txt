@@ -268,6 +268,7 @@ climbs.text thing=unit: 下一支{thing}要{price}塊礦石。每多一支，就
 climbs.text thing=panels: 下一片{thing}要{price}塊礦石。每多一片，就貴1塊。
 climbs.text thing=drill: 下一台{thing}要{price}塊礦石。每多一台，就貴1塊。
 starves.name: 能量不足
+starves.ore: 礦石不足
 starves.text: 這回合結束時，會有{units}支小隊熄滅並消失。
 wins.name: {side}{turns}回合後獲勝
 wins.name turns=1: {side}下回合獲勝
@@ -325,7 +326,9 @@ lost.cut-two: 被{side}{rank}級小隊和{other}{other_rank}級小隊切斷退�
 lost.cut-many: 被{units}支小隊切斷退路，又沒有一格空著，建不了基地。
 lost.cut-some: 有{units}支小隊被切斷退路，又沒有一格空著，建不了基地。
 lost.dark: 因能量不足而熄滅。
+lost.no-ore: 因礦石不足而熄滅。
 lost.dark-some: 有{units}支因能量不足而熄滅。
+lost.no-ore-some: 有{units}支因礦石不足而熄滅。
 
 since.took: {side}{rank}級小隊拿下了你的{thing}。
 since.took-unit: {side}{rank}級小隊拿下了你的{lost}級小隊。
@@ -335,6 +338,7 @@ since.it-took-unit: 它拿下了你的{lost}級小隊。
 since.it-took-both: 它拿下了你的{lost}級小隊和{thing}。
 since.base: 你的基地沒了。這裡出現了一座新的。
 since.dark: 你的小隊沒有能量，熄滅了。
+since.no-ore: 你的小隊沒有礦石，熄滅了。
 since.cut-off: 你的小隊被切斷退路，又沒有一格空著，建不了基地。
 since.land: 上回合還是你的。
 

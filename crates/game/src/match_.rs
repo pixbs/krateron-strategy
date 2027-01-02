@@ -9,8 +9,8 @@ use planet::{Colours, Home};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Free, Goal, Level, Purchase, Rank, Realm, Refusal, Rival, Seen, Side,
-    Skill, State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, learnable, living,
-    needs, planets, price, range, reach, realms, seen, useful,
+    Skill, State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, lacks_ore,
+    learnable, living, needs, planets, price, range, reach, realms, seen, useful,
 };
 
 use crate::achievements::Feats;
@@ -194,6 +194,8 @@ pub struct Lost {
     pub units: Vec<TileId>,
     /// Those of them that went dark.
     pub dark: Vec<TileId>,
+    /// All of these lacked ore, not energy.
+    pub no_ore: bool,
     /// Those of them that fell with their land: it was cut off and had no room for a base.
     pub cut_off: Vec<TileId>,
     /// Each tile that a rival took, what stood there, and his unit.
@@ -720,7 +722,10 @@ impl Lost {
         });
         for event in events {
             match event {
-                Event::Dark { at, unit } if unit.side == own => self.dark.push(*at),
+                Event::Dark { at, unit } if unit.side == own => {
+                    self.no_ore = (self.no_ore || self.dark.is_empty()) && lacks_ore(before, *at);
+                    self.dark.push(*at);
+                }
                 Event::Claimed { at, before: Some(side), .. } if *side == own => {
                     self.taken.extend(taker.map(|taker| (*at, before.tiles[*at], taker)));
                 }

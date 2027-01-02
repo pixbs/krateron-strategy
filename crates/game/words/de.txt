@@ -276,6 +276,7 @@ climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du ha
 climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
 climbs.text: Der nächste {thing} kostet {price} Erz. Jeder, den du hast, macht 1 mehr.
 starves.name: Zu wenig Energie
+starves.ore: Zu wenig Erz
 starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs und ist verloren.
 starves.text: {units} Einheiten erlöschen am Ende dieses Zugs und sind verloren.
 wins.name: {side}: noch {turns} Züge
@@ -342,8 +343,12 @@ lost.cut-some units=one: {units} Einheit war abgeschnitten. Für eine Basis war 
 lost.cut-some: {units} Einheiten waren abgeschnitten. Für eine Basis war kein Feld frei.
 lost.dark count=1: Sie hatte keine Energie mehr.
 lost.dark: Sie hatten keine Energie mehr.
+lost.no-ore count=1: Sie hatte kein Erz mehr.
+lost.no-ore: Sie hatten kein Erz mehr.
 lost.dark-some units=1: Eine davon hatte keine Energie mehr.
 lost.dark-some: {units} davon hatten keine Energie mehr.
+lost.no-ore-some units=1: Eine davon hatte kein Erz mehr.
+lost.no-ore-some: {units} davon hatten kein Erz mehr.
 
 # Deine Basis, Solarzellen, Einheit. The others have another ending.
 since.took thing=land: Ein Rang {rank} von {side} nahm dein {thing}.
@@ -364,6 +369,7 @@ since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Solarzellen.
 since.it-took-both: Nahm deinen Rang {lost} samt {thing}.
 since.base: Deine Basis ist gefallen. Hier steht eine neue.
 since.dark: Deiner Einheit fehlte Energie.
+since.no-ore: Deiner Einheit fehlte Erz.
 since.cut-off: Deine Einheit war abgeschnitten. Für eine Basis war kein Feld frei.
 since.land: Das gehörte vor einem Zug noch dir.
 

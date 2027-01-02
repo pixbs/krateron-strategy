@@ -272,6 +272,7 @@ turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
+starves.ore: 광석 부족
 starves.text: 이번 턴이 끝나면 불이 꺼져 유닛 {units}개를 잃는다.
 wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
@@ -329,7 +330,9 @@ lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 
 lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
 lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 lost.dark: 전기가 없어서 불이 꺼졌다.
+lost.no-ore: 광석이 없어서 불이 꺼졌다.
 lost.dark-some: 유닛 {units}개는 전기가 없어서 불이 꺼졌다.
+lost.no-ore-some: 유닛 {units}개는 광석이 없어서 불이 꺼졌다.
 
 since.took: {side} 랭크 {rank} 유닛에게 {thing}을 빼앗겼다.
 since.took thing=base: {side} 랭크 {rank} 유닛에게 {thing}를 빼앗겼다.
@@ -348,6 +351,7 @@ since.it-took-both thing=base: 이 유닛이 여기 있던 랭크 {lost} 유닛�
 since.it-took-both thing=spires: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
 since.base: 내 기지가 무너졌다. 여기 새 기지가 섰다.
 since.dark: 전기가 없어서 내 유닛의 불이 꺼졌다.
+since.no-ore: 광석이 없어서 내 유닛의 불이 꺼졌다.
 since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 since.land: 한 턴 전에는 내 땅이었다.
 

@@ -286,6 +286,7 @@ climbs.name: Os preços sobem
 climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
 climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
 starves.name: Falta energia
+starves.ore: Falta minério
 starves.text units=one: {units} unidade se apaga no fim deste turno e some do planeta.
 starves.text: {units} unidades se apagam no fim deste turno e somem do planeta.
 wins.name: O {side} vence em {turns} turnos
@@ -353,8 +354,12 @@ lost.cut-some units=one: {units} unidade ficou isolada, sem casa livre para uma 
 lost.cut-some: {units} unidades ficaram isoladas, sem casa livre para uma base.
 lost.dark: Elas ficaram sem energia.
 lost.dark count=1: Ela ficou sem energia.
+lost.no-ore: Elas ficaram sem minério.
+lost.no-ore count=1: Ela ficou sem minério.
 lost.dark-some units=one: Faltou energia para {units} delas.
 lost.dark-some: Faltou energia para {units} delas.
+lost.no-ore-some units=one: Faltou minério para {units} delas.
+lost.no-ore-some: Faltou minério para {units} delas.
 
 since.took thing=panels: Uma patente {rank} do {side} tomou seus {thing}.
 since.took thing=high-tower: Uma patente {rank} do {side} tomou seu {thing}.
@@ -372,6 +377,7 @@ since.it-took-both thing=high-tower: Tomou sua patente {lost} e seu {thing}.
 since.it-took-both: Tomou sua patente {lost} e sua {thing}.
 since.base: Sua base caiu. Há uma nova aqui.
 since.dark: Faltou energia para sua unidade.
+since.no-ore: Faltou minério para sua unidade.
 since.cut-off: Sua unidade ficou isolada, sem casa livre para uma base.
 since.land: Era sua um turno atrás.
 

@@ -270,6 +270,7 @@ turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
+starves.ore: Bijih kurang
 starves.text: {units} unit padam setelah giliran ini, lalu hilang.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} giliran
@@ -328,7 +329,9 @@ lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan {other} pangkat {o
 lost.cut-many: Lahannya diputus {units} unit. Tak ada petak kosong untuk markas.
 lost.cut-some: {units} unit terputus. Tak ada petak kosong untuk markas.
 lost.dark: Energinya habis.
+lost.no-ore: Bijihnya habis.
 lost.dark-some: {units} unit kehabisan energi.
+lost.no-ore-some: {units} unit kehabisan bijih.
 
 # A tile that a rival took since your last turn.
 since.took: Unit {side} pangkat {rank} merebut {thing} milikmu.
@@ -339,6 +342,7 @@ since.it-took-unit: Ia mengalahkan unit pangkat {lost} milikmu.
 since.it-took-both: Ia merebut unit pangkat {lost} dan {thing} milikmu.
 since.base: Markasmu jatuh. Di sini berdiri yang baru.
 since.dark: Unitmu kehabisan energi.
+since.no-ore: Unitmu kehabisan bijih.
 since.cut-off: Unitmu terputus. Tak ada petak kosong untuk markas.
 since.land: Satu giliran lalu, ini masih milikmu.
 

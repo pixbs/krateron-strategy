@@ -285,6 +285,7 @@ climbs.name: I prezzi salgono
 climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
 climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.
 starves.name: Poca energia
+starves.ore: Poco minerale
 starves.text units=one: {units} unità si spegne alla fine di questo turno, e la perdi.
 starves.text: {units} unità si spengono alla fine di questo turno, e le perdi.
 wins.name: I {side} vincono tra {turns} turni
@@ -352,8 +353,12 @@ lost.cut-some units=one: {units} unità era tagliata fuori, senza caselle libere
 lost.cut-some: {units} unità erano tagliate fuori, senza caselle libere per una base.
 lost.dark: Non avevano più energia.
 lost.dark count=1: Non aveva più energia.
+lost.no-ore: Non avevano più minerale.
+lost.no-ore count=1: Non aveva più minerale.
 lost.dark-some: {units} non avevano energia.
 lost.dark-some units=one: {units} non aveva energia.
+lost.no-ore-some: {units} non avevano minerale.
+lost.no-ore-some units=one: {units} non aveva minerale.
 
 since.took thing=panels: Un grado {rank} dei {side} ha preso i tuoi {thing}.
 since.took thing=high-tower: Un grado {rank} dei {side} ha preso il tuo {thing}.
@@ -371,6 +376,7 @@ since.it-took-both thing=high-tower: Ha preso il tuo grado {lost} e il tuo {thin
 since.it-took-both: Ha preso il tuo grado {lost} e la tua {thing}.
 since.base: La tua base è caduta. Qui ce n'è una nuova.
 since.dark: La tua unità non aveva energia.
+since.no-ore: La tua unità non aveva minerale.
 since.cut-off: La tua unità era tagliata fuori, senza caselle libere per una base.
 since.land: Un turno fa era tua.
 

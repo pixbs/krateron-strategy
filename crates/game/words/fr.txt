@@ -311,6 +311,7 @@ climbs.text thing=tower: Le prochain {thing} coûte {price} de minerai. Chaque {
 climbs.text thing=high-tower: Le prochain {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
 climbs.text: La prochaine {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
 starves.name: Trop peu d’énergie
+starves.ore: Trop peu de minerai
 starves.text units=one: {units} unité s’éteint à la fin de ce tour, et tu la perds.
 starves.text: {units} unités s’éteignent à la fin de ce tour, et tu les perds.
 wins.name: {side} gagnent dans {turns} tours
@@ -388,8 +389,12 @@ lost.cut-some units=one: {units} unité était isolée. Aucune case n’était l
 lost.cut-some: {units} unités étaient isolées. Aucune case n’était libre pour une base.
 lost.dark count=1: Elle n’avait plus d’énergie.
 lost.dark: Elles n’avaient plus d’énergie.
+lost.no-ore count=1: Elle n’avait plus de minerai.
+lost.no-ore: Elles n’avaient plus de minerai.
 lost.dark-some units=one: {units} n’avait plus d’énergie.
 lost.dark-some: {units} n’avaient plus d’énergie.
+lost.no-ore-some units=one: {units} n’avait plus de minerai.
+lost.no-ore-some: {units} n’avaient plus de minerai.
 
 since.took: {side} ont pris ta {thing} avec un rang {rank}.
 since.took thing=land: {side} ont pris ton {thing} avec un rang {rank}.
@@ -415,6 +420,7 @@ since.it-took-both thing=high-tower: Il a pris ton rang {lost} et ton {thing}.
 since.it-took-both thing=panels: Il a pris ton rang {lost} et tes {thing}.
 since.base: Ta base est tombée. Une nouvelle se dresse ici.
 since.dark: Ton unité n’avait plus d’énergie.
+since.no-ore: Ton unité n’avait plus de minerai.
 since.cut-off: Ton unité était isolée. Aucune case n’était libre pour une base.
 since.land: C’était à toi il y a un tour.
 

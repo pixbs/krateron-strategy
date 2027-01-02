@@ -275,6 +275,7 @@ climbs.text thing=panels: Следующие {thing} стоят {price} руды
 climbs.text thing=tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
 climbs.text thing=high-tower: Следующая {thing} стоит {price} руды. Каждая твоя добавляет 1.
 starves.name: Мало энергии
+starves.ore: Мало руды
 starves.text units=one: {units} отряд погаснет после этого хода и пропадёт.
 starves.text units=few: {units} отряда погаснут после этого хода и пропадут.
 starves.text: {units} отрядов погаснут после этого хода и пропадут.
@@ -389,7 +390,9 @@ lost.cut-some units=one: {units} отряд отрезан, свободной �
 lost.cut-some units=few: {units} отряда отрезаны, свободной клетки для базы не было.
 lost.cut-some: {units} отрядов отрезаны, свободной клетки для базы не было.
 lost.dark: Не хватило энергии.
+lost.no-ore: Не хватило руды.
 lost.dark-some: Без энергии: {units}.
+lost.no-ore-some: Без руды: {units}.
 
 # After «взяли».
 since.took: {side}: отряд ранга {rank} взял твой {thing}.
@@ -418,6 +421,7 @@ since.it-took-both thing=tower: Он взял твой отряд ранга {lo
 since.it-took-both thing=high-tower: Он взял твой отряд ранга {lost} и высокую башню.
 since.base: Твоя база пала. Новая стоит здесь.
 since.dark: Твоему отряду не хватило энергии.
+since.no-ore: Твоему отряду не хватило руды.
 since.cut-off: Твой отряд отрезали, а свободной клетки для базы не было.
 since.land: Ход назад она была твоей.
 

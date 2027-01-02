@@ -462,6 +462,8 @@ impl Play {
         // Lying, Win has its corner.
         let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
         let lesson = || self.lessons.words().filter(|_| !waits);
+        // No lesson speaks of it: that of energy would name the wrong thing.
+        let ore = || line::dark(game).filter(|_| !waits && line::lacks_ore(game));
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let first = || !self.tapped && game.kept().is_empty();
         let goal = || first().then(|| line::goal(game));
@@ -475,6 +477,7 @@ impl Play {
             .or_else(pressed)
             .or_else(turn)
             .or_else(offer)
+            .or_else(ore)
             .or_else(lesson)
             .or_else(help)
             .or_else(goal)
