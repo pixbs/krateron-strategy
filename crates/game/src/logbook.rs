@@ -142,7 +142,8 @@ impl Plan {
         };
         let words = plate[1] + plate[3] - high;
         let figure = if upright {
-            [(width - character::WIDTH) / 2, (plate[1] - ABOVE).max(first - 4)]
+            // At the edge as in a talk: some drawings end there.
+            [-figure::OVER, (plate[1] - ABOVE).max(first - 4)]
         } else {
             [0, height - character::HEIGHT]
         };
@@ -208,7 +209,13 @@ impl Logbook {
         let time = (!shared.still).then_some(self.time);
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
         if let Page::Figure(who) = page {
+            let night = picture.clone();
             self.who.draw(picture, plan.figure, who, name.is_none(), time);
+            // He ends behind the plate, also where it is lower than he is.
+            if zones.upright {
+                let below = (plan.plate[1] + plan.plate[3]) as usize * picture.width;
+                picture.tones[below..].copy_from_slice(&night.tones[below..]);
+            }
         }
         if let Some([x, y]) = plan.head {
             text::centred(picture, word!("logbook.title"), x, y, true, Tone::Snow);

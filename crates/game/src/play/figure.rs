@@ -17,7 +17,7 @@ const WAY: f64 = 96.0;
 const MOVES: f64 = 1.0 / 12.0;
 /// So much of him is seen above the sheet. Upright he stands so far over the side of the screen.
 const ABOVE: i32 = 226;
-const OVER: i32 = 10;
+pub(crate) const OVER: i32 = 10;
 /// So wide is what is drawn of most of them, from the side of the screen.
 const REACH: i32 = 176;
 
@@ -72,12 +72,43 @@ impl Portrait {
         if !dark {
             return figure.draw(picture, [x, y], false, picture.sky, &now);
         }
-        // What is not sky is he.
         let (width, height) = (character::WIDTH, character::HEIGHT);
         let mut shape = Picture::new(width as usize, height as usize, Tone::Glacier);
         figure.draw(&mut shape, [0; 2], false, Tone::Glacier, &now);
+        close(&mut shape);
         for (at, _) in (0..).zip(&shape.tones).filter(|(_, tone)| **tone != Tone::Glacier) {
             picture.set(x + at % width, y + at / width, Tone::Shade);
+        }
+    }
+}
+
+/// A gap in a drawing smaller than this is no part of its shape.
+const GAP: usize = 400;
+
+/// Fills the small gaps through which one sees the sky.
+fn close(shape: &mut Picture) {
+    let (width, height) = (shape.width as i32, shape.height as i32);
+    let mut met = vec![false; shape.tones.len()];
+    for from in 0..met.len() {
+        if met[from] || shape.tones[from] != Tone::Glacier {
+            continue;
+        }
+        let (mut gap, mut next) = (vec![from], 0);
+        met[from] = true;
+        while let Some(&at) = gap.get(next) {
+            next += 1;
+            let (x, y) = (at as i32 % width, at as i32 / width);
+            for (x, y) in [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)] {
+                let at = (y * width + x) as usize;
+                let inside = (0..width).contains(&x) && (0..height).contains(&y);
+                if inside && !met[at] && shape.tones[at] == Tone::Glacier {
+                    met[at] = true;
+                    gap.push(at);
+                }
+            }
+        }
+        if gap.len() < GAP {
+            gap.into_iter().for_each(|at| shape.tones[at] = Tone::Shade);
         }
     }
 }
