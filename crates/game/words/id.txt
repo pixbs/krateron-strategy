@@ -234,7 +234,7 @@ base.gives-both: Memberi 1 bijih dan 1 energi per giliran.
 base.gives-ore: Memberi 1 bijih per giliran.
 base.seat: Pusat lahanmu.
 base.units: Unit baru muncul di sini.
-base.new-unit: Di lahanmu, unit baru bisa langsung jalan. Di lahan lain tidak.
+base.new-unit: Unit baru di lahanmu masih bisa jalan. Di lahan baru, jatah jalannya sudah terpakai.
 base.lands: Di dalam maupun di luar lahanmu, unit baru bisa langsung jalan.
 panels.text: Memberi {energy} energi per giliran.
 drill.text: Mengubah 3 energi jadi {ore} bijih per giliran.
@@ -269,28 +269,32 @@ turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
-starves.text: {units} unit padam di akhir giliran ini.
+starves.text: {units} unit padam setelah giliran ini, lalu hilang.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} giliran
 wins.text: Lalu mereka menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 can-win.name: Kamu bisa menang
-can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu.
+can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Giliran ekstra tak mengurangi skor.
 hold.name: Lahan cukup
 hold.text: Bertahan {turns} giliran lagi, lalu kamu menang.
 cut.name: Lahanmu terbelah
 cut.text: Tiap bagian punya markas dan gudang sendiri. Satukan lagi.
+joins.name: Lahanmu menyatu lagi
+joins.text: Satu markas cukup: yang lain sudah tak ada. Isi gudangnya juga jadi satu.
+wakes.name: Bormu bekerja lagi
+wakes.text: Mengubah {energy} energi jadi {ore} bijih per giliran.
 stuck.name: Semua buntu
 stuck.text: Setelah giliran ini kamu kalah.
 stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
-rival.lost-base-text ore=0: Mereka mendirikan yang baru.
-rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
+rival.lost-base-text ore=0: Selama masih punya petak kosong, mereka mendirikan yang baru.
+rival.lost-base-text: Sebagian bijihnya milikmu. Selama masih punya petak kosong, mereka mendirikan markas baru.
 rival.lost-base-fog: Kalau ada yang baru, letaknya di dalam kabut.
 rival.cut: {side} terbelah
-rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.
+rival.cut-energy: Sekarang tiap bagian punya markas sendiri. Di tempat yang kurang energi, unit padam lalu hilang.
 rival.cut-ore: Buruk bagimu: markas barunya memberi mereka tambahan 1 bijih.
 rival.lost-units: {side} kehilangan {units} unit
-rival.lost-units-text: Terputus, tanpa tempat untuk markas.
+rival.lost-units-text: Lahannya terputus. Tak ada petak kosong untuk markas.
 
 # What wins.
 goal.name: Tujuan
@@ -318,10 +322,10 @@ lost.bases: {bases} markas
 lost.took: Direbut unit {side} pangkat {rank}.
 lost.took-two: Direbut unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}.
 lost.took-many: Direbut {units} unit.
-lost.cut: Lahannya diputus unit {side} pangkat {rank}. Tak ada tempat untuk markas.
-lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan unit {other} pangkat {other_rank}. Tak ada tempat untuk markas.
-lost.cut-many: Lahannya diputus {units} unit. Tak ada tempat untuk markas.
-lost.cut-some: {units} unit terputus. Tak ada tempat untuk markas.
+lost.cut: Lahannya diputus unit {side} pangkat {rank}. Tak ada petak kosong untuk markas.
+lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan {other} pangkat {other_rank}. Tak ada petak kosong untuk markas.
+lost.cut-many: Lahannya diputus {units} unit. Tak ada petak kosong untuk markas.
+lost.cut-some: {units} unit terputus. Tak ada petak kosong untuk markas.
 lost.dark: Energinya habis.
 lost.dark-some: {units} unit kehabisan energi.
 
@@ -334,7 +338,7 @@ since.it-took-unit: Ia mengalahkan unit pangkat {lost} milikmu.
 since.it-took-both: Ia merebut unit pangkat {lost} dan {thing} milikmu.
 since.base: Markasmu jatuh. Di sini berdiri yang baru.
 since.dark: Unitmu kehabisan energi.
-since.cut-off: Unitmu terputus, tanpa tempat untuk markas.
+since.cut-off: Unitmu terputus. Tak ada petak kosong untuk markas.
 since.land: Satu giliran lalu, ini masih milikmu.
 
 # LESSONS: four rows of about 22 letters.
@@ -345,7 +349,7 @@ lesson-name.skills: Keahlian
 lesson-name.bases: Markas
 lesson.land: Satu unit merebut satu petak per giliran. Ketuk unitnya, lalu petak terang.
 lesson.unit: Markasmu menjual unit. Bayarnya bijih. Tiap unit merebut satu petak per giliran.
-lesson.energy: Unit memakannya, lahan memberinya. Rebut lahan, atau satu unit padam.
+lesson.energy: Unit memakannya, lahan memberinya. Rebut lahan, atau unit padam lalu hilang.
 lesson.skills: Pelajari dengan bijih. Berlaku selama di planet ini.
 lesson.bases: Unit pangkat 2 bisa masuk markas. Seperempat bijihnya jadi milikmu.
 lesson.rank-2: Naikkan pangkat satu unit. Ia bisa merebut pangkat 1, bor dan markas.
@@ -525,6 +529,7 @@ store.unfit: Tak cocok dengan tanah ini
 store.buy: Beli
 store.use: Pakai
 store.in-use: Dipakai
+store.free: Untuk main bebas
 store.yours: Milikmu
 store.short: Kurang {coins} koin
 store.price: {coins} koin

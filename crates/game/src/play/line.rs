@@ -459,7 +459,35 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
         let rank = game.state().tiles[at].unit?.rank as u8;
         Some(Words::new(word!("name.rank", rank = rank), word!("unit.raised")))
     };
-    base.or_else(|| holds(game)).or_else(raised)
+    base.or_else(|| joins(game, events)).or_else(|| holds(game)).or_else(raised)
+}
+
+/// Own land came together: a base gave way, or a drill that had no base has one. Ore and energy change with it.
+fn joins(game: &Match, events: &[Event]) -> Option<Words> {
+    if events.iter().any(|event| matches!(event, Event::Joined { side: PLAYER, .. })) {
+        return Some(Words::new(word!("joins.name"), word!("joins.text")));
+    }
+    let (state, answers) = (game.state(), game.answers());
+    let taken = |event: &Event| match event {
+        Event::Claimed { at, side: PLAYER, .. } => Some(*at),
+        _ => None,
+    };
+    let at = events.iter().find_map(taken)?;
+    let realm = &answers.holding(at)?.realm;
+    // All that hangs together with the base without this tile was there before.
+    let mut met = vec![realm.base?];
+    let mut next = 0;
+    while next < met.len() {
+        let near = neighbours(state.n, met[next]).iter().copied();
+        let fresh: Vec<TileId> =
+            near.filter(|id| *id != at && realm.tiles.contains(id) && !met.contains(id)).collect();
+        met.extend(fresh);
+        next += 1;
+    }
+    let works = |id: &&TileId| state.tiles[**id].cover == Cover::Drill && !answers.idle.contains(id);
+    realm.tiles.iter().filter(works).find(|id| **id != at && !met.contains(id))?;
+    let text = word!("wakes.text", ore = drill_gives(state, PLAYER), energy = DRILL_EATS);
+    Some(Words::new(word!("wakes.name"), text))
 }
 
 /// All that rivals took since the last own turn, and units that had no energy. Until the first own action.
@@ -925,8 +953,11 @@ mod tests {
             ];
             brought(&table(), Command::Move { from: 38, to: 35 }, &events).unwrap().text
         };
-        assert_eq!(told(0), "They found a new one.");
-        assert_eq!(told(2), "Good: some of their ore is yours. They found a new one.");
+        assert_eq!(told(0), "They build a new one as long as one of their tiles is free.");
+        assert_eq!(
+            told(2),
+            "Some of their ore is yours. They build a new one as long as one of their tiles is free."
+        );
     }
 
     #[test]

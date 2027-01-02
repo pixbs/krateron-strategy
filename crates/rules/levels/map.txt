@@ -99,3 +99,7 @@ galaxy slate
 cloud swapped after lost
 
 galaxy gneiss
+
+cloud far after swapped
+
+galaxy marble

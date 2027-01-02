@@ -1,16 +1,17 @@
-Rundenstrategie auf einem kleinen Planeten. Nimm Land, hol Erz, erobere Basen.
+Rundenstrategie auf kleinen Planeten. Nimm Land, hol Erz, erobere Basen.
 
-Jede Partie ist ein kleiner Planet, und alles darauf ist Land, das du nehmen kannst.
+Jede Partie ist ein kleiner Planet. Jemand wohnt dort, und alles darauf ist Land, das du nehmen kannst.
 
-Deine Einheiten ziehen auf neue Felder, und die Felder gehören dir. Land und Paneele geben Energie, Basen und Bohrer geben Erz. Für Erz bekommst du Einheiten, Energie lässt sie leuchten. Gibst du zu viel aus, erlischt eine Einheit.
+Deine Einheiten ziehen auf neue Felder, und die Felder gehören dir. Land und Solarzellen geben Energie, Basen und Bohrer geben Erz. Für Erz bekommst du Einheiten, Energie lässt sie leuchten. Gibst du zu viel aus, erlischt eine Einheit.
 
-- Sechs Galaxien mit 21 Planeten. Die ersten sind klein und bringen dir eins nach dem anderen bei.
-- Sechs Völker, jedes mit eigenen Gebäuden, eigenen Einheiten und eigenem Planeten.
-- Sieben Figuren, die etwas zu sagen haben, von Ring, deinem Begleiter, bis zu einer Maschine, die in einer Schleife festhängt.
-- Zehn Techniken. Ein gewonnener Planet kann dir eine für immer geben.
-- Freies Spiel: jedes Mal ein neuer Planet. Mit seiner Nummer spielt ein Freund denselben.
+- {galaxies} Galaxien, {systems} Sonnensysteme, {planets} Planeten. Die ersten sind klein und bringen dir eins nach dem anderen bei.
+- Auf jedem Planeten eine Geschichte. Du triffst einen Leuchtturmwärter, dessen Lampe nach innen leuchtet, eine Wirtin, deren Gäste zu satt zum Aufstehen sind, und eine Maschine, die in einer Schleife festhängt.
+- Sechs Völker, jedes mit eigenen Gebäuden und eigenen Einheiten. Manche haben die Häuser getauscht.
+- Manche Planeten liegen im Nebel. Auf anderen hältst du durch, bis der letzte Zug vorbei ist.
+- Techniken: Ein gewonnener Planet kann dir eine für immer geben.
+- Freies Spiel: jedes Mal ein neuer Planet, für ein bis vier Personen an einem Gerät. Mit seiner Nummer spielt ein Freund denselben Planeten. Wer fehlt, für den springt das Spiel ein.
 - Der Wochenplanet: derselbe für alle, ein Versuch am Tag, jeden Sonntag ein neuer.
-- 32 Erfolge, zwei Bestenlisten und ein Spielstand auf allen deinen Geräten, mit Play Spiele.
+- Erfolge, zwei Bestenlisten und ein Spielstand auf allen deinen Geräten, mit Play Spiele.
 - „Rückgängig“ nimmt alles aus deinem Zug zurück.
 - Punkte für jeden Planeten und ein schwerer Modus für Planeten, die du schon kennst.
 

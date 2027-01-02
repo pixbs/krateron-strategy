@@ -36,7 +36,7 @@ cargo x times                         milliseconds for each step of a picture
 cargo x sounds                        writes the sound files
 cargo x song <name>                   a song of the game as a file in .look, and how long it took
 cargo x pictures                      the pictures of the achievements for the stores, in .look/stores
-cargo x pictures page                 those of the App Store page in all languages, in .look/stores/page
+cargo x pictures page [language]      those of the pages at Apple and Google in all languages, or in one
 cargo x web                           the web build, in dist
 cargo x serve [port]                  the web build in a browser, http://localhost:8080
 cargo x scenes                        the names of all scenes";
@@ -72,7 +72,7 @@ fn main() -> ExitCode {
         ["web"] => web::build(),
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
         ["pictures"] => pictures::run(),
-        ["pictures", "page"] => pictures::page(),
+        ["pictures", "page", ref rest @ ..] => pictures::page(rest.first().copied()),
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())
