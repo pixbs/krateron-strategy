@@ -1,0 +1,79 @@
+# Garnet in French. What a line means: en/garnet.txt.
+# The belt is `ceinture`, tended is `soigné`. In a number stands a blank that never breaks, U+00A0.
+galaxy.garnet: Grenat
+galaxy.garnet.begin.1.ring: La moitié du peuple suivait un autre chef. Puis il m’a demandé du travail. J’ai dit : compte les aiguilles. Allons voir où il en est.
+galaxy.garnet.begin.2.other: Bien, tu te réveilles. Je suis Anneau. Je l’aide à mener notre peuple. On compte les aiguilles.
+galaxy.garnet.begin.3.ring: Je suis Anneau.
+galaxy.garnet.begin.4.other: C’est ce que j’ai dit.
+galaxy.garnet.begin.5.hood: Il y en a deux. Pourquoi il y en a deux ?
+galaxy.garnet.loss.1.other: Ça fait une défaite. Je l’ai notée. Reviens, et on continue à compter.
+
+planet.125: Le comptage
+planet.125.card: Ils comptent les aiguilles.|Leur anneau se dit Anneau.
+planet.125.start.1.other: 4 212 aiguilles jusqu’ici. Chacune rapporte 2 de minerai quand on marche dessus. N’y touche pas, s’il te plaît. Elles sont comptées.
+planet.125.start.2.ring: Ils comptent une aiguille en marchant dessus. Après, elle n’est plus là. Le nombre n’est donc jamais juste.
+planet.125.start.3.other: Il est juste à chaque fois. Pendant un instant.
+planet.125.start.4.ring: Ce travail vient de moi, alors on l’arrête. Dégage la ceinture avant eux et construis des panneaux. Sur terrain soigné, rien ne pousse.
+planet.125.midway.1.other: 4 260. La ceinture a repoussé. On reprend au début. Ça ne nous dérange pas. C’est du travail.
+planet.125.win.1.other: Tu as construit sur notre comptage. Il manque 31 aiguilles. J’ai noté qui c’était.
+planet.125.win.2.ring: Terrain soigné ne porte pas d’aiguilles. C’est ce qu’on sait de plus ancien.
+planet.125.win.3.other: Je sais. C’est moi qui te l’ai appris.
+planet.125.win.4.hood: Dis quelque chose que seul notre Anneau dirait.
+planet.125.win.5.ring: Capuche. Quoi que tu aies pris, repose-le.
+planet.125.win.6.other: Capuche. Quoi que tu aies pris, repose-le.
+planet.125.win.7.hood: Les deux stylos, alors.
+planet.125.again.1.other: Te revoilà. 4 212. Bien. On vient de recommencer.
+planet.125.hardstart.1.other: On a pris exemple sur toi. Maintenant, on construit sur chaque case comptée. C’est propre, et c’est long à prendre.
+planet.125.visit.1.other: 4 212. Ou 4 213. Viens voir.|Ne touche à rien.
+
+planet.126: Le recomptage
+planet.126.card: La jumelle du Comptage.|Cette fois, à toi de compter.
+planet.126.start.1.other: C’est encore la même planète.
+planet.126.start.2.ring: C’est sa jumelle. Personne ne sait les distinguer. Alors personne ne sait laquelle des deux a été comptée.
+planet.126.start.3.other: Donc on compte celle-ci aussi. Les miens trouvaient ton côté plus facile. Maintenant, ils y construisent, et toi, tu comptes.
+planet.126.start.4.ring: Soit. Ici, tu connais déjà le Minage : marche sur une aiguille, et elle rapporte 2 de minerai. Passe avant leurs panneaux.
+planet.126.midway.1.other: Tu comptes bien. Voici ta paie, comme pour nous tous. Ne la dépense pas en unités.
+planet.126.midway.2.ring: Dépense-la en unités.
+planet.126.win.1.other: Fini. 4 212, comme l’autre. Ce sont donc des jumelles. Je l’avais dit.
+planet.126.win.2.ring: Je l’avais dit.
+planet.126.win.3.other: Tu mènes bien. Mon chef serait encore en train d’expliquer comment on fait.
+planet.126.win.4.hood: Je ne les distingue plus. Je vais faire ce qu’aucun des deux ne dit.
+planet.126.again.1.other: Celle-ci est comptée. Ou bien c’était l’autre. Assieds-toi. On refait les deux, par précaution.
+planet.126.hardstart.1.other: Le compte était faux d’une aiguille. Les miens disent que c’était de ton côté. Leurs panneaux couvrent déjà la moitié de la ceinture.
+planet.126.visit.1.other: Comptée. À moins que ce soit|l’autre. Viens aider.
+
+planet.127: Gauche et droite
+planet.127.card: Leur peuple s’est divisé.|Jumeaux. Garde l’équilibre.
+planet.127.start.1.other: La moitié du peuple suit maintenant un autre chef.
+planet.127.start.2.ring: Cette phrase, je l’ai déjà dite.
+planet.127.start.3.other: Ils n’étaient pas d’accord sur le point de départ. Alors une moitié compte à partir de la gauche, et l’autre à partir de la droite.
+planet.127.start.4.ring: Des jumeaux. Si l’un tombe, l’autre prend tout et devient deux fois plus grand. Garde l’équilibre : prends à celui qui est en tête.
+planet.127.midway.1.other: Ils se sont croisés dans le nord sauvage, et chacun a perdu le compte. Tout a repoussé. Chacun dit que c’est la faute de l’autre.
+planet.127.win.1.other: Gauche : 2 106. Droite : 2 106. Chacun dit que l’autre a copié.
+planet.127.win.2.hood: Des jumeaux.
+planet.127.win.3.ring: Tu as pris autant à l’un qu’à l’autre. Personne ne peut dire qu’on a choisi un camp.
+planet.127.win.4.other: J’allais le dire.
+planet.127.again.1.other: Gauche et droite se font toujours concurrence. On te demande de te remettre entre les deux. Bien au milieu.
+planet.127.hardstart.1.other: Ils se sont réconciliés. Maintenant, les deux moitiés comptent à partir de la gauche. Vers toi.
+planet.127.visit.1.other: Gauche 2 106. Droite 2 106.|Toujours pas un mot entre eux.
+
+planet.128: La moitié de trop
+planet.128.card: Trois moitiés, un seul milieu.|La troisième dit : à peu près.
+planet.128.start.1.other: Une troisième moitié est partie. Elle ne compte pas, elle devine. À peu près quatre mille, dit-elle.
+planet.128.start.2.ring: Une troisième moitié, ça n’existe pas.
+planet.128.start.3.other: Dis-le-lui. Toutes les trois veulent le milieu. Les dernières aiguilles sont là, et qui les compte fixe le nombre.
+planet.128.start.4.ring: Ici aussi, tu connais le Minage. Va en plein milieu, et toutes les aiguilles repoussent, pour tout le monde. Alors prends-le en dernier.
+planet.128.start.5.other: Prends-le en premier.
+planet.128.midway.1.other: Le milieu a repoussé. On est de nouveau à 4 213. Ils venaient de se mettre d’accord sur un nombre.
+planet.128.win.1.other: Le milieu est compté : 4 212. La troisième moitié dit : à peu près quatre mille, on l’avait dit. Tout le monde a raison, et on arrête.
+planet.128.win.2.other: Emporte les couleurs de notre glace, pour ta boutique. Rouge grenat. Huit tons. Je les ai comptés.
+planet.128.win.3.ring: C’était mon plan.
+planet.128.win.4.other: C’était mon plan.
+planet.128.win.5.hood: Il y avait un plan ?
+planet.128.win.6.other: Chez moi, le chef parle toute la journée. Chez toi, jamais un mot. Tu échangerais ?
+planet.128.win.7.ring: Non.
+planet.128.win.8.other: Non. Moi non plus.
+planet.128.win.9.hood: Les voilà d’accord. C’est pire.
+planet.128.again.1.other: Toujours 4 212, et tout le monde a raison. Ils s’ennuient. Ils demandent si tu pourrais apporter une aiguille de plus.
+planet.128.hardstart.1.other: Une aiguille a poussé. 4 213. La troisième moitié dit que ça fait toujours à peu près quatre mille. Les deux autres, non.
+planet.128.visit.1.other: À peu près quatre mille. Tous|ont raison. Ne plante rien.

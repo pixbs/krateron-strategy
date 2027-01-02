@@ -1,0 +1,79 @@
+# Garnet in Indonesian. What a line means: en/garnet.txt.
+# Belt: sabuk karang. Tended: lahan terawat. A half: separuh, also the third one.
+galaxy.garnet: Garnet
+galaxy.garnet.begin.1.ring: Dulu separuh kaum kita ikut pemimpin lain. Lalu dia minta pekerjaan padaku. Kubilang: hitung karang. Mari kita lihat sudah sampai mana.
+galaxy.garnet.begin.2.other: Bagus, kamu sudah bangun. Aku Cincin. Kubantu dia memimpin kaum kita. Kami menghitung karang.
+galaxy.garnet.begin.3.ring: Aku Cincin.
+galaxy.garnet.begin.4.other: Itu yang tadi kubilang.
+galaxy.garnet.begin.5.hood: Mereka ada dua. Kenapa mereka ada dua?
+galaxy.garnet.loss.1.other: Satu kekalahan. Sudah kucatat. Datanglah lagi, kita lanjut menghitung.
+
+planet.125: Hitungan
+planet.125.card: Separuh lain sibuk berhitung.|Cincin mereka mengaku Cincin.
+planet.125.start.1.other: Sejauh ini 4.212 karang. Tiap karang yang kami masuki berharga 2 bijih. Tolong jangan sentuh satu pun. Semua sudah dihitung.
+planet.125.start.2.ring: Mereka menghitung karang dengan memasukinya. Lalu karangnya hilang. Jadi angkanya tak pernah tepat.
+planet.125.start.3.other: Tiap kali tepat. Untuk sesaat.
+planet.125.start.4.ring: Pekerjaan ini dariku, jadi kita yang mengakhirinya. Bersihkan sabuk karang duluan, bangun panel. Di lahan terawat karang tak tumbuh.
+planet.125.midway.1.other: 4.260. Sabuk karangnya tumbuh lagi. Kami mulai lagi dari awal. Tidak apa-apa. Namanya juga pekerjaan.
+planet.125.win.1.other: Panelmu berdiri di atas hitungan kami. Kurang 31 karang. Sudah kucatat siapa pelakunya.
+planet.125.win.2.ring: Di lahan terawat karang tak tumbuh. Itu hal tertua yang kita tahu.
+planet.125.win.3.other: Aku tahu. Aku yang mengajarkannya padamu.
+planet.125.win.4.hood: Coba bilang sesuatu yang cuma akan dikatakan Cincin kita.
+planet.125.win.5.ring: Tudung. Apa pun yang kamu ambil, kembalikan.
+planet.125.win.6.other: Tudung. Apa pun yang kamu ambil, kembalikan.
+planet.125.win.7.hood: Ya sudah. Pulpennya, dua-duanya.
+planet.125.again.1.other: Kamu kembali. 4.212. Bagus. Kami baru saja mulai lagi dari awal.
+planet.125.hardstart.1.other: Kami belajar darimu. Sekarang kami membangun di tiap petak yang sudah dihitung. Rapi, dan lama kalau mau direbut.
+planet.125.visit.1.other: 4.212. Atau 4.213. Datanglah.|Lihat saja, jangan sentuh.
+
+planet.126: Hitungan ulang
+planet.126.card: Kembaran planet “Hitungan”.|Kali ini kamu yang menghitung.
+planet.126.start.1.other: Ini planet yang sama lagi.
+planet.126.start.2.ring: Ini kembarannya. Tak ada yang bisa membedakan keduanya. Jadi tak ada yang tahu mana yang sudah kalian hitung.
+planet.126.start.3.other: Kalau begitu yang ini juga dihitung. Kata kaumku, sisi kalian lebih mudah. Jadi mereka duduk dan membangun di sana, kalian menghitung.
+planet.126.start.4.ring: Baiklah. Di sini kamu sudah bisa Bongkar: tiap karang yang kamu masuki berharga 2 bijih. Masuki sebelum panel mereka berdiri di sana.
+planet.126.midway.1.other: Hitunganmu bagus. Ini upahnya, sama seperti kami semua. Jangan dipakai untuk unit.
+planet.126.midway.2.ring: Pakai untuk unit.
+planet.126.win.1.other: Selesai. 4.212, sama dengan yang satunya. Jadi memang kembar. Sudah kubilang.
+planet.126.win.2.ring: Sudah kubilang.
+planet.126.win.3.other: Kamu pandai memimpin. Kalau pemimpinku, sampai sekarang masih menjelaskan caranya.
+planet.126.win.4.hood: Aku sudah tak bisa membedakan mereka. Aku akan melakukan yang tidak disuruh dua-duanya.
+planet.126.again.1.other: Yang ini sudah dihitung. Atau yang satunya. Duduklah. Kita hitung lagi dua-duanya, supaya pasti.
+planet.126.hardstart.1.other: Hitungannya meleset satu. Kata kaumku, salahnya di sisimu. Separuh sabuk karang sudah mereka tutup dengan panel.
+planet.126.visit.1.other: Sudah dihitung. Atau mungkin|yang satunya. Datang, bantu.
+
+planet.127: Kiri dan kanan
+planet.127.card: Kaum mereka terbelah dua.|Kembar. Jaga tetap seimbang.
+planet.127.start.1.other: Separuh dari kaum kami sekarang ikut pemimpin lain.
+planet.127.start.2.ring: Kalimat itu sudah pernah kuucapkan.
+planet.127.start.3.other: Mereka tak sepakat mulai dari mana. Jadi separuh menghitung dari kiri, separuh lagi dari kanan.
+planet.127.start.4.ring: Kembar. Kalau satu jatuh, yang lain mengambil semuanya dan jadi dua kali lebih besar. Jaga tetap seimbang: rebut dari yang unggul.
+planet.127.midway.1.other: Mereka bertemu di utara yang liar, dan dua-duanya lupa hitungan. Di sana karang tumbuh lagi. Mereka saling menyalahkan.
+planet.127.win.1.other: Kiri dapat 2.106. Kanan dapat 2.106. Masing-masing bilang yang lain menyontek.
+planet.127.win.2.hood: Kembar.
+planet.127.win.3.ring: Kamu mengambil dari keduanya sama rata. Tak ada yang bisa bilang kita memihak.
+planet.127.win.4.other: Aku baru saja mau bilang begitu.
+planet.127.again.1.other: Kiri dan kanan masih beradu hitungan. Mereka minta kamu berdiri di antara mereka lagi. Tepat di tengah.
+planet.127.hardstart.1.other: Mereka sudah berbaikan. Sekarang dua-duanya menghitung dari kiri. Ke arahmu.
+planet.127.visit.1.other: Kiri 2.106. Kanan 2.106.|Masih belum saling bicara.
+
+planet.128: Yang ganjil
+planet.128.card: Tiga separuh, satu tengah.|Yang ketiga cuma menebak.
+planet.128.start.1.other: Separuh ketiga juga pergi. Mereka tidak menghitung, mereka menebak. Kira-kira empat ribu, katanya.
+planet.128.start.2.ring: Tidak ada separuh ketiga.
+planet.128.start.3.other: Bilang itu pada mereka. Ketiganya mau bagian tengah. Karang terakhir ada di sana, dan siapa yang menghitungnya menentukan angkanya.
+planet.128.start.4.ring: Di sini pun kamu bisa Bongkar. Masuki petak paling tengah, dan semua karang tumbuh lagi, untuk semua. Jadi rebut itu paling akhir.
+planet.128.start.5.other: Rebut itu paling awal.
+planet.128.midway.1.other: Bagian tengah tumbuh lagi. Jadi 4.213 lagi. Padahal mereka baru saja sepakat soal angkanya.
+planet.128.win.1.other: Tengahnya sudah dihitung: 4.212. Kata separuh ketiga: kira-kira empat ribu, seperti kata kami. Semua benar, jadi mereka berhenti.
+planet.128.win.2.other: Bawalah warna es kami, untuk tokomu. Merah garnet. Delapan rona. Sudah kuhitung.
+planet.128.win.3.ring: Itu rencanaku.
+planet.128.win.4.other: Itu rencanaku.
+planet.128.win.5.hood: Memangnya ada rencana?
+planet.128.win.6.other: Pemimpinku bicara sepanjang hari. Pemimpinmu tak pernah bilang apa-apa. Mau tukar?
+planet.128.win.7.ring: Tidak.
+planet.128.win.8.other: Tidak. Aku juga tidak.
+planet.128.win.9.hood: Sekarang mereka sepakat. Itu lebih parah.
+planet.128.again.1.other: Masih 4.212, dan semua benar. Mereka bosan. Mereka bertanya apa kamu bisa membawakan satu karang lagi.
+planet.128.hardstart.1.other: Ada satu karang tumbuh. 4.213. Kata separuh ketiga, itu masih kira-kira empat ribu. Kata dua yang lain, bukan.
+planet.128.visit.1.other: Kira-kira empat ribu. Semua|benar. Jangan tanam apa pun.

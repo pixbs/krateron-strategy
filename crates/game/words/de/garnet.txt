@@ -1,0 +1,79 @@
+# Garnet in German. What a line means: en/garnet.txt.
+# The belt is `Gürtel`, tended is `gepflegt`. Nobody is `Deiner`, that would be a he: `Führung`, for both leaders.
+galaxy.garnet: Granat
+galaxy.garnet.begin.1.ring: Unser halbes Volk folgte einmal einem anderen Anführer. Er bat um Arbeit. Ich sagte: „Zähl die Felsnadeln.“ Mal sehen, wie weit er ist.
+galaxy.garnet.begin.2.other: Gut, du bist wach. Ich bin Ring. Ich helfe ihm, unser Volk zu führen. Wir zählen Felsnadeln.
+galaxy.garnet.begin.3.ring: Ich bin Ring.
+galaxy.garnet.begin.4.other: Das habe ich gesagt.
+galaxy.garnet.begin.5.hood: Das sind zwei. Warum sind das zwei?
+galaxy.garnet.loss.1.other: Das macht eine Niederlage. Ich habe sie aufgeschrieben. Komm wieder, dann zählen wir weiter.
+
+planet.125: Die Zählung
+planet.125.card: Die anderen zählen Felsnadeln.|Ihr Ring sagt, er ist Ring.
+planet.125.start.1.other: Bis jetzt 4.212 Felsnadeln. Jede, in die wir hineinlaufen, bringt 2 Erz. Bitte fass keine an. Sie sind gezählt.
+planet.125.start.2.ring: Sie zählen eine Felsnadel, indem sie hineinlaufen. Dann ist sie weg. Also stimmt die Zahl nie.
+planet.125.start.3.other: Sie stimmt jedes Mal. Einen Moment lang.
+planet.125.start.4.ring: Ich gab ihnen die Arbeit, also beenden wir sie. Räum den Gürtel, bevor sie ihn zählen, und bau Solarzellen. Gepflegtes Land bleibt frei.
+planet.125.midway.1.other: 4.260. Der Gürtel ist nachgewachsen. Wir fangen vorn wieder an. Das macht uns nichts aus. Es ist Arbeit.
+planet.125.win.1.other: Du hast auf unserer Zählung gebaut. 31 Felsnadeln fehlen. Ich habe aufgeschrieben, wer es war.
+planet.125.win.2.ring: Gepflegtes Land trägt keine Felsnadeln. Das ist das Älteste, was wir wissen.
+planet.125.win.3.other: Ich weiß. Das hast du von mir.
+planet.125.win.4.hood: Sag etwas, das nur unser Ring sagen würde.
+planet.125.win.5.ring: Kapuze. Was immer du mitgenommen hast, leg es zurück.
+planet.125.win.6.other: Kapuze. Was immer du mitgenommen hast, leg es zurück.
+planet.125.win.7.hood: Also beide Stifte.
+planet.125.again.1.other: Da bist du wieder. 4.212. Gut. Wir haben gerade von vorn angefangen.
+planet.125.hardstart.1.other: Wir haben von dir gelernt. Jetzt bauen wir auf jedes Feld, das wir gezählt haben. Das ist ordentlich, und du kommst langsamer voran.
+planet.125.visit.1.other: 4.212. Oder 4.213. Komm und|sieh nach. Fass nichts an.
+
+planet.126: Die Nachzählung
+planet.126.card: Der Zwilling der Zählung.|Diesmal zählst du.
+planet.126.start.1.other: Das ist noch einmal derselbe Planet.
+planet.126.start.2.ring: Das ist sein Zwilling. Niemand kann die beiden unterscheiden. Also weiß auch niemand, welchen ihr gezählt habt.
+planet.126.start.3.other: Dann zählen wir den hier auch. Meine Leute sagen, deine Seite sah leichter aus. Also sitzen sie jetzt dort und bauen, und du zählst.
+planet.126.start.4.ring: Also gut. Abbau kannst du hier schon: Jede Felsnadel, in die du hineinläufst, bringt 2 Erz. Sei schneller als ihre Solarzellen.
+planet.126.midway.1.other: Du zählst gut. Hier ist der Lohn, wie für alle bei uns. Gib ihn nicht für Einheiten aus.
+planet.126.midway.2.ring: Gib ihn für Einheiten aus.
+planet.126.win.1.other: Fertig. 4.212, genau wie der andere. Also sind es Zwillinge. Das habe ich gleich gesagt.
+planet.126.win.2.ring: Das habe ich gleich gesagt.
+planet.126.win.3.other: Du führst gut. Mein Anführer würde jetzt noch erklären, wie das geht.
+planet.126.win.4.hood: Ich kann sie nicht mehr unterscheiden. Ich mache einfach, was keiner von beiden sagt.
+planet.126.again.1.other: Der hier ist gezählt. Oder der andere. Setz dich. Wir machen beide noch einmal, zur Sicherheit.
+planet.126.hardstart.1.other: Wir lagen um eine daneben. Meine Leute sagen, es war auf deiner Seite. Den halben Gürtel haben sie schon zugebaut.
+planet.126.visit.1.other: Gezählt. Oder es war der|andere. Komm und hilf mit.
+
+planet.127: Links und rechts
+planet.127.card: Ihr Volk ist geteilt. Halte|die Zwillinge gleichauf.
+planet.127.start.1.other: Die Hälfte unseres Volkes folgt jetzt einem anderen Anführer.
+planet.127.start.2.ring: Diesen Satz habe ich schon einmal gesagt.
+planet.127.start.3.other: Sie waren sich nicht einig, wo man anfängt. Also zählt die eine Hälfte von links und die andere von rechts.
+planet.127.start.4.ring: Zwillinge. Fällt einer, nimmt der andere alles und ist doppelt so groß. Halte sie gleichauf: Nimm Land von dem, der gerade vorn liegt.
+planet.127.midway.1.other: Im wilden Norden sind sie sich begegnet und haben sich beide verzählt. Er ist wieder zugewachsen. Schuld ist jeweils der andere.
+planet.127.win.1.other: Links hat 2.106. Rechts hat 2.106. Jeder sagt, der andere hat abgeschrieben.
+planet.127.win.2.hood: Zwillinge.
+planet.127.win.3.ring: Du hast beiden gleich viel genommen. Niemand kann sagen, wir hätten Partei ergriffen.
+planet.127.win.4.other: Das wollte ich gerade sagen.
+planet.127.again.1.other: Links und rechts zählen immer noch um die Wette. Sie bitten dich, wieder dazwischenzugehen. Genau in der Mitte.
+planet.127.hardstart.1.other: Sie haben sich vertragen. Jetzt zählen beide Hälften von links. In deine Richtung.
+planet.127.visit.1.other: Links 2.106. Rechts 2.106.|Sie reden immer noch nicht.
+
+planet.128: Überzählig
+planet.128.card: Drei Hälften, eine Mitte.|Die dritte rät nur.
+planet.128.start.1.other: Eine dritte Hälfte ist gegangen. Sie zählt nicht, sie rät. Ungefähr viertausend, sagt sie.
+planet.128.start.2.ring: Es gibt keine dritte Hälfte.
+planet.128.start.3.other: Sag ihr das. Alle drei wollen die Mitte. Dort stehen die letzten Felsnadeln, und wer sie zählt, bestimmt die Zahl.
+planet.128.start.4.ring: Abbau kannst du auch hier. Betritt das Feld genau in der Mitte, und alle Felsnadeln wachsen nach, für alle. Also nimm es zuletzt.
+planet.128.start.5.other: Nimm es zuerst.
+planet.128.midway.1.other: Die Mitte ist nachgewachsen. Das macht wieder 4.213. Gerade hatten sie sich auf eine Zahl geeinigt.
+planet.128.win.1.other: Die Mitte ist gezählt: 4.212. Die dritte Hälfte sagt: ungefähr viertausend, wie gesagt. Also haben alle recht und hören auf.
+planet.128.win.2.other: Nimm die Farben von unserem Eis mit, für deinen Shop. Granatrot. Acht Töne. Ich habe gezählt.
+planet.128.win.3.ring: Das war mein Plan.
+planet.128.win.4.other: Das war mein Plan.
+planet.128.win.5.hood: Es gab einen Plan?
+planet.128.win.6.other: Meine Führung redet den ganzen Tag. Deine sagt nie ein Wort. Würdest du tauschen?
+planet.128.win.7.ring: Nein.
+planet.128.win.8.other: Nein. Ich auch nicht.
+planet.128.win.9.hood: Jetzt sind sie sich einig. Das ist schlimmer.
+planet.128.again.1.other: Immer noch 4.212, und alle haben recht. Sie langweilen sich. Sie fragen, ob du noch eine Felsnadel mitbringen kannst.
+planet.128.hardstart.1.other: Eine Felsnadel ist gewachsen. 4.213. Die dritte Hälfte sagt, das sind immer noch ungefähr viertausend. Die anderen beiden nicht.
+planet.128.visit.1.other: Ungefähr viertausend. Alle|haben recht. Pflanz nichts.

@@ -1,0 +1,79 @@
+# Garnet in Korean. What a line means: en/garnet.txt.
+# The two Rings say 반말 to each other and 해요 to the player. 세요 reads as an order too: write 세고 있어요 for "they count".
+galaxy.garnet: 석류석
+galaxy.garnet.begin.1.ring: 예전에 우리 중 절반은 다른 대장을 따랐어요. 그 대장이 일거리를 달라기에, 뾰족바위를 세라고 했어요. 얼마나 셌는지 보러 가죠.
+galaxy.garnet.begin.2.other: 좋아요, 깨어났네요. 나는 고리예요. 우리를 이끄는 건 우리 대장이고, 나는 도와요. 우리는 뾰족바위를 세고 있어요.
+galaxy.garnet.begin.3.ring: 나는 고리예요.
+galaxy.garnet.begin.4.other: 방금 내가 한 말이야.
+galaxy.garnet.begin.5.hood: 고리가 둘이야. 왜 둘이야?
+galaxy.garnet.loss.1.other: 한 번 졌네요. 적어 뒀어요. 다시 오세요. 이어서 세면 돼요.
+
+planet.125: 개수 세기
+planet.125.card: 저쪽 절반이 뾰족바위를 센다.|저쪽 고리도 자기가 고리란다.
+planet.125.start.1.other: 지금까지 뾰족바위 4,212개예요. 하나에 들어갈 때마다 광석 2가 나와요. 부디 건드리지 마세요. 세어 둔 거예요.
+planet.125.start.2.ring: 저쪽은 들어가서 세는데, 들어가면 뾰족바위가 사라져요. 그래서 개수가 맞을 때가 없어요.
+planet.125.start.3.other: 셀 때마다 맞아. 잠깐은.
+planet.125.start.4.ring: 내가 준 일이니 우리가 끝내죠. 저쪽이 세기 전에 뾰족바위 띠를 치우고, 패널을 지으세요. 돌보는 땅에는 다시 안 자라요.
+planet.125.midway.1.other: 4,260개예요. 띠가 또 자랐어요. 맨 앞부터 다시 세면 돼요. 괜찮아요. 일이니까요.
+planet.125.win.1.other: 우리가 세어 둔 자리에 지었네요. 31개가 모자라요. 누가 그랬는지 적어 뒀어요.
+planet.125.win.2.ring: 돌보는 땅에는 뾰족바위가 안 자라요. 우리가 아는 가장 오래된 이치예요.
+planet.125.win.3.other: 알아. 내가 가르쳐 준 거야.
+planet.125.win.4.hood: 우리 고리만 할 수 있는 말을 해 봐.
+planet.125.win.5.ring: 후드. 뭘 가져왔든, 도로 갖다 놔.
+planet.125.win.6.other: 후드. 뭘 가져왔든, 도로 갖다 놔.
+planet.125.win.7.hood: 그럼 펜, 두 자루 다 갖다 놓을게.
+planet.125.again.1.other: 또 왔네요. 4,212개예요. 잘됐어요. 막 처음부터 다시 세기 시작했거든요.
+planet.125.hardstart.1.other: 그쪽한테 배웠어요. 이제 우리도 세어 둔 칸마다 지어요. 깔끔하고, 빼앗는 데 오래 걸려요.
+planet.125.visit.1.other: 4,212개. 아니면 4,213개.|보러 오세요. 만지지는 말고요.
+
+planet.126: 다시 세기
+planet.126.card: "개수 세기"의 쌍둥이 별.|이번에는 우리가 센다.
+planet.126.start.1.other: 또 같은 별이네요.
+planet.126.start.2.ring: 그 별의 쌍둥이야. 아무도 구별 못 해. 그러니 둘 중 어느 쪽을 셌는지도 아무도 몰라.
+planet.126.start.3.other: 그럼 이 별도 세죠. 다들 그쪽 자리가 더 쉬워 보였대요. 그래서 이번엔 우리가 거기 앉아서 짓고, 세는 건 그쪽이에요.
+planet.126.start.4.ring: 그러죠. 채석은 이미 배웠어요. 뾰족바위 하나에 들어가면 광석 2예요. 저쪽 패널이 들어서기 전에 먼저 들어가세요.
+planet.126.midway.1.other: 잘 세네요. 여기 일당이에요. 다들 받는 만큼이에요. 유닛에는 쓰지 마세요.
+planet.126.midway.2.ring: 유닛에 쓰세요.
+planet.126.win.1.other: 끝났어요. 4,212개, 다른 별과 똑같아요. 그러니 쌍둥이예요. 내가 말했잖아요.
+planet.126.win.2.ring: 내가 말했잖아요.
+planet.126.win.3.other: 잘 이끄네요. 우리 대장이라면 아직도 설명하고 있을 거예요.
+planet.126.win.4.hood: 이젠 누가 누군지 모르겠어. 둘 다 안 시킨 것만 할래.
+planet.126.again.1.other: 이 별은 다 셌어요. 아니면 다른 별을 셌거나요. 앉으세요. 확실하게 둘 다 다시 세죠.
+planet.126.hardstart.1.other: 개수가 하나 틀렸어요. 다들 그쪽 자리에서 틀렸대요. 벌써 띠의 절반에 패널을 지었어요.
+planet.126.visit.1.other: 다 셌어요. 이 별이 맞다면요.|와서 도와주세요.
+
+planet.127: 왼쪽과 오른쪽
+planet.127.card: 저쪽이 둘로 갈라졌다.|쌍둥이다. 균형을 맞추자.
+planet.127.start.1.other: 우리 중 절반은 이제 다른 대장을 따라요.
+planet.127.start.2.ring: 전에 내가 한 말이야.
+planet.127.start.3.other: 어디부터 셀지 정하지 못했어요. 그래서 절반은 왼쪽부터, 절반은 오른쪽부터 세고 있어요.
+planet.127.start.4.ring: 쌍둥이예요. 하나가 무너지면 다른 하나가 다 차지해서 두 배로 커져요. 균형을 맞추세요. 앞선 쪽 땅을 빼앗으면 돼요.
+planet.127.midway.1.other: 임자 없는 북쪽에서 마주치는 바람에, 둘 다 세던 수를 잊었어요. 거긴 또 자랐고요. 서로 상대 탓이래요.
+planet.127.win.1.other: 왼쪽은 2,106개. 오른쪽은 2,106개. 서로 상대가 베꼈대요.
+planet.127.win.2.hood: 쌍둥이네.
+planet.127.win.3.ring: 양쪽에서 똑같이 빼앗았네요. 한쪽 편을 들었다고는 아무도 못 해요.
+planet.127.win.4.other: 내가 막 하려던 말이야.
+planet.127.again.1.other: 왼쪽과 오른쪽은 아직도 겨루듯 세고 있어요. 또 사이에 서 달래요. 균형을 맞춰서요.
+planet.127.hardstart.1.other: 둘이 화해했어요. 이제 둘 다 왼쪽부터 세고 있어요. 그쪽한테 다가가면서요.
+planet.127.visit.1.other: 왼쪽 2,106개. 오른쪽 2,106개.|아직도 서로 말을 안 해요.
+
+planet.128: 나머지 하나
+planet.128.card: 절반이 셋, 한가운데는 하나.|셋째 절반은 어림만 한다.
+planet.128.start.1.other: 셋째 절반이 떨어져 나갔어요. 세지 않고 어림해요. 4천 개쯤이래요.
+planet.128.start.2.ring: 셋째 절반이란 건 없어.
+planet.128.start.3.other: 그건 그 절반한테 말해. 셋 다 한가운데를 노려. 마지막 뾰족바위가 거기 있고, 그걸 세는 쪽이 개수를 정해.
+planet.128.start.4.ring: 채석은 여기서도 이미 배웠어요. 딱 한가운데 칸에 들어가면 뾰족바위가 모두 다시 자라요. 누구나 덕을 봐요. 그러니 맨 마지막에 차지하세요.
+planet.128.start.5.other: 맨 먼저 차지하세요.
+planet.128.midway.1.other: 한가운데가 또 자랐어요. 다시 4,213개예요. 막 개수에 합의한 참이었어요.
+planet.128.win.1.other: 한가운데를 셌어요. 4,212개예요. 셋째 절반은 "말한 대로 4천 개쯤"이래요. 그러니 모두 맞아요. 다들 세는 걸 그만뒀어요.
+planet.128.win.2.other: 우리 얼음 색을 가져가세요. 상점에서 쓸 수 있어요. 석류석 붉은색이에요. 모두 여덟 색이에요. 내가 셌어요.
+planet.128.win.3.ring: 내 계획대로예요.
+planet.128.win.4.other: 내 계획대로예요.
+planet.128.win.5.hood: 계획이 있었어?
+planet.128.win.6.other: 우리 대장은 하루 종일 말해. 너희를 이끄는 분은 한마디도 안 하고. 바꿀래?
+planet.128.win.7.ring: 아니.
+planet.128.win.8.other: 아니. 나도 안 바꿔.
+planet.128.win.9.hood: 이번엔 둘이 마음이 맞네. 그게 더 무서워.
+planet.128.again.1.other: 여전히 4,212개고, 모두 맞아요. 다들 심심하대요. 뾰족바위 하나만 더 가져다줄 수 있냐고 묻네요.
+planet.128.hardstart.1.other: 뾰족바위 하나가 자랐어요. 4,213개예요. 셋째 절반은 그래도 4천 개쯤이래요. 다른 둘은 아니래요.
+planet.128.visit.1.other: 4천 개쯤. 모두 맞아요.|아무것도 심지 마세요.

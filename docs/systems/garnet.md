@@ -119,7 +119,7 @@ Numbers are a first guess, the bots measure them.
 | start | Other, calm | A third half has left. They do not count, they guess. About four thousand, they say. |
 | start | Ring, calm | There is no third half. |
 | start | Other, calm | Tell them that. All three want the middle. The last spires stand there, and who counts them names the number. |
-| start | Ring, thinking | Who holds the middle has three neighbours. Take it last. |
+| start | Ring, thinking | You know Harvest here too. Walk into the very middle, and all the spires grow again, for everybody. So take it last. |
 | start | Other, calm | Take it first. |
 | midway | Other, calm | The middle has grown again. That is 4,213 once more. They had just agreed on a number. |
 | win | Other, calm | The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped. |
