@@ -48,7 +48,7 @@ async function look(version) {
   console.log([
     `Build ${number} of ${version}, the one of the tag: ${state}`,
     `The group ${GROUP} ${inside ? 'has it' : 'does not have it'}`,
-    `Review: ${review ? `${review.betaReviewState}, sent ${review.submittedDate}` : 'not sent'}`,
+    `Review: ${review?.betaReviewState ?? 'not sent'}`,
     `"What to test": ${told.sort().join(' ') || 'in no language'}`,
     `Testers are told after a yes: ${detail?.attributes.autoNotifyEnabled ? 'yes' : 'no'}`,
   ].join('\n'));
