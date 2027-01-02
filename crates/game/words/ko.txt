@@ -589,6 +589,7 @@ logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한
 logbook.tether: 담당자는 양식에 도장을 찍는다. 도장을 찍기 위한 양식도 있다.
 logbook.shell: 전망을 늘 깔끔하게 지킨다. 그런데 한가운데에 내가 서 있다.
 logbook.fortress: 백 년 동안 성벽을 쌓아 놓고, 손님을 기다린다.
+logbook.planets: 별
 
 # WHO SPEAKS
 who.ring: 고리
