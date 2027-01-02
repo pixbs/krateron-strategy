@@ -64,6 +64,22 @@ impl Near {
         self.stages.iter_mut().find(|(known, _)| *known == here).map(|(_, stage)| stage)
     }
 
+    /// The one that is here looks another way. It stays as it was turned.
+    pub fn dress(&mut self, mut new: Stage) {
+        if let Some(stage) = self.stage() {
+            if stage.is_taken() {
+                new.lie(stage.view());
+            }
+            *stage = new;
+        }
+    }
+
+    /// Only the one that is here stays.
+    pub fn tidy(&mut self) {
+        let here = self.here;
+        self.stages.retain(|(known, _)| Some(*known) == here);
+    }
+
     /// The one that is here and somebody touched: it does nothing by itself any more.
     fn taken(&mut self) -> Option<&mut Stage> {
         self.stage().filter(|stage| stage.is_taken())

@@ -80,6 +80,7 @@ const PARTS: &[Scene] = &[
     ("character-bellows", || Moods::of(Who::Bellows)),
     ("character-level", || Moods::of(Who::Level)),
     ("character-needle", || Moods::of(Who::Needle)),
+    ("character-cage", || Moods::of(Who::Cage)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
@@ -88,7 +89,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         title::SCENES,
         map::SCENES,
         crate::store::SCENES,
-        free::SCENES,
+        crate::tabs::SCENES,
         guide::SCENES,
         languages::SCENES,
         settings::SCENES,

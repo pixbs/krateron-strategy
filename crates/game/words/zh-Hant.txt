@@ -80,10 +80,17 @@ key.galaxy: 銀河
 key.page-before: 上一頁
 key.next-page: 下一頁
 key.find: 搜尋
-key.size: 大小
-key.rivals: 對手
-key.sharp: 智力
 key.new: 換一顆
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 佔地{percent}%
+key.ground: 地表
+key.colours: 顏色
+seat.sharp: 智力{sharp}
+seat.person: 玩家
+seat.none: 無
+seat.ai: AI
 key.unit: 小隊
 key.panels: 光能板
 key.drill: 鑽機
@@ -512,8 +519,6 @@ store.short: 還差{coins}枚金幣
 store.price: {coins}枚金幣
 
 # Free play.
-free.planet: 星球{number}
-free.number: 同一個編號，永遠是同一顆星球。
 free.size: 先選星球大小。
 free.rivals: 再選幾個對手。
 free.sharp: 再選對手的智力。
@@ -556,6 +561,7 @@ who.lamp: 提燈
 who.bellows: 風箱
 who.level: 水平尺
 who.needle: 唱針
+who.cage: 鳥籠
 
 # Screen reader.
 said.unit: {rank}級小隊
@@ -623,9 +629,6 @@ said.gives: 給{gift}
 said.coins: 金幣，{now}枚
 said.page-before: 上一頁
 said.next-page: 下一頁
-said.size: 大小{size}
-said.rivals: {rivals}個對手
-said.sharp: 智力{sharp}
 said.number: 編號{number}
 
 page.name: Krateron
