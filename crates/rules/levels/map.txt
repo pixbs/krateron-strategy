@@ -89,6 +89,6 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
-cloud swapped after home
+cloud swapped after 4 of home
 
 galaxy salt
