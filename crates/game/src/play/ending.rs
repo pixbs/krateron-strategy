@@ -11,8 +11,7 @@ use planet::Frame as Free;
 use planet::build::marks::Marks;
 use planet::build::world::{Looks, Race};
 use rules::{
-    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, sky,
-    weekly,
+    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, sky, weekly,
 };
 
 use super::everybody::Everybody;
