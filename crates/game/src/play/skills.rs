@@ -51,6 +51,8 @@ const DRAGS: i32 = 4;
 thread_local! {
     /// 0 sky, 1 organ, 2 hive.
     static LOOK: Cell<usize> = const { Cell::new(0) };
+    /// How the sky turns: 0 soft, 1 the stars stand still, 2 as it was first.
+    static WAY: Cell<usize> = const { Cell::new(0) };
     static ASKED: Cell<bool> = const { Cell::new(false) };
 }
 
@@ -58,6 +60,12 @@ thread_local! {
 pub(crate) fn sketch(look: usize) {
     LOOK.set(look.min(2));
     ASKED.set(true);
+}
+
+/// Another way for the sky to turn, and its screen opens if it is not there.
+pub(crate) fn sketch_sky(way: usize) {
+    WAY.set(way.min(2));
+    sketch(0);
 }
 
 /// Whether the screen was asked for from outside, once.
@@ -474,6 +482,13 @@ pub(crate) struct Tree {
     /// Sky: the angle in front, and how fast it goes, in radians a second.
     turn: f64,
     spin: f64,
+    /// On its way to the chain in hand, and whether a finger has just let it go.
+    goes: Option<Goes>,
+    dropped: bool,
+    /// How much of a trail the stars have, below 0 the other way.
+    glow: f64,
+    /// Milliseconds since the chains have changed places at once.
+    swapped: Option<f64>,
     /// Organ: how much of the room for names each chain has.
     wide: [f64; CHAINS.len()],
     /// The planet with this radius.
@@ -481,6 +496,19 @@ pub(crate) struct Tree {
     /// To be heard now.
     pub sounds: Vec<Sound>,
     moves: bool,
+}
+
+/// From one chain to another: at first slowly, at last slowly.
+struct Goes {
+    chain: usize,
+    from: f64,
+    by: f64,
+    seconds: f64,
+    long: f64,
+}
+
+fn way() -> usize {
+    WAY.get()
 }
 
 fn look() -> usize {
@@ -559,10 +587,24 @@ impl Tree {
             let away = (chain as f64 * sky::APART - self.turn + std::f64::consts::PI)
                 .rem_euclid(std::f64::consts::TAU)
                 - std::f64::consts::PI;
-            let way = if still || away.abs() < 0.004 { away } else { away * (1.0 - (-seconds * 8.0).exp()) };
-            self.turn += way;
-            self.spin = if still || seconds <= 0.0 { 0.0 } else { way / seconds };
+            if way() == 2 {
+                let part = if still || away.abs() < 0.004 { 1.0 } else { 1.0 - (-seconds * 8.0).exp() };
+                self.turn += away * part;
+                self.spin = if still || seconds <= 0.0 { 0.0 } else { away * part / seconds };
+            } else {
+                self.turns(chain, away, seconds, still);
+            }
+        } else if way() != 2 {
+            // A finger that rests lets the stars rest.
+            self.spin *= (-seconds * 12.0).exp();
         }
+        let wanted = if self.spin.abs() < 0.3 { 0.0 } else { self.spin.signum() };
+        let away = wanted - self.glow;
+        self.glow += away.clamp(-seconds * 3.5, seconds * 3.5);
+        if still {
+            self.glow = 0.0;
+        }
+        self.swapped = self.swapped.map(|before| before + ms).filter(|ms| *ms < motion::FLAP);
         let mut widens = false;
         for (at, wide) in self.wide.iter_mut().enumerate() {
             let away = f64::from(u8::from(at == chain)) - *wide;
@@ -578,6 +620,8 @@ impl Tree {
             || self.moment.is_some()
             || dragged
             || self.spin != 0.0
+            || self.glow != 0.0
+            || self.swapped.is_some()
             || widens
             || std::mem::replace(&mut self.look, look()) != look();
         let plan = Plan::new(zones);
@@ -594,6 +638,30 @@ impl Tree {
         let fresh = shown || moves || self.moves;
         self.moves = moves;
         fresh
+    }
+
+    /// The sky goes to the chain in hand: softly, or the chains change places at once.
+    fn turns(&mut self, chain: usize, away: f64, seconds: f64, still: bool) {
+        self.spin = 0.0;
+        if away.abs() < 1e-6 {
+            (self.goes, self.dropped) = (None, false);
+            return;
+        }
+        if still || way() == 1 && !self.dropped {
+            self.turn += away;
+            (self.goes, self.glow) = (None, away.signum());
+            self.swapped = Some(0.0);
+            return;
+        }
+        if self.goes.as_ref().is_none_or(|goes| goes.chain != chain) {
+            let long = 0.3 + 0.13 * away.abs() / sky::APART;
+            self.goes = Some(Goes { chain, from: self.turn, by: away, seconds: 0.0, long });
+        }
+        let Some(goes) = &mut self.goes else { return };
+        goes.seconds += seconds;
+        let part = (goes.seconds / goes.long).min(1.0);
+        self.turn = goes.from + goes.by * part * part * (3.0 - 2.0 * part);
+        self.spin = goes.by * 6.0 * part * (1.0 - part) / goes.long;
     }
 
     /// Seconds until there is something new. None: it stands still.
@@ -673,6 +741,7 @@ impl Tree {
                         self.turn -= gone.clamp(-0.5, 0.5);
                         self.spin = -gone.clamp(-0.5, 0.5) * 60.0;
                         (held.at, held.drags) = ([x, y], true);
+                        self.goes = None;
                     }
                     return Touched::Held;
                 }
@@ -720,7 +789,9 @@ impl Tree {
 
     /// The sky was let go: the nearest chain comes to the front.
     fn comes_to_rest(&mut self, game: &Match) -> Touched {
-        let to = ((self.turn + self.spin * 0.05) / sky::APART).round() as i64;
+        self.dropped = true;
+        let throws = if way() == 2 { self.spin * 0.05 } else { 0.0 };
+        let to = ((self.turn + throws) / sky::APART).round() as i64;
         self.front(game, to.rem_euclid(CHAINS.len() as i64) as usize)
     }
 
@@ -849,7 +920,13 @@ impl Tree {
         let layout = self.layout(&plan);
         let ms = if self.still { 0.0 } else { self.ms };
         if look() == 0 {
-            sky::stars(picture, layout.planet, self.turn, self.spin * 0.035, ms / 1000.0);
+            let [_, _, width, height] = plan.field;
+            let near = (f64::from(width.min(height)) * 0.62, way() == 0);
+            if way() == 2 {
+                sky::stars(picture, layout.planet, self.turn, self.spin * 0.035, ms / 1000.0);
+            } else {
+                sky::calm(picture, layout.planet, near, (self.turn, self.glow), ms / 1000.0);
+            }
         } else {
             draw_stars(picture, &Camera { at: [0.0; 2], zoom: 1.0 }, ms / 1000.0);
         }
@@ -1044,7 +1121,8 @@ impl Tree {
             if moment.was[id] != state && moment.ms >= at { moment.ms - at } else { f64::INFINITY }
         });
         let opened = self.moment.as_ref().is_some_and(|moment| matches!(moment.was[id], State::Closed(_)));
-        if since < 400.0 && (opened || state == State::Learnt) {
+        let since = self.swapped.unwrap_or(since);
+        if self.swapped.is_none() && since < 400.0 && (opened || state == State::Learnt) {
             let out = radius + 2 + (since / 30.0) as i32;
             ring(picture, [x, y], out, if since < 200.0 { Tone::Snow } else { Tone::Glacier });
         }

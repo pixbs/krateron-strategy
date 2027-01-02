@@ -104,3 +104,38 @@ pub(super) fn stars(picture: &mut Picture, [x, y]: [i32; 2], turn: f64, rush: f6
         }
     }
 }
+
+/// The same, calmer: far from the planet no star ever moves. `glow`: how much of a trail each has, from 0 to 1, and its
+/// sign says where the sky goes. `soft`: those near the planet go a quarter of the way, else none moves at all.
+pub(super) fn calm(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    (edge, soft): (f64, bool),
+    (turn, glow): (f64, f64),
+    seconds: f64,
+) {
+    picture.clear(Tone::Night);
+    let mut seed = 7_u32;
+    let mut next = || {
+        seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+        f64::from(seed >> 12) / f64::from(1 << 20)
+    };
+    let far = f64::from(picture.width.max(picture.height) as i32);
+    for i in 0..510 {
+        let (angle, out) = (next() * TAU, next().sqrt() * if i < 420 { far } else { edge });
+        let near = (1.0 - out / edge).max(0.0);
+        let angle = if soft { angle - turn * near * 0.25 } else { angle };
+        let bright = i % 7 == 0;
+        let blinks = ((seconds * 2.0) as usize + i).is_multiple_of(5);
+        let long =
+            glow.abs() * if soft { 16.0 * near.sqrt() } else { 11.0 * (1.0 - out / (edge * 2.0)).max(0.0) };
+        // One that stands still grows to both sides.
+        let first = if soft { 0 } else { -(long as i32) / 2 };
+        for step in (first..=first + long as i32).rev() {
+            let (sin, cos) = (angle + glow.signum() * f64::from(step) / out.max(1.0)).sin_cos();
+            let light = if soft { step < 3 } else { step.abs() < 2 };
+            let tone = if bright && !blinks && light { Tone::Glacier } else { Tone::Shade };
+            picture.set(x + (sin * out) as i32, y - (cos * out) as i32, tone);
+        }
+    }
+}

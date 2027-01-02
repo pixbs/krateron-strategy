@@ -32,7 +32,7 @@ function tell() {
 speak()
 
 // The sketch: nothing is kept.
-const LOOKS = ['sky', 'organ', 'hive'], MOMENTS = ['start', 'middle', 'all'], BAR = 44
+const MOMENTS = ['start', 'middle', 'all'], BAR = 44
 const scene = true, chosen = { looks: 0, moments: 0 }
 const begin = (name) => { write(name); game.start_scene() }
 begin('sky-start')
@@ -133,7 +133,7 @@ for (const id of ['looks', 'moments']) {
     else {
       // Only the screen of the skills knows this name.
       const open = read(game.controls()).includes('Salvage')
-      begin(`${open ? LOOKS[chosen.looks] : 'turn'}-${MOMENTS[at]}`)
+      begin(`${open ? 'sky' : 'turn'}-${MOMENTS[at]}`)
       slow()
       measure()
     }

@@ -192,6 +192,9 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
 fn moment(scene: &str, size: &str, control: &str) -> Outcome {
     let mut game = Game::scene(scene).ok_or("no such scene")?;
     game.input(Input::Screen(screen(size)?));
+    if let Ok(way) = std::env::var("WAY") {
+        game.sketch(way.parse().map_err(|_| "a number")?);
+    }
     (0..20).for_each(|_| drop(game.frame(0.05)));
     game.input(Input::Control(control.parse().map_err(|_| "a number")?));
     let mut all: Option<kit::Picture> = None;
@@ -204,9 +207,10 @@ fn moment(scene: &str, size: &str, control: &str) -> Outcome {
             wide.set(x as i32, y as i32, *tone);
         }
         all = Some(wide);
-        (0..10).for_each(|_| drop(game.frame(0.017)));
+        (0..4).for_each(|_| drop(game.frame(0.017)));
     }
-    let file = root().join(format!(".look/moment-{scene}-{size}.png"));
+    let file =
+        root().join(format!(".look/moment-{scene}-{size}-{}.png", std::env::var("WAY").unwrap_or_default()));
     fs::write(file, png::write(&all.expect("ten pictures"), 1)).map_err(|why| why.to_string())
 }
 
