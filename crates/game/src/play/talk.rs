@@ -448,7 +448,7 @@ pub(crate) const SCENES: &[Scene] = &[
                 .collect();
             let unit = |rank, at: usize| Then::Units(Side::Blue, rank, vec![free[at]]);
             let then = vec![unit(Rank::One, 0), unit(Rank::Two, free.len() / 2)];
-            level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), then }]);
+            level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), or: None, then }]);
         };
         other(34, asks, &[])
     }),
