@@ -1,0 +1,108 @@
+# Quartz in Korean. What a line means: en/quartz.txt.
+# Lines that come back are the same to the letter. Tomorrow is cut after 내일이 of 내일이래, on 105. Evening, 저녁, is cut to 저녀...
+# Needle speaks 합니다 with a soft 네요 and 세요, and no 저희: that is the officer. A record that jumps: 바늘이 튀다.
+galaxy.quartz: 석영
+galaxy.quartz.loss.1.needle: 좋네요. 전부 담았습니다. 아침부터 한 번 더 갈까요?
+
+planet.102: 오늘
+planet.102.card: 후드의 부대가 늦는다.|집에 오는 건 내일이란다.
+planet.102.start.1.hood: 올해 내 부대는 얼음 위의 하얀 집을 받았어. 일주일 전에 집에 왔어야 하는데.
+planet.102.start.2.hood: 부대에 전화해 봤어. 집에 오는 건 내일이래.
+planet.102.start.3.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.102.start.4.ring: 바늘은 별의 소리를 모아요. 부대는 하루가 끝나야 집에 가요. 우리가 이겨서 오늘을 끝내죠.
+planet.102.start.5.ring: 부대는 더 좋은 쪽에서 깨어났어요. 패널이 셋이죠. 유닛은 우리가 하나 많아요. 호수를 도세요.
+planet.102.rival.1.hood: 살살 해. 아직도 내 부대에서 제일 잘하는 애들이란 말이야.
+planet.102.midway.1.needle: 정오입니다. 동쪽 호숫가에서 보초가 교대합니다. 군화 소리 들리시나요? 좋네요.
+planet.102.midway.2.hood: 내 유닛이 둘 더 왔네. 나한텐 아무도 말 안 했는데.
+planet.102.win.1.needle: 좋은 하루였습니다. 아침, 정오, 끝에 고함 조금. 전부 담았습니다. 그리고 이제 저녀...
+planet.102.win.2.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.102.win.3.ring: 오늘 아침에도 똑같이 말했는데.
+planet.102.win.4.hood: 누가?
+planet.102.again.1.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.102.again.2.ring: 알아요.
+planet.102.hardstart.1.needle: 레코드를 하도 틀어서 닳았습니다. 오늘은 조금 빠르게 돌아갑니다.
+planet.102.hardstart.2.ring: 그래서 벌써 3턴에 정오가 와요. 게다가 셋이 와요.
+planet.102.visit.1.needle: 얼음 위의 하루,|테이크 1. 느낌이 좋네요.
+
+planet.103: 또 오늘
+planet.103.card: 같은 하루. 그런데 밤새|호수가 얼었다.
+planet.103.start.1.hood: 부대에 전화해 봤어. 집에 오는 건 내일이래.
+planet.103.start.2.ring: 어제도 그렇게 말했어. 토씨 하나 안 틀리고.
+planet.103.start.3.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.103.start.4.ring: 같은 날이에요. 하나만 달라요. 밤새 호수 한가운데가 얼었어요. 지름길이죠. 저쪽한테도요.
+planet.103.midway.1.ring: 정오예요. 이제 동쪽 호숫가로 둘이 들어와요. 누가 서 있으면 못 들어오고요.
+planet.103.midway.2.hood: 내 유닛이 둘 더 왔네. 나한텐 아무도 말 안 했는데.
+planet.103.midway.3.ring: 내가 말했어. 방금.
+planet.103.win.1.needle: 좋은 하루였습니다. 누군가 호수 위를 걸었네요. 처음 담은 소리입니다. 그리고 이제 저녀...
+planet.103.win.2.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.103.win.3.ring: 테이크 1. 또 테이크 1이네요.
+planet.103.again.1.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.103.again.2.ring: 알아요. 호수가 얼었죠.
+planet.103.hardstart.1.needle: 오늘은 얼음이 얇습니다. 소리로 압니다.
+planet.103.hardstart.2.ring: 얼음길에 처음부터 저쪽 랭크 2가 서 있어요. 정오에는 셋이 오고요.
+planet.103.visit.1.needle: 누가 호수 위를 걸었습니다.|밤마다 그 대목을 틀지요.
+
+planet.104: 아직 오늘
+planet.104.card: 같은 하루를 다 외운 부대.|전보다 더 빠르다.
+planet.104.start.1.hood: 부대에 전화해 봤어. 집에 오는 건 내일이래.
+planet.104.start.2.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.104.start.3.hood: 저 말, 전에도 하지 않았어?
+planet.104.start.4.ring: 하나만 달라요. 저쪽이 오늘을 다 외웠어요. 유닛이 움직이고, 전기 3으로 한 번 더 움직여요.
+planet.104.start.5.ring: 그 전기는 땅에서 나와요. 패널 셋에서 제일 많이 나오고요. 패널부터 빼앗으세요.
+planet.104.midway.1.ring: 정오예요.
+planet.104.midway.2.hood: 이제 내 유닛이 둘 더 와. 동쪽 호숫가로.
+planet.104.midway.3.hood: 내가 그걸 어떻게 알았지?
+planet.104.win.1.needle: 좋은 하루였습니다. 오늘은 무척 빨라서 정오를 놓칠 뻔했네요. 그리고 이제 저녀...
+planet.104.win.2.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.104.win.3.ring: 몇 번째 테이크인지 내가 셀게요. 누군가는 세야죠.
+planet.104.again.1.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.104.again.2.ring: 알아요. 저쪽이 빠르죠.
+planet.104.hardstart.1.needle: 오늘은 망설임이 없네요. 걸음마다 박자가 딱 맞습니다.
+planet.104.hardstart.2.ring: 연습을 더 했어요. 둘은 랭크 2예요. 패널마다 유닛도 하나씩 서 있고요.
+planet.104.visit.1.needle: 그날은 무척 빨랐습니다.|정오를 놓칠 뻔했지요.
+
+planet.105: 오늘, 한 번 더
+planet.105.card: 같은 하루. 그런데 깨 보니|저쪽 집이다.
+planet.105.start.1.hood: 부대에 전화해 봤어. 집에 오는 건 내일이... 우리가 왜 걔네 집에 있어?
+planet.105.start.2.ring: 하나만 달라요. 오늘은 우리가 저쪽 호숫가에서, 저쪽이 우리 호숫가에서 깨어났어요.
+planet.105.start.3.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.105.start.4.hood: 패널 셋에, 호수도 보이고. 내 부대, 잘 사네. 더 자주 놀러 와야겠어.
+planet.105.midway.1.needle: 정오입니다. 동쪽 호숫가에서 보초가 교대합니다.
+planet.105.midway.2.ring: 우리 편으로 왔네요. 보초는 부대가 아니라 집에 딸려 있어요.
+planet.105.midway.3.hood: 난 이 하루가 마음에 들어.
+planet.105.win.1.needle: 좋은 하루였습니다. 소리가 거꾸로였지만, 그래도 좋았습니다. 그리고 이제 저녀...
+planet.105.win.2.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.105.win.3.hood: 정말 좋은 하루였는데. 이건 그냥 남겨 두면 안 돼?
+planet.105.win.4.ring: 어차피 또 와. 그게 문제야.
+planet.105.again.1.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.105.again.2.ring: 알아요. 저쪽 집이죠.
+planet.105.hardstart.1.needle: 오늘은 누군가 기분이 안 좋네요. 군화 소리로 압니다.
+planet.105.hardstart.2.ring: 집을 돌려 달래요. 둘은 랭크 2고, 땅 욕심도 많아졌어요.
+planet.105.visit.1.needle: 그날은 소리가 거꾸로였지요.|그래도 좋았습니다.
+
+planet.106: 오늘 밤
+planet.106.card: 같은 하루, 늦은 시간.|6턴에 바늘이 튄다.
+planet.106.start.1.hood: 부대에 전화해 봤어. 집에 오는 건...
+planet.106.start.2.ring: 내일. 알아. 이번이 테이크 5야. 내가 셌어.
+planet.106.start.3.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 1.
+planet.106.start.4.ring: 하나만 달라요. 시간이 늦었어요. 6턴에 바늘이 튀면, 저쪽에 아침이 다시 와요.
+planet.106.start.5.ring: 그럼 저쪽 유닛이 깨어난 자리에 또 서요. 누가 먼저 서 있으면 못 서요. 먼저 가 계세요.
+planet.106.midway.1.hood: 정오야. 내 유닛이 둘 더 와. 동쪽 호숫가로.
+planet.106.midway.2.ring: 기억하는구나.
+planet.106.midway.3.hood: 내가 왜 그 말을 했는지 모르겠어.
+planet.106.midway2.1.needle: 여기입니다. 여기서 튀네요. 저녁엔 이끄는 분이 한마디 하시는데, 그쪽 분은 말씀이 없으세요.
+planet.106.midway2.2.needle: 거기서 바늘이 소리를 못 찾습니다. 그래서 아침으로 돌아갑니다.
+planet.106.midway2.3.ring: 저쪽에 아침이 다시 왔어요. 지금 선 자리를 지키세요.
+planet.106.win.1.hood: 한마디라면 내가 할게. 나 아는 말 많아.
+planet.106.win.2.needle: 이끄는 분이 하셔야 합니다.
+planet.106.win.3.needle: 잠시만요. 소리를 너무 작게 했나 보네요. 키워 보겠습니다.
+planet.106.win.4.needle: 들리시나요? 아무것도 없는 게 아닙니다. 누군가 다음 수를 생각하는 소리입니다.
+planet.106.win.5.ring: 늘 그랬습니다.
+planet.106.win.6.needle: 제가 가진 가장 조용한 레코드네요. 그리고 이제 저녁입니다.
+planet.106.win.7.hood: 내 부대가 집에 왔어. 긴 하루였대.
+planet.106.win.8.needle: 이걸 가져가세요. 좋은 수는 한 번 더 두어도 됩니다. 전기 3으로 유닛이 한 번 더 움직입니다.
+planet.106.win.9.ring: 그게 "재이동"이에요. 이제부터 배울 수 있어요.
+planet.106.again.1.needle: 녹음 들어갑니다. 조용히 부탁드립니다. 얼음 위의 하루, 테이크 2.
+planet.106.hardstart.1.needle: 레코드를 떨어뜨렸습니다. 흠집이 새로 났네요. 아주 작은 겁니다.
+planet.106.hardstart.2.ring: 이제 5턴에 튀어요. 8턴에 한 번 더 튀고요.
+planet.106.visit.1.needle: 가장 조용한 레코드입니다.|크게 틀어 놓습니다.

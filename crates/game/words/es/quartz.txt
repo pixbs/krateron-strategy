@@ -1,0 +1,109 @@
+# Quartz in Spanish. What a line means: en/quartz.txt.
+# The same to the letter on all five planets: `Grabando. ... toma uno.`, `Llamé a mi tropa. ...`,
+# `Dos más de los míos. A mí nadie me avisa.`, `Solo cambia una cosa`, `Y ahora, la noch...` (la noche)
+# Aguja is `ella`, says `ustedes` to the party and `usted` to the player. No bare `su` for the troop: `de la tropa`.
+galaxy.quartz: Cuarzo
+galaxy.quartz.loss.1.needle: Precioso. Lo tengo todo. ¿Otra vez, desde la mañana?
+
+planet.102: Hoy
+planet.102.card: La tropa de Capucha tarda.|Dice que vuelve mañana.
+planet.102.start.1.hood: A mi tropa le tocaron este año las casas blancas del hielo. Tenía que haber vuelto hace una semana.
+planet.102.start.2.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
+planet.102.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.102.start.4.ring: Aguja colecciona el sonido de los planetas. Y una tropa no vuelve a casa en mitad del día. Así que acábalo tú: quítaselo a la tropa.
+planet.102.start.5.ring: La tropa despertó en la mejor orilla: allí hay tres paneles. Nosotros tenemos una unidad más. Rodea el lago.
+planet.102.rival.1.hood: Con cuidado. Esas siguen siendo mis mejores unidades.
+planet.102.midway.1.needle: Mediodía. Cambio de guardia en la orilla este. ¿Oyen las botas? Precioso.
+planet.102.midway.2.hood: Dos más de los míos. A mí nadie me avisa.
+planet.102.win.1.needle: Un buen día. Una mañana, un mediodía, unos gritos al final. Lo tengo todo. Y ahora, la noch...
+planet.102.win.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.102.win.3.ring: Eso mismo dijo esta mañana.
+planet.102.win.4.hood: ¿Quién?
+planet.102.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.102.again.2.ring: Ya lo sé.
+planet.102.hardstart.1.needle: El disco está gastado de tanto sonar. Hoy va un poco rápido.
+planet.102.hardstart.2.ring: Así que el mediodía llega ya en el turno 3. Y trae tres unidades.
+planet.102.visit.1.needle: Un día en el hielo, toma uno.|Tengo un buen presentimiento.
+
+planet.103: Hoy otra vez
+planet.103.card: El mismo día. Pero el lago|se congeló durante la noche.
+planet.103.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
+planet.103.start.2.ring: Eso dijiste ayer. Palabra por palabra.
+planet.103.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.103.start.4.ring: Es el mismo día. Solo cambia una cosa: anoche se congeló el centro del lago. Ese camino es corto. Para la tropa también.
+planet.103.midway.1.ring: Mediodía. Ahora llegan dos unidades de la tropa a la orilla este, a menos que ya haya alguien ahí.
+planet.103.midway.2.hood: Dos más de los míos. A mí nadie me avisa.
+planet.103.midway.3.ring: Te avisé yo. Hace un momento.
+planet.103.win.1.needle: Un buen día. Y alguien cruzó el lago a pie. Ese sonido no lo tenía. Y ahora, la noch...
+planet.103.win.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.103.win.3.ring: Toma uno. Otra vez.
+planet.103.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.103.again.2.ring: Ya lo sé. El lago está congelado.
+planet.103.hardstart.1.needle: Hoy el hielo está fino. Lo oigo.
+planet.103.hardstart.2.ring: Un rango 2 de la tropa está en el paso desde el principio. Y el mediodía trae tres unidades.
+planet.103.visit.1.needle: Alguien cruzó el lago a pie.|Pongo esa parte cada noche.
+
+planet.104: Todavía hoy
+planet.104.card: El mismo día. La tropa se lo|sabe de memoria y va rápido.
+planet.104.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
+planet.104.start.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.104.start.3.hood: ¿Aguja no dijo eso antes?
+planet.104.start.4.ring: Solo cambia una cosa. La tropa se sabe este día de memoria: una unidad se mueve y, por 3 de energía, se mueve otra vez.
+planet.104.start.5.ring: La energía viene del territorio de la tropa, y sobre todo de los tres paneles. Tómalos primero.
+planet.104.midway.1.ring: Mediodía.
+planet.104.midway.2.hood: Ahora llegan dos más de los míos a la orilla este.
+planet.104.midway.3.hood: ¿Y cómo sabía yo eso?
+planet.104.win.1.needle: Un buen día. Hoy fue muy rápido, casi me pierdo el mediodía. Y ahora, la noch...
+planet.104.win.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.104.win.3.ring: Voy a contar las tomas. Alguien tiene que hacerlo.
+planet.104.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.104.again.2.ring: Ya lo sé. Van rápido.
+planet.104.hardstart.1.needle: Hoy se mueven con tanta seguridad. Ni un paso en falso.
+planet.104.hardstart.2.ring: Más práctica: dos de ellos ya son de rango 2. Y hay una unidad en cada panel de la tropa.
+planet.104.visit.1.needle: Ese día fue muy rápido. Casi|me pierdo el mediodía.
+
+planet.105: Hoy, una vez más
+planet.105.card: El mismo día. Pero despiertas|en casa de la tropa.
+planet.105.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa maña... ¿Por qué estamos en casa de mi tropa?
+planet.105.start.2.ring: Solo cambia una cosa. Hoy despertamos nosotros en la orilla de la tropa, y la tropa en la nuestra.
+planet.105.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.105.start.4.hood: Tres paneles. Vista al lago. Mi tropa vive bien. Debería venir más a menudo.
+planet.105.midway.1.needle: Mediodía. Cambio de guardia en la orilla este.
+planet.105.midway.2.ring: Esta vez está de nuestro lado. La guardia es de la casa, no de la tropa.
+planet.105.midway.3.hood: Me gusta este día.
+planet.105.win.1.needle: Un buen día. Sonó al revés, pero bien. Y ahora, la noch...
+planet.105.win.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.105.win.3.hood: Qué día tan bueno. ¿Nos podemos quedar con este?
+planet.105.win.4.ring: Lo tendremos otra vez. Ese es el problema.
+planet.105.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.105.again.2.ring: Ya lo sé. En casa de la tropa.
+planet.105.hardstart.1.needle: Hoy alguien está de mal humor. Se le oye en las botas.
+planet.105.hardstart.2.ring: La tropa quiere recuperar la casa: dos de ellos son de rango 2, y tienen hambre de terreno.
+planet.105.visit.1.needle: Ese día sonó al revés.|Pero sonó bien.
+
+planet.106: Esta noche
+planet.106.card: El mismo día, pero es tarde.|En el turno 6 salta la aguja.
+planet.106.start.1.hood: Llamé a mi tropa. Dice que...
+planet.106.start.2.ring: Mañana. Ya lo sé. Esta es la toma cinco. Llevo la cuenta.
+planet.106.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
+planet.106.start.4.ring: Solo cambia una cosa: es tarde. En el turno 6 la aguja salta hacia atrás, y vuelve la mañana de la tropa.
+planet.106.start.5.ring: Entonces las unidades de la tropa vuelven a donde despertaron, a menos que ya haya alguien ahí. Que ese alguien seas tú.
+planet.106.midway.1.hood: Mediodía. Dos más de los míos en la orilla este.
+planet.106.midway.2.ring: Te acuerdas.
+planet.106.midway.3.hood: No sé por qué dije eso.
+planet.106.midway2.1.needle: Aquí. Aquí es donde salta. Por la noche, quien guía el día dice unas palabras. Quien los guía a ustedes no dice nada.
+planet.106.midway2.2.needle: La aguja no encuentra ningún sonido ahí. Y vuelve a caer en la mañana.
+planet.106.midway2.3.ring: Volvió la mañana de la tropa. No sueltes el terreno que pisas.
+planet.106.win.1.hood: Yo puedo decir unas palabras por todos. Me sé muchas.
+planet.106.win.2.needle: Tiene que decirlas quien los guía.
+planet.106.win.3.needle: Un momento. Quizá lo tenía muy bajo. Voy a subirlo.
+planet.106.win.4.needle: Ahí. No está vacío. Hay alguien pensando qué hacer ahora.
+planet.106.win.5.ring: Siempre lo hubo.
+planet.106.win.6.needle: El disco más silencioso que tengo. Y ahora, la noche.
+planet.106.win.7.hood: Mi tropa ya está en casa. Dice que fue un día largo.
+planet.106.win.8.needle: Llévese esto. Una buena jugada puede repetirse: por 3 de energía, una unidad se mueve otra vez.
+planet.106.win.9.ring: Es la Doble jugada. Desde ahora puedes aprenderla.
+planet.106.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma dos.
+planet.106.hardstart.1.needle: Se me cayó el disco. Tiene una raya nueva. Solo una pequeña.
+planet.106.hardstart.2.ring: Ahora salta en el turno 5. Y otra vez en el turno 8.
+planet.106.visit.1.needle: Mi disco más silencioso.|Lo pongo a todo volumen.

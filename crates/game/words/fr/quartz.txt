@@ -1,0 +1,109 @@
+# Quartz in French. What a line means: en/quartz.txt.
+# The same to the letter on all five planets: `On enregistre. ... première prise.`, `J’ai appelé ma troupe. ...`,
+# `Encore deux des miens. Personne ne me dit rien.`, `Une seule chose a changé`, `Et maintenant, la soir...` (la soirée)
+# Aiguille is `elle` and says `vous` to everybody. The troop is `la troupe, elle`, its units are `ils`.
+galaxy.quartz: Quartz
+galaxy.quartz.loss.1.needle: Merveilleux. J’ai tout. Encore une fois, depuis le matin ?
+
+planet.102: Aujourd’hui
+planet.102.card: La troupe de Capuche tarde.|Elle promet de rentrer demain.
+planet.102.start.1.hood: Cette année, ma troupe a eu les maisons blanches sur la glace. Elle devait rentrer il y a une semaine.
+planet.102.start.2.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
+planet.102.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.102.start.4.ring: Aiguille collectionne le son des planètes. Une troupe ne rentre pas en pleine journée. Alors on la termine : à toi de la leur prendre.
+planet.102.start.5.ring: La troupe s’est réveillée sur la meilleure rive, avec trois panneaux. Nous, on a une unité de plus. Fais le tour du lac.
+planet.102.rival.1.hood: Doucement avec elles. Ce sont toujours mes meilleures unités.
+planet.102.midway.1.needle: Midi. Relève de la garde sur la rive est. Vous entendez les bottes ? Merveilleux.
+planet.102.midway.2.hood: Encore deux des miens. Personne ne me dit rien.
+planet.102.win.1.needle: Une belle journée. Une matinée, un midi, quelques cris à la fin. J’ai tout. Et maintenant, la soir...
+planet.102.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.102.win.3.ring: C’est ce qu’elle a dit ce matin.
+planet.102.win.4.hood: Qui ça ?
+planet.102.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.102.again.2.ring: Je sais.
+planet.102.hardstart.1.needle: Le disque est usé à force de tourner. Il va un peu vite aujourd’hui.
+planet.102.hardstart.2.ring: Alors leur midi arrive dès le tour 3. Et il amène trois unités.
+planet.102.visit.1.needle: Première prise sur la glace.|J’ai un bon pressentiment.
+
+planet.103: Encore aujourd’hui
+planet.103.card: La même journée. Mais le lac|a gelé pendant la nuit.
+planet.103.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
+planet.103.start.2.ring: Tu l’as déjà dit hier. Mot pour mot.
+planet.103.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.103.start.4.ring: C’est la même journée. Une seule chose a changé : cette nuit, le milieu du lac a gelé. Par là, c’est court. Pour eux aussi.
+planet.103.midway.1.ring: Midi. Deux des leurs arrivent maintenant sur la rive est, sauf si quelqu’un s’y trouve déjà.
+planet.103.midway.2.hood: Encore deux des miens. Personne ne me dit rien.
+planet.103.midway.3.ring: Si. Moi. À l’instant.
+planet.103.win.1.needle: Une belle journée. Et quelqu’un a marché sur le lac. Ce son-là, je ne l’avais pas. Et maintenant, la soir...
+planet.103.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.103.win.3.ring: Première prise. Encore.
+planet.103.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.103.again.2.ring: Je sais. Le lac est gelé.
+planet.103.hardstart.1.needle: La glace est mince aujourd’hui. Je l’entends.
+planet.103.hardstart.2.ring: Un de leurs rangs 2 tient le passage dès le départ. Et leur midi amène trois unités.
+planet.103.visit.1.needle: Quelqu’un a marché sur le lac.|J’écoute ça toutes les nuits.
+
+planet.104: Toujours aujourd’hui
+planet.104.card: La même journée. La troupe la|sait par cœur et va plus vite.
+planet.104.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
+planet.104.start.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.104.start.3.hood: Aiguille n’a pas déjà dit ça ?
+planet.104.start.4.ring: Une seule chose a changé. Ils connaissent cette journée par cœur : une de leurs unités bouge, puis bouge encore, pour 3 d’énergie.
+planet.104.start.5.ring: L’énergie vient de leur territoire, et surtout des trois panneaux. Prends-les d’abord.
+planet.104.midway.1.ring: Midi.
+planet.104.midway.2.hood: Et voilà encore deux des miens sur la rive est.
+planet.104.midway.3.hood: Comment je savais ça, moi ?
+planet.104.win.1.needle: Une belle journée. Très rapide aujourd’hui, j’ai failli manquer midi. Et maintenant, la soir...
+planet.104.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.104.win.3.ring: Je vais compter les prises. Il faut bien que quelqu’un le fasse.
+planet.104.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.104.again.2.ring: Je sais. Ils vont vite.
+planet.104.hardstart.1.needle: Ils sont si sûrs d’eux aujourd’hui. Pas un faux pas.
+planet.104.hardstart.2.ring: Encore de l’entraînement : deux de leurs unités sont au rang 2. Et il y a une unité sur chacun de leurs panneaux.
+planet.104.visit.1.needle: Très rapide, cette journée.|J’ai failli manquer midi.
+
+planet.105: Aujourd’hui, bis
+planet.105.card: La même journée. Mais tu te|réveilles chez la troupe.
+planet.105.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre dem... Qu’est-ce qu’on fait chez elle ?
+planet.105.start.2.ring: Une seule chose a changé. Aujourd’hui, on se réveille sur leur rive, et eux sur la nôtre.
+planet.105.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.105.start.4.hood: Trois panneaux. Vue sur le lac. Ma troupe est bien installée. Je devrais venir plus souvent.
+planet.105.midway.1.needle: Midi. Relève de la garde sur la rive est.
+planet.105.midway.2.ring: Cette fois, elle est pour nous. La garde va avec la maison, pas avec la troupe.
+planet.105.midway.3.hood: Elle me plaît, cette journée.
+planet.105.win.1.needle: Une belle journée. Elle sonnait à l’envers, mais elle était belle. Et maintenant, la soir...
+planet.105.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.105.win.3.hood: C’était une si bonne journée. On peut garder celle-là ?
+planet.105.win.4.ring: On l’aura encore. C’est bien le problème.
+planet.105.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.105.again.2.ring: Je sais. On est chez eux.
+planet.105.hardstart.1.needle: Quelqu’un est de mauvaise humeur aujourd’hui. Je l’entends aux bottes.
+planet.105.hardstart.2.ring: Ils veulent récupérer leur maison : deux de leurs unités sont au rang 2, et ils sont avides de terrain.
+planet.105.visit.1.needle: Ce jour-là sonnait à l’envers.|Mais c’était beau.
+
+planet.106: Ce soir
+planet.106.card: La même journée, mais tard.|Au tour 6, l’aiguille saute.
+planet.106.start.1.hood: J’ai appelé ma troupe. Elle dit...
+planet.106.start.2.ring: Demain. Je sais. C’est la cinquième prise. J’ai compté.
+planet.106.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
+planet.106.start.4.ring: Une seule chose a changé : il est tard. Au tour 6, l’aiguille saute en arrière, et pour eux, le matin revient.
+planet.106.start.5.ring: Alors leurs unités reviennent là où elles se sont réveillées, sauf si quelqu’un s’y trouve déjà. À toi d’y être.
+planet.106.midway.1.hood: Midi. Encore deux des miens sur la rive est.
+planet.106.midway.2.ring: Tu t’en souviens.
+planet.106.midway.3.hood: Je ne sais pas pourquoi j’ai dit ça.
+planet.106.midway2.1.needle: Là. C’est là que ça saute. Le soir, la personne qui mène la journée dit un mot. La vôtre ne dit rien.
+planet.106.midway2.2.needle: L’aiguille ne trouve aucun son à cet endroit. Elle retombe sur le matin.
+planet.106.midway2.3.ring: Leur matin est revenu. Garde ce que tu tiens.
+planet.106.win.1.hood: Je peux dire un mot pour nous. J’en connais beaucoup.
+planet.106.win.2.needle: Il faut que ce soit la personne qui vous mène.
+planet.106.win.3.needle: Un instant. C’était peut-être trop bas. Je monte le son.
+planet.106.win.4.needle: Voilà. Ce n’est pas rien. C’est quelqu’un qui réfléchit à la suite.
+planet.106.win.5.ring: Ça l’a toujours été.
+planet.106.win.6.needle: Mon disque le plus silencieux. Et maintenant, la soirée.
+planet.106.win.7.hood: Ma troupe est rentrée. Elle dit que la journée a été longue.
+planet.106.win.8.needle: Emportez ceci. Un bon pas mérite d’être refait : pour 3 d’énergie, une unité bouge une fois de plus.
+planet.106.win.9.ring: C’est le Double pas. Désormais, tu peux l’apprendre.
+planet.106.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, deuxième prise.
+planet.106.hardstart.1.needle: J’ai fait tomber le disque. Il y a une nouvelle rayure. Une toute petite.
+planet.106.hardstart.2.ring: Maintenant, il saute au tour 5. Et encore une fois au tour 8.
+planet.106.visit.1.needle: Mon disque le plus silencieux.|Je le passe très fort.

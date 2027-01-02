@@ -132,6 +132,7 @@ key.sound: 効果音
 key.music: 音楽
 key.language: 言語
 key.guide: 遊び方
+key.logbook: 日誌
 key.again: やり直す
 key.map: マップ
 key.give-up: 降参
@@ -139,7 +140,8 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
-key.follow: カメラ 追従
+key.follow: 相手を 追う
+key.north: 北を上に
 key.talks-once: 会話 1回だけ
 key.talks-every: 会話 毎回
 key.unhear: 聞き直す
@@ -409,10 +411,14 @@ gift.free: 自由対戦
 gift.size-6: サイズ6
 gift.rivals-3: 相手3人
 gift.sharp: 賢い相手
+gift.hold: 守りきる
+gift.end: みんな
 gift-text.free: 名前のない星で遊べる。
 gift-text.size-6: 自由対戦でサイズ6が選べる。
 gift-text.rivals-3: 自由対戦で3人目の相手が選べる。
 gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
+gift-text.hold: 自由対戦で新しい目標が選べる。
+gift-text.end: ストアでみんなのユニットと建物が選べる。
 
 # THE END
 end.name: {planet}は|{side}の手に
@@ -548,6 +554,33 @@ guide.bases: ランク2は基地を取れる。基地を失った土地や分断
 guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、何も止められなくなる。
 guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。もう誰も進めないときは負け。
 guide.hold-out: 守りきれば勝ちの星もある。最後のターンが終わるまで、基地をひとつでも残そう。何ターン終わったかは、星のまわりのバーでわかる。印のあるマスには、次のターンに相手のユニットが来る。先に何か置けば来られない。
+
+# THE LOGBOOK
+logbook.title: 日誌
+logbook.nobody: まだ会っていない。
+logbook.nowhere: まだ行っていない。
+logbook.ring.1: 数えるのは私の仕事。星を取るのは、あなただ。
+logbook.ring.2: 玄武岩の民は、またひとつになった。次は、外に誰がいるのか見に行こう。
+logbook.ring.3: 今は、ずきんもついて来る。私には、誰も聞かなかった。
+logbook.ring.4: 誰もが、あなたに何かを望んでいた。全部、リストにしてある。
+logbook.hood.1: こっち見ないで。自然にしてて。
+logbook.hood.2: だめとは言わなかったよね。だから、来ちゃった。
+logbook.hood.3: ぼくの話だと、ほとんどぼくがやったことになってるよ。
+logbook.machine.1: 植える。水をやる。刈り取る。倉庫、満杯。
+logbook.machine.2: 明かり、ひとつ残してある。誰か、帰ってくるかもしれない。
+logbook.officer.1: 許可証をご提示ください。
+logbook.officer.2: 用紙は、ほぼ正しいです。「ほぼ」の場合は、別の用紙がございます。
+logbook.lady.1: あなた方がいらっしゃらなければ、もっとよく見えますのに。
+logbook.lady.2: もう少し左へ。ええ、そこ。慣れるものですわね、あなた方にも。
+logbook.commander.1: 我々の壁は、もうごらんになりましたか。どうぞ、ごゆっくり。
+logbook.commander.2: 90ページのうち、2ページ目です。どの塔が、いちばんお気に召しましたか。
+logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
+logbook.keep: 何でも隠す民。誰も探していない物まで隠す。
+logbook.saucer: もう誰もいないのに、機械は仕事を続けている。
+logbook.tether: 係員は用紙にハンコを押す。ハンコを押すための用紙もある。
+logbook.shell: 眺めをきれいに保つ民。その真ん中に、こちらが立っている。
+logbook.fortress: 百年、壁を築いてきた民。客が来るのを、ずっと待っている。
+logbook.planets: 星
 
 # WHO SPEAKS
 who.ring: リング

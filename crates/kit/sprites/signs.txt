@@ -377,6 +377,18 @@ nnn.....nnn
 .n..n.n..n.
 n...n.n...n
 
+north 8 10
+...nn...
+..nnnn..
+.nnnnnn.
+nnnnnnnn
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+
 dark 13 15
 nnnnnnnnnnnnn
 nwwwwwwwwwwwn
@@ -658,6 +670,17 @@ nn...nn
 .......
 ..nn...
 ..nn...
+
+logbook 11 9
+nnnn...nnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+.nnnn.nnnn.
+...nn.nn...
 
 link 15 9
 ...nn.....nn...

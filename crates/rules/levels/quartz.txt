@@ -6,7 +6,7 @@ say loss needle glad
 
 level 102
 coins 2
-par 6
+par 7
 say start hood worried
 say start hood low
 say start needle calm
@@ -38,7 +38,7 @@ race blue shell keep
 ground ice
 colours violet
 north
-land 3-4 8 11 13 23-24 53-58 64-69 102-107 109-110 112-113 120-122 143 152
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
 red 11 13 65-66 68-69
 blue 53-54 56-57 110 112-113 143
 base 68 54
@@ -46,16 +46,16 @@ panels 53 112 143
 red rank1 65 66 69
 blue rank1 57 113
 when round 4 blue rank1 56 110
-hard stock red 4 8
+hard stock red 3 8
 hard stock blue 4 6
 hard rival blue greedy hostility 40
 hard when round 3 blue rank1 56 110 109
-hard par 7
+hard par 9
 
 level 103
 after 102
 coins 2
-par 7
+par 8
 say start hood low
 say start ring calm
 say start needle calm
@@ -78,7 +78,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 4 8
+stock red 3 8
 stock blue 0 6
 like 102
 rival blue short hostility 10
@@ -86,7 +86,7 @@ race blue shell keep
 ground ice
 colours violet
 north
-land 3-4 8 11 13 23-24 53-58 62 64-69 102-107 109-110 112-113 120-122 143 147 149 152
+land 3-4 8 11 13 23-24 53-58 62 64-69 102-104 106-107 109-110 112-113 120-122 143 147 149 151-152
 red 11 13 65-66 68-69
 blue 53-54 56-57 110 112-113 143
 base 68 54
@@ -94,12 +94,12 @@ panels 53 112 143
 red rank1 65 66 69
 blue rank1 57 113
 when round 4 blue rank1 56 110
-hard stock red 6 8
+hard stock red 5 8
 hard blue 53-54 56-57 110 112-113 143 149
 hard blue rank2 149
 hard rival blue greedy hostility 40
 hard when round 4 blue rank1 56 110 109
-hard par 8
+hard par 9
 
 level 104
 after 102
@@ -137,7 +137,7 @@ race blue shell keep
 ground ice
 colours violet
 north
-land 3-4 8 11 13 23-24 53-58 64-69 102-107 109-110 112-113 120-122 143 152
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
 red 11 13 65-66 68-69
 blue 53-54 56-57 110 112-113 143
 base 68 54
@@ -177,7 +177,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 4 8
+stock red 6 8
 stock blue 4 6
 like 102
 rival blue short hostility 10
@@ -186,7 +186,7 @@ race blue basalt keep
 ground ice
 colours violet
 north
-land 3-4 8 11 13 23-24 53-58 64-69 102-107 109-110 112-113 120-122 143 152
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
 red 53-54 56-57 110 112-113 143
 blue 11 13 65-66 68-69
 base 54 68
@@ -205,7 +205,7 @@ level 106
 after 103 104 105
 gives again
 coins 3
-par 7
+par 6
 say start hood low
 say start ring calm
 say start needle calm
@@ -237,7 +237,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 6 8
+stock red 5 8
 stock blue 0 6
 like 102
 rival blue short hostility 10
@@ -245,7 +245,7 @@ race blue shell keep
 ground ice
 colours ink
 north
-land 3-4 8 11 13 23-24 53-58 64-69 102-107 109-110 112-113 120-122 143 152
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
 red 11 13 65-66 68-69
 blue 53-54 56-57 110 112-113 143
 base 68 54
@@ -255,7 +255,7 @@ blue rank1 57 113
 when round 4 blue rank1 56 110
 when round 6 blue rank1 57 113
 when round 6 colours violet
-hard stock red 5 8
+hard stock red 4 8
 hard stock blue 2 6
 hard rival blue greedy hostility 40
 hard when round 4 blue rank1 56 110

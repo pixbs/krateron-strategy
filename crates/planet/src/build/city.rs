@@ -39,7 +39,7 @@ pub fn build(world: &World, maker: &mut Maker) {
             let draw = &mut Sketch { maker, size, foot };
             match site.race {
                 Race::Basalt if base => far_base(draw.maker, tile),
-                Race::Basalt => far_drill(draw.maker, model, size),
+                Race::Basalt | Race::Every => far_drill(draw.maker, model, size),
                 Race::Shell => far_shell(draw, base),
                 Race::Saucer => far_saucer(draw, base),
                 Race::Keep => far_keep(draw, base),
