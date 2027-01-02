@@ -444,7 +444,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
 | Keys outside a match | Play, Second visit, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
-| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again. Skills: Back, Learn. Guide: Back, Before, Next |
+| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, Barter. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. They move now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
@@ -472,22 +472,23 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
 | | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
-| Own base that can pay for a unit | Base | On your land it can still move. On new land it has moved. |
+| Own base that can pay for a unit | Base | On your land it can still move. On new land it has moved. With Landing learnt: On your land and on new land it can still move. |
 | Own base that cannot | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
 | Own empty tile | Empty land | Gives 1 energy a turn. With towers known also: A tower here guards the land beside it. |
-| Own panels, drill | Panels, Drill | Give 2 energy a turn. / Turns 3 energy into 2 ore a turn. |
+| Own panels, drill | Panels, Drill | Give 2 energy a turn. With Bright panels: 3. / Turns 3 energy into 2 ore a turn. |
 | Own tower | Tower, High tower | Stops rank 1 and 2, here and beside it. / Stops all, here and beside it. Needs 3 energy a turn. |
 | Spires | Spires | Give nothing and spread. Walk in to clear them. |
 | A rival's unit | Blue, rank 2 | Only rank 3 takes it. Where the player cannot have that rank also: You have none here. An own unit has the rank but cannot now: Yours is too far away. / Yours is done for this turn. / Yours are too far away. Scenes `equal`, `reach` |
 | A rival's base, drill, panels, tower | Blue base | Rank 2 takes it, and a quarter of its ore. |
 | A key that is held | the thing | what the skill of the same name says below. A rank up: It takes rank 1, drills and bases. Raising is its move. |
+| Barter is held | Barter | 4 energy become 1 ore. |
 | Too dear | Too dear | Costs 4 ore, you have 2. |
 | It would starve somebody | Too little energy | 2 units go dark at the end of this turn. |
 | Guarded | Guarded | A tower stands beside it. Needs rank 3. / A high tower stands beside it. Nobody gets in while it has energy. |
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Stops rank 1 and 2, on its tile and beside it. High tower: Raise a tower. It stops all, while you have energy. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Stops rank 1 and 2, on its tile and beside it. High tower: Raise a tower. It stops all, while you have energy. Gate: A unit beside a tower walks to any other tower of yours. Long walk: Units walk 6 tiles through your land, not 4. Ram: Rank 2 walks into towers. Landing: A unit you buy on new land can still move. Bright panels: Panels give 3 energy instead of 2. Ember: A unit without energy lasts one turn more. Gardener: No spires grow on your land. Salvage: Each drill, tower or panels you take pay 2 ore. Barter: At your base 4 energy become 1 ore. Call-up: A new unit never costs more than 4 ore. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|

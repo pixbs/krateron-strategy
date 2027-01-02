@@ -4,7 +4,7 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
-use planet::build::world::{Look, Looks, Race};
+use planet::build::world::{Dress, Look, Looks, Race};
 use planet::{Frame as Space, Home};
 use rules::{FREE, Free, Level, Random, State as Board, planets};
 
@@ -73,8 +73,9 @@ enum Did {
 /// `Scenery::with` gives him what he has chosen.
 pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
-    for (side, word) in &level.races {
-        looks[*side as usize] = Race::named(word).expect("a test reads the races of all planets").into();
+    for (side, [buildings, units]) in &level.races {
+        let look = || Some(Look { buildings: Race::named(buildings)?, units: Dress::named(units)? });
+        looks[*side as usize] = look().expect("a test reads the races of all planets");
     }
     if level.id >= FREE {
         let mut left: Vec<Race> = Race::ALL[1..].iter().map(|(_, race)| *race).collect();
@@ -84,11 +85,12 @@ pub(crate) fn scenery(level: &Level) -> Scenery {
             left.retain(|other| *other != race);
             looks[rival.side as usize] = race.into();
         }
-        return Scenery { looks, home: Home::ICE };
+        return Scenery { looks, ..Scenery::default() };
     }
     let home = Home::of(&looks[PLAYER as usize + 1..]);
     let home = home.told(level.ground.as_deref(), level.colours.as_deref());
-    Scenery { looks, home: home.unwrap_or_else(|why| panic!("planet {}: {why}", level.id)) }
+    let home = home.unwrap_or_else(|why| panic!("planet {}: {why}", level.id));
+    Scenery { looks, home, north: level.north }
 }
 
 pub(crate) struct Setup {
@@ -856,12 +858,12 @@ mod tests {
 
     #[test]
     fn a_file_says_how_a_side_looks() {
-        let text = "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace red shell\nrace blue saucer\nhard race blue keep";
+        let text = "level 1\nplanet 2\nland 0-9\nred 0\nblue 9\nbase 0 9\nrace red shell\nrace blue saucer\nhard race blue keep fortress";
         let level = rules::read_levels(text).unwrap().remove(0);
         let blue = |level: &Level| scenery(level).looks[rules::Side::Blue as usize];
         assert_eq!(
             (blue(&level), blue(level.hard.as_ref().unwrap())),
-            (Race::Saucer.into(), Race::Keep.into())
+            (Race::Saucer.into(), Look { buildings: Race::Keep, units: Dress::Fortress })
         );
         assert_eq!(scenery(&level).home, Home::MOSS, "never the planet of red");
         let level = rules::read_levels(&format!("{text}\nground sand\nhard colours ice")).unwrap().remove(0);

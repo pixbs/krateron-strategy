@@ -96,6 +96,7 @@ key.rank: Rang {rank}
 key.base: Basis
 key.build: Bauen
 key.move-again: Nochmal ziehen
+key.barter: Tausch
 key.skills: Techniken
 key.learn: Lernen
 key.achievements: Erfolge
@@ -180,6 +181,7 @@ takes.spires: Felsnadeln
 takes.panels: Solarzellen
 takes.rank-1: Rang 1
 takes.drills: Bohrer
+takes.towers: Türme
 takes.bases: Basen
 takes.all: alles
 takes.all-but-high: alles außer Hochtürmen
@@ -193,7 +195,7 @@ unit.done: Hat in diesem Zug schon gezogen.
 
 buy.rank-2: Nimmt {what}.
 buy.rank-3: Nimmt {what} und frisst 1 Erz pro Zug.
-buy.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.
+buy.panels: Bau Solarzellen. Sie geben {energy} Energie pro Zug.
 buy.drill: Bau Bohrer. Sie machen aus 3 Energie {ore} Erz.
 buy.tower: Stoppt Rang 1 und 2 auf seinem Feld und den Feldern daneben.
 buy.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
@@ -227,12 +229,15 @@ base.gives-ore: Gibt 1 Erz pro Zug.
 base.seat: Das Herz deines Landes.
 base.units: Hier entstehen deine Einheiten.
 base.new-unit: Auf deinem Land kann eine neue Einheit sofort ziehen, auf neuem Land erst im nächsten Zug.
-panels.text: Geben 2 Energie pro Zug.
+base.lands: Eine neue Einheit kann sofort ziehen, auch auf neuem Land.
+panels.text: Geben {energy} Energie pro Zug.
 drill.text: Macht aus 3 Energie {ore} Erz pro Zug.
 tower.text: Stoppt Rang 1 und 2, hier und auf den Feldern daneben.
 high-tower.text: Stoppt alle, hier und daneben. Frisst {energy} Energie pro Zug.
 again.name: Nochmal ziehen
 again.text: Eine Einheit zieht für {energy} Energie noch einmal.
+barter.name: Tausch
+barter.text: Tausch {energy} Energie gegen 1 Erz.
 
 far.name: Zu weit
 far.text: Eine Einheit geht durch dein Land, dann einen Schritt hinaus.
@@ -370,6 +375,16 @@ skill.harvest: Abbau
 skill.deep-drill: Tiefer Bohrer
 skill.tower: Turm
 skill.high-tower: Hoher Turm
+skill.gate: Tor
+skill.long-walk: Eilmarsch
+skill.ram: Ramme
+skill.landing: Landung
+skill.bright-panels: Volle Sonne
+skill.ember: Glut
+skill.gardener: Jäten
+skill.salvage: Bergung
+skill.barter: Tausch
+skill.call-up: Rekruten
 skill-text.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
 skill-text.rank-3: Nimmt alles und frisst 1 Erz pro Zug.
 skill-text.panels: Bau Solarzellen. Sie geben 2 Energie pro Zug.
@@ -380,6 +395,16 @@ skill-text.harvest: Felsnadeln räumen bringt 2 Erz.
 skill-text.deep-drill: Jeder Bohrer gibt 3 Erz statt 2.
 skill-text.tower: Stoppt Rang 1 und 2 auf seinem Feld und den Feldern daneben.
 skill-text.high-tower: Stock einen Turm auf. Mit Energie hält er alle auf.
+skill-text.gate: Eine Einheit neben einem deiner Türme kann direkt zu jedem anderen ziehen.
+skill-text.long-walk: Einheiten ziehen auf deinem Land 6 Felder weit statt 4.
+skill-text.ram: Rang 2 nimmt auch Türme.
+skill-text.landing: Eine Einheit, die du auf neuem Land kaufst, kann sofort ziehen.
+skill-text.bright-panels: Solarzellen geben 3 Energie statt 2.
+skill-text.ember: Eine Einheit ohne Energie erlischt erst einen Zug später.
+skill-text.gardener: Auf deinem Land wachsen keine Felsnadeln mehr.
+skill-text.salvage: Nimmst du einen Bohrer, einen Turm oder Solarzellen, bekommst du 2 Erz.
+skill-text.barter: In deiner Basis tauschst du 4 Energie gegen 1 Erz.
+skill-text.call-up: Eine neue Einheit kostet nie mehr als 4 Erz.
 skill.learnt: Gelernt.
 skill.you-have: Du hast {ore}.
 skill.learn-first: Lerne erst {skill}.

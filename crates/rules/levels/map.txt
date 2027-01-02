@@ -32,13 +32,6 @@
 #                                     hold win, and those below. Only ring speaks at warn, count and hold
 #   say begin ring calm               at the top of a galaxy's file: before `start` on the planet that is opened first
 #   say loss machine calm             there too: after a loss on any of its planets, before the advice
-#   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
-#                                     Red's is what is found for certain: in the game all that was found takes its place
-#   tower 12 14, high 15              towers on a tile
-#   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
-#   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
-#                                     home of the first rival that is not basalt decides
-#   colours sand                      its colours, by the same words. No line: the same
 #   when round 5 spires 12 14         something happens midway, once in a match. When:
 #                                       round 5           this round begins, 2 or later
 #                                       land 40           red has 40 % of the land or more
@@ -55,7 +48,7 @@
 #                                       ore red 5         into the store of the largest realm
 #                                       energy red 5      there too
 #                                       fog off
-#                                       colours ash       of the whole planet, by the words above
+#                                       colours ash       of the whole planet, by the words of `colours`
 #                                       nothing           somebody only speaks
 #   say midway machine calm           what is said then: `midway` with the first `when` of the planet, `midway2` with the
 #                                     second, `midway3` with the third. The planet turns to the place first
@@ -63,6 +56,16 @@
 #   say again hood calm               in place of `start` on a planet that was won
 #   say hardstart hood worried        in place of `start` on the second visit, which is hard. No `hard` before it
 #   say visit hood calm               one line in place of the card of a planet that was won, by who lives there
+#   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
+#                                     Red's is what is found for certain: in the game all that was found takes its place
+#   tower 12 14, high 15              towers on a tile
+#   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
+#   race yellow saucer keep           the buildings of the first race, the units of the second
+#   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
+#                                     home of the first rival that is not basalt decides
+#   colours sand                      its colours, by the same words. No line: the same
+#   north                             it opens with north up and its land in the middle, so planets with the same land
+#                                     look the same. No line: the base of the player lies low
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.

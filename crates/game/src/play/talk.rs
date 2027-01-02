@@ -399,7 +399,12 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("midway", || {
         let joins = |level: &mut Level| {
-            let then = vec![Then::Units(PLAYER, Rank::One, vec![besieged(level)[0]])];
+            let state = &level.first;
+            let free = |at: &TileId| state.tiles[*at].land && state.tiles[*at].side.is_none();
+            let near =
+                |at: &TileId| neighbours(state.n, *at).iter().any(|at| state.tiles[*at].side == Some(PLAYER));
+            let at = (0..state.tiles.len()).find(|at| free(at) && near(at)).expect("free land beside his");
+            let then = vec![Then::Units(PLAYER, Rank::One, vec![at])];
             level.first.midway = Arc::new(vec![Midway { when: When::Round(2), then }]);
             level.says.push(Say {
                 moment: MIDWAY[0].into(),
