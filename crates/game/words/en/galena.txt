@@ -1,0 +1,53 @@
+# Saucer. The machines are half mindless and stuck in a loop.
+galaxy.galena: Galena
+# "People": those who lived here and left. Not humans: there are none.
+galaxy.galena.begin.1.ring: People lived here once. Then they left, and nobody told the machines.
+galaxy.galena.begin.2.hood: Nobody is home? I do not like it. It is too tidy.
+galaxy.galena.begin.3.ring: They take more land each day. Somebody has to switch them off.
+galaxy.galena.loss.1.machine: Please come again. We keep your place.
+
+planet.38: The field
+planet.38.card: The machines plant and plant.|Each day it is more land.
+planet.38.start.1.machine: Plant. Water. Harvest. Store is full. Throw away. Plant.
+# Hood to the machine.
+planet.38.start.2.hood: Hello?
+# "Unknown thing": Hood.
+planet.38.start.3.machine: Unknown thing on field 12. It is a weed. Remove weed.
+# Ring to Hood: "you" is Hood.
+planet.38.start.4.ring: It does not see you. It does one step, then the next, then all again.
+planet.38.start.5.ring: It earns 2 ore for each spire it clears. Clear them first.
+planet.38.claim.1.machine: Plant. Water. Weed found. Many weeds found.
+planet.38.win.1.machine: Field is gone. Go to field. Field is gone. Go to field.
+planet.38.win.2.ring: It will say that until somebody stops it.
+planet.38.win.3.hood: It called me a weed.
+
+planet.39: The workshop
+planet.39.card: It breaks what it repairs.|Make 12 ore a turn to win.
+planet.39.start.1.machine: Broken part found. Repair. No broken part found. Break part.
+planet.39.start.2.hood: Did it just break that itself?
+planet.39.start.3.ring: It has to repair. So it needs something broken. It has done this for years.
+planet.39.start.4.ring: Here ore wins, 12 a turn. Each drill eats 3 energy, so take land first.
+planet.39.claim.1.machine: Broken part found. Broken part found. Broken part found.
+planet.39.win.1.machine: No part found. Search. No part found. Search.
+planet.39.win.2.hood: My cloak has a hole.
+planet.39.win.3.machine: Broken part found.
+
+planet.50: The main building
+planet.50.card: All orders come from here.|Take it, and they will listen.
+# "The people": its owners, who left. It asks, nobody answers, it goes on.
+planet.50.start.1.machine: Question to the people: is it enough? No answer. Go on.
+planet.50.start.2.ring: So that is why. They were told to go on until somebody says stop.
+planet.50.start.3.hood: Stop!
+planet.50.start.4.machine: Voice is not from the main building. Go on.
+planet.50.start.5.ring: It only listens to who holds the building. That has to be you.
+planet.50.start.6.ring: The panels feed its drills. Take them, and the drills stand still.
+planet.50.claim.1.machine: Unknown thing at the door. Is it people? No answer. Go on.
+planet.50.win.1.machine: Question to the people: is it enough?
+planet.50.win.2.ring: You hold the building. It is asking you.
+# It listens only to who holds the building, and now that is the player.
+planet.50.win.3.machine: Answer found. It is enough.
+planet.50.win.4.machine: Field off. Workshop off. Lights off.
+# The one warm line of the machine. It keeps the flat form.
+planet.50.win.5.machine: One light stays on. Reason: somebody may come home.
+# Hood is moved and hides it. A robot does not cry.
+planet.50.win.6.hood: There is something in my visor. Do not look at me.

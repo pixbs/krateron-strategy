@@ -1,0 +1,40 @@
+# The story in Japanese: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of ja.txt.
+#
+# The level of each figure, how it says I and how its sentences end:
+#   ring       私. To the player plain and level: だ, よう. What is the player's is こちらの or 私たちの: Ring is of the
+#              same side. あなた only where the player is meant as the one who leads or is asked.
+#              Never 君, てくれ, ごらん: that talks down. To Hood plain and curt, by his name.
+#              To the officer, the lady and the commander です and ます, cool
+#   hood       ぼく, きみ, to everybody, at a counter too: だよ, なんだ, でしょ, してよ
+#   machine    no I, no you, no です. Notes: a noun, a bare verb. 故障品あり。直す。
+#   officer    never I. 当窓口 for "we". Announcements: ご提示ください, ございません
+#   lady       わたくし, こちら for "we". ですわ, ますの, くださいな. お宅の for "your"
+#   commander  我々. An old soldier: very polite to guests, short. To his soldier a short order: 記録せよ。
+#
+# 36 characters at most in what is said, so that three rows of large letters do on a desktop. 17 in a row of a card.
+
+# Real places with columns of rock.
+planet.1: シュトルペン
+planet.2: ガルニ
+planet.3: フィンガル
+planet.4: ヒルトシュタイン
+planet.5: ホフソス
+planet.6: デトゥナータ
+planet.7: 澎湖
+planet.8: 玄武洞
+planet.9: コーズウェー
+planet.10: ボヤバト
+planet.11: ウアスカ
+planet.12: スヴァルティフォス
+planet.13: ポストパイル
+planet.14: アルデイヤル
+planet.15: シープイーター
+planet.16: ポストパイル
+planet.17: チュサンジョルリ
+planet.18: パンスカ
+planet.19: 東尋坊
+planet.20: ストゥズラギル
+planet.21: 高千穂
+planet.22: アルカンタラ
+planet.23: レイニスフィヤラ

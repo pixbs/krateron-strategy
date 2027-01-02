@@ -1,0 +1,52 @@
+# Stealth keep.
+galaxy.obsidian: Obsidian
+galaxy.obsidian.loss.1.hood: C’était juste un entraînement, hein ?
+
+planet.47: La rencontre
+planet.47.card: Un lac, et deux chemins autour.|Une base, un rival.
+planet.47.start.1.hood: Psst. Par ici. Non, ne me regarde pas. Fais comme si de rien n’était.
+planet.47.start.2.ring: Tout le monde te voit, Capuche. Tu es le seul à chuchoter.
+planet.47.start.3.hood: Il me faut quelqu’un de bon. Tu as le niveau ? Bats-toi contre ma troupe, juste un peu.
+planet.47.start.4.ring: Deux chemins font le tour du lac. Attaque par l’un, et garde l’autre.
+planet.47.rival.1.hood: Doucement. Ce sont mes meilleures unités.
+planet.47.win.1.hood: Tu as le niveau. Je t’engage.
+planet.47.win.2.hood: Des voleurs ont pris ma base. Ma belle base. Je n’en dors plus.
+planet.47.win.3.ring: C’était quand ?
+planet.47.win.4.hood: Ce matin.
+
+planet.34: Le poste de guet
+planet.34.card: Qui tient le milieu voit tout.|Ce sont les Bleus qui le tiennent.
+planet.34.start.1.hood: C’est d’ici que les voleurs surveillent la route de ma base.
+planet.34.start.2.ring: Il a raison. Sans ce poste, ils sont aveugles. À toi de jouer.
+planet.34.start.3.ring: Tous les chemins se croisent au milieu. Un rang 2 en chasse les unités bleues.
+planet.34.claim.1.hood: Toi, tu n’en es pas à ton coup d’essai.
+planet.34.win.1.ring: Bien joué. De ce côté, la route de sa base est libre.
+planet.34.win.2.hood: Rappelle-moi de ne jamais rien te voler.
+
+planet.48: La planète calme
+planet.48.card: Ici, il faut 13 d’énergie par tour,|avant que tout soit bleu.
+planet.48.start.1.hood: Cette planète aussi était à moi. Mon coin tranquille. J’y venais pour réfléchir.
+planet.48.start.2.ring: Et ils te l’ont prise aussi ?
+planet.48.start.3.hood: D’abord ma base, ensuite mon calme. Rends-le-moi, s’il te plaît.
+planet.48.start.4.ring: Ici, on gagne avec 13 d’énergie par tour. Les aiguilles de roche poussent sur le terrain vide, jamais sur les panneaux.
+planet.48.claim.1.hood: Moins fort. C’est la planète calme.
+planet.48.win.1.hood: Écoute. Plus un bruit.
+planet.48.win.2.hood: J’avais oublié à quel point c’est ennuyeux.
+planet.48.win.3.ring: Sa base n’est plus très loin.
+
+planet.49: La base volée
+planet.49.card: Reprends sa base. Un bastion|la garde, mais pas la porte.
+planet.49.start.1.hood: La voilà. Ma base. Tu vois comme elle a l’air triste ?
+planet.49.start.2.ring: Elle est bien gardée. Prends ton temps, et d’abord le terrain autour.
+planet.49.start.3.ring: Un bastion arrête les rangs 1 et 2, sur sa case et à côté. La porte et la base, il ne les couvre pas.
+planet.49.falls.1.hood: La porte. Attention à la porte, s’il te plaît.
+planet.49.win.1.ring: C’est fait. Je vais fouiller les registres. On saura peut-être qui sont les voleurs.
+planet.49.win.2.ring: Bizarre. Cette base n’a jamais eu qu’un propriétaire, du premier jour à aujourd’hui.
+planet.49.win.3.ring: Capuche. Personne ne l’a volée. Tu nous as lancés contre ta propre troupe.
+planet.49.win.4.hood: Volée, c’est un grand mot. Disons que j’ai regardé ailleurs un moment.
+planet.49.win.5.ring: Ne me le dis pas à moi. Dis-le à la personne qui s’est battue pour toi.
+planet.49.win.6.hood: Tu as raison. Je suis désolé. Une base, personne ne vient la voir. Une base volée, si.
+planet.49.win.7.hood: Et tu t’y prenais si bien. Tu m’emmènes ?
+planet.49.win.8.ring: Ce n’est pas à moi de décider. C’est toi qui nous mènes.
+planet.49.win.9.hood: Tu ne dis rien.
+planet.49.win.10.hood: Donc, ce n’est pas un non. Je vais chercher ma cape.

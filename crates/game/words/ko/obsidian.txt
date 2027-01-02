@@ -1,0 +1,52 @@
+# Stealth keep. Before the last win nobody says that the thieves are Hood's own troop.
+galaxy.obsidian: 흑요석
+galaxy.obsidian.loss.1.hood: 방금 건 연습이지?
+
+planet.47: 접선
+planet.47.card: 호수 하나, 길은 둘.|기지 하나, 상대도 하나.
+planet.47.start.1.hood: 쉿. 여기야. 아니, 나 보지 마. 자연스럽게 굴어.
+planet.47.start.2.ring: 다 보여, 후드. 속삭이는 것도 너뿐이야.
+planet.47.start.3.hood: 싸움 잘하는 친구가 필요해. 너 좀 해? 내 부대랑 싸워 줘. 아주 살짝만.
+planet.47.start.4.ring: 호수를 도는 길은 둘이에요. 한쪽으로 치고, 다른 쪽은 지키세요.
+planet.47.rival.1.hood: 살살 해. 내 부대에서 제일 잘하는 애들이란 말이야.
+planet.47.win.1.hood: 잘하네. 너, 합격.
+planet.47.win.2.hood: 도둑들이 내 기지를 훔쳐 갔어. 내 예쁜 기지를. 그 뒤로 한숨도 못 잤어.
+planet.47.win.3.ring: 그게 언젠데?
+planet.47.win.4.hood: 오늘 아침.
+
+planet.34: 망루
+planet.34.card: 한가운데선 길이 다 보인다.|지금은 파랑이 차지했다.
+planet.34.start.1.hood: 도둑들이 이 별에서 내 기지로 가는 길을 지켜보고 있어.
+planet.34.start.2.ring: 후드 말이 맞아요. 이 별을 빼앗으면 도둑들은 길을 못 봐요. 이제 나설 차례예요.
+planet.34.start.3.ring: 길은 모두 한가운데서 만나요. 랭크 2로 파랑 유닛을 몰아내세요.
+planet.34.claim.1.hood: 너, 한두 번 해 본 솜씨가 아닌데?
+planet.34.win.1.ring: 잘했어요. 이제 이쪽에서 후드의 기지로 가는 길이 열렸어요.
+planet.34.win.2.hood: 네 물건은 절대 훔치지 말아야겠다.
+
+planet.48: 조용한 별
+planet.48.card: 여기선 전기로 이긴다. 턴마다 13.|파랑이 땅을 다 잡기 전에.
+planet.48.start.1.hood: 이 별도 내 거였어. 내 조용한 별. 생각할 게 있으면 여기 왔지.
+planet.48.start.2.ring: 여기도 가져갔어?
+planet.48.start.3.hood: 기지도 모자라서, 조용한 시간까지 가져갔어. 제발 되찾아 줘.
+planet.48.start.4.ring: 턴마다 전기 13이면 이겨요. 뾰족바위는 빈 땅에 자라지만, 패널 위엔 못 자라요.
+planet.48.claim.1.hood: 쉿, 너무 시끄러워. 여긴 조용한 별이라고.
+planet.48.win.1.hood: 들어 봐. 다시 조용해졌어.
+planet.48.win.2.hood: 조용한 게 이렇게 심심한 거였나.
+planet.48.win.3.ring: 후드의 기지에 한 걸음 더 다가섰어요.
+
+planet.49: 도둑맞은 기지
+planet.49.card: 기지를 되찾자. 탑 하나가|지키지만, 문까진 못 지킨다.
+planet.49.start.1.hood: 저기야. 내 기지. 얼마나 슬퍼 보이는지 알겠지?
+planet.49.start.2.ring: 단단히 지키고 있어요. 서두르지 말고, 둘레 땅부터 차지하세요.
+planet.49.start.3.ring: 탑은 제 칸과 옆 칸에서 랭크 1과 2를 막아요. 문과 기지는 못 지켜요.
+planet.49.falls.1.hood: 문! 제발 문 좀 조심해 줘.
+planet.49.win.1.ring: 해냈어요. 기록을 뒤져 볼게요. 도둑이 누군지 나올지도 몰라요.
+planet.49.win.2.ring: 이상하네요. 이 기지의 주인은 첫날부터 지금까지 하나뿐이에요.
+planet.49.win.3.ring: 후드. 아무도 안 훔쳤잖아. 우리를 네 부대랑 싸우게 했어.
+planet.49.win.4.hood: 훔쳤다는 말은 좀 거창했나. 내가 잠깐 한눈팔았다고 하자.
+planet.49.win.5.ring: 나한테 말하지 마. 너 대신 싸워 준 분한테 말해.
+planet.49.win.6.hood: 맞아. 미안해. 그냥 기지엔 아무도 안 와. 도둑맞은 기지엔 손님이 와.
+planet.49.win.7.hood: 그리고 너 진짜 잘하더라. 나도 데려가 주면 안 돼?
+planet.49.win.8.ring: 그건 내가 정할 일이 아니야, 후드. 우리를 이끄는 건 그쪽이에요.
+planet.49.win.9.hood: 말이 없네.
+planet.49.win.10.hood: 그럼 싫다는 건 아니네. 망토 가져올게.
