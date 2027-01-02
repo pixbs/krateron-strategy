@@ -250,7 +250,7 @@ enum Spoke {
 #[derive(Default)]
 pub(crate) struct Teach {
     idea: String,
-    /// For a scene: said at the start in place of what the level says.
+    /// For a scene and the test menu: said at the start in place of what the level says.
     pub tale: Vec<Page>,
     /// Somebody speaks here: on the planets of the map.
     speaks: bool,
@@ -293,9 +293,9 @@ impl Teach {
         }
     }
 
-    /// Whether lessons come here: where somebody speaks, and in free play.
+    /// Whether lessons come here: where somebody speaks, and in free play of one person.
     pub fn has_lessons(shared: &Shared) -> bool {
-        let level = shared.save.playing.as_ref().map(Match::level);
+        let level = shared.save.playing.as_ref().filter(|game| !game.is_shared()).map(Match::level);
         level.is_some_and(|id| {
             id >= FREE || find(&shared.levels, id).is_some_and(|level| level.hard.is_some())
         })
@@ -316,6 +316,10 @@ impl Teach {
             Spoke::Start => game.kept().is_empty(),
             Spoke::Turn(turn) => turn == game.state().turn,
         });
+        if !self.tale.is_empty() && !rests && game.kept().is_empty() {
+            let at = vec![None; self.tale.len()];
+            return Some(Speech { keys: Vec::new(), pages: self.tale.clone(), at });
+        }
         let level = find(&shared.levels, game.level()).filter(|_| !rests)?;
         let here = played(level, game.is_hard());
         let tell = |moment: Moment| {
@@ -340,15 +344,12 @@ impl Teach {
             let at = moment.seen(game, &here.first)?;
             let mut given = Vec::new();
             if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
-                given = vec![("who", line::side(side).into()), ("turns", left.into())];
+                given = vec![("who", line::side(game.state(), side).into()), ("turns", left.into())];
             }
             if let Some(left) = line::left(game).filter(|_| moment == Moment::Hold) {
                 given = vec![("turns", left.into())];
             }
             let mut pages = story::pages(from, word, game.scenery().looks[PLAYER as usize].buildings, given);
-            if moment == Moment::Start && !self.tale.is_empty() {
-                pages.clone_from(&self.tale);
-            }
             if key == Moment::Claim.word() && shared.save.heard.contains(DRAGGED) {
                 pages.truncate(1);
             }

@@ -84,7 +84,7 @@ Card: One door, and his shutter in / it. Open from round 4 to 6.
 | win | Ticket, calm | You hold the counter. So you are the tenant, of a fortress on the ice. Do you wish to report a wrong house? |
 | win | Ring, low | Yes. |
 | win | Ticket, calm | Then please take a number. We are at number 12. |
-| win | Hood, glad | I have one. 9,215. |
+| win | Hood, glad | I have one. From your last gate. It is a little higher. |
 | again | Ticket, calm | Counter 3. We are closed. You know the hours. |
 | hardstart | Ticket, calm | New opening hours: round 5. Only round 5. We are short of staff. |
 | hardstart | Ring, low | One round. And the staff that is left has learnt Rank 2. |

@@ -67,8 +67,8 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | win | Officer, calm | To us as well. Silence counts as a yes. It is on the form. |
 | win | Machine, calm | Question to the planet: is it home? No answer. Wait in line. |
 | win | Ring, thinking | You all asked the one who leads us. That one has never said a word. |
-| win | Hood, glad | So it was not a no. That is how I joined. |
-| again | Officer, calm | You again. Your number was called while you were away. Please take a new one. |
+| win | Hood, glad | I asked once too. I am still here. |
+| again | Officer, calm | Good day. You were at the front once. That was noted. Please join the line at the back. |
 | hardstart | Officer, calm | The line was formed again. There were complaints about pushing. You are last, and there are barriers. |
 | visit | Officer | Number 9,216, please. / Nobody? Next. |
 
@@ -88,7 +88,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | win | Hood, low | We were all there. We are only quiet. |
 | again | Pilot, calm | This is your pilot. We never left. Krateron is straight ahead, as it was yesterday. We are on time. |
 | hardstart | Lamp, calm | Forgive the dark. I found another book. You know the way by now, I think. |
-| visit | Lamp | The light is on for you. / I read by the other one. |
+| visit | Lamp | Three lights, all yours. / I read by a fourth. |
 
 ### 131. Moving day
 
@@ -116,12 +116,12 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Plug, glad | You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question. |
 | start | Hood, thinking | They want the planet. These are not presents. |
 | start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. Hold 35 of 100 tiles. |
-| midway | Bellows, glad | My present. The heaviest armour I ever made. Nothing can happen to who is in it. It eats a little. |
+| midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats. |
 | midway2 | Plug, glad | My present. A second home, with a line to it. It is on the far side of the planet. You are through. |
 | midway3 | Other, calm | My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them. |
-| win | Cage, low | I have no present. Only a question. My bird may be on Krateron. I asked if I may look. Nobody said no. |
+| win | Cage, low | I have no present. Only a question. My bird may be on Krateron. I asked if I may wait there and not look. Nobody said no. |
 | win | Bellows, calm | I asked if the planet wants armour. All of it. Nobody said no. |
-| win | Other, calm | I am Ring. So it is mine to lead. I asked nobody. It is obvious. |
+| win | Other, calm | I am Ring. Ring lives on Krateron. So I live there. I asked nobody. It is obvious. |
 | win | Ring, calm | It is not. |
 | win | Hood, low | A whole planet, and not one present for me. |
 | again | Plug, glad | They say: welcome home again. There are more presents. I said you cannot wait. |
@@ -138,7 +138,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Officer, calm | Your number has not been called. Please wait outside your planet. |
 | start | Machine, calm | Light found. Home found. Plant. Water. Plant. |
 | start | Ring, calm | Three of them live here now, and the Officer has the most ore. Hold 60 of 100 tiles. It is your home. Take your time. |
-| midway | Commander, glad | Good morning. You attack your own home. May I watch? I have page three with me. |
+| midway | Commander, glad | Good morning. You attack your own home. May I watch? Do not mind the one with the notepad. |
 | midway2 | Machine, calm | Question to the people: is it home? No answer. Go on. |
 | win | Ring, glad | Home. All of it is ours again. |
 | win | Commander, glad | A fine attack. May we come in now? Through the door. You have one, I looked. |

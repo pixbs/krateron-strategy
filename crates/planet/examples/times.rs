@@ -155,7 +155,7 @@ fn storm() -> [f64; 2] {
     [0., 2.].map(|turns| {
         let mut globe = Globe::at_home(Home::MOOR, 4, stands.clone(), Looks::default());
         let picture = |beat: u8| {
-            let view = View { lon: f64::from(beat % 2) * turns, lat: -5., zoom: 0. };
+            let view = View { lon: f64::from(beat % 2) * turns, lat: -5., ..View::default() };
             let start = outside::now();
             std::hint::black_box(globe.paint(view, FRAME, f32::from(beat) / 12., true, false));
             outside::now() - start
@@ -171,7 +171,7 @@ fn turning(race: Race) -> [f64; 2] {
     for beat in 0..60 {
         for (k, best) in best.iter_mut().enumerate() {
             // a little to the side everything is drawn anew
-            let view = |aside: f64| View { lon: aside, lat: -5., zoom: 1. };
+            let view = |aside: f64| View { lon: aside, lat: -5., zoom: 1., roll: 0. };
             globe.paint(view(k as f64 * 2.), FRAME, beat as f32 / 12., true, false);
             let start = outside::now();
             std::hint::black_box(globe.paint(view(0.), FRAME, (beat + 1) as f32 / 12., true, false));
@@ -211,7 +211,7 @@ fn compare<const N: usize>(
     for _ in 0..ROUNDS {
         for turn in 0..TURNS {
             let [lon, lat] = at(turn as f64 / TURNS as f64);
-            let view = View { lon, lat, zoom };
+            let view = View { lon, lat, zoom, roll: 0. };
             for ((_, globe), spent) in races.iter_mut().zip(&mut spent) {
                 let start = outside::now();
                 std::hint::black_box(globe.paint(view, FRAME, turn as f32, true, true));
@@ -231,7 +231,7 @@ fn breathing<const N: usize>(
     let mut spent = [[f64::MAX; TURNS]; N];
     for turn in 0..TURNS {
         let [lon, lat] = at(turn as f64 / TURNS as f64);
-        let view = View { lon, lat, zoom };
+        let view = View { lon, lat, zoom, roll: 0. };
         races.iter_mut().for_each(|(_, globe)| _ = globe.paint(view, FRAME, 0., true, true));
         // from the third picture on only the figures are drawn again
         for picture in 0..ROUNDS + 2 {
@@ -319,7 +319,7 @@ fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2
     let (mut whole, mut glow, mut figures) = (Vec::new(), 0., 0.);
     for turn in 0..TURNS {
         let [lon, lat] = at(turn as f64 / TURNS as f64);
-        let view = View { lon, lat, zoom };
+        let view = View { lon, lat, zoom, roll: 0. };
         let camera = Camera::new(view, world.planet.radius, FRAME, None);
         detail.follow(&camera, &world.planet, false);
         let scene = Scene {

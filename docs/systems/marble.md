@@ -68,7 +68,7 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 | win | Ring, calm | Ram. With it a rank 2 walks into a tower, as a rank 3 does. You have it from the next planet on. |
 | win | Hood, thinking | He gives us the thing that breaks his walls. |
 | win | Commander, glad | Of course. How else would you answer question two? |
-| again | Commander, glad | You again. The gap is open, as last time. I did not have the heart to close it. |
+| again | Commander, glad | Good morning. The gap is open, as last time. I did not have the heart to close it. |
 | hardstart | Commander, calm | We read the notes. The wall is finished in two turns now, and somebody stands in the gap. |
 | visit | Commander | The gap is still open. / We leave it so, for you. |
 
@@ -117,7 +117,7 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 | start | Ring, calm | Here you win by holding out. Keep a base standing for 10 rounds. His units come for it. |
 | start | Hood, worried | We are the ones behind the wall now? I do not like this side. |
 | midway | Commander, calm | Half of it is done. Are you comfortable in there? We send some ore for the gaps. It is only fair. |
-| win | Commander, glad | Ten rounds, and the walls stand. So that is how it feels. You look pleased. |
+| win | Commander, glad | Ten rounds, and the walls stand. Answer four: it feels safe. You look pleased. |
 | win | Hood, glad | It feels wonderful. Nobody gets in. |
 | win | Commander, low | Yes. Nobody gets in. |
 | again | Commander, glad | Your walls still stand. My men ask if they may try again. They have practised. |
@@ -139,7 +139,7 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 | win | Ring, calm | They were good walls. But for a hundred years nobody came. Where is the way in? |
 | win | Commander, surprised | The way in? There is none. That was the whole idea. |
 | win | Hood, calm | A door is nice. People knock on a door. |
-| win | Commander, glad | A door. A hundred years, and nobody thought of a door. Write that down. |
+| win | Commander, glad | A door. Then the wall stands, and people come all the same. A hundred years, and nobody thought of it. Write that down. |
 | win | Commander, calm | Page three, then. It is all about doors now. Eighty-eight pages to go. |
 | win | Hood, low | I should not have said door. |
 | again | Commander, glad | All five stand again, with a door in each. Would you use the ram all the same? For old times. |

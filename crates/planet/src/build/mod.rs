@@ -473,11 +473,7 @@ impl Globe {
         let mut ways: Vec<[i32; 2]> =
             (-STEPS..=STEPS).flat_map(|i| (-STEPS..=STEPS).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
-        let level = crate::maths::cos(from.lat.to_radians()).max(0.2);
-        let view = |[i, j]: [i32; 2]| {
-            let (lon, lat) = (from.lon + f64::from(i) * STEP / level, from.lat + f64::from(j) * STEP);
-            control.bound(View { lon, lat, ..from })
-        };
+        let view = |[i, j]: [i32; 2]| control.beside(from, f64::from(i) * STEP, f64::from(j) * STEP);
         ways.into_iter().map(view).find(|view| {
             control.sees(*view, &ups) && {
                 let eye = Camera::new(*view, self.planet.radius, frame, None).eye;

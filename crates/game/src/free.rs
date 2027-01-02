@@ -4,8 +4,8 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
+use planet::Home;
 use planet::build::world::{Dress, Look, Looks, Race};
-use planet::{Frame as Space, Home};
 use rules::{FREE, Free, Level, Random, State as Board, planets};
 
 use crate::match_::{PLAYER, Scenery};
@@ -637,7 +637,7 @@ impl Place for FreePlay {
             // Day comes from the planet, as on the map.
             let corner = f64::from(zones.width).hypot(zones.height.into());
             disc(picture, [x + size / 2, y + size / 2], eased(ms) * corner, stage.sky());
-            nearer(stage, picture, &zones, [x, y, size], ms);
+            nearer(stage, picture, &zones, near::square([x, y, size], &zones), ms);
             let level = self.setup.free.number();
             let go = if self.is_left().is_some() { Go::Left } else { Go::Play { level, hard: false } };
             let go = (ms >= NEARER).then_some(go);
@@ -679,26 +679,10 @@ pub(crate) fn eased(ms: f64) -> f64 {
     part * part * (3. - 2. * part)
 }
 
-/// The planet on its way from its square to where the match opens, `ms` after play was tapped.
-pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, from: [i32; 3], ms: f64) {
-    let part = eased(ms);
-    let [x, y, size] = from;
-    let (from, to) = (room(size, zones), Room::of(zones));
-    let way = |a: f64, b: f64| a + (b - a) * part;
-    let pixels = |a: usize, b: usize| way(a as f64, b as f64).round() as usize;
-    let shown = Room {
-        frame: Space {
-            width: pixels(from.frame.width, to.frame.width),
-            height: pixels(from.frame.height, to.frame.height),
-            above: way(from.frame.above, to.frame.above).round(),
-            below: way(from.frame.below, to.frame.below).round(),
-            ..to.frame
-        },
-        ..to
-    };
-    let left = way(x.into(), to.x.into()).round() as i32;
-    let top = way(f64::from(y) - from.frame.above, to.y.into()).round() as i32;
-    Shot::take(stage, shown).draw(picture, left, top + shown.frame.above as i32);
+/// The planet on its way from a place to where the match opens, `ms` after play was tapped.
+pub(crate) fn nearer(stage: &mut Stage, picture: &mut Picture, zones: &Zones, from: Room, ms: f64) {
+    stage.step(0., near::between(from, Room::of(zones), eased(ms)), true);
+    stage.draw_over(picture);
 }
 
 impl Shot {
