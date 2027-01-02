@@ -151,8 +151,12 @@ impl Shelf {
 
     /// The sign of a thing, another one for each of its kind.
     fn sign(&self, thing: usize) -> &'static str {
-        const SIGNS: [&[&str]; 3] =
-            [&["key-rank-1", "key-rank-2", "key-rank-3"], &["base", "tower", "high-tower"], &["free"]];
+        const SIGNS: [&[&str]; 4] = [
+            &["key-rank-1", "key-rank-2", "key-rank-3"],
+            &["base", "tower", "high-tower"],
+            &["free"],
+            &["free"],
+        ];
         let signs = SIGNS[self.things[thing].skin.kind()];
         signs[(self.number(thing) - 1) % signs.len()]
     }
@@ -291,7 +295,7 @@ impl Plan {
 
     fn things(zones: &Zones, count: usize, chosen: usize) -> Self {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
-        let (star, width) = (main[1], zones.width);
+        let width = zones.width;
         let kinds = [word!("store.units"), word!("store.buildings"), word!("store.planet")];
         let tall = kinds.iter().any(|word| text::whole(word, ROOM).1.is_some());
         let step = NEXT[1] + if tall { SECOND } else { 0 };
@@ -1081,7 +1085,8 @@ fn shown(
 ) -> Box<dyn Place> {
     let race = race.unwrap_or(0);
     let mut store = Store { race, inside: thing.is_some(), thing: thing.unwrap_or(0), ..Store::of(wares) };
-    for (shelf, name) in store.shelves.iter_mut().skip(galaxies().len()).zip(INVENTED) {
+    let races = store.shelves.iter_mut().filter(|shelf| !shelf.is_colours());
+    for (shelf, name) in races.skip(galaxies().len()).zip(INVENTED) {
         shelf.galaxy = name;
     }
     with(Box::new(store), move |save| {
