@@ -463,9 +463,9 @@ end.coins coins=one: {coins} монета
 end.coins coins=few: {coins} монеты
 end.of-all: {now} из {all}
 end.opens: Открыто: {galaxy}.
-end.open-more: Открыто {galaxies} галактик
-end.open-more galaxies=one: Открыта {galaxies} галактика
-end.open-more galaxies=few: Открыты {galaxies} галактики
+end.open-more: {galaxies} новых систем
+end.open-more galaxies=one: {galaxies} новая система
+end.open-more galaxies=few: {galaxies} новые системы
 end.open-names: {names}.
 end.more-turns: Уложись в {turns} ходов, и счёт будет выше.
 end.more-turns turns=one: Уложись в {turns} ход, и счёт будет выше.

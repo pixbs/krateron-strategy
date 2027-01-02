@@ -85,6 +85,7 @@ impl Lesson {
                     Skill::Crossing => word!("lesson.crossing"),
                     Skill::Again => word!("lesson.again"),
                     Skill::Deep => word!("lesson.deep-drill"),
+                    _ => skills::line(skill),
                 };
                 (skills::name(skill).text, text)
             }
@@ -147,6 +148,7 @@ impl Lesson {
                     .find(|&at| apply(state, Command::Again(at)).is_ok())
                     .map(|at| [Some(Press::Go(at)), Some(Press::Again(at))]),
                 Skill::Deep => digs(game).then_some([None; 2]),
+                _ => None,
             },
         }
     }
@@ -178,6 +180,7 @@ impl Lesson {
                 Skill::Crossing => has(state, skill) && to(&|from, to| !on_foot(state, from).contains(&to)),
                 Skill::Again => matches!(command, Command::Again(_)),
                 Skill::Deep => command == Command::End && has(state, skill) && digs(game),
+                _ => false,
             },
         }
     }
