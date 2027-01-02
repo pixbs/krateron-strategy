@@ -281,7 +281,7 @@ static FIGURES: [Figure; 11] = [
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
         rest: 2,
         half: 44,
-        high: 16.0,
+        high: 13.0,
         bend: 6.0,
         seed: 0,
         upright: false,
@@ -498,10 +498,15 @@ fn harp_moves(play: &mut Play, now: &Now) -> usize {
     }
 }
 
-/// A measure: it runs from the middle to both ends alike, and each height is a mark on a rule of four.
+/// A rule: one column of three is a mark, every fifth a long one. They rise by quarters, from the middle to both ends
+/// alike.
 fn level_wave(q: f64, t: f64) -> f64 {
-    let runs = (q.abs() * 0.5 - t * 6.0).sin().abs() * (0.65 + 0.35 * (q.abs() * 0.19 + t * 2.3).sin().abs());
-    (runs * 4.0).ceil() / 4.0
+    let column = (q * 2.0).abs();
+    if column % 3.0 != 0.0 {
+        return 0.0;
+    }
+    let runs = (column * 0.25 - t * 6.0).sin().abs() * (0.65 + 0.35 * (column * 0.1 + t * 2.3).sin().abs());
+    (runs * 4.0).ceil() / 4.0 * if column % 15.0 == 0.0 { 1.0 } else { 0.7 }
 }
 
 /// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
