@@ -443,11 +443,13 @@ gift.free: Livre
 gift.size-6: Tamanho 6
 gift.rivals-3: 3 rivais
 gift.sharp: Astúcia
+gift.hold: Aguentar
 gift.end: Todo mundo
 gift-text.free: Planetas sem nome.
 gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
+gift-text.hold: Um novo objetivo no jogo livre.
 gift-text.end: Unidades e edifícios de todos os povos, na loja.
 
 end.name: {planet}|ficou com o {side}
@@ -612,6 +614,7 @@ logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
 logbook.tether: Carimbam formulários, e há um formulário para o carimbo.
 logbook.shell: Mantêm a vista limpa, e você está bem no meio dela.
 logbook.fortress: Há cem anos constroem muralhas e torcem por uma visita.
+logbook.planets: Planetas
 
 who.ring: Anel
 who.hood: Capuz

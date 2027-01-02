@@ -13,15 +13,21 @@ planet.80.start.2.kettle: Guests! Sit down, sit down. You are thin. All three of
 planet.80.start.3.ring: I am a ring.
 planet.80.start.4.kettle: A thin ring. The soup is coming.
 # The guests are too full to stand up. Who has no food gets up at last: the unit goes dark.
-planet.80.start.5.ring: She feeds her guests from those panels. Rank 1 can take a panel. Take one, and a guest gets up.
+planet.80.start.5.ring: The blue ones are her guests, all of them ours. Those two panels feed them. Rank 1 can take a panel. Take one, and a guest gets up.
 # "Them": the guests, who are ours.
 planet.80.claim.1.ring: Nine days of soup made them rank 2. You cannot take them, and they are too full to fight. But each eats 2 energy.
 # The mark is a sign on the planet. "He": such a guest. A unit that stands on the mark keeps him out.
-planet.80.rival.1.ring: More guests are on the way. A mark shows where each will sit, a round before. Stand there first, and he stays out.
+planet.80.rival.1.ring: More guests are coming. If they fill the house, she has won. A mark shows who sits where next. Stand there first, and he stays out.
 planet.80.midway.1.kettle: Your units look thin. I have sent them soup. Do not thank me.
 planet.80.midway.2.ring: She gave us 10 energy. We did not order that.
 # Hood ordered the soup.
 planet.80.midway.3.hood: I did.
+# The first of the two panels is taken. "He": a guest. Kettle wants to keep his plate full.
+planet.80.midway2.1.kettle: Not that one! He has not finished.
+planet.80.midway2.2.ring: The kitchen gives 2 less now. Look at the table: when her turn ends, somebody gets up.
+# The other panel is taken. A second helping: more of the same food. Hood would have liked it.
+planet.80.midway3.1.kettle: That was for the second helping!
+planet.80.midway3.2.hood: There was a second helping?
 planet.80.win.1.kettle: They are getting up. Was something wrong with the soup?
 planet.80.win.2.ring: Nothing was wrong. They have to go home.
 planet.80.win.3.kettle: On an empty stomach? The others are in the cellar and in the garden. I will pack something.
@@ -63,8 +69,11 @@ planet.82.start.1.kettle: The ones who could still walk went out into the garden
 planet.82.start.2.hood: One of them has a mushroom on his head.
 # "A good one", "pick", "ready": she speaks of the mushroom.
 planet.82.start.3.kettle: That is a good one. Do not pick it. It is not ready.
-planet.82.start.4.ring: Ours sit under the mushrooms, in three places. End a move on one, and whoever sits there gets up and comes with you.
-planet.82.start.5.ring: Then take the garden. The guests who still stand want it too, and they are more than we are. So fetch ours first.
+# Ring uses the word of the game, spires. What grows here looks the same and is mushrooms to her.
+planet.82.start.4.ring: Those are spires.
+planet.82.start.5.kettle: In my garden they are mushrooms.
+planet.82.start.6.ring: Ours sit under them, in three places. End a move on one, and whoever sits there gets up and comes with you.
+planet.82.start.7.ring: Then take the garden. The guests who still stand want it too, and they are more than we are. So fetch ours first.
 # The unit has picked a mushroom. One of ours got up from under it. Kettle means the mushroom, Hood the man.
 planet.82.midway.1.kettle: You picked that one. It was not ready.
 planet.82.midway.2.hood: He was.

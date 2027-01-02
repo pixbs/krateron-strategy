@@ -2233,6 +2233,21 @@ nn....n....
 n.nnnnnnnnn
 ...........
 
+岩 11 13
+...........
+.nn..nn..nn
+.nn..nn..nn
+.nnnnnnnnnn
+...........
+nnnnnnnnnnn
+....n......
+...n.......
+..nnnnnnnnn
+.nnn.....nn
+n.nn.....nn
+..nnnnnnnnn
+...........
+
 席 11 13
 ...........
 ......n....
@@ -2878,6 +2893,21 @@ n......nn..
 n..nnnnnnnn
 ...........
 
+減 11 13
+...........
+.n......n.n
+..n.....n.n
+...nnnnnnnn
+n..nn...n..
+.n.nnnn.n.n
+...nn...n.n
+...nnnn.n.n
+.n.nn.n..n.
+.n.nnnn..n.
+n..nn...n.n
+n..n..nn..n
+...........
+
 満 11 13
 ...........
 n....nn.nn.
@@ -3298,6 +3328,21 @@ n.n.nn..nn.
 nnn.nnnnnnn
 ...........
 
+負 11 13
+...........
+..nnnnnn...
+.nn....n...
+nnnnnnnnnn.
+.nn......n.
+.nnnnnnnnn.
+.nn......n.
+.nnnnnnnnn.
+.nn......n.
+.nnnnnnnnn.
+..n.....n..
+nn.......nn
+...........
+
 起 11 13
 ...........
 ...n..nnnnn
@@ -3506,6 +3551,21 @@ n..n.n.n..n
 .nnnnnnnnn.
 .....n....n
 ......nnnnn
+...........
+
+青 11 13
+...........
+.....nn....
+.nnnnnnnnn.
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
 ...........
 
 頭 11 13

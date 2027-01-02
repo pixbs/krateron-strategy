@@ -408,11 +408,13 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3個對手
 gift.sharp: 聰明對手
+gift.hold: 堅守
 gift.end: 大家
 gift-text.free: 沒有名字的星球。
 gift-text.size-6: 自由模式裡有大小6的星球。
 gift-text.rivals-3: 自由模式裡可以有第三個對手。
 gift-text.sharp: 自由模式裡有最聰明的對手。
+gift-text.hold: 自由模式裡有新的目標。
 gift-text.end: 商店裡有大家的小隊和建築。
 
 # The end of a match.
@@ -574,6 +576,7 @@ logbook.saucer: 主人早就不在了，機器還在繼續工作。
 logbook.tether: 他們在表格上蓋章，蓋章也要填表格。
 logbook.shell: 他們把風景打理得整整齊齊，而你就站在正中間。
 logbook.fortress: 他們蓋了一百年的城牆，一直希望有客人來。
+logbook.planets: 星球
 
 who.ring: 小環
 who.hood: 兜帽

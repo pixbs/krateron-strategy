@@ -10,12 +10,16 @@ planet.80.start.1.ring: Yılda bir, bütün halklar ev değiştirir. Bu yıl biz
 planet.80.start.2.kettle: Misafir gelmiş! Oturun, oturun. Bir deri bir kemik kalmışsınız. Üçünüz de.
 planet.80.start.3.ring: Ben bir çemberim.
 planet.80.start.4.kettle: Zayıf bir çember. Çorba geliyor.
-planet.80.start.5.ring: Misafirlerini şu paneller doyuruyor. 1. rütbe birim panel alabilir. Bir panel al, bir misafir sofradan kalksın.
+planet.80.start.5.ring: Mavi birimler onun misafiri, hepsi bizden. Onları iki panel doyuruyor. 1. rütbe birim panel alabilir. Aldığın her panelde biri kalkar.
 planet.80.claim.1.ring: Dokuz gün çorba içe içe 2. rütbe oldular. Onları alamazsın, onlar da dövüşemeyecek kadar tok. Ama her biri 2 enerji yer.
-planet.80.rival.1.ring: Yeni misafirler yolda. İşaret, nereye oturacaklarını bir tur önceden gösterir. Oraya bir birim koy, misafir kapıda kalır.
+planet.80.rival.1.ring: Yeni misafirler geliyor. Hanı doldururlarsa o kazanır. İşaret, sıradakinin yerini gösterir. Oraya bir birim koy, misafir kapıda kalır.
 planet.80.midway.1.kettle: Birimlerin pek süzülmüş. Onlara çorba yolladım. Teşekkür istemem.
 planet.80.midway.2.ring: Bize 10 enerji verdi. Biz bunu sipariş etmedik.
 planet.80.midway.3.hood: Ben ettim.
+planet.80.midway2.1.kettle: Onu almayın! Daha yemeğini bitirmedi.
+planet.80.midway2.2.ring: Mutfak artık 2 enerji az veriyor. Sofraya bak: onun turu bitince biri kalkacak.
+planet.80.midway3.1.kettle: O, ikinci tabak içindi!
+planet.80.midway3.2.hood: İkinci tabak mı vardı?
 planet.80.win.1.kettle: Sofradan kalkıyorlar. Çorbayı beğenmediler mi?
 planet.80.win.2.ring: Beğendiler. Ama eve dönmeleri gerek.
 planet.80.win.3.kettle: Aç karnına mı? Ötekiler kilerde ve bahçede. Ben size yolluk hazırlayayım.
@@ -49,8 +53,10 @@ planet.82.card: Biraz hava almaya çıktılar.|Üstlerinde mantarlar büyüdü.
 planet.82.start.1.kettle: Yürüyecek hâli kalanlar bahçeye çıktı. Biraz hava almaya. Bir hafta oldu.
 planet.82.start.2.hood: Birinin başında mantar var.
 planet.82.start.3.kettle: O güzel bir mantar. Sakın koparma. Daha olmadı.
-planet.82.start.4.ring: Bizimkiler üç yerde, mantarların altında oturuyor. Birimini mantarın üstünde durdur: altındaki kalkar, seninle gelir.
-planet.82.start.5.ring: Sonra bahçeyi al. Hâlâ ayakta duran misafirler de onu istiyor, sayıları da bizden çok. O yüzden önce bizimkileri topla.
+planet.82.start.4.ring: Bunlar sivri kaya.
+planet.82.start.5.kettle: Benim bahçemde mantar.
+planet.82.start.6.ring: Bizimkiler üç yerde, onların altında oturuyor. Birimini oralardan birinde durdur: orada oturan kalkar, seninle gelir.
+planet.82.start.7.ring: Sonra bahçeyi al. Hâlâ ayakta duran misafirler de onu istiyor, sayıları da bizden çok. O yüzden önce bizimkileri topla.
 planet.82.midway.1.kettle: Kopardınız onu. Daha olmamıştı.
 planet.82.midway.2.hood: Altındaki olmuş.
 planet.82.midway2.1.kettle: Bu, günde iki kâse içerdi. Belli oluyor.

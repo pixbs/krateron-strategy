@@ -12,12 +12,16 @@ planet.80.start.1.ring: Una volta l'anno i popoli si scambiano le case. Ad alcun
 planet.80.start.2.kettle: Ospiti! Sedetevi, sedetevi. Siete pelle e ossa. Tutti e tre.
 planet.80.start.3.ring: Io sono un anello.
 planet.80.start.4.kettle: Un anello pelle e ossa. Arriva la minestra.
-planet.80.start.5.ring: L'ostessa sfama i suoi ospiti con quei pannelli. Il grado 1 può prendere un pannello. Prendine uno, e un ospite si alza.
+planet.80.start.5.ring: I Blu sono i suoi ospiti, tutti dei nostri. Quei due pannelli li sfamano. Il grado 1 può prenderli: per ognuno, un ospite si alza.
 planet.80.claim.1.ring: Dopo nove giorni di minestra sono di grado 2. Non puoi prenderli, e sono troppo sazi per battersi. Ma ogni ospite mangia 2 di energia.
-planet.80.rival.1.ring: Arrivano altri ospiti. Dove c'è un segno, al prossimo turno se ne siede uno. Mettici prima una tua unità, e lui resta fuori.
+planet.80.rival.1.ring: Arrivano altri ospiti. Se riempiono la casa, vince lei. Un segno mostra dove si siede il prossimo. Mettiti lì prima, e lui resta fuori.
 planet.80.midway.1.kettle: Le tue unità sono così magre. Ho mandato un po' di minestra. Non ringraziarmi.
 planet.80.midway.2.ring: Ci ha dato 10 di energia. Noi non abbiamo ordinato niente.
 planet.80.midway.3.hood: Io sì.
+planet.80.midway2.1.kettle: Quello no! Poverino, non ha ancora finito di mangiare.
+planet.80.midway2.2.ring: Adesso la cucina dà 2 di energia in meno. Guarda la tavola: alla fine del turno dell'ostessa qualcuno si alza.
+planet.80.midway3.1.kettle: Quello era per il bis!
+planet.80.midway3.2.hood: C'era il bis?
 planet.80.win.1.kettle: Si alzano. La minestra non era buona?
 planet.80.win.2.ring: Era buona. Ma devono tornare a casa.
 planet.80.win.3.kettle: A stomaco vuoto? Gli altri sono in cantina e nell'orto. Vi preparo qualcosa da portare via.
@@ -51,8 +55,10 @@ planet.82.card: Sono usciti a prendere aria.|Ora sono coperti di funghi.
 planet.82.start.1.kettle: Chi riusciva ancora a camminare è uscito nell'orto. Solo a prendere un po' d'aria. Una settimana fa.
 planet.82.start.2.hood: Uno di loro ha un fungo in testa.
 planet.82.start.3.kettle: Quello è di quelli buoni. Non coglierlo. Non è ancora pronto.
-planet.82.start.4.ring: I nostri sono sotto i funghi, in tre punti. Finisci una mossa su uno di quelli: chi c'è sotto si alza e viene con te.
-planet.82.start.5.ring: Poi prendi l'orto. Gli ospiti ancora in piedi lo vogliono anche loro, e sono più di noi. Quindi libera prima i nostri.
+planet.82.start.4.ring: Quelle sono guglie di roccia.
+planet.82.start.5.kettle: Nel mio orto sono funghi.
+planet.82.start.6.ring: I nostri sono là sotto, in tre punti. Finisci una mossa su uno di quelli: chi c'è sotto si alza e viene con te.
+planet.82.start.7.ring: Poi prendi l'orto. Gli ospiti ancora in piedi lo vogliono anche loro, e sono più di noi. Quindi libera prima i nostri.
 planet.82.midway.1.kettle: L'hai colto. E non era ancora pronto.
 planet.82.midway.2.hood: Quello sotto sì.
 planet.82.midway2.1.kettle: Lui mangiava due piatti al giorno. Si vede.

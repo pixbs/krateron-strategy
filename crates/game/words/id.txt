@@ -413,11 +413,13 @@ gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.hold: Bertahan
 gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.hold: Tujuan baru di main bebas.
 gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match
@@ -580,6 +582,7 @@ logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
 logbook.tether: Mereka mengecap formulir. Untuk capnya ada formulir juga.
 logbook.shell: Mereka mau pemandangan bersih. Kamu ada di tengahnya.
 logbook.fortress: Seratus tahun mereka membangun tembok, sambil menanti tamu.
+logbook.planets: Planet
 
 # WHO SPEAKS
 who.ring: Cincin

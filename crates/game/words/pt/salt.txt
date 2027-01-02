@@ -1,5 +1,5 @@
 # Salt, the inn of the station. Kettle is Chaleira, "ela". Ring calls her "a dona da pousada".
-# She says "você" to one, "vocês" to all, with the plain verb of home: "leva", "não colhe". Ring would say "a senhora" to her.
+# She says "você" to one, "vocês" to all, with the plain verb of home: "leva", "pode colher". Ring would say "a senhora" to her.
 # Her sentences: short, warm, bossy, as at her own table. Thin is "pele e osso", which tells no gender of the player.
 # Our people with her are "hóspedes", one of them is "ele", "esse". A round is a "turno". A jar is a "pote",
 # a store room a "despensa", a course a "prato", the back garden "quintal".
@@ -12,12 +12,16 @@ planet.80.start.1.ring: Uma vez por ano, os povos trocam de casa. Alguns dos nos
 planet.80.start.2.kettle: Mais hóspedes! Sentem, sentem. Vocês estão só pele e osso. Os três.
 planet.80.start.3.ring: Eu sou um anel.
 planet.80.start.4.kettle: Um anel só pele e osso. A sopa já vem.
-planet.80.start.5.ring: A dona da pousada alimenta os hóspedes com esses painéis. A patente 1 pode tomar painéis. Tome um, e um hóspede se levanta.
+planet.80.start.5.ring: Os azuis são hóspedes dela, gente nossa. Comem desses dois painéis. A patente 1 pode tomá-los: a cada painel, um hóspede se levanta.
 planet.80.claim.1.ring: Com nove dias de sopa, os hóspedes são patente 2. Não dá para tomá-los, e estão cheios demais para lutar. Mas cada um come 2 de energia.
-planet.80.rival.1.ring: Vêm mais hóspedes por aí. Onde há uma marca, um deles senta no próximo turno. Ponha uma unidade ali antes, e ele fica de fora.
+planet.80.rival.1.ring: Vêm mais hóspedes. Se lotarem a pousada, ela vence. Uma marca mostra onde o próximo vai sentar. Chegue ali primeiro, e ele fica de fora.
 planet.80.midway.1.kettle: Suas unidades estão tão magrinhas. Mandei sopa para elas. Não precisa agradecer.
 planet.80.midway.2.ring: Ela nos deu 10 de energia. Nós não pedimos nada.
 planet.80.midway.3.hood: Eu pedi.
+planet.80.midway2.1.kettle: Esse não! O coitado ainda não terminou de comer.
+planet.80.midway2.2.ring: Agora a cozinha dá 2 de energia a menos. Olhe a mesa: quando acabar o turno da dona da pousada, alguém se levanta.
+planet.80.midway3.1.kettle: Esse era para repetir!
+planet.80.midway3.2.hood: Dava para repetir?
 planet.80.win.1.kettle: Estão se levantando. A sopa estava ruim?
 planet.80.win.2.ring: A sopa estava boa. Eles precisam voltar para casa.
 planet.80.win.3.kettle: De barriga vazia? Os outros estão no porão e no quintal. Vou fazer uma marmita para vocês.
@@ -51,8 +55,10 @@ planet.82.card: Saíram para tomar um ar.|Nasceu cogumelo em cima deles.
 planet.82.start.1.kettle: Quem ainda conseguia andar saiu para o quintal. Só para tomar um ar. Isso foi há uma semana.
 planet.82.start.2.hood: Um deles está com um cogumelo na cabeça.
 planet.82.start.3.kettle: Esse é dos bons. Não colha. Ainda não está pronto.
-planet.82.start.4.ring: Os nossos estão embaixo dos cogumelos, em três lugares. Termine uma jogada em um deles: quem está ali se levanta e vem com você.
-planet.82.start.5.ring: Depois tome o quintal. Os hóspedes que ainda estão de pé também o querem, e são mais que nós. Então busque primeiro os nossos.
+planet.82.start.4.ring: Isso são agulhas de rocha.
+planet.82.start.5.kettle: No meu quintal, são cogumelos.
+planet.82.start.6.ring: Os nossos estão embaixo delas, em três lugares. Termine uma jogada em um deles: quem está ali se levanta e vem com você.
+planet.82.start.7.ring: Depois tome o quintal. Os hóspedes que ainda estão de pé também o querem, e são mais que nós. Então busque primeiro os nossos.
 planet.82.midway.1.kettle: Você colheu esse. Não estava pronto.
 planet.82.midway.2.hood: O de baixo estava.
 planet.82.midway2.1.kettle: Esse aí tomava dois pratos por dia. Dá para ver.

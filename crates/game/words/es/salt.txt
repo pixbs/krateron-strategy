@@ -12,12 +12,16 @@ planet.80.start.1.ring: Una vez al año, los pueblos se cambian las casas. A alg
 planet.80.start.2.kettle: ¡Más huéspedes! Siéntense, siéntense. Están en los huesos. Los tres.
 planet.80.start.3.ring: Yo soy un anillo.
 planet.80.start.4.kettle: Un anillo en los huesos. Ya viene la sopa.
-planet.80.start.5.ring: La posadera alimenta a sus huéspedes con esos paneles. El rango 1 puede tomar paneles. Toma uno, y un huésped se levanta.
+planet.80.start.5.ring: Los azules son los huéspedes, todos de los nuestros. Comen de esos dos paneles. El rango 1 puede tomar uno, y un huésped se levanta.
 planet.80.claim.1.ring: Con nueve días de sopa, los huéspedes son rango 2. No puedes tomarlos, y están muy llenos para pelear. Pero cada uno come 2 de energía.
-planet.80.rival.1.ring: Vienen más huéspedes. Donde hay una marca, uno se sienta el próximo turno. Pon ahí una unidad antes, y se queda fuera.
+planet.80.rival.1.ring: Vienen más huéspedes. Si llenan la casa, ella gana. Una marca muestra dónde se sienta el próximo. Ponte ahí primero, y se queda fuera.
 planet.80.midway.1.kettle: Veo muy flacas a tus unidades. Les mandé sopa. No me des las gracias.
 planet.80.midway.2.ring: Nos dio 10 de energía. No pedimos nada.
 planet.80.midway.3.hood: Yo sí.
+planet.80.midway2.1.kettle: ¡Ese no! El pobre no ha terminado de comer.
+planet.80.midway2.2.ring: La cocina da ahora 2 de energía menos. Mira la mesa: cuando acabe el turno de la posadera, alguien se levanta.
+planet.80.midway3.1.kettle: ¡Ese era para repetir!
+planet.80.midway3.2.hood: ¿Se podía repetir?
 planet.80.win.1.kettle: Se levantan. ¿Le pasaba algo a la sopa?
 planet.80.win.2.ring: La sopa estaba bien. Tienen que volver a casa.
 planet.80.win.3.kettle: ¿Con el estómago vacío? Los demás están en el sótano y en el huerto. Les preparo algo para llevar.
@@ -51,8 +55,10 @@ planet.82.card: Salieron a tomar el aire.|Les crecieron champiñones.
 planet.82.start.1.kettle: Los que aún podían caminar salieron al huerto. Solo a tomar el aire. De eso hace una semana.
 planet.82.start.2.hood: Uno tiene un champiñón en la cabeza.
 planet.82.start.3.kettle: Ese es de los buenos. No lo arranques. Todavía no está listo.
-planet.82.start.4.ring: Los nuestros están bajo los champiñones, en tres lugares. Termina tu jugada en uno: el que esté debajo se levanta y va contigo.
-planet.82.start.5.ring: Después toma el huerto. Los huéspedes que siguen en pie también lo quieren, y son más que nosotros. Saca primero a los nuestros.
+planet.82.start.4.ring: Eso son agujas de roca.
+planet.82.start.5.kettle: En mi huerto son champiñones.
+planet.82.start.6.ring: Los nuestros están debajo, en tres lugares. Termina tu jugada en uno: el que esté ahí se levanta y va contigo.
+planet.82.start.7.ring: Después toma el huerto. Los huéspedes que siguen en pie también lo quieren, y son más que nosotros. Saca primero a los nuestros.
 planet.82.midway.1.kettle: Ya lo arrancaste. Y no estaba listo.
 planet.82.midway.2.hood: El de debajo sí.
 planet.82.midway2.1.kettle: Ese se tomaba dos platos al día. Se le nota.

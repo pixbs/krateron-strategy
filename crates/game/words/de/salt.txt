@@ -11,12 +11,16 @@ planet.80.start.1.ring: Einmal im Jahr tauschen alle Völker die Häuser. Ein pa
 planet.80.start.2.kettle: Gäste! Setzt euch, setzt euch. Ihr seid ja ganz dünn. Alle drei.
 planet.80.start.3.ring: Ich bin ein Ring.
 planet.80.start.4.kettle: Ein dünner Ring. Die Suppe kommt gleich.
-planet.80.start.5.ring: Mit diesen Solarzellen füttert die Wirtin ihre Gäste. Rang 1 kann sie nehmen. Für jedes Feld, das du nimmst, steht ein Gast auf.
+planet.80.start.5.ring: Die blauen Einheiten sind ihre Gäste, alle von uns. Zwei Felder Solarzellen füttern sie. Nimm eins mit Rang 1, und ein Gast steht auf.
 planet.80.claim.1.ring: Nach neun Tagen Suppe sind die Gäste Rang 2. Du kannst sie nicht nehmen, und sie sind zu satt zum Kämpfen. Aber jeder frisst 2 Energie.
-planet.80.rival.1.ring: Es kommen noch mehr Gäste. Wo eine Marke ist, setzt sich im nächsten Zug einer hin. Steht dort schon eine Einheit, bleibt er draußen.
+planet.80.rival.1.ring: Es kommen mehr Gäste. Ist das Haus voll, hat sie gewonnen. Eine Marke zeigt, wo sich einer hinsetzt. Steh vorher da, dann bleibt er weg.
 planet.80.midway.1.kettle: Deine Einheiten sind so dünn. Ich habe ihnen Suppe geschickt. Nichts zu danken.
 planet.80.midway.2.ring: Sie hat uns 10 Energie gegeben. Wir haben nichts bestellt.
 planet.80.midway.3.hood: Ich schon.
+planet.80.midway2.1.kettle: Doch nicht die! Der hat noch gar nicht aufgegessen.
+planet.80.midway2.2.ring: Die Küche gibt jetzt 2 Energie weniger. Sieh zum Tisch: Wenn die Wirtin mit ihrem Zug fertig ist, steht jemand auf.
+planet.80.midway3.1.kettle: Das war für den Nachschlag!
+planet.80.midway3.2.hood: Es gab Nachschlag?
 planet.80.win.1.kettle: Sie stehen auf. War etwas mit der Suppe?
 planet.80.win.2.ring: Die Suppe war gut. Unsere Leute müssen nach Hause.
 planet.80.win.3.kettle: Mit leerem Magen? Die anderen sind im Keller und im Garten. Ich packe euch etwas ein.
@@ -50,8 +54,10 @@ planet.82.card: Sie gingen kurz an die Luft.|Jetzt wachsen Pilze auf ihnen.
 planet.82.start.1.kettle: Wer noch laufen konnte, ist in den Garten gegangen. Nur kurz an die Luft. Das war vor einer Woche.
 planet.82.start.2.hood: Einer hat einen Pilz auf dem Kopf.
 planet.82.start.3.kettle: Das ist ein guter. Nicht pflücken. Der ist noch nicht so weit.
-planet.82.start.4.ring: Unsere Leute sitzen unter den Pilzen, an drei Stellen. Bleib auf einer davon stehen: Wer dort sitzt, steht auf und kommt mit.
-planet.82.start.5.ring: Dann nimm den Garten. Die Gäste, die noch stehen, wollen ihn auch, und sie sind mehr als wir. Also hol zuerst unsere Leute.
+planet.82.start.4.ring: Das sind Felsnadeln.
+planet.82.start.5.kettle: In meinem Garten sind das Pilze.
+planet.82.start.6.ring: Unsere Leute sitzen darunter, an drei Stellen. Bleib auf einer davon stehen: Wer dort sitzt, steht auf und kommt mit.
+planet.82.start.7.ring: Dann nimm den Garten. Die Gäste, die noch stehen, wollen ihn auch, und sie sind mehr als wir. Also hol zuerst unsere Leute.
 planet.82.midway.1.kettle: Jetzt hast du ihn gepflückt. Der war noch nicht so weit.
 planet.82.midway.2.hood: Der darunter schon.
 planet.82.midway2.1.kettle: Der hatte zwei Teller am Tag. Das sieht man ihm an.

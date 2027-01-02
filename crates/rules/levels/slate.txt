@@ -1,0 +1,225 @@
+# Slate, the great danger: every planet is won by holding out. The form of the lines: `map.txt`.
+checked
+star two 10
+
+say loss siren glad
+
+level 58
+coins 1
+say start siren alarm
+say start hood worried
+say start siren calm
+say start ring thinking
+say start siren worried
+say start ring calm
+say midway siren alarm
+say midway hood worried
+say win ring calm
+say win siren thinking
+say win siren calm
+say win hood thinking
+say win siren alarm
+say again siren alarm
+say hardstart siren calm
+say hardstart ring thinking
+say visit siren calm
+planet 3
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 5
+goal hold 8
+stock red 6 6
+stock blue 4 6
+rival blue random hostility 80
+race blue fortress saucer
+ground sand
+colours ash
+land 0 1 3-7 10-14 16-22 28 37 40
+red 0 1 4 5 7 28
+blue 11 12 14 17-21
+base 4 21
+panels 11 12 14 17-19
+tower 20
+spires 22
+red rank1 1 5
+blue rank1 17 14
+wave 3 blue rank1 16 10
+wave 5 blue rank1 3 37
+wave 6 blue rank2 10
+wave 7 blue rank1 13 16
+when round 5
+hard goal hold 10
+hard stock blue 2 6
+hard blue rank1 12 14 17
+hard wave 2 blue rank2 10
+hard wave 4 blue rank1 3 37
+hard wave 6 blue rank2 13
+hard wave 8 blue rank2 16
+hard wave 8 blue rank1 3
+
+level 59
+after 58
+coins 1
+say start siren calm
+say start hood thinking
+say start siren low
+say start hood glad
+say start siren calm
+say start ring calm
+say start ring thinking
+say midway siren alarm
+say midway ring surprised
+say midway siren calm
+say win siren thinking
+say win ring calm
+say win siren calm
+say again siren calm
+say hardstart siren calm
+say hardstart ring low
+say visit siren calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 5
+goal hold 10
+stock red 6 6
+stock blue 8 6
+rival blue short hostility 80
+race blue fortress saucer
+ground sand
+colours ash
+land 1-11 13 14 16 17 20 23 25 29 32 34 36 39 45 47-49 58 60 62 66 69 70 148
+red 1-11 45
+blue 16 17 20 23 25 29 32 34
+base 7 16
+drill 29
+panels 20 25
+tower 4 32 45
+red rank1 2 10
+blue rank1 25 23
+wave 3 blue rank1 36 48
+wave 5 blue rank2 60
+wave 5 blue rank1 148
+wave 7 blue rank1 70 14
+wave 8 blue rank2 36
+wave 9 blue rank2 60
+wave 10 blue rank2 70
+when round 6 clear 45
+hard stock red 7 6
+hard stock blue 2 6
+hard tower 45 32
+hard when round 4 clear 45
+
+level 60
+after 58
+coins 1
+say start siren calm
+say start ring thinking
+say start siren alarm
+say start hood thinking
+say start siren low
+say start ring calm
+say midway ring alarm
+say midway siren glad
+say win siren thinking
+say win hood low
+say win siren calm
+say again siren alarm
+say hardstart siren low
+say hardstart ring thinking
+say visit siren calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 30
+goal hold 10
+stock red 6 3
+stock blue 6 6
+rival blue short hostility 40
+race blue fortress saucer
+ground ice
+colours ash
+land 4 8 14 36 37 40 45-50 60-63 65-72 75 76 78 147 148 150-152
+red 14 68-72 150-152
+blue 36 37 40 45 48
+base 48 151
+drill 37
+tower 36
+spires 14 46 47 50 60 62 65-68 72 76 78 148 150 152
+red rank1 71 69 70
+blue rank1 45 40
+wave 4 blue rank1 49 75
+wave 6 blue rank1 61 63
+wave 8 blue rank2 49
+wave 9 blue rank1 61
+when round 5 spires 14 70 152 72
+hard spread 45
+hard drill
+hard spires 14 37 46 47 50 60 62 65-68 72 76 78 148 150 152
+hard stock blue 10 8
+
+level 61
+after 59 60
+gives hold
+coins 2
+say start siren calm
+say start siren worried
+say start hood thinking
+say start siren calm
+say start ring calm
+say midway ring thinking
+say midway hood calm
+say midway siren calm
+say midway hood glad
+say midway ring calm
+say midway siren glad
+say win siren glad
+say win hood thinking
+say win siren calm
+say win ring calm
+say win siren thinking
+say win hood calm
+say win siren alarm
+say again siren calm
+say hardstart siren calm
+say hardstart ring low
+say visit siren calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 10
+goal hold 12
+stock red 12 8
+stock blue 4 6
+rival blue short hostility 80
+race blue fortress saucer
+ground sand
+colours ash
+land 0-12 22 24 35 36 39 45 46 48 49 58-62 65 148
+red 2 3 5-8 10 11
+blue 35 36 45 48 59-61 148
+base 7 45 60
+tower 36 59
+spires 0 1 4 12 22 24 39 46 49 58 65
+red rank1 6 8
+red rank2 2
+blue rank1 48 148
+wave 3 blue rank1 46
+wave 5 blue rank1 24
+wave 7 blue rank2 46
+wave 9 blue rank2 24
+wave 11 blue rank2 46
+when round 8 give red 2 3 10 11
+when round 8 red rank1 3 10 11
+hard goal hold 14
+hard when never
+hard stock red 14 8

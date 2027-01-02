@@ -1,0 +1,142 @@
+# Slate, Siren: a large loudspeaker who warns. She warned so well that everybody fled, and now she has nobody left to
+# warn. The helpers, machines, want to carry the last ones to safety too: the player. The great danger that roars is her
+# own echo: no line gives that away before the last planet. She says the formal "you", to everybody at once:
+# docs/story.md.
+galaxy.slate: Slate
+# The player has lost. To her he has left the planet at last, as she asked.
+galaxy.slate.loss.1.siren: Thank you for leaving. You are safe now.
+
+planet.58: The warning
+# Seen on the map: two rows of 30 letters. "She": Siren.
+planet.58.card: She warns of a great danger.|Stay 8 turns and see it.
+# Siren warns everybody at once, like a loudspeaker. "Attention" is her word, the same in every line: what a station
+# says before an announcement.
+planet.58.start.1.siren: Attention. Attention. A great danger is coming. Leave this planet at once.
+planet.58.start.2.hood: What kind of danger?
+# Proud of it.
+planet.58.start.3.siren: A great one. It roars. Everybody has left, as I asked. It was a very clear warning.
+# Ring to Siren, dry.
+planet.58.start.4.ring: Four planets full of houses, and nobody in them. We came to see why. We stay.
+# "Somebody": they carry away whoever is somebody, and the player is. The word comes back in midway.2 and on The last
+# post: the same one in all three.
+planet.58.start.5.siren: Then the helpers will come. Machines. They carry everybody to safety, and you are somebody.
+# To the player: how this planet is won. "Base" as in the whole game.
+planet.58.start.6.ring: So here we win by staying. A base of ours must still stand after 8 turns.
+# It: the danger. It roars again.
+planet.58.midway.1.siren: There. Did you hear it roar? It is closer than yesterday.
+# "Somebody": the word of start.5. To be somebody means to be carried off.
+planet.58.midway.2.hood: I heard it. I do not want to be somebody any more.
+planet.58.win.1.ring: Eight turns. We are still here, and no danger came.
+# It: the danger. Said with great calm: that is why it did not come.
+planet.58.win.2.siren: It must have turned. It does that.
+# "Warn them": there is nobody there. She does not notice.
+planet.58.win.3.siren: It roars over the next planet now. I must go and warn them there.
+planet.58.win.4.hood: Warn whom? You said everybody has left.
+# Her whole answer. She goes on.
+planet.58.win.5.siren: Attention. Attention.
+# The player comes back to a planet that was won.
+planet.58.again.1.siren: Attention. You are still here. That is against the warning.
+planet.58.hardstart.1.siren: The helpers keep a list of those who would not leave. You are the only name on it.
+# To the player. "Rank 2" as in the whole game.
+planet.58.hardstart.2.ring: So they come sooner this time, and with rank 2 first.
+# In place of the card, once the planet was won. Two rows of 30 letters. "This one": this planet.
+planet.58.visit.1.siren: Attention. This one is safe.|I cannot say why.
+
+planet.59: The shelter
+# "Nobody waited in it": everybody ran away at once.
+planet.59.card: A shelter with two guarded|gates. Nobody waited in it.
+# She shows it as a landlady shows a house.
+planet.59.start.1.siren: This is the shelter. Thick walls, two gates, a tower at each. Room for everybody.
+planet.59.start.2.hood: It is empty.
+# Low. They did what she said, word for word, and so nobody came to her shelter.
+planet.59.start.3.siren: My warning said: leave at once. It did not say: wait in the shelter. They listened very well.
+planet.59.start.4.hood: A whole shelter for us. I take the room with the view.
+planet.59.start.5.siren: There is no view. It is a shelter.
+# To the player. "The back way": the third way in, without a tower.
+planet.59.start.6.ring: We wait for her danger here, 10 turns. Both towers are ours: rank 1 and 2 do not pass. The back way has none.
+# To the player. "They": the helpers. "Most of the land": 60 % of it, as on every planet.
+planet.59.start.7.ring: But do not only sit inside. If they hold most of the land for 3 turns, they win.
+# She warns the guards of the player's own tower, and they run.
+planet.59.midway.1.siren: Attention, guards of the west gate. A great danger is coming. Leave at once.
+# Ring cannot believe it.
+planet.59.midway.2.ring: They left. She has warned our own tower away.
+planet.59.midway.3.siren: They are safe now.
+planet.59.win.1.siren: Ten turns in the shelter, and nothing came. It is a very good shelter.
+# Ring: so it proves nothing.
+planet.59.win.2.ring: Nothing came to the planet without a shelter either.
+# Her logic: without a shelter nobody can say that it is safe there.
+planet.59.win.3.siren: That proves nothing. It had no shelter.
+# Nobody comes at all. She says it to a crowd.
+planet.59.again.1.siren: Attention. The shelter is open. Please do not all come at once.
+# "Saw my point": were convinced, and ran away.
+planet.59.hardstart.1.siren: I have spoken to the guards of the east gate too. They saw my point.
+planet.59.hardstart.2.ring: One tower is gone before we begin. The other will hear from her soon.
+# Her pride and her trouble: nobody is in it.
+planet.59.visit.1.siren: The shelter is still empty.|It was never so safe.
+
+planet.60: The empty street
+# "They": the people who fled. Spires: the wild rock of the game, which grows by itself.
+planet.60.card: Nobody has swept here since|they left. The spires like it.
+# "It": the danger. Of forty houses one is left. Her comfort: fewer houses, fewer people in danger.
+planet.60.start.1.siren: It roared from here, I am sure. One house still stands, of forty. Fewer houses, fewer people in danger.
+# "Take a street a year": grow over one street each year.
+planet.60.start.2.ring: Few helpers come this far. Nobody tends this land, and the spires take a street a year.
+planet.60.start.3.siren: Attention, spires. A great danger is coming. Leave at once.
+planet.60.start.4.hood: Do they ever listen?
+# Low, with respect.
+planet.60.start.5.siren: No. They are very brave.
+# To the player: what to do here. "Go dark": a unit without energy, as in the whole game.
+planet.60.start.6.ring: Spires give no energy, and here they spread fast. Walk our land clear for 10 turns, or our units go dark.
+planet.60.midway.1.ring: Spires, right beside our base. They came up through the street.
+# "They": the spires, which do not run away from her warning.
+planet.60.midway.2.siren: You see? They are afraid of nothing.
+planet.60.win.1.siren: Ten turns. No danger. Only spires.
+# He had no broom.
+planet.60.win.2.hood: I swept a whole street. With a cloak.
+planet.60.win.3.siren: It roared again. From my old post, this time. Sooner or later I must go back there.
+# The last warning. They did not listen to the first one either.
+planet.60.again.1.siren: Attention, spires. This is the last warning. So was the first.
+# "Have it": have grown over it.
+planet.60.hardstart.1.siren: The last house is gone too. The spires have it.
+planet.60.hardstart.2.ring: They spread faster than before. Sweep from the first turn.
+planet.60.visit.1.siren: The street is swept. Nobody|walks on it. It is very safe.
+
+planet.61: The last post
+planet.61.card: Her post, where the roar is|loudest. She will not leave.
+planet.61.start.1.siren: This is my post. Here I gave the first warning. Here it roars loudest.
+# The word "somebody" of The warning. She has never called herself that before.
+planet.61.start.2.siren: The helpers are coming for the last somebody. That is me.
+planet.61.start.3.hood: Then leave. It is what you tell everybody.
+# She is the warning itself. A matter of duty.
+planet.61.start.4.siren: I am the warning. The warning does not leave.
+planet.61.start.5.ring: Then we hold her post for her. 12 turns. They come from both ends of the valley.
+# To Siren. "It": the danger. Ring has measured the time.
+planet.61.midway.1.ring: It roars four seconds after you. Every time. Say something else. Anything.
+# To Siren. He wants to hear that from the danger.
+planet.61.midway.2.hood: Say: Hood is very handsome.
+# She says it as an announcement, without a thought.
+planet.61.midway.3.siren: Attention. Hood is very handsome.
+planet.61.midway.4.hood: Did you hear? The danger thinks so too.
+# The turn of the whole story. Kind, short.
+planet.61.midway.5.ring: It is your echo. It always was. Call them home. You are loud enough.
+# To everybody who fled. They hear her, and they come.
+planet.61.midway.6.siren: Attention. Attention. Please come home. It is safe. This is not a warning.
+# She counted everybody twice.
+planet.61.win.1.siren: Everybody is back. I counted. Twice.
+planet.61.win.2.hood: You sent them all away from your own voice.
+# She does not admit that she had lost everybody.
+planet.61.win.3.siren: I did not lose anybody. I warned them, and they were safe. They were only not here.
+planet.61.win.4.ring: The helpers have stopped. Nobody is left to carry off.
+# She is used to the echo.
+planet.61.win.5.siren: It is quiet without a danger. Is it always so quiet?
+planet.61.win.6.hood: It is a nice day. Sun, no wind.
+# The weather is the next thing to warn of. She cannot do it in another way.
+planet.61.win.7.siren: Attention. Attention. It is sunny.
+planet.61.again.1.siren: Attention. Everybody is home. Please stay where you are.
+# She warns as others play the piano.
+planet.61.hardstart.1.siren: I have to stay in practice. So I gave a small warning. Only a small one.
+# Everybody fled from her small warning once more. On the first visit the first of them came home midway and helped. Not
+# now.
+planet.61.hardstart.2.ring: The helpers believed it, and everybody ran. This time nobody comes home before it is over.
+# Two rows of 30 letters. She is glad that she can report this.
+planet.61.visit.1.siren: Attention. Nothing to report.|I report it every hour.

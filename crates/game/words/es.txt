@@ -483,11 +483,13 @@ gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
 gift.sharp: Astucia 3
+gift.hold: Aguantar
 gift.end: Todos
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
 gift-text.sharp: Los rivales más astutos en juego libre.
+gift-text.hold: Un nuevo objetivo en juego libre.
 gift-text.end: Unidades y edificios de todos los pueblos, en la tienda.
 
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
@@ -657,6 +659,7 @@ logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa
 logbook.tether: Sellan formularios, y hay un formulario para el sello.
 logbook.shell: Mantienen la vista despejada, y tú estás en medio.
 logbook.fortress: Llevan cien años levantando murallas, a ver si viene alguien.
+logbook.planets: Planetas
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo

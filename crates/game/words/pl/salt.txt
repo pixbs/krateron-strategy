@@ -11,12 +11,16 @@ planet.80.start.1.ring: Raz w roku wszystkie ludy zamieniają się domami. Czę�
 planet.80.start.2.kettle: Goście! Siadajcie, siadajcie. Sama skóra i kości. Cała trójka.
 planet.80.start.3.ring: Jestem pierścieniem.
 planet.80.start.4.kettle: Chudym pierścieniem. Zupa już się grzeje.
-planet.80.start.5.ring: Te panele żywią jej gości. Oddział rangi 1 może je wziąć. Za każdy wzięty panel jeden gość wstanie od stołu.
+planet.80.start.5.ring: Niebiescy to jej goście, sami nasi. Żywią ich te dwa panele. Oddział rangi 1 może je wziąć. Za każdy panel jeden gość wstanie od stołu.
 planet.80.claim.1.ring: Po dziewięciu dniach na zupie mają rangę 2. Nie weźmiesz ich, a oni są zbyt najedzeni, żeby walczyć. Ale każdy je 2 energii.
-planet.80.rival.1.ring: Idą następni goście. Znak już turę wcześniej pokazuje, gdzie kto usiądzie. Postaw tam oddział, a gość zostanie za drzwiami.
+planet.80.rival.1.ring: Idą nowi goście. Jeśli zapełnią gospodę, ona wygra. Znak pokazuje, gdzie usiądzie następny. Postaw tam oddział, a gość nie wejdzie.
 planet.80.midway.1.kettle: Mizerne te twoje oddziały. Posłałam im zupy. Nie ma za co.
 planet.80.midway.2.ring: Dała nam 10 energii. Nie zamawialiśmy tego.
 planet.80.midway.3.hood: Ja zamawiałem.
+planet.80.midway2.1.kettle: Tylko nie ten! On jeszcze nie skończył jeść.
+planet.80.midway2.2.ring: Kuchnia daje teraz o 2 energii mniej. Patrz na stół: gdy skończy się jej tura, ktoś wstanie.
+planet.80.midway3.1.kettle: To było na dokładkę!
+planet.80.midway3.2.hood: To była dokładka?
 planet.80.win.1.kettle: Wstają od stołu. Zupa nie smakowała?
 planet.80.win.2.ring: Smakowała. Ale muszą wracać do domu.
 planet.80.win.3.kettle: Z pustym żołądkiem? Reszta jest w piwnicy i w ogródku. Zaraz wam coś zapakuję.
@@ -50,8 +54,10 @@ planet.82.card: Wyszli się przewietrzyć.|I obrosły ich grzyby.
 planet.82.start.1.kettle: Ci, co jeszcze mogli chodzić, wyszli do ogródka. Tylko się przewietrzyć. Tydzień temu.
 planet.82.start.2.hood: Jeden ma grzyba na głowie.
 planet.82.start.3.kettle: Piękny okaz. Nie zrywaj go, jeszcze nie dojrzał.
-planet.82.start.4.ring: Nasi siedzą pod grzybami, w trzech miejscach. Zatrzymaj oddział na grzybie, a ten, kto jest pod nim, wstanie i pójdzie z tobą.
-planet.82.start.5.ring: Potem zajmij ogródek. Goście, którzy jeszcze stoją, też go chcą, a jest ich więcej niż nas. Dlatego najpierw zabierz naszych.
+planet.82.start.4.ring: To są iglice.
+planet.82.start.5.kettle: W moim ogródku to są grzyby.
+planet.82.start.6.ring: Nasi siedzą pod nimi, w trzech miejscach. Zatrzymaj oddział w takim miejscu, a ten, kto tam siedzi, wstanie i pójdzie z tobą.
+planet.82.start.7.ring: Potem zajmij ogródek. Goście, którzy jeszcze stoją, też go chcą, a jest ich więcej niż nas. Dlatego najpierw zabierz naszych.
 planet.82.midway.1.kettle: Zerwaliście go. A on jeszcze nie dojrzał.
 planet.82.midway.2.hood: Ten pod spodem dojrzał. Do wyjścia.
 planet.82.midway2.1.kettle: Ten jadł po dwie miski dziennie. Widać po nim.

@@ -411,11 +411,13 @@ gift.free: 自由対戦
 gift.size-6: サイズ6
 gift.rivals-3: 相手3人
 gift.sharp: 賢い相手
+gift.hold: 守りきる
 gift.end: みんな
 gift-text.free: 名前のない星で遊べる。
 gift-text.size-6: 自由対戦でサイズ6が選べる。
 gift-text.rivals-3: 自由対戦で3人目の相手が選べる。
 gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
+gift-text.hold: 自由対戦で新しい目標が選べる。
 gift-text.end: ストアでみんなのユニットと建物が選べる。
 
 # THE END
@@ -578,6 +580,7 @@ logbook.saucer: もう誰もいないのに、機械は仕事を続けている�
 logbook.tether: 係員は用紙にハンコを押す。ハンコを押すための用紙もある。
 logbook.shell: 眺めをきれいに保つ民。その真ん中に、こちらが立っている。
 logbook.fortress: 百年、壁を築いてきた民。客が来るのを、ずっと待っている。
+logbook.planets: 星
 
 # WHO SPEAKS
 who.ring: リング
