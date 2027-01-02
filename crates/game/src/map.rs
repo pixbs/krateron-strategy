@@ -1491,20 +1491,24 @@ impl Map {
         (ms >= NEARER).then_some(go)
     }
 
-    /// One planet more is painted for the first time: the one that is needed now, else one of this galaxy.
+    /// One planet more is painted for the first time: the one that is needed now, else one of this galaxy. That takes
+    /// longer than a picture may, so on a flight only the one it leads to is, before it sets off.
     fn prepare(&mut self, zones: &Zones, space: &Space) -> bool {
         let free = planets().len();
-        if matches!(self.at, At::Galaxies | At::Free) && self.free_gate.is_none() && !self.near.knows(free) {
+        let rests = self.flight.is_none() && self.dusk.is_none();
+        let comes = |at: At| self.at == at || rests && self.at == At::Galaxies;
+        if comes(At::Free) && self.free_gate.is_none() && !self.near.knows(free) {
             self.near.prepare(free, self.free.planet(), space.lands.1, zones);
             return true;
         }
-        if matches!(self.at, At::Galaxies | At::Week) && self.free_gate.is_none() && !self.near.knows(WEEK) {
+        if comes(At::Week) && self.free_gate.is_none() && !self.near.knows(WEEK) {
             self.near.prepare(WEEK, self.stage_week(), space.grand, zones);
             return true;
         }
-        let now = (self.flight.is_some() || matches!(self.at, At::Planet(_))).then_some(self.hand);
+        let now = matches!(self.at, At::Planet(_)).then_some(self.hand);
+        let others = self.mark().into_iter().chain(within(self.galaxy)).filter(|_| rests);
         let new = |planet: &usize| self.is_open(*planet) && !self.near.knows(*planet);
-        let Some(planet) = now.into_iter().chain(self.mark()).chain(within(self.galaxy)).find(new) else {
+        let Some(planet) = now.into_iter().chain(others).find(new) else {
             return false;
         };
         self.near.prepare(planet, stage(&self.worlds[planet]), space.grand, zones);
@@ -1713,9 +1717,10 @@ impl Place for Map {
         let flapped = self.flaps.moves(now);
         self.flaps.turn(now, still, keys);
         let moves = moves || flapped || self.flaps.moves(now);
-        let busy = self.flight.is_some() || self.dusk.is_some();
-        let needed = self.flight.is_some() || self.is_near();
-        let painted = (needed || !busy) && self.prepare(&zones, &space);
+        let painted = self.prepare(&zones, &space);
+        if let Some(flight) = self.flight.as_mut().filter(|_| painted) {
+            flight.ms = 0.;
+        }
         let fresh = shared.stale || moves || !still && self.rest <= 0.;
         if fresh {
             self.draw(picture, shared, &zones, &space);
