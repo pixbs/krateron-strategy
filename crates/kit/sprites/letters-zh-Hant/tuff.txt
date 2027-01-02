@@ -58,6 +58,21 @@ nnnnnnnnnnn
 ...........
 ...........
 
+上 11 13
+...........
+.....nn....
+.....nn....
+.....nn....
+.....nn....
+.....nnnnn.
+.....nn....
+.....nn....
+.....nn....
+.....nn....
+.....nn....
+nnnnnnnnnnn
+...........
+
 下 11 13
 ...........
 nnnnnnnnnnn
@@ -118,6 +133,21 @@ nnnnnnnnnnn
 nnnnnnnnnnn
 ...........
 
+乎 11 13
+...........
+......nnnn.
+.nnnnnn....
+.....nn....
+.n...nn..n.
+..n..nn.n..
+.....nn....
+nnnnnnnnnnn
+.....nn....
+.....nn....
+.....nn....
+...nnnn....
+...........
+
 也 11 13
 ...........
 .....nn....
@@ -161,6 +191,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 .....nn....
 ...nnnn....
+...........
+
+些 11 13
+...........
+...nn..nn..
+.n.nn..nn..
+.n.nnn.nnnn
+.n.nn..nn..
+.n.nn..nn.n
+.n.nnn.nn.n
+nnn.....nnn
+...........
+..nnnnnnn..
+...........
+nnnnnnnnnnn
 ...........
 
 亮 11 13
@@ -221,6 +266,21 @@ nn.nnn.n..n
 .nn...n.n..
 nn...n...n.
 ...nn.....n
+...........
+
+休 11 13
+...........
+..n...n....
+..n...n....
+.n.nnnnnnnn
+.n....n....
+nn...nnn...
+.n...nnn...
+.n..n.n.n..
+.n..n.n.n..
+.n.n..n..n.
+.nn...n...n
+.n....n....
 ...........
 
 住 11 13
@@ -326,6 +386,51 @@ nnn.nnn.nnn
 .nn.n.....n
 .nn.n.....n
 .nn.n...nnn
+...........
+
+做 11 13
+...........
+..n.n..nn..
+..n.n..nn..
+.n.nnn.nnnn
+.n..n.n..n.
+nn..n..n.n.
+.n..n..n.n.
+.n.nnn.n.n.
+.n.n.n.n.n.
+.n.n.n..n..
+.n.n.n.n.n.
+.n.nnnn...n
+...........
+
+偶 11 13
+...........
+..n.nnnnnnn
+..n.n.nn..n
+.n..nnnnnnn
+.n..n.nn..n
+nn..nnnnnnn
+.n....nn...
+.n.nnnnnnnn
+.n.n..nn..n
+.n.n..nn.nn
+.n.n.nnnn.n
+.n.n.....nn
+...........
+
+偷 11 13
+...........
+..n...nn...
+..n..n..n..
+.n..n....n.
+.n.n.nnnn.n
+nn.........
+.n..nnn.n.n
+.n..n.n.n.n
+.n..nnn.n.n
+.n..n.n.n.n
+.n..nnn...n
+.n.n..n..nn
 ...........
 
 傳 11 13
@@ -703,6 +808,21 @@ nnn.nn...nn
 .....nnnnnn
 ...........
 
+哪 11 13
+...........
+...nnnn.nnn
+nnn.n.n.n.n
+n.n.n.n.n.n
+n.nnnnn.n.n
+n.n.n.n.nn.
+n.n.n.n.n.n
+n.nnnnn.n.n
+n.n.n.n.n.n
+nnn.n.n.nnn
+...n..n.n..
+..n..nn.n..
+...........
+
 唯 11 13
 ...........
 .....n.n...
@@ -928,6 +1048,21 @@ n..nn..nn..
 n....nnnn..
 ...........
 
+始 11 13
+...........
+.nn....n...
+.nn....n...
+nnnn..n..n.
+.n.n.n...n.
+.n.nnnnnn.n
+.n.n.......
+n..n.nnnnnn
+.n.n.nn..nn
+..n..nn..nn
+.n.n.nn..nn
+n....nnnnnn
+...........
+
 子 11 13
 ...........
 .nnnnnnnn..
@@ -1001,6 +1136,21 @@ nnnnnnnnnnn
 ...nn..nn..
 ..n....nn.n
 nn.....nnnn
+...........
+
+害 11 13
+...........
+.....nn....
+nnnnnnnnnnn
+n....nn...n
+n.nnnnnnn.n
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+.nn.....nn.
+.nn.....nn.
+.nnnnnnnnn.
 ...........
 
 家 11 13
@@ -1213,6 +1363,21 @@ nnnnnnnnnnn
 n...n.nn.nn
 ...........
 
+度 11 13
+...........
+......n....
+nnnnnnnnnnn
+nn..n...n..
+nnnnnnnnnnn
+nn..n...n..
+nn..nnnnn..
+nn.........
+nn.nnnnnnn.
+nn..n...n..
+nn...nnn...
+n.nnn...nnn
+...........
+
 座 11 13
 ...........
 ......n....
@@ -1285,6 +1450,21 @@ nn.nn.....n
 nn.nn.....n
 n..nn..nn.n
 ...nn..nn..
+....nnnnn..
+...........
+
+忘 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+..nn.......
+..nn.......
+..nnnnnnnn.
+...........
+.....n.....
+.n.nn.n..n.
+.n.nn.n...n
+n..nn...n.n
 ....nnnnn..
 ...........
 
@@ -1363,6 +1543,36 @@ n.n.nnnnnnn
 ..n.n...nn.
 ...........
 
+想 11 13
+...........
+..n...nnnnn
+nnnnn.n...n
+..n...nnnnn
+.nnn..n...n
+.nn.n.nnnnn
+n.n...n...n
+..n...nnnnn
+...n.n.....
+.n.n..n..n.
+.n.n....n.n
+n...nnnnn.n
+...........
+
+慣 11 13
+...........
+..n..nnnnn.
+..n..n.n.n.
+n.n.nnnnnnn
+n.nn.n.n.n.
+n.n.nnnnnnn
+n.n.n.....n
+..n.nnnnnnn
+..n.n.....n
+..n.nnnnnnn
+..n..n...n.
+..n.n.....n
+...........
+
 成 11 13
 ...........
 ......n.n..
@@ -1391,6 +1601,51 @@ nnnn....n..
 ..nn....n.n
 ..nn...n.nn
 .nnn..n...n
+...........
+
+所 11 13
+...........
+...nn....nn
+nnn...nnn..
+nn....nn...
+nnnnn.nn...
+nn.nn.nnnnn
+nn.nn.nn.n.
+nnnnn.nn.n.
+nn....nn.n.
+nn....nn.n.
+nn....nn.n.
+n....n...n.
+...........
+
+手 11 13
+...........
+......nnnn.
+.nnnnnn....
+.....nn....
+.....nn....
+.nnnnnnnnn.
+.....nn....
+.....nn....
+nnnnnnnnnnn
+.....nn....
+.....nn....
+...nnnn....
+...........
+
+打 11 13
+...........
+.nn..nnnnnn
+.nn.....nn.
+nnnn....nn.
+.nn.....nn.
+.nn.....nn.
+.nnn....nn.
+nnn.....nn.
+.nn.....nn.
+.nn.....nn.
+.nn.....nn.
+nnn...nnnn.
 ...........
 
 找 11 13
@@ -1451,6 +1706,21 @@ nn..nnnnnn.
 .n...n..n..
 .n....nn...
 nn.nnn..nnn
+...........
+
+抬 11 13
+...........
+.n....n....
+.n....n....
+nnn..n...n.
+.n..n....n.
+.n.nnnnnn.n
+.nn.......n
+nn..nnnnnnn
+.n..nn...nn
+.n..nn...nn
+.n..nn...nn
+nn..nnnnnnn
 ...........
 
 拖 11 13
@@ -1676,6 +1946,21 @@ n.nnnnnnnn.
 ..nnnnnnnn.
 ..nn.....n.
 .n.....nnn.
+...........
+
+本 11 13
+...........
+.....n.....
+.....n.....
+nnnnnnnnnnn
+..nn.n.nn..
+..nn.n.nn..
+..nn.n.nn..
+..n..n..n..
+..n..n..n..
+.n.nnnnn.n.
+n....n....n
+.....n.....
 ...........
 
 板 11 13
@@ -1948,6 +2233,21 @@ n.n..nnnnn.
 n...nnnnnnn
 ...........
 
+爾 11 13
+...........
+nnnnnnnnnnn
+..n..n..n..
+.n...n...n.
+nnnnnnnnnnn
+.n...n...n.
+.nn.nnn.nn.
+.n.n.n.n.n.
+.nn.nnn.nn.
+.n.n.n.n.n.
+.nn.nnn.nn.
+.n...n...n.
+...........
+
 片 11 13
 ...........
 ..nn...nn..
@@ -2051,6 +2351,21 @@ nn...nn..nn
 nn...nn..nn
 nn...nn..nn
 nnnnnnnnnnn
+...........
+
+當 11 13
+...........
+.n...nn..n.
+..n..nn.n..
+nnnnnnnnnnn
+n.........n
+..nnnnnnn..
+..n.....n..
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
 ...........
 
 發 11 13
@@ -2218,6 +2533,21 @@ n..n.nn.n..
 nn...nn.nn.
 ...........
 
+紅 11 13
+...........
+.n..nnnnnnn
+.n.....nn..
+n......nn..
+nnn....nn..
+.n.....nn..
+n.n....nn..
+nnn....nn..
+.......nn..
+n.n....nn..
+n.n....nn..
+n.n.nnnnnnn
+...........
+
 級 11 13
 ...........
 .n..nnnnnnn
@@ -2291,6 +2621,36 @@ nnnnnnnnnnn
 .....nn....
 ..n..nn.n..
 nn...nn..nn
+...........
+
+習 11 13
+...........
+nnnnn.nnnnn
+.n..n..n..n
+..n.n...n.n
+nn..n.nn..n
+...nn....nn
+.....n.....
+.nnnnnnnnn.
+.n.......n.
+.nnnnnnnnn.
+.n.......n.
+.nnnnnnnnn.
+...........
+
+老 11 13
+...........
+...nn....n.
+.nnnnnn.n..
+...nn..n...
+...nn.n....
+nnnnnnnnnnn
+...nn......
+..nnn......
+nn.nnnnnnn.
+...nn......
+...nn.....n
+....nnnnnnn
 ...........
 
 而 11 13
@@ -2381,6 +2741,21 @@ n.nn..nn...
 ..nn..nn...
 ..nn..nn..n
 ..nn...nnnn
+...........
+
+著 11 13
+...........
+..nn...nn..
+nnnnn.nnnnn
+..nn...nn..
+....nn....n
+.nnnnnnn.n.
+....nn..n..
+nnnnnnnnnnn
+..n......n.
+.nnnnnnnnn.
+n.n......n.
+..nnnnnnnn.
 ...........
 
 蓋 11 13
@@ -2486,6 +2861,21 @@ nnn...nn.n.
 nnn...nn.n.
 n.n...nn.nn
 nnn...nn..n
+...........
+
+該 11 13
+...........
+n......n...
+.n..nnnnnnn
+nnn...n....
+.....n...n.
+nnn.nnnnn..
+.......n...
+nnn...n...n
+....nn...n.
+nnn.....n..
+n.n...nn.n.
+nnn.nn....n
 ...........
 
 說 11 13
@@ -2638,6 +3028,21 @@ n.nn.nn.nn.
 nn...nnnnn.
 ...........
 
+身 11 13
+...........
+....n......
+..nnnnnnn..
+..n....nn..
+..nnnnnnn..
+..n....nn..
+..nnnnnnn.n
+..n....nnn.
+nnnnnnnnn..
+.....n.nn..
+...nn..nn..
+nnn...nnn..
+...........
+
 較 11 13
 ...........
 ..n.....n..
@@ -2683,6 +3088,21 @@ n.n.n....n.
 n..nnnnnnnn
 ...........
 
+速 11 13
+...........
+n......n...
+.n.nnnnnnnn
+.......n...
+nnn.nnnnnnn
+.nn.n..n..n
+.nn.nnnnnnn
+n.....nnn..
+.n...n.n.n.
+.n.nn..n..n
+n.n....n...
+n..nnnnnnnn
+...........
+
 進 11 13
 ...........
 n....n.n...
@@ -2724,6 +3144,21 @@ nnn.nnnnnnn
 n...nn...nn
 .n..nn...nn
 .n..nnnnnnn
+n.n........
+n..nnnnnnnn
+...........
+
+適 11 13
+...........
+n......n...
+.n..nnnnnnn
+.....n...n.
+nnn.nnnnnnn
+.nn.n..n..n
+.nn.n.nnn.n
+n...n..n..n
+.n..n.n.n.n
+.n..n.nnn.n
 n.n........
 n..nnnnnnnn
 ...........
@@ -2833,6 +3268,21 @@ n.nn.nnnnn.
 nn..nn...nn
 ...........
 
+長 11 13
+...........
+.nnnnnnnnn.
+.nn........
+.nnnnnnnn..
+.nn........
+.nnnnnnnn..
+.nn........
+nnnnnnnnnnn
+.nn..n...n.
+.nn...n.n..
+.nn.n..n...
+.nnn....nnn
+...........
+
 門 11 13
 ...........
 nnnnn.nnnnn
@@ -2876,6 +3326,21 @@ n.nnnnnnn.n
 n...n.n...n
 n..n..n...n
 n.n..nn.nnn
+...........
+
+開 11 13
+...........
+nnnnn.nnnnn
+n...n.n...n
+nnnnn.nnnnn
+n...n.n...n
+nnnnn.nnnnn
+n.........n
+n.nnnnnnn.n
+n..nn.nn..n
+n.nnnnnnn.n
+n..nn.nn..n
+n.n...nn.nn
 ...........
 
 隊 11 13
@@ -2966,6 +3431,21 @@ nnnnn.nnnnn
 .n.n..nnnnn
 ..n....n.n.
 ...n..n...n
+...........
+
+頭 11 13
+...........
+nnnnn.nnnnn
+........n..
+nnnnn.nnnnn
+nn.nn.n...n
+nn.nn.nnnnn
+nnnnn.n...n
+......nnnnn
+n..n..n...n
+.n.n..nnnnn
+.n.nn..n.n.
+nnn...n...n
 ...........
 
 顆 11 13

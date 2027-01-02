@@ -19,6 +19,8 @@ For everybody who writes words, in any language. What each language decides firs
 - The player leads basalt, is the main character and says nothing. Ring and Hood talk to the player, and the player decides.
 - What is said before a match gives a clear reason to take this planet.
 - No hint gives the end of a story away.
+- What is said on a planet that was won, `again`, `hardstart` and `visit`, knows only that this planet was won. It holds before the end of its galaxy and after it.
+- A second visit has a reason out of the planet's own story, and that reason is what is harder on the map.
 - The machines of the saucer are half mindless and stuck in a loop.
 - No humans.
 
