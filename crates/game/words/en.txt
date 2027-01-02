@@ -318,6 +318,9 @@ dear.energy: Costs {price} energy, you have {energy}.
 
 # News of the match.
 turn.theirs: They move now.
+# Several people play on one device. Between two turns the planet is hidden, and under the name of a side, `side.blue`,
+# large, stands this, to whoever plays it. Room: 200 pixels.
+over.text: It is your turn
 climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
@@ -475,6 +478,8 @@ gift-text.sharp: The sharpest rivals in free play.
 # {planet} is a name, {side} who has won.
 end.name: {planet}|is {side}
 end.name side=red: {planet}|is yours
+# Several people played on one device: {side} is the winner, red too. Room: 190 pixels, large, 2 rows at `|`.
+end.won: {side}|has won
 # What was counted, one row each. {par}: a good number of turns. Room: 170 pixels.
 end.turns: Turns
 end.units-lost: Units lost

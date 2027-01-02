@@ -12,7 +12,7 @@ use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, p
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::languages;
-use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
+use crate::match_::{Match, PLAYER, Scenery, Seat, Terms, find, played};
 use crate::play::lesson;
 use crate::score::{Offer, Score, Skin, WARES, Ware};
 use crate::week;
@@ -573,6 +573,18 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
         match word {
             "hard" => terms.hard = true,
             "easier" => terms.easier = true,
+            "seats" => {
+                let seat = |word: &str| match word {
+                    "person" => Some(Seat::Person),
+                    _ => word.parse().ok().filter(|sharp| (1..=3).contains(sharp)).map(Seat::Rival),
+                };
+                terms.seats = words.next()?.split('/').map(seat).collect::<Option<_>>()?;
+                // One for each side, and somebody has to play.
+                let sides = Free::of(id)?.rivals as usize + 1;
+                if terms.seats.len() != sides || !terms.seats.contains(&Seat::Person) {
+                    return None;
+                }
+            }
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -607,6 +619,7 @@ fn on(word: &str) -> Option<bool> {
 
 fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
     for &line in lines {
+        game.sit();
         match line {
             // In 1.1 the last tile did not end the match.
             _ if game.state().winner.is_some() => break,
@@ -618,6 +631,7 @@ fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
     }
     // The save has noted it already.
     game.feats = Feats::default();
+    game.rest();
     Some(game)
 }
 
@@ -735,9 +749,16 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { hard, easier, found, scenery } = game.terms();
+    let Terms { seats, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
+    if !seats.is_empty() {
+        let seat = |seat: &Seat| match seat {
+            Seat::Person => "person".into(),
+            Seat::Rival(sharp) => sharp.to_string(),
+        };
+        write!(f, " seats {}", seats.iter().map(seat).collect::<Vec<_>>().join("/"))?;
+    }
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {
         let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());

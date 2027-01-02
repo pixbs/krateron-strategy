@@ -9,13 +9,15 @@ use planet::Frame as Space;
 use rules::{FREE, Free, Level, Skill, campaign, planets, weekly};
 
 use crate::match_::Match;
+use crate::play::Play;
 use crate::play::hud::Zones;
+use crate::play::people::People;
 use crate::play::stage::Room;
 use crate::save::Save;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
+    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, settings,
     store, title,
 };
 
@@ -368,8 +370,8 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
         Go::Far(east) => Box::new(map::Map::far(shared, east)),
-        Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
-        Go::Left | Go::Try => Box::new(play::Play::left()),
+        Go::Play { level, hard } => Box::new(People::new(Play::start(level, hard))),
+        Go::Left | Go::Try => Box::new(People::new(Play::left())),
         Go::Connect(opens) => Box::new(anew::Page::connect(shared, opens)),
         Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),

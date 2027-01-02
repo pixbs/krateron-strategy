@@ -578,6 +578,18 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
+### Several people
+
+Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `hand-over`, `hand-over-first`, `people-turn`, `people-won`.
+
+- **Between two people the planet is hidden**, before the first turn too. It says whose turn it is, until a tap. In the first half second a tap does not count: it is the last one of the person before.
+- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. The planet opens at the own base. Each side keeps its name and its colour. In the code whoever has the device is red: R-TURN-05, `Match::sit`.
+- A person who gives the device away sees the turns of the rivals that follow. What was lost since the own turn is told to the one who lost it.
+- No lessons: nobody knows who has done them already.
+- The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
+- The match is kept with its seats. However it was left, it opens where the planet is hidden.
+- A person without a base has no more turns. Once no person has one, the match is over.
+
 ## The weekly planet
 
 One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly leaderboards of Google begin anew too. How it looks: `docs/interface.md`, "The week, achievements, leaderboards".

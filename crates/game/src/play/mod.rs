@@ -9,6 +9,7 @@ pub(crate) mod line;
 pub(crate) mod lost;
 pub(crate) mod motion;
 pub(crate) mod pause;
+pub(crate) mod people;
 pub(crate) mod rival;
 mod sheet;
 pub(crate) mod signs;
@@ -169,7 +170,12 @@ impl Play {
         // The planet lies as at the start of its level, however far the match is.
         let (first, scenery) = match self.begin.take() {
             None => return,
-            Some(Begin::Left) => return self.again(shared),
+            Some(Begin::Left) => {
+                if let Some(game) = &mut shared.save.playing {
+                    game.rest();
+                }
+                return self.again(shared);
+            }
             Some(Begin::Told(game)) => {
                 shared.save.playing = Some(*game);
                 return self.again(shared);
@@ -213,6 +219,14 @@ impl Play {
         (self.tapped, self.aimed) = (false, false);
         self.fled.clear();
         self.stop();
+    }
+
+    /// Another person has the device now: the planet opens at their base.
+    fn sit(&mut self, shared: &Shared) {
+        self.again(shared);
+        let Some(game) = &shared.save.playing else { return };
+        self.stage = Some(Stage::of(game.state(), game.scenery()));
+        self.line.answer(line::news(game).map(|words| (words, true)));
     }
 
     /// Gives a command of the player. Without one only the hand has changed.
@@ -260,8 +274,11 @@ impl Play {
         self.line.answer(words.map(|words| (words, true)));
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
-        self.moving = Some(Motion::new(&before, game.state(), &events, shared.still));
-        if command == Command::End && game.state().side == PLAYER && game.state().winner.is_none() {
+        // Who gives the device away sees nothing more.
+        let rests = game.rests().is_some();
+        self.moving = (!rests).then(|| Motion::new(&before, game.state(), &events, shared.still));
+        let turns = rests || game.state().side == PLAYER && game.state().winner.is_none();
+        if command == Command::End && turns {
             sounds.push(Sound::Turn);
         }
         shared.output.sounds.append(&mut sounds);
@@ -428,7 +445,7 @@ impl Play {
         let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
         let lesson = || self.lessons.words().filter(|_| !waits);
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
-        let first = || !self.tapped && game.kept().is_empty();
+        let first = || !self.tapped && game.is_fresh();
         let goal = || first().then(|| line::goal(game));
         let chosen = || match self.hand.chosen {
             Some(chosen) => Some(line::chosen(game, chosen)),
@@ -795,7 +812,8 @@ impl Place for Play {
                 }
                 self.changed = true;
                 let runs = shared.save.playing.as_ref().is_some_and(|game| game.winner().is_none());
-                if self.ending.is_some() && runs {
+                let rests = || shared.save.playing.as_ref().is_some_and(|game| game.rests().is_some());
+                if self.ending.is_some() && runs || held == Paused::Again && rests() {
                     self.again(shared);
                 }
                 let fresh = shared.save.playing.as_ref().is_some_and(|game| game.kept().is_empty());
@@ -806,6 +824,9 @@ impl Place for Play {
                 return;
             }
             Paused::Go(go) => {
+                if let Some(game) = shared.save.playing.as_mut().filter(|_| go == Go::Map) {
+                    game.rest();
+                }
                 self.go = Some(go);
                 return;
             }
@@ -973,7 +994,7 @@ impl Place for Play {
         if calm && game.state().side == PLAYER {
             fresh |= self.lessons.look(game, &shared.save);
             // The goal comes first, the lesson after it.
-            if !self.tapped && game.kept().is_empty() && !std::mem::replace(&mut self.aimed, true) {
+            if !self.tapped && game.is_fresh() && !std::mem::replace(&mut self.aimed, true) {
                 self.line.goal(line::goal(game));
             }
             // Only before the first tap of a turn: later it would turn under his fingers.

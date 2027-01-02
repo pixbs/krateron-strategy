@@ -402,7 +402,7 @@ impl Scenery {
 }
 
 /// The base of a race as it looks out of its hexagon.
-fn house(race: Race) -> Picture {
+pub(crate) fn house(race: Race) -> Picture {
     let mut scenery = Scenery::new(race.into(), Home::Ice, true);
     let whole = scenery.paint([0., -16., 0.12], [260; 2], None);
     let [x, y] = scenery.globe.at(scenery.base, 0.).unwrap_or([130; 2]);
@@ -818,7 +818,13 @@ fn mark(picture: &mut Picture, sign: &str, [x, y]: [i32; 2], ink: Tone) {
 }
 
 /// A house in a hexagon, its middle in the middle. None: it is not painted yet.
-fn looks_out(picture: &mut Picture, [x, y]: [i32; 2], radius: i32, house: Option<&Picture>, border: Tone) {
+pub(crate) fn looks_out(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    radius: i32,
+    house: Option<&Picture>,
+    border: Tone,
+) {
     let mut shape = Picture::new(2 * radius as usize, 2 * radius as usize, Tone::Night);
     shape::hexagon(&mut shape, [radius; 2], radius, [Tone::Snow, Tone::Shade]);
     for (across, down) in (0..2 * radius).flat_map(|down| (0..2 * radius).map(move |across| (across, down))) {

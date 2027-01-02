@@ -722,7 +722,9 @@ fn said(game: &Match, skill: Skill) -> String {
     }
     words.push(what.into());
     words.extend(
-        rivals(game, skill).into_iter().map(|side| word!("said.has-it", side = controls::whose(side))),
+        rivals(game, skill)
+            .into_iter()
+            .map(|side| word!("said.has-it", side = controls::whose(game.state(), side))),
     );
     words::commas(&words)
 }

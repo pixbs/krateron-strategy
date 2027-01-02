@@ -242,6 +242,7 @@ dear.energy: Kosztuje {price} energii, masz {energy}.
 
 # News of the match.
 turn.theirs: Teraz ich ruch.
+over.text: Teraz twój ruch
 climbs.name: Ceny rosną
 climbs.text: Następny {thing} kosztuje {price} rudy. Każdy, który już masz, podnosi cenę o 1.
 climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, które już masz, podnoszą cenę o 1.
@@ -436,6 +437,7 @@ gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}
 end.name side=red: {planet}:|wygrana!
+end.won: {side}|wygrali
 end.turns: Tury
 end.units-lost: Stracone oddziały
 end.bases-lost: Stracone bazy
