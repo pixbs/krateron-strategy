@@ -144,7 +144,6 @@ pub extern "C" fn pointer(kind: u32, id: u32, x: f32, y: f32) {
 }
 
 /// A wheel event, or two fingers on a trackpad: [`Event`]. `kind`: 1 counts in lines, 2 is a pinch.
-#[expect(clippy::too_many_arguments, reason = "only numbers cross the border")]
 #[unsafe(no_mangle)]
 pub extern "C" fn wheel(
     x: f32,
