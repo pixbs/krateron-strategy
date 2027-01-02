@@ -272,6 +272,15 @@ fn after(planet: u32, change: fn(&mut Level), blue: Option<Command>) -> Begin {
     Begin::Told(Box::new(game))
 }
 
+/// The same on a planet that is no longer the one of the map, in what it says too.
+fn other(planet: u32, change: fn(&mut Level), says: &[(Figure, Mood, &str)]) -> Box<dyn Place> {
+    let mut level = find(&[], planet).expect("a planet of the map").clone();
+    change(&mut level);
+    let begin = after(planet, change, None);
+    let play = if says.is_empty() { Play::new(begin, Hand::default()) } else { tells(begin, says) };
+    settings::once(Box::new(play), move |shared| shared.levels.push(level))
+}
+
 /// The player's base on Fingal, and a tile of blue beside it.
 fn besieged(level: &Level) -> [TileId; 2] {
     let state = &level.first;
@@ -422,7 +431,7 @@ pub(crate) const SCENES: &[Scene] = &[
             });
         };
         let words = story::line("planet.32.win.2.ring");
-        Box::new(tells(after(31, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
+        other(31, joins, &[(Figure::GUIDE, Mood::Glad, words)])
     }),
     // Two units of a wave come with the next round, and nobody speaks.
     ("hold-out", || {
@@ -435,7 +444,7 @@ pub(crate) const SCENES: &[Scene] = &[
             let then = vec![unit(Rank::One, 0), unit(Rank::Two, free.len() / 2)];
             level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), then }]);
         };
-        told(34, asks, None)
+        other(34, asks, &[])
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {

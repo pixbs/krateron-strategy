@@ -4588,6 +4588,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 ...........
 
+티 11 13
+...........
+nnnnnnn..nn
+nn.......nn
+nn.......nn
+nn.......nn
+nnnnnnn..nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nnnnnnn..nn
+.........nn
+...........
+
 틴 11 13
 ...........
 nnnnnn...nn

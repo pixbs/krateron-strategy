@@ -446,7 +446,7 @@ fn a_match_in_which_nobody_can_go_on_is_lost() {
 /// Red has to hold out for three rounds, and in the second one a wave comes.
 fn held_out(more: &str) -> Level {
     let text = format!(
-        "level 1\nplanet 2\nland 0-15\nspread 0\nallow unit\nbase 0 10\ngoal hold 3\nblue 10-11\n{more}"
+        "level 1\nplanet 2\nland 0-15\nspread 0\nallow unit\nblue 10-11\n{more}\nbase 0 10\ngoal hold 3\n"
     );
     read_levels(&text).unwrap().remove(0)
 }
