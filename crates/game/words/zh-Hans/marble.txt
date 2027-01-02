@@ -58,7 +58,7 @@ planet.110.start.1.commander: 第四题。墙可以修到多近？这是第一�
 planet.110.start.2.hood: 可我们从来不说话啊。
 planet.110.start.3.commander: 是啊。有意思就在这儿。
 planet.110.start.4.ring: 第4和第7回合一开始，他会在石林之间修墙。我们有小队站着的格子，他修不了。
-planet.110.start.5.ring: 攻城锤和远行已经学会了。2级小队能走进哨塔，每支小队在我们的地上能走6格。
+planet.110.start.5.ring: 攻城锤和远行都学会了。2级小队能走进哨塔，每支小队在我们的土地上能走6格。
 planet.110.midway.1.commander: 第二道墙。是不是太近了？太近的话，您会说的吧？
 planet.110.midway2.1.hood: 停。停！怎么没人记下来？
 planet.110.midway2.2.commander: 不是问您。我们问的是安静的那位。

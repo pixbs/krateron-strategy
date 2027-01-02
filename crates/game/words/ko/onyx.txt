@@ -11,7 +11,7 @@ planet.75.start.3.knight: 거의 확실합니다. 둥근 별이었습니다. 그
 planet.75.start.4.hood: 어느 별인지 잊어버렸네.
 planet.75.start.5.knight: 잊은 것이 아닙니다. 만전을 기하는 중입니다.
 planet.75.start.6.ring: 맹세한 기사는 자기 별이 함락되면 가슴이 아프다지요. 이 별부터 차지해 보겠습니다.
-planet.75.start.7.ring: 높은 넷은 기지, 작은 탑은 그 뒤예요. 기사는 전기 4를 광석 1로 바꿔요. 한 곳씩 가죠.
+planet.75.start.7.ring: 높은 넷은 기지, 작은 탑은 그 뒤예요. 기사는 전기 4를 광석 1로 바꿔요. 하나씩 가죠.
 planet.75.claim.1.knight: 대단히 무례하십니다. 계속하십시오.
 planet.75.midway.1.knight: 광석이 모자라 부엌의 온기와 바꿨습니다. 오늘 저녁은 찬밥입니다.
 planet.75.midway.2.ring: 전기를 광석으로 바꿨어요. 초소에서 새 유닛이 나올 거예요.

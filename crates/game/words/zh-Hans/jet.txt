@@ -41,7 +41,7 @@ planet.54.win.2.hood: 一共有过几个早晨？
 planet.54.win.3.lamp: 两个。他们说这个更糟。
 planet.54.again.1.lamp: 轻一点。他们才刚睡着。
 planet.54.hardstart.1.lamp: 他们现在睡得很浅。总有一个醒着放哨。
-planet.54.hardstart.2.ring: 那这回占到四分之一，他们就会醒：是9格，不是14格。就算没占到，第10回合一开始，他们也会醒。
+planet.54.hardstart.2.ring: 那这回占到四分之一，他们就会醒：是9格，不是14格。就算没占到，第10回合一开始也会醒。
 planet.54.visit.1.lamp: 那个早晨，他们到现在还在说。|说的是梦话。
 
 planet.55: 楼梯
