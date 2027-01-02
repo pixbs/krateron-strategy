@@ -7,6 +7,7 @@ use std::ops::RangeInclusive;
 use std::str::FromStr;
 
 use crate::board::SIZES;
+use crate::fog::{Fog, Sight};
 use crate::midway::{read_wave, read_when};
 use crate::random::Random;
 use crate::skill::{Skill, learnable};
@@ -166,6 +167,7 @@ pub(crate) fn blank() -> State {
         shut: false,
         winner: None,
         random: Random(0),
+        fog: None,
     }
 }
 
@@ -203,6 +205,20 @@ fn each(
         for at in entry.tiles.clone() {
             put(&mut state.tiles[at], &entry).map_err(|what| format!("tile {at} {what}"))?;
         }
+    }
+    Ok(())
+}
+
+/// What a side knows of a tile: first `land` or `water`, then whose it was and what stood there.
+fn remember(known: &mut Option<Tile>, key: &str) -> Result<(), String> {
+    match (key, known) {
+        ("water", known) => *known = Some(WATER),
+        ("land", known) => *known = Some(Tile { land: true, ..WATER }),
+        (_, None) => return Err("`land` comes before what stands there".into()),
+        (_, Some(tile)) => match named(&COVERS, key) {
+            Ok(cover) => tile.cover = cover,
+            Err(_) => tile.side = Some(side(key)?),
+        },
     }
     Ok(())
 }
@@ -265,6 +281,22 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "streak" => state.streak = numbers(rest)?,
         "since" => [state.since] = numbers(rest)?,
         "shut" => state.shut = true,
+        "fog" if !rest.is_empty() => return Err("`fog` stands alone".into()),
+        "fog" => state.fog = Some(Fog::blank(state.tiles.len())),
+        "known" => {
+            let [word, key, rest @ ..] = rest else { return Err("a side, what it knows and where".into()) };
+            let side = side(word)?;
+            let Some(Fog::Lies(mut all)) = state.fog.take() else {
+                return Err("the line `fog` comes before what is known".into());
+            };
+            let sight = &mut all[side as usize];
+            for word in rest {
+                for at in entry(state, word)?.tiles {
+                    if *key == "now" { sight.now[at] = true } else { remember(&mut sight.last[at], key)? }
+                }
+            }
+            state.fog = Some(Fog::Lies(all));
+        }
         "again" => {
             let [at, given] = numbers::<u32, 2>(rest)?;
             state.again.insert(at as TileId, given);
@@ -341,14 +373,9 @@ impl FromStr for State {
 }
 
 /// A line of the tiles that fit, neighbours by number as one span. No tiles, no line.
-fn write_spans(
-    f: &mut fmt::Formatter,
-    key: &str,
-    state: &State,
-    fits: impl Fn(&Tile) -> bool,
-) -> fmt::Result {
+fn write_spans<T>(f: &mut fmt::Formatter, key: &str, tiles: &[T], fits: impl Fn(&T) -> bool) -> fmt::Result {
     let mut spans: Vec<(TileId, TileId)> = Vec::new();
-    for at in (0..state.tiles.len()).filter(|&at| fits(&state.tiles[at])) {
+    for at in (0..tiles.len()).filter(|&at| fits(&tiles[at])) {
         match spans.last_mut() {
             Some((_, last)) if *last + 1 == at => *last = at,
             _ => spans.push((at, at)),
@@ -411,15 +438,15 @@ impl fmt::Display for State {
             writeln!(f, "shut")?;
         }
 
-        write_spans(f, "land", self, |t| t.land)?;
+        write_spans(f, "land", &self.tiles, |t| t.land)?;
         for (word, side) in SIDES {
-            write_spans(f, word, self, |t| t.side == Some(side))?;
+            write_spans(f, word, &self.tiles, |t| t.side == Some(side))?;
         }
         let tiles = || self.tiles.iter().enumerate();
         let bases = tiles().filter_map(|(at, t)| t.base_born.map(|born| format!("{at}@{born}")));
         write_list(f, "base", bases)?;
         for (word, cover) in &COVERS[1..] {
-            write_spans(f, word, self, |t| t.cover == *cover)?;
+            write_spans(f, word, &self.tiles, |t| t.cover == *cover)?;
         }
         for (side_word, side) in SIDES {
             for (rank_word, rank) in RANKS {
@@ -437,6 +464,26 @@ impl fmt::Display for State {
         }
         for (at, given) in &self.again {
             writeln!(f, "again {at} {given}")?;
+        }
+        if let Some(Fog::Lies(all)) = &self.fog {
+            writeln!(f, "fog")?;
+            for (word, side) in SIDES {
+                let Sight { now, last } = &all[side as usize];
+                write_spans(f, &format!("known {word} now"), now, |now| *now)?;
+                let mut write = |key: &str, fits: &dyn Fn(&Tile) -> bool| {
+                    write_spans(f, &format!("known {word} {key}"), last, |last| {
+                        last.as_ref().is_some_and(fits)
+                    })
+                };
+                write("water", &|tile| !tile.land)?;
+                write("land", &|tile| tile.land)?;
+                for (key, side) in SIDES {
+                    write(key, &|tile| tile.side == Some(side))?;
+                }
+                for (key, cover) in COVERS {
+                    write(key, &|tile| tile.cover == cover)?;
+                }
+            }
         }
         Ok(())
     }

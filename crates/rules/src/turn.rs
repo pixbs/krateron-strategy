@@ -4,6 +4,7 @@ use std::cmp::Reverse;
 
 use crate::act::Event;
 use crate::board::neighbours;
+use crate::fog::look;
 use crate::midway::{comes, happen};
 use crate::skill::{Skill, knows};
 use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, Unit, living, realms};
@@ -50,6 +51,7 @@ pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
 pub fn go_on(state: &State) -> (State, Vec<Event>) {
     let (mut next, mut events) = finish(state, true);
     happen(&mut next, &mut events);
+    look(&mut next, Some(state.side));
     (next, events)
 }
 
