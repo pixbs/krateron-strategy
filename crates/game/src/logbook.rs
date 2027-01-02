@@ -477,7 +477,12 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
-                    for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
+                    // They stand on the last page only, and its plate is wider than that beside a figure.
+                    let galaxies = match page {
+                        Page::Planets => won(&crate::map::shown(planets().len(), 0).save),
+                        _ => Vec::new(),
+                    };
+                    for (galaxy, systems) in galaxies {
                         let (told, room) = (part(count(&systems)), wide - 2 * FREE);
                         let long = text::width(galaxy, false) + text::width(&told, false);
                         assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
