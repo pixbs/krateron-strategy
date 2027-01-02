@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -488,6 +488,9 @@ who.officer: Petugas
 who.ticket: Petugas
 who.lady: Nyonya
 who.commander: Komandan
+who.siren: Sirene
+who.knight: Ksatria
+who.pilot: Pilot
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

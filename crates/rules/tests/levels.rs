@@ -259,7 +259,8 @@ fn a_hard_line_takes_the_place_of_its_like() {
 #[test]
 fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
     let top = "say begin ring low\nsay loss machine calm\n";
-    let level = read_levels(&format!("{top}{SMALL}say falls hood alarm drill\n")).unwrap().remove(0);
+    let level =
+        read_levels(&format!("{top}{SMALL}say falls hood alarm drill\nsay start siren calm\n")).unwrap().remove(0);
     let says = level.says.iter().map(|say| (say.moment.as_str(), say.who, say.mood, say.about));
     assert!(says.eq([
         ("begin", Figure::Ring, Mood::Low, None),
@@ -267,6 +268,7 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
         ("start", Figure::GUIDE, Mood::Calm, None),
         ("win", Figure::GUIDE, Mood::Glad, None),
         ("falls", Figure::Hood, Mood::Alarm, Some(Cover::Drill)),
+        ("start", Figure::Siren, Mood::Calm, None),
     ]));
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().what;
     assert!(wrong("say start hod calm").starts_with("`hod` is none of: ring"));

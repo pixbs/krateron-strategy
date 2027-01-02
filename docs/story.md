@@ -53,6 +53,7 @@ The four names are working names. The drawings: `art/source/characters`.
 ### How each talks
 
 Read from the approved lines. A name stands over the figure's words and is what it looks like, or its role.
+Siren, Knight and Pilot have no lines yet: whoever writes the first ones starts from here.
 
 | Figure | Looks like | Talks | Never |
 |---|---|---|---|
@@ -62,6 +63,9 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+| Siren, she | a field loudspeaker, one large horn and two small ones | warns. Of large things and of tiny ones, always as if it were the large one. First what, then where, then what to do. Lonely, and does not know why: everybody runs when she speaks | shouting in capitals, hysterical, a threat |
+| Knight, he | a crusader's great helm with a mast and lights | grave and loyal. Swears first, asks afterwards what it was about. Forgets names and places, never that he has promised something | boasting, old words for show |
+| Pilot, he | a jet pilot's helmet with its mask | reports over a radio: short, in numbers, "as planned". The more lost he is, the surer he sounds | saying that he is lost, radio codes nobody knows |
 
 ### Who says which "you"
 

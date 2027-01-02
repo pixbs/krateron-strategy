@@ -2473,6 +2473,21 @@ nnnnn..n.nn
 .......n.nn
 ...........
 
+렌 11 13
+...........
+nnnnn.nn.nn
+....n.nn.nn
+nnnnn.nn.nn
+nn...nnn.nn
+nn....nn.nn
+nnnnn.nn.nn
+......nn.nn
+.nn...nn.nn
+.nn........
+.nn........
+.nnnnnnnnn.
+...........
+
 려 11 13
 ...........
 nnnnnn...nn

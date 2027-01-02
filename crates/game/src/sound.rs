@@ -12,7 +12,7 @@ const EVENTS: usize = 2;
 /// How much higher or lower in percent the sounds of a touch come, one after the other.
 const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 10] = [
+const VOICES: &[(Who, &str, u8)] = &[
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),

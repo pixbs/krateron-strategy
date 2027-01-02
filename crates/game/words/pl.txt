@@ -17,7 +17,7 @@
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
 #
-# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant. The galaxies are the rocks: pl-story.txt.
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The galaxies are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -570,6 +570,9 @@ who.officer: Urzędnik
 who.ticket: Urzędnik
 who.lady: Dama
 who.commander: Komendant
+who.siren: Syrena
+who.knight: Rycerz
+who.pilot: Pilot
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

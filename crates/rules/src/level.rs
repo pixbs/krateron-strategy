@@ -45,9 +45,12 @@ pub enum Figure {
     Ticket,
     Lady,
     Commander,
+    Siren,
+    Knight,
+    Pilot,
 }
 
-const FIGURES: [(&str, Figure); 7] = [
+const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
@@ -55,6 +58,9 @@ const FIGURES: [(&str, Figure); 7] = [
     ("ticket", Figure::Ticket),
     ("lady", Figure::Lady),
     ("commander", Figure::Commander),
+    ("siren", Figure::Siren),
+    ("knight", Figure::Knight),
+    ("pilot", Figure::Pilot),
 ];
 
 impl fmt::Display for Figure {
@@ -392,7 +398,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
 fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
     let (who, mood, about) = match words {
         [who, mood] => (named(&FIGURES, who)?, named(&MOODS, mood)?, None),
-        [who, mood, about] => (named(&FIGURES, who)?, named(&MOODS, mood)?, Some(named(&COVERS, about)?)),
+        [who, mood, about] => (named(FIGURES, who)?, named(&MOODS, mood)?, Some(named(&COVERS, about)?)),
         [] => {
             let mood = match moment {
                 "win" => Mood::Glad,

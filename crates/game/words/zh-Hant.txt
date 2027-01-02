@@ -8,6 +8,7 @@
 #   Ring 小環            a small ring. Not 圓環: that is a roundabout there
 #   Hood 兜帽            the hood of a coat      Machine 機器
 #   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
+#   Siren 警笛            the one that warns, not the one of the sea     Knight 騎士           Pilot 飛行員
 # Galaxies: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
 #   Amber 琥珀            Flint 燧石                  Granite 花崗岩
@@ -480,6 +481,9 @@ who.officer: 辦事員
 who.ticket: 辦事員
 who.lady: 夫人
 who.commander: 指揮官
+who.siren: 警笛
+who.knight: 騎士
+who.pilot: 飛行員
 
 # Screen reader.
 said.unit: {rank}級小隊
