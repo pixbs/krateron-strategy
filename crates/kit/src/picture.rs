@@ -73,8 +73,10 @@ pub struct Picture {
     pub palette: Palette,
     /// What stands free stands on this.
     pub sky: Tone,
-    /// Left, top, width and height of a part that shows another planet, and the colours that count there.
-    pub window: Option<([i32; 4], Palette)>,
+    /// The colours of other planets that are seen in it too, and which of them each pixel has, from 1 on. 0 is its own.
+    /// Nothing of both where there is no other.
+    pub windows: Vec<Palette>,
+    pub of: Vec<u8>,
 }
 
 impl Picture {
@@ -85,7 +87,8 @@ impl Picture {
             tones: vec![tone; width * height],
             palette: PALETTE,
             sky: Tone::Glacier,
-            window: None,
+            windows: Vec::new(),
+            of: Vec::new(),
         }
     }
 
@@ -116,24 +119,51 @@ impl Picture {
             let [r, g, b] = self.palette[*tone as usize];
             [r, g, b, 255]
         }));
-        let Some((_, palette)) = &self.window else { return };
-        for (i, tone) in self.tones.iter().enumerate().filter(|(i, _)| self.in_window(*i)) {
-            out[4 * i..4 * i + 3].copy_from_slice(&palette[*tone as usize]);
+        for (i, (tone, of)) in self.tones.iter().zip(&self.of).enumerate().filter(|(_, (_, of))| **of > 0) {
+            out[4 * i..4 * i + 3].copy_from_slice(&self.windows[usize::from(*of) - 1][*tone as usize]);
         }
     }
 
-    /// Whether the pixel with this index lies in the window.
-    pub fn in_window(&self, index: usize) -> bool {
-        let (x, y) = ((index % self.width) as i32, (index / self.width) as i32);
-        self.window.is_some_and(|([left, top, width, height], _)| {
-            (left..left + width).contains(&x) && (top..top + height).contains(&y)
-        })
+    /// From now on another planet is seen here: its colours count for what `is_seen` of this place, which is left, top,
+    /// width and height. It is asked from the upper left of the place.
+    pub fn open(
+        &mut self,
+        [left, top, width, height]: [i32; 4],
+        palette: Palette,
+        is_seen: impl Fn(i32, i32) -> bool,
+    ) {
+        self.of.resize(self.tones.len(), 0);
+        let of = match self.windows.iter().position(|one| *one == palette) {
+            Some(at) => at,
+            None => {
+                self.windows.push(palette);
+                self.windows.len() - 1
+            }
+        };
+        for (x, y) in
+            (0..height).flat_map(|y| (0..width).map(move |x| (x, y))).filter(|(x, y)| is_seen(*x, *y))
+        {
+            if let Some(i) = self.index(left + x, top + y) {
+                self.of[i] = of as u8 + 1;
+            }
+        }
+    }
+
+    /// The colours in it, its own first, and which of them a pixel has.
+    pub fn palettes(&self) -> impl Iterator<Item = &Palette> {
+        [&self.palette].into_iter().chain(&self.windows)
+    }
+
+    pub fn palette_of(&self, index: usize) -> u8 {
+        self.of.get(index).copied().unwrap_or(0)
     }
 
     /// Nothing but this sky, in the colours of ice.
     pub fn clear(&mut self, sky: Tone) {
         self.tones.fill(sky);
-        (self.palette, self.sky, self.window) = (PALETTE, sky, None);
+        (self.palette, self.sky) = (PALETTE, sky);
+        self.windows.clear();
+        self.of.clear();
     }
 
     /// Whether light letters are read better on the sky than dark ones.
@@ -176,12 +206,14 @@ mod tests {
         let mut picture = Picture::new(3, 2, Tone::Snow);
         let mut before = Vec::new();
         picture.rgba(&mut before);
-        let other = [[1, 2, 3]; 12];
-        // It hangs over the right edge.
-        picture.window = Some(([2, 1, 5, 1], other));
+        // The first hangs over the right edge, of the second only the left pixel is seen.
+        picture.open([2, 1, 5, 1], [[1, 2, 3]; 12], |_, _| true);
+        picture.open([0, 1, 2, 1], [[4, 5, 6]; 12], |x, _| x == 0);
         let mut after = Vec::new();
         picture.rgba(&mut after);
-        assert_eq!((&after[..20], &after[20..]), (&before[..20], &[1, 2, 3, 255][..]));
+        assert_eq!(after[..12], before[..12]);
+        assert_eq!(after[12..], [&[4, 5, 6, 255], &before[16..20], &[1, 2, 3, 255]].concat());
+        assert_eq!((3..6).map(|i| picture.palette_of(i)).collect::<Vec<_>>(), [2, 0, 1]);
         picture.clear(Tone::Snow);
         picture.rgba(&mut after);
         assert_eq!(after, before);

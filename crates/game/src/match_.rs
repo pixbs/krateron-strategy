@@ -3,7 +3,7 @@
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
-use planet::build::world::{Dress, Look, Looks};
+use planet::build::world::{Dress, Look, Looks, Race};
 use planet::{Colours, Home};
 use rivals::Mind;
 use rules::{
@@ -33,9 +33,11 @@ pub(crate) struct Scenery {
 }
 
 impl Scenery {
-    /// With the look that the player has chosen.
+    /// With the look that the player has chosen. In a house that the planet gives him he keeps his units.
     pub fn with(mut self, own: Look) -> Self {
-        self.looks[PLAYER as usize] = own;
+        let red = &mut self.looks[PLAYER as usize];
+        let buildings = if red.buildings == Race::Basalt { own.buildings } else { red.buildings };
+        *red = Look { buildings, ..own };
         self
     }
 

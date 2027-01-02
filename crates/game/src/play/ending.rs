@@ -233,7 +233,7 @@ fn lesson(game: &Match, winner: Side) -> (String, &'static str) {
         let (percent, turns) = match state.goal {
             Goal::Land { percent, turns } => (percent, turns),
             // R-VIC-03.
-            Goal::Energy(_) | Goal::Ore(_) => (60, 3),
+            Goal::Energy(_) | Goal::Ore(_) | Goal::Hold(_) => (60, 3),
         };
         let land = state.tiles.iter().filter(|tile| tile.land).count();
         let wanted = (percent as usize * land).div_ceil(100);
