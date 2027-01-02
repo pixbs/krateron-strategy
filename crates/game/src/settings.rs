@@ -235,8 +235,12 @@ impl Plan {
         let pairs = || keys.iter().filter_map(|(item, _, cell)| Some((*item, beside(*cell)?)));
         let pair = |(one, other)| (wide(one) + wide(other) + 1) / 2;
 
-        // Lying, the star stands to the right of all.
-        let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 8) };
+        // Lying, the star stands to the right of all, but close only to the right of the lower row.
+        let (width, edge) = match () {
+            () if zones.upright => (zones.width, 6),
+            () if close => (star[0] + 32, 8),
+            () => (star[0] + 12, 8),
+        };
         // The widest row of a word that is broken in any case.
         let least_row = |item: Item| {
             let (first, second) = text::whole(item.widest(), 0);
