@@ -1397,16 +1397,16 @@ impl Map {
         let lowest = space.window[1] + space.window[3];
         // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
         // Three times: one that has moved can be in the way of an earlier one, and only at last a name stands alone.
-        // The weekly planet gives way first, and with its name alone: it is somewhere else each day, the others stay.
-        let order = [week].into_iter().chain(0..week);
-        for (turn, galaxy) in (0..3).flat_map(|turn| order.clone().map(move |galaxy| (turn, galaxy))) {
+        // The weekly planet is somewhere else each day, so the others take their places first, and it goes around them.
+        for (turn, galaxy) in (0..3).flat_map(|turn| all.clone().map(move |galaxy| (turn, galaxy))) {
             let is_free = |labels: &[Label], one: &Label| {
                 let ball = |i: usize| {
                     let ([x, y], [wide, high]) = (sun(i), if i == week { [6, 6] } else { [9, 10] });
                     [x - wide, y - high, 2 * wide + 1, 2 * high + 1]
                 };
                 let suns = all.clone().filter(|other| *other != galaxy).map(ball);
-                let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
+                let count = if turn == 0 && galaxy != week { week } else { labels.len() };
+                let names = labels[..count].iter().enumerate().filter(|(other, _)| *other != galaxy);
                 let mut taken = suns.chain(names.map(|(_, other)| other.place)).chain(fixed.iter().copied());
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
                 let is_seen = x >= 2 && y >= top - 4 && y + high <= lowest && x + wide <= left + width - 2;
@@ -2526,7 +2526,6 @@ mod tests {
     const LOW: Screen = Screen { width: 2796, height: 1290, density: 3., covered: [0., 59., 21., 59.] };
     const WINDOW: Screen = Screen { width: 585, height: 745, density: 1., covered: [0.; 4] };
     const SCREENS: [Screen; 6] = [PHONE, SMALL, TABLET, DESKTOP, LOW, WINDOW];
-    include!("search.rs");
 
     #[test]
     fn a_scene_shows_the_coins_of_its_own_save() {

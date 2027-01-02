@@ -31,9 +31,9 @@ const FORMS: [[[f64; 2]; 6]; 3] = [
 const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [0.1, 1.]];
 /// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
 /// keeps clear of their suns and names. Upright, in a low window, lying.
-pub const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
+const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
     [[[-1.35, 0.8], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
-    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.35, 0.], [1.35, 0.]], [[-1.2, 0.9], [1.35, -1.2]]],
+    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.35, 0.], [1.25, 0.]], [[-1.2, 0.9], [1.35, -1.2]]],
     [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.6], [1.35, -1.2]]],
     [[[-1.35, 0.75], [0.9, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.35, 0.6], [1.35, -1.2]]],
 ];
@@ -127,8 +127,8 @@ pub(crate) struct Space {
     small: f64,
     suns: Vec<[f64; 2]>,
     /// In each cloud the sun of free play, and the first and the last place of the weekly planet.
-    pub frees: Vec<[f64; 2]>,
-    pub ways: Vec<[[f64; 2]; 2]>,
+    frees: Vec<[f64; 2]>,
+    ways: Vec<[[f64; 2]; 2]>,
     /// So many days the weekly planet is still there.
     pub days: u32,
     /// The cloud one is in: from there one comes to free play and to the weekly planet.
