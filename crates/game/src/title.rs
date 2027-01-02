@@ -129,7 +129,10 @@ impl Title {
         let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
         // There is room for two. The guide stands in every pause too.
         let mut keys = match self.free {
-            true => vec![(Item::Free, key("free", word!("key.free"))), (Item::Week, key("week", word!("key.week")))],
+            true => vec![
+                (Item::Free, key("free", word!("key.free"))),
+                (Item::Week, key("week", word!("key.week"))),
+            ],
             false => vec![(Item::Guide, key("guide", word!("key.guide")))],
         };
         keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));

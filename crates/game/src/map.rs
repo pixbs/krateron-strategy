@@ -800,7 +800,9 @@ impl Map {
             // How far outside of it, and of two that are as near the one whose middle is nearer.
             let off = |at: i32, from: i32, long: i32| f64::from((from - at).max(at - from - long).max(0));
             let middle = |at: i32, from: i32, long: i32| f64::from((at - from - long / 2).abs()) / 1000.;
-            off(spot.0, x, wide).hypot(off(spot.1, y, high)) + middle(spot.0, x, wide) + middle(spot.1, y, high)
+            off(spot.0, x, wide).hypot(off(spot.1, y, high))
+                + middle(spot.0, x, wide)
+                + middle(spot.1, y, high)
         };
         let near = |item: &Item| away(item) < f64::from(22. / zones.points - 8.);
         self.things().filter(near).min_by(|a, b| away(a).total_cmp(&away(b)))
@@ -990,7 +992,10 @@ impl Map {
                     _ => Item::Galaxy(self.galaxy),
                 };
                 let now = self.mark().map_or(far, Item::Planet);
-                let now = self.over.filter(|over| matches!(over, Item::Free | Item::Week | Item::Sky)).unwrap_or(now);
+                let now = self
+                    .over
+                    .filter(|over| matches!(over, Item::Free | Item::Week | Item::Sky))
+                    .unwrap_or(now);
                 let now = things.iter().position(|item| *item == now);
                 let count = things.len() as i32;
                 let to = now.map_or(if step > 0 { 0 } else { count - 1 }, |now| now as i32 + step);
@@ -1394,11 +1399,7 @@ impl Map {
             space::disc(picture, at, day, self.near.sky(planet));
         }
         let wide = space.size_free() * zoom;
-        if has_own
-            && (planet || !is_week)
-            && wide > space::SMALL
-            && is_seen(week, 2 * wide as i32)
-        {
+        if has_own && (planet || !is_week) && wide > space::SMALL && is_seen(week, 2 * wide as i32) {
             if is_week || self.flight.is_some() && self.near.is_here(WEEK) {
                 self.near.draw_here(picture, WEEK, near::full(week, wide, zones), still);
             } else {
@@ -2372,7 +2373,10 @@ mod tests {
     fn the_sun_of_free_play_leads_there() {
         for screen in SCREENS {
             let mut all = begin(some(), screen, Map::all);
-            assert_eq!(all.0.keys().iter().map(|(item, ..)| *item).collect::<Vec<_>>(), [Item::Out, Item::In]);
+            assert_eq!(
+                all.0.keys().iter().map(|(item, ..)| *item).collect::<Vec<_>>(),
+                [Item::Out, Item::In]
+            );
             let to = |all: &mut (Map, Shared, Picture)| {
                 assert_eq!(all.0.at, At::Free);
                 assert_eq!(go(all), Some(Go::Free));
@@ -2667,7 +2671,8 @@ mod tests {
                 let up = plate.map_or(0, |[.., high]| map.risen(&zones, high));
                 let mut all = vec![ball, [column - room / 2, name - up + 1, room, 16]];
                 if map.is_open(planet) {
-                    let next = map.worlds[planet].next.as_ref().map(|next| text::split(next, room, false).len());
+                    let next =
+                        map.worlds[planet].next.as_ref().map(|next| text::split(next, room, false).len());
                     let rows = (words.len() + next.unwrap_or(0)) as i32;
                     all.push([column - wide / 2, text, wide, rows * ROW - 5]);
                 }
