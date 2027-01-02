@@ -1712,7 +1712,7 @@ mod tests {
         let ((why, better), game) = lost(14);
         assert_eq!(why, "Turn 1: rank 2 took your last base.|No free tile was left for a new one.");
         assert_eq!((game.tally().turns, game.tally().bases), (1, 1));
-        assert!(better.starts_with("They came past rank 1."));
+        assert!(better.starts_with("Keep a rank 2"));
 
         let ((why, better), game) = lost(88);
         let state = game.state();
@@ -1867,7 +1867,7 @@ mod tests {
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
             let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";
-            let better = "They came past rank 1. Keep a rank 2 beside the base, or strike first.";
+            let better = "Keep a rank 2 beside the base, or strike first.";
             lost.lines.splice(1.., [Line::thing("", "", why), Line::thing("again", "", better)]);
             for ending in [&won, &lost] {
                 for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560), screen(1440, 900)] {

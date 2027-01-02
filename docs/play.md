@@ -210,7 +210,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 | What the match shows | The ring |
 |---|---|
 | Two own units or more went dark | Your units starved. Count the energy before you buy. |
-| The last base fell | They came past rank 1. Keep a rank 2 beside the base, or strike first. |
+| The last base fell | Keep a rank 2 beside the base, or strike first. |
 | The winner bought more units | They had more units. Each one takes a tile a turn. |
 | 5 ore or more were left | You kept your ore. In the store it does nothing. |
 | else | They were faster. Look at the whole planet and take the empty side first. |
