@@ -381,6 +381,14 @@ goal.take-all: Take every tile of {side}.
 goal.take-all-others: Take every tile of the others.
 goal.left: {tiles} are left.
 goal.left tiles=1: {tiles} is left.
+# A planet where one wins by holding out: a base of the player has to stand for so many turns.
+goal.hold-out: Keep a base for {turns} turns.
+# So many of them are still to come. It stands right behind `goal.hold-out`. 0: the player can win now.
+goal.turns-left left=0: You have held out.
+goal.turns-left: {left} to go.
+# Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
+# a building stands on the tile by then, it stays away.
+wave.text: Comes here next turn. Not if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -635,6 +643,32 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Dark red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
@@ -667,6 +701,7 @@ guide-name.skills: Skills
 guide-name.bases: Bases
 guide-name.towers: Towers
 guide-name.win: Win and lose
+guide-name.hold-out: Hold out
 guide.land: A unit takes one tile a turn, beside your land. On the way it walks up to 4 tiles through your own.
 guide.ore: Your base gives 1 ore a turn, a drill 2. Everything costs more, the more of it you have.
 guide.units: Rank 1, one line, takes empty land, a rival's too. Rank 2, two lines, takes rank 1, drills and bases. Rank 3 takes towers too, and every unit.
@@ -675,6 +710,7 @@ guide.skills: A planet you win gives a skill for good. In a match you pay ore to
 guide.bases: Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too.
 guide.towers: A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody.
 guide.win: Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose.
+guide.hold-out: Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free.
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.
@@ -738,6 +774,7 @@ said.goal-land: Goal: {own} of {wanted} land, held {held} of {turns} turns
 said.goal-land turns=1: Goal: {own} of {wanted} land
 said.goal-ore: Goal: {wanted} ore more in one turn
 said.goal-energy: Goal: {wanted} energy more in one turn
+said.goal-hold-out: Goal: keep a base for {turns} turns, {left} to go
 said.can-win: You can win
 # A skill that a rival has learnt.
 said.has-it: {side} has it

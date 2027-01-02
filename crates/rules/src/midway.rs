@@ -283,17 +283,35 @@ fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
     }
 }
 
+/// The units of a wave that stand there when the next round begins, as it is now: R-MID-09.
+pub fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
+    let next = |(nth, one): &(usize, &Midway)| {
+        one.when == When::Wave(state.turn + 2) && !state.happened.contains(nth)
+    };
+    let waves = state.midway.iter().enumerate().filter(next).flat_map(|(_, one)| &one.then);
+    let units = waves.filter_map(|then| match then {
+        Then::Units(side, rank, tiles) => Some(tiles.iter().map(|at| (*at, *side, *rank))),
+        _ => None,
+    });
+    units.flatten().filter(|(at, side, rank)| is_open(state, *at, *side, *rank)).collect()
+}
+
+/// Whether a unit could have walked in, and nothing is in its way.
+fn is_open(state: &State, at: TileId, side: Side, rank: Rank) -> bool {
+    let tile = state.tiles[at];
+    let is_bare = matches!(tile.cover, Cover::Empty | Cover::Spires) && tile.unit.is_none();
+    is_bare && needs(state, at, side).is_some_and(|needs| needs <= rank)
+}
+
 /// The base of the side's largest realm.
 pub fn seat(state: &State, side: Side) -> Option<TileId> {
     let own = realms(state).into_iter().filter(|realm| realm.side == side && realm.base.is_some());
     own.max_by_key(|realm| (realm.tiles.len(), Reverse(realm.tiles[0])))?.base
 }
 
-/// A unit stands there, if it could have walked in and nothing is in its way.
+/// A unit stands there, if there is room for it.
 fn land(state: &mut State, at: TileId, side: Side, rank: Rank, events: &mut Vec<Event>) {
-    let tile = state.tiles[at];
-    let is_bare = matches!(tile.cover, Cover::Empty | Cover::Spires) && tile.unit.is_none();
-    if !is_bare || needs(state, at, side).is_none_or(|needs| needs > rank) {
+    if !is_open(state, at, side, rank) {
         return;
     }
     state.tiles[at].unit = Some(Unit { side, rank, born: state.turn, acted: false, ember: false });
