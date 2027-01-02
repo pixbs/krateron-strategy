@@ -533,7 +533,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 | 6, 3 | 130 to 160 | 41, 28, 28 % | 98, 86, 41 % | 24, 31, 30 |
 | 6, 4 | 131 to 161 | 18, 20, 18, 23 % | 100, **58**, 23 % | 26, **49**, 40 |
 
-**In bold: over the limit of 45 turns, or under the limit of 60 % against sharp 2.** With the first ten skills alone the good bot won 84 % against sharp 2 over all kinds, with all twenty 76 %: such a rival does three things a turn, and the new skills make each of them count more.
+**In bold: over the limit of 45 turns, or under the limit of 60 % against sharp 2.** With the first ten skills alone the good bot won 84 % against sharp 2 over all kinds, with all twenty 76 %. Why is not measured.
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
