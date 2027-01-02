@@ -503,7 +503,7 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
 pub(crate) fn fog(game: &Match, veiled: &State, at: TileId, known: bool) -> Words {
     let words = match known {
         true => Words::new(ground(veiled, at).name, "As you last saw it."),
-        false => Words::new("Fog", "Nobody walks into it. It lifts when your turn ends."),
+        false => Words::new("Fog", "No way in. It clears around your land when the turn ends."),
     };
     since(game, at, words)
 }

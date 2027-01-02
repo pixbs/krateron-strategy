@@ -9,7 +9,7 @@ use crate::build::materials::Stuff;
 use crate::build::mesh::{Maker, Top};
 use crate::build::sphere::{Point3, inset, lerp, sides};
 use crate::build::world::{Kind, World};
-use crate::look::{LIT, Look, TONE, WALL};
+use crate::look::Look;
 use crate::maths::{cos, sin};
 use crate::sight::{Sight, meet};
 use crate::steps::Field;
@@ -172,14 +172,8 @@ impl Veil {
                     out.cells[i] = if other(i + 1) || other(i + looks.row) { low } else { body };
                     continue;
                 }
-                // what hangs over the edge: its two sides, and the dark below it
-                let way = look.way();
-                if way != 0 {
-                    let lit = if way == WALL { look.is & TONE > 8 } else { look.has(LIT) };
-                    out.cells[i] = if lit { cloud } else { gap };
-                    continue;
-                }
-                if look.high() < LOW as f32 {
+                // its belly is dark, and above that a heap is one with the cloud, or it would curl
+                if look.high() < (0.45 * LOW + 0.55 * HIGH) as f32 {
                     out.cells[i] = gap;
                     continue;
                 }
