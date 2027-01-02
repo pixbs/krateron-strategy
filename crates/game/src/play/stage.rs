@@ -194,7 +194,10 @@ impl Stage {
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self { own, ..Self::with(globe(stands), state.n, places, ids, middle) }
+        let mut stage = Self::with(globe(stands), state.n, places, ids, middle);
+        stage.own = own;
+        stage.veil(state);
+        stage
     }
 
     /// The look of a level that cannot be played yet.
@@ -268,11 +271,16 @@ impl Stage {
         self.globe.play(stands, marks, moves);
     }
 
-    fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
-        let state = &*fog::known(state);
+    /// The clouds over all that the player does not see.
+    fn veil(&mut self, state: &State) {
         let veil = fog::veil(state);
         let veil: Vec<_> = self.ids.iter().filter_map(|id| veil.get(*id).copied()).collect();
         self.globe.veil(&veil);
+    }
+
+    fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
+        let state = &*fog::known(state);
+        self.veil(state);
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];
@@ -1621,8 +1629,8 @@ mod tests {
             (places, middle)
         };
         let planet = |id: u32| rules::planets().iter().find(|level| level.id == id).unwrap();
-        let [first, .., last] = [66, 67, 68].map(|id| opens(&planet(id).first, planet(id).north));
-        assert_eq!(first, last);
+        let [first, second, last] = [66, 67, 68].map(|id| opens(&planet(id).first, planet(id).north));
+        assert!(first == second && second == last);
         for level in rules::planets().iter().filter(|level| level.first.fog.is_some()) {
             let mut alone = level.first.clone();
             for tile in alone.tiles.iter_mut().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)) {

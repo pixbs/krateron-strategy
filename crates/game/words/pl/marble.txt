@@ -6,7 +6,7 @@ galaxy.marble.begin.3.commander: Dlatego każde pytanie jest teraz murem i stoi 
 galaxy.marble.begin.4.hood: Dziewięćdziesiąt stron. A miała być krótka wizyta.
 galaxy.marble.loss.1.commander: To jeszcze nie była odpowiedź. Może jutro, przy tym samym murze?
 
-planet.107: Niedokończony mur
+planet.107: Mur w budowie
 planet.107.card: Nowy mur ma lukę.|Zamknie się za trzy tury.
 planet.107.start.1.commander: Pytanie pierwsze. Czy mogliby Państwo zaczekać? Mur ma jeszcze lukę. Będzie gotowy za trzy tury.
 planet.107.start.2.hood: Mur z luką. Takie mury lubię.
