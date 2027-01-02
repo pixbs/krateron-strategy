@@ -131,7 +131,7 @@ A galaxy has up to six solar systems, each of them three to five planets. Pictur
   - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
   - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
-- Free play and the weekly planet stand in every galaxy, and are the same everywhere.
+- Free play and the weekly planet are in every galaxy, and the same everywhere. The weekly planet is a wanderer: each day it stands a little farther on its way through the galaxy, on Sunday a new one comes in.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
 - A solar system of Home: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the solar system.
 - A closed planet says what must be won first.
