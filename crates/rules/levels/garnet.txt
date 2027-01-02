@@ -34,7 +34,7 @@ learnt red rank2
 learnt blue drill harvest
 spread 20
 goal land 60 turns 3
-stock red 7 8
+stock red 8 8
 stock blue 5 8
 rival blue short hostility 30
 race blue keep basalt
@@ -56,7 +56,7 @@ hard stock red 6 8
 hard stock blue 11 8
 hard red rank1 99 160
 hard spread 30
-hard par 8
+hard par 10
 
 level 126
 after 125
@@ -153,6 +153,8 @@ yellow rank1 320 319
 when round 5 spires 127 133 138 315 318
 hard learnt blue rank2 drill harvest
 hard learnt yellow rank2 drill harvest
+hard rival yellow short hostility 40
+hard rival blue short hostility 40
 hard stock red 14 8
 hard par 8
 
