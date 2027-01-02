@@ -528,6 +528,7 @@ impl Tree {
             Key::Left | Key::Right => chain.get(tier.min(chain.len() - 1)),
             _ => chain.get(tier),
         });
+        let to = to.filter(|skill| Skill::FIRST.contains(skill));
         to.map_or(Touched::Held, |skill| self.take(*skill))
     }
 
