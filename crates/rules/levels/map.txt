@@ -88,3 +88,6 @@ galaxy galena after obsidian
 galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
+
+cloud far after 6 of home
+galaxy marble

@@ -1,0 +1,267 @@
+# Marble, page two of ninety. The form of the lines: `map.txt`.
+checked
+star sun 19
+say begin commander glad
+say begin commander calm
+say begin commander thinking
+say begin hood low
+say loss commander calm
+
+level 107
+gives ram
+coins 2
+par 10
+say start commander worried
+say start hood glad
+say start ring thinking
+say midway commander glad
+say midway ring thinking
+say midway2 commander surprised
+say win commander glad
+say win commander calm
+say win ring calm
+say win hood thinking
+say win commander glad
+say again commander glad
+say hardstart commander calm
+say visit commander calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 7 8
+stock blue 12 8
+rival blue random hostility 80
+race blue basalt fortress
+ground ice
+colours brass
+north
+land 76-80 83-84 147 149-152 156-157 161-162 165-166 168-169 184 198-200 202-204 212-221 246-251
+red 156 161 198-199 212-213 216
+blue 78 147 215 221 246-248 250-251
+base 212 248
+tower 215 221
+spires 79-80 84 168-169
+red rank1 161 199
+blue rank1 78 246 250
+when round 4 give blue 218 220
+when round 4 tower 218 220
+when tile 249 taken
+hard when round 3 give blue 218 220
+hard when round 3 tower 218 220
+hard when tile 249 taken
+hard blue 78 147 215 218 220-221 246-248 250-251
+hard blue rank1 78 218 250
+hard learnt blue rank2
+hard rival blue random hostility 80
+hard stock blue 40 16
+hard stock red 5 8
+hard red rank1 161
+hard par 16
+
+level 108
+after 107
+coins 2
+par 10
+say start commander glad
+say start commander calm
+say start ring calm
+say start hood low
+say midway commander glad
+say midway hood surprised
+say win commander glad
+say win commander thinking
+say win hood worried
+say again commander glad
+say hardstart commander calm
+say visit commander calm
+planet 5
+allow unit
+skills red rank2 panels drill walk ram
+learnt red rank2 walk ram
+skills blue rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 6 8
+rival blue short hostility 40
+race blue basalt fortress
+ground ice
+colours brass
+north
+land 25 29 32 49-50 76-81 85 140 144-145 147-152 156-157 161-162 165 184 198-200 202-203 212-221 246-251
+red 156 161 198-199 212
+blue 76-78 81 147-150 214 217-219 247-250
+base 76 198
+tower 77-78 147 149 214 217 219 247-248 250
+red rank2 212
+red rank1 199
+blue rank1 150 249
+when land 35 tower 214 217 219
+hard skills blue rank2 walk ram
+hard learnt blue rank2 walk ram
+hard blue 76-78 81 147-150 214-215 217-221 247-250
+hard tower 77-78 147 149 214-215 217-221 247-248 250
+hard stock red 13 8
+hard par 11
+
+level 109
+after 108
+coins 2
+par 8
+say start commander calm
+say start commander worried
+say start ring thinking
+say midway commander low
+say midway hood worried
+say win commander glad
+say win hood thinking
+say win commander calm
+say again commander glad
+say hardstart commander calm
+say visit commander calm
+planet 6
+allow unit
+skills red rank2 panels drill walk ram
+learnt red rank2 walk ram
+skills blue rank2
+skills yellow rank2
+spread 0
+goal land 45 turns 3
+stock red 10 8
+stock blue 4 8
+stock yellow 4 8
+rival yellow short hostility 30
+rival blue short hostility 30
+race yellow basalt fortress
+race blue basalt fortress
+ground ice
+colours brass
+north
+land 61 132 141 144 146 149-151 213-216 218-234 238-240 243-244 247 249-253 255-256 258-260 262-265 267-275 322-331
+red 263-264 267-269 271-272
+yellow 213-215 219-221 225-226
+blue 250 253 255 326-327 329-331
+base 225 268 327
+tower 213-215 250 253 255
+red rank2 271
+red rank1 263 272
+blue rank1 329
+yellow rank1 220
+when round 6 give blue 132 256
+when round 6 give yellow 216 222
+when round 6 tower 132 216 222 256
+hard when never
+hard blue 132 250 253 255-256 326-327 329-331
+hard yellow 213-216 219-222 225-226
+hard tower 132 213-216 222 250 253 255-256
+hard learnt blue rank2
+hard learnt yellow rank2
+hard goal land 42 turns 3
+hard stock red 11 8
+hard par 8
+
+level 110
+after 108
+coins 2
+par 11
+say start commander calm
+say start hood surprised
+say start commander glad
+say start ring thinking
+say midway commander glad
+say midway2 hood worried
+say midway2 commander calm
+say win commander glad
+say win hood low
+say win commander calm
+say again commander glad
+say hardstart commander calm
+say visit commander calm
+planet 5
+allow unit
+skills red rank2 panels drill walk ram
+learnt red rank2 walk ram
+skills blue rank2
+spread 0
+goal land 60 turns 3
+stock red 9 8
+stock blue 6 8
+rival blue short hostility 40
+race blue basalt fortress
+ground ice
+colours brass
+north
+land 25 29 50 76-83 140 143-144 146-152 156-157 161-162 165-166 168 184 198-204 212-221 246-251
+red 151 156 161 198-199 212
+blue 76-78 82-83 143 146-147 149-150 247-248 250
+base 198 248
+tower 78 147 247 250
+spires 80 83 140 143 166 204
+red rank2 212
+red rank1 161 199
+blue rank1 77 149
+when round 4 give blue 80 140 215 218 220-221
+when round 4 tower 215 218 220-221
+when round 7 give blue 165-166 200 204 213 216
+when round 7 tower 165 200 213 216
+hard when round 3 give blue 80 140 215 218 220-221
+hard when round 3 tower 215 218 220-221
+hard when round 5 give blue 165-166 200 204 213 216
+hard when round 5 tower 165 200 213 216
+hard learnt blue rank2
+hard par 11
+
+level 111
+after 109 110
+coins 2
+par 15
+say start commander glad
+say start commander calm
+say start hood worried
+say start ring calm
+say midway commander calm
+say win commander thinking
+say win commander low
+say win ring calm
+say win commander surprised
+say win hood calm
+say win commander glad
+say win commander calm
+say win hood low
+say again commander glad
+say hardstart commander low
+say visit commander calm
+planet 6
+allow unit
+skills red rank2 panels drill walk ram
+learnt red rank2 walk ram
+skills blue rank2
+learnt blue rank2
+spread 0
+goal land 65 turns 3
+stock red 8 10
+stock blue 3 8
+rival blue greedy hostility 40
+race blue basalt fortress
+ground ice
+colours brass
+land 0-2 4-5 7-11 13-16 19-20 22-23 25 28-29 31-32 34-37 39-41 43-44 46 49-50 52-53 55-58 60-62 64-65 67 70-71 73-74 76-79 81-83 85-86 88 91-94 96-98 100-101 103
+red 0-1 7 28 49 70
+blue 4-5 9-11 14-15 19 22 31 35-36 39-40 43 46 52 56-57 60-61 64 73 77-78 81-82 85 92-93 96-97 100
+base 0 4
+tower 9 14 35 39 56 60 77 81 92 96
+panels 5 11 46
+red rank2 1 49
+blue rank1 15 57
+when land 30 blue rank1 50
+when land 30 give blue 55
+hard when never
+hard blue 4-5 9-11 14-15 19 22 31 35-36 39-40 43 46 50 52 55-57 60-61 64 73 77-78 81-82 85 92-93 96-97 100
+hard blue rank2 50
+hard blue rank1 15 57 82
+hard par 16

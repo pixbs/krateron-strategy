@@ -81,7 +81,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 
 | System | First | Then | Last | Who receives you | Rival | Its joke |
 |---|---|---|---|---|---|---|
-| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Your wall in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
+| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Say stop in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
 | [Clay](systems/clay.md) | The fitting | A heavier one, The heaviest, in any order | The cold forge | Bellows | his customers, in armour | so safe that nothing happens at all |
 | [Agate](systems/agate.md) | The open cage | Tracks, Mist, White on white, in any order | Where it began | Cage | the watchers of the bird | a quiet search for a bird that cannot be found by looking |
 | [Coral](systems/coral.md) | The statue | The viewing, The away team, in any order | The exchange | Plug | whoever is on the line | each connection is wrong, and Plug is sure that the people are |

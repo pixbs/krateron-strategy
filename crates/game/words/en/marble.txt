@@ -1,0 +1,124 @@
+# Marble, the first of Far out. The Commander of Granite again: he is at page two of ninety questions about walls.
+# Each question is a wall, and what the player does to it is the answer. The player never says a word. docs/systems/marble.md
+galaxy.marble: Marble
+galaxy.marble.begin.1.commander: Good morning. There you are. We built walls for a hundred years, and you were the first to come.
+galaxy.marble.begin.2.commander: I still have questions. This is page two of ninety, and you never say a word.
+# "It": the wall, in both sentences.
+galaxy.marble.begin.3.commander: So each question is a wall now, and it stands on your way far out. What you do to it is your answer.
+galaxy.marble.begin.4.hood: Ninety pages. I had hoped for a short visit.
+# "We": he and the player, as one fixes a meeting.
+galaxy.marble.loss.1.commander: That was not an answer yet. Shall we say tomorrow, same wall?
+
+planet.107: The unfinished wall
+planet.107.card: His new wall has a gap.|It shuts in three turns.
+# "Question one": the first on page two. He asks the player to wait until his wall has no gap any more.
+planet.107.start.1.commander: Question one. Would you wait, please? The wall has a gap. It is finished in three turns.
+planet.107.start.2.hood: A wall with a gap. That is my kind of wall.
+# Ring to the player. A rule: land without a base founds one.
+planet.107.start.3.ring: The gap shuts when your fourth turn begins. Land that is cut off behind it founds a base of its own.
+# The gap is shut now.
+planet.107.midway.1.commander: There. Finished. Thank you for waiting.
+# Ring to the player: there is still a way. "Spires": the wild rock, one can walk in.
+planet.107.midway.2.ring: His wall ends at the spires. Spires let us through.
+# The player stands behind the wall before it is finished, or has come around it. "Write that down": an order to his soldier with the notepad.
+planet.107.midway2.1.commander: You are behind the wall. Already. Write that down.
+planet.107.win.1.commander: Answer one is written down. You do not like to wait. Neither do I, after a hundred years.
+# "Ram": a battering ram. The thing here, and the name of the skill, skill.ram.
+planet.107.win.2.commander: We built a ram once, to try our own walls. Nobody here wanted to push it. Please take it.
+# Ring to the player. "Ram" is the name of the skill, as in skill.ram.
+planet.107.win.3.ring: Ram. With it a rank 2 walks into a tower, as a rank 3 does. You have it from the next planet on.
+# Hood to Ring, about the Commander.
+planet.107.win.4.hood: He gives us the thing that breaks his walls.
+planet.107.win.5.commander: Of course. How else would you answer question two?
+# The player comes back to a planet that was won.
+planet.107.again.1.commander: Good morning. The gap is open, as last time. I did not have the heart to close it.
+planet.107.hardstart.1.commander: We read the notes. The wall is finished in two turns now, and somebody stands in the gap.
+planet.107.visit.1.commander: The gap is still open.|We leave it so, for you.
+
+planet.108: The ram
+# "Ram" as skill.ram.
+planet.108.card: Two walls from sea to sea.|No gap. He gave you a ram.
+# "Thin or thick": which wall does the player like better.
+planet.108.start.1.commander: Question two. Thin or thick? The first wall is one tower deep, the second is two.
+planet.108.start.2.commander: There is no gap this time, and no way round. I looked myself.
+planet.108.start.3.ring: You know Ram here. A rank 2 walks into a tower, and the tower is gone.
+# On Granite Hood came in by the back door, where nobody had built a wall.
+planet.108.start.4.hood: I miss the back door.
+planet.108.midway.1.commander: You broke the first one. We have mended it. It stands on your land, so it is your wall now.
+planet.108.midway.2.hood: He builds walls for us.
+planet.108.win.1.commander: Answer two: thin or thick, you take the ram. Very clear.
+planet.108.win.2.commander: Question three is harder. For that one I need a second company.
+# "Them": the Commander's soldiers.
+planet.108.win.3.hood: There are more of them.
+planet.108.again.1.commander: Both walls stand again. My men say they mend faster than you break. Shall we see?
+planet.108.hardstart.1.commander: We learn too. Both walls are thick now, and my men have a ram of their own.
+planet.108.visit.1.commander: Both walls are mended.|Come and break them again.
+
+planet.109: Two companies
+planet.109.card: Two companies, a wall each.|Both want to be attacked.
+# Two companies of soldiers, each behind a wall of its own, seen from the player: left and right.
+planet.109.start.1.commander: Question three. Which of my companies holds a wall better? The first stands left, the second right.
+planet.109.start.2.commander: They do not get on. Each says that its wall is the one you liked best.
+planet.109.start.3.ring: Two rivals, and they take land from each other too. That quarrel will not last. Use it.
+# The two companies have built a wall between each other. It is the third one here.
+planet.109.midway.1.commander: They agree on one thing at last. A wall between them. That makes three.
+planet.109.midway.2.hood: And now both of them are looking at us.
+# The last sentence is an order to the soldier with the notepad.
+planet.109.win.1.commander: Answer three: the second company. No, the first. You went through both. Write down both.
+planet.109.win.2.hood: They built a wall against each other.
+planet.109.win.3.commander: Their best one. Neither of them will admit it.
+# "Which of them": which company first.
+planet.109.again.1.commander: The companies are friends again. They ask which of them you will attack first.
+planet.109.hardstart.1.commander: They built their wall on the first day this time. Now they have nothing to do but wait for you.
+# "More": more regards than the other one. They still compete.
+planet.109.visit.1.commander: Both companies send regards.|Each of them sent more.
+
+# What the Commander waits for in vain: that the player says the word stop.
+planet.110: Say stop
+planet.110.card: The walls come nearer.|He waits for you to say stop.
+planet.110.start.1.commander: Question four. How near may a wall stand? Here is the first. Each new one comes nearer, until you say stop.
+planet.110.start.2.hood: But we never say anything.
+# He answers Hood.
+planet.110.start.3.commander: No. That makes it so interesting.
+# Ring to the player. "He": the Commander.
+planet.110.start.4.ring: New walls stand when your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build.
+planet.110.midway.1.commander: The second wall. Is that too near? You would say so, would you not?
+# Hood shouts it at the Commander. Nobody has asked him.
+planet.110.midway2.1.hood: Stop. Stop! Why does nobody write that down?
+# To Hood. "The quiet one": the player, no gender.
+planet.110.midway2.2.commander: Not you, please. I am asking the quiet one.
+planet.110.win.1.commander: Answer four: no wall is too near. You walked through before I could ask again.
+planet.110.win.2.hood: I said stop. Twice.
+# To Hood. "It": his stop. He filed it as a noise.
+planet.110.win.3.commander: We have it. It stands on page nine, under noises.
+planet.110.again.1.commander: We would like to try question four once more. Perhaps today you say stop.
+planet.110.hardstart.1.commander: My men have grown quick, so the walls come sooner. One word from you, and we stop.
+# The walls of this planet.
+planet.110.visit.1.commander: All three walls still stand.|Nobody has said stop.
+
+planet.111: All the way round
+# "He": the Commander. The wall goes around the player, not around the Commander.
+planet.111.card: Five walls, all the way round.|He thought of everything.
+planet.111.start.1.commander: The last question on this page. Is there a wall that nobody can pass? Here are five, all the way round.
+planet.111.start.2.commander: No gap and no back door this time. We have learnt from you.
+# Hood has a bad feeling: what is in the middle?
+planet.111.start.3.hood: All the way round what?
+# Ring answers Hood, then speaks to the player.
+planet.111.start.4.ring: Round us. They built it while we landed. We are inside, the land is outside. Take the ram, wall by wall.
+# "Inside": within the ring of walls, behind the player's back.
+planet.111.midway.1.commander: You are halfway out. My man with the notepad has a desk inside now. Do not mind him.
+planet.111.win.1.commander: Five walls, five answers. It is the same answer each time. Through.
+planet.111.win.2.commander: So there is no wall that you like.
+planet.111.win.3.ring: They were good walls. But for a hundred years nobody came. Where is the way in?
+planet.111.win.4.commander: The way in? There is none. That was the whole idea.
+# Hood to the Commander.
+planet.111.win.5.hood: A door is nice. People knock on a door.
+# The last sentence is an order to the soldier with the notepad.
+planet.111.win.6.commander: A door. Then the wall stands, and people come all the same. A hundred years, and nobody thought of it. Write that down.
+planet.111.win.7.commander: Page three, then. It is all about doors now. Eighty-eight pages to go.
+# Page three will be a whole page of doors.
+planet.111.win.8.hood: I should not have said door.
+planet.111.again.1.commander: All five stand again, with a door in each. Would you use the ram all the same? For old times.
+# Why there is trouble again: a door lets everybody in.
+planet.111.hardstart.1.commander: We tried the doors. Everybody came at once. So the walls are shut again, and my men sit inside with you.
+planet.111.visit.1.commander: There is a door now. Come in.|Mind the step.
