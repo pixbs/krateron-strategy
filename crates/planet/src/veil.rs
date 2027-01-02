@@ -48,6 +48,22 @@ struct Around {
 /// and a little towards the sun, how high the cloud is, by how much higher than a little towards the sun, and how high the
 /// sun stands.
 type Knot = [f32; 5];
+const HERE: usize = 0;
+const THERE: usize = 1;
+const TALL: usize = 2;
+const RISES: usize = 3;
+const SUN: usize = 4;
+
+/// What the clouds can do to a pixel of a tile.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Under {
+    /// Nothing.
+    Free,
+    /// It may lie under the edge of one.
+    Edge,
+    /// It lies under them.
+    Hidden,
+}
 
 /// Units above the ground where they float: what stands higher looks out of them.
 const HIGH: f32 = 3.;
@@ -62,8 +78,11 @@ const REACH: f32 = 19.5;
 const EDGE: [f32; 2] = [0.07, 0.3];
 /// They get lower towards their edge, by so much from this deep on, and that catches the light.
 const LOWER: [f32; 2] = [0.3, 0.4];
-/// Lower than this they are thin.
+/// Lower than this they are thin, if they are deeper than that.
 const THIN: f32 = 0.46;
+const DEEP: f32 = 0.5;
+/// What rises more than this towards the sun catches its light.
+const STEEP: f32 = 0.012;
 /// The haze over black ground lies where the noise is higher than this.
 const HAZE: f32 = 0.52;
 /// Pixels from knot to knot, from afar and near.
@@ -104,14 +123,27 @@ fn between(corner: impl Fn(usize, usize, usize) -> f32, [x, y, z]: [f32; 3]) -> 
     mix(mix(row(0, 0), row(1, 0), y), mix(row(0, 1), row(1, 1), y), z)
 }
 
+/// Cells that are added before they are cut to whole ones: so none is below 0, and no slow rounding is needed.
+const SHIFT: f32 = (64 * SIDE) as f32;
+/// Cells a second that the clouds drift, that their edge boils, and that the haze drifts.
+const DRIFT: [f32; 3] = [1.1, 0.25, -0.5];
+const BOILS: [f32; 3] = [2.3, -1.2, 0.8];
+const HAZES: f32 = 0.9;
+/// Seconds after which all of them have gone whole rounds through the noise and lie as at first.
+const ROUND: f32 = 1280.;
+
 fn at(noise: &Noise, p: [f32; 3]) -> f32 {
-    let whole = p.map(f32::floor);
-    let [i, j, k] = whole.map(|v| v as i32 as usize);
+    let p = p.map(|v| v + SHIFT);
+    let [i, j, k] = p.map(|v| v as u32 as usize);
     let corner = |a: usize, b: usize, c: usize| {
-        let [i, j, k] = [i.wrapping_add(a), j.wrapping_add(b), k.wrapping_add(c)].map(|v| v & (SIDE - 1));
+        let [i, j, k] = [i + a, j + b, k + c].map(|v| v & (SIDE - 1));
         noise[(k * SIDE + j) * SIDE + i]
     };
-    between(corner, [p[0] - whole[0], p[1] - whole[1], p[2] - whole[2]])
+    between(corner, [p[0] - i as f32, p[1] - j as f32, p[2] - k as f32])
+}
+
+fn moved(p: Vec3, by: [f32; 3]) -> [f32; 3] {
+    [p.x + by[0], p.y + by[1], p.z + by[2]]
 }
 
 /// From dark to light: where clouds are thin, their body, what the light catches. None is the tone of the sky, or a hole
@@ -144,11 +176,11 @@ impl Clouds<'_> {
             part if part >= 1. => 1.,
             part => {
                 // smaller than the clouds, and faster: their edge boils
-                let grain = [p.x * 1.7 + time * 2.3, p.y * 1.7 - time * 1.2, p.z * 1.7 + time * 0.8];
-                part - mix(EDGE[0], EDGE[1], smooth(0.34, 0.66, at(self.noise, grain)))
+                let grain = at(self.noise, moved(p * 1.7, BOILS.map(|speed| speed * time)));
+                part - mix(EDGE[0], EDGE[1], smooth(0.34, 0.66, grain))
             }
         };
-        let high = at(self.noise, [p.x + time * 1.1, p.y + time * 0.25, p.z - time * 0.5]);
+        let high = at(self.noise, moved(p, DRIFT.map(|speed| speed * time)));
         [deep, high + LOWER[0] * deep.clamp(0., LOWER[1])]
     }
 }
@@ -216,7 +248,12 @@ impl Veil {
         let [thin, body, bright] = tones(home.ground).map(|tone| tone as u8);
         // black ground cannot get a step darker: what was seen before lies under a thin haze
         let hazes = style.land as u8 == NIGHT;
-        let clouds = Clouds { veil: self, noise: noise(), time: sight.scene.time, radius: sight.radius };
+        let clouds = Clouds {
+            veil: self,
+            noise: noise(),
+            time: sight.scene.time.rem_euclid(ROUND),
+            radius: sight.radius,
+        };
         let (half, middle) = (camera.width as f32 * 0.5, camera.height as f32 * 0.5 + camera.shift);
         let up = |x: i32, y: i32| {
             let [x, y] = [x as f32 + 0.5 - half, y as f32 + 0.5 - middle];
@@ -233,6 +270,12 @@ impl Veil {
             let [there, before] = clouds.at((up * (sight.radius + HIGH) + camera.sun * SLOPE).unit(), tile);
             [here, there, high, high - before, up.dot(camera.sun)]
         };
+        let under = |tile: usize| match (self.hides(tile), self.around[tile].edge) {
+            (true, _) => Under::Hidden,
+            (_, true) => Under::Edge,
+            _ => Under::Free,
+        };
+        let under: Vec<Under> = (0..self.tiles.len()).map(under).collect();
         for y in 0..looks.height {
             let (row, v) = (y / step, (y % step) as f32 / step as f32);
             if y > 0 && y % step == 0 {
@@ -240,62 +283,86 @@ impl Veil {
                 net[1].fill(None);
             }
             let from = looks.at(0, y);
-            // the left end of this piece of the row, and what each pixel adds to it
-            let mut piece: Option<[Knot; 2]> = None;
-            for x in 0..looks.width {
-                let (i, u) = (from + x as usize, x % step);
-                if u == 0 {
-                    piece = None;
-                }
-                let look = looks.cells[i];
-                if look.is == 0 {
-                    continue;
-                }
-                let (tile, high) = (look.tile(), look.high());
-                let own = self.hides(tile);
-                if hazes
-                    && !own
-                    && out.cells[i] == NIGHT
-                    && high.abs() < GROUND
-                    && self.tiles[tile] == Known::Before
-                {
-                    let p = up(x, y) * (sight.radius + HIGH);
-                    if at(clouds.noise, [p.x * 0.35 + clouds.time * 0.9, p.y * 2.1, p.z * 0.35]) > HAZE {
-                        out.cells[i] = Colour::Steel as u8;
+            for column in 0..wide - 1 {
+                let cells = column * step as usize..((column + 1) * step as usize).min(looks.width as usize);
+                // the values at the left end of this piece of the row, what each pixel adds to them, and its tone, if it
+                // is one
+                let mut piece: Option<([Knot; 2], Option<u8>)> = None;
+                for (u, x) in cells.enumerate() {
+                    let i = from + x;
+                    let look = looks.cells[i];
+                    if look.is == 0 {
+                        continue;
                     }
-                }
-                // what stands on a seen tile looks out of the clouds
-                if !own && (!self.around[tile].edge || look.is_figure() || high >= HIGH) {
-                    continue;
-                }
-                let [left, more] = *piece.get_or_insert_with(|| {
-                    let column = (x / step) as usize;
-                    let mut ends: [Knot; 2] = [0, 1].map(|a| {
-                        let [low, high] = [0, 1].map(|b| {
-                            *net[b][column + a].get_or_insert_with(|| knot(column + a, row + b as i32, tile))
+                    let (tile, high) = (look.tile(), look.high());
+                    let low = || !look.is_figure() && high < HIGH;
+                    // what stands on a seen tile looks out of the clouds
+                    if under[tile] == Under::Hidden || under[tile] == Under::Edge && low() {
+                        let ([left, more], tone) = *piece.get_or_insert_with(|| {
+                            let mut ends: [Knot; 2] = [0, 1].map(|a| {
+                                let [low, high] = [0, 1].map(|b| {
+                                    let knot = || knot(column + a, row + b as i32, tile);
+                                    *net[b][column + a].get_or_insert_with(knot)
+                                });
+                                std::array::from_fn(|k| mix(low[k], high[k], v))
+                            });
+                            // where both ends are alike, all between them is
+                            let alike = |is: &dyn Fn(&Knot) -> bool| {
+                                let [left, right] = [is(&ends[0]), is(&ends[1])];
+                                (left == right).then_some(left)
+                            };
+                            let tone = || {
+                                let deep = alike(&|end| end[HERE] > DEEP)?;
+                                let low = alike(&|end| end[TALL] < THIN)?;
+                                let lit =
+                                    alike(&|end| end[RISES] > STEEP)? && alike(&|end| end[SUN] > sight.dusk)?;
+                                let inside = alike(&|end| end[HERE] > 0.)?;
+                                inside.then_some(if deep && low {
+                                    thin
+                                } else if lit {
+                                    bright
+                                } else {
+                                    body
+                                })
+                            };
+                            let tone = tone();
+                            ends[1] = std::array::from_fn(|k| (ends[1][k] - ends[0][k]) / step as f32);
+                            (ends, tone)
                         });
-                        std::array::from_fn(|k| mix(low[k], high[k], v))
-                    });
-                    ends[1] = std::array::from_fn(|k| (ends[1][k] - ends[0][k]) / step as f32);
-                    ends
-                });
-                let value = |k: usize| left[k] + more[k] * u as f32;
-                let here = value(0);
-                if own || here > 0. {
-                    out.cells[i] = if here > 0.5 && value(2) < THIN {
-                        thin
-                    } else if value(3) > 0.012 && value(4) > sight.dusk {
-                        bright
-                    } else {
-                        body
-                    };
-                    covered[i] = true;
-                } else if out.cells[i] == style.land as u8
-                    && look.way() == 0
-                    && high.abs() < GROUND
-                    && value(1) > 0.
-                {
-                    out.cells[i] = style.shade as u8;
+                        let value = |k: usize| left[k] + more[k] * u as f32;
+                        if let Some(tone) = tone {
+                            (out.cells[i], covered[i]) = (tone, true);
+                            continue;
+                        }
+                        let here = value(HERE);
+                        if under[tile] == Under::Hidden || here > 0. {
+                            out.cells[i] = if here > DEEP && value(TALL) < THIN {
+                                thin
+                            } else if value(RISES) > STEEP && value(SUN) > sight.dusk {
+                                bright
+                            } else {
+                                body
+                            };
+                            covered[i] = true;
+                            continue;
+                        }
+                        let ground = look.way() == 0 && high.abs() < GROUND;
+                        if ground && out.cells[i] == style.land as u8 && value(THERE) > 0. {
+                            out.cells[i] = style.shade as u8;
+                            continue;
+                        }
+                    }
+                    if hazes
+                        && out.cells[i] == NIGHT
+                        && high.abs() < GROUND
+                        && self.tiles[tile] == Known::Before
+                    {
+                        let p = up(x as i32, y) * (sight.radius + HIGH);
+                        if at(clouds.noise, [p.x * 0.35 + clouds.time * HAZES, p.y * 2.1, p.z * 0.35]) > HAZE
+                        {
+                            out.cells[i] = Colour::Steel as u8;
+                        }
+                    }
                 }
             }
         }
@@ -316,6 +383,14 @@ impl Veil {
 mod tests {
     use super::*;
     use crate::Home;
+
+    #[test]
+    fn all_that_drifts_goes_whole_rounds() {
+        for speed in DRIFT.into_iter().chain(BOILS).chain([HAZES]) {
+            let rounds = speed * ROUND / SIDE as f32;
+            assert!((rounds - rounds.round()).abs() < 1e-3, "{speed} cells a second");
+        }
+    }
 
     #[test]
     fn no_gap_of_the_clouds_looks_like_the_sky_or_the_ground() {
