@@ -56,7 +56,7 @@ Numbers are a first guess, the bots measure them.
 | start | Plug, glad | You are through. They say: at last, come down. The statue is two weeks late, and the garden is full of guests. |
 | start | Ring, calm | We are not a statue. This is a wrong number. |
 | start | Plug, calm | There are no wrong numbers. There are only wrong people. They say: stand in the middle and do not move. |
-| start | Ring, thinking | Then we stand. Keep a base standing for 10 rounds. Two crowds come to look. Let them meet each other. |
+| start | Ring, thinking | Plug will not try again before this call is over. So we stand. Keep a base standing for 10 rounds, and let the two crowds meet. |
 | midway | Plug, glad | A call for the statue. It is the critics. They are on their way. I said you look forward to it. |
 | win | Plug, glad | They say it is the best statue they ever had. So still. So silent. |
 | win | Hood, low | Nobody looked at me. |
@@ -125,7 +125,6 @@ Numbers are a first guess, the bots measure them.
 | win | Plug, thinking | Hello? Caller? I hear nothing. Nobody there. |
 | win | Plug, calm | Wrong number. |
 | win | Ring, low | It was the right one. |
-| win | Hood, calm | Not a word. That is normal. |
 | again | Plug, calm | All lines are free. Nobody has called since. I connect myself with myself, to hear a voice. |
 | hardstart | Plug, worried | Somebody plugged everything back in. All three are on the line again. They brought friends. |
 | visit | Plug | The line home is free. / Nobody speaks. I listen. |

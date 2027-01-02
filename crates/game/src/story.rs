@@ -107,7 +107,7 @@ pub(crate) fn all(level: &Level, own: Race) -> Vec<Page> {
             moments.push(&say.moment);
         }
     }
-    let given = || vec![("who", line::side(Side::Yellow).into()), ("turns", 2.into())];
+    let given = || vec![("who", line::side(&level.first, Side::Yellow).into()), ("turns", 2.into())];
     moments.into_iter().flat_map(|moment| pages(level, moment, own, given())).collect()
 }
 
