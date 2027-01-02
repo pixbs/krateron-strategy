@@ -642,6 +642,11 @@ impl Store {
         &self.shelf().things[self.thing]
     }
 
+    /// How many shelves there are: the last one, the colours, comes once it is open.
+    fn races(&self, save: &Save) -> usize {
+        self.shelves.iter().filter(|shelf| !shelf.is_colours() || shelf.is_open(save)).count()
+    }
+
     fn plan(&self, zones: &Zones, save: &Save) -> Plan {
         if self.inside {
             let shown = self.shelf().shown(save);
@@ -650,8 +655,9 @@ impl Store {
             let plan = plan(zones, shown.len(), chosen);
             Plan { comb: plan.comb.into_iter().map(|(i, at)| (shown[i], at)).collect(), ..plan }
         } else {
-            let name = self.shelves.iter().map(|shelf| text::width(shelf.name(), false)).max();
-            Plan::races(zones, self.shelves.len(), self.race, name.unwrap_or(0))
+            let shown = &self.shelves[..self.races(save)];
+            let name = shown.iter().map(|shelf| text::width(shelf.name(), false)).max();
+            Plan::races(zones, shown.len(), self.race, name.unwrap_or(0))
         }
     }
 
@@ -799,7 +805,8 @@ impl Store {
         let (at, all) = if self.inside {
             (&mut self.thing, self.shelves[self.race].shown(&shared.save))
         } else {
-            (&mut self.race, (0..self.shelves.len()).collect())
+            let races = self.races(&shared.save);
+            (&mut self.race, (0..races).collect())
         };
         let now = all.iter().position(|i| i == at).unwrap_or(0) as i32;
         *at = all[(now + step).rem_euclid(all.len() as i32) as usize];
@@ -1406,6 +1413,9 @@ mod tests {
         let states: Vec<_> = states.collect();
         assert_eq!(states.iter().filter(|state| **state == State::Closed).count(), 1, "{states:?}");
         assert_eq!(states.last(), Some(&State::Closed));
+        // The colours themselves come with the first set besides that of ice.
+        let races = |won: usize| store.races(&crate::map::shown(won, 0).save);
+        assert_eq!([races(3), races(7)], [store.shelves.len() - 1, store.shelves.len()]);
     }
 
     #[test]
