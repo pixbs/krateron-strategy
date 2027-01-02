@@ -629,6 +629,7 @@ who.commander: Комендант
 who.siren: Сирена
 who.knight: Лицар
 who.pilot: Пілот
+who.needle: Голка
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

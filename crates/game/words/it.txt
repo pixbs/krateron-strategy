@@ -547,6 +547,7 @@ who.commander: Comandante
 who.siren: Sirena
 who.knight: Cavaliere
 who.pilot: Pilota
+who.needle: Puntina
 
 said.unit: unità, grado {rank}
 said.free: libera

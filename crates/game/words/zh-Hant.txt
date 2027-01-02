@@ -510,6 +510,7 @@ who.commander: 指揮官
 who.siren: 警笛
 who.knight: 騎士
 who.pilot: 飛行員
+who.needle: 唱針
 
 # Screen reader.
 said.unit: {rank}級小隊

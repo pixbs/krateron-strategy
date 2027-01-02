@@ -548,6 +548,7 @@ who.commander: Comandante
 who.siren: Sirene
 who.knight: Cavaleiro
 who.pilot: Piloto
+who.needle: Agulha
 
 said.unit: unidade, patente {rank}
 said.free: livre

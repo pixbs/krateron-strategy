@@ -589,6 +589,7 @@ who.commander: Comandante
 who.siren: Sirena
 who.knight: Caballero
 who.pilot: Piloto
+who.needle: Aguja
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}

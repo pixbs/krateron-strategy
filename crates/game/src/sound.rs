@@ -23,12 +23,16 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Cap, "cap", HEIGHTS + 1),
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
+    (Who::Needle, "needle", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
-/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine.
+/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
+/// the jump of the record.
 const MARK: u8 = HEIGHTS;
+/// After so many letters the needle is back where it was.
+const JUMPS: usize = 14;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
 
@@ -149,18 +153,19 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
     let last = index + 1 == text.chars().count();
+    let word = || text.chars().take(index).filter(|is| *is == ' ').count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
         Who::Cap => ".?!".contains(letter),
         Who::Ticket => last,
+        Who::Needle => letter == ' ' && word() % 5 == 3,
         _ => false,
     };
     if marks {
         return Some(Sound::Voice(who, MARK));
     }
     if who == Who::Lid {
-        let word = text.chars().take(index).filter(|is| *is == ' ').count();
-        return letter.is_ascii_alphanumeric().then(|| Sound::Voice(who, flat(mood, letter, word)));
+        return letter.is_ascii_alphanumeric().then(|| Sound::Voice(who, flat(mood, letter, word())));
     }
     let own = LETTERS.get((letter as usize).wrapping_sub('a' as usize))? - b'0';
     if !"aeiouy".contains(letter) && !index.is_multiple_of(3) {
@@ -177,17 +182,21 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         Mood::Angry => (1, 0.0),
         Mood::Alarm => (5, 1.0),
     };
-    let far = index as f64 / text.chars().count() as f64;
+    let far = match who {
+        // A record that jumps: the same few notes again and again.
+        Who::Needle => (index % JUMPS) as f64 / JUMPS as f64,
+        _ => index as f64 / text.chars().count() as f64,
+    };
     let moved = match mood {
         // It shakes from letter to letter, and jumps every third.
         Mood::Worried => [0, -1][index % 2],
         Mood::Alarm => [0, 2][index / 3 % 2],
         _ => 0,
     };
-    // The harp runs up or down three notes in every mood, from a lower one, or the runs would end at its highest.
+    // Strings run up or down three notes in every mood, from a lower one, or the runs would end at the highest.
     let (first, run) = match who {
-        Who::Harp if bow > 0.0 => (first * 4 / 7, 3.0 * far),
-        Who::Harp => (first * 4 / 7, 3.0 * (1.0 - far)),
+        Who::Harp | Who::Needle if bow > 0.0 => (first * 4 / 7, 3.0 * far),
+        Who::Harp | Who::Needle => (first * 4 / 7, 3.0 * (1.0 - far)),
         _ => (first, bow * far),
     };
     let note = first + i32::from(own) + run.round() as i32 + moved;
@@ -356,6 +365,16 @@ mod tests {
         let run = |mood| [0, 28].map(|at| super::note(Who::Harp, mood, &"a".repeat(29), at));
         let notes = |from, to| [from, to].map(|note| Some(Sound::Voice(Who::Harp, note)));
         assert_eq!((run(Mood::Glad), run(Mood::Low)), (notes(3, 6), notes(3, 0)));
+    }
+
+    #[test]
+    fn the_record_jumps_after_four_words_and_plays_the_same_again() {
+        let note = |text: &str, at| super::note(Who::Needle, Mood::Calm, text, at);
+        let text = "One two six ten old";
+        let jumps = |at: &usize| note(text, *at) == Some(Sound::Voice(Who::Needle, super::MARK));
+        assert_eq!((0..text.len()).filter(jumps).collect::<Vec<_>>(), [15]);
+        let same = "a".repeat(3 * super::JUMPS);
+        assert!(note(&same, 0) != note(&same, super::JUMPS - 1) && note(&same, 0) == note(&same, super::JUMPS));
     }
 
     #[test]

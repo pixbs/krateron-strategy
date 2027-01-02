@@ -32,7 +32,7 @@ export const moods={
  glad:m({nod:-.05,roll:-.05},[...spin({nod:-.13,roll:-.13}),...spin({nod:-.13,roll:.11})]),
  low:m({nod:.12,roll:.04},turns([{nod:.32,roll:.10},{nod:.35,roll:.12},{nod:.32,roll:.14}])),
  think:m({roll:.07,yaw:-.08},spin({roll:.17,yaw:-.20,nod:.02})),
- surprise:m({up:.12,nod:-.06},[{up:.34,nod:-.18},{up:.27,nod:-.15}]),
+ surprise:m({up:.12,nod:-.06},[{up:.42,nod:-.20},{up:.35,nod:-.17}]),
  worry:m({nod:.06,yaw:-.06},turns([{nod:.15,yaw:-.16,roll:-.08},{nod:.14,yaw:-.12,roll:-.05}])),
  angry:m({nod:.10},turns([{nod:.24,roll:-.07,yaw:-.06},{nod:.28},{nod:.24,roll:.07,yaw:.06}])),
  alarm:m({side:-.04},turns([-2,-1,0,1,2].map(y=>({yaw:y*.13,roll:y*.06,nod:-.05,side:y*.05}))))};

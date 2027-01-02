@@ -514,6 +514,7 @@ who.commander: Komutan
 who.siren: Siren
 who.knight: Şövalye
 who.pilot: Pilot
+who.needle: İğne
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

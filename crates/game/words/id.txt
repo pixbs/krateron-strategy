@@ -517,6 +517,7 @@ who.commander: Komandan
 who.siren: Sirene
 who.knight: Ksatria
 who.pilot: Pilot
+who.needle: Jarum
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

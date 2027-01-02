@@ -599,6 +599,7 @@ who.commander: Komendant
 who.siren: Syrena
 who.knight: Rycerz
 who.pilot: Pilot
+who.needle: Igła
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

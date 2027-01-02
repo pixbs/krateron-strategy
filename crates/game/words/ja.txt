@@ -515,6 +515,7 @@ who.commander: 司令官
 who.siren: サイレン
 who.knight: 騎士
 who.pilot: パイロット
+who.needle: 針
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
