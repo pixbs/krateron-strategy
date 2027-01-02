@@ -3418,6 +3418,21 @@ n.n.nnnnnnn
 n......n...
 ...........
 
+常 11 13
+...........
+..n..n..n..
+nnnnnnnnnnn
+n.........n
+n.nnnnnnn.n
+..n.....n..
+..nnnnnnn..
+.....nn....
+.nnnnnnnnn.
+.nn..nn..n.
+.nn..nn.nn.
+.....nn....
+...........
+
 平 11 13
 ...........
 .nnnnnnnnn.
@@ -4828,6 +4843,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 ...........
 
+異 11 13
+...........
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
+...n...n...
+.nnnnnnnnn.
+...n...n...
+nnnnnnnnnnn
+..n.....n..
+nn.......nn
+...........
+
 百 11 13
 ...........
 nnnnnnnnnnn
@@ -4916,6 +4946,21 @@ n.n.n.n.n.n
 n.n...n.n..
 nnn..n..n.n
 ...nn...nnn
+...........
+
+着 11 13
+...........
+...n...n...
+nnnnnnnnnnn
+.....n.....
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+..nn....nn.
+.nnn....nn.
+n.nnnnnnnn.
+..nn....nn.
+..nnnnnnnn.
 ...........
 
 知 11 13

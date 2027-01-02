@@ -657,6 +657,8 @@ logbook.commander.1: ¿Han visto nuestras murallas? Tómense su tiempo, por favo
 logbook.commander.2: Página dos de noventa. ¿Qué torre le gustó más?
 logbook.lamp.1: Sin ruido, por favor. Voy por una parte buena.
 logbook.lamp.2: Ahora leo junto a la ventana. Aún no ha llamado nadie.
+logbook.siren.1: Atención. Lean esta página con calma, por favor.
+logbook.siren.2: Atención. Todo está tranquilo. Si eso cambia, les avisaré.
 logbook.basalt: No construyen: elevan la roca y la mantienen nivelada.
 logbook.keep: Lo esconden todo, hasta lo que nadie busca.
 logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa.

@@ -572,6 +572,8 @@ logbook.commander.1: 我们的城墙，您看过了吗？请慢慢看。
 logbook.commander.2: 第二页，一共九十页。您最喜欢哪一座哨塔？
 logbook.lamp.1: 请安静。我正看到精彩的地方。
 logbook.lamp.2: 现在我坐在窗边看书。还没有人敲过门。
+logbook.siren.1: 请大家注意。请冷静阅读本页。
+logbook.siren.2: 请大家注意。一切平静。如有变化，我会通知大家。
 logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
 logbook.keep: 他们什么都藏，连没人找的东西也藏。
 logbook.saucer: 主人早就不在了，机器还在接着干活。
