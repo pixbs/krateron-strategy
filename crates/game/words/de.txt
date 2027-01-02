@@ -607,6 +607,17 @@ logbook.lady.1: Ohne Sie sähe man mehr.
 logbook.lady.2: Ein wenig weiter links. Ja. Man gewöhnt sich an Sie.
 logbook.commander.1: Haben Sie unsere Mauern gesehen? Bitte, in aller Ruhe.
 logbook.commander.2: Seite zwei von neunzig. Welcher Turm gefiel Ihnen am besten?
+logbook.siren.1: Achtung. Heute sehen alle sehr gut aus. Damit sind Sie gemeint.
+logbook.lamp.1: Wie? Ach so. Ich lese nur noch die Seite zu Ende.
+logbook.pilot.1: Hier spricht Ihr Pilot. Wir sind genau da, wo ich es geplant habe.
+logbook.knight.1: Ich habe geschworen, dies zu bewachen. Ich bin fast sicher, was es ist.
+logbook.kettle.1: Erst mal hinsetzen. Wer Nein sagt, bekommt einen kleinen Teller.
+logbook.level.1: Ein Besucher. Einen Moment, ich zähle nach.
+logbook.needle.1: Leise, bitte. Ich höre Sie blinzeln.
+logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
+logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
+logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
+logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
 logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.
