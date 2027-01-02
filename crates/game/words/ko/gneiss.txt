@@ -1,0 +1,91 @@
+# Tether, a key office
+galaxy.gneiss: 편마암
+galaxy.gneiss.loss.1.officer: 이 집은 다른 양식을 내신 분께 드립니다. 이의 신청은 40년 안에 해 주십시오.
+
+planet.97: 열쇠 창구
+planet.97.card: 잘못된 양식이 여기선 맞다.|열쇠를 준다. 어디 열쇠일까?
+planet.97.start.1.officer: 열쇠 창구에 오신 것을 환영합니다. 양식을 보여 주십시오.
+planet.97.start.2.ring: 양식은 이것뿐입니다. 마지막 관문에서는 잘못된 양식이라고 들었습니다.
+planet.97.start.3.officer: 관문에서는 그렇습니다. 여기서는 맞습니다. 올해는 집 바꾸는 해, 모래 언덕의 요새 열쇠를 드립니다.
+planet.97.start.4.hood: 여긴 이끼투성이 요새잖아. 게다가 벌써 누가 살아.
+planet.97.start.5.officer: 그분 양식도 유효합니다. 양식 60-3대로 땅 60%를 3턴 지키면 입주자입니다. 집 반납은 입주자만 가능합니다.
+planet.97.start.6.ring: 문에 안 맞는 열쇠도 어딘가에는 맞아요. 따로 떨어진 버섯 한 칸, 거기 자물쇠가 있어요.
+planet.97.rival.1.ring: 담당자의 탑은 통로예요. 유닛이 한 번에 탑에서 탑으로 건너가요. 두 탑을 다 살피세요.
+planet.97.midway.1.officer: 열쇠가 맞습니다. 집은 아니고, 2번 창구의 금고입니다.
+planet.97.midway.2.hood: 광석이 8개나 있네.
+planet.97.midway.3.officer: 2번 창구에는 말씀하지 말아 주십시오.
+planet.97.midway.1.hood: 금고가 비었어. 영수증만 한 장 있네.
+planet.97.win.1.officer: 이제 고객님이 입주자이십니다. 잘못된 집이라고 신고하실 수 있습니다.
+planet.97.win.2.ring: 잘못된 집입니다.
+planet.97.win.3.officer: 접수했습니다. 열쇠는 다음 별들에서 맞춰 보십시오. 올해는 열쇠가 모두 조금씩 어긋나 있습니다.
+planet.97.again.1.officer: 안녕하십니까. 잘못된 집이라는 신고는 확인 중입니다. 그 집에서 기다려 주십시오.
+planet.97.hardstart.1.officer: 이 집에 세 번째 양식이 나왔습니다. 저희 양식이고, 더 오래된 것입니다.
+planet.97.hardstart.2.ring: 담당자는 땅이 더 넓고, 통로가 되는 탑도 셋이에요. 금고는 2번 창구가 벌써 비웠어요.
+planet.97.visit.1.officer: 집은 틀리고, 입주자는 맞습니다.|둘 다 문제없습니다.
+
+planet.98: 업무 시간
+planet.98.card: 하나뿐인 문을 셔터가 막는다.|4턴부터 6턴까지만 열린다.
+planet.98.start.1.ticket: 3번 창구, 열쇠와 집 담당입니다. 지금은 닫혀 있습니다. 업무 시간은 4턴부터 6턴까지입니다.
+planet.98.start.2.hood: 너 바로 거기 있잖아.
+planet.98.start.3.ticket: 닫혀 있습니다. 셔터는 직원만 지나갈 수 있습니다. 고객님은 셔터 앞에서 기다려 주십시오.
+planet.98.start.4.ring: 하나뿐인 문을 탑이 막고 있어요. 담당자의 유닛만 지나다녀요. 4턴까지 우리 쪽을 지키세요.
+planet.98.midway.1.ticket: 3번 창구 열렸습니다. 1번 고객님, 창구로 와 주십시오.
+planet.98.midway.2.ring: 셔터가 올라갔어요. 문 칸이 비어 있으면 7턴에 다시 내려와요.
+planet.98.midway.3.hood: 난 문만 보면 발부터 끼워 넣어.
+planet.98.midway.2.hood: 한 턴뿐이야? 내 발은 벌써 끼워 놨어.
+planet.98.midway2.1.ticket: 마감 시간입니다. 셔터가 내려옵니다. 문에 누가 서 있으면 멈추지만, 규정 위반입니다.
+planet.98.midway2.2.ring: 그런 규정은 없습니다. 전부 읽어 봤습니다.
+planet.98.midway3.1.ticket: 셔터가 걸려서 안 내려옵니다. 수리에는 양식이 필요합니다. 그 양식은 신청해 두었습니다.
+planet.98.win.1.ticket: 창구를 차지하셨으니 얼음 위 요새의 입주자이십니다. 잘못된 집이라고 신고하시겠습니까?
+planet.98.win.2.ring: 네.
+planet.98.win.3.ticket: 그러시면 번호표를 뽑아 주십시오. 지금 12번입니다.
+planet.98.win.4.hood: 번호표는 있어. 마지막 관문에서 받은 거. 숫자가 좀 커.
+planet.98.again.1.ticket: 3번 창구입니다. 지금은 닫혀 있습니다. 업무 시간은 아시는 대로입니다.
+planet.98.hardstart.1.ticket: 업무 시간이 바뀌었습니다. 5턴입니다. 5턴뿐입니다. 일손이 모자랍니다.
+planet.98.hardstart.2.ring: 딱 한 턴이에요. 게다가 남은 직원들은 랭크 2를 배웠어요.
+planet.98.visit.1.ticket: 셔터는 아직 걸려 있습니다.|양식은 오는 중입니다.
+
+planet.99: 열쇠를 맞춰 보십시오
+planet.99.card: 문은 벌써 열려 있다. 그래도|열쇠를 맞춰 보라고 한다.
+planet.99.start.1.officer: 습지의 요새입니다. 이 집일지도 모릅니다. 열쇠는 꼭 맞춰 보셔야 합니다.
+planet.99.start.2.ring: 앞문이 열려 있습니다. 열쇠가 왜 필요합니까?
+planet.99.start.3.officer: 열쇠 없이 열린 문은 규정에 어긋납니다. 자물쇠는 저기, 패널에 있습니다. 맞춰 보십시오.
+planet.99.start.4.ring: 양식을 보니 열쇠는 딱 한 번, 우리 앞문을 잠그고 뒷문을 열어요. 상대는 앞문에 있어요. 먼저 유닛 하나를 뒤로 보내세요.
+planet.99.midway.1.officer: 열쇠가 맞습니다. 앞문은 잠겼고, 뒷문은 열렸습니다. 열쇠 하나에 자물쇠 둘, 절약 차원입니다.
+planet.99.midway.2.hood: 우리 앞문에 서 있었는데.
+planet.99.midway.3.officer: 그러시면 뒤로 돌아가 주십시오. 직원은 계속 앞문으로 다닙니다.
+planet.99.win.1.officer: 이제 고객님이 입주자이십니다. 맞는 집입니까?
+planet.99.win.2.ring: 여기는 습지입니다. 열쇠에는 모래 언덕이라고 적혀 있습니다.
+planet.99.win.3.officer: 습지는 비를 맞은 모래 언덕입니다. 그렇게 적힌 양식이 있습니다.
+planet.99.win.4.ring: 그 양식은 누가 썼습니까?
+planet.99.win.5.officer: 2번 창구입니다. 열쇠는 그대로 가지고 계십시오. 다음 집에 맞을지도 모릅니다.
+planet.99.again.1.officer: 안녕하십니까. 뒷문으로 와 주십시오. 앞문이 잠긴 것은 고객님이 가장 잘 아십니다.
+planet.99.hardstart.1.officer: 자물쇠를 옮겼습니다. 이제 앞문 안쪽에 있습니다. 안전을 위해서입니다.
+planet.99.hardstart.2.ring: 앞문으로 들어가야 뒷문을 열 수 있어요. 그런데 양쪽 문에 다 담당자의 유닛이 있어요.
+planet.99.visit.1.officer: 앞문은 잠김, 뒷문은 열림.|서류에도 그렇게 적었습니다.
+
+planet.100: 맞는 열쇠
+planet.100.card: 모래 언덕의 요새,|그리고 마지막 남은 열쇠.
+planet.100.start.1.officer: 마지막 남은 열쇠입니다. 이것도 안 맞으면 열쇠가 더 없습니다. 그런 경우의 양식은 있습니다.
+planet.100.start.2.ring: 모래 언덕의 요새가 정말 모래 언덕에 있어요. 올해 처음이에요.
+planet.100.start.3.officer: 이곳은 1번 창구의 집이기도 합니다. 그래서 저희가 저희에게 집을 비우라는 통지서를 보냈습니다.
+planet.100.start.4.hood: 그래서?
+planet.100.start.5.officer: 아직 답장하지 않았습니다.
+planet.100.start.6.ring: 탑 셋이 성벽을 지키고, 틈은 없어요. 자물쇠는 성벽 앞 패널에 있어요. 그 칸을 차지하면 성벽이 열려요.
+planet.100.midway.1.officer: 첫 번째 열쇠로만 열리는 자물쇠입니다. 그 열쇠는 여러분이 처음 오신 날부터 안 보입니다.
+planet.100.midway.2.hood: 혹시 이거야? 반짝거려서 그만. 도로 갖다 놓으려고 했어.
+planet.100.midway.3.ring: 후드.
+planet.100.win.1.officer: 열쇠 하나가 없어졌습니다. 열쇠판에 빈자리는 안 됩니다. 그래서 전부 왼쪽으로 한 칸씩 옮겼습니다.
+planet.100.win.2.ring: 그래서 모든 열쇠가 잘못된 집을 열었습니다. 1년 내내.
+planet.100.win.3.officer: 빈자리는 없었습니다. 그것이 가장 중요합니다.
+planet.100.win.4.officer: 맞는 열쇠가 제자리에 있습니다. 집 바꾸는 해가 끝날 때까지, 이 집은 통로까지 고객님 것입니다.
+planet.100.win.5.ring: 언제 끝납니까?
+planet.100.win.6.officer: 내일 정오입니다.
+planet.100.win.7.hood: 고리, 열까지 세.
+planet.100.win.8.ring: 1번 창구 때부터 세고 있어. 지금 9214야.
+planet.100.win.9.officer: 통로는 계속 쓰십시오. 유닛이 탑에서 다른 탑으로 건너갑니다. 회수용 양식은 없습니다.
+planet.100.again.1.officer: 안녕하십니까. 손은 보이는 곳에 두어 주십시오. 고객님 말고, 후드 쓰신 분 말입니다.
+planet.100.hardstart.1.officer: 열쇠 하나가 또 없어졌습니다. 첫 번째가 아니라 두 번째 열쇠입니다.
+planet.100.hardstart.2.hood: 나 아니야. 계속 너희랑 같이 있었잖아.
+planet.100.hardstart.3.ring: 그래서 성벽이 다시 닫혔어요. 이번에는 자물쇠가 담당자의 땅 더 깊은 곳에 있어요.
+planet.100.visit.1.officer: 열쇠는 제자리에 있습니다.|한 시간마다 확인합니다.

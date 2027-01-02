@@ -1,0 +1,91 @@
+# The machines again. The order is always "matikan lampu".
+galaxy.mica: Mika
+galaxy.mica.loss.1.machine: Lampu ditemukan. Warna: merah. Matikan lampu: sudah dijalankan. Selamat tidur.
+
+planet.62: Jendela
+planet.62.card: Satu lampu masih menyala,|untuk yang pulang. Tak lama.
+planet.62.start.1.machine: Satu lampu menyala. Alasan: mungkin ada yang pulang.
+planet.62.start.2.machine: Perintah ditemukan: matikan lampu. Perintah berjalan. Sisa waktu lampu ini: 5 giliran.
+planet.62.start.3.hood: Kalau begitu, batalkan perintahnya.
+planet.62.start.4.machine: Untuk membatalkan perintah: gunakan sakelar. Sakelar tidak hilang. Letak sakelar: tidak diketahui.
+planet.62.start.5.machine: Lampu baru ditemukan. Warna: merah. Perintah: matikan lampu. Regu dikirim.
+planet.62.start.6.ring: Lampu itu harus tetap menyala, tapi memasok dua menara tinggi: 5 giliran bukit tak bisa didekati. Dan regu itu mau mematikan kita juga.
+planet.62.midway.1.machine: Matikan lampu: sudah dijalankan. Bagus.
+planet.62.midway.2.machine: Laporan menara: gelap. Alasan: lampu mati. Perintahnya: matikan lampu. Bagus.
+planet.62.midway.3.ring: Panelnya habis, dan tak ada menara yang menahan kita. Sekarang rebut bukitnya.
+planet.62.win.1.machine: Lampu mati. Mungkin ada yang pulang dan tidak melihat apa-apa.
+planet.62.win.2.ring: Di planet-planet berikutnya masih ada lampu menyala. Tak akan lama juga. Kita bantu ia mencari sakelarnya.
+planet.62.win.3.machine: Di bawah panel gelap ditemukan: panel terang. Memberi 3 energi. Ambil. Alasan: perlu cahaya.
+planet.62.win.4.hood: Kita diberi sesuatu. Kurasa dia suka pada kita.
+planet.62.win.5.machine: Benda tak dikenal ditemukan. Bentuk: jubah. Itu bukan sakelar.
+planet.62.again.1.machine: Dulu lampu menyala. Sekarang lampu mati. Tamunya sama.
+planet.62.hardstart.1.machine: Lampu sudah diperbaiki. Lampu menyala.
+planet.62.hardstart.2.machine: Perintah berjalan: matikan lampu. Sisa waktu: 8 giliran.
+planet.62.hardstart.3.ring: Lampunya diperbaiki, perintahnya dibiarkan. Kali ini bukitnya tertutup 8 giliran.
+planet.62.visit.1.machine: Lampu: mati. Tamu: datang.|Catatan: pintu jangan dikunci.
+
+planet.63: Pencarian
+planet.63.card: Gubuk, sumur, dan peti.|Ia belum melihat ke dalamnya.
+planet.63.start.1.machine: Cari sakelar. Daftar: gubuk, sumur, peti. Urutan: bebas.
+planet.63.start.2.machine: Aturan mencari: periksa 60% planet selama 3 giliran. Setelah itu, benda dianggap tidak ada.
+planet.63.start.3.hood: Aku pandai menemukan barang. Barangnya sendiri yang menemukanku.
+planet.63.start.4.machine: Jubah diperiksa. Ditemukan: dua pulpen. Itu bukan sakelar.
+planet.63.start.5.ring: Tiga tempat, masing-masing di ujung tanjung. Semuanya berisi sesuatu. Isinya apa, ia tak tahu.
+planet.63.midway.1.machine: Gubuk diperiksa. Ditemukan: 5 bijih. Itu bukan sakelar. Boleh disimpan.
+planet.63.midway2.1.machine: Sumur diperiksa. Ditemukan: 6 energi, agak basah. Itu bukan sakelar.
+planet.63.midway3.1.machine: Peti dibuka. Ditemukan: satu regu, mati. Ralat: satu regu, menyala.
+planet.63.midway3.2.hood: Tutup. Tutup petinya.
+planet.63.midway3.3.machine: Tutup peti tidak ada. Tutup sedang dipakai.
+planet.63.win.1.machine: Pencarian selesai. Hasil: tali, tali lagi, secarik catatan.
+planet.63.win.2.ring: Apa isi catatannya?
+planet.63.win.3.machine: Isi catatan: sakelar tidak ada di sini.
+planet.63.win.4.hood: Siapa yang menulisnya?
+planet.63.win.5.machine: Tulisan: tulisan sendiri. Tanggal: tidak diketahui. Catatan dikembalikan ke tempatnya.
+planet.63.again.1.machine: Cari lagi. Alasan: barang mungkin berpindah. Barang tidak berpindah.
+planet.63.hardstart.1.machine: Semua barang sudah dikembalikan. Aturan: kembalikan barang. Aturan tidak menyebut ke mana.
+planet.63.hardstart.2.ring: Jadi petinya tak di tempat semula. Bisa saja tepat di sebelah kita, dan regu di dalamnya lebih kuat.
+planet.63.visit.1.machine: Gubuk: tali. Sumur: tali.|Peti: terbuka. Catatan: ada.
+
+planet.64: Tiga lampu
+planet.64.card: Tiga lampu memasok bormu.|Padamnya satu per satu.
+planet.64.start.1.machine: Tiga lampu ditemukan. Semua menyala. Pencarian berlanjut. Cahaya: baik.
+planet.64.start.2.machine: Perintah berjalan: matikan lampu. Lampu 1: giliran 3. Lampu 2: giliran 5. Lampu 3: giliran 7.
+planet.64.start.3.hood: Setelah itu?
+planet.64.start.4.machine: Setelah itu pencarian berlanjut. Cahaya: buruk.
+planet.64.start.5.ring: Di sini lampu jadi panel kita. Satu lampu memasok satu bor, dan bor memberi 2 bijih. Kalau lampunya padam, lahan kita yang memasok.
+planet.64.midway.1.machine: Lampu 1 mati. Perintah sudah dijalankan. Dua lampu ditemukan.
+planet.64.midway2.1.machine: Lampu 2 mati. Satu lampu ditemukan.
+planet.64.midway2.2.hood: Apa harus dihitung keras-keras?
+planet.64.midway3.1.machine: Lampu 3 mati. Lampu tidak ditemukan. Pencarian berlanjut sambil meraba.
+planet.64.midway3.2.ring: Sekarang gelap. Yang memasok bor kita tinggal lahan, dan panel yang kita bangun sendiri.
+planet.64.win.1.machine: Pencarian selesai. Sakelar tidak ditemukan. Lampu: tidak ada.
+planet.64.win.2.hood: Kamu bisa saja berhenti memberi perintah itu.
+planet.64.win.3.machine: Perintah tidak bisa dibatalkan. Untuk membatalkan perintah: gunakan sakelar.
+planet.64.win.4.hood: Sudah kuduga jawabannya begitu.
+planet.64.win.5.machine: Jubah diperiksa. Ditemukan: sebuah sendok. Itu bukan sakelar. Pemilik sendok: tidak diketahui.
+planet.64.again.1.machine: Tiga lampu ditemukan. Semua mati. Jumlahnya cocok.
+planet.64.hardstart.1.machine: Tiga lampu sudah diperbaiki. Semua menyala.
+planet.64.hardstart.2.machine: Setelah latihan, perintah berjalan lebih cepat. Lampu 1: giliran 3. Lampu 2: giliran 4. Lampu 3: giliran 5.
+planet.64.visit.1.machine: Lampu: 0. Panel merah: ada.|Perintah tidak mengenalnya.
+
+planet.65: Rumah gelap
+planet.65.card: Lampu terakhir padam. Gantikan:|22 energi per giliran.
+planet.65.start.1.machine: Lampu terakhir mati. Mungkin ada yang pulang dan tidak melihat apa-apa.
+planet.65.start.2.machine: Pencarian sakelar berlanjut. Cahaya: tidak ada.
+planet.65.start.3.hood: Visorku sendiri tak kelihatan.
+planet.65.start.4.ring: Kita membawa cahaya. Di mana pun kita berdiri, lahan kita terang. Di sini tak ada cahaya lain.
+planet.65.start.5.ring: Capai 22 energi per giliran, dan rumah ini terang. Regu-regunya mematikan apa yang terlihat: bangunlah jauh di dalam lahan kita.
+planet.65.midway.1.machine: Cahaya ditemukan. Sumber: bukan lampu. Warna: merah.
+planet.65.midway.2.machine: Untuk cahaya ini tidak ada perintah. Cahaya tetap menyala.
+planet.65.win.1.machine: Rumah terang. Sumber: tamu. Pertanyaan: ada orang di rumah?
+planet.65.win.2.ring: Ia bertanya padamu.
+planet.65.win.3.machine: Jawaban ditemukan. Ada orang di rumah. Perintah dibatalkan: matikan lampu. Alasan: tidak ada alasan lagi.
+planet.65.win.4.hood: Lalu sakelarnya?
+planet.65.win.5.machine: Sakelar ditemukan. Letak: di bawah tutup. Tutup tidak diperiksa. Alasan: tutup yang memeriksa.
+planet.65.win.6.hood: Dari tadi ada di kepalanya.
+planet.65.win.7.machine: Kepala: tidak dikenal. Sakelar tidak diperlukan. Lampu tetap menyala.
+planet.65.win.8.machine: Pintu juga tetap terbuka. Alasan: sudah ada yang pulang.
+planet.65.again.1.machine: Lampu menyala. Tamu dikenal. Silakan masuk.
+planet.65.hardstart.1.machine: Pengujian lampu tahunan. Semua lampu mati. Regu tidak diberi tahu. Alasan: ini pengujian.
+planet.65.hardstart.2.ring: Jadi gelap lagi, dan regu-regunya mematikan apa pun yang bersinar. Kali ini 26 energi per giliran.
+planet.65.visit.1.machine: Lampu: menyala. Pintu: terbuka.|Sakelar: tetap di bawah tutup.

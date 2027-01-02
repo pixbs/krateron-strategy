@@ -1,0 +1,95 @@
+# Salt, the inn of the station: han. A course is a çeşit, a store room an oda of the kiler.
+# Kettle: Çaydanlık. She says "siz" to all who came, because they are many, and "sen" to one of them. Çember is formal with her.
+# She sounds like an aunt at her own table: "Oturun, oturun", "Bir deri bir kemik kalmışsınız". She has decided before one answers.
+galaxy.salt: Tuz
+galaxy.salt.loss.1.kettle: Kalıyor musunuz? Ne güzel. Sofraya bir tabak daha koyuyorum.
+
+planet.80: Mutfak
+planet.80.card: Bizimkiler yemeğe gitti.|Hâlâ sofradan kalkmadılar.
+planet.80.start.1.ring: Yılda bir, bütün halklar ev değiştirir. Bu yıl bizimkilerden bazılarına bir han düştü. Bir öğün yiyip çıkacaklardı. Dokuz gün oldu.
+planet.80.start.2.kettle: Misafir gelmiş! Oturun, oturun. Bir deri bir kemik kalmışsınız. Üçünüz de.
+planet.80.start.3.ring: Ben bir çemberim.
+planet.80.start.4.kettle: Zayıf bir çember. Çorba geliyor.
+planet.80.start.5.ring: Mavi birimler onun misafiri, hepsi bizden. Onları iki panel doyuruyor. 1. rütbe birim panel alabilir. Aldığın her panelde biri kalkar.
+planet.80.claim.1.ring: Dokuz gün çorba içe içe 2. rütbe oldular. Onları alamazsın, onlar da dövüşemeyecek kadar tok. Ama her biri 2 enerji yer.
+planet.80.rival.1.ring: Yeni misafirler geliyor. Hanı doldururlarsa o kazanır. İşaret, sıradakinin yerini gösterir. Oraya bir birim koy, misafir kapıda kalır.
+planet.80.midway.1.kettle: Birimlerin pek süzülmüş. Onlara çorba yolladım. Teşekkür istemem.
+planet.80.midway.2.ring: Bize 10 enerji verdi. Biz bunu sipariş etmedik.
+planet.80.midway.3.hood: Ben ettim.
+planet.80.midway2.1.kettle: Onu almayın! Daha yemeğini bitirmedi.
+planet.80.midway2.2.ring: Mutfak artık 2 enerji az veriyor. Sofraya bak: onun turu bitince biri kalkacak.
+planet.80.midway3.1.kettle: O, ikinci tabak içindi!
+planet.80.midway3.2.hood: İkinci tabak mı vardı?
+planet.80.win.1.kettle: Sofradan kalkıyorlar. Çorbayı beğenmediler mi?
+planet.80.win.2.ring: Beğendiler. Ama eve dönmeleri gerek.
+planet.80.win.3.kettle: Aç karnına mı? Ötekiler kilerde ve bahçede. Ben size yolluk hazırlayayım.
+planet.80.again.1.kettle: Yine sen. Ne güzel. Hâlâ bir deri bir kemiksin. Ocağı yaktım bile.
+planet.80.hardstart.1.kettle: Yine yemek yaptım. Kokusu yayıldı, boş sandalye kalmadı.
+planet.80.hardstart.2.ring: Kendileri geri gelmişler. Üstelik dinlenmişler, bu sefer karşılık verecekler.
+planet.80.visit.1.kettle: Dikkat et, ocak çok sıcak.|Evet, şu üstünde durduğun.
+
+planet.81: Kiler
+planet.81.card: Kalanlar kavanoz almaya indi.|Kilerde üç oda var.
+planet.81.start.1.ring: Ötekiler tek bir kavanoz için kilere indi. Orası soğuk, karanlık, her yer buz. Ev gibiymiş, öyle diyorlar.
+planet.81.start.2.kettle: Sakın aşağıdaki kavanozları açmayın. Onlar misafirler için.
+planet.81.start.3.ring: Misafir biziz.
+planet.81.start.4.kettle: O zaman açın.
+planet.81.start.5.ring: Bizimkiler üç odada, her odada bir üs var. 2. rütbe birim üsse girer. Düşen her üs bize kavanozlarından 6 cevher verir.
+planet.81.midway.1.kettle: O erik kavanozuydu. Kırk yıllık. Hâlâ yenir mi?
+planet.81.midway.2.hood: Hem de nasıl.
+planet.81.midway2.1.kettle: Turşu! O turşuyu bugüne kadar kimse bulamadı.
+planet.81.midway3.1.kettle: Son raf. Onu unutmuşum. Ne varmış orada?
+planet.81.midway3.2.hood: Yine erik.
+planet.81.win.1.kettle: Üç oda, açılmadık kavanoz kalmamış. Kırk yılın eriği.
+planet.81.win.2.hood: Otuz dokuz. Bir yıl turşu kurmuşsun.
+planet.81.win.3.kettle: Saymışsın! Kimse saymaz. Hadi, hepiniz yukarı. Acıkmışsınızdır.
+planet.81.again.1.kettle: Raflar yine dolu. Boş durmalarına dayanamadım.
+planet.81.hardstart.1.kettle: Rafları yine doldurdum. Bu sefer misafirler kavanozların tam üstünde oturuyor.
+planet.81.hardstart.2.ring: Artık her odada iki birim var, biri 2. rütbe. Yeni kavanozlar da küçük: 4 cevher.
+planet.81.visit.1.kettle: Sana bir kavanoz ayırdım.|Üstünde adın yazıyor.
+
+planet.82: Arka bahçe
+planet.82.card: Biraz hava almaya çıktılar.|Üstlerinde mantarlar büyüdü.
+planet.82.start.1.kettle: Yürüyecek hâli kalanlar bahçeye çıktı. Biraz hava almaya. Bir hafta oldu.
+planet.82.start.2.hood: Birinin başında mantar var.
+planet.82.start.3.kettle: O güzel bir mantar. Sakın koparma. Daha olmadı.
+planet.82.start.4.ring: Bunlar sivri kaya.
+planet.82.start.5.kettle: Benim bahçemde mantar.
+planet.82.start.6.ring: Bizimkiler üç yerde, onların altında oturuyor. Birimini oralardan birinde durdur: orada oturan kalkar, seninle gelir.
+planet.82.start.7.ring: Sonra bahçeyi al. Hâlâ ayakta duran misafirler de onu istiyor, sayıları da bizden çok. O yüzden önce bizimkileri topla.
+planet.82.midway.1.kettle: Kopardınız onu. Daha olmamıştı.
+planet.82.midway.2.hood: Altındaki olmuş.
+planet.82.midway2.1.kettle: Bu, günde iki kâse içerdi. Belli oluyor.
+planet.82.midway2.2.ring: 2. rütbe olmuş.
+planet.82.midway3.1.hood: Bu uyuyordu.
+planet.82.midway3.2.kettle: Eriklerden yemişti.
+planet.82.win.1.kettle: Bahçemde mantar bırakmamışsınız. Onlar oturdu oturalı bunu yapan olmadı.
+planet.82.win.2.kettle: Topladıklarınızın hepsi tencerede. Demek ki yemeğe kalıyorsunuz.
+planet.82.win.3.ring: Bizimkileri alıp gidiyoruz.
+planet.82.win.4.hood: Yemekten sonra.
+planet.82.again.1.kettle: Yine her yeri mantar bastı. Hava almaya çıkıyorlar, sonra oturup kalıyorlar.
+planet.82.hardstart.1.kettle: Bana hiç mantar bırakmadınız. Ben de yenilerini ektim, sizinkiler bakmaya çıktı.
+planet.82.hardstart.2.ring: Bizimkiler yine altlarında oturuyor. Öteki misafirler bu sefer uyanık, üstelik 2. rütbeyi biliyorlar.
+planet.82.visit.1.kettle: Mantarlar artık oldu.|Bir tane koparabilirsin.
+
+planet.83: Yemek salonu
+planet.83.card: Hepimize veda yemeği.|Dokuz çeşit. Kalkmak yok.
+planet.83.start.1.kettle: Nihayet hepiniz aynı sofradasınız. Veda yemeğini yemeden kimse eve gitmez. Dokuz çeşit.
+planet.83.start.2.hood: Sonuncuya varan oldu mu hiç?
+planet.83.start.3.kettle: Burası istasyonun hanı. Misafirlerim kapıları açılsın diye kırk yıl bekler. Ben küçük sofra kurmam.
+planet.83.start.4.ring: Burada toprak önemli değil. Bir üssünü 9 tur ayakta tut, bizimkilerin hepsi kalkabilir.
+planet.83.start.5.ring: Yemekler iki kapıdan geliyor, her biri bir öncekinden büyük.
+planet.83.rival.1.ring: Garsonları da karnını doyurmuş. Enerjisiz kalınca bir tur daha dayanıyorlar.
+planet.83.midway.1.kettle: Bu çorbaydı.
+planet.83.midway.2.hood: Bunların hepsi sadece çorba mıydı?
+planet.83.win.1.kettle: Son yemek. Bugüne kadar kimse sonuncuya varamadı.
+planet.83.win.2.kettle: Demek doydunuz. Demek şimdi hepiniz gideceksiniz.
+planet.83.win.3.ring: Bizimkiler gelecek yıl için aynı masayı ayırttı. Hepsi.
+planet.83.win.4.kettle: Hepsi! O zaman yolda yanınızda bu olsun. Bununla enerjisiz kalan birim bir tur daha dayanır.
+planet.83.win.5.ring: Bu, Kor. Artık onu öğrenebilirsin.
+planet.83.win.6.hood: Ben taşırım.
+planet.83.win.7.ring: Hayır.
+planet.83.again.1.kettle: Masan seni bekliyor. Hep bekler. Başkasına vermem.
+planet.83.hardstart.1.kettle: Yeni menü. On iki çeşit. Sana özel hazırladım.
+planet.83.hardstart.2.ring: Demek 12 tur. İlk yemek de yola çıkmış bile.
+planet.83.visit.1.kettle: Sandalyen hâlâ sıcak.|Senin için sıcak tuttum.

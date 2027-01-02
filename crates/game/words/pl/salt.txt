@@ -1,0 +1,96 @@
+# Salt, the inn of the station: «gospoda». A course is a «danie», a store room a «spiżarnia».
+# Kettle: Czajnik. The word is a he, she is a woman: of herself she says «ugotowałam», of her one says «ona» and «pani».
+# She says «wy» to all who came and «ty» to one of them, never «Państwo». Pierścień is formal with her.
+# She sounds like a grandmother at the stove: short orders, much food, no question waits for its answer.
+galaxy.salt: Sól
+galaxy.salt.loss.1.kettle: Zostajecie? I bardzo dobrze. Dostawiam jeszcze jeden talerz.
+
+planet.80: Kuchnia
+planet.80.card: Nasi wpadli na jeden obiad.|Siedzą przy stole do dziś.
+planet.80.start.1.ring: Raz w roku wszystkie ludy zamieniają się domami. Część naszych dostała klucz do gospody. Poszli na jeden obiad, dziewięć dni temu.
+planet.80.start.2.kettle: Goście! Siadajcie, siadajcie. Sama skóra i kości. Cała trójka.
+planet.80.start.3.ring: Jestem pierścieniem.
+planet.80.start.4.kettle: Chudym pierścieniem. Zupa już się grzeje.
+planet.80.start.5.ring: Niebiescy to jej goście, sami nasi. Żywią ich te dwa panele. Oddział rangi 1 może je wziąć. Za każdy panel jeden gość wstanie od stołu.
+planet.80.claim.1.ring: Po dziewięciu dniach na zupie mają rangę 2. Nie weźmiesz ich, a oni są zbyt najedzeni, żeby walczyć. Ale każdy je 2 energii.
+planet.80.rival.1.ring: Idą nowi goście. Jeśli zapełnią gospodę, ona wygra. Znak pokazuje, gdzie usiądzie następny. Postaw tam oddział, a gość nie wejdzie.
+planet.80.midway.1.kettle: Mizerne te twoje oddziały. Posłałam im zupy. Nie ma za co.
+planet.80.midway.2.ring: Dała nam 10 energii. Nie zamawialiśmy tego.
+planet.80.midway.3.hood: Ja zamawiałem.
+planet.80.midway2.1.kettle: Tylko nie ten! On jeszcze nie skończył jeść.
+planet.80.midway2.2.ring: Kuchnia daje teraz o 2 energii mniej. Patrz na stół: gdy skończy się jej tura, ktoś wstanie.
+planet.80.midway3.1.kettle: To było na dokładkę!
+planet.80.midway3.2.hood: To była dokładka?
+planet.80.win.1.kettle: Wstają od stołu. Zupa nie smakowała?
+planet.80.win.2.ring: Smakowała. Ale muszą wracać do domu.
+planet.80.win.3.kettle: Z pustym żołądkiem? Reszta jest w piwnicy i w ogródku. Zaraz wam coś zapakuję.
+planet.80.again.1.kettle: Znowu ty. I dobrze, bo dalej z ciebie chudzina. Już rozpalam pod kuchnią.
+planet.80.hardstart.1.kettle: Znowu nagotowałam. Zapach się rozszedł i wszystkie krzesła są zajęte.
+planet.80.hardstart.2.ring: Wrócili sami. Wypoczęli, więc tym razem będą się odgryzać.
+planet.80.visit.1.kettle: Ostrożnie, płyta jest gorąca.|Tak, to ta, na której stoisz.
+
+planet.81: Piwnica
+planet.81.card: Reszta zeszła po słoik.|W piwnicy są trzy spiżarnie.
+planet.81.start.1.ring: Reszta zeszła do piwnicy po jeden słoik. Jest tam zimno, ciemno i wszędzie lód. Mówią, że jak w domu.
+planet.81.start.2.kettle: Tylko nie otwierajcie tam słoików. Są dla gości.
+planet.81.start.3.ring: To my jesteśmy gośćmi.
+planet.81.start.4.kettle: A, to otwierajcie.
+planet.81.start.5.ring: Nasi siedzą w trzech spiżarniach, w każdej jest baza. Oddział rangi 2 wchodzi do baz. Każda wzięta baza da nam 6 rudy ze słoików.
+planet.81.midway.1.kettle: To były śliwki. Mają czterdzieści lat. Dobre jeszcze?
+planet.81.midway.2.hood: Bardzo dobre.
+planet.81.midway2.1.kettle: Ogórki! Tych ogórków nikt nigdy nie mógł znaleźć.
+planet.81.midway3.1.kettle: Ostatnia półka. Całkiem o niej zapomniałam. Co tam stoi?
+planet.81.midway3.2.hood: Znowu śliwki.
+planet.81.win.1.kettle: Trzy spiżarnie i ani jednego zamkniętego słoika. Czterdzieści lat śliwek.
+planet.81.win.2.hood: Trzydzieści dziewięć. Jeden rok to były ogórki.
+planet.81.win.3.kettle: Policzyłeś! Nikt nigdy nie liczy. A teraz wszyscy na górę. Na pewno jesteście głodni.
+planet.81.again.1.kettle: Półki są znowu pełne. Nie mogłam patrzeć, jak stoją puste.
+planet.81.hardstart.1.kettle: Znowu zapełniłam półki. Tym razem goście siedzą wprost na słoikach.
+planet.81.hardstart.2.ring: Teraz w każdej spiżarni są dwa oddziały, jeden rangi 2. A nowe słoiki są małe: po 4 rudy.
+planet.81.visit.1.kettle: Odłożyłam ci jeden słoik.|Jest na nim twoje imię.
+
+planet.82: Ogródek
+planet.82.card: Wyszli się przewietrzyć.|I obrosły ich grzyby.
+planet.82.start.1.kettle: Ci, co jeszcze mogli chodzić, wyszli do ogródka. Tylko się przewietrzyć. Tydzień temu.
+planet.82.start.2.hood: Jeden ma grzyba na głowie.
+planet.82.start.3.kettle: Piękny okaz. Nie zrywaj go, jeszcze nie dojrzał.
+planet.82.start.4.ring: To są iglice.
+planet.82.start.5.kettle: W moim ogródku to są grzyby.
+planet.82.start.6.ring: Nasi siedzą pod nimi, w trzech miejscach. Zatrzymaj oddział w takim miejscu, a ten, kto tam siedzi, wstanie i pójdzie z tobą.
+planet.82.start.7.ring: Potem zajmij ogródek. Goście, którzy jeszcze stoją, też go chcą, a jest ich więcej niż nas. Dlatego najpierw zabierz naszych.
+planet.82.midway.1.kettle: Zerwaliście go. A on jeszcze nie dojrzał.
+planet.82.midway.2.hood: Ten pod spodem dojrzał. Do wyjścia.
+planet.82.midway2.1.kettle: Ten jadł po dwie miski dziennie. Widać po nim.
+planet.82.midway2.2.ring: Ma rangę 2.
+planet.82.midway3.1.hood: A ten spał.
+planet.82.midway3.2.kettle: Bo on był po śliwkach.
+planet.82.win.1.kettle: Wyzbieraliście mi cały ogródek. Odkąd oni tu usiedli, nikt tego nie robił.
+planet.82.win.2.kettle: A wszystko, co zebraliście, jest już w garnku. Czyli zostajecie na obiad.
+planet.82.win.3.ring: Zabieramy naszych i idziemy.
+planet.82.win.4.hood: Po obiedzie.
+planet.82.again.1.kettle: Znowu zarosło. Każdy wychodzi tylko się przewietrzyć, a potem siada.
+planet.82.hardstart.1.kettle: Nie zostawiliście mi ani jednego grzyba. To posadziłam nowe, a wasi wyszli popatrzeć.
+planet.82.hardstart.2.ring: Nasi znowu siedzą pod nimi. A reszta gości tym razem nie śpi i zna rangę 2.
+planet.82.visit.1.kettle: Grzyby już dojrzały.|Jednego możesz zerwać.
+
+planet.83: Jadalnia
+planet.83.card: Pożegnalny obiad dla nas.|Dziewięć dań. Nikt nie wstaje.
+planet.83.start.1.kettle: Nareszcie wszyscy przy jednym stole. Bez pożegnalnego obiadu nikt stąd nie wyjdzie. Dziewięć dań.
+planet.83.start.2.hood: Czy ktoś kiedyś doszedł do ostatniego?
+planet.83.start.3.kettle: To gospoda przy stacji. Moi goście czekają na swoją bramę czterdzieści lat. Małych obiadów nie gotuję.
+planet.83.start.4.ring: Ziemia się tu nie liczy. Utrzymaj bazę przez 9 tur, a wszyscy nasi będą mogli wstać.
+planet.83.start.5.ring: Dania wjeżdżają przez dwoje drzwi, a każde jest większe od poprzedniego.
+planet.83.rival.1.ring: Jej kelnerzy też się najedli. Bez energii gasną o turę później.
+planet.83.midway.1.kettle: To była zupa.
+planet.83.midway.2.hood: To wszystko to była dopiero zupa?
+planet.83.win.1.kettle: Ostatnie danie. Nikt nigdy nie doszedł do ostatniego dania.
+planet.83.win.2.kettle: Czyli jesteście najedzeni. Czyli teraz wszyscy sobie pójdziecie.
+planet.83.win.3.ring: Nasi zamówili ten sam stół na przyszły rok. Wszyscy.
+planet.83.win.4.kettle: Wszyscy! To macie coś ciepłego na drogę. Z tym oddział bez energii gaśnie o turę później.
+planet.83.win.5.ring: To jest Żar. Od teraz możesz się go nauczyć.
+planet.83.win.6.hood: Ja go poniosę.
+planet.83.win.7.ring: Nie.
+planet.83.again.1.kettle: Twój stół jest wolny. Zawsze jest wolny. Nikomu innemu go nie daję.
+planet.83.hardstart.1.kettle: Nowe menu. Dwanaście dań. Ułożyłam je specjalnie dla ciebie.
+planet.83.hardstart.2.ring: Czyli 12 tur. A pierwsze danie jest już w drodze.
+planet.83.visit.1.kettle: Twoje krzesło wciąż ciepłe.|Grzeję je dla ciebie.
