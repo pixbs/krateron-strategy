@@ -10,6 +10,7 @@ The aim: six planets that one hand drew. Each is known at first sight, and none 
 | All six, whole | `look/whole.png` |
 | All six from the other side, with the large woods | `look/woods.png` |
 | One in a match | `cargo x look home-shell`, `home-saucer`, `home-keep`, `home-fortress`, `home-tether` |
+| All six grounds in any colours | `cargo x look colours-rust`, with the word of a set below |
 | All six to turn by hand | `index.html`, see [Tools](#tools) |
 
 ![All six planets, near](look/near.png)
@@ -40,6 +41,32 @@ The files are in `crates/planet/src/build`. What they share: `homes` (ground, sh
 - The tone of the ground belongs to the ground. A house that has it takes the next one: `Home::house`.
 - What grows takes the tones with the hue of its planet. The greys between them belong to stone and concrete: grey mushrooms on green moss looked like a mistake.
 - Nothing that stands on the edge of the planet has the tone of the sky on top, or it is gone there.
+
+## Other colours
+
+Ground and colours are chosen apart: `ground moss` and `colours sand` in a level. Besides the six that belong to a planet there are twelve sets. Each comes from a real thing, looked at in photos first.
+
+| Word | From | Sky | Ground |
+|---|---|---|---|
+| `deep` | crystals of azurite on pale rock | deep blue | blue white |
+| `ash` | a volcano under its own ash, seen from a satellite | silver lilac | silver |
+| `ink` | ink and wash on rice paper | blue black | paper |
+| `violet` | the inside of a geode of amethyst | violet | pale lilac |
+| `rust` | plates of rusting iron | orange | dusty white |
+| `brass` | a polished horn | gold | cream |
+| `copper` | a copper roof with verdigris | verdigris | pale copper |
+| `rose` | rose quartz | rose | pale rose |
+| `bone` | bones bleached by the sun, before the sea | light blue | ivory |
+| `mint` | broken chrysoprase | mint | milky green |
+| `ember` | embers at night | dark orange | ash white, and amber where the ground has the tone of frost |
+| `garnet` | a garnet with light behind it | dark red | pale red |
+
+- A set is eight tones in the same steps from dark to light. In `deep`, `ink`, `ember` and `garnet` the tone of the sky is darker than its step, as in that of lava: a light sky of that hue would be another thing.
+- Shadows have the hue of the thing, never a grey or a brown between two hues. That is what looked like mud: in the first round `ash` and `brass`.
+- No blue set near the blue side: the first `deep` swallowed it. It went towards violet.
+- Refused, in all levels: `moor` on any other ground, `lava`, `bone`, `ash` and `ember` on `moor`, `ember` on `moss` and `sand`. The lists `UNREAD` and `MUDDY` in `crates/planet/src/home.rs` say why.
+
+A new set: eight tones in `Colours::palette`, then the test in `home.rs` says on which ground it is not read, and `cargo x look colours-<word>` shows it.
 
 ## Weight
 

@@ -6,6 +6,7 @@
 #   Hood       Cappuccio, he. His cloak is "mantello"
 #   Machine    Macchina, "lei"        Officer    Impiegato, at a counter too
 #   Lady       Signora                Commander  Comandante
+#   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
 # The galaxies, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
@@ -74,7 +75,7 @@ key.next-line: Avanti
 key.next-planet: Prossimo
 key.again: Rigioca
 key.easier: Più facile +{ore}
-key.hard: Difficile
+key.hard: Seconda visita
 key.language: Lingua
 key.guide: Guida
 key.logbook: Diario
@@ -266,6 +267,7 @@ dear.ore: Costa {price} di minerale, tu hai {ore}.
 dear.energy: Costa {price} di energia, tu hai {energy}.
 
 turn.theirs: Ora tocca a loro.
+turn.name: Tocca ai {side}
 climbs.name: I prezzi salgono
 climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
 climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.
@@ -415,6 +417,8 @@ skill.learnt: Già imparata.
 skill.you-have: Hai {ore}.
 skill.learn-first: Prima impara {skill}.
 skill.win-planet: Vinci {planet} per averla.
+skill.has-it: {side}: ce l'hanno già.
+skill.have-it: Ce l'hanno già.
 
 gift.free: Libero
 gift.size-6: Misura 6
@@ -427,6 +431,7 @@ gift-text.sharp: I rivali più astuti nel gioco libero.
 
 end.name: {planet}|è in mano ai {side}
 end.name side=red: {planet}|è in mano tua
+end.won: I {side}|hanno vinto
 end.turns: Turni
 end.units-lost: Unità perse
 end.bases-lost: Basi perse
@@ -561,7 +566,6 @@ logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nes
 logbook.tether: Timbrano moduli, e c'è un modulo per il timbro.
 logbook.shell: Tengono la vista sgombra, e tu ci stai in mezzo.
 logbook.fortress: Costruiscono mura da cent'anni e sperano in un ospite.
-logbook.planets: Pianeti e luci
 
 who.ring: Anello
 who.hood: Cappuccio
@@ -570,6 +574,11 @@ who.officer: Impiegato
 who.ticket: Impiegato
 who.lady: Signora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Cavaliere
+who.pilot: Pilota
+who.kettle: Bollitore
+who.lamp: Lanterna
 
 said.unit: unità, grado {rank}
 said.free: libera
@@ -623,7 +632,7 @@ said.off: {what}: no
 said.go-on: Continua
 said.skip: Salta
 said.easier: Più facile, minerale +{ore}
-said.hard-coin: Difficile, moneta +1
+said.hard-coin: Seconda visita, moneta +1
 said.another-planet: Un altro pianeta
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -632,7 +641,7 @@ said.points: Punti {score}
 said.closed: accesso chiuso
 said.open: accesso aperto
 said.won: vinto
-said.won-hard: vinto a difficile
+said.won-hard: vinto alla seconda visita
 said.final: finale
 said.gives: dà {gift}
 said.coins: Monete, {now}
@@ -642,7 +651,6 @@ said.size: Misura {size}
 said.rivals: Rivali {rivals}
 said.sharp: Astuzia {sharp}
 said.number: Numero {number}
-said.logbook: {galaxy}, pianeti: {won} su {all}, luci: {lit} su {lights}
 
 page.name: Krateron
 page.text: Strategia a turni su un piccolo pianeta di ghiaccio e basalto.

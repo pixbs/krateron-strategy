@@ -73,6 +73,8 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Commander => {
             vec![("", word!("logbook.commander.1")), ("granite", word!("logbook.commander.2"))]
         }
+        // Whoever no planet lets speak yet. Who brings his planets brings his lines.
+        _ => Vec::new(),
     }
 }
 
@@ -332,9 +334,12 @@ mod tests {
         assert_eq!(told(&all, Figure::Hood).1, word!("logbook.hood.3"));
     }
 
-    /// Every line names a galaxy of the map.
+    /// Everybody who speaks on the map has a line for the first meeting, and the others wait for a galaxy of the map.
     #[test]
-    fn a_line_waits_for_a_galaxy_there_is() {
+    fn everybody_on_the_map_has_his_lines() {
+        for who in figures() {
+            assert!(lines(who).first().is_some_and(|(id, _)| id.is_empty()), "{who} needs `logbook.{who}.1`");
+        }
         for (id, _) in figures().into_iter().flat_map(lines).filter(|(id, _)| !id.is_empty()) {
             assert!(galaxies().iter().any(|galaxy| galaxy.id == id), "{id}");
         }

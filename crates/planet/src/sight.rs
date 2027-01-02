@@ -25,6 +25,8 @@ pub struct Ground {
     pub turns: bool,
     /// Whether all that it carries lies far from the night side.
     pub day: bool,
+    /// Whether all that it carries keeps its whole height: `Sight::left` is 1 there.
+    pub stands: bool,
 }
 
 pub struct Sight<'a> {
@@ -47,6 +49,14 @@ const WIDE: f32 = 14.;
 const FIGURE: f32 = 14.;
 /// And a tower that turns so high.
 const TOWER: f32 = 19.;
+
+/// How steeply ground is seen that takes all of the height it can, and ground that takes nothing of it.
+const STEEP: [f32; 2] = [0.1, 0.5];
+
+/// How much of a height is lost at the rim from far away.
+fn flat(radius: f32) -> f32 {
+    0.65 * (1. - ((98. - radius) / 50.).clamp(0., 1.))
+}
 
 /// How high things stand on each tile.
 fn heights(scene: &Scene) -> Vec<f32> {
@@ -121,6 +131,10 @@ impl<'a> Sight<'a> {
                 let (w, h) = (camera.width as f32, camera.height as f32);
                 let inside = spot.x > -reach && spot.x < w + reach && spot.y > -reach && spot.y < h + reach;
                 let over = tile.up.dot(camera.eye) > horizon(tall) * away;
+                let day = tile.up.dot(camera.sun) > dusk + 0.12 + 36. / radius;
+                // as far as its ground and the way to the viewer can turn away from those of its middle
+                let turns = (WIDE + tall) / radius + (WIDE + tall) * scale / camera.focal;
+                let steep = tile.up.dot(look) - turns > STEEP[1];
                 Ground {
                     up: tile.up,
                     mid: tile.mid,
@@ -132,7 +146,8 @@ impl<'a> Sight<'a> {
                     pixel: [round(spot.x), round(spot.y)],
                     seen: inside && over,
                     turns: tall == TOWER,
-                    day: tile.up.dot(camera.sun) > dusk + 0.12 + 36. / radius,
+                    day,
+                    stands: day && (camera.upright == 0. || flat(radius) == 0. || steep),
                 }
             })
             .collect();
@@ -151,7 +166,7 @@ impl<'a> Sight<'a> {
     /// Where a point is drawn.
     pub fn leaning(&self, p: Vec3, tile: &Ground) -> Vec3 {
         let high = p.dot(tile.up) - self.radius;
-        if high < 1e-3 {
+        if tile.stands || high < 1e-3 {
             return p;
         }
         p - tile.up * (high * (1. - self.left(p, tile.day)))
@@ -168,9 +183,9 @@ impl<'a> Sight<'a> {
         // from far away less of a height is left towards the rim, and nothing on the night side
         let mut left = 1.;
         if self.camera.upright > 0. {
-            let rim = 0.65 * (1. - ((98. - self.radius) / 50.).clamp(0., 1.));
             let steep = n.dot(self.towards(p));
-            left -= self.camera.upright / 0.75 * mix(rim, 0., smooth(0.1, 0.5, steep));
+            let [from, to] = STEEP;
+            left -= self.camera.upright / 0.75 * mix(flat(self.radius), 0., smooth(from, to, steep));
         }
         if day { left } else { self.day(n).min(left) }
     }
@@ -181,7 +196,7 @@ impl<'a> Sight<'a> {
         let seen = towards.dot(face.normal);
         // from above a slope is seen the better the lower it is
         let least = -0.03 * self.camera.focal / tile.scale;
-        if seen > least || high.abs() < 0.01 || tile.day && self.camera.upright == 0. {
+        if seen > least || high.abs() < 0.01 || tile.stands {
             return seen < least;
         }
         let left = self.left(face.mid, tile.day).max(0.01);

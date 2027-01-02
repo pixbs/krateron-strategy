@@ -5,12 +5,12 @@
 #   spires karang       unit unit           rank pangkat       ore bijih          energy energi
 #   skill keahlian     coin koin           realm, land lahan  turn giliran       tile petak
 #   move jalan         raise naikkan       goes dark padam    guard jaga         take rebut
-#   sharp tangguh      hard sulit
+#   sharp tangguh      hard, second visit kunjungan kedua
 #   a unit of a rank is "unit pangkat 2": a rank alone never acts
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -58,7 +58,7 @@ key.next-line: Lanjut
 key.next-planet: Lanjut
 key.again: Ulangi
 key.easier: Mudah +{ore}
-key.hard: Sulit
+key.hard: Kunjungan kedua
 key.language: Bahasa
 key.guide: Panduan
 key.logbook: Jurnal
@@ -253,6 +253,7 @@ dear.energy: Harganya {price} energi, kamu punya {energy}.
 
 # News of the match.
 turn.theirs: Sekarang giliran mereka.
+turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
@@ -387,6 +388,8 @@ skill.learnt: Sudah dipelajari.
 skill.you-have: Kamu punya {ore}.
 skill.learn-first: Pelajari {skill} dulu.
 skill.win-planet: Menangkan {planet} untuk mendapatkannya.
+skill.has-it: {side} sudah punya.
+skill.have-it: Mereka sudah punya.
 
 # What a planet gives besides skills.
 gift.free: Bebas
@@ -401,6 +404,7 @@ gift-text.sharp: Lawan paling tangguh di main bebas.
 # THE END of a match
 end.name: {planet}|direbut {side}
 end.name side=red: {planet}|kini milikmu
+end.won: {side}|menang
 end.turns: Giliran
 end.units-lost: Unit hilang
 end.bases-lost: Markas hilang
@@ -532,7 +536,6 @@ logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
 logbook.tether: Mereka mengecap formulir. Untuk capnya ada formulir juga.
 logbook.shell: Mereka mau pemandangan bersih. Kamu ada di tengahnya.
 logbook.fortress: Seratus tahun mereka membangun tembok, sambil menanti tamu.
-logbook.planets: Planet dan cahaya
 
 # WHO SPEAKS
 who.ring: Cincin
@@ -542,6 +545,11 @@ who.officer: Petugas
 who.ticket: Petugas
 who.lady: Nyonya
 who.commander: Komandan
+who.siren: Sirene
+who.knight: Ksatria
+who.pilot: Pilot
+who.kettle: Ceret
+who.lamp: Lentera
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
@@ -593,7 +601,7 @@ said.off: {what} mati
 said.go-on: Lanjutkan
 said.skip: Lewati
 said.easier: Lebih mudah, bijih +{ore}
-said.hard-coin: Sulit, koin +1
+said.hard-coin: Kunjungan kedua, koin +1
 said.another-planet: Planet lain
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -602,7 +610,7 @@ said.points: Skor {score}
 said.closed: terkunci
 said.open: terbuka
 said.won: menang
-said.won-hard: menang di tingkat sulit
+said.won-hard: menang di kunjungan kedua
 said.final: penutup
 said.gives: memberi {gift}
 said.coins: Koin, {now}
@@ -612,7 +620,6 @@ said.size: Ukuran {size}
 said.rivals: Lawan {rivals}
 said.sharp: Ketangguhan {sharp}
 said.number: Nomor {number}
-said.logbook: {galaxy}, {won} dari {all} planet, {lit} dari {lights} cahaya
 
 # The web page
 page.name: Krateron

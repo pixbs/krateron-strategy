@@ -21,6 +21,7 @@ use rules::{
 };
 
 use super::stage::{Room, Stage};
+use crate::match_::colour;
 use crate::place::Still;
 use crate::scenes::Scene;
 
@@ -109,7 +110,7 @@ impl Motion {
                 | Event::Made { at, .. }
                 | Event::Spread { to: at, .. } => (vec![*at], 6),
                 Event::Idle { .. } | Event::Income { .. } => (Vec::new(), 6),
-                Event::Turn { .. } | Event::Won { .. } => continue,
+                Event::Turn { .. } | Event::Won { .. } | Event::Midway { .. } => continue,
             };
             let struck = strikes(slice::from_ref(event));
             let clears = matches!(event, Event::Cleared { at, .. } if target == Some(*at));
@@ -162,6 +163,15 @@ impl Motion {
                 self.acts.push(Act { what: What::Harvest { at, base, ore }, from, to });
             }
         }
+    }
+
+    /// So many pictures later, and with so many after it in which nothing moves.
+    pub fn later(mut self, lead: u32, rest: u32) -> Self {
+        for act in &mut self.acts {
+            (act.from, act.to) = (act.from + lead, act.to + lead);
+        }
+        self.long += lead + rest;
+        self
     }
 
     /// Where ore hops over a tile at this moment, and how high.
@@ -342,7 +352,12 @@ impl Motion {
             Event::BaseMoved { from, to, side } => {
                 // The light is there after half of the time, then the base rises.
                 if i < 3 {
-                    moves.push(Move::Fly { from, to, side: side as u8 + 1, share: 1.3 * part(3) - 0.1 });
+                    moves.push(Move::Fly {
+                        from,
+                        to,
+                        side: colour(&self.before, side) + 1,
+                        share: 1.3 * part(3) - 0.1,
+                    });
                 } else {
                     finish(state, event);
                     moves.push(Move::Rise { at: to, share: f64::from(i - 2) / 4. });
@@ -377,7 +392,7 @@ impl Motion {
                 state.tiles[at].unit = None;
                 moves.push(stand(at, rank, Pose::Growing(i as u8)));
             }
-            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } | Event::Midway { .. } => {}
         }
     }
 }
@@ -396,7 +411,7 @@ fn grown(cover: Cover, share: f64) -> f64 {
 }
 
 /// What an event leaves on the tiles.
-fn finish(state: &mut State, event: &Event) {
+pub(super) fn finish(state: &mut State, event: &Event) {
     let tiles = &mut state.tiles;
     match *event {
         Event::Taken { at, .. } | Event::Dark { at, .. } => tiles[at].unit = None,
@@ -426,7 +441,11 @@ fn finish(state: &mut State, event: &Event) {
             tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });
         }
         Event::Spread { to, .. } => tiles[to].cover = Cover::Spires,
-        Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+        Event::Idle { .. }
+        | Event::Income { .. }
+        | Event::Turn { .. }
+        | Event::Won { .. }
+        | Event::Midway { .. } => {}
     }
 }
 

@@ -60,7 +60,7 @@ key.next-line: Далі
 key.next-planet: Наступна
 key.again: Ще раз
 key.easier: Легше +{ore}
-key.hard: Важко
+key.hard: Другий візит
 key.language: Мова
 key.guide: Довідка
 key.logbook: Журнал
@@ -254,6 +254,11 @@ dear.ore price=1: Коштує {price} руду, а в тебе {ore}.
 dear.energy: Коштує {price} енергії, а в тебе {energy}.
 
 turn.theirs: Їхній хід.
+turn.name side=red: Ходять червоні
+turn.name side=yellow: Ходять жовті
+turn.name side=green: Ходять зелені
+turn.name side=blue: Ходять сині
+turn.name: {side} ходять
 climbs.name: Ціни ростуть
 climbs.text: Наступний {thing} коштує {price} руди. Кожен твій додає 1.
 climbs.text thing=panels: Наступні {thing} коштують {price} руди. Кожні твої додають 1.
@@ -470,6 +475,8 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
@@ -483,6 +490,7 @@ gift-text.sharp: Найхитріші суперники у вільній гр�
 # THE END
 end.name: {planet}:|виграли {side}
 end.name side=red: {planet}:|перемога!
+end.won: {side}|виграли
 end.turns: Ходів
 end.units-lost: Втрачено загонів
 end.bases-lost: Втрачено баз
@@ -644,9 +652,8 @@ logbook.saucer: Машини працюють далі, хоч удома нік
 logbook.tether: Вони ставлять печатки на бланки. На печатку теж є бланк.
 logbook.shell: Вони бережуть чистий краєвид, а посеред нього стоїш ти.
 logbook.fortress: Вони сто років будують мури й мріють хоча б про одного гостя.
-logbook.planets: Планети й вогні
 
-# WHO SPEAKS. Обруч, Каптур, the officer and the commander are he, the machine and the lady she.
+# WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце
 who.hood: Каптур
 who.machine: Машина
@@ -654,6 +661,11 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Пані
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Лицар
+who.pilot: Пілот
+who.kettle: Чайник
+who.lamp: Ліхтар
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -706,7 +718,7 @@ said.off: {what}: вимкнено
 said.go-on: Грати далі
 said.skip: Пропустити
 said.easier: Легше, руда +{ore}
-said.hard-coin: Важко, монета +1
+said.hard-coin: Другий візит, монета +1
 said.another-planet: Інша планета
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -715,7 +727,7 @@ said.points: Рахунок {score}
 said.closed: закрито
 said.open: відкрито
 said.won: здобуто
-said.won-hard: здобуто на важкому рівні
+said.won-hard: здобуто під час другого візиту
 said.final: остання
 said.gives: дає: {gift}
 said.coins: Монети, {now}
@@ -725,7 +737,6 @@ said.size: Розмір {size}
 said.rivals: Суперники {rivals}
 said.sharp: Хитрість {sharp}
 said.number: Номер {number}
-said.logbook: {galaxy}: планет {won} з {all}, вогнів {lit} з {lights}
 
 page.name: Krateron
 page.text: Покрокова стратегія на маленькій планеті з льоду й базальту.

@@ -50,6 +50,12 @@ pub(crate) trait Place {
     fn said(&self, _shared: &Shared) -> Vec<String> {
         Vec::new()
     }
+
+    /// The planet that a hand can turn here.
+    #[cfg(test)]
+    fn stands(&mut self) -> Option<&mut crate::play::stage::Stage> {
+        None
+    }
 }
 
 /// Presses a control with a finger.

@@ -28,6 +28,7 @@ cargo x words                         one line for each language
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
 cargo x play weeks [matches]          the same for the planets of the weeks
+cargo x play fog [matches]            free planets in fog and without: when a base is found, who wins
 THREADS=8 cargo x play ...            with more threads than 3
 cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture
