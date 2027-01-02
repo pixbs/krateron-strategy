@@ -723,7 +723,10 @@ impl Ending {
                 page: None,
             });
         }
-        if let Some((word, gift)) = win.gives.and_then(|word| Some((word, gift(word)?))) {
+        let with: Vec<String> = win.with.iter().map(Skill::to_string).collect();
+        for (word, gift) in
+            with.iter().map(String::as_str).chain(win.gives).filter_map(|word| Some((word, gift(word)?)))
+        {
             new.lines.push(Line::Thing {
                 sign: flat(word),
                 name: gift.name.into(),
@@ -1285,7 +1288,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     let next = Some(Item::Next { level: 41, hard });
     let brought =
         Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, next, own: Race::Basalt };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+    Ending::won(&good, state, Win { score, coins, gives, with: Vec::new() }, hard, brought)
 }
 
 /// What Blue has is the player's, and the other way round.
@@ -1327,7 +1330,7 @@ fn idle(level: &Level) -> Match {
 /// A win where the match began.
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     let coins = if gives.is_some() { level.coins } else { 0 };
-    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
+    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives, with: Vec::new() };
     let brought = Brought { coins: [40, 46], tells: gives.is_some(), coin: true, ..Brought::default() };
     Ending::won(level, level.first.clone(), win, false, brought)
 }
@@ -1401,6 +1404,16 @@ pub(crate) const SCENES: &[Scene] = &[
             let mut ending = detunata(false, 1, Some("tower"), Vec::new());
             ending.pays(&[&favours::all()[1]]);
             ending
+        })
+    }),
+    ("win-two-skills", || {
+        Shown::scene(|| {
+            let level = find(planets(), 78).expect("a planet of the map");
+            let score = Score::new(level.par, 6, 1, 0);
+            let win =
+                Win { score, coins: level.coins, gives: level.gives.as_deref(), with: vec![Skill::Salvage] };
+            let brought = Brought { coins: [40, 46], coin: true, ..Brought::default() };
+            Ending::won(level, level.first.clone(), win, false, brought)
         })
     }),
     ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
@@ -1823,7 +1836,7 @@ mod tests {
                 coin: true,
                 next: Some(Item::Next { level: level.id, hard: false }),
             };
-            let win = Win { score, coins: 2, gives };
+            let win = Win { score, coins: 2, gives, with: Vec::new() };
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
             let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";

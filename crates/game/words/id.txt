@@ -642,6 +642,8 @@ logbook.ring.1: Aku pegang hitungannya. Kamu pegang planetnya.
 logbook.ring.2: Kaum basal bersatu lagi. Kita lihat siapa saja yang ada di luar sana.
 logbook.ring.3: Tudung sekarang ikut kita. Aku tidak ditanya.
 logbook.ring.4: Mereka semua mau sesuatu darimu. Aku punya daftarnya.
+logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
+logbook.other.2: Kami berdua tak mau tukar. Itu juga aku yang bilang duluan.
 logbook.hood.1: Jangan lihat aku. Biasa saja.
 logbook.hood.2: Kamu tak pernah menolak. Jadi, aku ikut.
 logbook.hood.3: Di versiku, sebagian besar itu jasaku.
@@ -665,7 +667,6 @@ logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
 logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
 logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.
 logbook.plug.2: Saluran Anda tetap saya buka. Anda tinggal bicara.
-logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
 logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
 logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
 logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.

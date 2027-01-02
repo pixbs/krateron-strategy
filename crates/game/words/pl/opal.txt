@@ -1,0 +1,103 @@
+# White shell, the white period
+galaxy.opal: Opal
+galaxy.opal.loss.1.lady: Ach. Znowu biało. Jak kojąco.
+
+planet.88: Zaproszenie
+planet.88.card: Dama maluje cudzy dom|i pyta, co o tym myślisz.
+planet.88.start.1.lady: Jak miło, że Państwo są. Państwa czarna kolumna zrobiła ze mnie artystkę. Teraz się maluje. To mój pierwszy dom.
+planet.88.start.2.ring: To nie jest jej dom. Gospodarze wyjechali na rok. Jej lud dostał tylko klucz.
+planet.88.start.3.lady: Wszędzie było zielono. Zaczęliśmy to już naprawiać. Co Państwo o tym myślą?
+planet.88.start.4.hood: Milczy. To normalne.
+planet.88.start.5.lady: Rozumiem. Za mało bieli. Mają Państwo rację. Państwa stronę też pomalujemy.
+planet.88.rival.1.ring: Grzyby rozrastają się na wolnej ziemi i na naszej. Na jej ziemi nic nie rośnie: ma zdolność Ogrodnik.
+planet.88.rival.2.ring: Pole pod grzybami nikogo nie żywi. Oczyść nasze albo bierz jej pola.
+planet.88.midway.1.lady: Państwa strona. Te wszystkie grzyby. Przykro było patrzeć, więc kazano tam posprzątać.
+planet.88.midway.2.ring: Wypieliła nam ziemię, więc ta znów nas żywi. Tylko ani słowa przy niej, że nas to cieszy.
+planet.88.win.1.lady: Zostawili Państwo zieleń. Całą.
+planet.88.win.2.lady: I ani słowa komentarza. Niech dzieło mówi samo. Rozumiem.
+planet.88.win.3.ring: Ona ma cię za geniusza.
+planet.88.win.4.hood: I słusznie. Ani jednego zbędnego słowa.
+planet.88.again.1.lady: Przyszli Państwo popatrzeć jeszcze raz. Nic się nie zmieniło. Skończonego dzieła się nie rusza.
+planet.88.hardstart.1.lady: Posprzątaliśmy Państwa stronę, gdy nikogo nie było. Wyglądała na taką zmęczoną.
+planet.88.hardstart.2.ring: Zatrzymała za to połowę naszej ziemi. A jej malarze grają teraz zachłannie.
+planet.88.visit.1.lady: Wciąż zielono. Mówi się|wszystkim, że to manifest.
+
+planet.89: Trochę w lewo
+planet.89.card: Twoja baza psuje jej obraz.|Dama chce ją przesunąć.
+planet.89.start.1.lady: Ten dom ma jedną wadę. Państwa bazę. Stoi w samym środku obrazu.
+planet.89.start.2.lady: Wystarczy trochę w lewo. Proszę się nie trudzić, sami ją przesuniemy.
+planet.89.start.3.ring: Bazy nikt nie przesunie. Można ją tylko wziąć. Nowa stanie wtedy tam, gdzie mamy miejsce, i będzie uboższa.
+planet.89.start.4.ring: Idą po nią dwa oddziały rangi 2, przez dwoje drzwi. Równych rangą nie wezmą. Awansuj oba nasze tam, gdzie stoją.
+planet.89.midway.1.lady: Trochę w lewo. Jeszcze. Stop. Właśnie tu.
+planet.89.midway.2.hood: Faktycznie, tak jest ładniej.
+planet.89.midway.3.ring: Kapturze.
+planet.89.win.1.lady: Teraz cały obraz należy do Państwa. Nada mu się tytuł: Baza w zieleni.
+planet.89.win.2.ring: To jest baza.
+planet.89.win.3.lady: Tytułów się nie tłumaczy.
+planet.89.again.1.lady: Państwa baza stoi, gdzie stała. Obrócono krzesła.
+planet.89.hardstart.1.lady: Przemyślano to. Jednak trochę w prawo.
+planet.89.hardstart.2.ring: Tym razem trzy oddziały rangi 2, przez troje drzwi. A my mamy dwa oddziały.
+planet.89.visit.1.lady: Baza w zieleni. O żadnym|moim dziele tyle nie mówią.
+
+planet.90: Dozorca
+planet.90.card: Jej malarzy jest tu mnóstwo.|Ktoś sadzi za jej plecami.
+planet.90.start.1.lady: Ten dom jest prawie gotowy. Biel od drzwi aż po drugi brzeg. Wolno popatrzeć.
+planet.90.start.2.ring: Gospodarze nie poznają własnego domu. Ocal choć zielony kąt. Ale jej malarzy jest tu wielu i wszyscy są syci.
+planet.90.start.3.hood: To co robimy?
+planet.90.start.4.ring: Bierzemy wolną ziemię, póki można. Ten dom nie jest tak pusty, jak jej się wydaje.
+planet.90.midway.1.lady: Ktoś obsadził mój biały kąt. W jedną noc. Równymi rządkami.
+planet.90.midway.2.ring: W domu została maszyna. Ogrodnicy Damy powstrzymują to, co rośnie dziko, a nie to, co ktoś posadzi.
+planet.90.midway.3.ring: Sadzi co trzecią turę. Wtedy świdry Damy stają: nie ma rudy, nie ma nowych oddziałów. Wtedy uderzaj.
+planet.90.midway2.1.lady: Znowu! A przecież napisano do tej maszyny list. Pięknym pismem.
+planet.90.midway2.2.ring: Ona nie umie czytać.
+planet.90.midway3.1.lady: Teraz ta maszyna obsadziła taras.
+planet.90.midway3.2.hood: Lubię ją. Tylko ona tu pracuje.
+planet.90.win.1.lady: Zieleń od drzwi aż po drugi brzeg.
+planet.90.win.2.lady: Ta maszyna pracuje po nocach, nikogo nie pyta i nigdy się nie podpisuje. Można by się od niej uczyć.
+planet.90.win.3.hood: Polubiła ją.
+planet.90.win.4.lady: Tego nie powiedziano.
+planet.90.again.1.lady: Maszyna znowu sadzi. Listów już się do niej nie pisze.
+planet.90.hardstart.1.lady: Znaleziono wyłącznik tej maszyny. Niczego już nie posadzi.
+planet.90.hardstart.2.ring: Dama się myli. Ale maszyna sadzi teraz rzadziej, co czwartą turę, i o połowę mniej.
+planet.90.visit.1.lady: Maszyna zostawiła mi grzyb.|Zachowano go.
+
+planet.91: Świeżo malowane
+planet.91.card: Maluje na biało drugą stronę.|Farba schnie 3 tury.
+planet.91.start.1.lady: Są Państwo w samą porę. Dziś maluje się drugą stronę planety. Całą, jednym pociągnięciem.
+planet.91.start.2.hood: Całą?
+planet.91.start.3.lady: Nie maluje się połowy planety. Proszę niczego nie dotykać. Farba będzie mokra.
+planet.91.start.4.ring: Gospodarze tego domu wyjechali i nie mogą powiedzieć „nie”. Dlatego będziemy dotykać.
+planet.91.midway.1.lady: Gotowe. Biel aż po drugi brzeg. Schnie trzy tury. Potem już zostanie.
+planet.91.midway.2.ring: Druga strona jest jej, a tyle ziemi wystarczy, żeby za 3 tury wygrać. Nie stoi tam jeszcze żaden jej oddział. Odbierz tę ziemię.
+planet.91.win.1.lady: Ślady stóp. Przez całą drugą stronę. Po mokrym.
+planet.91.win.2.hood: To nie moje.
+planet.91.win.3.lady: Prowadzą prosto pod Państwa nogi.
+planet.91.win.4.hood: Bo szedłem tyłem.
+planet.91.again.1.lady: Już wyschło. Można po tym chodzić. Mile widziane to nie jest.
+planet.91.hardstart.1.lady: Druga warstwa. Tym razem nikt po niej nie przejdzie. Postawiono straże.
+planet.91.hardstart.2.ring: Gdy druga strona zbieleje, staną na niej cztery oddziały Damy. A farba schnie teraz tylko 2 tury.
+planet.91.visit.1.lady: Ślady stóp zostają.|Oprawiono je w ramę.
+
+# Not "Biały dom": that is the one in Washington
+planet.92: Dom w bieli
+planet.92.card: Wszystko białe. Jutro podpis.|Pali się jedno światło.
+planet.92.start.1.lady: Ostatni dom. Biały od bieguna do bieguna. Jutro się go podpisze.
+planet.92.start.2.ring: Jedno światło wciąż się tu pali. Ktoś je zostawił, na wypadek gdyby gospodarze wrócili do domu.
+planet.92.start.3.lady: Pomalowano dookoła. Nie chciało zgasnąć.
+planet.92.start.4.ring: Jeszcze kilka pól i 3 tury, a Dama wygra. Odbieraj to, co zajmie. Rok kończy się w 6. turze.
+planet.92.midway.1.ring: To światło. Wrócili do domu.
+planet.92.midway.2.lady: Są Państwo za wcześnie. To jeszcze nieskończone. Proszę zaczekać na zewnątrz.
+planet.92.midway.3.ring: Nie widzą jej. Widzą białe pole. No to sadzą.
+planet.92.win.1.lady: Zieleń. Przez całą moją biel. Wszędzie.
+planet.92.win.2.lady: Zielone na białym. Tego jeszcze nie było.
+# Not "mój okres": that is something else
+planet.92.win.3.lady: W mojej twórczości zaczął się okres zielony. Dzisiaj. Tak to zaplanowano.
+planet.92.win.4.ring: Oczywiście.
+planet.92.win.5.lady: Moi ogrodnicy nie wpuścili na moją ziemię ani jednej rośliny. Nie są już potrzebni. Proszę ich sobie wziąć.
+planet.92.win.6.ring: To zdolność Ogrodnik: na twojej ziemi nic nie wyrośnie samo, ani grzyb, ani iglica. Od teraz możesz ją odblokować.
+planet.92.win.7.hood: A gdzie ja mam stanąć w okresie zielonym?
+planet.92.win.8.lady: Za grzybem.
+planet.92.again.1.lady: Przyszli Państwo na okres zielony. Jest wszędzie. Nie sposób go przeoczyć.
+planet.92.hardstart.1.lady: Drugi okres biały. Gospodarze znowu wyjechali. Poproszono ich o to.
+planet.92.hardstart.2.ring: Tym razem wrócą później, w 8. turze. A jej do wygranej potrzeba mniej pól.
+planet.92.visit.1.lady: Zielone na białym. Wszyscy|pytają, skąd ten pomysł.

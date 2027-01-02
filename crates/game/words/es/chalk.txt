@@ -1,0 +1,84 @@
+# White shell in our houses. Level is `Nivel`, he, a `topógrafo`. Even is `par`, odd `impar`. Too many is `sobra`.
+# `A nivel` is what a builder says of a thing that is level: the play on his name on planet 86 holds.
+galaxy.chalk: Tiza
+galaxy.chalk.loss.1.level: Gracias por sus casillas. Vuelvo a contar ahora mismo.
+
+planet.84: El aviso
+planet.84.card: Sobra una casilla. Nivel quita|las nuestras para encontrarla.
+planet.84.start.1.ring: Una carta de quienes viven en nuestras casas en Tiza. «A su planeta le sobra una casilla de ancho. Ya hemos empezado a arreglarlo».
+planet.84.start.2.level: Buenos días. Soy Nivel, topógrafo. Su planeta tiene 53 casillas, y 53 no se puede repartir por igual entre dos.
+planet.84.start.3.ring: Tiene razón. 53 entre dos no da exacto, y medias casillas no hay.
+planet.84.start.4.hood: Y encima lo ayudas.
+planet.84.start.5.level: Por lo tanto, sobra una casilla, y nadie sabe cuál. Las quito una por una y vuelvo a contar.
+planet.84.claim.1.ring: La gente de Nivel recorre 6 casillas por su territorio, y la nuestra, 4. En esta franja va de una punta a la otra en una jugada.
+planet.84.rival.1.level: Este año nos tocaron sus casas. Seis lados, todos iguales. Los he medido. Buenas casas.
+planet.84.rival.2.ring: Muchas gracias.
+planet.84.rival.3.hood: Anillo.
+planet.84.midway.1.level: Me llevo esta. Un momento. 53. No era esta.
+planet.84.midway.2.ring: Usted nos la quitó y se la quedó. El planeta tiene tantas casillas como antes.
+planet.84.midway.3.level: Es cierto. Tendré que llevármelas más lejos.
+planet.84.win.1.level: Ahora tienen ustedes la mayor parte. Y en total siguen siendo 53.
+planet.84.win.2.hood: O sea que la que sobra ahora es nuestra.
+planet.84.win.3.level: Es posible. Buscaré en los próximos planetas. A todos les sobra una casilla de ancho.
+planet.84.again.1.level: Buenos días. Han vuelto. No por eso hay una casilla más. Lo he comprobado.
+planet.84.hardstart.1.level: Volví a contar por la noche. Siguen siendo 53. Así que empiezo de nuevo, con más gente y antes.
+planet.84.hardstart.2.ring: Ahora son más, y son codiciosos. Nivel nos quita una casilla en el turno 2 y otra en el turno 5.
+planet.84.visit.1.level: 53 casillas. Volví a contar.|Siguen siendo 53.
+
+planet.85: El colador
+planet.85.card: Quitó las casillas dudosas.|El terreno pende de un hilo.
+planet.85.start.1.level: Yo ya estuve aquí. Quité todas las casillas de las que no estaba seguro.
+planet.85.start.2.hood: Pero si está todo lleno de agujeros.
+planet.85.start.3.level: No estaba seguro de muchas. Ahora son 45. Sigue siendo impar.
+planet.85.start.4.ring: Esto es lo que nos deja: hilos entre agujeros. Partes enteras penden de una casilla, las de él y las nuestras. Protege esas casillas.
+planet.85.midway.1.level: Quizá sea esta.
+planet.85.midway.2.ring: Una casilla, y nuestro territorio se partió en dos. Ahora cada parte tiene su propia base y su propia reserva.
+planet.85.midway.3.ring: El territorio de Nivel también pende de casillas sueltas. Toma una, y lo que hay detrás queda aislado.
+planet.85.win.1.level: Han cortado mi territorio con una casilla. Una sola casilla.
+planet.85.win.2.level: Siempre he dicho que una casilla cuenta. Nadie escucha.
+planet.85.win.3.hood: Está orgulloso de ti.
+planet.85.again.1.level: Buenos días. No he devuelto nada a su sitio. Sigo sin estar seguro.
+planet.85.hardstart.1.level: Anoche volví a pasar por aquí. Otras dos casillas no me parecieron correctas.
+planet.85.hardstart.2.ring: Por eso nuestro territorio está partido en dos desde el principio. Y la gente de Nivel se ha vuelto codiciosa.
+planet.85.visit.1.level: 45 casillas y 10 agujeros.|Ahora también los cuento.
+
+planet.86: Mitad y mitad
+planet.86.card: Una línea divide el planeta.|Una casilla cae en la línea.
+planet.86.start.1.level: He trazado una línea. 18 casillas para ustedes, 18 para mí y una sobre la línea. Esa sobra.
+planet.86.start.2.hood: Si sobra, me la quedo yo.
+planet.86.start.3.level: La quito yo mismo. Y otra más, por si acaso.
+planet.86.start.4.ring: Una, y otra por si acaso. Son dos. Impar menos dos es impar.
+planet.86.start.5.level: Es una manera de verlo.
+planet.86.claim.1.ring: Aquí no hay casillas libres. Gana quien tenga más de la mitad y la mantenga. Basta con tener una casilla más que él.
+planet.86.midway.1.level: Ustedes tienen más que yo. Eso no está a nivel. Recupero una.
+planet.86.midway.2.ring: Ha igualado. Sácale dos casillas de ventaja. Así puede llevarse una.
+planet.86.win.1.level: Ustedes tienen más. Yo tengo menos. Aquí nada está a nivel.
+planet.86.win.2.ring: Nunca lo estuvo. En el último planeta contaremos juntos, usted y yo.
+planet.86.win.3.level: ¿Usted haría eso?
+planet.86.win.4.hood: Yo también sé contar. Pero a mí nadie me pregunta.
+planet.86.again.1.level: Buenos días. La línea sigue donde estaba. La tracé otra vez, para estar seguro.
+planet.86.hardstart.1.level: He trazado la línea de nuevo. Más recta. Ahora pasa un poco más cerca de la base de ustedes.
+planet.86.hardstart.2.ring: Nivel empieza con cinco casillas más que nosotros. Y va a igualar dos veces.
+planet.86.visit.1.level: 18 y 18, y una más.|Esa sigue ahí.
+
+planet.87: La última casilla
+planet.87.card: El más pequeño. Todo camino|pasa por la casilla de Nivel.
+planet.87.start.1.level: El último. 21 casillas. He quitado todas las que podía, y es impar.
+planet.87.start.2.ring: Esta vez contamos juntos.
+planet.87.start.3.hood: Anillo. Otra vez con lo mismo.
+planet.87.start.4.ring: Aquí todos los caminos pasan por una casilla, y encima está la base de Nivel. Solo un rango 2 entra en una base.
+planet.87.midway.1.level: Están sobre mi casilla. Nunca la había visto desde fuera.
+planet.87.midway.2.ring: ¿La contó usted?
+planet.87.midway.3.level: La casilla en la que uno está no se cuenta. Uno está encima.
+planet.87.win.1.ring: Cuente otra vez. Con la casilla en la que estaba.
+planet.87.win.2.level: Un momento. 19, 20, 21. 22.
+planet.87.win.3.level: 22. Es par. Siempre fue par. En todos los planetas.
+planet.87.win.4.hood: ¿Y todas las casillas que te llevaste?
+planet.87.win.5.level: Las devolveré. Una por una. Contaré en voz alta.
+planet.87.win.6.level: Mi gente recorre un terreno entero para medirlo: 6 casillas por jugada, no 4. Tomen el Paso largo. Llegarán lejos.
+planet.87.win.7.ring: Una cuenta exacta. Me gustó trabajar con él.
+planet.87.win.8.hood: Ya lo sé. Yo estaba ahí.
+planet.87.again.1.level: Buenos días. No se muevan, por favor. Estoy contando. 22. Gracias.
+planet.87.hardstart.1.level: Conté mi propia casilla. Luego pensé: ¿y el trípode de mi instrumento? 23.
+planet.87.hardstart.2.ring: Otra vez impar. Así que Nivel vuelve a las andadas, y dos de sus unidades ya son de rango 2.
+planet.87.visit.1.level: 22. Las cuento cada mañana.|Es un buen número.
