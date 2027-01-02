@@ -67,13 +67,14 @@ jobs:
       # The marks around each command are read by scripts/try.mjs.
       - name: Run
         timeout-minutes: 25 # leaves time to hand over what is there
+        shell: bash # with pipefail, or the code of a command is lost
         env:
           RUN: ${{ inputs.run }}
         run: |
           refuse() { echo "::error::refused: $1"; echo "Refused: $1" >> "$GITHUB_STEP_SUMMARY"; exit 2; }
           touch target/start
           IFS=';' read -r -d '' -a asked <<< "$RUN" || true
-          split() { mapfile -t words < <(xargs -n 1 printf '%s\n' <<< "$1"); }
+          split() { local list; list="$(xargs -n 1 printf '%s\n' <<< "$1")" && mapfile -t words <<< "$list"; }
           some=
           for one in "${asked[@]}"; do
             split "$one" || refuse "$one"

@@ -59,9 +59,9 @@ do {
 
 // The summary cannot be asked for, but the log has the same text between the same marks.
 const job = await gh('api', `${at}/jobs`, '--jq', '.jobs[0].id');
-const log = (await gh('api', `repos/{owner}/{repo}/actions/jobs/${job}/logs`))
+const log = (await gh('api', '--allow-escape-sequences', `repos/{owner}/{repo}/actions/jobs/${job}/logs`))
   .split(/\r?\n/)
-  .map((line) => line.replace(/^\uFEFF?\d{4}-\d\d-\d\dT[\d:.]+Z ?/, ''));
+  .map((line) => line.replace(/^\uFEFF?\d{4}-\d\d-\d\dT[\d:.]+Z ?/, '').replace(/\x1b\[[\d;]*[A-Za-z]/g, ''));
 const first = log.findIndex((line) => line.startsWith('=== '));
 const last = log.findLastIndex((line) => line.startsWith('=== code '));
 const said = first < 0 ? log.filter((line) => line.startsWith('##[error]')) : log.slice(first, last < first ? undefined : last + 1);
