@@ -123,7 +123,7 @@ impl Save {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Level, Skill, read_levels};
+    use rules::{Galaxy, Level, Skill, read_levels};
 
     use super::*;
     use crate::match_::Terms;
@@ -227,7 +227,8 @@ mod tests {
         }
         let rich = all("best", 21, 90) + &all("hard", 5, 90);
         assert_eq!(far(&read(&(rich + "bought keep-units 6\n")), "coins30"), 30, "what was spent counts too");
-        for galaxy in galaxies() {
+        let has_one = |galaxy: &&Galaxy| LIST.contains(&format!("\n{} ", galaxy.id));
+        for galaxy in galaxies().iter().filter(has_one) {
             let last = galaxy.last();
             let others: String = planets()
                 .iter()

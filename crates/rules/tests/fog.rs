@@ -114,7 +114,6 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     let mut later = state.clone();
     later.tiles[drill].cover = Cover::Empty;
     later.stores.get_mut(&0).unwrap().ore = 99;
-    later.learnt[Side::Blue as usize] = vec![Skill::Panels];
     assert_eq!(*known(&later, Side::Red), *knows);
     assert_eq!(known(&state, Side::Blue).tiles[drill], state.tiles[drill]);
 }
@@ -164,6 +163,16 @@ fn a_level_gives_land_in_the_fog_and_takes_the_fog_away() {
     assert_eq!(seen(&state, Side::Red)[given], Seen::Now);
     assert_eq!(known(&state, Side::Red).tiles[given], state.tiles[given]);
     assert_eq!(send(&state, &round).fog, None);
+}
+
+#[test]
+fn what_a_side_has_learnt_is_known_once_it_was_met() {
+    let far = steps(&[red()]);
+    let edge = (0..162).find(|at| far[*at] == 3).unwrap();
+    for (met, learnt) in [(String::new(), vec![]), (format!("blue {edge}"), vec![Skill::Panels])] {
+        let state = level(&format!("learnt blue panels\n{met}"));
+        assert_eq!(known(&state, Side::Red).learnt[Side::Blue as usize], learnt, "{met}");
+    }
 }
 
 #[test]
