@@ -29,7 +29,7 @@ lost.units: {units} units
 | `side=blue` | this word: the end of its name, `side.blue` |
 | `bought=1` | the player's buildings were bought, of any race. Only in the solar system Flint: `docs/systems/flint.md` |
 
-- Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
+- Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean, Chinese. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
 - Two cases in one line: both have to hold. The line with the most cases wins, of two alike the upper one.
 - **A side, a rank or a building needs another ending in your language? Give it a line of its own**, English needs one line where Ukrainian may need four:
 
@@ -116,13 +116,13 @@ How one finds out that a language sounds right. For a whole language, or after m
 
 1. He gets all talks in the order of the game, each with the name of who speaks, and the pictures of six scenes: `talk`, `lost`, `skills`, `map`, `loss`, `guide`.
 2. He answers in English:
-   - each of the six figures: what is it, how does it talk, how does it stand to "you"? One line each
-   - each of the 21 planets: why do I fight here, and what is the joke? One sentence
+   - each figure: what is it, how does it talk, how does it stand to "you"? One line each
+   - each planet: why do I fight here, and what is the joke? One sentence
    - every line read twice to understand, or that nobody would say: its name
    - every name and word for a thing: what do you see?
    - who is formal with whom
 3. The writer holds the answers against `docs/story.md` and the `#` of the English lines. Each difference is a fault of the language, or of those texts.
-4. Good when all six figures are told right, the joke of 19 planets is retold right and the others are named as lost, every name is seen right, and no marked line is left without a change or a reason.
+4. Good when all figures are told right, the joke of nine planets in ten is retold right and the others are named as lost, every name is seen right, and no marked line is left without a change or a reason.
 5. One round of mending, then a fresh reader: the first one knows too much.
 6. A reader of the same make as the writer shares his blind spots. The pull request says which languages somebody has read who grew up with them.
 

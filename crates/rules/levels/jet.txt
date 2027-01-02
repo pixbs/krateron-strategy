@@ -94,6 +94,7 @@ red rank1 104
 when land 40 or round 12 give blue 10 6 9
 when land 40 or round 12 give blue 22 19 20
 when land 40 or round 12 give blue 55 52 56
+when land 40 or round 12 tower 9
 when land 40 or round 12 blue rank1 10 55
 when land 40 or round 12 blue rank2 22
 when land 40 or round 12 ore blue 5

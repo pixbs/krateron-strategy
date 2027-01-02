@@ -281,7 +281,7 @@ wins.name turns=few: {side} wygrają za {turns} tury
 wins.name: {side} wygrają za {turns} tur
 wins.text: Zajmij więcej ziemi, niż zdołają odbić.
 can-win.name: Możesz wygrać
-can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja. Więcej tur nie obniży wyniku.
+can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja. Od teraz kolejne tury nie obniżą wyniku.
 hold.name: Ziemi wystarczy
 hold.text turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
 hold.text turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
