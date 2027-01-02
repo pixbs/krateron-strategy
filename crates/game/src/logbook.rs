@@ -367,7 +367,7 @@ impl Place for Logbook {
         match page {
             Page::Planets => said.extend(won(&shared.save).iter().map(|(galaxy, systems)| {
                 let [won, all] = count(systems);
-                words::commas(&[galaxy, &word!("progress.line", won = won, all = all)])
+                words::commas(&[*galaxy, &word!("progress.line", won = won, all = all)])
             })),
             _ => said.push(words.into()),
         }
