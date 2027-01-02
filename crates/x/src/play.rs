@@ -55,7 +55,7 @@ const GALAXIES: u32 = 13;
 const TRIED: u32 = 60;
 const LOOKS: [u32; 2] = [4, 24];
 /// A map that the good bot wins sooner is no match.
-const SOON: u32 = 10;
+const SOON: u32 = 12;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
 /// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
@@ -639,12 +639,12 @@ fn has_clock(level: &Level, games: u32) -> bool {
     matches!(level.first.goal, Goal::Land { percent: 100, .. }) || shared(games, None, idle).iter().all(|lost| *lost)
 }
 
-/// How much is asked for where ore, energy or time wins, from little to much.
+/// How much is asked for where ore, energy or time wins: what is tried first fits most maps.
 fn amounts(aim: Aim, size: u32) -> Vec<u32> {
     match aim {
         Aim::Land | Aim::Base => vec![0],
         Aim::Ore => (0..5).map(|more| 8 + 4 * (size - 4) + 3 * more).collect(),
-        Aim::Energy => (0..4).map(|more| 30 + 8 * (size - 4) + 6 * more).collect(),
+        Aim::Energy => [0, 6, 12, 18, -8].map(|more| (30 + 8 * (size as i32 - 4) + more) as u32).into(),
         Aim::Hold => vec![12 + 2 * (size - 4), 10 + 2 * (size - 4)],
     }
 }
