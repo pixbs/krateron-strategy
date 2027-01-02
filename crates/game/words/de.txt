@@ -407,7 +407,7 @@ end.coins: {coins} Münzen
 end.coins coins=1: Münze
 end.of-all: {now} von {all}
 end.opens: {galaxy} ist offen.
-end.open-more: {galaxies} Galaxien sind offen
+end.open-more: {galaxies} Sonnensysteme offen
 end.open-names: {names}.
 end.more-turns: Wer in {turns} Zügen gewinnt, bekommt mehr Punkte.
 end.more-bases: Wer keine Basis verliert, bekommt mehr Punkte.
@@ -430,7 +430,7 @@ map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Plane
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt
 map.win-first: Gewinne erst: {planets}.
-map.win-some: Gewinne {needs} dieser Galaxien: {names}.|Bisher: {won}.
+map.win-some: Gewinne {needs} von diesen: {names}.|Bisher: {won}.
 map.of-all: {now} von {all}
 map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}

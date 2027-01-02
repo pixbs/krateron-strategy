@@ -278,13 +278,15 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+What the player calls a galaxy is a `cloud` in the files and in the code, and what is a `galaxy` there he calls a solar system.
 
-A new galaxy brings files of its own and one line, so many can be made side by side:
+`crates/rules/levels/map.txt` holds both, `crates/rules/levels/<galaxy>.txt` the levels of one solar system, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+
+A new solar system brings files of its own and one line, so many can be made side by side:
 
 | What | Where |
 |---|---|
-| its line | `crates/rules/levels/map.txt`, a blank line before and behind it |
+| its line | `crates/rules/levels/map.txt`, below its cloud |
 | its planets | `crates/rules/levels/marble.txt` |
 | its words in all languages | `crates/game/words/<language>/marble.txt` |
 | its characters | `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}/marble.txt`, made by `art/source/letters/characters.py` |
@@ -294,7 +296,8 @@ All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
-| `galaxy flint after obsidian` | in `map.txt`: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them |
+| `cloud lost after 4 of home` | in `map.txt`: a galaxy of the player, and how many solar systems of an earlier one open it. Its own stand below it, six at most |
+| `galaxy flint after obsidian` | below it: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them. No `after`: it opens with its cloud |
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |

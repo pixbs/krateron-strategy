@@ -382,7 +382,7 @@ end.coins: コイン{coins}枚
 end.coins coins=1: コイン
 end.of-all: {now}/{all}
 end.opens: {galaxy}が開いた。
-end.open-more: 銀河が{galaxies}つ開いた
+end.open-more: 星系が{galaxies}つ開いた
 end.open-names: {names}。
 end.more-turns: {turns}ターン以内ならスコアが上がる。
 end.more-bases: 基地を失わなければスコアが上がる。

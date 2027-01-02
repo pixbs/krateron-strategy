@@ -378,7 +378,7 @@ end.score: 分數
 end.coins: {coins}枚金幣
 end.of-all: {now}/{all}
 end.opens: {galaxy}開放了。
-end.open-more: {galaxies}個星系開放了
+end.open-more: {galaxies}個恆星系開放了
 end.open-names: {names}。
 end.more-turns: {turns}回合內贏，分數更高。
 end.more-bases: 不失去基地，分數更高。
