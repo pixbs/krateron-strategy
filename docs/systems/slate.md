@@ -46,11 +46,6 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 
 ## The words
 
-### After a loss, on all four
-| When | Who | Words |
-|---|---|---|
-| loss | Siren, glad | Thank you for leaving. You are safe now. |
-
 ### 58. The warning
 | When | Who | Words |
 |---|---|---|
@@ -136,3 +131,8 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | hardstart | Siren, calm | I have to stay in practice. So I gave a small warning. Only a small one. |
 | hardstart | Ring, low | The helpers believed it. And nobody comes home early this time: they know her now. |
 | visit | Siren | Attention. Nothing to report. / I report it every hour. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Siren, glad | Thank you for leaving. You are safe now. |

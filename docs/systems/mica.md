@@ -46,11 +46,6 @@ Red has Rank 2 at the start on all four. 62 needs no more than Rank 2, Panels an
 
 The Machine reports to itself: no "I", no "you". On 63 and 64 each `midway` belongs to the event named before it.
 
-### After a loss, on all four
-| When | Who | Words |
-|---|---|---|
-| loss | Machine, calm | Light found, colour red: off. Order carried out. Good night. |
-
 ### 62. The window
 | When | Who | Words |
 |---|---|---|
@@ -142,3 +137,8 @@ The Machine reports to itself: no "I", no "you". On 63 and 64 each `midway` belo
 | hardstart | Machine, calm | Yearly test of lights. All lights off. Crews were not told. Reason: it is a test. |
 | hardstart | Ring, low | So it is dark again, and they switch off whatever shines. 20 energy a turn this time. |
 | visit | Machine | Lights: on. Door: open. / Switch: under lid. Not in use. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Machine, calm | Light found, colour red: off. Order carried out. Good night. |

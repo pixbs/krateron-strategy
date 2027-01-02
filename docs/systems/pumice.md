@@ -43,11 +43,6 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 
 "First steps" is the name of planet 31, in each language as that planet has it.
 
-### After a loss, on all three
-| When | Who | Words |
-|---|---|---|
-| loss | Pilot, calm | This is your pilot. A small delay. Thank you for your patience. |
-
 ### 71. On course
 | When | Who | Words |
 |---|---|---|
@@ -117,3 +112,8 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | hardstart | Pilot, calm | A second parcel, for the people here. This time it really is theirs. They do not believe me. |
 | hardstart | Ring, low | They know his voice now. They come round the planet at once. |
 | visit | Pilot | On course. I pass here often. / It lies on all my routes. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Pilot, calm | This is your pilot. A small delay. Thank you for your patience. |

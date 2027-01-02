@@ -44,11 +44,6 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 
 ## The words
 
-### After a loss, on all four
-| When | Who | Words |
-|---|---|---|
-| loss | Lamp, calm | Are you leaving? Please close the door. Quietly. |
-
 ### 53. The dark pier
 | When | Who | Words |
 |---|---|---|
@@ -135,3 +130,8 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | hardstart | Lamp, calm | Forgive the dark. I found volume two. |
 | hardstart | Ring, low | He reads again. And the crew has put a tower by his door, against visitors. |
 | visit | Lamp | A ship came by. It knocked. / I was at a good part. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Lamp, calm | Are you leaving? Please close the door. Quietly. |

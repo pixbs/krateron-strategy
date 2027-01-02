@@ -44,11 +44,6 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 
 ## The words
 
-### After a loss, on all four
-| When | Who | Words |
-|---|---|---|
-| loss | Knight, glad | It holds. Then it may be this one. Do try again. |
-
 ### 75. The oath
 | When | Who | Words |
 |---|---|---|
@@ -135,3 +130,8 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 | hardstart | Knight, glad | I guard it entirely now, as agreed. I may have overdone it. Would you test it? |
 | hardstart | Ring, thinking | Two towers on fourteen tiles. He has never guarded anything so much. |
 | visit | Knight | One planet, entirely. It is / small. I walk round it daily. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Knight, glad | It holds. Then it may be this one. Do try again. |

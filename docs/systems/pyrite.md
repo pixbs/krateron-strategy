@@ -53,11 +53,6 @@ The first row is the same on all three, as the map is.
 
 ## The words
 
-### After a loss, on all three
-| When | Who | Words |
-|---|---|---|
-| loss | Hood, low | They want their ore back for this fight as well. |
-
 ### 66. A fair price
 | When | Who | Words |
 |---|---|---|
@@ -126,3 +121,8 @@ The first row is the same on all three, as the map is.
 | hardstart | Hood, worried | They have moved the presses. They say the light is better there. It is fog. |
 | hardstart | Ring, thinking | The land is as you know it. Where they sit now, nobody knows. |
 | visit | Hood | Visitors, every day. The / chair is taken. I stand. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Hood, low | They want their ore back for this fight as well. |
