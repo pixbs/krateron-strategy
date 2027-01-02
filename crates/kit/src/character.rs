@@ -138,7 +138,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 12] = [
+static FIGURES: [Figure; 13] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -300,6 +300,14 @@ static FIGURES: [Figure; 12] = [
         high: 22.0,
         bend: 12.0,
         seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: lamp_wave,
+        moves: lamp_moves,
+    },
+    Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
         rest: 4,
         half: 38,
@@ -310,8 +318,6 @@ static FIGURES: [Figure; 12] = [
         lifted: 0,
         mouth: false,
         ink: Tone::Snow,
-        wave: lamp_wave,
-        moves: lamp_moves,
         wave: cage_wave,
         moves: cage_moves,
     },
@@ -548,6 +554,15 @@ fn lamp_wave(q: f64, t: f64) -> f64 {
 
 /// The lantern turns on its neck, and the lens turns in it: three steps of the lens × five turns.
 fn lamp_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let every = if now.speech.loud.is_some() { 2 } else { 7 };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    play.turn % 3 * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
+}
+
 /// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
 fn cage_wave(q: f64, t: f64) -> f64 {
     let chime = (q / 4.0).floor();
@@ -564,9 +579,6 @@ fn cage_moves(play: &mut Play, now: &Now) -> usize {
         // Glad and low go as with the pilot.
         return pilot_moves(play, now);
     }
-    let every = if now.speech.loud.is_some() { 2 } else { 7 };
-    play.turn += usize::from(play.count.is_multiple_of(every));
-    play.turn % 3 * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
     let speaks = now.speech.loud.is_some();
     let sways = whole((now.seconds * 0.4).sin() * 0.8) + 1;
     let to = if speaks { pick(now.seconds / 1.4, 3) } else { sways as usize };

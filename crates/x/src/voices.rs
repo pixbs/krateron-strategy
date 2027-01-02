@@ -309,6 +309,9 @@ fn lamp(note: u8) -> Vec<f64> {
         tone(&mut tape, 0.0, LONG, |_| pitch * ratio, |t| share * swell(t));
     }
     hiss(&mut tape, 0.0, LONG, 1.0, |t| 0.08 * swell(t));
+    tape
+}
+
 /// Thin wire, touched in a whisper: a breath, a tone that beats, one above it that does not fit, and an echo. 412 to
 /// 1980 Hz in the one scale.
 fn cage(note: u8) -> Vec<f64> {
