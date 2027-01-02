@@ -1,0 +1,91 @@
+# The machines again. The order is always «wyłączyć światła». The machine speaks in commands and reports.
+galaxy.mica: Mika
+galaxy.mica.loss.1.machine: Znaleziono światło. Kolor: czerwony. Wyłączyć światła: wykonano. Dobranoc.
+
+planet.62: Okno
+planet.62.card: Jedno światło wciąż się pali,|bo ktoś może wrócić. Do czasu.
+planet.62.start.1.machine: Jedno światło włączone. Powód: ktoś może wrócić do domu.
+planet.62.start.2.machine: Znaleziono rozkaz: wyłączyć światła. Rozkaz w toku. Czas dla tego światła: 5 tur.
+planet.62.start.3.hood: No to odwołaj ten rozkaz.
+planet.62.start.4.machine: Odwołanie rozkazu: użyć wyłącznika. Wyłącznik nie zginął. Miejsce wyłącznika: nieznane.
+planet.62.start.5.machine: Znaleziono nowe światło. Kolor: czerwony. Rozkaz: wyłączyć światła. Ekipa w drodze.
+planet.62.start.6.ring: To światło ma się palić, ale żywi dwie wysokie wieże: przez 5 tur nikt nie podejdzie pod wzgórze. A ekipa chce wyłączyć i nas.
+planet.62.midway.1.machine: Wyłączyć światła: wykonano. Dobrze.
+planet.62.midway.2.machine: Meldunek z wież: brak światła. Powód: światła wyłączone. Rozkaz brzmiał: wyłączyć światła. Dobrze.
+planet.62.midway.3.ring: Nie mają już paneli i żadna wieża nas nie zatrzyma. Teraz zajmij wzgórze.
+planet.62.win.1.machine: Światło wyłączone. Ktoś może wrócić do domu i nic nie zobaczyć.
+planet.62.win.2.ring: Na następnych planetach światła jeszcze się palą. Też nie na długo. Pomożemy jej szukać wyłącznika.
+planet.62.win.3.machine: Pod ciemnymi panelami znaleziono: pełne słońce. Panele dają z nim 3 energii. Zabrać. Powód: potrzebne światło.
+planet.62.win.4.hood: Dała nam coś. Chyba nas lubi.
+planet.62.win.5.machine: Znaleziono nieznany obiekt. Kształt: płaszcz. To nie wyłącznik.
+planet.62.again.1.machine: Światło było włączone. Światło jest wyłączone. Goście ci sami.
+planet.62.hardstart.1.machine: Światło naprawione. Światło włączone.
+planet.62.hardstart.2.machine: Rozkaz w toku: wyłączyć światła. Pozostało: 8 tur.
+planet.62.hardstart.3.ring: Światło naprawiła, a rozkaz zostawiła. Tym razem wzgórze jest zamknięte przez 8 tur.
+planet.62.visit.1.machine: Światło: brak. Goście: byli.|Kartka: drzwi nie zamykać.
+
+planet.63: Poszukiwania
+planet.63.card: Szopa, studnia i skrzynia.|Maszyna tam jeszcze nie była.
+planet.63.start.1.machine: Szukać wyłącznika. Lista: szopa, studnia, skrzynia. Kolejność: dowolna.
+planet.63.start.2.machine: Zasada szukania: patrzeć na 60% planety przez 3 tury. Potem uznać, że rzeczy tam nie ma.
+planet.63.start.3.hood: Mam talent do znajdowania rzeczy. Same mnie znajdują.
+planet.63.start.4.machine: Płaszcz przeszukany. Znaleziono: dwa długopisy. To nie wyłącznik.
+planet.63.start.5.ring: Trzy miejsca, każde na końcu innego cypla. W każdym coś jest. Co, tego ona nie wie.
+planet.63.midway.1.machine: Szopa przeszukana. Znaleziono: 5 rudy. To nie wyłącznik. Zatrzymać dla siebie.
+planet.63.midway2.1.machine: Studnia przeszukana. Znaleziono: 6 energii, trochę mokrej. To nie wyłącznik.
+planet.63.midway3.1.machine: Skrzynia otwarta. Znaleziono: ekipę, wyłączoną. Poprawka: włączoną.
+planet.63.midway3.2.hood: Zamknij. Zamknij tę skrzynię.
+planet.63.midway3.3.machine: Skrzynia nie ma pokrywy. Pokrywa jest w użyciu.
+planet.63.win.1.machine: Koniec szukania. Wynik: sznurek, jeszcze sznurek, kartka.
+planet.63.win.2.ring: Co jest na tej kartce?
+planet.63.win.3.machine: Na kartce: wyłącznika tu nie ma.
+planet.63.win.4.hood: Kto to napisał?
+planet.63.win.5.machine: Pismo: własne. Data: nieznana. Kartka odłożona na miejsce.
+planet.63.again.1.machine: Szukać ponownie. Powód: rzeczy mogły się przesunąć. Rzeczy się nie przesuwają.
+planet.63.hardstart.1.machine: Wszystkie rzeczy odłożone. Zasada mówi: odkładać rzeczy. Zasada nie mówi, gdzie.
+planet.63.hardstart.2.ring: Czyli skrzynia nie stoi tam, gdzie stała. Może być tuż obok nas, a ekipa w środku jest silniejsza.
+planet.63.visit.1.machine: Szopa: sznurek. Studnia: też.|Skrzynia otwarta. Kartka: jest.
+
+planet.64: Trzy lampy
+planet.64.card: Trzy lampy żywią twoje świdry.|Gasną jedna po drugiej.
+planet.64.start.1.machine: Znaleziono trzy lampy. Wszystkie włączone. Szukanie trwa przy dobrym świetle.
+planet.64.start.2.machine: Rozkaz w toku: wyłączyć światła. Lampa 1: tura 3. Lampa 2: tura 5. Lampa 3: tura 7.
+planet.64.start.3.hood: A potem?
+planet.64.start.4.machine: Potem szukanie trwa przy złym świetle.
+planet.64.start.5.ring: Lampy to tutaj nasze panele. Jedna żywi jeden świder, a świder daje 2 rudy. Gdy lampa zgaśnie, musi go żywić nasza ziemia.
+planet.64.midway.1.machine: Lampa 1 wyłączona. Rozkaz wykonany. Znaleziono dwie lampy.
+planet.64.midway2.1.machine: Lampa 2 wyłączona. Znaleziono jedną lampę.
+planet.64.midway2.2.hood: Czy ona musi je liczyć na głos?
+planet.64.midway3.1.machine: Lampa 3 wyłączona. Nie znaleziono lamp. Szukanie trwa po omacku.
+planet.64.midway3.2.ring: Teraz jest ciemno. Nasze świdry żywi już tylko ziemia i te panele, które zbudujemy.
+planet.64.win.1.machine: Koniec szukania. Wyłącznika nie znaleziono. Lampy: brak.
+planet.64.win.2.hood: Możesz po prostu nie wydawać tego rozkazu.
+planet.64.win.3.machine: Rozkazu nie można odwołać. Odwołanie rozkazu: użyć wyłącznika.
+planet.64.win.4.hood: Wiedziałem, że to powie.
+planet.64.win.5.machine: Płaszcz przeszukany. Znaleziono: łyżkę. To nie wyłącznik. Właściciel łyżki: nieznany.
+planet.64.again.1.machine: Znaleziono trzy lampy. Wszystkie wyłączone. Liczba się zgadza.
+planet.64.hardstart.1.machine: Naprawiono trzy lampy. Wszystkie włączone.
+planet.64.hardstart.2.machine: Po ćwiczeniach rozkaz idzie szybciej. Lampa 1: tura 3. Lampa 2: tura 4. Lampa 3: tura 5.
+planet.64.visit.1.machine: Lampy: 0. Panele czerwone: są.|Rozkaz nic o nich nie wie.
+
+planet.65: Ciemny dom
+planet.65.card: Ostatnie światło zgasło.|Świeć: 22 energii na turę.
+planet.65.start.1.machine: Ostatnie światło wyłączone. Ktoś może wrócić do domu i nic nie zobaczyć.
+planet.65.start.2.machine: Szukanie wyłącznika trwa. Światło do szukania: brak.
+planet.65.start.3.hood: Nie widzę nawet własnego wizjera.
+planet.65.start.4.ring: Światło nosimy ze sobą. Gdzie stoimy, tam nasza ziemia świeci. Innego światła tu nie ma.
+planet.65.start.5.ring: Zdobądź 22 energii na turę, a w tym domu będzie jasno. Ekipy wyłączają to, co widzą: buduj z dala od granic naszej ziemi.
+planet.65.midway.1.machine: Znaleziono światło. Źródło: nie lampa. Kolor: czerwony.
+planet.65.midway.2.machine: Na to światło nie było rozkazu. Światło i tak jest włączone.
+planet.65.win.1.machine: W domu jest jasno. Źródło: goście. Pytanie: czy ktoś jest w domu?
+planet.65.win.2.ring: Ona pyta ciebie.
+planet.65.win.3.machine: Znaleziono odpowiedź. Ktoś jest w domu. Rozkaz odwołany: wyłączyć światła. Powód: nie ma już powodu.
+planet.65.win.4.hood: A wyłącznik?
+planet.65.win.5.machine: Znaleziono wyłącznik. Miejsce: pod pokrywą. Pokrywy nie przeszukano. Powód: to pokrywa szukała.
+planet.65.win.6.hood: Cały czas miała go na głowie.
+planet.65.win.7.machine: Głowa: nieznana. Wyłącznik niepotrzebny. Świateł nie wyłączać.
+planet.65.win.8.machine: Drzwi też nie zamykać. Powód: ktoś wrócił do domu.
+planet.65.again.1.machine: Światła włączone. Goście znani. Zapraszamy.
+planet.65.hardstart.1.machine: Coroczny test świateł. Wszystkie światła wyłączone. Ekip nie powiadomiono. Powód: to test.
+planet.65.hardstart.2.ring: Więc znowu jest ciemno, a ekipy wyłączają wszystko, co świeci. Tym razem 26 energii na turę.
+planet.65.visit.1.machine: Światła: są. Drzwi: otwarte.|Wyłącznik: pod pokrywą. Zbędny.

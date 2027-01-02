@@ -651,6 +651,8 @@ logbook.ring.1: 숫자는 내가 챙길게요. 별은 그쪽이 챙기세요.
 logbook.ring.2: 우리 현무암은 다시 하나예요. 이제 저 밖에 또 누가 있는지 보죠.
 logbook.ring.3: 이제 후드도 같이 다녀요. 나한테는 아무도 묻지 않았어요.
 logbook.ring.4: 다들 그쪽한테 바라는 게 있었어요. 목록은 내가 갖고 있어요.
+logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
+logbook.other.2: 우리는 둘 다 안 바꿔요. 그 말도 내가 먼저 했어요.
 logbook.hood.1: 나 보지 마. 자연스럽게 굴어.
 logbook.hood.2: 싫다고는 안 했잖아. 그래서 나 왔어.
 logbook.hood.3: 내가 얘기하면, 거의 다 내가 한 일이 돼.
@@ -674,7 +676,6 @@ logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
 logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
 logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
 logbook.plug.2: 선은 늘 비워 둡니다. 말씀만 하시면 됩니다.
-logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
 logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.

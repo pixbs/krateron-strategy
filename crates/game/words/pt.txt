@@ -673,6 +673,8 @@ logbook.ring.1: Eu fico com a contagem. Você, com os planetas.
 logbook.ring.2: O basalto voltou a ser um povo só. Agora vamos ver quem mais há lá fora.
 logbook.ring.3: Agora Capuz viaja conosco. Ninguém me perguntou.
 logbook.ring.4: Todos queriam algo de você. Fiz uma lista.
+logbook.other.1: Eu fico com a contagem. Eu disse primeiro.
+logbook.other.2: Nenhum de nós dois trocaria. Isso eu também disse primeiro.
 logbook.hood.1: Não olha para mim. Disfarça.
 logbook.hood.2: Você nunca disse não. Então aqui estou.
 logbook.hood.3: Na minha versão, eu fiz quase tudo.
@@ -696,7 +698,6 @@ logbook.bellows.1: Você pesa muito pouco. Isso tem jeito.
 logbook.cage.1: Mais baixo, por favor. O pássaro só saiu um instante.
 logbook.plug.1: Ligação completada. Dizem que é para você.
 logbook.plug.2: Deixo a sua linha aberta. É só dizer alguma coisa.
-logbook.other.1: Eu fico com a contagem. Eu disse isso primeiro.
 logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
 logbook.keep: Escondem tudo, até o que ninguém procura.
 logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.

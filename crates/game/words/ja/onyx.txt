@@ -1,0 +1,87 @@
+# Onyx, the last system of Lost things. The Knight: 私, です and ます with おります, short; no 貴殿, no ござる. To his guards せよ, だ.
+# "I have sworn it": 誓いました. "Almost sure": ほぼ、間違いありません, the same words in 75 and at the end of 78.
+galaxy.onyx: オニキス
+galaxy.onyx.loss.1.knight: 持ちこたえました。少しだけ。ぜひ、もう一度。
+
+planet.75: 誓い
+planet.75.card: 小さな陣地が四つ、塔も四つ。|どれも、少しだけ守っている。
+planet.75.start.1.knight: お止まりを。ここは私が守る星。ひとつの星を全身全霊で守ると誓いました。
+planet.75.start.2.ring: この星を、ですか。
+planet.75.start.3.knight: ほぼ、間違いありません。丸い星でした。ですから全部守ります。少しだけ。
+planet.75.start.4.hood: どれか忘れたんだね。
+planet.75.start.5.knight: 忘れてはおりません。念を入れているのです。
+planet.75.start.6.ring: 誓った星を取られると、騎士は胸が痛むとか。ここをいただけば、わかります。
+planet.75.start.7.ring: 陣地は四つ、基地も四つ。騎士は電力4を鉱石1に変える。ひとつずつ取ろう。
+planet.75.claim.1.knight: はなはだ無作法です。どうぞ、お続けを。
+planet.75.midway.1.knight: 鉱石が足りず、台所の電力と交換しました。今夜の夕食は冷たいままです。
+planet.75.midway.2.ring: 騎士が電力を鉱石に変えた。どの陣地にも、新しいユニットが出るだろう。
+planet.75.win.1.ring: この星は私たちのものです。何か感じますか。
+planet.75.win.2.knight: お待ちを。いいえ。何も。少し、お腹がすいただけです。
+planet.75.win.3.hood: じゃあ、ここじゃなかったんだ。
+planet.75.win.4.knight: ここではなかった。ほっとしました。ひどい守りでしたから。
+planet.75.win.5.knight: 残るはふたつ。残った力のすべてで守ります。毎回、減っていきますが。
+planet.75.again.1.knight: お止まりを。あなたでしたか。ここは痛みませんでした。お通りを。少しだけ。
+planet.75.hardstart.1.knight: 念のため、この星だけの誓いも立てました。今度は本気で守らねばなりません。
+planet.75.hardstart.2.ring: 今度は、どの陣地にも鉱石が多い。しかも、騎士は使い方がうまくなった。
+planet.75.visit.1.knight: 痛みませんでした。それでも、|時々のぞいて守っています。
+
+planet.76: 槍試合
+planet.76.card: 試合には決まりがある。四対四、|ユニットの買い足しはなし。
+planet.76.start.1.knight: この星は、古い決まりで守ります。槍試合です。こちらが四、そちらが四。
+planet.76.start.2.hood: 五体目を連れてきたら？
+planet.76.start.3.knight: 誰も連れてきません。不公平です。それも誓いました。たしか。
+planet.76.start.4.ring: 互いに、買い足しもランクアップもなし。一体も失えない。道の間に塔が三つ。
+planet.76.midway.1.knight: そこまで。前半終了です。習わしにより、双方に食事が出ます。電力4ずつ。
+planet.76.midway.2.hood: いい習わしだね。ほかにもある？
+planet.76.midway.3.knight: ずきんについての習わしも。あいにく、思い出せません。幸運でしたね。
+planet.76.win.1.ring: 試合は私たちの勝ちです。何か感じますか。
+planet.76.win.2.knight: ちくりと。いえ、ただのさびです。何も。
+planet.76.win.3.knight: 公平な試合で、しかも私の星ではなかった。何よりです。
+planet.76.win.4.hood: じゃあ、誰の星なの？
+planet.76.win.5.knight: 持ち主が名乗り出るまで、私が守ります。
+planet.76.again.1.knight: 再試合ですか。決まりは変わっておりません。調べておきました。
+planet.76.hardstart.1.knight: 決まりでは、迎える側は五体でした。申し訳ない。そう書いてあるのです。
+planet.76.hardstart.2.ring: つまり、五対四だ。ただ、こちらの二体はランク2だ。
+planet.76.visit.1.knight: まだ誰も名乗り出ません。|草は刈ってあります。
+
+planet.77: 長い見張り
+planet.77.card: 塔がふたつ、北への道をふさぐ。|騎士は忘れっぽい。待とう。
+planet.77.start.1.knight: ここは通れません。塔がふたつ、すき間なし。すべて考えてあります。
+planet.77.start.2.hood: 塔がふたつ？じゃあ、きっとここだ。
+planet.77.start.3.knight: 私も今、そう思いました。ここしかありません。
+planet.77.start.4.ring: 塔はランク1と2を止める。南で待とう。守る星は多く、騎士の頭はひとつだ。
+planet.77.midway.1.knight: あの塔は何のためだ。見覚えがない。衛兵、片づけよ。
+planet.77.midway.2.ring: 自分の塔を片づけさせた。北への道が開いた。
+planet.77.midway.3.hood: 星をひとつ取るたびに、この人が好きになるよ。
+planet.77.win.1.ring: この星は私たちのものです。何か感じますか。
+planet.77.win.2.knight: 何も。あれほど、よく守ったのに。塔がふたつもあったのです。
+planet.77.win.3.hood: ひとつだよ。片方は自分で片づけさせたでしょ。
+planet.77.win.4.knight: そうでしたか。では、それが正しかった。私は間違えません。誓いました。
+planet.77.again.1.knight: また塔がふたつ。数えました。時々、あなたも数えてください。
+planet.77.hardstart.1.knight: 何のための塔か、塔ごとに書いておきました。もう抜かりはありません。
+planet.77.hardstart.2.ring: チョークで書いてある。騎士の記憶よりはもつが、永遠ではない。
+planet.77.visit.1.knight: 塔がまだひとつ立っています。|何の塔か、書いてあります。
+
+planet.78: 月
+planet.78.card: ただの月。塔もなく、守りも|ほとんどない。ついでに取ろう。
+planet.78.start.1.knight: 今のが最後でしたが、どこも痛みません。誓ったのは橋だったのでしょうか。
+planet.78.start.2.hood: どの橋かも、わからないんでしょ。
+planet.78.start.3.ring: 残るはこの月だけだ。ついでに取って、それから騎士の橋を探そう。
+planet.78.start.4.knight: あれですか。どうぞどうぞ。塔はありません。見張り二体が、静けさの番を。
+planet.78.midway.1.knight: ああ。これだ。胸が、痛みます。しかし、ここは月です。
+# Brass: 金色, as on his other planets. 真鍮 is a rare character.
+planet.78.midway.2.ring: ほこりが落ちると、ほかの星と同じ金色だ。これも騎士の星だ。小さな星だ。
+planet.78.midway.3.knight: 私の星。見つけた。衛兵！塔をすべて、ここへ！全身全霊で守るのだ！
+planet.78.midway.4.ring: 誰の土地かも見ずに、塔を置いている。塔は、そのマスを持つ側を守る。
+planet.78.win.1.knight: 失いました。ただひとつの星を。私の見張りの間に。
+planet.78.win.2.ring: 失ってはいません。お隣が増えただけです。土地は私たちに、守りはあなたに。
+planet.78.win.3.knight: 星ひとつだけを、まるごと、ですか。少しだけ、ではなく？
+planet.78.win.4.ring: まるごとです。
+planet.78.win.5.knight: ほっとしました。ほかの星は、手間ばかりで。
+planet.78.win.6.knight: 騎士は借りを返します。鉱石がないので、「交換」を。電力4で鉱石1です。
+planet.78.win.7.hood: で、どの星だったっけ？
+planet.78.win.8.knight: この星です。ほぼ、間違いありません。
+planet.78.again.1.knight: お止まりを。ここは私が守る星。この星です。書いておきました。
+planet.78.hardstart.1.knight: 約束どおり、まるごと守っています。やりすぎたかもしれません。お試しを。
+planet.78.hardstart.2.ring: はじめから塔があり、隣に最強のユニット。騎士がここまで守るのは初めてだ。
+planet.78.visit.1.knight: 小さな星を、まるごとひとつ。|毎日、ぐるりと回っています。
