@@ -85,6 +85,11 @@ pub(crate) fn way(from: Axes, to: Axes) -> Point3 {
     mul(unit(stays), std::f64::consts::PI)
 }
 
+/// Degrees that the planet has to turn from one view to another.
+pub fn apart(from: View, to: View) -> f64 {
+    length(way(of(from), of(to))).to_degrees()
+}
+
 /// A part of the shortest way from one view to another.
 pub fn part(from: View, to: View, part: f64) -> View {
     if part <= 0. || part >= 1. {

@@ -720,7 +720,8 @@ mod tests {
         game.send(Command::End).unwrap();
         let mut table = Table::new(game);
         table.frame();
-        table.play.stage.as_mut().unwrap().whole();
+        let stage = table.play.stage.as_mut().unwrap();
+        stage.fly(planet::View { zoom: 1., ..stage.view() });
         let mut last = table.stage().view().zoom;
         // For each side whether the planet came nearer or not, each time that changed.
         let mut ways: Vec<(Side, Vec<bool>)> = Vec::new();

@@ -271,6 +271,7 @@ fn a_tap_on_a_tower_gives_the_tile_it_stands_on() {
             control.press(1, x, y, true);
             control.shift(1, x + 6., y - 6.);
             let [i, j] = control.release(1).expect("a finger that moved 8 points");
+            control.cancel(1); // no double tap
             let (Some(tile), Some(behind)) = (painter.pick(i, j), camera.under(x, y, planet.radius)) else {
                 continue;
             };
