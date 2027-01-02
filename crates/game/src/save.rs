@@ -560,7 +560,7 @@ impl Save {
     pub fn win(&mut self, level: &Level) -> Option<Win> {
         self.note();
         let game = self.playing.take_if(|game| game.winner() == Some(PLAYER))?;
-        self.note_win(&game);
+        self.note_win(&game, level);
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {

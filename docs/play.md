@@ -258,7 +258,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## Achievements
 
-32 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
+55 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
 
 | Id | Name | What one does | Points | Steps | From |
 |---|---|---|---|---|---|
@@ -272,10 +272,30 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `amber` | Next in line | Win Amber | 20 | | save |
 | `flint` | Good neighbours | Win Flint | 20 | | save |
 | `granite` | Walls tested | Win Granite | 30 | | save |
+| `jet` | Light reading | Win Jet | 10 | | save |
+| `slate` | You were warned | Win Slate | 10 | | save |
+| `mica` | It is not lost | Win Mica | 10 | | save |
+| `pyrite` | Satisfied customers | Win Pyrite | 10 | | save |
+| `pumice` | On course | Win Pumice | 10 | | save |
+| `onyx` | Almost sure | Win Onyx | 20 | | save |
+| `salt` | Just a little more | Win Salt | 10 | | save |
+| `chalk` | One too many | Win Chalk | 10 | | save |
+| `opal` | No comment | Win Opal | 10 | | save |
+| `jasper` | Nothing to complain about | Win Jasper | 10 | | save |
+| `gneiss` | All in order | Win Gneiss | 10 | | save |
+| `quartz` | Good morning again | Win Quartz | 20 | | save |
+| `marble` | Page two of ninety | Win Marble | 10 | | save |
+| `clay` | Nothing can happen | Win Clay | 10 | | save |
+| `agate` | Not a sound | Win Agate | 10 | | save |
+| `coral` | Please hold the line | Win Coral | 10 | | save |
+| `garnet` | The real one | Win Garnet | 10 | | save |
+| `krateron` | Promised to everybody | Win Krateron | 30 | | save |
 | `planets21` | Twenty-one | Win 21 planets | 50 | 21 | save |
-| `hard1` | Once more | Win a planet on hard | 15 | | save |
-| `hard10` | Sharper | Win 10 planets on hard | 30 | 10 | save |
-| `hard21` | Sharpest | Win 21 planets on hard | 50 | 21 | save |
+| `planets50` | Fifty | Win 50 planets | 25 | 50 | save |
+| `planets75` | Seventy-five | Win 75 planets | 35 | 75 | save |
+| `hard1` | Once more | Win a planet on a second visit | 15 | | save |
+| `hard10` | Sharper | Win 10 planets on a second visit | 30 | 10 | save |
+| `hard21` | Sharpest | Win 21 planets on a second visit | 50 | 21 | save |
 | `full1` | Nothing to add | Score 100 on a planet | 15 | | save |
 | `full10` | To the point | Score 100 on 10 planets | 40 | 10 | save |
 | `coins30` | Small change | Earn 30 coins | 20 | 30 | save |
@@ -288,6 +308,9 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `moved` | Moved house | Win after your base was taken | 15 | | match |
 | `learn5` | Fast learner | Learn 5 skills in one match | 15 | | match |
 | `spires50` | Count the spires | Clear 50 spires | 20 | 50 | match |
+| `hold` | Still here | Win a planet by holding out | 10 | | match |
+| `fog` | Out of the clouds | Win a planet in fog | 10 | | match |
+| `favour` | Much obliged | Do somebody a favour | 10 | | match |
 | `free1` | New ground | Win a planet in free play | 10 | | match |
 | `free10` | Far from home | Win 10 planets in free play | 25 | 10 | match |
 | `rivals3` | Three against one | Win in free play against three rivals | 20 | | match |
@@ -298,6 +321,8 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
+- `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play and in the weekly planet too.
+- `favour` is noted in `done` when a favour is done. The name of an achievement carries the joke of its solar system, never its end.
 - `week1` and `week5` count the weeks whose best score is over 0. A win there counts for `free1` and `free10` too.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
 - Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.

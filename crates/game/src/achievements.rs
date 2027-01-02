@@ -3,9 +3,9 @@
 
 use std::fmt::Write;
 
-use rules::{Command, Cover, Event, FREE, Free, State, apply, galaxies, is_whole, planets};
+use rules::{Command, Cover, Event, FREE, Free, Goal, Level, State, apply, galaxies, is_whole, planets};
 
-use crate::match_::{Match, PLAYER, Seat};
+use crate::match_::{Match, PLAYER, Seat, played};
 use crate::save::Save;
 
 /// For the stores too. A line for each: its id, its points, and its steps if it takes more than one.
@@ -55,8 +55,9 @@ impl Save {
     }
 
     /// The same for a match that the player has won.
-    pub(crate) fn note_win(&mut self, game: &Match) {
+    pub(crate) fn note_win(&mut self, game: &Match, level: &Level) {
         let free = Free::of(game.level());
+        let first = &played(level, game.is_hard()).first;
         // Where each has a level of its own, all of them.
         let sharpest =
             |seats: [Seat; 3]| seats.iter().all(|seat| matches!(seat, Seat::Nobody | Seat::Rival(3)));
@@ -66,6 +67,8 @@ impl Save {
             ("land", is_whole(game.state())),
             ("late", game.was_late()),
             ("moved", game.tally().bases > 0),
+            ("hold", matches!(first.goal, Goal::Hold(_))),
+            ("fog", first.fog.is_some()),
             ("rivals3", free.is_some_and(|free| free.rivals == 3)),
             ("sharp3", free.is_some() && is_sharp),
         ];
@@ -102,7 +105,7 @@ impl Save {
         let won = |is: &dyn Fn(u32) -> bool| planets().iter().filter(|planet| is(planet.id)).count() as u32;
         let counted = |what: &str| self.counts.get(what).copied().unwrap_or(0);
         match id {
-            "first" | "planets21" => won(&|planet| self.has_won_number(planet)),
+            "first" | "planets21" | "planets50" | "planets75" => won(&|planet| self.has_won_number(planet)),
             "hard1" | "hard10" | "hard21" => won(&|planet| self.hard.contains_key(&planet)),
             "full1" | "full10" => {
                 won(&|planet| self.best.get(&planet).max(self.hard.get(&planet)) == Some(&100))
@@ -248,7 +251,7 @@ mod tests {
         let told = game.frame(0.1).achieved.unwrap();
         assert_eq!(
             told,
-            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\ncoins30 19\nskills8 8\n"
+            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\nplanets50 15\nplanets75 15\ncoins30 19\nskills8 8\n"
         );
         assert_eq!(game.frame(0.1).achieved, None, "once");
         assert_eq!(Game::new(None).frame(0.1).achieved, None);
@@ -329,6 +332,17 @@ mod tests {
                 "without the end of the turn too"
             );
         }
+    }
+
+    #[test]
+    fn a_win_tells_what_the_planet_asked_for() {
+        let of = |text: &str| {
+            let save = won(Save::default(), &level(text), 0);
+            ["hold", "fog"].map(|id| far(&save, id))
+        };
+        assert_eq!(of(LEVEL), [0, 0]);
+        assert_eq!(of(&LEVEL.replace("land 100 turns 3", "hold 4")), [1, 0]);
+        assert_eq!(of(&format!("{LEVEL}\nfog")), [0, 1]);
     }
 
     #[test]
@@ -452,7 +466,10 @@ mod tests {
         assert_eq!(shared.save.achieved(), "");
         assert_eq!(Game::new(Some(&shared.save.to_string())).frame(0.1).achieved, None);
         let save = won(shared.save, &planets()[0], 3);
-        assert_eq!(save.achieved(), "first 1\nplanets21 1\ncoins30 1\nskills8 1\nscore 91\n");
+        assert_eq!(
+            save.achieved(),
+            "first 1\nplanets21 1\nplanets50 1\nplanets75 1\ncoins30 1\nskills8 1\nscore 91\n"
+        );
     }
 
     #[test]
