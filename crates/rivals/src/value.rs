@@ -173,9 +173,6 @@ fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
     }
     let (ore_left, energy_left) = (store.ore + change.ore, store.energy + change.energy);
     let lack = (-ore_left).max(0) + (-energy_left).max(0);
-    // With Ember all stay for a turn in which the energy can come.
-    let glows = realm.tiles.iter().any(|&at| state.tiles[at].unit.is_some_and(|unit| unit.ember));
-    let waits = state.learnt[realm.side as usize].contains(&Skill::Ember) && !glows;
     let running = (energy_left.max(0) / DRILL_EATS).min(drills);
     change += Store { ore: drill_gives(state, realm.side) * running, energy: -DRILL_EATS * running };
     let energy = i64::from(change.energy);
@@ -184,7 +181,7 @@ fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
         + ORE_A_TURN * i64::from(change.ore)
         + ENERGY_A_TURN * energy.max(0)
         + DRAIN * energy.min(0)
-        - if waits { LACK / 5 } else { LACK } * i64::from(lack)
+        - LACK * i64::from(lack)
 }
 
 /// Land, units, ore and bases of all others.
