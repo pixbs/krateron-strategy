@@ -109,6 +109,7 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
+key.follow: Takip
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -376,6 +377,8 @@ skill.learnt: Öğrenildi.
 skill.you-have: Sende {ore} var.
 skill.learn-first: Önce {skill} becerisini öğren.
 skill.win-planet: {planet} gezegenini kazan, senin olsun.
+skill.has-it: {side} biliyor.
+skill.have-it: Onlar biliyor.
 
 # What a planet gives besides skills.
 gift.free: Serbest
