@@ -174,7 +174,9 @@ impl Camera {
         let axes = match last {
             None => {
                 let lat = snap(view.lat, north.to_degrees() / s);
-                let lon = snap(view.lon, east.to_degrees() / cos((lat + rises).to_radians()).max(0.05));
+                // Near a pole a step of longitude would turn all of the picture.
+                let level = cos((lat + rises).to_radians());
+                let lon = if level > 0.71 { snap(view.lon, east.to_degrees() / level) } else { view.lon };
                 turn::of(View { lon, lat, ..view })
             }
             Some(last) => {
