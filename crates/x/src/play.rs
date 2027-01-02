@@ -54,6 +54,9 @@ const LADDER: [(u32, u32, u32); 10] = [
 const GALAXIES: u32 = 13;
 const TRIED: u32 = 60;
 const LOOKS: [u32; 2] = [4, 24];
+/// So many of a hundred the good bot has to win on a planet of the open sky, and at the look at the map that is taken: of
+/// many that are tried the one that is taken had luck too.
+const WINS: [u32; 2] = [50, 70];
 /// A map that the good bot wins sooner is no match.
 const SOON: u32 = 12;
 /// A rival that weighs its own gain and the loss of others alike.
@@ -645,13 +648,11 @@ fn kind(place: Place) -> (u32, u32, u32) {
     }
 }
 
-/// The good bot and who does nothing on a planet of the open sky, and what is wrong with it.
-fn on_sky(level: &Level, games: u32) -> (Played, Vec<String>) {
+/// The good bot on a planet of the open sky, and what is wrong with it. It has to win so many of a hundred.
+fn on_sky(level: &Level, games: u32, least: u32) -> (Played, Vec<String>) {
     let good = Played::of(shared(games, None, |game| one_game(level, Bot::Good, seed(level.id, game), OPEN)));
     let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
     let mut faults = Vec::new();
-    // Of a few matches one more or less says little.
-    let least = if games < LOOKS[1] { 50 } else { 60 };
     for (is_wrong, fault) in [
         (won < least, "wins too few"),
         (turns < SOON, "won at once"),
@@ -696,14 +697,18 @@ fn find_sky(places: &[Place]) {
                 let mut plain = level.clone();
                 plain.first.fog = None;
                 let view = first_view(&plain, &phone);
-                let is_fine = |games| {
-                    let (good, faults) = on_sky(&level, games);
+                let is_fine = |games, least| {
+                    let (good, faults) = on_sky(&level, games, least);
                     faults.is_empty().then_some(good)
                 };
-                if !view.seen || view.tile < 44. || is_fine(LOOKS[0]).is_none() || !has_clock(&level, 3) {
+                if !view.seen
+                    || view.tile < 44.
+                    || is_fine(LOOKS[0], WINS[0]).is_none()
+                    || !has_clock(&level, 3)
+                {
                     return None;
                 }
-                let good = is_fine(LOOKS[1])?;
+                let good = is_fine(LOOKS[1], WINS[1])?;
                 Some((free, quarter(&good.won).unwrap_or(0), much))
             })
         });
@@ -721,7 +726,7 @@ fn play_sky(places: &[Place], games: u32) -> Outcome {
     let (mut won, mut lost, mut all, mut aims) = (0, 0, 0, std::collections::BTreeMap::new());
     for &place in places {
         let level = place.level();
-        let (good, mut faults) = on_sky(&level, games);
+        let (good, mut faults) = on_sky(&level, games, WINS[0]);
         let (line, wrong) = par(&level, quarter(&good.won));
         faults.extend(wrong);
         if !has_clock(&level, 3) {
