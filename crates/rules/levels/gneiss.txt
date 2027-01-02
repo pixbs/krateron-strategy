@@ -1,0 +1,234 @@
+# Gneiss, the key office. The form of the lines: `map.txt`.
+checked
+star sun 18
+say loss officer calm
+
+level 97
+coins 1
+par 6
+race blue fortress tether
+ground moss
+colours mint
+north
+say start officer calm
+say start ring low
+say start officer glad
+say start hood thinking
+say start officer calm
+say start ring calm
+say rival ring thinking
+say midway officer surprised
+say midway hood glad
+say midway officer low
+say win officer calm
+say win ring angry
+say win officer calm
+say again officer calm
+say hardstart officer calm
+say hardstart ring low
+say visit officer calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 7 8
+rival blue random hostility 40
+land 3 4 7 8 10 11 13 22 24 56-70 103 104 107 108 110 111 113 120-122 147-149 151 152
+red 64 67 104 107 108 120 122 152
+blue 3 4 7 10 11 13 22 24 56-59
+base 3 104
+tower 13 57
+spires 62
+red rank1 67 108
+blue rank1 11 24 59
+when tile 62 taken ore red 8
+hard rival blue random hostility 80
+hard blue 3 4 7 10 11 13 22 24 56-59 110 113
+hard tower 13 57 110
+hard stock red 2 8
+hard stock blue 12 8
+hard blue rank1 4 7 11 24 59 113
+hard when tile 62 taken
+hard par 12
+hard say midway hood surprised
+
+level 98
+after 97
+coins 1
+par 7
+race blue fortress tether
+ground ice
+colours mint
+north
+say start ticket calm
+say start hood calm
+say start ticket calm
+say start ring thinking
+say midway ticket calm
+say midway ring calm
+say midway hood glad
+say midway2 ticket calm
+say midway2 ring calm
+say midway3 ticket low
+say win ticket calm
+say win ring low
+say win ticket calm
+say win hood glad
+say again ticket calm
+say hardstart ticket calm
+say hardstart ring low
+say visit ticket calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 5 8
+stock blue 1 8
+rival blue short hostility 60
+land 2-4 7 8 10 11 19 20 22-24 56 58-64 67 69 103 104 107 108 110 111 117 118 120-122 151 152
+red 64 67 103 104 107 108 117 118 120-122 152
+blue 2-4 7 8 19 20 22-24 58 60-62
+base 24 122
+tower 62
+red rank1 64 67 108
+blue rank1 3 4 8 60
+when round 4 clear 62
+when round 7 tower 62
+when round 10 clear 62
+hard rival blue greedy hostility 60
+hard skills blue rank2
+hard learnt blue rank2
+hard stock red 10 8
+hard stock blue 4 8
+hard when round 5 clear 62
+hard when round 6 tower 62
+hard when round 12 clear 62
+hard par 11
+hard say midway ticket calm
+hard say midway hood glad
+
+level 99
+after 97
+coins 1
+par 11
+race blue fortress tether
+ground moor
+colours mint
+north
+say start officer calm
+say start ring thinking
+say start officer calm panels
+say start ring calm tower
+say midway officer glad
+say midway hood thinking
+say midway officer calm
+say win officer calm
+say win ring low
+say win officer thinking
+say win ring angry
+say win officer calm
+say again officer calm
+say hardstart officer calm
+say hardstart ring low
+say visit officer calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 8 8
+rival blue short hostility 40
+land 6 11 12 15 16 19 20 51-55 57 59 66-68 70 71 73 105-107 111-113 115-121 236
+red 112 113 115-119
+blue 15 16 52-54 59 66-68 70 71 73 121
+base 66 113
+tower 16
+panels 121
+red rank1 112 118 119
+blue rank1 52 53 70 71 73
+when tile 121 taken clear 16
+when tile 121 taken tower 54
+hard rival blue greedy hostility 40
+hard panels 73
+hard stock red 11 8
+hard stock blue 2 8
+hard blue 15 16 51-54 66-68 70 71 73
+hard skills blue rank2
+hard learnt blue rank2
+hard blue rank2 53 68
+hard blue rank1 70 71
+hard when tile 73 taken clear 16
+hard when tile 73 taken tower 54
+hard par 7
+
+level 100
+after 98 99
+gives gate
+coins 2
+par 6
+race blue fortress tether
+ground sand
+colours mint
+north
+say start officer calm
+say start ring thinking
+say start officer calm
+say start hood calm
+say start officer low
+say start ring thinking panels
+say midway officer surprised
+say midway hood worried
+say midway ring angry
+say win officer thinking
+say win ring low
+say win officer calm
+say win officer glad
+say win ring calm
+say win officer calm
+say win hood worried
+say win ring angry
+say win officer calm
+say again officer calm
+say hardstart officer worried
+say hardstart hood alarm
+say hardstart ring low
+say visit officer calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue tower high gate
+learnt red rank2
+learnt blue tower high gate
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 4 8
+rival blue short hostility 40
+land 4 5 9 10 14 17 35 87-104 154 155 158-160 164 167 181-183 222-227 231 233
+red 154 155 158 181-183 231 233
+blue 5 10 90-94 96-98 100 103 223 224 226 227
+base 5 181
+tower 92 103 227
+panels 94
+red rank1 154 155 183 233
+blue rank1 91 97 223
+when tile 94 taken clear 92 103 227
+hard rival blue greedy hostility 40
+hard panels 98
+hard blue 5 10 90-94 96-100 103 222-224 226 227
+hard stock red 10 8
+hard stock blue 4 8
+hard blue rank1 91 97 222 223
+hard when tile 98 taken clear 92 103 227
+hard par 9

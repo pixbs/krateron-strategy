@@ -1,0 +1,125 @@
+# The machines again, as on Galena. Two of their orders run at once: one keeps a light on, one says lights off.
+# The Machine reports to itself: no "I", no "you". It cannot say "lost". The switch is under its own lid, its head.
+galaxy.mica: Mica
+# "Light, colour red": the player. Its crews switch off all light, and the player's too.
+galaxy.mica.loss.1.machine: Light found, colour red: off. Order carried out. Good night.
+
+planet.62: The window
+planet.62.card: One light is still on, in case|somebody comes home. Not long.
+planet.62.start.1.machine: One light is on. Reason: somebody may come home.
+# It found an order that it gave itself, and carries it out.
+planet.62.start.2.machine: Order found: lights off. Order runs. Time left for this light: 5 rounds.
+# Hood to the Machine.
+planet.62.start.3.hood: Then stop the order.
+# It cannot say "lost".
+planet.62.start.4.machine: To stop order: use switch. Switch is not lost. Place of switch: not known.
+# The new light is the player.
+planet.62.start.5.machine: New light found. Colour: red. Order: lights off. Crew is sent.
+# "It": the light, four panels on the hill. "Its crew": that of the Machine, which comes to switch us off too.
+planet.62.start.6.ring: We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 5 rounds. And to its crew we are one more.
+# Round 5: the panels and the high towers of its own crew are gone.
+planet.62.midway.1.machine: Lights off. Order carried out. Good.
+planet.62.midway.2.machine: Towers report: no light. Reason: lights are off. Order was: lights off. Good.
+planet.62.midway.3.ring: Their panels are gone, and no tower stops us. Now take the hill.
+planet.62.win.1.machine: Light is off. Somebody may come home and see nothing.
+planet.62.win.2.ring: More lights are on, on the next planets. Not for long. We help it look for its switch.
+# The gift: the skill Bright panels. "Take them" is said to nobody in particular.
+planet.62.win.3.machine: Thing found under dark panels: bright panels. They give 3. Take them. Reason: light is needed.
+# "Us": Ring, Hood and the player. "It": the Machine.
+planet.62.win.4.hood: It gave us something. I think it likes us.
+# The unknown thing is Hood.
+planet.62.win.5.machine: Unknown thing found. Shape: cloak. It is not the switch.
+# The planet was won before. The visitors are the player, Ring and Hood.
+planet.62.again.1.machine: Light was on. Light is off. Visitors are the same.
+planet.62.hardstart.1.machine: Light is mended. Light is on.
+planet.62.hardstart.2.machine: Order runs: lights off. Time left: 8 rounds.
+planet.62.hardstart.3.ring: It mended the light and kept the order. This time the hill is closed for 8 rounds.
+# In place of the card, once the planet is won. A note it writes to itself.
+planet.62.visit.1.machine: Light: off. Visitors: came.|Note: leave door open.
+
+planet.63: The search
+# "It": the Machine.
+planet.63.card: A shed, a well and a box.|It has not looked in them yet.
+planet.63.start.1.machine: Search for switch. Search list: shed, well, box. Sequence: any.
+planet.63.start.2.machine: Search rule: look at 60 % of a planet, 3 turns long. Then a thing counts as not there.
+planet.63.start.3.hood: I am good at finding things. Things find me.
+# It searched Hood's cloak. He had taken the pens.
+planet.63.start.4.machine: Cloak searched. Found: two pens. They are not the switch.
+planet.63.start.5.ring: Three places, one at the end of each tongue of land. Each holds something. It does not know what.
+# The player has taken the tile of the shed. "Keep it": the ore, to whoever found it.
+planet.63.midway.1.machine: Shed searched. Found: 5 ore. It is not the switch. Keep it.
+# The player has taken the tile of the well.
+planet.63.midway2.1.machine: Well searched. Found: 6 energy, a little wet. It is not the switch.
+# The player has taken the tile of the box, and two units of the crew stand behind it.
+planet.63.midway3.1.machine: Box opened. Found: crew, switched off. Crew is not switched off now.
+planet.63.midway3.2.hood: Close it. Close the box.
+# The lid of the box is what the Machine wears as its head.
+planet.63.midway3.3.machine: Box has no lid. Lid is in use.
+planet.63.win.1.machine: Search done. Result: string, more string, a note.
+planet.63.win.2.ring: What does the note say?
+planet.63.win.3.machine: Note says: switch is not here.
+planet.63.win.4.hood: Who wrote that?
+# It wrote the note itself, long ago, and does not remember it.
+planet.63.win.5.machine: Writing is own writing. Date: not known. Note is put back.
+planet.63.again.1.machine: Search again. Reason: things may have moved. Things do not move.
+planet.63.hardstart.1.machine: All things were put back. Rule says: put things back. Rule does not say where.
+planet.63.hardstart.2.ring: So the box is not where it was. It can be right beside us now, and its crew is stronger.
+planet.63.visit.1.machine: Shed: string. Well: string.|Box: open. Note: put back.
+
+planet.64: Three lamps
+# "Your": the player's.
+planet.64.card: Three lamps feed your drills.|They go out, one by one.
+planet.64.start.1.machine: Three lamps found. All on. Search goes on in good light.
+planet.64.start.2.machine: Order runs: lights off. Lamp 1: round 3. Lamp 2: round 5. Lamp 3: round 7.
+planet.64.start.3.hood: And then?
+planet.64.start.4.machine: Then search goes on in bad light.
+# "Feed it": the drill.
+planet.64.start.5.ring: The lamps are our panels here. One lamp feeds one drill, and a drill gives 2 ore. Once a lamp is out, our land has to feed it.
+planet.64.midway.1.machine: Lamp 1 off. Order carried out. Two lamps found.
+planet.64.midway2.1.machine: Lamp 2 off. One lamp found.
+# "It": the Machine, which counts the lamps that are left.
+planet.64.midway2.2.hood: Does it have to count them?
+planet.64.midway3.1.machine: Lamp 3 off. No lamp found. Search goes on by touch.
+planet.64.midway3.2.ring: It is dark now. What feeds our drills is land, and panels we build ourselves.
+planet.64.win.1.machine: Search done. Switch not found. Lamps: none.
+# Hood to the Machine.
+planet.64.win.2.hood: You could stop giving that order.
+planet.64.win.3.machine: Order cannot be stopped. To stop order: use switch.
+planet.64.win.4.hood: I knew it would say that.
+# It searched Hood's cloak again. He had taken the spoon.
+planet.64.win.5.machine: Cloak searched. Found: a spoon. It is not the switch. Whose spoon: not known.
+planet.64.again.1.machine: Three lamps found. All off. Count is correct.
+planet.64.hardstart.1.machine: Three lamps mended. All on.
+planet.64.hardstart.2.machine: Order runs faster after practice. Lamp 1: round 3. Lamp 2: round 4. Lamp 3: round 5.
+# The red panels are those the player has built.
+planet.64.visit.1.machine: Lamps: 0. Panels, red: some.|Order does not know those.
+
+planet.65: The dark house
+# "Be one": be a light. Said to the player.
+planet.65.card: The last light is out.|Be one: 22 energy a turn.
+planet.65.start.1.machine: Last light is off. Somebody may come home and see nothing.
+planet.65.start.2.machine: Search for switch goes on. Light for search: none.
+# His face is a visor.
+planet.65.start.3.hood: I cannot see my own visor.
+planet.65.start.4.ring: We carry light. Our land is lit wherever we stand. Here it is the only light there is.
+planet.65.start.5.ring: Make 22 energy a turn, and this house is lit. The crews switch off what they see: build deep in our land.
+# The red light is the player.
+planet.65.midway.1.machine: Light found. Source: not a lamp. Colour: red.
+planet.65.midway.2.machine: Light was not ordered. Light is on anyway.
+# The one question it asks somebody: the player.
+planet.65.win.1.machine: House is lit. Source: visitors. Question: is somebody home?
+# Ring to the player.
+planet.65.win.2.ring: It is asking you.
+planet.65.win.3.machine: Answer found. Somebody is home. Order is stopped: lights off. Reason: no reason left.
+planet.65.win.4.hood: And the switch?
+# The lid is its own head, and it never thought of looking there.
+planet.65.win.5.machine: Switch found. Place: under lid. Lid was not searched. Reason: lid did the searching.
+planet.65.win.6.hood: It was on its head the whole time.
+planet.65.win.7.machine: Head is not known. Switch is not needed. Lights stay on.
+# Warm, in its flat form. "Somebody": the player. Keep "Reason: somebody came home" recognisable, a sentence of its own:
+# it answers "Reason: somebody may come home" of planet.50.win.5, and the last line of the Machine in the game builds on it.
+planet.65.win.8.machine: Door stays open too. Reason: somebody came home.
+planet.65.again.1.machine: Lights are on. Visitors are known. Come in.
+planet.65.hardstart.1.machine: Yearly test of lights. All lights off. Crews were not told. Reason: it is a test.
+planet.65.hardstart.2.ring: So it is dark again, and they switch off whatever shines. 26 energy a turn this time.
+planet.65.visit.1.machine: Lights: on. Door: open.|Switch: under lid. Not in use.
