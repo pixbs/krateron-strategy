@@ -15,7 +15,7 @@ Open from the start. One planet after the other. Blue is the other half of basal
 | Planet | Card | `start` | `win` |
 |---|---|---|---|
 | 31 | Half your people left. Win the first planet back. | Good, you are awake. I am Ring. I help you lead our people. / Half of them follow another leader now. Look for the blue light. / This is your unit. Tap it. It can go to every bright tile. | The first planet is back. From now on you can learn Rank 2. / Two to go. Now they know that we are coming. |
-| 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and one goes dark. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
+| 32 | Their drill shuts the gate. Panels sleep under the ice. | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. / Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. / Units eat energy, land gives it. Raise both, and there is too little: one goes dark and is gone. | Panels slept under this ice. They feed two. Take them with you. / Some of their units came over to us. They are tired of this. |
 | 33 | Their leader has a base here. Take it, or lose yours. | Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too. / Learn it here too, raise a unit, and take their base first. / Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two. | Basalt is one people again. The drill is yours. / Their leader asked for work. I said: count the spires. / A message. Somebody called Hood. He says it is urgent, and very sad. |
 
 | Planet | Why there is trouble again | Hard, the second time |
@@ -33,7 +33,7 @@ The other moments, first heard here:
 | `rival` | 31 | Blue takes land too. Hold 9 of 14 tiles before they do. |
 | `warn` | 31 | They have almost enough. Take land from them, now. |
 | `skill` | 32 | You have ore for a skill. The key Skills opens them. |
-| `energy` | 32 | Look at the lightning. Next turn it runs out, and a unit goes dark. |
+| `energy` | 32 | The lightning is your energy. It runs out next turn, and a unit goes dark. Clear the spires, the wild rock: that is new land. |
 | `dark` | 32 | That light is gone. Fewer units, or more land. |
 | `count` | 32 | Blue wins in 2 turns. Take more land than they can take back. |
 | `hold` | 32 | That is enough land. Now hold it until you can win. / Hold it for 1 more turn, then you win. |
@@ -68,7 +68,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 |---|---|---|
 | before | Ring, calm | Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can. |
 | before | Ring, calm | Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet. |
-| before | Ring, calm | Units eat energy, land gives it. Raise both, and one goes dark. |
+| before | Ring, calm | Units eat energy, land gives it. Raise both, and there is too little: one goes dark and is gone. |
 | match | Ring, low | That light is gone. Fewer units, or more land. |
 | match | Ring, calm | That is enough land. Now hold it until you can win. |
 | after | Ring, glad | Panels slept under this ice. They feed two. Take them with you. |

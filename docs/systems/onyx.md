@@ -41,7 +41,7 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 | 75 | To be safe he has sworn a second oath, for this planet alone. Now he has to mean it | short 50. At each post a tile, a unit and 3 ore more. Red has 2 ore more |
 | 76 | He has read the rules again. The home side has five | 55 %. Blue has five units, one of them of rank 2. Red has two of rank 2 |
 | 77 | He has written on each tower what it is for | short 50. The tower goes in round 6 |
-| 78 | He guards it entirely now, and has overdone it | A tower from the start, and his unit has rank 2. 60 %. Two more towers at two fifths |
+| 78 | He guards it entirely now, and has overdone it | A tower from the start, and one of his units has rank 2. 60 %. Two more towers at two fifths |
 
 ## The words
 
