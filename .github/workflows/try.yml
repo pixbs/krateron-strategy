@@ -1,0 +1,139 @@
+# Bots, pictures and measures on a machine of GitHub, by hand, on any branch:
+#   node scripts/try.mjs "play jet; look match phone"
+# What it printed stands in the summary of the run, what it drew in the artifact "look".
+name: try
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: 'What stands behind "cargo x", several separated by ";". Also "test ..." and "times"'
+        required: true
+
+run-name: 'try: ${{ inputs.run }}'
+
+permissions: {}
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0 # makes target smaller
+  THREADS: 4
+
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The newest of this branch, or else of main: GitHub looks in this order by itself.
+      - name: Fetch what was built before
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-
+
+      # Cargo goes by the time of a file, and a checkout makes all of them new. So each file and folder
+      # gets the time at which its content was first seen here: target/seen.json.
+      - name: Give the files their times
+        shell: node {0}
+        run: |
+          const { execFileSync } = require('node:child_process')
+          const { existsSync, mkdirSync, readFileSync, utimesSync, writeFileSync } = require('node:fs')
+          const list = 'target/seen.json'
+          const before = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : {}
+          const now = Math.floor(Date.now() / 1000)
+          const seen = {}
+          for (const line of execFileSync('git', ['ls-tree', '-r', '-t', '-z', 'HEAD'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\0')) {
+            if (!line) continue
+            const [about, path] = line.split('\t')
+            const content = about.split(' ')[2]
+            const time = before[path]?.content === content ? before[path].time : now
+            seen[path] = { content, time }
+            utimesSync(path, time, time)
+          }
+          mkdirSync('target', { recursive: true })
+          writeFileSync(list, JSON.stringify(seen))
+
+      - name: Install Rust
+        run: rustup toolchain install
+
+      # The marks around each command are read by scripts/try.mjs.
+      - name: Run
+        timeout-minutes: 25 # leaves time to hand over what is there
+        shell: bash # with pipefail, or the code of a command is lost
+        env:
+          RUN: ${{ inputs.run }}
+        run: |
+          refuse() { echo "::error::refused: $1"; echo "Refused: $1" >> "$GITHUB_STEP_SUMMARY"; exit 2; }
+          touch target/start
+          IFS=';' read -r -d '' -a asked <<< "$RUN" || true
+          split() { local list; list="$(xargs -n 1 printf '%s\n' <<< "$1")" && mapfile -t words <<< "$list"; }
+          some=
+          for one in "${asked[@]}"; do
+            split "$one" || refuse "$one"
+            case "${words[0]:-}" in
+              '') continue ;;
+              check | look | words | play | tap | song | sounds | pictures | scenes | web | test | times) some=yes ;;
+              *) refuse "${words[0]}" ;;
+            esac
+          done
+          [ -n "$some" ] || refuse "nothing to run"
+
+          failed=0
+          for one in "${asked[@]}"; do
+            split "$one"
+            case "${words[0]:-}" in
+              '') continue ;;
+              test) command=(cargo "${words[@]}") ;;
+              times) command=(cargo run --quiet --release -p planet --example times) ;;
+              *) command=(cargo x "${words[@]}") ;;
+            esac
+            start=$SECONDS
+            echo "=== ${words[*]}"
+            code=0
+            "${command[@]}" 2>&1 | tee "$RUNNER_TEMP/said" || code=$?
+            [ "$code" = 0 ] || failed=1
+            echo "=== code $code, $((SECONDS - start)) s"
+            {
+              echo "### ${words[*]}"
+              echo "Code $code, $((SECONDS - start)) s"
+              echo '~~~~text'
+              tail -c 200000 "$RUNNER_TEMP/said"
+              echo
+              echo '~~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$failed"
+
+      - name: Hand over the pictures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: look
+          path: .look
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Was anything built?
+        id: built
+        if: ${{ !cancelled() }}
+        run: |
+          [ -e target/start ] || exit 0
+          new="$(find target -path '*/.fingerprint/*' -newer target/start -print -quit)"
+          [ -z "$new" ] || echo "new=yes" >> "$GITHUB_OUTPUT"
+          du -sh target
+
+      - name: Keep what was built
+        if: ${{ !cancelled() && steps.built.outputs.new }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}

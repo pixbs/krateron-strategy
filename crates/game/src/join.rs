@@ -566,7 +566,13 @@ mod tests {
             for (at, tile) in state.tiles.iter_mut().enumerate().filter(|(_, tile)| tile.land) {
                 let side = state.sides[at % state.sides.len()];
                 tile.side = Some(side);
-                let unit = rules::Unit { side, rank: rules::Rank::Three, born: at as u32, acted: true };
+                let unit = rules::Unit {
+                    side,
+                    rank: rules::Rank::Three,
+                    born: at as u32,
+                    acted: true,
+                    ember: false,
+                };
                 tile.unit = tile.unit.or(Some(unit));
             }
             save.won.insert(level.id, state);

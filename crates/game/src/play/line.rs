@@ -708,7 +708,7 @@ fn all() -> Vec<Words> {
         for (rank, acted) in
             [(Rank::One, false), (Rank::Two, false), (Rank::Three, false), (Rank::Three, true)]
         {
-            state.tiles[HERE].unit = side.map(|side| Unit { side, rank, born: 0, acted });
+            state.tiles[HERE].unit = side.map(|side| Unit { side, rank, born: 0, acted, ember: false });
             all.push(about(&state, HERE));
         }
         state.tiles[HERE].unit = None;
@@ -737,7 +737,7 @@ fn all() -> Vec<Words> {
     let text = words::sentences([word!("stuck.text"), word!("stuck.open")]);
     all.push(Words::new(word!("stuck.name"), text));
     all.push(offer());
-    let by = |side, rank| Unit { side, rank, born: 0, acted: true };
+    let by = |side, rank| Unit { side, rank, born: 0, acted: true, ember: false };
     let (yellow, green) = (by(Side::Yellow, Rank::Two), by(Side::Green, Rank::Three));
     let stood = Tile { unit: Some(by(PLAYER, Rank::One)), cover: Cover::High, ..state.tiles[HERE] };
     let losses = [
