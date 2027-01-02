@@ -396,6 +396,22 @@ mod tests {
     }
 
     #[test]
+    fn until_the_first_touch_it_turns_by_itself() {
+        for scene in &ALL[1..] {
+            let mut hand = Hand::of(scene);
+            // The finger that led here lifts, and a phone is turned.
+            hand.place.input(&mut hand.shared, Input::Release { id: 1, x: 390., y: 1400. });
+            hand.place.input(&mut hand.shared, Input::Screen(PHONE));
+            let before = hand.view().lon;
+            assert!((hand.view().lon - before).abs() > 1., "{scene}");
+            hand.press(1, AT);
+            hand.lift(1, AT);
+            let touched = hand.view();
+            assert_eq!(hand.view(), touched, "{scene}");
+        }
+    }
+
+    #[test]
     fn what_was_turned_stays_so() {
         for scene in ALL {
             let mut hand = Hand::of(scene);
