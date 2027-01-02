@@ -146,7 +146,11 @@ pub fn known(state: &State, side: Side) -> Cow<'_, State> {
         ..state.clone()
     };
     for other in Side::ALL.into_iter().filter(|other| *other != side) {
-        known.learnt[other as usize].clear();
+        let is_his =
+            |tile: &Tile| tile.side == Some(other) || tile.unit.is_some_and(|unit| unit.side == other);
+        if !known.tiles.iter().any(is_his) {
+            known.learnt[other as usize].clear();
+        }
     }
     for at in (0..now.len()).filter(|at| known.tiles[*at].cover == Cover::Base) {
         let store = state.stores.get(&at).filter(|_| now[at]).copied();
