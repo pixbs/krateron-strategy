@@ -29,6 +29,8 @@ enum Item {
     Leaderboards,
     Settings,
     Guide,
+    /// Whom one has met and where one was. Only on the map.
+    Logbook,
     Again,
     /// In its place in a try on the weekly planet.
     GiveUp,
@@ -41,11 +43,12 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 9] = [
+    const ALL: [Item; 10] = [
         Item::Achievements,
         Item::Leaderboards,
         Item::Settings,
         Item::Guide,
+        Item::Logbook,
         Item::Again,
         Item::GiveUp,
         Item::Map,
@@ -169,10 +172,11 @@ impl Pause {
 
     /// What has a key, as Tab goes through them.
     fn items(&self) -> impl Iterator<Item = Item> + use<> {
-        let (map, tries, asks) = (self.map, self.tries, self.asks);
+        let (map, store, tries, asks) = (self.map, self.store, self.tries, self.asks);
         let joined = self.joined.map(|(_, joined)| joined);
         Item::ALL.into_iter().filter(move |item| match item {
             Item::Map => !map,
+            Item::Logbook => map && !store,
             Item::Again => !map && !tries,
             Item::GiveUp => tries,
             Item::Achievements | Item::Leaderboards => joined.is_some(),
@@ -190,6 +194,7 @@ impl Pause {
             Item::Again => ("again", word!("key.again")),
             Item::GiveUp => ("close", word!("key.give-up")),
             Item::Guide => ("guide", word!("key.guide")),
+            Item::Logbook => ("logbook", word!("key.logbook")),
             Item::Settings => ("settings", word!("key.settings")),
             Item::Achievements => ("trophy", word!("key.achievements")),
             Item::Leaderboards => ("podium", word!("key.leaderboards")),
@@ -414,6 +419,7 @@ impl Pause {
             Item::GiveUp => return Paused::Go(Go::GiveUp),
             Item::Settings => return Paused::Go(Go::Settings),
             Item::Guide => return Paused::Go(Go::Guide(None)),
+            Item::Logbook => return Paused::Go(Go::Logbook),
             Item::Achievements | Item::Leaderboards => {
                 let what = if item == Item::Achievements { "achievements" } else { "leaderboards" };
                 if self.asks {

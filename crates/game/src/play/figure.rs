@@ -1,6 +1,6 @@
 //! Who speaks: the figure at the left or at the right edge, behind the sheet with its words.
 
-use kit::Picture;
+use kit::{Picture, Tone};
 use kit::character::{self, Character, Now, Speech, Who};
 use rules::{Figure, Mood};
 
@@ -34,8 +34,39 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
     }
 }
 
-pub(super) fn name(who: Figure) -> &'static str {
+pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
+}
+
+/// Somebody who stands there and says nothing just now.
+#[derive(Default)]
+pub(crate) struct Portrait(Option<(Who, Character)>);
+
+impl Portrait {
+    /// With his upper left corner there. `dark`: only his shape. `seconds`: any clock that goes on.
+    pub fn draw(&mut self, picture: &mut Picture, [x, y]: [i32; 2], who: Figure, dark: bool, seconds: Option<f64>) {
+        let Some(who) = known(who).1 else { return };
+        let (_, figure) = match self.0.take_if(|(is, _)| *is == who) {
+            Some(drawn) => self.0.insert(drawn),
+            None => self.0.insert((who, Character::new(who))),
+        };
+        let now = Now {
+            seconds: seconds.unwrap_or(0.0),
+            mood: character::Mood::Calm,
+            speech: Speech::default(),
+            still: dark || seconds.is_none(),
+        };
+        if !dark {
+            return figure.draw(picture, [x, y], false, picture.sky, &now);
+        }
+        // What is not sky is he.
+        let (width, height) = (character::WIDTH, character::HEIGHT);
+        let mut shape = Picture::new(width as usize, height as usize, Tone::Glacier);
+        figure.draw(&mut shape, [0; 2], false, Tone::Glacier, &now);
+        for (at, _) in (0..).zip(&shape.tones).filter(|(_, tone)| **tone != Tone::Glacier) {
+            picture.set(x + at % width, y + at / width, Tone::Shade);
+        }
+    }
 }
 
 /// Whether the one who says the last of these stands at the right. Who comes first stands at the left, who answers at

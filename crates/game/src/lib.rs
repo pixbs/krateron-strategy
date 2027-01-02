@@ -12,6 +12,7 @@ mod free;
 mod guide;
 mod join;
 mod languages;
+mod logbook;
 mod map;
 pub mod match_;
 mod music;
@@ -354,6 +355,7 @@ impl Game {
         let over = matches!(
             go,
             Go::Store
+                | Go::Logbook
                 | Go::Guide(_)
                 | Go::Settings
                 | Go::Languages

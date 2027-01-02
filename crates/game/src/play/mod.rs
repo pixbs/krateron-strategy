@@ -1,7 +1,7 @@
 //! A match on the screen. Each part of it has its own file.
 
 pub(crate) mod ending;
-mod figure;
+pub(crate) mod figure;
 pub(crate) mod hand;
 pub(crate) mod hud;
 pub(crate) mod lesson;

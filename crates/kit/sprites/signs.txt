@@ -513,6 +513,17 @@ nn...nn
 ..nn...
 ..nn...
 
+logbook 11 9
+nnnn...nnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+nnnnn.nnnnn
+.nnnn.nnnn.
+...nn.nn...
+
 link 15 9
 ...nn.....nn...
 .nnwwnn.nnwwnn.

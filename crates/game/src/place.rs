@@ -15,7 +15,7 @@ use crate::save::Save;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
+    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, logbook, map, play, settings,
     store, title,
 };
 
@@ -341,6 +341,8 @@ pub(crate) enum Go {
     Left,
     /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
     Guide(Option<Skill>),
+    /// Whom one has met and where one was. The pause of the map waits as it is.
+    Logbook,
     /// Where coins buy looks. The map waits as it is.
     Store,
     /// The settings. The pause they were opened from waits as it is.
@@ -373,6 +375,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Connect(opens) => Box::new(anew::Page::connect(shared, opens)),
         Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
+        Go::Logbook => Box::new(logbook::Logbook::default()),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Languages => Box::new(languages::Languages::default()),

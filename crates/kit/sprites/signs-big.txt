@@ -942,6 +942,25 @@ nnnn......nnnn
 ....nnnn......
 ....nnnn......
 
+logbook 20 17
+nnnnnn........nnnnnn
+nnnnnnnn....nnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+nnnnnnnnn..nnnnnnnnn
+..nnnnnnn..nnnnnnn..
+....nnnnn..nnnnn....
+......nnn..nnn......
+
 link 30 18
 .......nn............nn.......
 ......nnnn..........nnnn......
