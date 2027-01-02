@@ -276,7 +276,7 @@ starves.text: {units} unit padam setelah giliran ini, lalu hilang.
 wins.name: {side}: {turns} giliran
 wins.text: Lalu mereka menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 can-win.name: Kamu bisa menang
-can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Giliran ekstra tak mengurangi skor.
+can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Mulai kini giliran tak mengurangi skor.
 hold.name: Lahan cukup
 hold.text: Bertahan {turns} giliran lagi, lalu kamu menang.
 cut.name: Lahanmu terbelah

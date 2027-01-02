@@ -1,6 +1,6 @@
 # More to play
 
-The plan of version 1.1: skills, four new things they open, and how their prices were measured. It is built. **Where `docs/rules.md`, `docs/play.md` or `docs/interface.md` say something else, they win**: since then a skill has a name, a line and a picture, a planet gives it for good, and there is a fourth chain, towers.
+The plan of version 1.1: skills, four new things they open, and how their prices were measured. It is built. **Where `docs/rules.md`, `docs/play.md` or `docs/interface.md` say something else, they win**: since then a skill has a name, a line and a picture, a planet gives it for good, and there are seven chains.
 Taken from games where a side learns what it may do: one tree for all sides, paid with the same ore as everything else, a price that grows. Nothing else was taken.
 
 ## Where it exists
@@ -29,9 +29,12 @@ Taken from games where a side learns what it may do: one tree for all sides, pai
 | Rank | Rank 2 | none | Rank 3 |
 | Energy | Panels | **Crossing** | **Again** |
 | Ore | Drill | **Harvest** | **Deep drill** |
-| Towers | Tower | High tower | none |
+| Towers | Tower | High tower | Gate |
+| Ways | Long walk | Ram | Landing |
+| Care | Bright panels | Ember | Gardener |
+| Trade | Salvage | Barter | Call-up |
 
-Four skills open what 1.0 has. Four are new, in bold. A fifth, with which units closed the land beside them, was too strong and went out again (#322): now only towers do. Rank 3 follows Rank 2 and keeps the price of tier 3. Without a skill a side buys units of rank 1, moves and claims: level 2.
+Rank 2, Rank 3, Panels and Drill open what 1.0 has. Those in bold were new in 1.1, Gate and the last three rows in 2.0.0: "The new ten". A fifth, with which units closed the land beside them, was too strong and went out again (#322): now only towers do. Rank 3 follows Rank 2 and keeps the price of tier 3. Without a skill a side buys units of rank 1, moves and claims: level 2.
 
 | Id | Rule |
 |---|---|
@@ -187,7 +190,7 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 | Units or bases that guard land | Only towers do (#322) |
 | Islands only Crossing reaches | The goal counts land. All land stays in reach on foot (#37) |
 | Sides with trees or first skills of their own | A side is a colour |
-| Fog, treaties, fights at a distance, strength in points | Another game |
+| Treaties, fights at a distance, strength in points | Another game |
 | The rival that looks ahead (#38), the second campaign (#42) | They stay in "Later". #38 then plans a whole chain |
 
 ## Assumed

@@ -15,7 +15,7 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | Units shell, houses saucer, ground moss. From green to white, as far as she has got: 88, 89 and 90 in the green of moss. 91 turns bone white in round 3. 92 is bone white and turns green again in round 6, when the owners are home |
 | Order | 88 first, then 89, 90 and 91 in any order, 92 last |
 
-In a level: `ground moss` on all five. `colours moss` on 88, 89 and 90. On 91 `colours moss`, then `when round 3 colours bone`. On 92 `colours bone`, then `when round 6 colours moss`.
+In a level: `ground moss` on all five. `colours moss` on 88, 89 and 90. On 91 `colours moss`, then `when round 3 colours bone`. On 92 `colours bone`, then `when round 6 colours moss`. Who has Gardener has Bright panels and Ember too: they stand before it in its chain.
 
 ## The planets
 

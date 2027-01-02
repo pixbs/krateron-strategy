@@ -45,7 +45,7 @@ planet.33.start.1.ring: El líder azul tiene aquí su base principal. Un rango 2
 planet.33.start.2.ring: Aprende el Rango 2 también aquí, asciende una unidad y toma la base azul antes de que tomen la tuya.
 planet.33.start.3.ring: Tu taladro convierte 3 de energía en 2 de mineral. Aquí ya tienes los Paneles: cada uno alimenta a dos unidades.
 planet.33.base.1.ring: Tu base cayó. Se levanta otra, más pobre. Protégela.
-planet.33.poor.1.ring: Te sobra energía y te falta mineral. Un taladro convierte 3 de energía en 2 de mineral cada turno.
+planet.33.poor.1.ring: Te sobra energía y te falta mineral. Un taladro convierte 3 de energía en 2 de mineral cada turno. Es una de las habilidades.
 planet.33.win.1.ring: El basalto vuelve a ser un solo pueblo. El taladro es tuyo.
 planet.33.win.2.ring: El líder azul pidió trabajo. Le dije: «Cuenta las agujas de roca».
 planet.33.win.3.ring: Un mensaje. De un tal Capucha. Dice que es urgente, y muy triste.

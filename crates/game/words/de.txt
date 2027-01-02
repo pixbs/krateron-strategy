@@ -283,7 +283,7 @@ wins.name: {side}: noch {turns} Züge
 wins.name turns=1: {side}: noch {turns} Zug
 wins.text: Dann gewinnen sie. Nimm mehr Land, als sie zurückholen können.
 can-win.name: Du kannst gewinnen
-can-win.text: Gewinne jetzt, oder hol dir erst den ganzen Planeten. Mehr Züge kosten keine Punkte.
+can-win.text: Gewinne jetzt, oder hol dir erst den ganzen Planeten. Züge ab jetzt kosten keine Punkte.
 hold.name: Genug Land
 hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
 hold.text: Halte es noch {turns} Züge, dann gewinnst du.

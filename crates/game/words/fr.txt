@@ -318,7 +318,7 @@ wins.name: {side} gagnent dans {turns} tours
 wins.name turns=1: {side} gagnent au prochain tour
 wins.text: Prends plus de terrain qu’ils ne peuvent en reprendre.
 can-win.name: Tu peux gagner
-can-win.text: Gagne maintenant, ou prends d’abord toute la planète. Des tours en plus ne coûtent aucun point.
+can-win.text: Gagne maintenant, ou prends d’abord toute la planète. À partir d’ici, les tours ne coûtent aucun point.
 hold.name: Assez de terrain
 hold.text turns=one: Tiens-le encore {turns} tour, et tu gagnes.
 hold.text: Tiens-le encore {turns} tours, et tu gagnes.

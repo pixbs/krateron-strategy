@@ -11,7 +11,7 @@ Far out. Planets 121 to 124, `coral.txt`. The voice: `docs/story.md`.
 | The joke | Each connection is wrong, and Plug is sure that the people are |
 | The end | The right number, at last. "Speak, please." Nothing. "Nobody there. Wrong number" |
 | Who speaks | Plug (`plug`), new. It passes on what the other end says: "They say". Ring, Hood |
-| The look | Each planet is the home of another people, with its own units, buildings, ground and colours: a wrong connection every time. 121 white shell on white skin. 122 saucer on moss. 123 stealth keep on black plates. 124 tether on the moor, the exchange itself, and on its lines the three from before |
+| The look | Each planet is the home of another people, with its own units, buildings, ground and colours: a wrong connection every time. 121 white shell on white skin. 122 saucer on moss. 123 stealth keep on black plates. 124 the exchange itself, on the moor, and on its lines the three from before |
 | It gives | Coins. Its four looks are those of four peoples, which the store has already |
 | Order | 121, then 122 and 123 in any order, both open 124 |
 | Red has for certain | Rank 2, Panels, Drill, Ram. No planet needs more |

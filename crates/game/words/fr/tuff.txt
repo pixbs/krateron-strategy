@@ -45,7 +45,7 @@ planet.33.start.1.ring: Leur chef a sa base principale ici. Un rang 2 entre dans
 planet.33.start.2.ring: Apprends le Rang 2 ici aussi, fais passer une unité au rang 2, et prends leur base avant qu’ils ne prennent la tienne.
 planet.33.start.3.ring: Ta foreuse change 3 d’énergie en 2 de minerai. Ici, tu connais déjà les Panneaux : chacun nourrit deux unités.
 planet.33.base.1.ring: Ta base est tombée. Une nouvelle se dresse, plus pauvre. Garde-la bien.
-planet.33.poor.1.ring: Tu as de l’énergie en trop, et peu de minerai. Une foreuse change 3 d’énergie en 2 de minerai par tour.
+planet.33.poor.1.ring: Tu as de l’énergie en trop, et peu de minerai. Une foreuse change 3 d’énergie en 2 de minerai par tour. C’est une des techniques.
 planet.33.win.1.ring: Le basalte ne fait plus qu’un seul peuple. La foreuse est à toi.
 planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les aiguilles de roche.
 planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urgent, et très triste.
