@@ -60,13 +60,15 @@ fn codes(lengths: &[u8]) -> impl Iterator<Item = (usize, u8)> {
 
 #[allow(dead_code, reason = "the game asks")]
 pub fn unpack(packed: &[u8]) -> Vec<u8> {
-    let mut bits = Bits { file: packed.iter(), held: 0, count: 0 };
+    let mut bits = Bits { file: packed, held: 0, count: 0 };
     let size = bits.take(SIZE);
     // For all that the next bits can be: whose code they begin with.
     let [bytes, ways] = SYMBOLS.map(|symbols| {
         let lengths: Vec<u8> = (0..symbols).map(|_| bits.take(4) as u8).collect();
-        let places = codes(&lengths).flat_map(|code| std::iter::repeat_n(code, 1 << (MOST - code.1)));
-        places.collect::<Vec<_>>()
+        let places = |(symbol, bits): (usize, u8)| {
+            std::iter::repeat_n((symbol as u16, bits), 1_usize << (MOST - bits))
+        };
+        codes(&lengths).flat_map(places).collect::<Vec<_>>()
     });
     let mut file = Vec::with_capacity(size);
     while file.len() < size {
@@ -88,16 +90,21 @@ pub fn unpack(packed: &[u8]) -> Vec<u8> {
 }
 
 struct Bits<'a> {
-    file: std::slice::Iter<'a, u8>,
+    file: &'a [u8],
     held: u64,
     count: u8,
 }
 
 impl Bits<'_> {
     fn next(&mut self, bits: u8) -> usize {
-        while self.count < bits {
-            self.held = self.held << 8 | u64::from(*self.file.next().unwrap_or(&0));
-            self.count += 8;
+        if self.count < bits {
+            // Behind the end there is nothing.
+            let (next, rest) = self.file.split_at(self.file.len().min(4));
+            let mut four = [0; 4];
+            four[..next.len()].copy_from_slice(next);
+            self.held = self.held << 32 | u64::from(u32::from_be_bytes(four));
+            self.count += 32;
+            self.file = rest;
         }
         (self.held >> (self.count - bits)) as usize & ((1 << bits) - 1)
     }
@@ -108,10 +115,10 @@ impl Bits<'_> {
         next
     }
 
-    fn symbol(&mut self, places: &[(usize, u8)]) -> usize {
+    fn symbol(&mut self, places: &[(u16, u8)]) -> usize {
         let (symbol, bits) = places[self.next(MOST)];
         self.count -= bits;
-        symbol
+        symbol.into()
     }
 
     /// Back from its [`slot`].
