@@ -447,12 +447,14 @@ gift.free: Libero
 gift.size-6: Misura 6
 gift.rivals-3: 3 rivali
 gift.sharp: Astuzia
+gift.fog: Nebbia
 gift.hold: Resistere
 gift.end: Tutti
 gift-text.free: Pianeti senza nome.
 gift-text.size-6: Misura 6 nel gioco libero.
 gift-text.rivals-3: Un terzo rivale nel gioco libero.
 gift-text.sharp: I rivali più astuti nel gioco libero.
+gift-text.fog: La nebbia nel gioco libero.
 gift-text.hold: Un nuovo obiettivo nel gioco libero.
 gift-text.end: Unità ed edifici di tutti i popoli, nel negozio.
 
@@ -684,6 +686,7 @@ logbook.commander.1: Avete visto le nostre mura? Fate pure con calma, prego.
 logbook.commander.2: Pagina due di novanta. Quale torre vi è piaciuta di più?
 logbook.siren.1: Attenzione. Oggi tutti hanno un ottimo aspetto. Parlo di voi.
 logbook.lamp.1: Come? Ah, sì. Finisco solo la pagina.
+logbook.lamp.2: Adesso leggo vicino alla finestra. Non ha ancora bussato nessuno.
 logbook.pilot.1: Vi parla il vostro pilota. Siamo esattamente dove avevo previsto.
 logbook.knight.1: Ho giurato di custodire questo. Sono quasi sicuro di che cosa sia.
 logbook.kettle.1: Prima ci si siede. A chi dice no, piatto piccolo.

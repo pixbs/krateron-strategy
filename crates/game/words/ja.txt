@@ -416,12 +416,14 @@ gift.free: 自由対戦
 gift.size-6: サイズ6
 gift.rivals-3: 相手3人
 gift.sharp: 賢い相手
+gift.fog: 霧
 gift.hold: 守りきる
 gift.end: みんな
 gift-text.free: 名前のない星で遊べる。
 gift-text.size-6: 自由対戦でサイズ6が選べる。
 gift-text.rivals-3: 自由対戦で3人目の相手が選べる。
 gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
+gift-text.fog: 自由対戦で霧が選べる。
 gift-text.hold: 自由対戦で新しい目標が選べる。
 gift-text.end: ストアでみんなのユニットと建物が選べる。
 
@@ -651,6 +653,7 @@ logbook.commander.1: 我々の壁は、もうごらんになりましたか。�
 logbook.commander.2: 90ページのうち、2ページ目です。どの塔が、いちばんお気に召しましたか。
 logbook.siren.1: お知らせします。本日は皆さま、とてもお元気そうです。あなたのことです。
 logbook.lamp.1: え。ああ、はい。このページだけ、読んでしまいますので。
+logbook.lamp.2: 今は窓辺で読んでいます。まだ誰もノックしません。
 logbook.pilot.1: 機長です。ただいま、予定どおりの場所におります。
 logbook.knight.1: これを守ると誓いました。何なのかは、ほぼ分かっております。
 logbook.kettle.1: まず座って。いらないって言う人は、小皿ね。
