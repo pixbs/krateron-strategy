@@ -340,7 +340,8 @@ mod tests {
     #[test]
     fn the_plug_clicks_into_its_socket_and_out_again() {
         let clicks = |at: &usize| {
-            super::note(Who::Plug, Mood::Calm, "One moment.", *at) == Some(Sound::Voice(Who::Plug, super::MARK))
+            super::note(Who::Plug, Mood::Calm, "One moment.", *at)
+                == Some(Sound::Voice(Who::Plug, super::MARK))
         };
         assert_eq!((0..11).filter(clicks).collect::<Vec<_>>(), [0, 10]);
     }
