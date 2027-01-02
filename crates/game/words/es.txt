@@ -6,6 +6,7 @@
 #   Hood       Capucha, he: `un tal Capucha`. His cloak is `capa`
 #   Machine    Máquina, `ella`       Officer    Funcionario, at a counter too
 #   Lady       Señora                Commander  Comandante
+#   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
 # The galaxies, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
@@ -585,6 +586,9 @@ who.officer: Funcionario
 who.ticket: Funcionario
 who.lady: Señora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Caballero
+who.pilot: Piloto
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}

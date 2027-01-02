@@ -675,6 +675,10 @@ who.officer: Officer
 who.ticket: Officer
 who.lady: Lady
 who.commander: Commander
+# A loudspeaker that warns, a great helm, a helmet with a mask.
+who.siren: Siren
+who.knight: Knight
+who.pilot: Pilot
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
