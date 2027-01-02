@@ -13,7 +13,7 @@ use planet::build::sphere::radius;
 use planet::{Camera, Frame, View};
 use rules::{
     Command, Cover, DRILL_EATS, Event, Rank, Refusal, Side, Skill, State, Store, TileId, apply, drill_gives,
-    guard, income, needs, neighbours, realms,
+    guard, income, needs, neighbours, realms, yields,
 };
 
 use crate::place::{self, Place, Shared};
@@ -72,7 +72,7 @@ const fn walk(from: TileId, to: TileId) -> Command {
 
 // Around tile 2 lie 1 6 7 3 22 19, from the top to the right.
 
-/// In the order of `Skill::ALL`.
+/// In the order of `Skill::FIRST`.
 const SKILLS: [Play; 10] = [
     Play {
         state: "0-8 19 22 24\nred 3 4 7 8 22 24\nblue 2\nbase 8\nstore 8 9 9\n\
@@ -401,7 +401,8 @@ fn gives(state: &State, at: TileId) -> Store {
     }
     match (tile.cover, tile.side) {
         (Cover::Drill, Some(side)) => Store { ore: drill_gives(state, side), energy: -DRILL_EATS },
-        (cover, _) => income(cover),
+        (cover, Some(side)) => yields(state, side, cover),
+        (cover, None) => income(cover),
     }
 }
 
@@ -595,7 +596,7 @@ fn near(frame: Frame) -> f64 {
 fn all(picture: &mut Picture) {
     let (width, height) = (picture.width as i32, picture.height as i32);
     let beside = if width < height { 2 } else { 4 };
-    let shown = Skill::ALL.map(Shown::skill).into_iter().chain((0..PAGES.len()).map(Shown::page));
+    let shown = Skill::FIRST.map(Shown::skill).into_iter().chain((0..PAGES.len()).map(Shown::page));
     let high = height / (SKILLS.len() + PAGES.len()).div_ceil(beside as usize) as i32;
     for (i, mut shown) in shown.enumerate() {
         let (i, wide) = (i as i32, width / beside / 2);
@@ -648,7 +649,7 @@ mod tests {
             Shown::of(play).turns.iter().map(|turn| turn.refused.map(|(_, _, rank)| rank)).collect()
         };
         let (three, nobody) = (Some(Some(Rank::Three)), Some(None));
-        for (skill, play) in Skill::ALL.into_iter().zip(&SKILLS) {
+        for (skill, play) in Skill::FIRST.into_iter().zip(&SKILLS) {
             let expected = match skill {
                 Skill::Tower => vec![None, None, three],
                 Skill::High => vec![None, None, nobody],
