@@ -76,14 +76,14 @@ key.new: New
 key.small: Small
 key.middle: Middle
 key.large: Large
-# So much of the land wins the match: 40, 60 or 80 percent. Each tap is the next one. Room: 62 pixels.
+# So much of the land wins the match: 40, 60 or 80 percent. Each tap is the next one. Room: 57 pixels.
 key.land: Land {percent}%
 # What the planet is made of: ice, moss, sand. Each tap is the next one, the planet above shows it. Room: 62 pixels.
 key.ground: Ground
 # The colours of the planet, in the same way. Room: 62 pixels.
 key.colours: Colours
 # Free play has three places against the player. Each has a tab, and under its figure stands who sits there. The same words
-# stand on the keys that choose it. Room: 62 pixels.
+# stand on the keys that choose it. Room: 57 pixels.
 # How cleverly a rival plays, 1 to 3. Not how strong its units are.
 seat.sharp: Sharp {sharp}
 # A friend at the same device. Any person, man or woman.
