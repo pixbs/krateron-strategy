@@ -62,11 +62,11 @@ pub(crate) fn place(state: &State, nth: usize) -> Option<TileId> {
             _ => None,
         })
     };
-    let cause = || match one.when {
+    let cause = |when: When| match when {
         When::Falls(at) | When::Taken(at) => Some(at),
         _ => None,
     };
-    tile.or_else(store).or_else(cause)
+    tile.or_else(store).or_else(|| cause(one.when)).or_else(|| one.or.and_then(cause))
 }
 
 /// The first, second or third thing of the level that somebody speaks of, once it has happened: its place in the list.

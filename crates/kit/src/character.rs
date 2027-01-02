@@ -16,6 +16,8 @@ const PIXELS: usize = (WIDTH * HEIGHT) as usize;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Who {
     Ring,
+    /// The ring of the other half of basalt: the same, in the light of its side.
+    Other,
     Pilot,
     Hood,
     Siren,
@@ -27,6 +29,7 @@ pub enum Who {
     Harp,
     Kettle,
     Lamp,
+    Bellows,
     Cage,
 }
 
@@ -137,10 +140,13 @@ struct Figure {
     moves: fn(&mut Play, &Now) -> usize,
 }
 
+/// Two are drawn from it.
+static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
+
 /// In the order of [`Who`].
-static FIGURES: [Figure; 13] = [
+static FIGURES: [Figure; 14] = [
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
         half: 50,
         high: 32.0,
@@ -150,6 +156,20 @@ static FIGURES: [Figure; 13] = [
         lifted: 0,
         mouth: false,
         ink: Tone::Snow,
+        wave: ring_wave,
+        moves: ring_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(RING)),
+        rest: 6,
+        half: 50,
+        high: 32.0,
+        bend: 14.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Blue,
         wave: ring_wave,
         moves: ring_moves,
     },
@@ -306,6 +326,20 @@ static FIGURES: [Figure; 13] = [
         ink: Tone::Snow,
         wave: lamp_wave,
         moves: lamp_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/bellows.bin"))),
+        rest: 7,
+        half: 52,
+        high: 26.0,
+        bend: 12.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: bellows_wave,
+        moves: bellows_moves,
     },
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
@@ -561,6 +595,23 @@ fn lamp_moves(play: &mut Play, now: &Now) -> usize {
     let every = if now.speech.loud.is_some() { 2 } else { 7 };
     play.turn += usize::from(play.count.is_multiple_of(every));
     play.turn % 3 * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
+}
+
+/// Gusts of air that run to the nozzle, and with each stroke the whole of it swells.
+fn bellows_wave(q: f64, t: f64) -> f64 {
+    (q * 0.9 - t * 13.0).sin().abs()
+        * (q * 0.31 - t * 4.0).sin().abs()
+        * (0.45 + 0.55 * (t * 3.2).sin().abs())
+}
+
+/// It breathes, three steps from narrow to wide × five turns.
+fn bellows_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let stroke = if now.speech.loud.is_some() { 0.24 } else { 0.7 };
+    swing(now.seconds / stroke, 3) * 5 + five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2)
 }
 
 /// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.

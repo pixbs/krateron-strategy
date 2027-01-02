@@ -130,6 +130,7 @@ key.motion: Animation
 key.speed-1: Allure 1
 key.speed-2: Allure 2
 key.speed-3: Allure 3
+key.follow: Suivre
 key.talks-once: Dialogues une fois
 key.talks-every: Dialogues toujours
 key.unhear: Réécouter
@@ -607,6 +608,7 @@ who.knight: Chevalier
 who.pilot: Pilote
 who.kettle: Bouilloire
 who.lamp: Lanterne
+who.bellows: Soufflet
 who.cage: Cage
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.

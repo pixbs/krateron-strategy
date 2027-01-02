@@ -25,13 +25,14 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Harp, "harp", HEIGHTS),
     (Who::Kettle, "kettle", HEIGHTS + 1),
     (Who::Lamp, "lamp", HEIGHTS + 1),
+    (Who::Bellows, "bellows", HEIGHTS + 1),
     (Who::Cage, "cage", HEIGHTS),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
-/// the whistle of the kettle, the lens of the lamp as it clicks on.
+/// the whistle of the kettle, the lens of the lamp as it clicks on, the hammer of the smith.
 const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
@@ -148,15 +149,21 @@ impl Ear {
     }
 }
 
+/// Whose notes `who` has, and how many heights lower: the other ring speaks with the voice of the ring.
+fn voice(who: Who) -> (Who, i32) {
+    if who == Who::Other { (Who::Ring, 1) } else { (who, 0) }
+}
+
 /// The note `who` gives to the letter at `index` of a text, if that one is heard.
 fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
+    let (who, lower) = voice(who);
     VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
     let last = index + 1 == text.chars().count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
         Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
-        Who::Ticket => last,
+        Who::Ticket | Who::Bellows => last,
         _ => false,
     };
     if marks {
@@ -196,7 +203,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         Who::Kettle => (first - 1, 3.0 * through(text, index)),
         _ => (first, bow * far),
     };
-    let note = first + i32::from(own) + run.round() as i32 + moved;
+    let note = first + i32::from(own) + run.round() as i32 + moved - lower;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
     let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
     Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
@@ -229,7 +236,7 @@ fn flat(mood: Mood, letter: char, word: usize) -> u8 {
 impl Output {
     /// Somebody is about to speak: a shell loads the notes while they come.
     pub(crate) fn will_speak(&mut self, who: Who) {
-        self.speaker = Some(who);
+        self.speaker = Some(voice(who).0);
     }
 
     /// The letters of `text` from `before` to `now` appear. However many they are, one is heard.
@@ -363,7 +370,7 @@ mod tests {
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
         assert_eq!([Who::Cap, Who::Lamp].map(marks), [[10, 16]; 2]);
-        assert_eq!(marks(Who::Ticket), [16]);
+        assert_eq!([Who::Ticket, Who::Bellows].map(marks), [[16]; 2]);
     }
 
     #[test]
@@ -379,6 +386,13 @@ mod tests {
         let notes = [0, 11, 12, 14, 25, 26].map(|at| super::note(Who::Kettle, Mood::Calm, text, at));
         let sentence = [3, 6, super::MARK].map(|note| Some(Sound::Voice(Who::Kettle, note)));
         assert_eq!((&notes[..3], &notes[3..]), (&sentence[..], &sentence[..]));
+    }
+
+    #[test]
+    fn the_other_ring_is_the_ring_a_step_lower() {
+        let note = |who| super::note(who, Mood::Calm, "a", 0);
+        let notes = [4, 3].map(|note| Some(Sound::Voice(Who::Ring, note)));
+        assert_eq!([note(Who::Ring), note(Who::Other)], notes);
     }
 
     #[test]

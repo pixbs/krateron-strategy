@@ -110,6 +110,7 @@ key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Следить
 key.talks-once: Диалоги один раз
 key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
@@ -632,6 +633,7 @@ who.knight: Рыцарь
 who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
+who.bellows: Мехи
 who.cage: Клетка
 
 # SCREEN READER
