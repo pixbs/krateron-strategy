@@ -502,7 +502,8 @@ impl Control {
         let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
         let to = zooms.map(|zoom| self.facing(from, middle, zoom)).find(|v| self.sees(*v, tiles))?;
         let from = self.nearby(from, to.zoom);
-        let part = |i: i32| if i == 0 { from } else { self.righted(turn::part(from, to, f64::from(i) / 50.)) };
+        let part =
+            |i: i32| if i == 0 { from } else { self.righted(turn::part(from, to, f64::from(i) / 50.)) };
         (0..50).map(part).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
 

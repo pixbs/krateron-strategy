@@ -41,6 +41,8 @@ enum Item {
     Rival,
     /// The camera goes along with the rivals.
     Follow,
+    /// North comes up again, or the planet is a free ball.
+    North,
     Language,
     /// Once, or at every visit.
     Talks,
@@ -75,28 +77,29 @@ type Cell = [i32; 2];
 /// A key and its places on the grid, upright and lying.
 type Seat = (Item, Group, [Cell; 2]);
 
-/// Lying, the keys of the game stand behind this half step.
-const GRID_GAP: i32 = 8;
+/// Lying, what stands behind this half step has a free place before it.
+const GRID_GAP: i32 = 7;
 
 /// All keys but the star as Tab goes through them.
-const KEYS: [Seat; 10] = [
+const KEYS: [Seat; 11] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
-    (Item::Follow, Group::Picture, [[0, 6], [0, 6]]),
-    (Item::Language, Group::Words, [[1, 1], [1, 1]]),
-    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
-    (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
-    (Item::Rival, Group::Game, [[2, 0], [0, 10]]),
-    (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
-    (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
+    (Item::Language, Group::Words, [[1, 1], [0, 8]]),
+    (Item::Talks, Group::Words, [[1, 3], [0, 10]]),
+    (Item::Unhear, Group::Words, [[1, 5], [0, 12]]),
+    (Item::Rival, Group::Game, [[2, 0], [1, 1]]),
+    (Item::Follow, Group::Game, [[2, 2], [1, 3]]),
+    (Item::North, Group::Game, [[2, 4], [1, 5]]),
+    (Item::Anew, Group::Game, [[2, 6], [1, 7]]),
+    (Item::Privacy, Group::About, [[0, 6], [1, 11]]),
 ];
 
 /// The same on a device with a [`Service`].
 fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
     let [before @ .., privacy] = KEYS;
-    let more = [(Item::Service(service), Group::About, [[2, 4], [1, 9]]), privacy];
+    let more = [(Item::Service(service), Group::About, [[1, 7], [1, 13]]), privacy];
     before.into_iter().chain(more).collect()
 }
 
@@ -130,6 +133,7 @@ impl Item {
             },
             Item::Follow if settings.follow => ("follow", word!("key.follow"), true),
             Item::Follow => ("follow-off", word!("key.follow"), false),
+            Item::North => ("north", word!("key.north"), settings.north),
             Item::Language => ("language", word!("key.language"), true),
             Item::Talks if settings.retold => ("talk", word!("key.talks-every"), true),
             Item::Talks => ("talk-once", word!("key.talks-once"), true),
@@ -155,6 +159,7 @@ impl Item {
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
             Item::Follow => named!("key.follow"),
+            Item::North => named!("key.north"),
             Item::Service(service) => Named::new("", service.name()),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
@@ -171,6 +176,7 @@ impl Item {
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Follow => &[word!("key.follow")],
+            Item::North => &[word!("key.north")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
             Item::Unhear => &[word!("key.unhear")],
@@ -201,16 +207,19 @@ struct Plan {
 impl Plan {
     fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
         let plan = Self::laid(zones, service, false);
-        // Lying, long words get the free place between the groups.
-        let is_tight = !zones.upright && plan.is_tight;
-        if is_tight { Self::laid(zones, service, true) } else { plan }
+        // Long words get the free places lying, and upright the half step to the side.
+        if plan.is_tight { Self::laid(zones, service, true) } else { plan }
     }
 
     fn laid(zones: &Zones, service: Option<(Service, Player)>, close: bool) -> Self {
         let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         let lying = usize::from(!zones.upright);
         let seats = keys(service.map(|(service, _)| service)).into_iter();
-        let nearer = |[row, half]: Cell| [row, if close && half > GRID_GAP { half - 2 } else { half }];
+        let nearer = |[row, half]: Cell| match (close, zones.upright) {
+            (true, true) => [row, half / 2 * 2],
+            (true, false) if half > GRID_GAP => [row, half - 2],
+            _ => [row, half],
+        };
         let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
         // Rows, and half steps from the first key to the last.
         let rows = keys.iter().map(|(.., [row, _])| row + 1).max().unwrap_or(0);
@@ -291,7 +300,8 @@ impl Plan {
 
         let head = |group: Group| {
             let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
-            let ([line, left], [_, right]) = (own().min()?, own().max()?);
+            let [line, left] = own().min()?;
+            let [_, right] = own().filter(|[row, _]| *row == line).max()?;
             Some((group.head(), [(x(left) + x(right)) / 2, y(line)]))
         };
         let key = |(item, _, [line, half]): (Item, Group, Cell)| {
@@ -352,6 +362,7 @@ impl Page {
             Item::Talks => settings.retold = !settings.retold,
             Item::Rival => settings.rival = settings.rival % 3 + 1,
             Item::Follow => settings.follow = !settings.follow,
+            Item::North => settings.north = !settings.north,
         }
         shared.settle();
         shared.output.save = Some(shared.save.to_string());
@@ -543,6 +554,7 @@ pub(crate) const SCENES: &[Scene] = &[
             motion: Some(false),
             rival: 3,
             follow: false,
+            north: true,
             language: None,
             retold: true,
             service: None,
@@ -608,22 +620,23 @@ mod tests {
             game.input(Input::Key(key));
             game.frame(0.02).save.unwrap_or_default()
         };
-        let mut lines = ["sound on", "music on", "motion system", "rival 1", "follow on"];
+        let mut lines = ["sound on", "music on", "motion system", "rival 1", "follow on", "north off"];
         // So many keys further on, and its line.
         let changed = [
             (1, 0, "sound off"),
             (1, 1, "music off"),
             (1, 2, "motion off"),
-            (1, 4, "follow off"),
             (4, 3, "rival 2"),
+            (1, 4, "follow off"),
+            (1, 5, "north on"),
         ];
         for (on, at, words) in changed {
             (0..on).for_each(|_| _ = press(Key::Next));
             lines[at] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
-        for words in ["rival 3", "rival 1"] {
-            lines[3] = words;
+        for words in ["north off", "north on"] {
+            lines[5] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
     }
@@ -751,11 +764,12 @@ mod tests {
                 "Sound on",
                 "Music on",
                 "Motion off",
-                "Follow on",
                 "Language",
                 "Talks once",
                 word!("said.unheard"),
                 "Speed 1",
+                "Follow rivals on",
+                "North up off",
                 "Start anew",
                 "Privacy policy",
                 "Back",
@@ -787,12 +801,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..10).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..11).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));

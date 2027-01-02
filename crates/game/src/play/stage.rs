@@ -343,6 +343,11 @@ impl Stage {
         !self.untouched
     }
 
+    /// Whether north comes up again after somebody has turned it: the setting.
+    pub fn keep_north(&mut self, up: bool) {
+        self.control.north_up = up;
+    }
+
     /// It is on its way to where it rests, or a finger is on it.
     pub fn moves(&self) -> bool {
         self.control.moves()
@@ -364,7 +369,7 @@ impl Stage {
     fn clear(&self, from: View, tiles: &[usize]) -> Option<View> {
         let Room { frame, .. } = self.room?;
         let mut control = Control::new(from, radius(self.n) as f32, frame);
-        control.well = self.control.well;
+        (control.well, control.north_up) = (self.control.well, self.control.north_up);
         self.globe.clear_view(&control, frame, tiles)
     }
 

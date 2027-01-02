@@ -127,7 +127,8 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Segui
+key.follow: Segui i rivali
+key.north: Nord in alto
 key.talks-once: Dialoghi una volta
 key.talks-every: Dialoghi ogni volta
 key.unhear: Riascolta
