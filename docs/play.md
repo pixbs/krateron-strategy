@@ -683,4 +683,53 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 - Limits not held: Tuff needs up to 54 taps, not 40. The three did not see how one loses before it happened to them.
 - By hand, on the same rules: The field won in turn 8, The garden in turn 12.
 
+2027-01-02, three more, before the second galaxy was finished. Two began with First steps, on a phone and at 585 × 745, one in the middle of the game with seven planets won and 14 coins.
+
+| | From zero | In the middle |
+|---|---|---|
+| Won | 5 of 6, the sixth was open and ahead. 33 to 53 taps a planet, 4 or 5 turns | The field and The workshop, 5 turns each |
+| Lost | no match, no base | no match, no base, no unit |
+| Would play on | yes, "if the next group is as easy, I stop" | yes, "not for long if the rush at the base always wins" |
+
+What two of them met was mended at once: the plate over the own land (#1054), zeros on the receipt and closed colours in the store (#1055), nine lines and a word for land that joins (#1056).
+
+The same day, fourteen more in the second galaxy, each with a save in which all before was won, so what the first galaxy teaches they did not know. About 160 taps each. Planets in the order of the map.
+
+| Planets | Who | How it went | Hard, 1 to 5 | Fun, 1 to 5 |
+|---|---|---|---|---|
+| Jet 53, 54 | phone, and 585 × 745 | 53 won twice; 54 won, and left open | 2, 4 | 4, 4 |
+| Slate 58, 59 | phone, and 585 × 745 | both won by both | 2, 2 to 3 | 4, 3 to 4 |
+| Mica 62, 63 | 585 × 745 | won; open and ahead | 4, 3 | 4, 4 |
+| Pumice 71, 72 | 585 × 745 | won; open and behind | 3, 4 | 4, 3 |
+| Onyx 75, 76 | phone | won on the second try; open and even | 4, 3 | 5, 4 |
+| Salt 80, 81 | phone | won; given up, then open and ahead | 3, 4 | 4, 4 |
+| Chalk 84 | phone | open and ahead | 3 | 4 |
+| Opal 90, 91 | phone | lost; open | | |
+| Quartz 104 | phone | not won in two tries | 4 | 4 |
+| Marble 107, 110 | two on a phone | won on the second try; as good as lost | 4, 5 | 4, 3 |
+| Clay 113 | 585 × 745 | won | 3 | 4 |
+| Coral 121, 122, 123 | two on a phone | won; won; open and behind | 2, 3, 4 | 4, 4, 3 |
+
+One won by running at the bases first: planet 75, in 4 turns where 7 are good. All who were asked would play on, one of them not on planet 123: the idea of it, the goals, had not come up in six turns.
+
+Mended: the lesson that turned the land away in a low window (#1100), the win told after the losses, the turns of a planet that is held, a tap on a sign (#1107), the lesson Skills while nobody can pay (#1110), the sign of who lands, two lines, the empty coin (#1120), the plate over the land in a low window (#1123), two taps that seemed lost (#1127), ore told as energy (#1132).
+
+The last one came after all of that, as new as the others, on a phone with 280 taps: 53 won in 6 turns, 54 won at the first try in 18 turns, where 8 are good, 55 open after 6 turns with 23 of 26 tiles. She would play on.
+
+**What holds for every planet**
+
+- **A rival has to be able to hurt.** His base is not left alone: a unit of rank 2 beside it, or a second base far away. Else the quickest way is always to run at it with Rank 2, and nothing else on the planet is met.
+- **The goal of a planet is its quickest way to win.** At The workshop one made 3 ore of the 12 and took all bases.
+- **A name is said where the thing is first seen**, in what it looks like there: spires are dark rock on ice and trees on moss.
+- **What is said names what to do and what comes of it.** "Raise both, and one goes dark": nobody knew that it is gone then.
+- **What changes by itself gets a word**: ore, energy, a base that comes back.
+- **Why one is there** can be told back after the planet, or the card and the first talk are not clear yet.
+- **Who stands to lose something by what is said midway sees it the turn before**, and the plate says why it is gone. On planet 122 a talk gave land away with a unit on it.
+- **A rule that was told is the whole rule.** "They wake when you hold two fifths", and they woke in round 12 too, without a word: the worst point of the last player.
+- **A number is a number.** "Two fifths of the planet" was counted by hand by both who read it.
+- **The card names what one does**, not only the story: "Find its pier in the dark", and no pier is to be seen.
+- **A hint that one needs is there in the second try too.**
+- **Energy has a use.** Four of the first five had up to 117 of it and one ore a turn. Who does not know the drill does not find it: Ring or the first talk names the skill.
+- **The end is played, not waited for.** Where one has to hold out, a rival comes in the last turns too.
+
 A runs in `ci`. B and C run once at the end of a milestone, never on a pull request.
