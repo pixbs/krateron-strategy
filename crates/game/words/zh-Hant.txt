@@ -273,7 +273,7 @@ wins.name: {side}{turns}回合後獲勝
 wins.name turns=1: {side}下回合獲勝
 wins.text: 快去搶地，別讓他們佔夠。
 can-win.name: 你可以獲勝了
-can-win.text: 可以現在獲勝，也可以繼續，直到佔領整顆星球。多打幾回合，分數也不會少。
+can-win.text: 可以現在獲勝，也可以繼續，直到佔領整顆星球。從現在起多打幾回合，分數也不會少。
 hold.name: 土地夠了
 hold.text: 再守{turns}回合，你就贏了。
 cut.name: 土地被切斷

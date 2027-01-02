@@ -45,7 +45,7 @@ planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe birim üslere 
 planet.33.start.2.ring: 2. rütbeyi burada da öğren, bir birimi yükselt ve onların üssünü önce sen al.
 planet.33.start.3.ring: Matkap 3 enerjiyi 2 cevher yapar. Paneli biliyorsun: iki birim doyurur.
 planet.33.base.1.ring: Üssün düştü. Yerine yenisi kuruldu, daha yoksulu. Onu iyi koru.
-planet.33.poor.1.ring: Enerjin bol, cevherin az. Bir matkap her tur 3 enerjiyi 2 cevhere çevirir.
+planet.33.poor.1.ring: Enerjin bol, cevherin az. Bir matkap her tur 3 enerjiyi 2 cevhere çevirir. Becerilerden biridir.
 planet.33.win.1.ring: Bazalt halkı yeniden bir. Matkap artık senin.
 planet.33.win.2.ring: Liderleri iş istedi. Git sivri kayaları say, dedim.
 planet.33.win.3.ring: Bir mesaj var. Kukuleta diye biri. Çok acilmiş, bir de çok üzücüymüş.

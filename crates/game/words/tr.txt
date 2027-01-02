@@ -263,7 +263,7 @@ starves.text: {units} birim bu turdan sonra söner ve yok olur.
 wins.name: {side}: {turns} tur kaldı
 wins.text: Sonra kazanırlar. Öyle çok toprak al ki hepsini geri alamasınlar.
 can-win.name: Kazanabilirsin
-can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Fazla turlar puanını düşürmez.
+can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Bundan sonraki turlar puanını düşürmez.
 hold.name: Toprak yeter
 hold.text: {turns} tur daha tut, sonra kazanırsın.
 cut.name: Toprağın bölündü

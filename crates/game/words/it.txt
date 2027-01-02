@@ -291,7 +291,7 @@ wins.name: I {side} vincono tra {turns} turni
 wins.name turns=1: I {side} vincono al prossimo turno
 wins.text: Prendi più terra di quella che possono riprendersi.
 can-win.name: Puoi vincere
-can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo. Più turni non costano punti.
+can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo. Da qui in poi i turni non costano punti.
 hold.name: La terra basta
 hold.text turns=one: Tienila ancora per {turns} turno e vinci.
 hold.text: Tienila ancora per {turns} turni e vinci.

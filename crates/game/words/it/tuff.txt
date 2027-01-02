@@ -45,7 +45,7 @@ planet.33.start.1.ring: Qui il capo dei Blu ha la base principale. Un grado 2 en
 planet.33.start.2.ring: Impara il Grado 2 anche qui, promuovi un'unità e prendi la loro base prima che prendano la tua.
 planet.33.start.3.ring: La tua trivella cambia 3 di energia in 2 di minerale. Qui conosci già i Pannelli: ognuno sfama due unità.
 planet.33.base.1.ring: La tua base è caduta. Ce n'è una nuova, più povera. Proteggila.
-planet.33.poor.1.ring: Hai energia in più, e poco minerale. Una trivella cambia 3 di energia in 2 di minerale a ogni turno.
+planet.33.poor.1.ring: Hai energia in più, e poco minerale. Una trivella cambia 3 di energia in 2 di minerale a ogni turno. È una delle abilità.
 planet.33.win.1.ring: Il basalto è di nuovo un popolo solo. La trivella è tua.
 planet.33.win.2.ring: Il capo dei Blu ha chiesto un lavoro. Gli ho detto: «Conta le guglie di roccia».
 planet.33.win.3.ring: Un messaggio. Di un certo Cappuccio. Dice che è urgente, e molto triste.

@@ -277,7 +277,7 @@ wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
 wins.text: 상대가 다 되찾지 못할 만큼 땅을 빼앗자.
 can-win.name: 이길 수 있다
-can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 더 해도 점수는 줄지 않는다.
+can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 이제부터는 더 해도 점수가 줄지 않는다.
 hold.name: 땅은 충분하다
 hold.text: {turns}턴만 더 지키면 이긴다.
 cut.name: 땅이 끊겼다

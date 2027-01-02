@@ -67,7 +67,7 @@ planet.33.start.1.ring: Their leader has the main base here. Rank 2 walks into b
 planet.33.start.2.ring: Learn it here too, raise a unit, and take their base first.
 planet.33.start.3.ring: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
 planet.33.base.1.ring: Your base fell. A new one stands, poorer. Guard it.
-planet.33.poor.1.ring: You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn.
+planet.33.poor.1.ring: You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn. It is one of the skills.
 planet.33.win.1.ring: Basalt is one people again. The drill is yours.
 # Dry, not cruel: spires grow back, so the count never ends.
 planet.33.win.2.ring: Their leader asked for work. I said: count the spires.
