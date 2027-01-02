@@ -84,7 +84,7 @@ Card: Your base stands in her / picture. She wants it moved.
 
 ### 90 The caretaker
 
-Card: Her people are many here. / But somebody plants behind her.
+Card: Her people are many here. / Somebody plants behind her.
 
 | When | Who | Words |
 |---|---|---|

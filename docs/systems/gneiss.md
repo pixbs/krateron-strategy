@@ -1,0 +1,142 @@
+# Gneiss: the keys
+
+Planets 97 to 100 of the third galaxy, "Swapped houses". The Officer speaks, and at the counter of 98 the Ticket. It gives Gate. It goes on from Amber. 101 is left out.
+
+A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. Numbers are first guesses for the bots to measure.
+
+| | |
+|---|---|
+| Who lives there | The officers of the station, who run the key office of the swap. They live in desert fortresses, each on the wrong ground, each with a valid form |
+| What they want | That every form is in order and every hook of the key board holds a key |
+| Why one goes | The wrong form from the last gate is the right one here. It gets you a key: basalt drew a fortress in the dunes |
+| The story | At the key office your wrong form is right, and you get a key to the house basalt drew. But every key hangs one hook off, so on each planet the fortress stands on the wrong ground and officers sit in it with a form of their own. On the last planet the lock wants the first key, which has been missing all year: Hood has it |
+| The joke | An office mends a gap by moving everything one to the left. And the rule of the game is a form: 60-3 |
+| The end | One key was missing, an empty hook is not allowed, so they moved every key one hook to the left: that is why all peoples live in the wrong house. Now the house is yours. Until tomorrow at noon, when the swap year ends |
+| The look | Units tether, houses fortress, colours mint. The ground never fits the house: 97 a fortress in the moss, 98 on the ice, 99 in the moor. On 100 the right key is found, and the fortress stands in the dunes |
+| Order | 97 first, then 98 and 99 in any order, 100 last |
+
+Each planet has one lock: a single tile of spires that stands alone, so that it is seen from far. Red takes that tile, and the key turns. What it opens is never what one thought.
+
+## The planets
+
+| Planet | Idea of its own | n, land | The map in words |
+|---|---|---|---|
+| 97 The key office | Two valid forms for one house: who holds 60 % for 3 turns is the tenant. His towers are gates: a unit of his steps from one to the other in one move. Your key fits one thing here: the cash box. The lock pays 8 ore, and who takes it early has a short match | 4, 36 | One fortress for two: his half and yours, the bases six tiles apart. A tower of his at each end of his land. The lock between the two lands |
+| 98 Opening hours | One door between his half and yours, and in it his shutter: a tower. His units walk through, yours do not. It is open from round 4, and in round 7 it comes down again, unless somebody stands in the door: a tower needs a free tile | 4, 34 | Two halves, one door tile between them, his tower in it. No lock here: a counter has hours |
+| 99 Please try your key | The key is a switch, and it turns once: it shuts the front door and opens the back one. Before, you get in at the front, where his units stand. After, only at the back, where nobody is. You choose the moment | 4, 36 | His fortress behind water with two doors. The front one, towards you, is open. The back one, on the far side, is shut by a tower. The lock stands before the front door |
+| 100 The right key, final | A wall of three towers without a gap: no unit of rank 1 or 2 gets through, and he comes out as he likes. The lock stands before the wall, on his side. Take that tile, and all three towers are gone | 5, 44 | His fortress takes the far half, shut by the wall. Before it open land, his part of it with the lock, then yours |
+
+| Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
+|---|---|---|---|---|---|
+| 97 | Blue: short, 40, has Tower, High tower and Gate. 10 tiles, two towers, three units. Red: 8 tiles, two units, 6 ore | 60 % for 3 turns | He steps from gate to gate and is where you are not | Red takes the lock: 8 ore for Red | A third form turned up, older, and it is his: he starts with 14 tiles and a third tower, and the cash box is empty |
+| 98 | Blue: short, 60, can learn Rank 2. 12 tiles, four units. Red: 12 tiles, three units, 6 ore | 60 % for 3 turns | He comes through his own door while it is shut for you | Round 4: the tower in the door is gone. Round 7: a tower stands there again if the tile is free, and it belongs to the side that holds the tile (assumed). Round 10: gone for good | Short of staff: open in round 5 only, then shut until round 12. He has Rank 2 |
+| 99 | Blue: short, 40, has Tower, High tower and Gate. 14 tiles, four units at the front door. Red: 7 tiles, three units, 6 ore | 60 % for 3 turns | You turn the key too early and stand before a shut door, or too late, and he is out | Red takes the lock: a tower stands in the front door, and the tower in the back door is gone | They moved the lock inside, behind the front door, and his units stand at both doors |
+| 100 | Blue: short, 40, has Tower, High tower, Gate and Rank 2. 20 tiles behind the wall, 6 before it, five units. Red: 8 tiles, three units, 8 ore | 60 % for 3 turns | He comes out through his own wall, and you never reach the lock | Red takes the lock: the three towers of the wall are gone | A second key is missing: the wall is shut again, the lock lies deeper in his land, and he plays greedy |
+
+The land behind the wall of 100 is more than 40 % of the planet, so nobody wins without the lock.
+
+## What is said
+
+`loss`, on every planet of Gneiss: Officer, calm: The house goes to the other form. You may object within forty years.
+
+### 97 The key office
+
+Card: The wrong form is right here. / It gets you a key. To what?
+
+| When | Who | Words |
+|---|---|---|
+| start | Officer, calm | Welcome to the key office. Your form, please. |
+| start | Ring, low | We have only this one. It is the wrong form. You said so yourself, at the last gate. |
+| start | Officer, glad | For the gate, yes. Here it is the right one. Your key: a fortress in the dunes, for the swap year. |
+| start | Hood, thinking | This is a fortress in the moss. And somebody is in it. |
+| start | Officer, calm | With a valid form. Two forms, one house: then form 60-3 holds. Who has 60 per cent for 3 turns is the tenant. |
+| claim | Ring, calm | A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone. |
+| rival | Ring, thinking | His towers are gates. A unit of his steps from one of his towers to the other in one move. Watch both. |
+| midway | Officer, surprised | Your key fits. Not the house. The cash box of counter 2. |
+| midway | Hood, glad | Eight ore. |
+| midway | Officer, low | Please do not tell counter 2. |
+| win | Officer, calm | You are the tenant. Of a fortress in the moss. Your form says dunes. |
+| win | Ring, angry | So this is the wrong house. |
+| win | Officer, calm | It is the right house for another key. Please try yours on the next planets. All keys are a little mixed up this year. |
+| again | Officer, calm | Good day. This is still not your house. You are still its tenant. Both are in order. |
+| hardstart | Officer, calm | A third form has turned up for this house. It is ours, and it is older. |
+| hardstart | Ring, low | He starts with more of it, and with a third gate. And counter 2 has emptied the cash box. |
+| visit | Officer | Not your house. But you are / the tenant. Both are in order. |
+
+### 98 Opening hours
+
+Card: One door, and his shutter in / it. Open from round 4 to 6.
+
+| When | Who | Words |
+|---|---|---|
+| start | Ticket, calm | Counter 3, keys and houses. We are closed. Opening hours are round 4 to round 6. |
+| start | Hood, calm | You are standing right there. |
+| start | Ticket, calm | We are closed. Staff may pass the shutter. Visitors wait before it. |
+| start | Ring, thinking | His tower shuts the only door. His units walk through it, ours do not. Hold our half until round 4. |
+| midway | Ticket, calm | Counter 3 is open. Number 1, please. |
+| midway | Ring, calm | The shutter is up. In round 7 it comes down again, if that tile is free. |
+| midway | Hood, glad | I always put a foot in the door. |
+| midway2 | Ticket, calm | Closing time. The shutter comes down, unless something stands in the door. That would be against the rules. |
+| midway2 | Ring, calm | There is no such rule. I have read them all. |
+| midway3 | Ticket, low | The shutter is stuck. It stays up. There is a form for repairs. It takes forty years. |
+| win | Ticket, calm | You hold the counter. So this is your house: a fortress on the ice. |
+| win | Ring, low | The form says dunes. |
+| win | Ticket, calm | Then it is the wrong house. Please take a number for the next key. |
+| win | Hood, glad | I have one. 9,215. |
+| again | Ticket, calm | Counter 3. We are closed. You know the hours. |
+| hardstart | Ticket, calm | New opening hours: round 5. Only round 5. We are short of staff. |
+| hardstart | Ring, low | One round. And the staff that is left has learnt Rank 2. |
+| visit | Ticket | Counter 3. We are closed. / The shutter is still stuck. |
+
+### 99 Please try your key
+
+Card: The door is open. He asks / you to try your key anyway.
+
+| When | Who | Words |
+|---|---|---|
+| start | Officer, calm | A fortress in the moor. Perhaps this is the one. You are required to try your key. |
+| start | Ring, thinking | The front door stands open. Why would we need a key? |
+| start | Officer, calm | A door that is open without a key is not in order. The lock is that tile. Please. |
+| start | Ring, calm | I have read the form. Here the key fits two locks, once: it shuts the front door and opens the back. Choose the moment. |
+| midway | Officer, glad | It fits. The front door is locked, the back door is open. One key, two locks. We save on keys. |
+| midway | Hood, thinking | We were standing at the front. |
+| midway | Officer, calm | Then please walk around. |
+| win | Officer, calm | The house is yours. A fortress in the moor. |
+| win | Ring, low | The form says dunes. |
+| win | Officer, thinking | Moor, dunes. Both are wet at times. |
+| win | Ring, angry | Dunes are never wet. |
+| win | Officer, calm | Then it is the wrong house. Please keep the key. It may fit the next one. |
+| again | Officer, calm | Good day. Front locked, back open. We have left it so. It is in the files now. |
+| hardstart | Officer, calm | We have moved the lock. It is inside now, behind the front door. For safety. |
+| hardstart | Ring, low | So nobody opens the back before he is in at the front. And his units stand at both doors. |
+| visit | Officer | Front locked, back open. / It is in the files now. |
+
+### 100 The right key
+
+Card: A fortress in the dunes, and / the last key on the board.
+
+| When | Who | Words |
+|---|---|---|
+| start | Officer, calm | The last key on the board. If this one does not fit, we are out of keys. There is a form for that. |
+| start | Ring, thinking | A fortress in the dunes. For once the ground fits the house. |
+| start | Officer, calm | It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave. |
+| start | Hood, calm | And? |
+| start | Officer, low | We have not answered yet. |
+| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the red rock that stands alone. Take that tile. |
+| midway | Officer, surprised | The master lock. It opens only with the first key, and the first key has been missing since the day you arrived. |
+| midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
+| midway | Ring, angry | Hood. |
+| win | Officer, thinking | One key was missing. An empty hook is not allowed. So we moved every key one hook to the left. |
+| win | Ring, low | And every people got the house of its neighbour. |
+| win | Officer, calm | The board was complete. That was the main thing. |
+| win | Officer, glad | Now the right key is on the right hook. This house is yours, with all its gates, until the swap year ends. |
+| win | Ring, calm | When does it end? |
+| win | Officer, calm | Tomorrow at noon. |
+| win | Hood, worried | Ring. Count to ten. |
+| win | Ring, angry | I have counted to 9,214. |
+| win | Officer, calm | You keep the use of the gates: a unit steps from one of your towers to another. That is Gate. No form takes it back. |
+| again | Officer, calm | Good day. The key is on its hook. We look every hour. The one in the cloth waits outside, please. |
+| hardstart | Officer, worried | A key is missing again. Not the first one. The second. |
+| hardstart | Hood, alarm | It was not me. I was with you the whole time. |
+| hardstart | Ring, low | So the wall is shut again. And this time the lock lies deeper in his land. |
+| visit | Officer | The key is on its hook. / We look every hour. |
