@@ -12,7 +12,7 @@ use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, p
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::languages;
-use crate::match_::{Match, PLAYER, Scenery, Seat, Terms, find, played};
+use crate::match_::{Match, PLAYER, Scenery, Seat, Table, Terms, find, played};
 use crate::play::lesson;
 use crate::score::{Offer, Score, Skin, WARES, Ware};
 use crate::test::Tested;
@@ -51,8 +51,9 @@ pub struct Save {
     /// The days on which a try began, and the best score of each week, 0 if all its tries were lost: `week`.
     pub days: BTreeSet<u32>,
     pub weeks: BTreeMap<u32, u32>,
-    /// The planet that comes next in free play.
+    /// The planet that comes next in free play, and who sits around it.
     pub free: Free,
+    pub table: Table,
     /// By `Ware::name`: what was paid for it, whatever it costs now. A thing of a later version too.
     pub bought: BTreeMap<String, u32>,
     /// What was achieved in a match, by its id, and what is counted over all of them.
@@ -150,6 +151,7 @@ impl Default for Save {
             days: BTreeSet::new(),
             weeks: BTreeMap::new(),
             free,
+            table: Table::default(),
             bought: BTreeMap::new(),
             done: BTreeSet::new(),
             counts: BTreeMap::new(),
@@ -172,7 +174,7 @@ impl Save {
         let mut open: Option<(&str, &str, Vec<&str>)> = None;
         let mut found = None;
         let mut music = None;
-        let mut chosen = "";
+        let (mut chosen, mut table) = ("", "");
         // The rules the match was played by. Before the line there were none but the first.
         let (mut rules, mut before) = (1, true);
         for line in text.lines() {
@@ -217,6 +219,7 @@ impl Save {
                 // A device that is behind hands on each of these lines it was sent.
                 ("swift", _) => save.swift.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
                 ("intact", _) => save.intact.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
+                ("table", _) => table = value,
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
                 ("told", _) => save.told = Some(value.split_whitespace().map(String::from).collect()),
@@ -243,6 +246,7 @@ impl Save {
                 save.choose(ware.skin);
             }
         }
+        save.table = read_table(table).unwrap_or(save.table);
         let mixed =
             chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
         save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
@@ -471,6 +475,17 @@ impl Save {
         }
     }
 
+    /// The planets that free play can stand on: that of ice, and what was bought. Colours bought alone come on ice.
+    pub(crate) fn homes(&self) -> impl Iterator<Item = Home> {
+        let home = |ware: &Ware| match ware.skin {
+            _ if !self.bought.contains_key(ware.name) => None,
+            Skin::Planet(home) => Some(home),
+            Skin::Colours(colours) => Some(Home { colours, ..Home::default() }),
+            _ => None,
+        };
+        [Home::default()].into_iter().chain(WARES.iter().filter_map(home))
+    }
+
     /// Those of ice are there for nothing, those of a race come with its planet.
     pub fn has_colours(&self, colours: Colours) -> bool {
         let gives = |ware: &&Ware| match ware.skin {
@@ -632,18 +647,14 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
             "hard" => terms.hard = true,
             "easier" => terms.easier = true,
             "seats" => {
-                let seat = |word: &str| match word {
-                    "nobody" => Some(Seat::Nobody),
-                    "person" => Some(Seat::Person),
-                    _ => word.parse().ok().filter(|sharp| (1..=3).contains(sharp)).map(Seat::Rival),
-                };
-                let seats: Vec<Seat> = words.next()?.split('/').map(seat).collect::<Option<_>>()?;
+                let seats = read_seats(words.next()?)?;
                 let taken = seats.iter().filter(|seat| **seat != Seat::Nobody).count();
                 if taken != Free::of(id)?.rivals as usize {
                     return None;
                 }
-                terms.seats = Some(seats.try_into().ok()?);
+                terms.seats = Some(seats);
             }
+            "land" => terms.land = Some(words.next()?.parse().ok().filter(|land| (1..=100).contains(land))?),
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -653,11 +664,7 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
             }
             "looks" => {
                 for look in &mut *looks {
-                    let (buildings, units) = words.next()?.split_once('/')?;
-                    *look = Look {
-                        buildings: Race::named(buildings).unwrap_or_default(),
-                        units: Dress::named(units).unwrap_or_default(),
-                    };
+                    *look = read_look(words.next()?)?;
                 }
             }
             "planet" => *home = Home::named(words.next()?).unwrap_or_default(),
@@ -667,6 +674,47 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
         }
     }
     Some((id, terms))
+}
+
+/// Those of the three places, `2/person/nobody`.
+fn read_seats(word: &str) -> Option<[Seat; 3]> {
+    let seat = |word: &str| match word {
+        "nobody" => Some(Seat::Nobody),
+        "person" => Some(Seat::Person),
+        _ => word.parse().ok().filter(|sharp| (1..=3).contains(sharp)).map(Seat::Rival),
+    };
+    word.split('/').map(seat).collect::<Option<Vec<_>>>()?.try_into().ok()
+}
+
+fn seats(seats: [Seat; 3]) -> String {
+    let word = |seat| match seat {
+        Seat::Nobody => "nobody".into(),
+        Seat::Person => "person".into(),
+        Seat::Rival(sharp) => sharp.to_string(),
+    };
+    seats.map(word).join("/")
+}
+
+/// Buildings and units. What nobody knows is basalt.
+fn read_look(word: &str) -> Option<Look> {
+    let (buildings, units) = word.split_once('/')?;
+    Some(Look {
+        buildings: Race::named(buildings).unwrap_or_default(),
+        units: Dress::named(units).unwrap_or_default(),
+    })
+}
+
+fn look(Look { buildings, units }: Look) -> String {
+    format!(" {}/{}", buildings.name(), units.name())
+}
+
+/// What stands behind `table`: who sits there, the land that wins, and three looks.
+fn read_table(line: &str) -> Option<Table> {
+    let mut words = line.split(' ');
+    let seats = read_seats(words.next()?).filter(|seats| seats.iter().any(|seat| *seat != Seat::Nobody))?;
+    let land = words.next()?.parse().ok().filter(|land| (1..=100).contains(land))?;
+    let looks: Vec<Look> = words.take(3).filter_map(read_look).collect();
+    Some(Table { seats, looks: looks.try_into().ok()?, land })
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -773,6 +821,9 @@ impl fmt::Display for Save {
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
+        let Table { seats, looks, land } = self.table;
+        let looks = looks.map(look).concat();
+        writeln!(f, "table {} {land}{looks}", self::seats(seats))?;
         if self.outside {
             writeln!(f, "outside")?;
         }
@@ -814,20 +865,17 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { seats, hard, easier, found, scenery } = game.terms();
+    let Terms { seats, land, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
     if let Some(seats) = seats {
-        let seat = |seat| match seat {
-            Seat::Nobody => "nobody".into(),
-            Seat::Person => "person".into(),
-            Seat::Rival(sharp) => sharp.to_string(),
-        };
-        write!(f, " seats {}", seats.map(seat).join("/"))?;
+        write!(f, " seats {}", self::seats(*seats))?;
+    }
+    if let Some(land) = land {
+        write!(f, " land {land}")?;
     }
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {
-        let look = |Look { buildings, units }| format!(" {}/{}", buildings.name(), units.name());
         write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
         write!(f, "{}", if scenery.north { " north" } else { "" })?;
     }

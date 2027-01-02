@@ -5413,6 +5413,21 @@ nnn.....nn.
 .nn...nnnn.
 ...........
 
+表 11 13
+...........
+.....nn....
+.nnnnnnnnn.
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+....n.nn...
+...n..nn..n
+nnn....n.n.
+.nn.nn..n..
+.nnn.....nn
+...........
+
 被 11 13
 ...........
 n......nn..
@@ -6806,6 +6821,21 @@ nnnnn.nnnnn
 .nnn..nnnnn
 n.n.n..n.n.
 ..n...n...n
+...........
+
+顏 11 13
+...........
+..n...nnnnn
+nnnnn...n..
+.n.n..nnnnn
+n.n.n.n...n
+nnnnn.nnnnn
+n..n..n...n
+n.n...nnnnn
+n...n.n...n
+n.nn..nnnnn
+n...n..n.n.
+n.nn..n...n
 ...........
 
 風 11 13

@@ -194,7 +194,12 @@ fn taken(state: &State, at: TileId, thing: Named) -> String {
 
 /// `Blue`.
 pub(crate) fn side(state: &State, side: Side) -> Named {
-    match called(state, side) {
+    colour(called(state, side))
+}
+
+/// The same by its colour.
+pub(crate) fn colour(side: Side) -> Named {
+    match side {
         Side::Red => named!("side.red"),
         Side::Yellow => named!("side.yellow"),
         Side::Green => named!("side.green"),
