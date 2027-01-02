@@ -23,8 +23,8 @@ planet.129.start.2.ring: We live there.
 # Polite and quite unmoved: if you live there, you know how to get there.
 planet.129.start.3.officer: Then you will know the way when your number is called.
 planet.129.start.4.ring: One behind the other, and each side touches only its neighbours. Go through them one at a time.
-# The rope and posts that keep a line in order: here two towers. "Page three": his list of questions about walls, one page after the other. "The ram": the skill Ram.
-planet.129.midway.1.commander: Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought page three.
+# The rope and posts that keep a line in order: here two towers. He has ninety pages of questions about walls. "The ram": the skill Ram.
+planet.129.midway.1.commander: Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought my questions, page three.
 planet.129.win.1.officer: You are at the front. That is not how a line works.
 # "One asked": she means herself. "Promised to us": to her people.
 planet.129.win.2.lady: Krateron was promised to us. One asked for the view, and nobody said no.
@@ -75,11 +75,11 @@ planet.131.card: Today all change houses.|Yours goes to the next one.
 # She has an inn. Close "you", as to guests at her table.
 planet.131.start.1.kettle: Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup?
 # A surveyor: he counts tiles, and can never stop.
-planet.131.start.2.level: Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no.
-# The rule of this planet. "House": the land beside the home with what is built on it. A tile with a unit on it does not change.
-planet.131.start.3.ring: When turn 5 begins, each house goes to the next side, with all that is built on it. Only where a unit stands it stays.
-# Red's garden has panels, Blue's house three drills. After the change Red has the drills, and they need energy.
-planet.131.start.4.ring: Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole.
+planet.131.start.2.level: Good day. I survey. I counted the tiles of Krateron, and I asked if I may count them once more from inside. Nobody said no.
+# Why one fights here, and the rule of this planet. "House": the land beside the home with what is built on it.
+planet.131.start.3.ring: They camp on our way home. When turn 5 begins, each house goes to the next side, with all that is built on it.
+# "Stays": does not change its owner. "Our garden": our house has three tiles of panels.
+planet.131.start.4.ring: Only a tile with a unit on it stays. Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole.
 # Now it happens: she hands out the keys.
 planet.131.midway.1.kettle: Keys, everybody. Each house goes to the next guest. No pushing. There is soup after.
 # The player has 35 % of the land and gets 6 energy.
@@ -103,8 +103,8 @@ planet.132.start.1.plug: You are through. They say: welcome, you are nearly home
 planet.132.start.2.hood: They want the planet. These are not presents.
 # "A load": each of the three costs something.
 planet.132.start.3.ring: Their camps lie all round us. Three presents will come, and each one is a load.
-# A smith of heavy armour: a unit of rank 3 for the player, which eats 2 energy and 1 ore a turn.
-planet.132.midway.1.bellows: My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats.
+# A smith of heavy armour: a unit of rank 3 for the player. "Eats": it takes 2 energy and 1 ore a turn.
+planet.132.midway.1.bellows: My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. The armour still eats.
 # A second base far away. "Line": a telephone line, and on the map a narrow strip of land.
 planet.132.midway2.1.plug: My present. A second home, with a line to it. It is on the far side of the planet. You are through.
 # The other Ring: the same voice as Ring, it counts spires. Spires grow on the free tiles around the player's base.

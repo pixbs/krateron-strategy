@@ -61,7 +61,7 @@ The bots have measured them: `cargo x play krateron`. 46 was built before: its m
 | start | Ring, angry | We live there. |
 | start | Officer, calm | Then you will know the way when your number is called. |
 | start | Ring, thinking | One behind the other, and each side touches only its neighbours. Go through them one at a time. |
-| midway | Commander, glad | Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought page three. |
+| midway | Commander, glad | Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought my questions, page three. |
 | win | Officer, surprised | You are at the front. That is not how a line works. |
 | win | Lady, calm | Krateron was promised to us. One asked for the view, and nobody said no. |
 | win | Officer, calm | To us as well. Silence counts as a yes. It is on the form. |
@@ -96,9 +96,9 @@ The bots have measured them: `cargo x play krateron`. 46 was built before: its m
 |---|---|---|
 | card | | Today all change houses. / Yours goes to the next one. |
 | start | Kettle, glad | Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup? |
-| start | Level, calm | Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no. |
-| start | Ring, thinking | When turn 5 begins, each house goes to the next side, with all that is built on it. Only where a unit stands it stays. |
-| start | Ring, calm | Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole. |
+| start | Level, calm | Good day. I survey. I counted the tiles of Krateron, and I asked if I may count them once more from inside. Nobody said no. |
+| start | Ring, thinking | They camp on our way home. When turn 5 begins, each house goes to the next side, with all that is built on it. |
+| start | Ring, calm | Only a tile with a unit on it stays. Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole. |
 | midway | Kettle, glad | Keys, everybody. Each house goes to the next guest. No pushing. There is soup after. |
 | midway2 | Kettle, calm | Soup for the ones in front. You are thin. My guests are always too full to leave. You will see. |
 | win | Needle, calm | Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no. |
@@ -117,7 +117,7 @@ The bots have measured them: `cargo x play krateron`. 46 was built before: its m
 | start | Plug, glad | You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question. |
 | start | Hood, thinking | They want the planet. These are not presents. |
 | start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. |
-| midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats. |
+| midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. The armour still eats. |
 | midway2 | Plug, glad | My present. A second home, with a line to it. It is on the far side of the planet. You are through. |
 | midway3 | Other, calm | My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them. |
 | win | Cage, low | I have no present. Only a question. My bird may be on Krateron. I asked if I may wait there and not look. Nobody said no. |

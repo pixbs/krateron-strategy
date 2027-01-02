@@ -62,6 +62,11 @@ hard yellow 109-110 115-116 321 352-353 356-357 359-361
 hard blue 106-107 112-113 117-118 121-122 193 198 202 206 209 355
 hard tower 289-290 321 198 193
 hard when land 40
+hard learnt yellow rank2
+hard learnt blue rank2
+hard stock red 8 8
+hard stock yellow 12 10
+hard stock blue 14 10
 hard par 12
 
 level 130
@@ -212,20 +217,20 @@ skills green rank2 panels drill
 skills blue rank2 panels drill
 learnt red rank2
 spread 5
-goal land 38 turns 3
-stock red 10 8
+goal land 48 turns 3
+stock red 11 8
 stock yellow 6 8
 stock green 6 8
 stock blue 6 8
 rival yellow greedy hostility 40
-rival green short hostility 40
+rival green greedy hostility 40
 rival blue short hostility 40
 race yellow keep tether
 race green tether shell
 ground ice
 colours garnet
 land 3-4 6-7 10-12 16-19 22-24 26-29 31 38-39 43-47 49-52 54-61 67 72-75 77-80 82-87 144 149-152 154-157 159-164 169-175 287 316-319 322-324 327-330 333 336 339 359
-red 50-51 54-56 58-59
+red 3-4 38-39 43-47 49-52 54-61
 yellow 73-74 78-80 83-84
 green 150-151 155-157 160-161
 blue 17-18 22-24 27-28
@@ -235,14 +240,17 @@ red rank1 54 56
 yellow rank1 78 83 73
 green rank1 155 160 161
 blue rank1 17 18 24
-when round 3 red rank3 61
-when round 5 give red 317 318 322 324 328 329
-when round 7 spires 3-4 44-46 49-52 54 56-57
-when round 5 or round 99 red rank1 323
-hard when round 3 red rank3 61 45
-hard when round 5 give red 317 318 322 324 328 329
-hard when round 7 spires 3-4 44-46 49-52 54 56-61
+when round 2 red rank3 61
+when round 4 give red 317 318 322 324 328 329
+when round 6 spires 3-4 44-46 49-52 54 56-57
+when round 4 or round 99 red rank1 323
+hard when round 2 red rank3 61 45
+hard when round 4 give red 317 318 322 324 328 329
+hard when round 6 spires 3-4 44-46 49-52 54 56-61
+hard red 50-51 54-56 58-59
+hard goal land 44 turns 3
 hard stock yellow 10 8
+hard stock green 10 8
 hard par 9
 
 level 46
