@@ -2295,7 +2295,7 @@ mod tests {
     fn an_open_galaxy_has_the_colours_of_its_planets() {
         let ice = kit::PALETTE;
         for screen in SCREENS {
-            let shared = Shared { screen, ..shown(planets().len(), 0) };
+            let shared = Shared { screen, last: Some(planets()[0].id), ..shown(planets().len(), 0) };
             let zones = Zones::new(&screen);
             let mut map = Map { flight: None, ..Map::far(&shared, 0) };
             let mut flown = |to: At, over: bool| {
@@ -2326,18 +2326,20 @@ mod tests {
                 colours
             };
             for galaxy in 0..galaxies().len() {
-                let (sun, home) = (At::Sun(galaxy), own(galaxy));
+                let (sun, home, cloud) = (At::Sun(galaxy), own(galaxy), cloud_of(galaxy));
+                flown(At::Cloud(cloud), false);
                 assert_eq!(flown(sun, false), turns(vec![ice, home]), "to {galaxy} on {screen:?}");
                 for to in within(galaxy).flat_map(|planet| [At::Planet(planet), sun]) {
                     assert_eq!(flown(to, false), [home], "{to:?} on {screen:?}");
                 }
-                assert_eq!(flown(At::Cloud(0), false), turns(vec![home, ice]), "from {galaxy} on {screen:?}");
-                for other in (0..galaxies().len()).filter(|other| *other != galaxy) {
+                let out = flown(At::Cloud(cloud), false);
+                assert_eq!(out, turns(vec![home, ice]), "from {galaxy} on {screen:?}");
+                for other in clouds()[cloud].galaxies.clone().filter(|other| *other != galaxy) {
                     flown(sun, false);
                     let over = flown(At::Sun(other), true);
                     assert_eq!(over, turns(vec![home, ice, own(other)]), "{galaxy} to {other} on {screen:?}");
                 }
-                flown(At::Cloud(0), false);
+                flown(At::Cloud(cloud), false);
             }
         }
     }
@@ -2493,7 +2495,8 @@ mod tests {
         let mut all = begin(shown(3, 0), PHONE, far);
         let mut seen = Vec::new();
         let mut own = Vec::new();
-        for _ in 0..galaxies().len() + 2 {
+        let here = clouds()[0].galaxies.clone();
+        for _ in 0..here.len() + 2 {
             key(&mut all, Key::Right);
             match all.0.over {
                 Some(Item::Galaxy(galaxy)) => seen.push(galaxy),
@@ -2501,7 +2504,7 @@ mod tests {
             }
         }
         seen.sort_unstable();
-        assert_eq!(seen, [0, 1, 2, 3, 4, 5]);
+        assert!(seen.iter().copied().eq(here), "{seen:?}");
         assert_eq!(own, ["Free play, closed", "Weekly planet, closed"]);
         all.0.fly(At::Sun(1), &Zones::new(&PHONE));
         let mut seen: Vec<_> = (0..4)
@@ -2562,7 +2565,8 @@ mod tests {
 
     #[test]
     fn on_a_flight_no_planet_is_painted_for_the_first_time() {
-        let mut all = begin(shown(planets().len(), 0), PHONE, far);
+        let shared = Shared { last: Some(planets()[0].id), ..shown(planets().len(), 0) };
+        let mut all = begin(shared, PHONE, far);
         let frame =
             |(map, shared, picture): &mut (Map, Shared, Picture)| _ = map.frame(shared, 0.02, picture);
         let known = |map: &Map| (0..planets().len()).filter(|planet| map.near.knows(*planet)).count();
