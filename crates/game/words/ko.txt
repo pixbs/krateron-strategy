@@ -547,6 +547,7 @@ who.siren: 사이렌
 who.knight: 기사
 who.pilot: 조종사
 who.kettle: 주전자
+who.lamp: 랜턴
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

@@ -3193,6 +3193,21 @@ nn..nnnnnnn
 nn..nn...nn
 ...........
 
+提 11 13
+...........
+.n..nnnnnn.
+.n..n....n.
+nnn.nnnnnn.
+.n..n....n.
+.n..nnnnnn.
+.nn........
+nn.nnnnnnnn
+.n..nn.nn..
+.n..nn.nnnn
+.n..n.nnn..
+nn.n....nnn
+...........
+
 撤 11 13
 ...........
 .n...n..n..
@@ -4136,6 +4151,21 @@ nnnnnnnnnnn
 ...n...n...
 ..n.....n..
 nn.......nn
+...........
+
+灯 11 13
+...........
+..n..nnnnnn
+..n.....nn.
+n.n.....nn.
+n.nn....nn.
+n.n.....nn.
+..n.....nn.
+..n.....nn.
+..n.....nn.
+.n.n....nn.
+.n.n....nn.
+n.....nnnn.
 ...........
 
 灰 11 13

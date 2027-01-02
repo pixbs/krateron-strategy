@@ -113,3 +113,68 @@ fn a_match_that_stands_still_ends() {
     }
     assert_eq!((state.winner, state.turn), (Some(Side::Blue), 30));
 }
+
+/// A match in fog, and at each turn the same with other land, units and ore wherever the side to move does not look now.
+#[test]
+fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
+    let mut level = Free { size: 5, rivals: 2, sharp: 3, planet: 3 }.level();
+    Fog::lay(&mut level.first);
+    let mut state = start(&level, 1);
+    let mut compared = 0;
+    while state.turn < 14 && state.winner.is_none() {
+        let side = state.side;
+        let sees = seen(&state, side);
+        // Its light shows from outside, and comes from a store that may lie in the fog.
+        let high = |at: usize| sees[at] == Seen::Now && state.tiles[at].cover == Cover::High;
+        let compares = !(0..sees.len()).any(high);
+        for logic in [Logic::Random, Logic::Short, Logic::Greedy].into_iter().filter(|_| compares) {
+            let foe = if side == Side::Red { Side::Green } else { Side::Red };
+            let mut other = state.clone();
+            other.random = Random(99);
+            for (at, tile) in other.tiles.iter_mut().enumerate().filter(|(at, _)| sees[*at] != Seen::Now) {
+                let unit = Unit { side: foe, rank: Rank::Three, born: 0, acted: false, ember: false };
+                let (land, unit) = (at % 3 > 0, (at % 7 == 1).then_some(unit));
+                *tile = Tile { land, side: unit.map(|_| foe), cover: Cover::Empty, base_born: None, unit };
+            }
+            other.stores.retain(|at, _| other.tiles[*at].cover == Cover::Base);
+            other.learnt[foe as usize] = Skill::ALL.to_vec();
+            let think = |state: &State| {
+                let mut mind = Mind::new(state, Rival { side, hostility: 50, logic }, 7);
+                std::iter::repeat_with(|| mind.choose(state)).take(4).collect::<Vec<_>>()
+            };
+            assert_eq!(think(&state), think(&other), "{side:?} in turn {}, {logic:?}", state.turn);
+            compared += usize::from(sees.contains(&Seen::Before));
+        }
+        let mut mind = Mind::new(&state, Rival { side, hostility: 50, logic: Logic::Greedy }, 7);
+        while state.side == side && state.winner.is_none() {
+            state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
+        }
+    }
+    assert!(compared > 10, "little was seen before");
+}
+
+/// With all skills, so that towers, water and long ways are in it. Whatever a side can do by what it knows, it can do.
+#[test]
+fn matches_in_fog_come_to_an_end_and_nobody_is_refused() {
+    let mut over = 0;
+    for planet in 0..4 {
+        let mut level = Free { size: 4, rivals: 1, sharp: 3, planet }.level();
+        level.first.skills = Skill::ALL.to_vec();
+        level.first.learnt = std::array::from_fn(|_| Skill::ALL.to_vec());
+        Fog::lay(&mut level.first);
+        let mut state = start(&level, 1);
+        while state.turn < 60 && state.winner.is_none() {
+            let side = state.side;
+            let mut mind = Mind::new(&state, Rival { side, ..level.rivals[0] }, planet);
+            while state.side == side && state.winner.is_none() {
+                let truth = legal(&state);
+                let missing =
+                    legal(&known(&state, side)).into_iter().find(|command| !truth.contains(command));
+                assert_eq!(missing, None, "{side:?} in turn {}", state.turn);
+                state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
+            }
+        }
+        over += u32::from(state.winner.is_some());
+    }
+    assert!(over >= 3, "{over} of 4 are over after 60 turns");
+}
