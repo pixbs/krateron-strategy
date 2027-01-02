@@ -247,6 +247,7 @@ dear.ore: 要{price}塊礦石，你有{ore}塊。
 dear.energy: 要{price}點能量，你有{energy}點。
 
 turn.theirs: 對手行動中。
+turn.name: 輪到{side}
 climbs.name: 漲價了
 climbs.text: 下一座{thing}要{price}塊礦石。每多一座，就貴1塊。
 climbs.text thing=unit: 下一支{thing}要{price}塊礦石。每多一支，就貴1塊。
@@ -395,6 +396,7 @@ gift-text.sharp: 自由模式裡有最聰明的對手。
 # The end of a match.
 end.name: {planet}|是{side}的了
 end.name side=red: {planet}|是你的了
+end.won: {side}|獲勝
 end.turns: 回合
 end.units-lost: 損失小隊
 end.bases-lost: 損失基地
@@ -510,6 +512,7 @@ who.commander: 指揮官
 who.siren: 警笛
 who.knight: 騎士
 who.pilot: 飛行員
+who.kettle: 水壺
 who.needle: 唱針
 
 # Screen reader.

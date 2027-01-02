@@ -96,6 +96,27 @@ fn convex<const N: usize, const M: usize>(
     let up = edges[last].2 as f32 * vb + edges[0].2 as f32 * vc;
     let start = value[0] + edges[last].0 as f32 * vb + edges[0].0 as f32 * vc;
 
+    // Most triangles are a few pixels wide. There it is quicker to ask each pixel than to find both ends of a row.
+    if x1 - x0 < FEW {
+        let most = (1 << (x1 - x0 + 1)) - 1;
+        let mut here = edges.map(|edge| edge.0);
+        for y in y0..=y1 {
+            let (mut at, mut holds) = (here, 0_u32);
+            for x in 0..FEW {
+                holds |= u32::from(at.iter().fold(0, |any, at| any | at) >= 0) << x;
+                at.iter_mut().zip(&edges).for_each(|(at, edge)| *at += edge.1);
+            }
+            holds &= most;
+            if holds != 0 {
+                let from = holds.trailing_zeros() as i32;
+                let left = start + up * (y - y0) as f32 + right * from as f32;
+                row(y, x0 + from, left, right, holds.count_ones() as usize);
+            }
+            here.iter_mut().zip(&edges).for_each(|(here, edge)| *here += edge.2);
+        }
+        return;
+    }
+
     // A row starts at the edges that go down and ends at those that go up; one of the two sides may have all but one. There
     // are many short rows and no two are alike, so the way through them has no branches.
     let none = Side { here: 0, above: 0, share: 0. };
@@ -127,6 +148,9 @@ fn convex<const N: usize, const M: usize>(
         }
     }
 }
+
+/// So many pixels wide is a small triangle at most.
+const FEW: i32 = 4;
 
 /// One side of a triangle: divided by the step to the right it is a number of pixels.
 #[derive(Clone, Copy)]

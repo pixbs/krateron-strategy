@@ -6,10 +6,10 @@ use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, motion};
 use rules::planets;
 
-use crate::free::{Finger, NEARER, Shot, eased, inside, nearer};
+use crate::free::{Finger, NEARER, eased, inside, nearer};
 use crate::map::{self, Map};
 use crate::near::{self, Near};
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places, room};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
 use crate::play::stage::Stage;
 use crate::scenes::Scene;
@@ -94,7 +94,7 @@ impl Title {
         let given = shared.save.given();
         let mut near = Near::default();
         if !first && !shared.still {
-            near.comes(COMES);
+            near.comes(None, COMES);
         }
         Self {
             stage: map.stage(),
@@ -206,18 +206,17 @@ impl Title {
         };
         trails.draw(picture);
         let size = near::size(laid.radius);
-        let square = [x - size / 2, y - size / 2, size];
+        let square = near::square([x - size / 2, y - size / 2, size], zones);
         if let (true, Some(ms)) = (self.is_first(), self.leaves) {
             // Day comes from the planet, as on the map.
             disc(picture, laid.middle, eased(ms) * corner, self.stage.sky());
             return nearer(&mut self.stage, picture, zones, square, ms);
         }
-        let to = self.map.rests(zones);
-        let way = |i: usize| (f64::from(square[i]) + f64::from(to[i] - square[i]) * part).round() as i32;
         // Not so exact that each picture is another one.
-        let east = (self.near.turned[0] * (1. - part) * 2.).round() / 2.;
+        let east = (self.near.turned * (1. - part) * 2.).round() / 2.;
         self.stage.aside(east, 0.);
-        Shot::take(&mut self.stage, room(way(2), zones)).draw(picture, way(0), way(1));
+        self.stage.step(0., near::between(square, self.map.rests(zones), part), true);
+        self.stage.draw_over(picture);
     }
 
     fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
@@ -316,10 +315,8 @@ impl Place for Title {
             self.sky += seconds;
             self.rest -= seconds;
         }
-        if !first && self.leaves.is_none() {
-            self.near.step(seconds, Laid::new(&zones).radius, still);
-        }
-        let moves = self.leaves.is_some() || !still && (before < FALLEN || self.near.moves());
+        let comes = !first && self.leaves.is_none() && self.near.step(seconds, still);
+        let moves = self.leaves.is_some() || !still && (before < FALLEN || comes);
         let fresh = shared.stale || moves || !still && self.rest <= 0.;
         if fresh {
             self.draw(picture, &zones, still);
@@ -346,7 +343,7 @@ impl Place for Title {
 /// So many planets are won, all letters stand and the planet has turned a little.
 fn scene(won: usize) -> Box<dyn Place> {
     let mut title = Title::new(&map::shown(won, 0));
-    title.near.turned = [-20., 0.];
+    title.near.turned = -20.;
     Box::new(Title { time: FALLEN, ..title })
 }
 

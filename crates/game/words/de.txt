@@ -256,6 +256,7 @@ dear.energy: Kostet {price} Energie, du hast {energy}.
 
 # News of the match.
 turn.theirs: Ist jetzt am Zug.
+turn.name: {side} ist am Zug
 climbs.name: Preise steigen
 climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du hast, macht 1 mehr.
 climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
@@ -423,6 +424,7 @@ gift-text.sharp: Die schlausten Gegner im freien Spiel.
 # THE END of a match
 end.name: {planet}|gehört {side}
 end.name side=red: {planet}|gehört dir
+end.won: {side}|hat gewonnen
 end.turns: Züge
 end.units-lost: Verlorene Einheiten
 end.bases-lost: Verlorene Basen
@@ -548,6 +550,7 @@ who.commander: Kommandant
 who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
+who.kettle: Teekessel
 who.needle: Nadel
 
 # SCREEN READER

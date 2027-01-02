@@ -25,7 +25,7 @@ pub enum Logic {
     Greedy,
 }
 
-const LOGICS: [(&str, Logic); 4] =
+pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
@@ -50,6 +50,7 @@ pub enum Figure {
     Siren,
     Knight,
     Pilot,
+    Kettle,
     Needle,
 }
 
@@ -64,6 +65,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("siren", Figure::Siren),
     ("knight", Figure::Knight),
     ("pilot", Figure::Pilot),
+    ("kettle", Figure::Kettle),
     ("needle", Figure::Needle),
 ];
 

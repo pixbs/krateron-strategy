@@ -286,6 +286,11 @@ dear.ore: Coûte {price} de minerai, tu en as {ore}.
 dear.energy: Coûte {price} d’énergie, tu en as {energy}.
 
 turn.theirs: À eux de jouer.
+turn.name side=red: Au tour des Rouges
+turn.name side=yellow: Au tour des Jaunes
+turn.name side=green: Au tour des Verts
+turn.name side=blue: Au tour des Bleus
+turn.name: {side} jouent
 climbs.name: Les prix montent
 climbs.text thing=panels: Les prochains {thing} coûtent {price} de minerai. Chaque panneau que tu as ajoute 1.
 climbs.text thing=tower: Le prochain {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
@@ -471,6 +476,7 @@ gift-text.sharp: Les rivaux les plus rusés en jeu libre.
 # THE END of a match, on a receipt.
 end.name: {planet}|est {side}
 end.name side=red: {planet}|est à toi
+end.won: {side}|ont gagné
 end.turns: Tours
 end.units-lost: Unités perdues
 end.bases-lost: Bases perdues
@@ -597,6 +603,7 @@ who.commander: Commandant
 who.siren: Sirène
 who.knight: Chevalier
 who.pilot: Pilote
+who.kettle: Bouilloire
 who.needle: Aiguille
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
