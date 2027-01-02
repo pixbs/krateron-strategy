@@ -78,6 +78,7 @@ key.easier: Mais fácil +{ore}
 key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guia
+key.logbook: Diário
 key.title: Krateron
 key.play: Jogar
 key.free: Jogo livre
@@ -133,7 +134,8 @@ key.motion: Animação
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Seguir
+key.follow: Seguir rivais
+key.north: Norte no topo
 key.talks-once: Diálogos uma vez
 key.talks-every: Diálogos toda vez
 key.unhear: Ouvir de novo
@@ -441,10 +443,14 @@ gift.free: Livre
 gift.size-6: Tamanho 6
 gift.rivals-3: 3 rivais
 gift.sharp: Astúcia
+gift.hold: Aguentar
+gift.end: Todo mundo
 gift-text.free: Planetas sem nome.
 gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
+gift-text.hold: Um novo objetivo no jogo livre.
+gift-text.end: Unidades e edifícios de todos os povos, na loja.
 
 end.name: {planet}|ficou com o {side}
 end.name side=red: {planet}|está com você
@@ -651,6 +657,31 @@ favour.idle-turn: Vençam, mas passem um turno inteiro sem fazer nada. Estou gra
 favour.idle-turn.thanks: Que beleza. Um turno inteiro de nada. A minha melhor gravação.
 favour.all-raised: Vença com duas unidades ou mais, nenhuma de patente 1. Patente 1 é leve demais.
 favour.all-raised.thanks: Pesadas, todas elas. Pesei uma por uma. Seguras.
+
+logbook.title: Diário
+logbook.nobody: Vocês ainda não se conhecem.
+logbook.nowhere: Você ainda não esteve lá.
+logbook.ring.1: Eu fico com a contagem. Você, com os planetas.
+logbook.ring.2: O basalto voltou a ser um povo só. Agora vamos ver quem mais há lá fora.
+logbook.ring.3: Agora Capuz viaja conosco. Ninguém me perguntou.
+logbook.ring.4: Todos queriam algo de você. Fiz uma lista.
+logbook.hood.1: Não olha para mim. Disfarça.
+logbook.hood.2: Você nunca disse não. Então aqui estou.
+logbook.hood.3: Na minha versão, eu fiz quase tudo.
+logbook.machine.1: Plantar. Regar. Colher. Estoque cheio.
+logbook.machine.2: Uma luz acesa. Alguém pode voltar para casa.
+logbook.officer.1: Sua autorização, por favor.
+logbook.officer.2: Seu formulário está quase certo. Para "quase", é outro.
+logbook.lady.1: Sem vocês se veria melhor.
+logbook.lady.2: Um pouco à esquerda. Isso. Acaba-se acostumando com vocês.
+logbook.commander.1: Já viram as nossas muralhas? Olhem sem pressa, por favor.
+logbook.commander.2: Página dois de noventa. De qual torre você mais gostou?
+logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
+logbook.keep: Escondem tudo, até o que ninguém procura.
+logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
+logbook.tether: Carimbam formulários, e há um formulário para o carimbo.
+logbook.shell: Mantêm a vista limpa, e você está bem no meio dela.
+logbook.fortress: Há cem anos constroem muralhas e torcem por uma visita.
 
 who.ring: Anel
 who.hood: Capuz

@@ -565,7 +565,7 @@ impl Favours {
         let night = picture.tones[below..].to_vec();
         let time = (!shared.still).then_some(self.time);
         let mood = if is_done { Mood::Glad } else { Mood::Calm };
-        self.who.draw(picture, plan.figure, now.who, mood, time);
+        self.who.draw(picture, plan.figure, now.who, Some(mood), time);
         if zones.upright {
             // He ends behind the plate, also where it is lower than he is.
             picture.tones[below..].copy_from_slice(&night);

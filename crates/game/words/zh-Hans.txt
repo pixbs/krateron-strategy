@@ -124,6 +124,7 @@ key.sound: 音效
 key.music: 音乐
 key.language: 语言
 key.guide: 指南
+key.logbook: 日志
 key.again: 重来
 key.map: 地图
 key.give-up: 放弃
@@ -131,7 +132,8 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 镜头跟随
+key.follow: 跟随对手
+key.north: 北方朝上
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
@@ -404,10 +406,14 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
 gift.sharp: 聪明对手
+gift.hold: 坚守
+gift.end: 大家
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
 gift-text.sharp: 自由模式里有最聪明的对手。
+gift-text.hold: 自由模式里有新的目标。
+gift-text.end: 商店里有大家的小队和建筑。
 
 # The end of a match.
 end.name: {planet}|归{side}了
@@ -612,6 +618,32 @@ favour.idle-turn: 请获胜，但要有一整个回合什么也不做。我在�
 favour.idle-turn.thanks: 真好听。整整一回合，什么也没有。这是我录得最好的一遍。
 favour.all-raised: 赢的时候至少要有两支小队，1级的一支也不能有。1级太轻了。
 favour.all-raised.thanks: 都很沉。我一支一支称过了。安全。
+
+# The logbook.
+logbook.title: 日志
+logbook.nobody: 你们还没见过面。
+logbook.nowhere: 你还没去过那里。
+logbook.ring.1: 数数归我，星球归你。
+logbook.ring.2: 玄武岩的族人又是一家了。现在去看看，外面还有谁。
+logbook.ring.3: 兜帽现在跟着我们了。没人问过我。
+logbook.ring.4: 他们个个都有事求你。我列了张单子。
+logbook.hood.1: 别看我。装得自然点。
+logbook.hood.2: 你又没说不行。所以我就来了。
+logbook.hood.3: 按我的说法，这些事大半是我干的。
+logbook.machine.1: 播种。浇水。收割。仓库已满。
+logbook.machine.2: 一盏灯，亮着。也许有人回家。
+logbook.officer.1: 请出示通行证。
+logbook.officer.2: 您的表格基本正确。“基本正确”，请另填一张表格。
+logbook.lady.1: 您要是不在，能看见的会更多。
+logbook.lady.2: 往左一点。对。看着看着，也就习惯您了。
+logbook.commander.1: 我们的城墙，您看过了吗？请慢慢看。
+logbook.commander.2: 第二页，一共九十页。您最喜欢哪一座哨塔？
+logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
+logbook.keep: 他们什么都藏，连没人找的东西也藏。
+logbook.saucer: 主人早就不在了，机器还在接着干活。
+logbook.tether: 他们在表格上盖章，盖章也要填表格。
+logbook.shell: 他们把风景打理得干干净净，而你就站在正中间。
+logbook.fortress: 他们修了一百年城墙，就盼着来个客人。
 
 who.ring: 小环
 who.hood: 兜帽

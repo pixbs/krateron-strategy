@@ -1,0 +1,87 @@
+# Slate, Siren. "Perhatian" is her word, somebody is "orang" (everybody: "semua orang", "jadi orang" is also to be somebody), the danger "mengaum", "auman".
+# The helpers are "para penolong". Siren says "saya" and "Anda", in the words of a station. The shelter is a "bungker", her echo "gema".
+galaxy.slate: Batu sabak
+galaxy.slate.loss.1.siren: Terima kasih telah meninggalkan planet ini. Sekarang Anda aman.
+
+planet.58: Peringatan
+planet.58.card: Katanya ada bahaya besar.|Bertahan 8 giliran dan lihat.
+planet.58.start.1.siren: Perhatian. Perhatian. Bahaya besar sedang mendekat. Segera tinggalkan planet ini.
+planet.58.start.2.hood: Bahaya macam apa?
+planet.58.start.3.siren: Yang besar. Ia mengaum. Semua orang sudah pergi, sesuai permintaan saya. Peringatannya sangat jelas.
+planet.58.start.4.ring: Empat planet penuh rumah, dan tak ada orang di dalamnya. Kami datang mencari tahu sebabnya. Kami tetap di sini.
+planet.58.start.5.siren: Kalau begitu, para penolong akan datang. Mereka itu mesin. Semua orang mereka bawa ke tempat aman, dan Anda juga orang.
+planet.58.start.6.ring: Jadi di sini kita menang dengan bertahan. Setelah 8 giliran, harus masih ada markas kita yang berdiri.
+planet.58.midway.1.siren: Itu dia. Anda dengar aumannya? Lebih dekat daripada kemarin.
+planet.58.midway.2.hood: Aku dengar. Aku tak mau jadi orang lagi.
+planet.58.win.1.ring: Delapan giliran. Kita masih di sini, dan bahayanya tak datang.
+planet.58.win.2.siren: Pasti ia sudah berbalik arah. Ia memang begitu.
+planet.58.win.3.siren: Sekarang ia mengaum di planet berikutnya. Saya harus ke sana untuk memperingatkan semua orang.
+planet.58.win.4.hood: Semua orang yang mana? Katamu semua sudah pergi.
+planet.58.win.5.siren: Perhatian. Perhatian.
+planet.58.again.1.siren: Perhatian. Anda masih di sini. Itu melanggar peringatan.
+planet.58.hardstart.1.siren: Para penolong punya daftar orang yang tidak mau pergi. Isinya hanya satu nama: Anda.
+planet.58.hardstart.2.ring: Jadi kali ini mereka datang lebih cepat, dan langsung dengan unit pangkat 2.
+planet.58.visit.1.siren: Perhatian. Planet ini aman.|Saya tidak tahu mengapa.
+
+planet.59: Bungker
+planet.59.card: Kedua gerbangnya dijaga.|Tak ada yang menunggu di sana.
+planet.59.start.1.siren: Ini bungkernya. Dinding tebal, dua gerbang, masing-masing dengan menara. Cukup untuk semua orang.
+planet.59.start.2.hood: Kosong.
+planet.59.start.3.siren: Peringatan saya berbunyi: segera pergi. Bukan: tunggu di bungker. Semua orang menyimak dengan sangat baik.
+planet.59.start.4.hood: Satu bungker, semuanya untuk kita. Aku ambil kamar yang ada pemandangannya.
+planet.59.start.5.siren: Tidak ada pemandangan. Ini bungker.
+planet.59.start.6.ring: Kita tunggu bahayanya di sini, 10 giliran. Kedua menara milik kita: unit pangkat 1 dan 2 tak bisa lewat. Jalan belakang tanpa menara.
+planet.59.start.7.ring: Tapi jangan hanya diam di dalam. Kalau mereka menguasai sebagian besar lahan selama 3 giliran, mereka menang.
+planet.59.midway.1.siren: Perhatian, para penjaga gerbang barat. Bahaya besar sedang mendekat. Segera tinggalkan menara.
+planet.59.midway.2.ring: Mereka pergi. Dia mengosongkan menara kita sendiri dengan satu peringatan.
+planet.59.midway.3.siren: Sekarang mereka aman.
+planet.59.win.1.siren: Sepuluh giliran di bungker, dan tidak ada yang datang. Ini bungker yang sangat bagus.
+planet.59.win.2.ring: Di planet yang tanpa bungker juga tak ada yang datang.
+planet.59.win.3.siren: Itu tidak membuktikan apa-apa. Di sana tidak ada bungker.
+planet.59.again.1.siren: Perhatian. Bungker sudah dibuka. Mohon jangan datang semuanya sekaligus.
+planet.59.hardstart.1.siren: Saya juga sudah bicara dengan para penjaga gerbang timur. Mereka sependapat dengan saya.
+planet.59.hardstart.2.ring: Belum mulai, menara kita sudah hilang satu. Sebentar lagi dia bicara dengan yang satunya.
+planet.59.visit.1.siren: Bungkernya masih kosong.|Belum pernah seaman ini.
+
+planet.60: Jalan sepi
+planet.60.card: Semua pergi, tak ada yang|menyapu. Karang menyukainya.
+planet.60.start.1.siren: Raungannya dari sini, saya yakin. Dari empat puluh rumah tinggal satu. Makin sedikit rumah, makin sedikit orang dalam bahaya.
+planet.60.start.2.ring: Jarang ada penolong sampai ke sini. Lahan ini tak terurus, dan karang menelan satu jalan tiap tahun.
+planet.60.start.3.siren: Perhatian, karang. Bahaya besar sedang mendekat. Segera tinggalkan tempat ini.
+planet.60.start.4.hood: Mereka pernah menurut?
+planet.60.start.5.siren: Tidak pernah. Mereka sangat berani.
+planet.60.start.6.ring: Karang tak memberi energi, dan di sini cepat menyebar. Injak dan bersihkan lahan kita selama 10 giliran, atau unit kita padam.
+planet.60.midway.1.ring: Karang, persis di sebelah markas kita. Tumbuhnya di tengah jalan.
+planet.60.midway.2.siren: Anda lihat? Mereka tidak takut apa pun.
+planet.60.win.1.siren: Sepuluh giliran. Tidak ada bahaya. Hanya karang.
+planet.60.win.2.hood: Aku menyapu satu jalan penuh. Pakai jubah.
+planet.60.win.3.siren: Ia mengaum lagi. Kali ini dari pos lama saya. Cepat atau lambat saya harus kembali ke sana.
+planet.60.again.1.siren: Perhatian, karang. Ini peringatan terakhir. Yang pertama juga begitu.
+planet.60.hardstart.1.siren: Rumah terakhir juga sudah tidak ada. Sekarang milik karang.
+planet.60.hardstart.2.ring: Karangnya menyebar lebih cepat dari sebelumnya. Bersihkan sejak giliran pertama.
+planet.60.visit.1.siren: Jalan sudah disapu. Tidak ada|yang lewat. Sangat aman.
+
+planet.61: Pos terakhir
+planet.61.card: Posnya, tempat auman paling|keras. Dia tak mau pergi.
+planet.61.start.1.siren: Ini pos saya. Di sini saya memberi peringatan pertama. Di sini aumannya paling keras.
+planet.61.start.2.siren: Para penolong datang menjemput orang terakhir. Itu saya.
+planet.61.start.3.hood: Kalau begitu, pergi saja. Semua orang kamu suruh begitu.
+planet.61.start.4.siren: Saya adalah peringatan itu sendiri. Peringatan tidak pergi.
+planet.61.start.5.ring: Kalau begitu, kita jaga posnya. 12 giliran. Mereka datang dari kedua ujung lembah.
+planet.61.midway.1.ring: Ia mengaum empat detik setelah Anda. Setiap kali. Coba katakan hal lain. Apa saja.
+planet.61.midway.2.hood: Bilang: Tudung sangat tampan.
+planet.61.midway.3.siren: Perhatian. Tudung sangat tampan.
+planet.61.midway.4.hood: Dengar, kan? Bahaya pun setuju.
+planet.61.midway.5.ring: Itu gema suara Anda sendiri. Dari dulu. Panggil semua orang pulang. Suara Anda cukup keras.
+planet.61.midway.6.siren: Perhatian. Perhatian. Silakan pulang. Sudah aman. Ini bukan peringatan.
+planet.61.win.1.siren: Semua orang sudah kembali. Sudah saya hitung. Dua kali.
+planet.61.win.2.hood: Kamu menyuruh semua orang lari dari suaramu sendiri.
+planet.61.win.3.siren: Saya tidak kehilangan siapa pun. Saya memperingatkan mereka, dan mereka aman. Mereka hanya tidak ada di sini.
+planet.61.win.4.ring: Para penolong berhenti. Tak ada lagi yang perlu ditolong.
+planet.61.win.5.siren: Sunyi sekali tanpa bahaya. Apakah selalu sesunyi ini?
+planet.61.win.6.hood: Hari yang indah. Ada matahari, tak ada angin.
+planet.61.win.7.siren: Perhatian. Perhatian. Hari ini cerah.
+planet.61.again.1.siren: Perhatian. Semua orang sudah di rumah. Mohon tetap di tempat.
+planet.61.hardstart.1.siren: Saya harus tetap berlatih. Jadi saya memberi satu peringatan kecil. Kecil saja.
+planet.61.hardstart.2.ring: Para penolong percaya, dan semua orang pergi lagi. Kali ini tak ada yang pulang sebelum selesai.
+planet.61.visit.1.siren: Perhatian. Tidak ada laporan.|Itu saya laporkan tiap jam.

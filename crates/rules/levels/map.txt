@@ -20,7 +20,7 @@
 #   checked                           at the top of a galaxy's file: its planets are finished, the bots test them
 #   star hole 16                      there too: what burns in its middle, sun, two or hole, and its radius
 #   after 42 43                       the planets of its galaxy that must be won first. None: it opens with the galaxy
-#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, end
+#   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, hold, end
 #   coins 1                           for the win; hard is always 1 more
 #   par 13                            the good number of turns
 #   was 4                             a level of 1.1: who has won it has won this planet
@@ -73,6 +73,8 @@
 #                                     rose, bone, mint, ember, garnet. No line: the same
 #   north                             it opens with north up and its land in the middle, so planets with the same land
 #                                     look the same. No line: the base of the player lies low
+#   like 102                          its rivals choose as they do on planet 102: who plays the same there and here sees
+#                                     the same. No line: as no other planet
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
@@ -89,3 +91,7 @@ galaxy galena after obsidian
 galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
+
+cloud lost after home
+
+galaxy slate

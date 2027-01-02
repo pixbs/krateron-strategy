@@ -57,7 +57,7 @@ key.next-planet: Next
 key.easier: Easier +{ore}
 # The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
 key.hard: Second visit
-# After the last win of all: the name of the game, to its title. Room: 92 pixels.
+# The name of the game, in the settings beside its number. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play
@@ -114,9 +114,10 @@ key.skills: Skills
 key.learn: Learn
 # On the pause, four side by side. To the settings, below a wheel. It is the title of that screen too: one word. Room: 56 pixels.
 key.settings: Settings
-# To the guide, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
+# To the guide, to the pages about all whom the player has met, the same planet from the start, to the map. Room: 59 pixels, 2 rows.
 # Again: this planet from its start. Another word than the skill Again, where a unit moves once more.
 key.guide: Guide
+key.logbook: Logbook
 key.again: Again
 key.map: Map
 # In the pause of a try on the weekly planet, in the place of Again, and beside its star: it is lost then. Room: 59 pixels, 2 rows.
@@ -174,7 +175,9 @@ key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
 # Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
-key.follow: Follow
+key.follow: Follow rivals
+# Whether north comes up again after the planet was turned. Off, it stays as it was turned. Room: 59 pixels, 2 rows.
+key.north: North up
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -548,10 +551,15 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+gift.hold: Hold out
+# The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
+gift.end: Everybody
 gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.hold: A new goal in free play.
+gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
 # {planet} is a name, {side} who has won.
@@ -860,6 +868,56 @@ favour.idle-turn.thanks: Lovely. A whole turn of nothing. My best take.
 # Bellows. At the win two own units or more stand, each of rank 2 or 3. He weighs everything.
 favour.all-raised: Win with two units or more, none of rank 1. Rank 1 is too light.
 favour.all-raised.thanks: Heavy, all of them. I weighed each one. Safe.
+
+# THE LOGBOOK, from the pause of the map: a page for each figure that was met and for each people. Nothing in it has to be
+# done. Title in the big letters.
+logbook.title: Logbook
+# In place of a name and a line: the page shows only the dark shape of somebody, or a dark picture.
+logbook.nobody: You have not met yet.
+logbook.nowhere: You have not been there yet.
+# One line of each figure to the player, three rows at most. How each talks: docs/story.md. 1 is said from the first
+# meeting on, the next ones once more of the story is over. No line gives an end away.
+# Ring, calm and dry, a little proud of its counting.
+logbook.ring.1: I keep the count. You keep the planets.
+# The first galaxy is won: the two halves of the people are one again.
+logbook.ring.2: Basalt is one people again. Now we see who else is out there.
+# Hood has joined, and Ring was not asked.
+logbook.ring.3: Hood travels with us now. Nobody asked me.
+# All six peoples were met, and each of them wanted something: a base, a form, a view, an attack.
+logbook.ring.4: All of them wanted something from you. I kept a list.
+# His first words on The meeting: he wants to be a secret.
+logbook.hood.1: Do not look at me. Look normal.
+# The player never speaks, so never said that he cannot come.
+logbook.hood.2: You never said no. So here I am.
+# How he tells the story of all that the player did.
+logbook.hood.3: In my version I did most of it.
+# A machine in a loop: short steps, no I and no you.
+logbook.machine.1: Plant. Water. Harvest. Store is full.
+# It was switched off. One light stays on for the people who left.
+logbook.machine.2: One light is on. Somebody may come home.
+logbook.officer.1: Your permit, please.
+# The joke: what is nearly right needs a form of its own.
+logbook.officer.2: Your form is nearly right. Nearly is another form.
+# One is she herself, and everybody. Polite on top, sharp below.
+logbook.lady.1: One would see more without you.
+# She lets the player stay, and moves him a little, as one hangs a picture.
+logbook.lady.2: A little to the left. Yes. One gets used to you.
+# He is proud of his walls and glad that somebody comes at last.
+logbook.commander.1: Have you seen our walls? Please, take your time.
+# He wrote down ninety pages of questions about the attack.
+logbook.commander.2: Page two of ninety. Which tower did you like best?
+# One sentence about each people, told dry and friendly. Three rows at most.
+# The own people: columns of basalt are raised and made level, never built.
+logbook.basalt: They do not build: they raise the rock and keep it level.
+# Hood's people, who sneak and hide.
+logbook.keep: They hide everything, also what nobody is looking for.
+# Machines whose people left long ago.
+logbook.saucer: Machines that go on with their work, though nobody is home.
+# Officers of a station.
+logbook.tether: They stamp forms, and there is a form for the stamp.
+# White, round houses. All for the view.
+logbook.shell: They keep the view clean, and you stand in it.
+logbook.fortress: They have built walls for a hundred years and hope for a guest.
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.
