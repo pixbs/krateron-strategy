@@ -127,6 +127,7 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.follow: Segui
 key.talks-once: Dialoghi una volta
 key.talks-every: Dialoghi ogni volta
 key.unhear: Riascolta
@@ -557,6 +558,7 @@ who.knight: Cavaliere
 who.pilot: Pilota
 who.kettle: Bollitore
 who.lamp: Lanterna
+who.bellows: Mantice
 
 said.unit: unità, grado {rank}
 said.free: libera

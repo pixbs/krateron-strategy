@@ -109,6 +109,7 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
+key.follow: Takip
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -524,6 +525,7 @@ who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
+who.bellows: Körük
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe
