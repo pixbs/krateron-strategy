@@ -1,6 +1,6 @@
 # The words
 
-All words of the game stand in `crates/game/words`, for each language a file and a folder: `uk.txt` holds what the game says, `uk/flint.txt` the names of the galaxy Flint and its planets, their cards and talks. Each galaxy has such a file, the build finds it. `uk/story.txt` holds what the language has decided for all stories, and the names of the planets of 1.1. English is the source. A line that a language does not have yet is shown in English.
+All words of the game stand in `crates/game/words`, for each language a file and a folder: `uk.txt` holds what the game says, `uk/flint.txt` the names of the solar system Flint and its planets, their cards and talks. Each solar system has such a file, the build finds it. `uk/story.txt` holds what the language has decided for all stories, and the names of the planets of 1.1. English is the source. A line that a language does not have yet is shown in English.
 
 One exception: the test menu and the scene `speed` are English only, and their words stand in the code, `crates/game/src/test.rs` and `speed.rs`. They are for testers, no player is led there.
 
@@ -27,7 +27,7 @@ lost.units: {units} units
 | `units=one`, `units=few` | the form of a counted word, by the rules of the language |
 | `count=1`, `rank=3` | exactly this number |
 | `side=blue` | this word: the end of its name, `side.blue` |
-| `bought=1` | the player's buildings were bought, of any race. Only in the galaxy Flint: `docs/systems/flint.md` |
+| `bought=1` | the player's buildings were bought, of any race. Only in the solar system Flint: `docs/systems/flint.md` |
 
 - Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
 - Two cases in one line: both have to hold. The line with the most cases wins, of two alike the upper one.
@@ -89,7 +89,7 @@ All fifteen languages, in the pull request that brings the English line.
 
 ### Side by side
 
-- Two galaxies never meet: each has its own files of words and of characters.
+- Two solar systems never meet: each has its own files of words and of characters.
 - Two pull requests with lines in `<language>.txt` may run side by side too. Who merges second merges `main` into his branch. Lines of both stay. Conflict in `letters-ja.txt` or its like: take the file of `main`, run `characters.py`, never mend it by hand.
 - `cargo x check` after that: it names a character that is still missing.
 
@@ -101,7 +101,8 @@ As comments at the head of `<k>.txt`, and for the figures of `<k>/story.txt`, be
 |---|---|
 | Ring, Hood | the everyday word for what the figure looks like: a ring, a hood. Not one that first means something else |
 | Machine, Officer, Lady, Commander | the everyday word for the role |
-| The galaxies | kinds of rock: the everyday name of that rock, all the same way |
+| The solar systems | kinds of rock: the everyday name of that rock, all the same way |
+| galaxy, solar system | two words that nobody mixes up. A galaxy has six solar systems, each of them a sun with three to five planets |
 | base, panels, drill, tower, spires, unit, rank, ore, energy, skill | one word each, in the game and in the stores |
 | spires | pointed wild rock that grows. Not plain rocks, not a word from a cave |
 | eat, feed, go dark | the picture, where an adult can say it. Else the plain verb. One choice for the language |

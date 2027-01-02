@@ -115,6 +115,7 @@ fn no_word_of_a_key_is_broken_in_any_language() {
             "pause-map",
             "free",
             "free-number",
+            "free-planet",
             "build",
             "again",
             "skills-all",

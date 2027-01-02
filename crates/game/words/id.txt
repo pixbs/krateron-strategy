@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The solar systems are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -64,14 +64,21 @@ key.guide: Panduan
 key.title: Krateron
 key.play: Main
 key.free: Bebas
-key.galaxies: Galaksi
+key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
-key.size: Ukuran
-key.rivals: Lawan
-key.sharp: Tangguh
 key.new: Baru
+key.small: Kecil
+key.middle: Sedang
+key.large: Besar
+key.land: Lahan {percent}%
+key.ground: Medan
+key.colours: Warna
+seat.sharp: Tangguh {sharp}
+seat.person: Pemain
+seat.none: Kosong
+seat.ai: AI
 key.unit: Unit
 key.rank-up: Naikkan
 key.panels: Panel
@@ -440,8 +447,8 @@ advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
 
 # THE MAP
-map.galaxies: Galaksi
-map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
+map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
+map.swipe: {won} dari {all} planet milikmu. Geser ke galaksi lain.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
@@ -451,6 +458,11 @@ map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
 map.you-have: Punyamu
 map.you-get: Hadiah
+cloud.home: Kampung kita
+cloud.lost: Barang hilang
+cloud.swapped: Tukar rumah
+cloud.far: Antah berantah
+cloud.sky: Langit lepas
 
 # THE WEEKLY PLANET
 week.name: Planet pekan ini
@@ -512,8 +524,6 @@ store.short: Kurang {coins} koin
 store.price: {coins} koin
 
 # FREE PLAY
-free.planet: Planet {number}
-free.number: Nomor ini selalu memberi planet yang sama.
 free.size: Ukurannya dulu.
 free.rivals: Lalu jumlah lawan.
 free.sharp: Lalu seberapa tangguh lawanmu.
@@ -556,6 +566,8 @@ who.kettle: Ceret
 who.lamp: Lentera
 who.bellows: Ububan
 who.level: Waterpas
+who.needle: Jarum
+who.cage: Sangkar
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
@@ -623,9 +635,6 @@ said.gives: memberi {gift}
 said.coins: Koin, {now}
 said.page-before: Halaman sebelumnya
 said.next-page: Halaman berikutnya
-said.size: Ukuran {size}
-said.rivals: Lawan {rivals}
-said.sharp: Ketangguhan {sharp}
 said.number: Nomor {number}
 
 # The web page
