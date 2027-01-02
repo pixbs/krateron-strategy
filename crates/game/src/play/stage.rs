@@ -1592,27 +1592,23 @@ mod tests {
         let south =
             |screen| Table::on(screen, None, Play::start(80, false)).play.stage.unwrap().south.unwrap().1;
         assert!(south(window) > 0. && south(HAND) == 0.);
-        let began = std::time::Instant::now();
         for level in rules::planets() {
-            println!("TIME {} {:?}", level.id, began.elapsed());
             let game = Match::start(level);
             let stage = RefCell::new(Stage::of(&level.first, game.scenery()));
             crate::words::in_widest(|| {
-                let (mut stage, plate) = (stage.borrow_mut(), covers(&game, &zones).unwrap());
+                let (stage, plate) = (&mut *stage.borrow_mut(), covers(&game, &zones).unwrap());
                 (stage.south, stage.room) = (None, None);
                 stage.clears(room, || Some(plate));
-                stage.step(0., room, true);
-                for (id, tile) in level.first.tiles.iter().enumerate() {
-                    if tile.side != Some(PLAYER) || tile.unit.is_none() && tile.cover != Cover::Base {
-                        continue;
-                    }
-                    let figures = stage.figures(id).into_iter().map(|[_, _, _, low]| low);
-                    let ground = stage.spots(id).into_iter().map(|[_, y]| y);
-                    let low = figures.chain(ground).max();
-                    let case = format!("{id} on planet {}: {low:?}, and the plate at {plate}", level.id);
-                    if low.is_none_or(|low| low >= plate) {
-                        println!("LOW {case} long {}", crate::words::about()[0]);
-                    }
+                stage.control.fit(room.frame);
+                let low = stage.globe.lowest(stage.opens(0.), room.frame, &stage.own);
+                let case = format!("planet {}: {low:?}, and the plate at {plate}", level.id);
+                assert!(!stage.own.is_empty() && low.is_some_and(|low| low < plate), "{case}");
+                // Those turn farthest. In the picture the cliff of a tile may end behind the plate.
+                for id in stage.own.clone().into_iter().filter(|_| level.north) {
+                    stage.step(0., room, true);
+                    let spots = stage.spots(stage.ids[id]);
+                    let free = spots.iter().filter(|[_, y]| *y < plate).count();
+                    assert!(free > 9 && free * 10 >= spots.len() * 9, "{case}: {free} of {}", spots.len());
                 }
             });
         }
