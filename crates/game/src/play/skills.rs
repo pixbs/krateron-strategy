@@ -668,7 +668,13 @@ impl Tree {
     pub fn draw_night(&self, picture: &mut Picture, stage: &Stage, zones: &Zones) {
         let Some([x, y, wide]) = stage.air() else { return };
         let mut night = Picture::new(picture.width, picture.height, Tone::Night);
-        Sky::new(Plan::new(zones).field).night(&mut night);
+        let plan = Plan::new(zones);
+        Sky::new(plan.field).night(&mut night);
+        // No star runs through words.
+        let head = [0, plan.head, night.width as i32, LETTERS_BIG];
+        for [x, y, wide, high] in [head, plan.back, plan.learn] {
+            night.fill(x, y, wide, high, Tone::Night);
+        }
         let part = (self.flight / FLIES * 1.4).min(1.0);
         let dusk = wide + part * part * (picture.width + picture.height) as f64;
         for (i, tone) in picture.tones.iter_mut().enumerate() {
@@ -702,8 +708,11 @@ impl Tree {
         for (row, side) in (0..).zip(others(game)) {
             let last = |chain: &&[Skill]| chain.iter().rfind(|skill| knows(game, side, **skill)).copied();
             let ends = Skill::CHAINS.iter().filter_map(last);
-            for [x, y] in ends.filter(|skill| self.comes(*skill) >= 1.0).map(|skill| sky.spot(skill)) {
-                bar::stone(picture, [x + sky.radius - 3, y - 10 + 10 * row, 7, 9], Some(side as u8));
+            for skill in ends.filter(|skill| self.comes(*skill) >= 1.0) {
+                // Outside the line around the one in hand.
+                let more = if self.hand == Some(skill) { LARGER + 2 } else { 0 };
+                let [x, y] = sky.spot(skill);
+                bar::stone(picture, [x + sky.radius - 3 + more, y - 10 + 10 * row, 7, 9], Some(side as u8));
             }
         }
         if let Some(moment) = &self.moment {
