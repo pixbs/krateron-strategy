@@ -89,7 +89,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         title::SCENES,
         map::SCENES,
         crate::store::SCENES,
-        free::SCENES,
+        crate::tabs::SCENES,
         guide::SCENES,
         languages::SCENES,
         settings::SCENES,
