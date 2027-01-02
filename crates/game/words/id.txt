@@ -578,10 +578,6 @@ logbook.lady.1: Tanpa Anda, lebih banyak yang terlihat.
 logbook.lady.2: Agak ke kiri. Ya. Lama-lama terbiasa juga dengan Anda.
 logbook.commander.1: Sudah melihat tembok kami? Silakan, pelan-pelan saja.
 logbook.commander.2: Halaman dua dari sembilan puluh. Menara mana favorit Anda?
-logbook.lamp.1: Mohon tenang. Saya sedang di bagian seru.
-logbook.lamp.2: Sekarang saya membaca di dekat jendela. Belum ada yang mengetuk.
-logbook.siren.1: Perhatian. Harap baca halaman ini dengan tenang.
-logbook.siren.2: Perhatian. Semuanya tenang. Kalau ada perubahan, saya kabari.
 logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
 logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
 logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.

@@ -663,10 +663,6 @@ logbook.lady.1: On verrait mieux sans vous.
 logbook.lady.2: Un peu plus à gauche. Voilà. On s’habitue à vous.
 logbook.commander.1: Avez-vous vu nos murs ? Prenez tout votre temps.
 logbook.commander.2: Page deux sur quatre-vingt-dix. Quel bastion avez-vous préféré ?
-logbook.lamp.1: Sans bruit, je vous prie. J’en suis à un bon passage.
-logbook.lamp.2: Je lis près de la fenêtre, maintenant. Personne n’a encore frappé.
-logbook.siren.1: Attention. Veuillez lire cette page dans le calme.
-logbook.siren.2: Attention. Tout est calme. Si cela change, je vous préviendrai.
 logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
 logbook.keep: Ils cachent tout, même ce que personne ne cherche.
 logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus personne.

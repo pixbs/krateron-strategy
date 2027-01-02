@@ -79,8 +79,6 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Commander => {
             vec![("", word!("logbook.commander.1")), ("granite", word!("logbook.commander.2"))]
         }
-        Figure::Lamp => vec![("", word!("logbook.lamp.1")), ("jet", word!("logbook.lamp.2"))],
-        Figure::Siren => vec![("", word!("logbook.siren.1")), ("slate", word!("logbook.siren.2"))],
         // Whoever no planet lets speak yet. Who brings his planets brings his lines.
         _ => Vec::new(),
     }
