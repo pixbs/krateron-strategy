@@ -40,7 +40,7 @@ planet.32.start.3.ring: Units eat energy, land gives it. Raise both, and there i
 planet.32.skill.1.ring: You have ore for a skill. The key Skills opens them.
 # "The lightning": the sign of energy in the store.
 # "Spires, the wild rock": the first time the player hears what spires are.
-planet.32.energy.1.ring: The lightning runs out next turn, and a unit goes dark. Clear the spires, the wild rock: that is new land.
+planet.32.energy.1.ring: The lightning is your energy. It runs out next turn, and a unit goes dark. Clear the spires, the wild rock: that is new land.
 # "That light": the unit that just went dark. The planet shows its place.
 planet.32.dark.1.ring: That light is gone. Fewer units, or more land.
 planet.32.count.1.ring turns=1: {who} wins next turn. Take more land than they can take back.

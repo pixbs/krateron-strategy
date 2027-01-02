@@ -235,7 +235,7 @@ base.gives-both: Дає 1 руду та 1 енергію за хід.
 base.gives-ore: Дає 1 руду за хід.
 base.seat: Серце твоєї землі.
 base.units: Звідси виходять загони.
-base.new-unit: На своїй землі новий загін ходить одразу, на чужій — з наступного ходу.
+base.new-unit: Новий загін на твоїй землі ще може зробити хід. На новій землі він його вже зробив.
 base.lands: І на своїй землі, і на чужій новий загін ходить одразу.
 panels.text: Дають {energy} енергії за хід.
 drill.text: Робить із 3 енергії {ore} руди за хід.
@@ -276,36 +276,40 @@ climbs.text thing=panels: Наступні {thing} коштують {price} ру
 climbs.text thing=tower: Наступна {thing} коштує {price} руди. Кожна твоя додає 1.
 climbs.text thing=high-tower: Наступна {thing} коштує {price} руди. Кожна твоя додає 1.
 starves.name: Бракує енергії
-starves.text units=one: {units} загін згасне в кінці цього ходу.
-starves.text units=few: {units} загони згаснуть у кінці цього ходу.
-starves.text: {units} загонів згаснуть у кінці цього ходу.
+starves.text units=one: {units} загін згасне після цього ходу й зникне.
+starves.text units=few: {units} загони згаснуть після цього ходу й зникнуть.
+starves.text: {units} загонів згаснуть після цього ходу й зникнуть.
 wins.name turns=1: {side} виграють наступного ходу
 wins.name turns=one: {side} виграють за {turns} хід
 wins.name turns=few: {side} виграють за {turns} ходи
 wins.name: {side} виграють за {turns} ходів
 wins.text: Забери більше землі, ніж вони встигнуть відбити.
 can-win.name: Можна виграти
-can-win.text: Виграй зараз або грай далі, доки вся планета не стане твоєю.
+can-win.text: Виграй зараз або грай далі, доки вся планета не стане твоєю. Зайві ходи не зменшать рахунку.
 hold.name: Землі досить
 hold.text turns=one: Утримай її ще {turns} хід, і перемога твоя.
 hold.text turns=few: Утримай її ще {turns} ходи, і перемога твоя.
 hold.text: Утримай її ще {turns} ходів, і перемога твоя.
 cut.name: Твою землю розрізано
 cut.text: Кожна частина має свою базу й свої запаси. З’єднай їх.
+joins.name: Твоя земля знову ціла
+joins.text: Однієї бази досить: другої вже нема. Запаси тепер теж спільні.
+wakes.name: Твій бур знову працює
+wakes.text: Він робить із {energy} енергії {ore} руди за хід.
 stuck.name: Далі нікому не пройти
 stuck.text: Після цього ходу ти програєш.
 stuck.open: Відведи загін назад, і гра триватиме.
 rival.lost-base: {side} втратили базу
-rival.lost-base-text ore=0: Вони заснували нову базу.
-rival.lost-base-text: Чудово: частина їхньої руди твоя. Вони заснували нову базу.
+rival.lost-base-text ore=0: Вони засновують нову, поки мають хоч одну вільну клітинку.
+rival.lost-base-text: Частина їхньої руди твоя. Вони засновують нову базу, поки мають хоч одну вільну клітинку.
 rival.lost-base-fog: Якщо вони заснували нову, то вона в тумані.
 rival.cut: {side} розрізані надвоє
-rival.cut-energy: Їм це дає ще 1 руду. Зате їхнім загонам там може забракнути енергії.
+rival.cut-energy: Тепер кожна частина має свою базу. Де забракне енергії, там загони згаснуть і зникнуть.
 rival.cut-ore: Кепсько: нова база дає їм ще 1 руду.
 rival.lost-units units=one: {side} втратили {units} загін
 rival.lost-units units=few: {side} втратили {units} загони
 rival.lost-units: {side} втратили {units} загонів
-rival.lost-units-text: Їх відрізано, а для бази не було місця.
+rival.lost-units-text: Їхню землю відрізали, а вільної клітинки для бази не було.
 
 goal.name: Мета
 goal.hold turns=1 land=one: Утримуй {wanted} з {land} клітинки.
@@ -365,23 +369,23 @@ lost.took-two side=yellow other=yellow: Напали жовті загони р�
 lost.took-many units=one: Напав {units} загін.
 lost.took-many units=few: Напали {units} загони.
 lost.took-many: Напали {units} загонів.
-lost.cut: Землю відрізали {side}, ранг {rank}, а для бази не було місця.
-lost.cut side=yellow: Землю відрізав жовтий загін рангу {rank}, а для бази не було місця.
-lost.cut side=green: Землю відрізав зелений загін рангу {rank}, а для бази не було місця.
-lost.cut side=blue: Землю відрізав синій загін рангу {rank}, а для бази не було місця.
-lost.cut-two: {side}, ранг {rank}, і {other}, ранг {other_rank}: це вони відрізали землю, а для бази не було місця.
-lost.cut-two side=blue other=blue: Землю відрізали сині загони рангів {rank} і {other_rank}, а для бази не було місця.
-lost.cut-two side=blue other=green: Землю відрізали синій загін рангу {rank} і зелений загін рангу {other_rank}, а для бази не було місця.
-lost.cut-two side=blue other=yellow: Землю відрізали синій загін рангу {rank} і жовтий загін рангу {other_rank}, а для бази не було місця.
-lost.cut-two side=green other=green: Землю відрізали зелені загони рангів {rank} і {other_rank}, а для бази не було місця.
-lost.cut-two side=green other=yellow: Землю відрізали зелений загін рангу {rank} і жовтий загін рангу {other_rank}, а для бази не було місця.
-lost.cut-two side=yellow other=yellow: Землю відрізали жовті загони рангів {rank} і {other_rank}, а для бази не було місця.
-lost.cut-many units=one: Землю відрізав {units} загін, а для бази не було місця.
-lost.cut-many units=few: Землю відрізали {units} загони, а для бази не було місця.
-lost.cut-many: Землю відрізали {units} загонів, а для бази не було місця.
-lost.cut-some units=one: {units} загін відрізано, а для бази не було місця.
-lost.cut-some units=few: {units} загони відрізано, а для бази не було місця.
-lost.cut-some: {units} загонів відрізано, а для бази не було місця.
+lost.cut: Землю відрізали {side}, ранг {rank}, а вільної клітинки для бази не було.
+lost.cut side=yellow: Землю відрізав жовтий загін рангу {rank}, а вільної клітинки для бази не було.
+lost.cut side=green: Землю відрізав зелений загін рангу {rank}, а вільної клітинки для бази не було.
+lost.cut side=blue: Землю відрізав синій загін рангу {rank}, а вільної клітинки для бази не було.
+lost.cut-two: {side}, ранг {rank}, і {other}, ранг {other_rank}: це вони відрізали землю, а вільної клітинки для бази не було.
+lost.cut-two side=blue other=blue: Землю відрізали сині загони рангів {rank} і {other_rank}, а вільної клітинки для бази не було.
+lost.cut-two side=blue other=green: Землю відрізали синій загін рангу {rank} і зелений рангу {other_rank}, а вільної клітинки для бази не було.
+lost.cut-two side=blue other=yellow: Землю відрізали синій загін рангу {rank} і жовтий рангу {other_rank}, а вільної клітинки для бази не було.
+lost.cut-two side=green other=green: Землю відрізали зелені загони рангів {rank} і {other_rank}, а вільної клітинки для бази не було.
+lost.cut-two side=green other=yellow: Землю відрізали зелений загін рангу {rank} і жовтий рангу {other_rank}, а вільної клітинки для бази не було.
+lost.cut-two side=yellow other=yellow: Землю відрізали жовті загони рангів {rank} і {other_rank}, а вільної клітинки для бази не було.
+lost.cut-many units=one: Землю відрізав {units} загін, а вільної клітинки для бази не було.
+lost.cut-many units=few: Землю відрізали {units} загони, а вільної клітинки для бази не було.
+lost.cut-many: Землю відрізали {units} загонів, а вільної клітинки для бази не було.
+lost.cut-some units=one: {units} загін відрізано, а вільної клітинки для бази не було.
+lost.cut-some units=few: {units} загони відрізано, а вільної клітинки для бази не було.
+lost.cut-some: {units} загонів відрізано, а вільної клітинки для бази не було.
 lost.dark count=1: Йому забракло енергії.
 lost.dark: Їм забракло енергії.
 lost.dark-some: Без енергії згасло: {units}.
@@ -422,7 +426,7 @@ since.it-took-both thing=tower: Забрав твій загін рангу {los
 since.it-took-both thing=high-tower: Забрав твій загін рангу {lost} і високу вежу.
 since.base: Твоя база впала. Тут стоїть нова.
 since.dark: Твоєму загону забракло енергії.
-since.cut-off: Твій загін відрізали, а для бази не було місця.
+since.cut-off: Твій загін відрізали, а вільної клітинки для бази не було.
 since.land: Минулого ходу ця земля ще була твоя.
 
 # LESSONS
@@ -433,7 +437,7 @@ lesson-name.skills: Навички
 lesson-name.bases: Бази
 lesson.land: Загін бере клітинку за хід. Торкнись його, потім яскравої клітинки.
 lesson.unit: База продає загони за руду. Кожен бере клітинку за хід.
-lesson.energy: Загони її їдять, земля дає. Бери землю, бо загін згасне.
+lesson.energy: Загони її їдять, земля дає. Бери землю, бо загін згасне й зникне.
 lesson.skills: Вивчи навичку за руду. Вона діє, доки ти на цій планеті.
 lesson.bases: Загін рангу 2 заходить на базу. Чверть її руди твоя.
 lesson.rank-2: Підвищ загін. Він братиме загони рангу 1, бури та бази.
@@ -634,6 +638,7 @@ store.unfit: Не для цієї поверхні
 store.buy: Купити
 store.use: Вибрати
 store.in-use: Вибрано
+store.free: Для вільної гри
 store.yours: Вже маєш
 store.short coins=one: Бракує {coins} монети
 store.short coins=few: Бракує {coins} монет
