@@ -145,14 +145,14 @@ fn north_comes_up_again_also_behind_a_pole() {
         control.north_up = true;
         control.press(1, 60., 150., true);
         let held = ground(&control, 60., 150.);
-        let mut before = leans(&control);
+        let mut before = control.view();
         for i in 1..=60 {
             let (x, y) = (60. + i as f32 * 0.7, 150. + i as f32 * 2.);
             control.shift(1, x, y);
             control.step(STEP);
-            let now = leans(&control);
-            assert!((now - before).abs() < 12., "zoom {zoom}, step {i}: it whirls by {}", now - before);
-            before = now;
+            let far = planet::apart(before, control.view());
+            assert!(far < 12., "zoom {zoom}, step {i}: it whirls by {far}");
+            before = control.view();
             if i > 6 {
                 let off = (ground(&control, x, y) - held).length() * R;
                 assert!(off < 3., "zoom {zoom}, step {i}: the ground goes by {off}");

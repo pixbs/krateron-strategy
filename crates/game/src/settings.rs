@@ -77,9 +77,6 @@ type Cell = [i32; 2];
 /// A key and its places on the grid, upright and lying.
 type Seat = (Item, Group, [Cell; 2]);
 
-/// Lying, what stands behind this half step has a free place before it.
-const GRID_GAP: i32 = 7;
-
 /// All keys but the star as Tab goes through them.
 const KEYS: [Seat; 11] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
@@ -98,8 +95,13 @@ const KEYS: [Seat; 11] = [
 /// The same on a device with a [`Service`].
 fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
-    let [before @ .., privacy] = KEYS;
-    let more = [(Item::Service(service), Group::About, [[1, 7], [1, 13]]), privacy];
+    let [mut before @ .., privacy] = KEYS;
+    // Upright it is the fourth in the row of the words: no room to stand half a key beside.
+    before
+        .iter_mut()
+        .filter(|(_, group, _)| *group == Group::Words)
+        .for_each(|(.., [[_, half], _])| *half -= 1);
+    let more = [(Item::Service(service), Group::About, [[1, 6], [1, 9]]), privacy];
     before.into_iter().chain(more).collect()
 }
 
@@ -207,20 +209,21 @@ struct Plan {
 impl Plan {
     fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
         let plan = Self::laid(zones, service, false);
-        // Long words get the free places lying, and upright the half step to the side.
-        if plan.is_tight { Self::laid(zones, service, true) } else { plan }
+        // Lying, long words get the free places between the groups.
+        if plan.is_tight && !zones.upright { Self::laid(zones, service, true) } else { plan }
     }
 
     fn laid(zones: &Zones, service: Option<(Service, Player)>, close: bool) -> Self {
         let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         let lying = usize::from(!zones.upright);
-        let seats = keys(service.map(|(service, _)| service)).into_iter();
-        let nearer = |[row, half]: Cell| match (close, zones.upright) {
-            (true, true) => [row, half / 2 * 2],
-            (true, false) if half > GRID_GAP => [row, half - 2],
-            _ => [row, half],
+        let seats = keys(service.map(|(service, _)| service));
+        let cells: Vec<Cell> = seats.iter().map(|(.., cells)| cells[lying]).collect();
+        let nearer = |[row, half]: Cell| {
+            let before = cells.iter().filter(|[one, at]| *one == row && *at < half).count() as i32;
+            if close { [row, 2 * before + row] } else { [row, half] }
         };
-        let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
+        let keys: Vec<_> =
+            seats.into_iter().map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
         // Rows, and half steps from the first key to the last.
         let rows = keys.iter().map(|(.., [row, _])| row + 1).max().unwrap_or(0);
         let span = keys.iter().map(|(.., [_, half])| *half).max().unwrap_or(0);
