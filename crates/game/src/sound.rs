@@ -24,12 +24,13 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
     (Who::Kettle, "kettle", HEIGHTS + 1),
+    (Who::Lamp, "lamp", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
-/// the whistle of the kettle.
+/// the whistle of the kettle, the lens of the lamp as it clicks on.
 const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
@@ -159,7 +160,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let last = index + 1 == text.chars().count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
-        Who::Cap | Who::Kettle => ".?!".contains(letter),
+        Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
         Who::Ticket => last,
         _ => false,
     };
@@ -366,7 +367,8 @@ mod tests {
                 |at: &usize| super::note(who, Mood::Calm, text, *at) == Some(Sound::Voice(who, super::MARK));
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
-        assert_eq!((marks(Who::Cap), marks(Who::Ticket)), (vec![10, 16], vec![16]));
+        assert_eq!([Who::Cap, Who::Lamp].map(marks), [[10, 16]; 2]);
+        assert_eq!(marks(Who::Ticket), [16]);
     }
 
     #[test]

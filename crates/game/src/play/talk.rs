@@ -352,6 +352,11 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("talk-two", || Box::new(tale(&two()))),
     ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
+    ("talk-other", || {
+        let words = story::line("planet.31.start.1.ring");
+        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
+        Box::new(Answered(tale(&says), 1))
+    }),
     ("talk-bought", || {
         let level = find(&[], 52).expect("a planet of the map");
         let scenery = scenery(level).with(Race::Keep.into());
@@ -364,11 +369,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-siren", || new(Figure::Siren)),
     ("talk-knight", || new(Figure::Knight)),
     ("talk-pilot", || new(Figure::Pilot)),
-    ("talk-other", || {
-        let words = story::line("planet.31.start.1.ring");
-        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
-        Box::new(Answered(tale(&says), 1))
-    }),
+    ("talk-lamp", || new(Figure::Lamp)),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
