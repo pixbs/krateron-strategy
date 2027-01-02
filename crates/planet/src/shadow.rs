@@ -108,8 +108,7 @@ impl Window {
 impl ShadowMap {
     /// `again`: nothing but figures and what turns moved since the last picture. From the second time on the rest is not drawn anew.
     pub fn draw(&mut self, sight: &Sight, solids: &Solids, again: bool) {
-        let holds = |map: &Self| map.window.holds(&map.asked(sight, solids, true));
-        if again && !self.below.is_empty() && holds(self) {
+        if again && !self.below.is_empty() && self.window.holds(&self.asked(sight, solids, true)) {
             self.cells.copy_from_slice(&self.below);
         } else {
             self.start(sight, solids);
