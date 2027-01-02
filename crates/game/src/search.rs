@@ -19,10 +19,7 @@ fn search(cloud: usize) {
     crate::unwritten::take_whole_map();
     let ys: Vec<f64> = (0..=24).map(|i| -1.8 + f64::from(i) * 0.15).collect();
     let fars = [0.6, 0.9, 1.05, 1.2, 1.35];
-    let mut frees = vec![None];
-    for x in [-1., -0.5, 0., 0.5, 1.] {
-        frees.extend([-1., -0.5, 0., 0.5, 1.].map(|y| Some([x, y])));
-    }
+    let frees = [None];
     let mut ways: Vec<(Option<[f64; 2]>, [f64; 2], [f64; 2])> = Vec::new();
     for free in frees {
         for a in &ys {
@@ -139,23 +136,21 @@ fn search(cloud: usize) {
                                     && !taken.any(|one| meets(one, [a, b, c, d]))
                             };
                             let fits = |w: i32, h: i32| {
-                                [0, -6, 6, -12, 12, -18, 18, -24, 24].iter().any(|by| {
-                                    let a = (x - w / 2).clamp(2, left + wide - w - 2) + by;
-                                    a >= 2 && a + w <= left + wide - 2 && is_free([a, y + 12, w, h])
-                                }) || is_free([(x - w / 2).clamp(2, left + wide - w - 2), y - 12 - h, w, h])
+                                let seen = |a: i32| a >= 2 && a + w <= left + wide - 2;
+                                let middle = (x - w / 2).clamp(2, left + wide - w - 2);
+                                (-4..=4).any(|by| {
+                                    seen(middle + by * 6) && is_free([middle + by * 6, y + 9, w, h])
+                                }) || is_free([middle, y - 9 - h, w, h])
+                                    || seen(x + 7) && is_free([x + 7, y - h / 2, w, h])
+                                    || seen(x - 6 - w) && is_free([x - 6 - w, y - h / 2, w, h])
                             };
                             let small = w0.min(56);
                             all += match () {
                                 () if fits(w0, h0) => 0.,
                                 () if fits(small, 50) => 1.,
-                                () if fits(w0, 12)
-                                    || is_free([x + 9, y - 6, w0, 12]) && x + 9 + w0 < left + wide
-                                    || is_free([x - 9 - w0, y - 6, w0, 12]) && x - 9 - w0 > left =>
-                                {
-                                    3.
-                                }
+                                () if fits(w0, 12) => 3.,
                                 () if fits(small, 26) => 5.,
-                                () => 40.,
+                                () => 60.,
                             };
                         }
                     }
@@ -164,15 +159,14 @@ fn search(cloud: usize) {
             }
         }
     }
-    for (group, moved) in ["tall", "low", "lying", "tall low", "tall lying"]
-        .into_iter()
-        .flat_map(|group| [(group, false), (group, true)])
+    for (group, moved) in
+        ["tall", "low", "lying", "tall low", "tall lying"].into_iter().map(|group| (group, false))
     {
         let range: Vec<usize> = (0..MORE.len()).filter(|k| group.contains(kinds[*k])).collect();
         let sum = |i: usize| range.iter().map(|k| scores[i][*k]).sum::<f64>();
         let mut order: Vec<usize> = (0..ways.len()).filter(|i| ways[*i].0.is_some() == moved).collect();
         order.sort_by(|a, b| sum(*a).total_cmp(&sum(*b)));
-        for i in order.into_iter().take(10) {
+        for i in order.into_iter().take(14) {
             let (free, a, b) = ways[i];
             let each: Vec<String> =
                 range.iter().map(|k| format!("{} {:.0}", MORE[*k].0, scores[i][*k])).collect();

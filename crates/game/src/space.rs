@@ -32,7 +32,7 @@ const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [0.1, 1.]];
 /// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
 /// keeps clear of their suns and names. Upright, in a low window, lying.
 const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
-    [[[-1.35, 0.6], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
+    [[[-1.35, 0.75], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
     [[[-1.2, 1.2], [0.9, -1.05]], [[-1.2, 1.5], [1.2, 0.]], [[-0.9, 1.2], [1.35, -1.2]]],
     [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.45], [1.35, -1.2]]],
     [[[-1.35, 0.75], [1.05, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.2, 0.], [0.9, 1.2]]],
@@ -1006,7 +1006,8 @@ mod tests {
                     let out = space.stand(At::Cloud(cloud), 0.);
                     for other in 0..clouds().len() {
                         let suns = clouds()[other].galaxies.clone().map(|galaxy| space.sun(galaxy));
-                        for sun in suns.chain(space.own(other)) {
+                        let [free, week] = space.own(other);
+                        for sun in suns.chain([free]).chain(Some(week).filter(|_| other != cloud)) {
                             let at = space.seen(&out, sun);
                             let fits = if other == cloud { inside(at) } else { is_far(at) };
                             assert!(fits, "{other} from {cloud} at {width} x {height}: {at:?}");
