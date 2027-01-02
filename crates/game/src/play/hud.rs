@@ -504,8 +504,8 @@ impl View<'_> {
         let state = self.game.state();
         // On the night of a rival's turn a line of night would be lost.
         let border = if picture.sky == Tone::Night { Tone::Shade } else { Tone::Night };
-        let mut draw = |parts: &[_], goals: &[_], cut| {
-            let bar = Bar { circle, parts, goals, cut, border };
+        let mut draw = |parts: &[_], goals: &[_], cut, steps| {
+            let bar = Bar { circle, parts, goals, cut, steps, border };
             bar.draw(picture, |x, y| stage.is_sky([x, y]));
         };
         let mine = Some(colour(state, PLAYER));
@@ -535,12 +535,14 @@ impl View<'_> {
                     }
                 }
                 // Two are told apart by their ends of the bar, more of them by their cuts too.
-                return draw(&parts, &goals, state.sides.len() > 2);
+                return draw(&parts, &goals, state.sides.len() > 2, 0);
             }
             Goal::Ore(wanted) => fills(wanted, self.comes().ore),
             Goal::Energy(wanted) => fills(wanted, self.comes().energy),
+            Goal::Hold(turns) => fills(turns as i32, state.turn.min(turns) as i32),
         };
-        draw(&parts, &goals, false);
+        let steps = if let Goal::Hold(turns) = state.goal { turns } else { 0 };
+        draw(&parts, &goals, false, steps);
     }
 
     /// What the next end of the player's turn brings to all realms together.

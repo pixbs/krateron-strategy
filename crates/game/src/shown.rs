@@ -234,7 +234,7 @@ const SKILLS: [Play; 20] = [
 ];
 
 /// In the order of `docs/play.md`, "The guide".
-const PAGES: [Play; 8] = [
+const PAGES: [Play; 9] = [
     // Land
     Play {
         state: "0-8 19 22 24\nred 2-4 22 24\nbase 4\nred rank1 24",
@@ -301,6 +301,15 @@ const PAGES: [Play; 8] = [
         middle: 2,
         commands: &[Command::End, Command::End, Command::End],
         tells: &[2],
+        of: NONE,
+    },
+    // Hold out: what stands there first keeps one of the two out.
+    Play {
+        state: "0-8 19 22 24\nsides red blue\nwave 2 blue rank1 1 6\nred 2-4 7 8 22 24\nblue 0 5\n\
+            base 2 0\nred rank1 7",
+        middle: 2,
+        commands: &[walk(7, 6), Command::End, Command::End],
+        tells: &[],
         of: NONE,
     },
 ];
