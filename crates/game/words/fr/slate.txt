@@ -1,0 +1,87 @@
+# Siren: `Attention.`, the form of an announcement, `Veuillez évacuer`, `vous` to all at once. Somebody: `quelqu’un`, `s’il reste quelqu’un`. Her warning: `alerte`.
+# The danger `rugit`, he. The helpers: `les secours`. Never `Attention, aiguilles`: that means beware of needles. So `Ce message s’adresse aux aiguilles`.
+galaxy.slate: Ardoise
+galaxy.slate.loss.1.siren: Merci d’avoir évacué la planète. Vous êtes maintenant en sécurité.
+
+planet.58: L’alerte
+planet.58.card: Elle annonce un grand danger.|Reste 8 tours pour le voir.
+planet.58.start.1.siren: Attention. Attention. Un grand danger approche. Veuillez évacuer la planète immédiatement.
+planet.58.start.2.hood: Quel genre de danger ?
+planet.58.start.3.siren: Un grand. Il rugit. Tout le monde a évacué, comme demandé. C’était une alerte très claire.
+planet.58.start.4.ring: Quatre planètes pleines de maisons, et personne dedans. Nous voulions savoir pourquoi. Nous restons.
+planet.58.start.5.siren: Alors les secours vont venir. Des machines. S’il reste quelqu’un, elles l’emmènent en lieu sûr, et vous êtes quelqu’un.
+planet.58.start.6.ring: Donc ici, on gagne en restant. Au bout de 8 tours, une de nos bases doit encore être debout.
+planet.58.midway.1.siren: Là. Vous l’avez entendu rugir ? Il est plus près qu’hier.
+planet.58.midway.2.hood: J’ai entendu. Je ne veux plus être quelqu’un.
+planet.58.win.1.ring: Huit tours. Nous sommes toujours là, et aucun danger n’est venu.
+planet.58.win.2.siren: Il a dû faire demi-tour. Cela lui arrive.
+planet.58.win.3.siren: Maintenant, il rugit sur la planète d’à côté. Je dois aller prévenir les gens là-bas.
+planet.58.win.4.hood: Quels gens ? Tu as dit que tout le monde était parti.
+planet.58.win.5.siren: Attention. Attention.
+planet.58.again.1.siren: Attention. Vous êtes encore là. C’est contraire aux consignes.
+planet.58.hardstart.1.siren: Les secours tiennent une liste des gens qui n’ont pas voulu partir. Il y a un seul nom : le vôtre.
+planet.58.hardstart.2.ring: Donc cette fois, ils arrivent plus tôt, et avec un rang 2 pour commencer.
+planet.58.visit.1.siren: Attention. Aucun danger ici.|Je ne peux pas dire pourquoi.
+
+planet.59: L’abri
+planet.59.card: Un abri, deux portes gardées.|Personne n’y a jamais attendu.
+planet.59.start.1.siren: Voici l’abri. Des murs épais, deux portes, un bastion à chacune. Il y a de la place pour tout le monde.
+planet.59.start.2.hood: Il est vide.
+planet.59.start.3.siren: L’alerte disait : évacuez immédiatement. Elle ne disait pas : attendez dans l’abri. Tout le monde a très bien écouté.
+planet.59.start.4.hood: Un abri entier pour nous. Je prends la chambre avec vue.
+planet.59.start.5.siren: Il n’y a pas de vue. C’est un abri.
+planet.59.start.6.ring: On attend son danger ici, 10 tours. Les deux bastions sont à nous : les rangs 1 et 2 ne passent pas. Pas de bastion à l’arrière.
+planet.59.start.7.ring: Mais ne reste pas enfermé. S’ils tiennent la plus grande partie du terrain pendant 3 tours, ils gagnent.
+planet.59.midway.1.siren: Attention. Ce message s’adresse aux gardes de la porte ouest. Un grand danger approche. Veuillez évacuer le bastion immédiatement.
+planet.59.midway.2.ring: Ils sont partis. Elle a fait évacuer notre propre bastion.
+planet.59.midway.3.siren: Ils sont maintenant en sécurité.
+planet.59.win.1.siren: Dix tours dans l’abri, et rien n’est venu. C’est un très bon abri.
+planet.59.win.2.ring: Sur la planète sans abri, rien n’est venu non plus.
+planet.59.win.3.siren: Cela ne prouve rien. Elle n’avait pas d’abri.
+planet.59.again.1.siren: Attention. L’abri est ouvert. Merci de ne pas venir tous en même temps.
+planet.59.hardstart.1.siren: J’ai aussi parlé aux gardes de la porte est. Ils ont très bien compris.
+planet.59.hardstart.2.ring: Un bastion de moins avant même de commencer. L’autre aura bientôt de ses nouvelles.
+planet.59.visit.1.siren: L’abri est toujours vide.|Il n’a jamais été aussi sûr.
+
+planet.60: La rue déserte
+planet.60.card: Plus personne ne balaie ici.|Les aiguilles s’y plaisent.
+planet.60.start.1.siren: Le danger a rugi ici, j’en suis sûre. Sur quarante maisons, il en reste une. Moins de maisons, moins de gens en danger.
+planet.60.start.2.ring: Les secours viennent rarement aussi loin. Personne n’entretient ce terrain, et les aiguilles prennent une rue par an.
+planet.60.start.3.siren: Attention. Ce message s’adresse aux aiguilles. Un grand danger approche. Veuillez évacuer la rue immédiatement.
+planet.60.start.4.hood: Elles t’écoutent, parfois ?
+planet.60.start.5.siren: Non. Elles sont très courageuses.
+planet.60.start.6.ring: Les aiguilles ne donnent pas d’énergie, et ici elles poussent vite. Dégage notre terrain pendant 10 tours, ou des unités s’éteignent.
+planet.60.midway.1.ring: Des aiguilles, juste à côté de notre base. Elles ont poussé entre les pavés.
+planet.60.midway.2.siren: Vous voyez ? Elles n’ont peur de rien.
+planet.60.win.1.siren: Dix tours. Pas de danger. Seulement des aiguilles.
+planet.60.win.2.hood: J’ai balayé toute une rue. Avec une cape.
+planet.60.win.3.siren: Il a encore rugi. Du côté de mon ancien poste, cette fois. Tôt ou tard, je devrai y retourner.
+planet.60.again.1.siren: Attention. Ce message s’adresse aux aiguilles. C’est la dernière alerte. La première l’était aussi.
+planet.60.hardstart.1.siren: La dernière maison n’est plus là. Les aiguilles l’ont prise aussi.
+planet.60.hardstart.2.ring: Elles poussent plus vite qu’avant. Dégage-les dès le premier tour.
+planet.60.visit.1.siren: La rue est balayée. Personne|n’y passe. Elle est très sûre.
+
+planet.61: Le dernier poste
+planet.61.card: Là où ça rugit le plus fort.|C’est son poste. Elle y reste.
+planet.61.start.1.siren: Voici mon poste. C’est ici que j’ai donné la première alerte. C’est ici que le danger rugit le plus fort.
+planet.61.start.2.siren: Les secours arrivent, parce qu’il reste quelqu’un. C’est moi.
+planet.61.start.3.hood: Alors pars. C’est ce que tu dis à tout le monde.
+planet.61.start.4.siren: Je suis l’alerte. L’alerte reste à son poste.
+planet.61.start.5.ring: Alors on tient son poste pour elle. 12 tours. Ils arrivent par les deux bouts de la vallée.
+planet.61.midway.1.ring: Le danger rugit quatre secondes après vous. À chaque fois. Dites autre chose. N’importe quoi.
+planet.61.midway.2.hood: Dis : Capuche est très beau.
+planet.61.midway.3.siren: Attention. Capuche est très beau.
+planet.61.midway.4.hood: Vous avez entendu ? Le danger est d’accord.
+planet.61.midway.5.ring: C’est votre écho, depuis le début. Dites à tout le monde de rentrer. Votre voix porte assez loin.
+planet.61.midway.6.siren: Attention. Attention. Veuillez rentrer chez vous. Il n’y a pas de danger. Ceci n’est pas une alerte.
+planet.61.win.1.siren: Tout le monde est rentré. J’ai compté. Deux fois.
+planet.61.win.2.hood: Tu as évacué tout le monde à cause de ta propre voix.
+planet.61.win.3.siren: Je n’ai perdu personne. J’ai donné l’alerte, et tout le monde était en sécurité. Simplement, pas ici.
+planet.61.win.4.ring: Les secours se sont arrêtés. Il n’y a plus personne à sauver.
+planet.61.win.5.siren: Sans le danger, c’est très calme. Est-ce toujours aussi calme ?
+planet.61.win.6.hood: Belle journée. Du soleil, pas de vent.
+planet.61.win.7.siren: Attention. Attention. Il fait beau.
+planet.61.again.1.siren: Attention. Tout le monde est rentré. Veuillez rester où vous êtes.
+planet.61.hardstart.1.siren: Il faut que je m’entraîne. J’ai donc donné une petite alerte. Une toute petite.
+planet.61.hardstart.2.ring: Les secours y ont cru, et tout le monde est reparti. Cette fois, personne ne rentre avant la fin.
+planet.61.visit.1.siren: Attention. Rien à signaler.|Je le signale chaque heure.

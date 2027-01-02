@@ -75,7 +75,7 @@ pub fn panels(world: &World, maker: &mut Maker) {
                 Race::Keep => plans::lay(&field, &plans::keep::PLANS, maker),
                 Race::Fortress => plans::lay(&field, &plans::fortress::PLANS, maker),
                 Race::Tether => plans::lay(&field, &plans::tether::PLANS, maker),
-                Race::Basalt => pans(&field, maker),
+                Race::Basalt | Race::Every => pans(&field, maker),
             }
         });
     }

@@ -453,11 +453,16 @@ impl Save {
     /// How this stands for the player.
     pub fn offer(&self, ware: &Ware) -> Offer {
         match ware.price.checked_sub(self.purse()) {
-            _ if self.bought.contains_key(ware.name) => Offer::Bought,
+            _ if self.owns(ware) => Offer::Bought,
             _ if !self.sells(ware) => Offer::Closed,
             Some(short) if short > 0 => Offer::Short(short),
             _ => Offer::Open,
         }
+    }
+
+    /// Bought, or come with a win.
+    pub fn owns(&self, ware: &Ware) -> bool {
+        self.bought.contains_key(ware.name) || ware.price == 0 && self.sells(ware)
     }
 
     /// Pays for it. False, and nothing changes, if it cannot be bought: this is the only way to buy.
@@ -1055,7 +1060,7 @@ mod tests {
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
             assert!(read.uses(ware.skin), "{}", ware.name);
-            let is_later = matches!(ware.skin, Skin::Colours(_));
+            let is_later = matches!(ware.skin, Skin::Colours(_)) || ware.price == 0;
             assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
         let mix =

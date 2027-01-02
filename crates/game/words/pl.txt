@@ -62,6 +62,7 @@ key.easier: Łatwiej +{ore}
 key.hard: Druga wizyta
 key.language: Język
 key.guide: Poradnik
+key.logbook: Dziennik
 key.title: Krateron
 key.play: Graj
 key.free: Wolna gra
@@ -484,10 +485,14 @@ gift.free: Wolna gra
 gift.size-6: Rozmiar 6
 gift.rivals-3: 3 rywali
 gift.sharp: Spryt
+gift.hold: Przetrwanie
+gift.end: Wszyscy
 gift-text.free: Planety bez nazwy.
 gift-text.size-6: Rozmiar 6 w wolnej grze.
 gift-text.rivals-3: Trzeci rywal w wolnej grze.
 gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
+gift-text.hold: Nowy cel w wolnej grze.
+gift-text.end: Oddziały i budynki wszystkich ludów, w sklepie.
 
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}
@@ -644,6 +649,33 @@ guide.bases: Oddział rangi 2 może wziąć bazę. Ziemia bez bazy albo odcięta
 guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
 guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
+
+# THE LOGBOOK
+logbook.title: Dziennik
+logbook.nobody: Jeszcze się nie znacie.
+logbook.nowhere: Jeszcze cię tam nie było.
+logbook.ring.1: Ja prowadzę rachubę planet. Ty prowadzisz nas.
+logbook.ring.2: Lud bazaltu znów jest jeden. Teraz zobaczymy, kto jeszcze jest w okolicy.
+logbook.ring.3: Kaptur leci teraz z nami. Nikt mnie nie pytał.
+logbook.ring.4: Wszyscy czegoś od ciebie chcieli. Prowadzę listę.
+logbook.hood.1: Nie patrz na mnie. Zachowuj się normalnie.
+logbook.hood.2: Nie usłyszałem „nie”. No to jestem.
+logbook.hood.3: W mojej wersji większość zrobiłem ja.
+logbook.machine.1: Posadzić. Podlać. Zebrać. Magazyn pełny.
+logbook.machine.2: Jedno światło włączone. Ktoś może wrócić do domu.
+logbook.officer.1: Poproszę przepustkę.
+logbook.officer.2: Formularz jest prawie dobry. Na „prawie” jest inny formularz.
+logbook.lady.1: Bez Państwa byłoby widać więcej.
+logbook.lady.2: Trochę w lewo. Tak. Do Państwa można przywyknąć.
+logbook.commander.1: Widzieli już Państwo nasze mury? Proszę się nie spieszyć.
+logbook.commander.2: Strona druga z dziewięćdziesięciu. Która wieża była najlepsza?
+logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
+logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
+logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.
+logbook.tether: Stemplują formularze. Na pieczątkę też jest formularz.
+logbook.shell: Dbają, by nic nie psuło widoku, a ty w nim stoisz.
+logbook.fortress: Od stu lat budują mury i marzą choćby o jednym gościu.
+logbook.planets: Planety
 
 # WHO SPEAKS
 who.ring: Pierścień
