@@ -277,7 +277,7 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
 
 #[test]
 fn a_level_says_what_happens_midway() {
-    let lines = "when round 5 give blue 14 12-13\nwhen land 40 clear 9\nwhen base 3 falls spires 8 9\nland 12-14\n\
+    let lines = "when round 5 give blue 14 12-13\nwhen land 40 clear 9\nwhen base 4 falls spires 8 9\nland 12-14\n\
                  wave 4 blue rank1 7\nwhen round 5 blue rank1 14\nwhen land 40 tower 8\nwhen tile 9 taken\n\
                  when land 40 ore red 5\nwhen land 40 energy blue 3\nwhen land 40 fog off\n\
                  when land 40 colours ash\nsay midway machine calm\nsay midway3 ring alarm\n\
@@ -299,7 +299,7 @@ fn a_level_says_what_happens_midway() {
         [
             one(When::Round(5), &round),
             one(When::Land(40), &land),
-            one(When::Falls(3), &[Then::Spires(vec![8, 9])]),
+            one(When::Falls(4), &[Then::Spires(vec![8, 9])]),
             wave.clone(),
             one(When::Taken(9), &[]),
         ]
