@@ -168,9 +168,11 @@ impl Plan {
         let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
-        let x = match is_figure && !upright {
-            true => character::WIDTH - 20,
-            false => 12,
+        let x = match page {
+            _ if upright || !is_figure => 12,
+            // Ring is narrower than the others, and the name of a galaxy is long.
+            Page::Planets => character::WIDTH - 32,
+            _ => character::WIDTH - 20,
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
@@ -475,7 +477,12 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
-                    for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
+                    // They stand on the last page only, and its plate is wider than that beside a figure.
+                    let galaxies = match page {
+                        Page::Planets => won(&crate::map::shown(planets().len(), 0).save),
+                        _ => Vec::new(),
+                    };
+                    for (galaxy, systems) in galaxies {
                         let (told, room) = (part(count(&systems)), wide - 2 * FREE);
                         let long = text::width(galaxy, false) + text::width(&told, false);
                         assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
