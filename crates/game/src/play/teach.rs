@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use rules::{
     Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, MIDWAY, Purchase, Side, Skill, State, Store,
-    TileId, campaign, galaxies, neighbours, planets,
+    TileId, campaign, galaxies, neighbours, planets, seat,
 };
 
 use super::hand::Hand;
@@ -153,6 +153,10 @@ impl Moment {
             Moment::Holds | Moment::Count => front(state, rival::counts(state)?.0),
             Moment::Warn => taken(game, strongest(state).filter(|side| is_near(state, *side))?),
             Moment::Energy => hungry(game),
+            // Half of the rounds are over.
+            Moment::Hold if let Goal::Hold(rounds) = state.goal => {
+                seat(state, PLAYER).filter(|_| state.turn > 0 && 2 * state.turn >= rounds)
+            }
             Moment::Hold => {
                 let holds = |state: &State| state.streak[PLAYER as usize] > 0;
                 let first = !holds(state) && holds(&answers.forecast.state) && !answers.forecast.wins;
@@ -360,7 +364,10 @@ impl Teach {
             let word = instead.unwrap_or(moment.word());
             let tells = |level: &&Level| level.says.iter().any(|say| say.moment == word);
             let first = planets().iter().find(tells);
-            let from = Some(here).filter(tells).or_else(|| first.filter(|_| !moment.is_here()))?;
+            // To hold out is another thing than to hold land.
+            let is_here =
+                moment.is_here() || moment == Moment::Hold && matches!(here.first.goal, Goal::Hold(_));
+            let from = Some(here).filter(tells).or_else(|| first.filter(|_| !is_here))?;
             let key = match instead {
                 Some(word) => format!("{word}{}", level.id),
                 None => moment.key(if moment == Moment::Start { level.id } else { from.id }, first),
@@ -386,7 +393,8 @@ impl Teach {
             if let Some((side, left)) = rival::counts(game.state()).filter(|_| moment == Moment::Count) {
                 given = vec![("who", line::side(game.state(), side).into()), ("turns", left.into())];
             }
-            if let Some(left) = line::left(game).filter(|_| moment == Moment::Hold) {
+            let left = || line::left(game).or_else(|| line::rounds(game));
+            if let Some(left) = left().filter(|_| moment == Moment::Hold) {
                 given = vec![("turns", left.into())];
             }
             let mut pages = story::pages(from, word, game.scenery().looks[PLAYER as usize].buildings, given);

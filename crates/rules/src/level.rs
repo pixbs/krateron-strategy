@@ -8,10 +8,10 @@ use std::sync::OnceLock;
 
 use crate::ask::needs;
 use crate::fog::Fog;
-use crate::midway::{When, check};
+use crate::midway::{When, check, comes};
 use crate::random::Random;
 use crate::skill::Skill;
-use crate::state::{Cover, Side, State, Store, TileId};
+use crate::state::{Cover, Goal, Side, State, Store, TileId};
 use crate::text::{COVERS, Mistake, blank, lines, named, number, read_line, side, store};
 
 /// How a rival thinks.
@@ -67,6 +67,8 @@ pub const MIDWAY: [&str; 3] = ["midway", "midway2", "midway3"];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Figure {
     Ring,
+    /// The ring of the other half of basalt. It calls itself Ring too.
+    Other,
     Hood,
     Machine,
     Officer,
@@ -80,10 +82,13 @@ pub enum Figure {
     Kettle,
     /// The keeper of a lighthouse.
     Lamp,
+    /// The smith.
+    Bellows,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
+    ("other", Figure::Other),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
     ("officer", Figure::Officer),
@@ -95,6 +100,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("pilot", Figure::Pilot),
     ("kettle", Figure::Kettle),
     ("lamp", Figure::Lamp),
+    ("bellows", Figure::Bellows),
 ];
 
 impl fmt::Display for Figure {
@@ -477,6 +483,12 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
     }
     fill(&mut level.first, stock).map_err(mistake(*head))?;
     check(&level.first).map_err(mistake(*head))?;
+    if let Goal::Hold(rounds) = level.first.goal
+        && level.par.replace(rounds + 1).is_some()
+    {
+        // Who holds out wins with the turn after the last round, no sooner.
+        return Err(mistake(*head)("`goal hold` has its own `par`: a turn more than its rounds".into()));
+    }
     Ok(level)
 }
 
@@ -582,7 +594,7 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
         }
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
-    match state.sides.iter().find(|&&side| !has_base(side)) {
+    match state.sides.iter().find(|&&side| !has_base(side) && !comes(state, side)) {
         Some(side) => return Err(format!("this level has no base for {side:?}")),
         None if state.fog.is_some() => Fog::lay(state),
         None => {}

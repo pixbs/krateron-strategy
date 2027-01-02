@@ -261,7 +261,8 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
                 }
                 ["energy", more] => Goal::Energy(number(more)?),
                 ["ore", more] => Goal::Ore(number(more)?),
-                _ => return Err("a goal is `land 60 turns 3`, `energy 2` or `ore 5`".into()),
+                ["hold", rounds] => Goal::Hold(number(rounds)?),
+                _ => return Err("a goal is `land 60 turns 3`, `energy 2`, `ore 5` or `hold 12`".into()),
             };
         }
         "when" => read_when(state, rest)?,
@@ -421,6 +422,7 @@ impl fmt::Display for State {
             Goal::Land { percent, turns } => writeln!(f, "goal land {percent} turns {turns}")?,
             Goal::Energy(more) => writeln!(f, "goal energy {more}")?,
             Goal::Ore(more) => writeln!(f, "goal ore {more}")?,
+            Goal::Hold(rounds) => writeln!(f, "goal hold {rounds}")?,
         }
         self.midway.iter().try_for_each(|midway| write!(f, "{midway}"))?;
         write_list(f, "happened", self.happened.iter().map(usize::to_string))?;

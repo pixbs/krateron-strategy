@@ -102,6 +102,8 @@ pub struct Settings {
     pub motion: Option<bool>,
     /// Speed of the rival, 1 to 3.
     pub rival: u8,
+    /// The camera goes to each of his moves.
+    pub follow: bool,
     /// None: that of the system.
     pub language: Option<&'static str>,
     /// Each match tells all of its planet again.
@@ -117,6 +119,7 @@ impl Default for Settings {
             music: true,
             motion: None,
             rival: 1,
+            follow: true,
             language: None,
             retold: false,
             service: None,
@@ -201,6 +204,7 @@ impl Save {
                     let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
                     save.settings.rival = speed.unwrap_or(Settings::default().rival);
                 }
+                ("follow", _) => save.settings.follow = value != "off",
                 ("language", _) => {
                     save.settings.language = languages().find(|language| *language == value);
                 }
@@ -506,13 +510,16 @@ impl Save {
         u32::from(best || hard) * coins + u32::from(hard)
     }
 
-    /// The skills among it, in the order of the tree.
+    /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
+    /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
         if let Some(skills) = &self.tested.skills {
             return skills.clone();
         }
         let given = self.given().into_iter().filter_map(|word| word.parse().ok());
-        given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
+        let whole = |skill| std::iter::successors(Some(skill), |skill: &Skill| skill.before());
+        let found: BTreeSet<Skill> = given.chain(self.kept.iter().copied()).flat_map(whole).collect();
+        found.into_iter().collect()
     }
 
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
@@ -751,6 +758,7 @@ impl fmt::Display for Save {
         writeln!(f, "music {}", word(self.settings.music))?;
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
+        writeln!(f, "follow {}", word(self.settings.follow))?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
@@ -1166,7 +1174,7 @@ mod tests {
 
     #[test]
     fn nobody_loses_a_skill_whose_planet_gives_another_now() {
-        use Skill::{Panels, Rank2};
+        use Skill::{Landing, Panels, Ram, Rank2, Walk};
         let found = |text: &str| Save::read(text, &campaign()).found();
         let state = &planets()[0].first;
         for won in ["best 31 90\n", "hard 31 90\n", &format!("won 1\n{state}.\n")] {
@@ -1175,6 +1183,7 @@ mod tests {
         }
         assert_eq!(found("best 31 90\nbest 32 90\n"), [Rank2, Panels]);
         assert_eq!(found(""), []);
+        assert_eq!(found("found landing\n"), [Walk, Ram, Landing], "with all before it in its chain");
         let new = Save { best: [(31, 90)].into(), ..Save::default() };
         assert_eq!(found(&new.to_string()), [Rank2], "who begins now finds the panels on Garni");
     }

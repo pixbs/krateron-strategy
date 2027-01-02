@@ -128,6 +128,7 @@ key.motion: Animación
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.follow: Seguir
 key.talks-once: Diálogos una vez
 key.talks-every: Diálogos cada vez
 key.unhear: Oír de nuevo
@@ -342,6 +343,11 @@ goal.take-all: Toma todas las casillas {side}.
 goal.take-all-others: Toma todas las casillas de los demás.
 goal.left: Quedan {tiles}.
 goal.left tiles=1: Queda {tiles}.
+goal.hold-out: Mantén una base en pie durante {turns} turnos.
+goal.turns-left left=0: Aguantaste hasta el final.
+goal.turns-left left=one: Queda {left}.
+goal.turns-left: Quedan {left}.
+wave.text: Llega aquí el próximo turno. Si ya hay algo en la casilla, no viene.
 
 # What is lost is always feminine: una unidad, una casilla, una base.
 lost.name: Tus pérdidas
@@ -457,6 +463,8 @@ skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
 skill.win-planet: Para conseguirla, gana: {planet}.
+skill.has-it: {side} ya la tienen.
+skill.have-it: Ya la tienen.
 
 gift.free: Libre
 gift.size-6: Tamaño 6
@@ -575,6 +583,7 @@ guide-name.skills: Habilidades
 guide-name.bases: Bases
 guide-name.towers: Torres
 guide-name.win: Ganar y perder
+guide-name.hold-out: Aguantar
 guide.land: Una unidad toma una casilla por turno, junto a tu territorio. De camino, cruza hasta 4 de tus casillas.
 guide.ore: Tu base da 1 de mineral por turno, un taladro 2. Cuanto más tienes de algo, más cuesta el siguiente.
 guide.units: Rango 1, una raya: toma terreno vacío, también de un rival. Rango 2, dos rayas: toma rango 1, taladros y bases. Rango 3: toma también torres y cualquier unidad.
@@ -583,6 +592,7 @@ guide.skills: Un planeta ganado da una habilidad para siempre. En la partida pag
 guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya, o quedó cortado, funda otra donde no haya una unidad. Si no puede, se pierde todo, también las unidades.
 guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
 guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede avanzar, pierdes.
+guide.hold-out: A veces basta con mantener una base en pie hasta que acabe el último turno. La barra que rodea el planeta muestra cuántos llevas. Si una casilla marcada está vacía, el próximo turno llega una unidad rival.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo
@@ -597,6 +607,7 @@ who.knight: Caballero
 who.pilot: Piloto
 who.kettle: Tetera
 who.lamp: Farol
+who.bellows: Fuelle
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
@@ -635,6 +646,8 @@ said.goal-land: Objetivo: {own} de {wanted} casillas, {held} de {turns} turnos
 said.goal-land turns=1: Objetivo: {own} de {wanted} casillas
 said.goal-ore: Objetivo: {wanted} de mineral más en un turno
 said.goal-energy: Objetivo: {wanted} de energía más en un turno
+said.goal-hold-out left=one: Objetivo: mantén una base en pie durante {turns} turnos, queda {left}
+said.goal-hold-out: Objetivo: mantén una base en pie durante {turns} turnos, quedan {left}
 said.can-win: Puedes ganar
 said.has-it: ya es {side}
 said.costs: {ore} de mineral
