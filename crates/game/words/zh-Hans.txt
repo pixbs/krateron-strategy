@@ -88,6 +88,7 @@ key.tower: 哨塔
 key.high-tower: 高塔
 key.rank: {rank}级
 key.move-again: 再行动
+key.barter: 换矿石
 key.rank-up: 升级
 key.base: 基地
 key.build: 建造
@@ -172,6 +173,7 @@ takes.spires: 石林
 takes.panels: 光能板
 takes.rank-1: 1级小队
 takes.drills: 钻机
+takes.towers: 哨塔
 takes.bases: 基地
 takes.all: 一切
 takes.all-but-high: 高塔以外的一切
@@ -185,7 +187,7 @@ unit.done: 这回合行动过了。
 
 buy.rank-2: 升级后能拿下{what}。
 buy.rank-3: 能拿下{what}，每回合吃1块矿石。
-buy.panels: 铺设光能板，每回合产出2点能量。
+buy.panels: 铺设光能板，每回合产出{energy}点能量。
 buy.drill: 建造钻机，把3点能量变成{ore}块矿石。
 buy.tower: 拦住1级和2级小队，守住这一格和相邻的格子。
 buy.high-tower: 把哨塔升级成高塔。只要有能量，所有小队都进不来。
@@ -218,12 +220,15 @@ base.gives-ore: 每回合产出1块矿石。
 base.seat: 这片土地的中心。
 base.units: 小队从这里出发。
 base.new-unit: 新小队放在己方土地，本回合还能行动；放到外面，就不能了。
-panels.text: 每回合产出2点能量。
+base.lands: 新小队不管放在己方土地还是外面，本回合都能行动。
+panels.text: 每回合产出{energy}点能量。
 drill.text: 每回合把3点能量变成{ore}块矿石。
 tower.text: 拦住1级和2级小队，守住这一格和相邻的格子。
 high-tower.text: 所有小队都进不来，守住这一格和相邻的格子。每回合要{energy}点能量。
 again.name: 再动一次
 again.text: 花{energy}点能量，让一支小队再动一次。
+barter.name: 换矿石
+barter.text: 把{energy}点能量换成1块矿石。
 
 far.name: 太远了
 far.text: 小队先穿过你的土地，再往外走一步。
@@ -341,6 +346,16 @@ skill.harvest: 采石
 skill.deep-drill: 深层钻机
 skill.tower: 哨塔
 skill.high-tower: 高塔
+skill.gate: 通道
+skill.long-walk: 远行
+skill.ram: 攻城锤
+skill.landing: 空降
+skill.bright-panels: 高效 光能板
+skill.ember: 余烬
+skill.gardener: 园丁
+skill.salvage: 战利品
+skill.barter: 换矿石
+skill.call-up: 征召
 skill-text.rank-2: 升级一支小队，它就能拿下1级小队、钻机和基地。
 skill-text.rank-3: 能拿下一切，每回合吃1块矿石。
 skill-text.panels: 铺设光能板，每回合产出2点能量。
@@ -351,6 +366,16 @@ skill-text.harvest: 清掉石林，能得2块矿石。
 skill-text.deep-drill: 每台钻机给3块矿石，不再是2块。
 skill-text.tower: 拦住1级和2级小队，守住这一格和相邻的格子。
 skill-text.high-tower: 把哨塔升级成高塔。只要有能量，所有小队都进不来。
+skill-text.gate: 小队能从你的一座哨塔旁走到另一座旁边，多远都行。
+skill-text.long-walk: 小队在自己的土地上能走6格，不再是4格。
+skill-text.ram: 2级小队也能拿下哨塔。
+skill-text.landing: 新小队放到己方土地外，本回合也能行动。
+skill-text.bright-panels: 每块光能板给3点能量，不再是2点。
+skill-text.ember: 能量不足的小队，会多亮一回合才熄灭。
+skill-text.gardener: 你的土地上不会长出石林。
+skill-text.salvage: 拿下钻机、哨塔或光能板，每次能得2块矿石。
+skill-text.barter: 在基地把4点能量换成1块矿石。
+skill-text.call-up: 新小队最多只要4块矿石。
 skill.learnt: 已学会。
 skill.you-have: 你有{ore}块。
 skill.learn-first: 先学会{skill}。

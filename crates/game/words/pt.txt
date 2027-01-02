@@ -98,6 +98,7 @@ key.rank: Patente {rank}
 key.base: Base
 key.build: Construir
 key.move-again: Jogar de novo
+key.barter: Troca
 key.skills: Técnicas
 key.learn: Aprender
 key.achievements: Conquistas
@@ -194,6 +195,7 @@ takes.spires: agulhas
 takes.panels: painéis
 takes.rank-1: patente 1
 takes.drills: brocas
+takes.towers: torres
 takes.bases: bases
 takes.all: tudo
 takes.all-but-high: tudo, menos torreão
@@ -207,7 +209,7 @@ unit.done: Ela já jogou neste turno.
 
 buy.rank-2: Passa a tomar {what}.
 buy.rank-3: Toma {what} e come 1 de minério por turno.
-buy.panels: Construa painéis. Eles dão 2 de energia por turno.
+buy.panels: Construa painéis. Eles dão {energy} de energia por turno.
 buy.drill: Construa brocas. Elas transformam 3 de energia em {ore} de minério.
 buy.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
 buy.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
@@ -240,12 +242,15 @@ base.gives-ore: Gera 1 de minério por turno.
 base.seat: O coração da sua terra.
 base.units: Suas unidades surgem aqui.
 base.new-unit: Na sua terra, a unidade nova já pode jogar. Em terra recém-tomada, só no próximo turno.
-panels.text: Dão 2 de energia por turno.
+base.lands: A unidade nova já pode jogar, na sua terra e fora dela.
+panels.text: Dão {energy} de energia por turno.
 drill.text: Transforma 3 de energia em {ore} de minério por turno.
 tower.text: Barra patentes 1 e 2, aqui e nas casas vizinhas.
 high-tower.text: Barra todos, aqui e ao lado. Come {energy} de energia por turno.
 again.name: Jogar de novo
 again.text: Uma unidade joga mais uma vez por {energy} de energia.
+barter.name: Troca
+barter.text: Troca {energy} de energia por 1 de minério.
 
 far.name: Longe demais
 far.text: Uma unidade anda pela sua terra e dá um passo para fora.
@@ -377,6 +382,16 @@ skill.harvest: Pedreira
 skill.deep-drill: Broca funda
 skill.tower: Torre
 skill.high-tower: Torreão
+skill.gate: Portal
+skill.long-walk: Passo largo
+skill.ram: Aríete
+skill.landing: Pouso
+skill.bright-panels: Sol forte
+skill.ember: Brasa
+skill.gardener: Capina
+skill.salvage: Sucata
+skill.barter: Troca
+skill.call-up: Reforços
 skill-text.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
 skill-text.rank-3: Toma tudo e come 1 de minério por turno.
 skill-text.panels: Construa painéis. Eles dão 2 de energia por turno.
@@ -387,6 +402,16 @@ skill-text.harvest: Limpar agulhas rende 2 de minério.
 skill-text.deep-drill: Cada broca dá 3 de minério em vez de 2.
 skill-text.tower: Barra patentes 1 e 2 na própria casa e nas vizinhas.
 skill-text.high-tower: Aumente uma torre. Ela vira torreão e barra todos, enquanto houver energia.
+skill-text.gate: Uma unidade ao lado de uma torre sua pode ir direto até qualquer outra.
+skill-text.long-walk: Unidades andam 6 casas na sua terra em vez de 4.
+skill-text.ram: Uma patente 2 também toma torres.
+skill-text.landing: Uma unidade comprada fora da sua terra já pode jogar.
+skill-text.bright-panels: Painéis dão 3 de energia em vez de 2.
+skill-text.ember: Uma unidade sem energia aguenta mais um turno.
+skill-text.gardener: Não nascem mais agulhas na sua terra.
+skill-text.salvage: Cada broca, torre ou painel que você toma rende 2 de minério.
+skill-text.barter: Na sua base, você troca 4 de energia por 1 de minério.
+skill-text.call-up: Uma unidade nova custa no máximo 4 de minério.
 skill.learnt: Já aprendida.
 skill.you-have: Você tem {ore}.
 skill.learn-first: Aprenda {skill} primeiro.

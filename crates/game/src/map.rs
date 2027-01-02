@@ -1852,6 +1852,33 @@ pub(crate) fn bought() -> Shared {
 }
 
 /// Nothing comes up any more.
+/// The same, and with the first picture a hand turns its planet and brings it nearer.
+struct Turned {
+    place: Box<dyn Place>,
+    begun: bool,
+}
+
+impl Place for Turned {
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        self.place.input(shared, input);
+    }
+
+    fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        if !std::mem::replace(&mut self.begun, true) {
+            self.place.frame(shared, 0., picture);
+            let (x, y) = (shared.screen.width as f32 / 2., shared.screen.height as f32 * 0.3);
+            for input in [Input::Wheel { x, y, notches: 3. }, Input::Key(Key::Left), Input::Key(Key::Up)] {
+                self.place.input(shared, input);
+            }
+        }
+        self.place.frame(shared, seconds, picture)
+    }
+
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        self.place.controls(shared)
+    }
+}
+
 fn rests(at: At, shared: Shared) -> Box<dyn Place> {
     changed(at, shared, |map| map)
 }
@@ -1955,6 +1982,7 @@ pub(crate) const SCENES: &[Scene] = &[
         })
     }),
     ("space-won", || rests(At::Planet(4), some())),
+    ("space-close", || Box::new(Turned { place: rests(At::Planet(1), some()), begun: false })),
     ("space-hard", || rests(At::Planet(1), some())),
     ("space-gate", || {
         changed(At::Galaxies, shown(3, 1), |map| {

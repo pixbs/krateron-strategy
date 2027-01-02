@@ -15,6 +15,7 @@ use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Terms, find, played};
 use crate::play::lesson;
 use crate::score::{Offer, Score, Skin, WARES, Ware};
+use crate::test::Tested;
 use crate::week;
 
 pub struct Save {
@@ -69,6 +70,8 @@ pub struct Save {
     /// Seconds played.
     pub played: f64,
     pub later: Later,
+    /// Not in the text: the save of the test menu is never kept.
+    pub tested: Tested,
 }
 
 /// What a later version wrote and this one does not know. A device that is behind takes nothing away from the others.
@@ -157,6 +160,7 @@ impl Default for Save {
             outside: false,
             played: 0.,
             later: Later::default(),
+            tested: Tested::default(),
         }
     }
 }
@@ -508,6 +512,9 @@ impl Save {
 
     /// The skills among it, in the order of the tree.
     pub fn found(&self) -> Vec<Skill> {
+        if let Some(skills) = &self.tested.skills {
+            return skills.clone();
+        }
         let given = self.given().into_iter().filter_map(|word| word.parse().ok());
         given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
     }
