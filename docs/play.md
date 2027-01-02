@@ -278,13 +278,15 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## A level as text
 
-`crates/rules/levels/map.txt` holds the galaxies, `crates/rules/levels/<galaxy>.txt` the levels of one, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+What the player calls a galaxy is a `cloud` in the files and in the code, and what is a `galaxy` there he calls a solar system.
 
-A new galaxy brings files of its own and one line, so many can be made side by side:
+`crates/rules/levels/map.txt` holds both, `crates/rules/levels/<galaxy>.txt` the levels of one solar system, in the order of the map. The last one is the final planet. No words stand there: names, cards and all that is said are in `crates/game/words/en/<galaxy>.txt`, by the number of the planet, the moment, the place in the talk and who speaks. `bought=1` behind that name: these words take the place of the line below when the player's buildings were bought, whatever they are, `docs/systems/flint.md`.
+
+A new solar system brings files of its own and one line, so many can be made side by side:
 
 | What | Where |
 |---|---|
-| its line | `crates/rules/levels/map.txt`, a blank line before and behind it |
+| its line | `crates/rules/levels/map.txt`, below its cloud |
 | its planets | `crates/rules/levels/marble.txt` |
 | its words in all languages | `crates/game/words/<language>/marble.txt` |
 | its characters | `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}/marble.txt`, made by `art/source/letters/characters.py` |
@@ -294,7 +296,8 @@ All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
-| `galaxy flint after obsidian` | in `map.txt`: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them |
+| `cloud lost after 4 of home` | in `map.txt`: a galaxy of the player, and how many solar systems of an earlier one open it. Its own stand below it, six at most |
+| `galaxy flint after obsidian` | below it: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them. No `after`: it opens with its cloud |
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
@@ -345,6 +348,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 - The game speaks the language of the system. The first start leads straight into a match, so the settings with the key Language open from the pause of a match too, and the pause opens while somebody speaks. From any match it is Pause, Settings, Language, never farther.
 - Behind it: all languages, each by its own name in its own letters. Who opened a wrong one finds the way back. First stands that of the system.
 - A tap changes it at once, on this screen too. Back leads to the settings, from there to the pause, and the match goes on as it was.
+- On the web another language is loaded at the tap. Without a net the list says so, and the old one stays.
 - No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
 ## A new start
@@ -403,7 +407,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
-- All twenty skills for every side, also those red has not found. The weekly planet keeps the first ten, so that all play the same one. One unit of rank 1, 5 ore and 5 energy for each side.
+- All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it.
 - Every number stands on ice, until a planet of another race is bought and chosen in the store: then every new match stands on that one. Free play has no key for it. The number does not hold it: the same number stays the same match.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
