@@ -100,7 +100,7 @@ planet.56.start.3.lamp: Then I lose my place. Ask me again after this chapter.
 # To the player: on three planets he has said that he only wants to finish this chapter.
 planet.56.start.4.hood: This chapter has lasted three planets.
 # "Rank 2 walks in": a unit of rank 2 can enter a drill.
-planet.56.start.5.ring: Then we go to him. His room is the one drill in the middle of their land. Rank 2 walks in.
+planet.56.start.5.ring: Then we go to him. His room is the one drill in the middle of the crew's land. Rank 2 walks in.
 # He looks up for the first time, at the player alone, who never speaks. Still formal, but now to one person.
 planet.56.midway.1.lamp: You again. Four hundred steps, and not one word.
 planet.56.midway.2.lamp: Everybody who comes here talks. You do not. What are you reading?

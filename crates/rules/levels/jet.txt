@@ -1,4 +1,5 @@
 # Jet: the lamp points inwards. The form of the lines: `map.txt`.
+checked
 star sun 13
 
 say loss lamp calm
