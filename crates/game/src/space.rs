@@ -32,10 +32,10 @@ const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [0.1, 1.]];
 /// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
 /// keeps clear of their suns and names. Upright, in a low window, lying.
 pub const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
-    [[[-1.35, 0.75], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
-    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.2, 1.5], [1.2, 0.]], [[-0.9, 1.2], [1.35, -1.2]]],
-    [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.45], [1.35, -1.2]]],
-    [[[-1.35, 0.75], [1.05, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.2, 0.], [0.9, 1.2]]],
+    [[[-1.35, 0.9], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
+    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.35, -0.1], [1.35, -0.1]], [[-1.2, 0.9], [1.35, -1.2]]],
+    [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.6], [1.35, -1.2]]],
+    [[[-1.35, 0.75], [0.9, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.35, 0.6], [1.35, -1.2]]],
 ];
 /// So many days a week has.
 const DAYS: u32 = 7;
@@ -306,8 +306,6 @@ impl Space {
         let (upright, middle) = (self.upright, self.middle);
         let high = if upright { (height - 86.) / 2. } else { ((height - 80.) / 2.).min(92.) };
         let is_low = upright && high < 85.;
-        // As far as the name of the last sun leaves room.
-        let up = (high - 48.).clamp(0., 6.) / high;
         for (cloud, one) in clouds().iter().enumerate() {
             let far = cloud as f64 * self.page / zoom;
             let hub = if upright { [0., -far] } else { [far, 0.] };
@@ -342,7 +340,7 @@ impl Space {
             self.suns.extend((0..count).map(|i| spot(suns[(i * last + steps / 2) / steps])));
             self.frees.push(spot(match form {
                 // Where a window is low it has no room there.
-                0 if is_low => [-0.45, -up],
+                0 if is_low => [-0.5, 1.2],
                 1 if is_low => [-0.1, 0.52],
                 2 if is_low => [-0.6, 0.],
                 _ => FREE[form],
