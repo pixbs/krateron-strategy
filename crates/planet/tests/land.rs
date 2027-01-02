@@ -140,7 +140,7 @@ fn a_planet_of_one_kind_can_be_drawn() {
                 let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
                 // Near, the ground north of the view lies in the middle, and at 50 degrees a floe swims on size 2.
                 let lat = 20. - 20. * zoom;
-                let camera = Camera::new(View { lon: 20., lat, zoom }, planet.radius, frame, None);
+                let camera = Camera::new(View { lon: 20., lat, zoom, roll: 0. }, planet.radius, frame, None);
                 let mut detail = Detail::new(planet.tiles.len());
                 detail.follow(&camera, &planet, false);
                 let tones = draw(&planet, [&ground, &water, &Mesh::default()], &(camera, detail), 1.);
@@ -157,7 +157,7 @@ fn lava_runs_and_with_less_motion_it_stands_still() {
     let mut globe = Globe::at_home(Home::LAVA, 4, stands, [Race::Keep; 4]);
     let frame = Frame { width: 260, height: 300, above: 0., below: 0., point: 2. };
     let mut at = |time: f32, moves: bool| {
-        globe.paint(View { lon: 0., lat: 0., zoom: 1. }, frame, time, moves, !moves).tones.clone()
+        globe.paint(View { zoom: 1., ..View::default() }, frame, time, moves, !moves).tones.clone()
     };
     assert!(at(0., true) != at(7., true));
     assert!(at(0., false) == at(7., false));

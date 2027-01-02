@@ -124,8 +124,8 @@ pub(crate) struct Stage {
     untouched: bool,
     /// Degrees further round than it opens, and the part of the way nearer.
     aside: (f64, f64),
-    /// Degrees further up than it opens.
-    north: f64,
+    /// A view it comes from, and how much of the way to how it opens is done.
+    from: Option<(View, f64)>,
     /// The unit that was chosen in the last state.
     chosen: Option<TileId>,
     /// Tiles of the planet that have to come into sight: all of the first list that fits in.
@@ -200,7 +200,7 @@ impl Stage {
             near: None,
             untouched: true,
             aside: (0., 0.),
-            north: 0.,
+            from: None,
             chosen: None,
             wanted: Vec::new(),
             follows: None,
@@ -282,12 +282,14 @@ impl Stage {
         }
     }
 
-    /// The same, but so many degrees further up.
-    pub fn tilt(&mut self, north: f64) {
-        if self.north != north {
-            self.north = north;
-            self.room = None;
-        }
+    /// On the way from a view to how it opens, so much of it done.
+    pub fn comes_from(&mut self, view: View, part: f64) {
+        (self.from, self.room) = (Some((view, part)), None);
+    }
+
+    /// As it opens again, whoever turned it.
+    pub fn restart(&mut self) {
+        (self.untouched, self.room) = (true, None);
     }
 
     /// Out to the whole planet, and from there back to where it was before.
@@ -300,14 +302,36 @@ impl Stage {
             self.near.take().unwrap_or(View { zoom: 1., ..view })
         };
         self.taken();
-        self.control.fly_in(self.control.bound(to), OUT);
+        self.control.fly_in(to, OUT);
     }
 
     /// Out to the whole planet, wherever it was.
     pub fn out(&mut self) {
-        if self.control.heads().zoom > WHOLE {
+        if !self.is_whole() {
             self.whole();
         }
+    }
+
+    /// Out to the whole planet with north up, and around to its land if nothing may move.
+    pub fn home(&mut self) {
+        let opens = self.opens(0.);
+        let lon = if self.still { opens.lon } else { self.control.level(self.control.heads(), 0.).lon };
+        self.taken();
+        self.control.fly(View { lon, ..opens });
+    }
+
+    pub fn is_whole(&self) -> bool {
+        self.control.heads().zoom <= WHOLE
+    }
+
+    /// Somebody has moved it.
+    pub fn is_taken(&self) -> bool {
+        !self.untouched
+    }
+
+    /// It is on its way to where it rests, or a finger is on it.
+    pub fn moves(&self) -> bool {
+        self.control.moves()
     }
 
     /// The planet is in the hand of the player: it goes nowhere by itself.
@@ -378,7 +402,7 @@ impl Stage {
             None => {
                 let ups = self.ups(least);
                 let sight = self.control.sight(from, &ups).filter(|view| view.zoom == from.zoom);
-                let facing = || Some(self.control.facing(between(&ups)?, from.zoom));
+                let facing = || Some(self.control.facing(from, between(&ups)?, from.zoom));
                 self.control.fly(sight.or_else(facing).unwrap_or(from));
             }
         }
@@ -409,10 +433,40 @@ impl Stage {
         let less = |count: &usize| (*count > 1).then_some(count / 2);
         let mut counts = std::iter::successors(Some(lost.len()), less);
         let clear = counts.find_map(|count| self.clear(from, &lost[..count]));
-        clear.unwrap_or(self.control.facing(first, from.zoom))
+        clear.unwrap_or(self.control.facing(from, first, from.zoom))
     }
 
-    /// Fingers, wheel and arrows; places are pixels of the picture. Gives the tile that was tapped.
+    /// Fingers, wheel and arrows as they come from the screen.
+    pub fn touch(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
+        let place = |x, y| {
+            let (x, y) = zones.pixel(x, y);
+            (x as f32, y as f32)
+        };
+        let input = match input {
+            Input::Press { id, x, y } => {
+                let (x, y) = place(x, y);
+                Input::Press { id, x, y }
+            }
+            Input::Move { id, x, y } => {
+                let (x, y) = place(x, y);
+                Input::Move { id, x, y }
+            }
+            Input::Release { id, x, y } => {
+                let (x, y) = place(x, y);
+                // A quick finger may lift where it was never seen to go.
+                self.tap(Input::Move { id, x, y });
+                Input::Release { id, x, y }
+            }
+            Input::Wheel { x, y, notches } => {
+                let (x, y) = place(x, y);
+                Input::Wheel { x, y, notches }
+            }
+            other => other,
+        };
+        self.tap(input)
+    }
+
+    /// The same in pixels of the picture. Gives the tile that was tapped.
     pub fn input(&mut self, input: Input) -> Option<TileId> {
         self.tap(input)?.tile
     }
@@ -488,7 +542,8 @@ impl Stage {
             if self.untouched {
                 let (east, near) = self.aside;
                 let view = self.opens(near);
-                self.control.jump(View { lon: view.lon + east, lat: view.lat + self.north, ..view });
+                let view = View { lon: view.lon + east, ..view };
+                self.control.jump(self.from.map_or(view, |(from, part)| planet::part(from, view, part)));
             }
         }
         self.go();
@@ -516,6 +571,18 @@ impl Stage {
         self.picture = self.globe.paint(self.seen, room.frame, time, !still, still);
         self.stale = false;
         true
+    }
+
+    /// Draws the planet without its sky over what is there, in its colours.
+    pub fn draw_over(&self, picture: &mut Picture) {
+        let Some(Room { x, y, .. }) = self.room else { return };
+        picture.palette = self.picture.palette;
+        for (i, tone) in self.picture.tones.iter().enumerate() {
+            let (across, down) = ((i % self.picture.width) as i32, (i / self.picture.width) as i32);
+            if !self.globe.is_sky(across, down) {
+                picture.set(x + across, y + down, *tone);
+            }
+        }
     }
 
     /// Copies the planet into the picture.
@@ -621,8 +688,8 @@ impl Stage {
         seen.filter_map(|spot| self.inside(spot)).collect()
     }
 
-    #[cfg(test)]
-    pub fn told(&self) -> View {
+    /// How it lies now.
+    pub fn view(&self) -> View {
         self.control.view()
     }
 
@@ -630,8 +697,16 @@ impl Stage {
     #[cfg(test)]
     pub fn far(&self, id: TileId) -> [f64; 2] {
         let view = self.control.view();
-        let to = self.control.facing(self.globe.up(self.places[id]), view.zoom);
+        let to = self.control.facing(view, self.globe.up(self.places[id]), view.zoom);
         [(to.lon - view.lon + 180.0).rem_euclid(360.0) - 180.0, to.lat - view.lat]
+    }
+
+    /// The ground under a pixel of the picture, in pixels from the middle of the planet.
+    #[cfg(test)]
+    pub fn ground(&self, (x, y): (i32, i32)) -> Option<Vec3> {
+        let (room, radius) = (self.room?, radius(self.n) as f32);
+        let scale = Camera::new(self.control.view(), radius, room.frame, None).scale;
+        Some(self.control.ground([x - room.x, y - room.y].map(f64::from))? * (radius * scale))
     }
 
     /// How well this tile is seen: 1 from right above, 0 at the rim.
@@ -684,13 +759,10 @@ impl Stage {
         };
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
-        let view = |[i, j]: [i32; 2]| {
-            let lon = (from.lon + f64::from(i) * 3. + 180.).rem_euclid(360.) - 180.;
-            self.control.bound(View { lon, lat: from.lat + f64::from(j) * 3., ..from })
-        };
+        let view = |[i, j]: [i32; 2]| self.control.beside(from, f64::from(i) * 3., f64::from(j) * 3.);
         let seen = ways.into_iter().map(view).filter_map(|view| Some((misses(&view)?, view)));
         let to = seen.min_by_key(|(misses, _)| *misses);
-        let to = to.map_or_else(|| self.control.facing(up, from.zoom), |(_, view)| view);
+        let to = to.map_or_else(|| self.control.facing(from, up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
     }
@@ -724,7 +796,7 @@ impl Stage {
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.facing(self.middle, part.min(self.control.most()))
+        self.control.upright(self.middle, part.min(self.control.most()))
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -739,7 +811,7 @@ impl Stage {
         let zoom = steps.find(|zoom| self.across(id, View { zoom: *zoom, ..view }, room) >= FINGER);
         self.taken();
         let up = self.globe.up(self.places[id]);
-        self.control.fly(self.control.facing(up, zoom.unwrap_or(1.)));
+        self.control.fly(self.control.facing(view, up, zoom.unwrap_or(1.)));
         true
     }
 
@@ -894,27 +966,8 @@ type Shown = (Stage, fn(&Zones) -> Room);
 impl Place for Planets {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         let zones = Zones::new(&shared.screen);
-        let at = |x, y| {
-            let (x, y) = zones.pixel(x, y);
-            (x as f32, y as f32)
-        };
-        let input = match input {
-            Input::Press { id, x, y } => {
-                let (x, y) = at(x, y);
-                Input::Press { id, x, y }
-            }
-            Input::Move { id, x, y } => {
-                let (x, y) = at(x, y);
-                Input::Move { id, x, y }
-            }
-            Input::Wheel { x, y, notches } => {
-                let (x, y) = at(x, y);
-                Input::Wheel { x, y, notches }
-            }
-            other => other,
-        };
         for (stage, _) in &mut self.0 {
-            stage.input(input);
+            stage.touch(&zones, input);
         }
     }
 
@@ -1290,7 +1343,7 @@ mod tests {
             let mut stage = Stage::new(&level.first);
             for (lon, lat, zoom) in [(0., 0., 0.), (70., 40., 0.), (200., -40., 0.3)] {
                 stage.step(0., room, true);
-                stage.control.jump(View { lon, lat, zoom });
+                stage.control.jump(View { lon, lat, zoom, roll: 0. });
                 stage.stale = true;
                 stage.step(0., room, true);
                 let [x, y, radius] = stage.circle().unwrap();
@@ -1473,7 +1526,7 @@ mod tests {
         let mut stage = Stage::new(&state);
         stage.step(0., room(), true);
         let east = View { lon: stage.control.view().lon + 60., ..stage.control.view() };
-        stage.control.jump(stage.control.bound(east));
+        stage.control.jump(east);
         let before = stage.control.view();
         assert!((0.2..0.5).contains(&stage.well(6)), "{}", stage.well(6));
         stage.show(&state, &marks);

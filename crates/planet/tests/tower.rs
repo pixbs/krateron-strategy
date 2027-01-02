@@ -26,9 +26,9 @@ fn paint(race: Race, high: bool, side: u8, zoom: f64, aside: f64) -> Picture {
     let id = stands.len() / 2;
     stands[id].kind = Kind::Tower { high };
     let mut globe = Globe::of(n, stands, [race; 4]);
-    let whole = View { lon: 0., lat: 0., zoom: 0. };
+    let whole = View::default();
     let frame = Frame { width, ..FRAME };
-    let view = Control::new(whole, radius(n) as f32, frame).facing(globe.up(id), zoom);
+    let view = Control::new(whole, radius(n) as f32, frame).upright(globe.up(id), zoom);
     globe.paint(View { lat: view.lat - aside, ..view }, frame, 0., false, true)
 }
 
@@ -104,8 +104,8 @@ fn a_tower_comes_out_of_the_snow_as_a_whole() {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 1, unit: None }; 162];
         stands[81].kind = Kind::Tower { high: true };
         let mut globe = Globe::of(4, stands.clone(), [race; 4]);
-        let whole = View { lon: 0., lat: 0., zoom: 0. };
-        let view = Control::new(whole, radius(4) as f32, FRAME).facing(globe.up(81), 1.);
+        let whole = View::default();
+        let view = Control::new(whole, radius(4) as f32, FRAME).upright(globe.up(81), 1.);
         let view = View { lat: view.lat - ASIDE, ..view };
         // How high it stands in the picture.
         let mut top = |share: f64| {
@@ -136,8 +136,8 @@ impl Turning {
         let mut stands = vec![Stand { kind: Kind::Empty, side: 1, unit: None }; 162];
         stands[81] = Stand { kind: Kind::Tower { high }, side, unit };
         let globe = Globe::of(4, stands, [race; 4]);
-        let whole = View { lon: 0., lat: 0., zoom: 0. };
-        let view = Control::new(whole, radius(4) as f32, SMALL).facing(globe.up(81), zoom);
+        let whole = View::default();
+        let view = Control::new(whole, radius(4) as f32, SMALL).upright(globe.up(81), zoom);
         Self { globe, view: View { lat: view.lat - aside, ..view }, id: 81, beat: 0 }
     }
 
