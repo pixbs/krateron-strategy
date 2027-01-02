@@ -1,0 +1,52 @@
+# Stealth keep.
+galaxy.obsidian: Obsidiana
+galaxy.obsidian.loss.1.hood: Eso era solo un ensayo, ¿verdad?
+
+planet.47: El encuentro
+planet.47.card: Un lago, y dos caminos.|Una base, un rival.
+planet.47.start.1.hood: Psst. Aquí. No, no me mires. Tú, como si nada.
+planet.47.start.2.ring: Te ve todo el mundo, Capucha. Eres el único que susurra.
+planet.47.start.3.hood: Necesito a alguien que sepa pelear. ¿Tú sabes? Pelea contra mi tropa, solo un poquito.
+planet.47.start.4.ring: Dos caminos rodean el lago. Ataca por uno y protege el otro.
+planet.47.rival.1.hood: Con cuidado. Esas son mis mejores unidades.
+planet.47.win.1.hood: Sí que sabes. Te contrato.
+planet.47.win.2.hood: Unos ladrones me robaron la base. Mi preciosa base. No he dormido desde entonces.
+planet.47.win.3.ring: ¿Y cuándo fue eso?
+planet.47.win.4.hood: Esta mañana.
+
+planet.34: La atalaya
+planet.34.card: Desde el centro se ve todo.|Y el centro es de los azules.
+planet.34.start.1.hood: Desde este planeta los ladrones vigilan el camino a mi base.
+planet.34.start.2.ring: Tiene razón. Sin este planeta están ciegos. Te toca.
+planet.34.start.3.ring: Todos los caminos se cruzan en el centro. Un rango 2 echa de ahí a las unidades azules.
+planet.34.claim.1.hood: Ya veo que no es tu primera vez.
+planet.34.win.1.ring: Bien hecho. Por este lado, el camino a la base de Capucha está abierto.
+planet.34.win.2.hood: Recuérdame que nunca te robe nada.
+
+planet.48: El planeta tranquilo
+planet.48.card: Aquí manda la energía: 13 por|turno, antes que los azules.
+planet.48.start.1.hood: Este planeta también era mío. Mi rincón tranquilo. Aquí venía a pensar.
+planet.48.start.2.ring: ¿Y también te lo quitaron?
+planet.48.start.3.hood: Primero mi base, luego mi tranquilidad. Recupéramela, por favor.
+planet.48.start.4.ring: Se gana con 13 de energía por turno. Las agujas de roca crecen en terreno vacío, pero nunca sobre paneles.
+planet.48.claim.1.hood: No tan fuerte. Es el planeta tranquilo.
+planet.48.win.1.hood: Escucha. Otra vez el silencio.
+planet.48.win.2.hood: Ya no me acordaba de lo aburrido que es.
+planet.48.win.3.ring: Estás un paso más cerca de su base.
+
+planet.49: La base robada
+planet.49.card: Recupera su base. Una torre|la protege, pero no la puerta.
+planet.49.start.1.hood: Ahí está. Mi base. ¿Ves qué triste está?
+planet.49.start.2.ring: Está bien protegida. Sin prisa: toma primero el terreno de alrededor.
+planet.49.start.3.ring: Una torre detiene los rangos 1 y 2 en su casilla y al lado. La puerta y la base quedan al descubierto.
+planet.49.falls.1.hood: La puerta. Cuidado con la puerta, por favor.
+planet.49.win.1.ring: Lo lograste. Voy a revisar los registros. Quizá averigüemos quiénes son los ladrones.
+planet.49.win.2.ring: Qué raro. Esta base ha tenido un solo dueño, desde el primer día hasta hoy.
+planet.49.win.3.ring: Capucha. No la robó nadie. Nos mandaste contra tu propia tropa.
+planet.49.win.4.hood: Robada es mucho decir. Digamos que miré para otro lado un momento.
+planet.49.win.5.ring: A mí no me lo digas. Díselo a quien peleó por ti.
+planet.49.win.6.hood: Tienes razón. Lo siento. A una base no la visita nadie. A una base robada, sí.
+planet.49.win.7.hood: Y lo hacías tan bien. ¿Me llevas contigo?
+planet.49.win.8.ring: Eso no lo decido yo. Quien nos guía eres tú.
+planet.49.win.9.hood: No dices nada.
+planet.49.win.10.hood: Entonces no es un no. Voy a buscar mi capa.

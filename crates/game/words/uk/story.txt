@@ -1,0 +1,40 @@
+# The story in Ukrainian. What a name means, and when a line is said: en/story.txt.
+#
+# The world, how each figure talks, who says which "you": docs/story.md. The words for things: the top of uk.txt.
+#
+# Decided for this language:
+#   Ring       Кільце, it. Never a verb in the past of itself: "Кажу йому", not "Я сказав". Called: Кільце
+#   Hood       Каптур, he. Called: Каптуре
+#   Machine    Машина, she in grammar       Officer    Чиновник, he, the same at both counters
+#   Lady       Пані, she                    Commander  Комендант, he
+#   Galaxies   the everyday names of the rocks: Туф, Обсидіан, Галеніт, Бурштин, Кремінь, Граніт
+#   leader     ватажок                      the owners who left the machines: господарі
+#   you        Кільце and Каптур say ти to the player and to each other. Каптур says ти to everybody.
+#              Кільце says ви to Чиновник, Пані and Комендант. These three say ви to all.
+#              Комендант says ти to his soldier with the notepad.
+# The player has no gender: no verb in the past beside ти. The one who fought is one person: той, хто.
+
+# Real places with columns of rock.
+planet.1: Штольпен
+planet.2: Гарні
+planet.3: Фінгал
+planet.4: Гіртштайн
+planet.5: Гофсоус
+planet.6: Детуната
+planet.7: Пенху
+planet.8: Генбудо
+planet.9: Козвей
+planet.10: Боябат
+planet.11: Уаска
+planet.12: Свартіфосс
+planet.13: Постпайл
+planet.14: Альдейяр
+planet.15: Шипітер
+planet.16: Постпайл
+planet.17: Чусанджоллі
+planet.18: Панська
+planet.19: Тодзімбо
+planet.20: Студлагіль
+planet.21: Такатіхо
+planet.22: Алькантара
+planet.23: Рейнісф’яра

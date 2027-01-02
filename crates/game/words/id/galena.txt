@@ -1,0 +1,45 @@
+# Saucer
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Dulu ada penghuni di sini. Mereka pergi, dan mesin-mesinnya tak diberi tahu.
+galaxy.galena.begin.2.hood: Tak ada siapa-siapa di rumah? Aku tak suka. Terlalu rapi.
+galaxy.galena.begin.3.ring: Tiap hari mesin-mesin itu merebut lahan. Harus ada yang mematikannya.
+galaxy.galena.loss.1.machine: Silakan datang kembali. Tempat Anda kami simpan.
+
+planet.38: Ladang
+planet.38.card: Mesinnya menanam dan menanam.|Tiap hari lahannya bertambah.
+planet.38.start.1.machine: Tanam. Siram. Panen. Gudang penuh. Buang. Tanam.
+planet.38.start.2.hood: Halo?
+planet.38.start.3.machine: Benda tak dikenal di ladang 12. Itu gulma. Cabut gulma.
+planet.38.start.4.ring: Tudung, ia tak melihatmu. Satu langkah, lalu berikutnya, lalu semuanya dari awal.
+planet.38.start.5.ring: Ia dapat 2 bijih dari tiap karang. Bersihkan karangnya duluan.
+planet.38.claim.1.machine: Tanam. Siram. Gulma ditemukan. Banyak gulma ditemukan.
+planet.38.win.1.machine: Ladang tidak ada. Pergi ke ladang. Ladang tidak ada. Pergi ke ladang.
+planet.38.win.2.ring: Ia akan bilang begitu terus sampai ada yang menghentikannya.
+planet.38.win.3.hood: Aku dibilang gulma.
+
+planet.39: Bengkel
+planet.39.card: Ia merusak yang ia perbaiki.|12 bijih per giliran: menang.
+planet.39.start.1.machine: Onderdil rusak ditemukan. Perbaiki. Tidak ada yang rusak. Rusakkan.
+planet.39.start.2.hood: Barusan dia sendiri yang merusaknya?
+planet.39.start.3.ring: Ia harus memperbaiki. Jadi harus ada yang rusak. Bertahun-tahun begini.
+planet.39.start.4.ring: Di sini bijih yang menang, 12 per giliran. Bor makan 3 energi: lahan dulu.
+planet.39.claim.1.machine: Onderdil rusak ditemukan. Onderdil rusak ditemukan. Onderdil rusak ditemukan.
+planet.39.win.1.machine: Onderdil tidak ditemukan. Cari. Onderdil tidak ditemukan. Cari.
+planet.39.win.2.hood: Jubahku bolong.
+planet.39.win.3.machine: Onderdil rusak ditemukan.
+
+planet.50: Gedung utama
+planet.50.card: Semua perintah dari sini.|Rebut, dan mereka menurut.
+planet.50.start.1.machine: Pertanyaan untuk penghuni: sudah cukup? Tidak ada jawaban. Lanjutkan.
+planet.50.start.2.ring: Oh, pantas. Mereka disuruh jalan terus sampai ada yang bilang berhenti.
+planet.50.start.3.hood: Berhenti!
+planet.50.start.4.machine: Suara bukan dari gedung utama. Lanjutkan.
+planet.50.start.5.ring: Ia hanya menurut pada yang menguasai gedungnya. Berarti harus kamu.
+planet.50.start.6.ring: Panelnya memasok energi ke bornya. Rebut panelnya, dan bornya berhenti.
+planet.50.claim.1.machine: Benda tak dikenal di pintu. Apakah penghuni? Tidak ada jawaban. Lanjutkan.
+planet.50.win.1.machine: Pertanyaan untuk penghuni: sudah cukup?
+planet.50.win.2.ring: Gedungnya di tanganmu. Ia bertanya padamu.
+planet.50.win.3.machine: Jawaban ditemukan. Sudah cukup.
+planet.50.win.4.machine: Ladang mati. Bengkel mati. Lampu mati.
+planet.50.win.5.machine: Satu lampu tetap menyala. Alasan: mungkin ada yang pulang.
+planet.50.win.6.hood: Visorku kelilipan. Jangan lihat aku.

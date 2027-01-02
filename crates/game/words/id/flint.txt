@@ -1,0 +1,58 @@
+# White shell
+galaxy.flint: Batu api
+galaxy.flint.loss.1.lady: Nah, ini baru pemandangan.
+
+planet.52: Tetangga baru
+planet.52.card: Dia lebih dulu di sini.|Kamu juga suka tempat ini.
+planet.52.start.1.ring: Galaksi baru. Kelihatannya kosong, dan tempat ini bagus untuk markas kita.
+planet.52.start.2.lady: Permisi. Itu apa, ya?
+planet.52.start.3.ring: Markas kami. Kami baru saja tiba.
+planet.52.start.4.lady bought=1: Anda membelinya. Kelihatan sekali. Dan berdirinya di pemandangan saya.
+planet.52.start.4.lady: Warnanya hitam. Banyak sudutnya. Dan berdirinya di pemandangan saya.
+planet.52.start.5.lady: Mohon disingkirkan. Kalau tidak, kami yang menyingkirkan.
+planet.52.start.6.ring: Lahannya memanjang di sekitarmu. Potong, dan tiap bagiannya jadi miskin.
+planet.52.win.1.lady: Masih ada di situ.
+planet.52.win.2.hood: Malah tambah besar.
+planet.52.win.3.lady: Anda akan menerima surat dari kami. Dengan tulisan tangan yang indah.
+
+planet.42: Taman
+planet.42.card bought=1: Markasmu membayangi tamannya.|Dia datang dari dua sisi.
+planet.42.card: Tiangmu membayangi tamannya.|Dia datang dari dua sisi.
+planet.42.start.1.lady bought=1: Markas yang Anda beli membayangi taman saya. Setiap hari, mulai pukul empat.
+planet.42.start.1.lady: Bayangan tiang-tiang Anda jatuh ke taman saya. Setiap hari, mulai pukul empat.
+planet.42.start.2.hood: Di situ tumbuh apa?
+planet.42.start.3.lady: Tidak ada. Tanaman hanya merusak garisnya.
+planet.42.start.4.ring: Dua lawan. Biarkan mereka bertemu, lalu ambil lahan yang tak terjaga.
+planet.42.rival.1.lady: Kuning dan Hijau berselisih soal letak bangku. Jangan dilihat.
+planet.42.win.1.lady: Anda berjalan menembus taman saya.
+planet.42.win.2.hood: Aku tetap di jalan setapak.
+planet.42.win.3.lady: Tidak ada jalan setapak.
+planet.42.win.4.hood: Sekarang ada.
+
+planet.43: Teras
+planet.43.card: Dulu dia tak melihat apa-apa.|Kini dia melihatmu.
+planet.43.start.1.lady: Dari teras ini dulu tidak terlihat apa-apa sama sekali. Sempurna.
+planet.43.start.2.lady: Sekarang terlihat Anda.
+planet.43.start.3.ring: Kursinya bisa Anda putar ke arah lain.
+planet.43.start.4.ring: Sejak awal mereka lebih besar darimu. Karang di tengah tak menahan siapa pun.
+planet.43.win.1.lady bought=1: Dalam cahaya senja, markas Anda hampir...
+planet.43.win.1.lady: Dalam cahaya senja, tiang-tiang Anda hampir...
+planet.43.win.2.ring: Hampir apa?
+planet.43.win.3.lady: Bukan apa-apa. Silakan pergi.
+
+planet.45: Panorama indah
+planet.45.card: Pemandangan terindah. Rebut,|dan dia harus bicara denganmu.
+planet.45.start.1.ring: Ada surat darinya. “Para tetangga yang terhormat. Pergilah. Hormat kami.”
+planet.45.start.2.hood: Tulisan tangannya memang indah.
+planet.45.start.3.ring: Dia di sini demi pemandangan. Rebut, dan dia harus bicara pada kita.
+planet.45.start.4.ring: Siapa menguasai tengah, menguasai ketiga cabangnya.
+planet.45.claim.1.lady: Anda berdiri di tengah lukisan!
+planet.45.win.1.lady: Sekarang pemandangan terindah milik Anda. Dan saya tidak punya apa-apa.
+planet.45.win.2.ring: Boleh Anda ambil lagi. Kami cuma mau tempat untuk tinggal.
+planet.45.win.3.lady: Begitu saja?
+planet.45.win.4.lady: Kalau begitu, tinggallah. Tapi agak ke kiri. Lagi. Stop.
+planet.45.win.5.lady bought=1: Lihat. Markas Anda tidak menghalangi lagi. Markas itulah pemandangannya.
+planet.45.win.5.lady: Lihat. Tiang Anda tidak menghalangi lagi. Tiang itulah pemandangannya.
+planet.45.win.6.hood: Lalu aku berdiri di mana?
+planet.45.win.7.lady bought=1: Di belakang markas.
+planet.45.win.7.lady: Di belakang tiang.

@@ -1,5 +1,6 @@
 # Galena, the saucer: the machines. The form of the lines: `map.txt`.
 checked
+star two 10
 say begin ring calm
 say begin hood worried
 say begin ring thinking
@@ -85,6 +86,7 @@ hard rival blue greedy hostility 0
 hard par 6
 
 level 50
+after 38 39
 gives deep
 coins 1
 par 8

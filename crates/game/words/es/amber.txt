@@ -1,0 +1,50 @@
+# Tether.
+galaxy.amber: Ámbar
+galaxy.amber.loss.1.officer: Su visita ha terminado. Por favor, evalúen nuestro servicio.
+
+planet.51: La llegada
+planet.51.card: El camino pasa por aquí. Una|línea de paneles lo corta.
+planet.51.start.1.officer: Bienvenidos a la estación. Su permiso, por favor.
+planet.51.start.2.ring: Solo queremos pasar.
+planet.51.start.3.officer: Entonces necesitan el permiso de paso.
+planet.51.start.4.hood: Yo tengo la tarjeta de la biblioteca.
+planet.51.start.5.ring: Los paneles de la línea alimentan sus taladros. Tómalos, y sus taladros se paran.
+planet.51.claim.1.officer: Esperen detrás de la línea, por favor. ¡Detrás de la línea!
+planet.51.win.1.officer: Aquí no se puede entrar así como así.
+planet.51.win.2.ring: Pues acabamos de entrar.
+planet.51.win.3.officer: Entonces pasen por una ventanilla. Por cualquiera.
+
+planet.36: La ventanilla 1
+planet.36.card: Un sello de la ventanilla 1.|Un funcionario, dos ventanillas.
+planet.36.start.1.ticket: Esta es la ventanilla 1. Solo sellamos lo que ya selló la ventanilla 2.
+planet.36.start.2.ring: ¿Y qué sella la ventanilla 2?
+planet.36.start.3.ticket: Solo lo que ya sellamos nosotros.
+planet.36.start.4.ring: Tiene dos bases, cada una con su propio mineral. Cierra una ventanilla, luego la otra.
+planet.36.win.1.ticket: Aquí tienen su sello. Por favor, no se lo digan a la ventanilla 2.
+planet.36.win.2.hood: Me llevé un bolígrafo.
+planet.36.win.3.ring: Devuélvelo.
+planet.36.win.4.hood: ¿Los dos?
+
+planet.37: La ventanilla 2
+planet.37.card: Un sello de la ventanilla 2.|Te toca esperar dos veces.
+planet.37.start.1.ticket: Esta es la ventanilla 2. ¿Los manda la ventanilla 1?
+planet.37.start.2.hood: Sí.
+planet.37.start.3.ticket: La ventanilla 1 nunca ha mandado a nadie.
+planet.37.start.4.ring: Dos bases dan el doble de mineral. No juntes tus dos territorios: solo quedaría una base.
+planet.37.win.1.ticket: Se han llevado la ventanilla entera. Para eso no hay formulario.
+planet.37.win.2.hood: Pues haz uno.
+planet.37.win.3.ticket: Un formulario nuevo. Llevo años esperando este momento.
+
+planet.35: La última puerta
+planet.35.card: La puerta a otros planetas.|Un rango 3 cierra el paso.
+planet.35.start.1.officer: Dos sellos, muy bien. La puerta se les abrirá dentro de cuarenta años.
+planet.35.start.2.hood: Yo tengo tiempo.
+planet.35.start.3.ring: Nosotros no. La puerta se maneja desde la base principal. Tómala, y abre tú.
+planet.35.start.4.ring: No pelees con el rango 3. Come 2 de energía y 1 de mineral por turno. Corta la franja estrecha de terreno que tiene detrás.
+planet.35.claim.1.officer: Tienen el número 9214. Esperen su turno, por favor.
+planet.35.win.1.officer: Han abierto por su cuenta. Entonces solo me falta revisar su formulario.
+planet.35.win.2.officer: Ah, no. Este no es el formulario correcto.
+planet.35.win.3.hood: Anillo, respira.
+planet.35.win.4.ring: Yo no respiro.
+planet.35.win.5.officer: El correcto se lo dan en la ventanilla 1.
+planet.35.win.6.ring: La puerta está abierta. Guíanos al otro lado, antes de que haya otro formulario.

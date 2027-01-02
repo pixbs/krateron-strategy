@@ -3,7 +3,7 @@
 use std::f64::consts::TAU;
 
 use kit::{Picture, Tone};
-use rules::{Galaxy, Level, galaxies, planets};
+use rules::{Galaxy, Level, Star, galaxies, planets};
 
 use crate::play::hud::Zones;
 
@@ -17,36 +17,18 @@ const REACH: f64 = 22.;
 const BELT: usize = 26;
 /// The planet of free play is one of these spots up to this radius.
 pub(crate) const SMALL: f64 = 10.;
-/// What burns in the middle of a galaxy.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Star {
-    Sun,
-    /// Two suns that circle each other.
-    Two,
-    /// A black hole.
-    Hole,
-}
-
 /// The star of a galaxy, and its radius where there is room for it.
 fn star(galaxy: usize) -> (Star, f64) {
-    match galaxies()[galaxy].id.as_str() {
-        "tuff" => (Star::Sun, 15.),
-        "obsidian" => (Star::Hole, 16.),
-        "galena" => (Star::Two, 10.),
-        "flint" => (Star::Hole, 15.),
-        "granite" => (Star::Sun, 21.),
-        _ => (Star::Sun, 17.),
-    }
+    let (star, radius) = galaxies()[galaxy].star;
+    (star, radius.into())
 }
 
-impl Star {
-    /// So many times its radius it reaches, with rings and all.
-    fn reach(self) -> f64 {
-        match self {
-            Star::Sun => 1.5,
-            Star::Two => 3.2,
-            Star::Hole => 2.62,
-        }
+/// So many times its radius a star reaches, with rings and all.
+fn reach(star: Star) -> f64 {
+    match star {
+        Star::Sun => 1.5,
+        Star::Two => 3.2,
+        Star::Hole => 2.62,
     }
 }
 
@@ -376,7 +358,7 @@ impl Space {
 
     /// How far the star of a galaxy reaches with its rings.
     pub fn glow(&self, galaxy: usize, zoom: f64) -> f64 {
-        self.radius(galaxy, zoom) * star(galaxy).0.reach() + 1.
+        self.radius(galaxy, zoom) * reach(star(galaxy).0) + 1.
     }
 
     /// All but the planets. `sun` tells how each galaxy stands, the last two how free play and the weekly planet do.

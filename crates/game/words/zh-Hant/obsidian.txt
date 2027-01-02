@@ -1,0 +1,51 @@
+galaxy.obsidian: 黑曜石
+galaxy.obsidian.loss.1.hood: 剛剛那是練習，對吧？
+
+planet.47: 碰面
+planet.47.card: 一座湖，兩條路。|一座基地，一個對手。
+planet.47.start.1.hood: 噓。這邊。不要，不要看我。自然一點。
+planet.47.start.2.ring: 大家都看得到你，兜帽。這裡只有你在講悄悄話。
+planet.47.start.3.hood: 我要找個厲害的。你厲害嗎？跟我的隊伍打一下，一下下就好。
+planet.47.start.4.ring: 繞過湖有兩條路。一條拿來進攻，另一條要守好。
+planet.47.rival.1.hood: 小心一點啦。那可是我最好的小隊。
+planet.47.win.1.hood: 你很厲害耶。錄取了。
+planet.47.win.2.hood: 我的基地被小偷偷了。我漂亮的基地。從那之後，我就沒睡過覺。
+planet.47.win.3.ring: 什麼時候的事？
+planet.47.win.4.hood: 今天早上。
+
+planet.34: 瞭望台
+planet.34.card: 佔住中間，每條路都看得到。|現在藍方佔著。
+planet.34.start.1.hood: 那群小偷就在這顆星球上，盯著去我基地的路。
+planet.34.start.2.ring: 他說得對。少了這座瞭望台，小偷就什麼都看不到。換你出手了。
+planet.34.start.3.ring: 所有的路都在中間交會。用2級小隊把藍方的小隊趕出去。
+planet.34.claim.1.hood: 看得出來，你是老手喔。
+planet.34.win.1.ring: 做得好。這一邊，去兜帽基地的路通了。
+planet.34.win.2.hood: 以後要偷，也絕對不偷你的。
+
+planet.48: 安靜的星球
+planet.48.card: 每回合產出13點能量就贏，|要比藍方佔夠地更快。
+planet.48.start.1.hood: 這顆星球本來也是我的。很安靜。我都來這裡想事情。
+planet.48.start.2.ring: 也被他們搶走了？
+planet.48.start.3.hood: 先搶我的基地，現在連清靜都不給我。拜託，幫我要回來。
+planet.48.start.4.ring: 每回合產出13點能量就贏。石林會一直往空地長，但長不到光能板上。
+planet.48.claim.1.hood: 小聲一點啦。這是安靜的星球耶。
+planet.48.win.1.hood: 你聽。又安靜了。
+planet.48.win.2.hood: 我都忘了，安靜有多無聊。
+planet.48.win.3.ring: 離兜帽的基地又近了一步。
+
+planet.49: 被偷的基地
+planet.49.card: 幫他奪回基地。有一座哨塔|守著，但門它守不到。
+planet.49.start.1.hood: 就是那裡。我的基地。你看，它是不是很難過？
+planet.49.start.2.ring: 守得很嚴。不用急，先拿下周圍的土地。
+planet.49.start.3.ring: 哨塔在這一格和相鄰的格子擋住1級和2級小隊。門和基地它守不到。
+planet.49.falls.1.hood: 門！拜託小心那扇門。
+planet.49.win.1.ring: 成功了。我去翻翻紀錄，也許能查出小偷是誰。
+planet.49.win.2.ring: 奇怪。從第一天到現在，這座基地只有過一個主人。
+planet.49.win.3.ring: 兜帽。根本沒有人偷它。你叫我們打的，是你自己的隊伍。
+planet.49.win.4.hood: 「偷」這個字太重了啦。應該說：我恍神了一下。
+planet.49.win.5.ring: 不要跟我說。去跟幫你打仗的那位說。
+planet.49.win.6.hood: 你說得對。對不起。沒有人會來看一座基地。被偷了，才有人來。
+planet.49.win.7.hood: 而且你打得那麼好。帶我一起走好不好？
+planet.49.win.8.ring: 這不是我能決定的，兜帽。帶頭的另有其人。你說呢？
+planet.49.win.9.hood: 你一句話都沒說。
+planet.49.win.10.hood: 那就是沒說不行。我去拿斗篷。

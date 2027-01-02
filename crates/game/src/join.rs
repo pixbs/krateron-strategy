@@ -408,6 +408,10 @@ mod tests {
 
     const NEWS: &str = "Your progress from another device is here";
 
+    fn planets_are(won: usize) -> String {
+        format!("{won} of {} planets", planets().len())
+    }
+
     #[test]
     fn it_is_handed_out_once_and_only_if_the_other_one_lacks_something() {
         let mut empty = open(None);
@@ -416,11 +420,11 @@ mod tests {
         assert_eq!(empty.progress(), None, "all of it lies there");
         let mut game = open(Some("map 2\nrules 12\nbest 33 70\n"));
         let first = game.progress().unwrap();
-        assert_eq!((first.about.as_str(), game.progress()), ("1 of 21 planets", None));
+        assert_eq!((first.about.as_str(), game.progress()), (&*planets_are(1), None));
         // It never came there: another one lies there.
         game.join(THERE);
         let both = game.progress().unwrap();
-        assert_eq!(both.about, "3 of 21 planets");
+        assert_eq!(both.about, planets_are(3));
         game.written();
         settle(&mut game);
         assert_eq!(game.progress(), None);
@@ -506,7 +510,7 @@ mod tests {
             let at = names(&game);
             game.join(THERE);
             settle(&mut game);
-            assert!(game.said().contains(&format!("{NEWS}: 2 of 21 planets are yours.")), "{}", game.said());
+            assert!(game.said().contains(&format!("{NEWS}: {} are yours.", planets_are(2))), "{}", game.said());
             tap(&mut game, key);
             assert!(!game.said().contains(NEWS));
             assert_eq!(names(&game) != at, leads, "{:?}", names(&game));
@@ -539,7 +543,7 @@ mod tests {
         }
         game.join(&format!("{THERE}best 33 80\n"));
         settle(&mut game);
-        assert!(game.said().contains(&format!("{NEWS}. 3 of 21 planets are yours.")), "{}", game.said());
+        assert!(game.said().contains(&format!("{NEWS}. {} are yours.", planets_are(3))), "{}", game.said());
         tap(&mut game, "Tuff");
         assert!(!game.said().contains(NEWS));
     }

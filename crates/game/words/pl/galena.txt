@@ -1,0 +1,45 @@
+# Saucer. The people who left are «gospodarze». The machine speaks in commands and reports.
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Kiedyś mieszkali tu gospodarze. Odeszli, a maszynom nikt nic nie powiedział.
+galaxy.galena.begin.2.hood: Nikogo nie ma w domu? Nie podoba mi się to. Za czysto tu.
+galaxy.galena.begin.3.ring: Co dzień zajmują więcej ziemi. Ktoś musi je wyłączyć.
+galaxy.galena.loss.1.machine: Zapraszamy ponownie. Miejsce pozostaje zarezerwowane.
+
+planet.38: Pole
+planet.38.card: Maszyny sadzą i sadzą.|Co dzień mają więcej ziemi.
+planet.38.start.1.machine: Posadzić. Podlać. Zebrać. Magazyn pełny. Wyrzucić. Posadzić.
+planet.38.start.2.hood: Halo?
+planet.38.start.3.machine: Nieznany obiekt na polu 12. To chwast. Usunąć chwast.
+planet.38.start.4.ring: Kapturze, ona cię nie widzi. Robi krok, potem następny, potem wszystko od nowa.
+planet.38.start.5.ring: Za każdą skruszoną iglicę dostaje 2 rudy. Krusz je, zanim ona to zrobi.
+planet.38.claim.1.machine: Posadzić. Podlać. Znaleziono chwast. Znaleziono dużo chwastów.
+planet.38.win.1.machine: Brak pola. Iść na pole. Brak pola. Iść na pole.
+planet.38.win.2.ring: Będzie to powtarzać, póki ktoś jej nie zatrzyma.
+planet.38.win.3.hood: Nazwała mnie chwastem.
+
+planet.39: Warsztat
+planet.39.card: Psuje to, co naprawia.|Zdobądź 12 rudy na turę.
+planet.39.start.1.machine: Znaleziono zepsutą część. Naprawić. Brak zepsutych części. Zepsuć część.
+planet.39.start.2.hood: Czy ona to właśnie sama zepsuła?
+planet.39.start.3.ring: Musi naprawiać. Więc potrzebuje czegoś zepsutego. Robi tak od lat.
+planet.39.start.4.ring: Tu liczy się ruda: 12 na turę. Każdy świder je 3 energii. Zacznij od ziemi.
+planet.39.claim.1.machine: Znaleziono zepsutą część. Znaleziono zepsutą część. Znaleziono zepsutą część.
+planet.39.win.1.machine: Brak części. Szukać. Brak części. Szukać.
+planet.39.win.2.hood: Mam dziurę w płaszczu.
+planet.39.win.3.machine: Znaleziono zepsutą część.
+
+planet.50: Główny budynek
+planet.50.card: Stąd idą wszystkie rozkazy.|Weź go, a będą cię słuchać.
+planet.50.start.1.machine: Pytanie do gospodarzy: czy wystarczy? Brak odpowiedzi. Kontynuować.
+planet.50.start.2.ring: Więc to dlatego. Kazano im kontynuować, aż ktoś powie „stop”.
+planet.50.start.3.hood: Stop!
+planet.50.start.4.machine: Głos spoza głównego budynku. Kontynuować.
+planet.50.start.5.ring: Słucha tylko tego, czyj jest budynek. Więc musi być twój.
+planet.50.start.6.ring: Jej świdry żyją z paneli. Weź panele, a świdry staną.
+planet.50.claim.1.machine: Nieznany obiekt przy drzwiach. Czy to gospodarze? Brak odpowiedzi. Kontynuować.
+planet.50.win.1.machine: Pytanie do gospodarzy: czy wystarczy?
+planet.50.win.2.ring: Budynek jest twój. Ona pyta ciebie.
+planet.50.win.3.machine: Znaleziono odpowiedź. Wystarczy.
+planet.50.win.4.machine: Pole wyłączone. Warsztat wyłączony. Światła wyłączone.
+planet.50.win.5.machine: Jedno światło zostaje. Powód: ktoś może wrócić do domu.
+planet.50.win.6.hood: Coś mi wpadło do wizjera. Nie patrz na mnie.
