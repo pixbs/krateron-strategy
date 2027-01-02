@@ -31,6 +31,8 @@ mod store;
 mod story;
 mod title;
 mod trails;
+#[cfg(test)]
+mod unwritten;
 pub mod week;
 mod words;
 
@@ -525,6 +527,14 @@ impl Game {
         self.shared.came += 1;
         self.shared.stale = true;
         self.shared.output.save = Some(self.shared.save.to_string());
+    }
+
+    /// A tester plays, not a player: the shell knows that this copy came from TestFlight. No other shell ever says it.
+    pub fn tester(&mut self) {
+        if !self.is_scene {
+            self.shared.tester = true;
+            self.shared.stale = true;
+        }
     }
 
     /// Seconds the shell needed for the last [`Game::frame`] that gave a picture: the game has no clock.

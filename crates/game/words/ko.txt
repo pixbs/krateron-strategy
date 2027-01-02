@@ -392,8 +392,8 @@ end.score: 점수
 end.coins: 코인 {coins}개
 end.coins coins=1: 코인
 end.of-all: {now}/{all}
-end.opens: {galaxy} 은하가 열렸다.
-end.open-more: 은하 {galaxies}곳이 열렸다
+end.opens: {galaxy} 행성계가 열렸다.
+end.open-more: 행성계 {galaxies}곳이 열렸다
 end.open-names: {names}.
 end.more-turns: {turns}턴 안에 이기면 점수가 오른다.
 end.more-bases: 기지를 잃지 않으면 점수가 오른다.
