@@ -527,6 +527,7 @@ who.commander: 사령관
 who.siren: 사이렌
 who.knight: 기사
 who.pilot: 조종사
+who.kettle: 주전자
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

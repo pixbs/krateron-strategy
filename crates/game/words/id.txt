@@ -520,6 +520,7 @@ who.commander: Komandan
 who.siren: Sirene
 who.knight: Ksatria
 who.pilot: Pilot
+who.kettle: Ceret
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

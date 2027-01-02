@@ -551,6 +551,7 @@ who.commander: Comandante
 who.siren: Sirene
 who.knight: Cavaleiro
 who.pilot: Piloto
+who.kettle: Chaleira
 
 said.unit: unidade, patente {rank}
 said.free: livre
