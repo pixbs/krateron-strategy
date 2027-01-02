@@ -39,7 +39,7 @@ planet.126.win.2.ring: L'avevo detto.
 planet.126.win.3.other: Sai guidare un popolo. Il mio capo starebbe ancora spiegando come si fa.
 planet.126.win.4.hood: Non li distinguo più. Farò quello che non dice nessuno dei due.
 planet.126.again.1.other: Questo è contato. O forse era l'altro. Siediti. Li rifacciamo tutti e due, per sicurezza.
-planet.126.hardstart.1.other: Il conteggio era sbagliato di una. I miei dicono che era dalla tua parte. Mezza fascia l'hanno già coperta di pannelli.
+planet.126.hardstart.1.other: Il conteggio era sbagliato di una. I miei dicono che era dalla tua parte. Hanno già cominciato a coprire la fascia di pannelli.
 planet.126.visit.1.other: Contato. A meno che non fosse|l'altro. Vieni ad aiutare.
 
 planet.127: Sinistra e destra
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Gemelli.
 planet.127.win.3.ring: Hai preso in parti uguali da tutti e due. Nessuno può dire che siamo di parte.
 planet.127.win.4.other: Stavo per dirlo io.
 planet.127.again.1.other: Sinistra e destra contano ancora una contro l'altra. Ti chiedono di rimetterti in mezzo. Proprio in mezzo.
-planet.127.hardstart.1.other: Hanno fatto pace. Ora tutte e due le metà contano da sinistra. Verso di te.
+planet.127.hardstart.1.other: Hanno fatto pace. Tutte e due le metà hanno imparato il grado 2. Ognuna dice di essere stata la prima.
 planet.127.visit.1.other: Sinistra 2.106. Destra 2.106.|Ancora non si parlano.
 
 planet.128: Una metà di troppo
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Anche qui hai l'abilità Cava. Se vai proprio al centro
 planet.128.start.5.other: Prendilo per primo.
 planet.128.midway.1.other: Il centro è ricresciuto. Siamo di nuovo a 4.213. Si erano appena messi d'accordo su un numero.
 planet.128.win.1.other: Il centro è contato: 4.212. La terza metà dice: circa quattromila, come dicevamo. Quindi hanno ragione tutti, e hanno smesso.
-planet.128.win.2.other: Porta con te i colori del nostro ghiaccio, per il tuo negozio. Rosso granato. Otto toni. Li ho contati.
+planet.128.win.2.other: I colori del nostro ghiaccio adesso sono in negozio. Rosso granata. Otto toni. Li ho contati.
 planet.128.win.3.ring: Era il mio piano.
 planet.128.win.4.other: Era il mio piano.
 planet.128.win.5.hood: C'era un piano?

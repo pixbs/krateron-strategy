@@ -39,7 +39,7 @@ planet.126.win.2.ring: A nie mówiłem?
 planet.126.win.3.other: Umiesz prowadzić lud. Mój przywódca wciąż by tłumaczył, jak to się robi.
 planet.126.win.4.hood: Już ich nie odróżniam. Będę robił to, czego nie każe żaden z nich.
 planet.126.again.1.other: Ta jest policzona. Albo tamta. Siadaj. Dla pewności policzymy obie jeszcze raz.
-planet.126.hardstart.1.other: Pomyłka o jedną iglicę. Moi mówią, że to po twojej stronie. Pół pasa już zabudowali.
+planet.126.hardstart.1.other: Pomyłka o jedną iglicę. Moi mówią, że to po twojej stronie. Zaczęli już zabudowywać pas.
 planet.126.visit.1.other: Policzona. Chyba że to była|tamta. Przyleć i pomóż.
 
 planet.127: Lewa i prawa
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Bliźniacy.
 planet.127.win.3.ring: Bierzesz od obu po równo. Nikt nie powie, że trzymamy czyjąś stronę.
 planet.127.win.4.other: Właśnie miałem to powiedzieć.
 planet.127.again.1.other: Lewa i prawa wciąż liczą przeciwko sobie. Mają prośbę: stań znowu między nimi. Równo pośrodku.
-planet.127.hardstart.1.other: Pogodzili się. Teraz obie połowy liczą od lewej. W twoją stronę.
+planet.127.hardstart.1.other: Pogodzili się. Obie połowy odblokowały rangę 2. Każda mówi, że to ona była pierwsza.
 planet.127.visit.1.other: Lewa 2106. Prawa 2106.|Dalej ze sobą nie rozmawiają.
 
 planet.128: Nie do pary
@@ -66,7 +66,7 @@ planet.128.start.4.ring: „Urobek” masz i tutaj. Wejdź w sam środek, a wszy
 planet.128.start.5.other: Weź go na początku.
 planet.128.midway.1.other: Środek odrósł. Czyli znowu 4213. A właśnie zgodzili się co do liczby.
 planet.128.win.1.other: Środek policzony: 4212. Trzecia połowa mówi: około czterech tysięcy, jak mówiliśmy. Więc wszyscy mają rację i przestali liczyć.
-planet.128.win.2.other: Weź ze sobą kolory naszego lodu, do swojego sklepu. Czerwień granatu. Osiem odcieni. Policzyłem.
+planet.128.win.2.other: Kolory naszego lodu są już w sklepie. Bordo. Osiem odcieni. Policzyłem.
 planet.128.win.3.ring: Taki miałem plan.
 planet.128.win.4.other: Taki miałem plan.
 planet.128.win.5.hood: To był jakiś plan?

@@ -1,0 +1,106 @@
+# The open sky: who asks for what on its planets, and how its galaxies look. Made into planets by `crates/rules/src/sky.rs`.
+#
+#   galaxy small-wishes               one after the other, and after the last one the first again. Its name: `sky.galaxy.small-wishes`
+#   system needle deep sun 17         below it its four solar systems, the first one and the last one in their places: who asks
+#                                     there, the colours of its planets, its star as in `map.txt`
+#   needle until-morning calm glad hold lava keep fog
+#                                     a small wish: who has it, the name of its words in `crates/game/words/en/sky.txt`, his mood before
+#                                     and after, what it takes (land, base, ore, energy, hold), the ground, who lives there, and
+#                                     whether there is fog. Three of each, the last one is the last planet of the system
+
+galaxy your-attention
+system officer brass sun 17
+system pilot copper two 10
+system plug rust sun 12
+system siren sand sun 21
+
+galaxy quiet-please
+system lamp ink sun 12
+system hood deep hole 15
+system needle ink two 10
+system cage violet hole 16
+
+galaxy made-by-hand
+system kettle rose sun 17
+system lady pearl sun 12
+system bellows garnet two 10
+system machine rose sun 21
+
+galaxy on-duty
+system commander moss sun 12
+system level mint two 10
+system knight moss sun 17
+system ring mint hole 15
+
+galaxy open-house
+system plug rust two 10
+system hood lava hole 15
+system kettle garnet sun 17
+system commander lava sun 21
+
+galaxy once-more
+system needle ash sun 12
+system officer pearl sun 17
+system machine ink hole 15
+system level pearl two 10
+
+galaxy safe-and-sound
+system knight mint sun 17
+system siren copper two 10
+system cage mint hole 15
+system bellows copper sun 21
+
+galaxy perfectly-calm
+system pilot violet two 10
+system lamp deep sun 12
+system ring violet sun 17
+system lady deep hole 16
+
+ring a-day-off calm calm land pearl saucer
+ring said-yes angry thinking base sand tether
+ring nothing-to-explain calm thinking land moss basalt fog
+hood mostly-mine glad glad land lava saucer fog
+hood not-here worried low hold moss keep
+hood pay-day glad glad ore sand tether
+machine hose-rests calm calm land moor shell fog
+machine lights-at-home worried glad energy sand fortress
+machine only-to-look-at calm glad land lava keep
+officer waiting-room calm calm land ice shell
+ticket out-of-numbers calm calm ore sand saucer
+officer open-sign calm calm energy moss fortress
+lady out-of-earshot calm thinking land moor keep
+lady they-wave low calm base ice saucer
+lady as-it-is thinking low land lava basalt
+commander a-walk calm glad land moss tether
+commander their-turn glad glad base ice keep
+commander stay-a-while low glad hold lava fortress
+lamp as-in-the-book thinking calm land sand shell
+lamp one-more-chapter calm glad hold moss fortress
+lamp half-a-book thinking surprised energy pearl saucer
+siren rain-is-coming alarm glad hold sand basalt
+siren they-stayed worried calm base moor fortress
+siren this-way glad glad land pearl keep fog
+pilot somewhere-below calm calm land ice basalt fog
+pilot ballast calm glad ore moor tether
+pilot last-call calm glad base pearl shell
+knight after-you calm glad land moss shell
+knight the-rematch calm thinking base pearl fortress
+knight on-one-knee calm glad land ice keep
+kettle the-long-table glad glad land pearl shell
+kettle the-big-pot worried glad energy moss saucer
+kettle she-sits glad glad hold moor basalt
+level one-bed-short calm calm land lava tether
+level the-bubble worried surprised ore pearl basalt
+level no-remainder calm thinking base moor fortress
+needle until-morning calm glad hold lava keep
+needle the-chord thinking glad energy ice fortress
+needle silence-on-sand calm glad land sand shell
+bellows the-railing worried glad land ice tether
+bellows six-hooks calm glad ore lava basalt
+bellows weighs-nothing thinking glad energy moor saucer
+cage still-water low low land pearl tether
+cage it-sleeps worried glad hold lava shell
+cage small-bell low glad ore moss saucer
+plug never-calls glad glad land moor basalt
+plug new-socket glad glad energy sand keep
+plug a-call-for-plug glad glad land ice tether

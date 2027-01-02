@@ -253,6 +253,21 @@ nn...n...n.
 ...nn.....n
 ...........
 
+伸 11 13
+...........
+..n....nn..
+..n....nn..
+.nn.nnnnnnn
+.nn.nn.nn.n
+nnn.nn.nn.n
+.nn.nnnnnnn
+.nn.nn.nn.n
+.nn.nn.nn.n
+.nn.nnnnnnn
+.nn....nn..
+.nn....nn..
+...........
+
 但 11 13
 ...........
 ..n.nnnnnnn
@@ -1168,6 +1183,21 @@ n..nn..nn..
 n....nnnn..
 ...........
 
+如 11 13
+...........
+..nn.......
+..nn..nnnnn
+nnnnn.nn.nn
+.nn.n.nn.nn
+.nn.n.nn.nn
+n...n.nn.nn
+n..n..nn.nn
+.n.n..nn.nn
+..n...nn.nn
+.n.n..nnnnn
+n...n......
+...........
+
 始 11 13
 ...........
 .nn....n...
@@ -1708,21 +1738,6 @@ nnnnnnnnnnn
 ...nnnn....
 ...........
 
-才 11 13
-...........
-.......nn..
-.......nn..
-nnnnnnnnnnn
-.......nn..
-......nnn..
-.....n.nn..
-....n..nn..
-..nn...nn..
-nn.....nn..
-.......nn..
-.....nnnn..
-...........
-
 扯 11 13
 ...........
 .n.....nn..
@@ -2095,6 +2110,21 @@ nnnnnnnnnnn
 ..n..n..n..
 .n.nnnnn.n.
 n....n....n
+.....n.....
+...........
+
+果 11 13
+...........
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
+.n...n...n.
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+...n.n.n...
+..n..n..n..
+nn...n...nn
 .....n.....
 ...........
 

@@ -3,9 +3,9 @@ galaxy.pumice: Ponce
 galaxy.pumice.loss.1.pilot: Ici votre pilote. Nous avons un léger retard. Nous vous remercions de votre patience.
 
 planet.71: Le cap est bon
-planet.71.card: Avion dans un champ, rivière|en travers. Le cap est bon.
+planet.71.card: Un pilote, un colis. Rivière|en travers. Le cap est bon.
 planet.71.start.1.pilot: Ici votre pilote. Nous nous sommes posés exactement où je l’avais prévu. Veuillez garder votre calme.
-planet.71.start.2.ring: Votre avion est tombé en plein sur notre route. Et les propriétaires du champ n’en veulent pas.
+planet.71.start.2.ring: Vous vous êtes posé en plein sur notre route. Et les propriétaires du champ veulent vous voir partir.
 planet.71.start.3.pilot: Une courte halte. J’ai un colis à bord, et il sera livré aujourd’hui. Le cap est bon.
 planet.71.start.4.hood: Alors décolle.
 planet.71.start.5.pilot: Il me faut une piste : 60 % de cette planète, pendant 3 tours. J’aime avoir droit à trois essais.

@@ -21,7 +21,7 @@ Lost things. Planets 62 to 65, `mica.txt`. 62 first, then 63 and 64 in any order
 
 | Planet | Idea of its own | n, land | Red starts with | Blue: how it plays, hostility, has, starts with | Won by | How it is lost | Midway |
 |---|---|---|---|---|---|---|---|
-| 62 The window | A lit hill: four panes of bright panels feed two high towers, and nobody gets near. In round 5 their own order puts all of it out. One takes the land around, outlasts the light, and then takes the hill | 3, 24 | base at the foot of the hill, 4 tiles, 2 units, 8 ore | random 40, Rank 2, Bright panels; the hill, 7 tiles: base, four of panels, two high towers that face each other, 2 tiles beside it, 2 units | 60 % for 3 turns | The crew takes the land around the hill while it is closed | `when round 5`: `clear` the panels and the towers, `colours ash` |
+| 62 The window | A lit hill: four panes of bright panels feed two high towers, and nobody gets near. In round 5 their own order puts all of it out. One takes the land around, outlasts the light, and then takes the hill | 3, 24 | base at the foot of the hill, 4 tiles, 2 units, 8 ore | random 40, Rank 2, Bright panels; the hill, 7 tiles: base, four of panels, two high towers that face each other, 2 tiles beside it, 2 units, 6 energy: what the towers take in a turn, so they stop everybody from round 1 on | 60 % for 3 turns | The crew takes the land around the hill while it is closed | `when round 5`: `clear` the panels and the towers, `colours ash` |
 | 63 The search | Three places to search, at the ends of three tongues of land. One holds ore, one energy, and one a crew that was switched off and is not now. Nobody knows which holds what | 4, 37 | base in the south, 5 tiles, 2 units, 10 ore | short 40, Rank 2; base in the north, 8 tiles, 2 units | 60 % for 3 turns: the rule of its search | The box is opened while the units are far: its crew stands beside them, and its rank 2 takes a rank 1 | `when tile` the shed `taken`: `ore red 5`. `when tile` the well `taken`: `energy red 6`. `when tile` the box `taken`: `give blue` the three tiles behind it, a unit of rank 1 on one, one of rank 2 on another, a base on the third |
 | 64 Three lamps | Red starts rich: three lamps, bright panels, and three drills. One lamp feeds one drill. They go out in rounds 3, 5 and 7. One wins with the ore of the first rounds, or has land and panels of its own that feed the drills | 4, 31 | base, 9 tiles, three lamps in a row behind it, three drills before it, 2 units, 6 ore. Has learnt Bright panels | greedy 40, Rank 2, Drill; base in the north, 9 tiles, two drills, 3 units, one of rank 2 | 60 % for 3 turns | The ore is kept, the lamps go out, the drills stand still, and Blue has more units | `when round 3`, `when round 5`, `when round 7`: `clear` one lamp each, with the last `colours ink` |
 | 65 The dark house, last | No light is left: fog, and the only light is Red's. Energy wins, 22 a turn. Land, units and towers see 2 tiles, and Blue knows only what it sees: panels at the rim are seen and taken, panels 3 tiles deep in own land are not. Nobody steps onto a tile never seen, and sight grows only when a turn ends: so Red lights the way one turn ahead | 4, 35 | base in the heart of the south, 5 tiles, 2 units, one of rank 2, 8 ore. Has learnt Panels and Bright panels | short 40, Rank 2; base in the north, 10 tiles, 2 units | `goal energy 22` | Blue holds 60 % for 3 turns, or takes the panels at the rim faster than Red builds | `when land 30`: `colours ash` |
@@ -37,7 +37,7 @@ Red has Rank 2 at the start on all four. 62 needs no more than Rank 2, Panels an
 
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
-| 62 | The light was mended. The order still runs | The light goes out in round 8. The crew has one unit more and attacks twice as often |
+| 62 | The light was mended. The order still runs | The light goes out as round 8 begins. The crew has one unit more and attacks twice as often |
 | 63 | All things were put back, in other places | The box stands beside Red's base, the shed beside Blue. Both units in the box have rank 2 |
 | 64 | The lamps were mended, and the order has had practice | They go out in rounds 3, 4 and 5 |
 | 65 | The yearly test of the lights. Nobody told the crews | 26 energy a turn, and the crews attack more |
@@ -50,11 +50,11 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | When | Who | Words |
 |---|---|---|
 | start | Machine, calm | One light is on. Reason: somebody may come home. |
-| start | Machine, worried | Order found: lights off. Order runs. Time left for this light: 5 rounds. |
+| start | Machine, worried | Order found: lights off. Order runs. Time left for this light: 4 rounds. |
 | start | Hood, calm | Then stop the order. |
 | start | Machine, calm | To stop order: use switch. Switch is not lost. Place of switch: not known. |
 | start | Machine, calm | New light found. Colour: red. Order: lights off. Crew is sent. |
-| start | Ring, thinking `high` | We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 5 rounds. And to its crew we are one more. |
+| start | Ring, thinking `high` | We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 4 rounds. And to its crew we are one more. |
 | midway | Machine, calm | Lights off. Order carried out. Good. |
 | midway | Machine, worried | Towers report: no light. Reason: lights are off. Order was: lights off. Good. |
 | midway | Ring, calm | Their panels are gone, and no tower stops us. Now take the hill. |
@@ -65,8 +65,8 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | win | Machine, calm | Unknown thing found. Shape: cloak. It is not the switch. |
 | again | Machine, calm | Light was on. Light is off. Visitors are the same. |
 | hardstart | Machine, glad | Light is mended. Light is on. |
-| hardstart | Machine, calm | Order runs: lights off. Time left: 8 rounds. |
-| hardstart | Ring, low | It mended the light and kept the order. This time the hill is closed for 8 rounds. |
+| hardstart | Machine, calm | Order runs: lights off. Time left: 7 rounds. |
+| hardstart | Ring, low | It mended the light and kept the order. This time the hill is closed for 7 rounds. |
 | visit | Machine | Light: off. Visitors: came. / Note: leave door open. |
 
 ### 63. The search

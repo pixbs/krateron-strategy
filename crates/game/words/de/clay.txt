@@ -9,7 +9,7 @@ planet.112.card: Kapuze will eine Rüstung.|Die frisst. Also erst Land.
 planet.112.start.1.bellows: Vorsicht, heiß. Ich mache Rüstungen. Jede ist schwerer als die letzte, und wer eine trägt, dem kann nichts passieren.
 planet.112.start.2.hood: Ich will eine. Eine sichere.
 planet.112.start.3.bellows: Eine Rüstung frisst. Das Land hier gehört meinen Kunden. Zeig mir 20 Felder, die eine satt machen, und du bekommst die erste.
-planet.112.start.4.ring: Seine Kunden tragen Rang 3. Sie nehmen jede Einheit, und wir können sie nicht nehmen. Weich aus, und nimm das Land, das sie verlassen.
+planet.112.start.4.ring: Seine Kunden tragen Rang 3. Sie nehmen jede Einheit, und nur Rang 3 kann sie nehmen. Weich aus, und nimm das Land, das sie verlassen.
 planet.112.midway.1.bellows: Jetzt reicht dein Land. Hier ist die erste. Eine leichtere habe ich nie gemacht. Stolz bin ich nicht darauf.
 planet.112.midway.2.hood: Und meine?
 planet.112.midway.3.bellows: Deine dauert länger. Du wolltest ja die sichere.
@@ -37,7 +37,7 @@ planet.114: Die schwerste
 planet.114.card: Hier kann sich keiner bewegen.|Sie stehen still und gewinnen.
 planet.114.start.1.bellows: Meine beste Arbeit. Darin kann sich keiner mehr bewegen. Also kann ihnen nichts, aber auch gar nichts passieren.
 planet.114.start.2.hood: Ich stecke in einer. Ich wollte Nein sagen. Er war schneller als ich.
-planet.114.start.3.ring: Sie haben das meiste Land. In 3 Zügen ist es ihr Planet, und Kapuze bleibt da drin. Rang 3 ist tabu. Nimm die Felder dazwischen.
+planet.114.start.3.ring: Sie haben das meiste Land. In 3 Zügen ist es ihr Planet, und Kapuze bleibt da drin. Nur Rang 3 nimmt Rang 3. Nimm die Felder dazwischen.
 planet.114.midway.1.bellows: Hör mal. Kein Hammer. Das Feuer geht aus. Ich kann hier nicht weg, und von ihnen kann keiner herkommen.
 planet.114.win.1.bellows: Ihre Lichter sind aus. Das macht die Rüstung, sie spart Energie. Denen geht es gut da drin. Glaube ich.
 planet.114.win.2.hood: Meins ist an. Sagt Blasebalg. Ich kann es nicht sehen.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: Seine Schmiede liegt in der Mitte, unter Felsnadeln aus
 planet.115.start.4.ring: Danach braucht das Feuer 24 Energie pro Zug, sonst geht es aus. Die in den leichten Rüstungen wollen dasselbe Land.
 planet.115.midway.1.bellows: Das Feuer brennt! Hörst du das? Die Rüstungen gehen auf. Drei sind schon draußen. Sie wollen helfen. Sie sind so schnell.
 planet.115.midway.2.ring: Die anderen stehen vor ihren Häusern. Nimm mit einem Rang 2 ein Haus, dann geht auch die Rüstung davor auf.
-planet.115.win.1.bellows: Das Feuer brennt, und es brennt weiter. Alle sind draußen. Nimm etwas Glut mit, für deinen Shop.
+planet.115.win.1.bellows: Das Feuer brennt, und es brennt weiter. Alle sind draußen. Die Farben dazu gibt es jetzt im Shop: Glut.
 planet.115.win.2.hood: Ich spüre meine Beine. Ich habe sie beide vermisst.
 planet.115.win.3.bellows: Einer ist gleich umgefallen. Ihm ist etwas passiert. Nach all den Jahren.
 planet.115.win.4.ring: Er lacht.

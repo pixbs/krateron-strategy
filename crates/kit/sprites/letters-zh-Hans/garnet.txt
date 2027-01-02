@@ -1483,6 +1483,21 @@ n......nn..
 ...nnnnnnnn
 ...........
 
+己 11 13
+...........
+.nnnnnnnnnn
+.........nn
+.........nn
+.........nn
+.........nn
+.nnnnnnnnnn
+.nn........
+.nn........
+.nn......nn
+.nn......nn
+..nnnnnnnnn
+...........
+
 已 11 13
 ...........
 .nnnnnnnnnn
@@ -2141,21 +2156,6 @@ n.nnnnnnnn.
 ..nnnnnnnn.
 ..nn.....n.
 ..nn...nnn.
-...........
-
-朝 11 13
-...........
-..nn..nnnnn
-nnnnn.nn..n
-..nn..nn..n
-nnnnn.nnnnn
-n...n.nn..n
-nnnnn.nn..n
-n...n.nnnnn
-nnnnn.nn..n
-..nn..nn..n
-nnnnn.nn..n
-..nn.n...nn
 ...........
 
 来 11 13
@@ -2863,6 +2863,21 @@ nnnn...nn..
 nn..nnnnnnn
 ...........
 
+级 11 13
+...........
+.n..nnnnnnn
+.n...n...nn
+n....n...nn
+n.n..n..n..
+nn...n..nnn
+.n...n...nn
+n....nn..nn
+nnn..n.n.n.
+....n...n..
+..n.n..n.n.
+nn.n.nn...n
+...........
+
 经 11 13
 ...........
 .n..nnnnnn.
@@ -2966,6 +2981,21 @@ nn..n.nnn..
 nnnnn.nn...
 nn..n.nn..n
 nn.nn..nnnn
+...........
+
+自 11 13
+...........
+.....n.....
+....n......
+.nnnnnnnnnn
+.nn......nn
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
 ...........
 
 色 11 13

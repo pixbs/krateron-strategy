@@ -1,0 +1,86 @@
+# Agate in Portuguese. What a line means: en/agate.txt. Gaiola is a he: "o senhor". The bird is "a ave", "ela": out is "fora", in is "em casa". Turned away: "de costas".
+galaxy.agate: Ágata
+galaxy.agate.begin.1.cage: Psiu. Baixinho, por favor. Eu guardo a ave mais rara que existe. Ninguém a viu duas vezes.
+galaxy.agate.begin.2.ring: A gaiola do senhor está aberta. E vazia.
+galaxy.agate.begin.3.cage: No momento, ela está fora. Vocês me ajudariam a procurar? Em silêncio. Ninguém pode saber.
+galaxy.agate.begin.4.hood: Ele cochicha. Gostei dele.
+galaxy.agate.loss.1.cage: Mais baixo. Percam em silêncio, por favor. Depois voltem. Ela ainda está fora.
+
+planet.116: Gaiola aberta
+planet.116.card: A ave mais rara está fora.|Procure. Em silêncio.
+planet.116.start.1.cage: Só dá para procurar na própria terra. Então tomem terra. O público daqui acha que a ave está dormindo. Deixem que ache.
+planet.116.start.2.cage: E pela passarela, não. Ela range. Os do outro lado acordam na hora.
+planet.116.start.3.ring: A passarela é o caminho curto, e acorda um segundo rival. O caminho longo, em volta do lago, não acorda ninguém.
+planet.116.midway.1.cage: Uma pena. Ela nunca perde penas. Então estava com pressa. Ou a pena não é dela.
+planet.116.midway2.1.cage: A passarela! Eu avisei que range. Agora acordaram, e vão perguntar pela ave.
+planet.116.midway2.2.hood: Eu fui na ponta dos pés.
+planet.116.win.1.cage: Neste planeta ela não está. Mas vocês procuram bem. E em silêncio. Quase sempre.
+planet.116.win.2.cage: Fiquem com isto. Como pousar em terra alheia e seguir adiante na hora. Escrevi para a ave. Ela nunca leu.
+planet.116.win.3.ring: É a técnica Pouso. Uma unidade comprada fora da sua terra já pode jogar. Você tem a técnica a partir do próximo planeta.
+planet.116.win.4.cage: Talvez ela esteja no próximo planeta. Ou no outro. Ela gosta de viajar, pelo que me dizem.
+planet.116.again.1.cage: Psiu. Vocês voltaram. Baixinho. Ela ainda está fora, e eles ainda acham que está dormindo.
+planet.116.hardstart.1.cage: Alguém deu com a língua nos dentes. Agora os do outro lado da passarela dormem com um olho aberto.
+planet.116.visit.1.cage: Ainda está fora. É segredo.|Quando vierem, pisem de leve.
+
+planet.117: Pegadas
+planet.117.card: Pegadas pequenas na areia.|Elas se cruzam no meio. Corra.
+planet.117.start.1.cage: Pegadas na areia. Pequenas. Olhei uma por uma, bem de perto.
+planet.117.start.2.cage: O povo daqui lê pegadas. Dizem que vocês estão em cima de uma, e querem que saiam.
+planet.117.start.3.ring: Aqui você já tem o Pouso: a unidade comprada fora da sua terra já joga. Compre, corra e chegue antes ao meio, onde os braços se juntam.
+planet.117.midway.1.ring: Três dedos longos na frente, um curto atrás. Esta terra é uma pegada. Ela toda.
+planet.117.midway.2.cage: Não pode ser da minha. A minha saiu por esta portinha. Mas eu entendo de gaiolas, não de pés.
+planet.117.win.1.cage: Uma pegada, e nenhuma outra. Então foi daqui que ela voou. Ela sabe voar. Isso eu já sabia.
+planet.117.win.2.hood: E de que tamanho ela é, a sua ave?
+planet.117.win.3.cage: Ninguém a viu duas vezes. E, na primeira, a surpresa é tanta que ninguém olha.
+planet.117.again.1.cage: O vento levou as pegadas pequenas. A grande continua aí. Eu olho para o lado.
+planet.117.hardstart.1.cage: Os leitores de pegadas estão zangados. Vocês pisaram na melhor de todas. Desta vez, eles já estão no meio.
+planet.117.visit.1.cage: Toda manhã, pegadas novas.|Por enquanto, só de vocês.
+
+planet.118: Névoa
+planet.118.card: Névoa, boa para uma ave rara.|Mais alguém está procurando.
+planet.118.start.1.cage: Névoa. Se eu fosse uma ave rara, estaria aqui. Ninguém enxerga nada.
+planet.118.start.2.hood: Alguma coisa se mexeu. Ali. Não. Lá.
+planet.118.start.3.ring: Névoa. No fim do seu turno, você vê duas casas em volta da sua terra. Uma linha longa e fina vê mais que uma mancha redonda.
+planet.118.midway.1.cage: Há um segundo grupo de busca aqui. Eles seguem os nossos ruídos. Nós seguimos os deles.
+planet.118.midway2.1.cage: Escutem. Está cantando. É ela. Só aqui, onde ninguém a vê. Não olhem.
+planet.118.midway2.2.hood: Eu não vejo nada desde que a gente chegou.
+planet.118.win.1.cage: Agora já olhamos tudo, e ela se calou. Só cantava enquanto ninguém via nada.
+planet.118.win.2.ring: Então ela estava aqui.
+planet.118.win.3.cage: E agora não está. Eu não entendo. É olhando que se acham as coisas.
+planet.118.again.1.cage: Hoje ela não canta. Vocês estão olhando de novo. Eu também.
+planet.118.hardstart.1.cage: Agora são três grupos. Todos ouviram a ave cantar. Nenhum viu.
+planet.118.visit.1.cage: Cantou de novo, à noite.|Eu não olhei. Quase.
+
+planet.119: Branco no branco
+planet.119.card: Quatro grupos andam em roda.|Cada um segue o da frente.
+planet.119.start.1.cage: Um planeta pequeno, todo branco. Não há onde se esconder. Quatro grupos de busca também vão descobrir isso.
+planet.119.start.2.hood: De que cor é a ave?
+planet.119.start.3.cage: Branca. Dizem.
+planet.119.start.4.ring: Aqui não há terra livre. Cada grupo segue o da frente, e um deles segue a gente. Ataque, mas olhe para trás.
+planet.119.midway.1.cage: Ali! Não. É o Capuz.
+planet.119.midway.2.hood: Eu fiquei paradinho. Com esta luz, sou quase branco.
+planet.119.win.1.cage: Aqui ela não está. Ou está, e é branca. Nunca vamos saber.
+planet.119.win.2.ring: Três grupos vieram atrás de nós. Isso já não é segredo.
+planet.119.win.3.cage: É, sim. Não contei a ninguém. Só pedi a todos que procurassem em outro lugar.
+planet.119.again.1.cage: Tudo branco, tudo quieto. Enquanto vocês não estavam, procurei de novo. Talvez eu tenha olhado bem para ela.
+planet.119.hardstart.1.cage: Agora eles acampam aqui, os três grupos. Dizem que a ave sempre volta ao branco. Leram em algum lugar.
+planet.119.visit.1.cage: Branco, e quieto de novo.|Ela pode estar bem aqui.
+
+planet.120: Onde tudo começou
+planet.120.card: Todo mundo veio olhar.|A ave só pousa sem plateia.
+planet.120.start.1.cage: Voltamos para onde tudo começou. Todos os outros também. Montaram arquibancadas, para ver melhor a gaiola.
+planet.120.start.2.cage: Ela não volta para casa enquanto ficarem olhando. Ela não suporta que olhem para ela. Agora eu sei.
+planet.120.start.3.ring: Três multidões, por todos os lados. Limpe a terra em volta da gaiola. Arquibancada é torre, e com Aríete a patente 2 toma torres.
+planet.120.midway.1.cage: As primeiras fileiras foram embora. Escutem. Asas. Ela está dando voltas. Ninguém olhe para cima.
+planet.120.midway.2.hood: Esqueceram os binóculos. Já tenho onze.
+planet.120.win.1.cage: Foram embora. Agora virem-se, todos. De costas para a gaiola. Por favor.
+planet.120.win.2.ring: Estamos de costas.
+planet.120.win.3.cage: Ela entrou. Está em casa. Estou ouvindo, no poleiro.
+planet.120.win.4.cage: Eu olhava para ela o dia inteiro, todos os dias. Foi por isso que ela saiu. Eu a guardo melhor de costas.
+planet.120.win.5.hood: Só uma olhadinha. Bem pequena.
+planet.120.win.6.ring: Ela está fora de novo.
+planet.120.win.7.cage: Ela volta quando ninguém olha. Sempre voltou. Capuz. Como ela é?
+planet.120.win.8.hood: A surpresa foi tanta que eu não olhei.
+planet.120.again.1.cage: Ela está em casa. De costas para a gaiola, por favor. O Capuz também. Principalmente o Capuz.
+planet.120.hardstart.1.cage: Ela cantou, uma vez. O sistema inteiro ouviu. Eles voltaram, com mais arquibancadas.
+planet.120.visit.1.cage: Ela está em casa. Eu acho.|Não olho. E vocês também não.

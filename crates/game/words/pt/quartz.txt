@@ -31,7 +31,7 @@ planet.103.card: O mesmo dia. Só que o lago|congelou durante a noite.
 planet.103.start.1.hood: Liguei para a minha tropa. Ela diz que volta para casa amanhã.
 planet.103.start.2.ring: Você disse isso ontem. Com as mesmas palavras.
 planet.103.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
-planet.103.start.4.ring: É o mesmo dia. Uma coisa está diferente: o meio do lago congelou de noite. Esse caminho é curto. Para a tropa também.
+planet.103.start.4.ring: É o mesmo dia. Algo mudou: o meio do lago congelou de noite. Esse caminho é curto. Para a tropa também.
 planet.103.midway.1.ring: Meio-dia. Agora duas unidades da tropa entram pela margem leste, a não ser que haja alguém lá.
 planet.103.midway.2.hood: Mais unidades minhas. Ninguém me avisou.
 planet.103.midway.3.ring: Eu avisei. Agora mesmo.
@@ -49,7 +49,7 @@ planet.104.card: O mesmo dia. A tropa já sabe|de cor, e ficou mais rápida.
 planet.104.start.1.hood: Liguei para a minha tropa. Ela diz que volta para casa amanhã.
 planet.104.start.2.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
 planet.104.start.3.hood: Ela já não disse isso antes?
-planet.104.start.4.ring: Uma coisa está diferente. A tropa sabe este dia de cor: uma unidade dela joga, e depois joga de novo, por 3 de energia.
+planet.104.start.4.ring: Algo mudou. A tropa sabe este dia de cor: uma unidade dela joga, e depois joga de novo, por 3 de energia.
 planet.104.start.5.ring: A energia vem da terra dela, e mais ainda dos três painéis. Comece por eles.
 planet.104.midway.1.ring: Meio-dia.
 planet.104.midway.2.hood: Mais unidades minhas entram agora pela margem leste.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Foi tão rápido naquele dia.|Quase perdi o meio-dia.
 planet.105: Hoje, mais uma vez
 planet.105.card: O mesmo dia. Mas você acorda|na casa da tropa.
 planet.105.start.1.hood: Liguei para a minha tropa. Ela diz que volta para casa aman... Por que a gente está na casa dela?
-planet.105.start.2.ring: Uma coisa está diferente. Hoje nós acordamos na margem da tropa, e a tropa na nossa.
+planet.105.start.2.ring: Algo mudou. Hoje nós acordamos na margem da tropa, e a tropa na nossa.
 planet.105.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
 planet.105.start.4.hood: Três painéis. Vista para o lago. A minha tropa mora bem. Eu devia fazer mais visitas.
 planet.105.midway.1.needle: Meio-dia. Troca da guarda na margem leste.
@@ -87,7 +87,7 @@ planet.106.card: O mesmo dia, e já é tarde.|No turno 6 a agulha pula.
 planet.106.start.1.hood: Liguei para a minha tropa. Ela diz...
 planet.106.start.2.ring: Amanhã. Eu sei. Este é o take cinco. Eu contei.
 planet.106.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
-planet.106.start.4.ring: Uma coisa está diferente: já é tarde. No turno 6 a agulha pula para trás, e a manhã da tropa volta.
+planet.106.start.4.ring: Algo mudou: já é tarde. No turno 6 a agulha pula para trás, e a manhã da tropa volta.
 planet.106.start.5.ring: Aí as unidades dela estarão de novo onde acordaram, a não ser que já haja alguém lá. Chegue antes.
 planet.106.midway.1.hood: Meio-dia. Mais unidades minhas na margem leste.
 planet.106.midway.2.ring: Você se lembrou.

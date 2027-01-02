@@ -17,7 +17,7 @@ planet.121.win.2.hood: 都沒有人看我。
 planet.121.win.3.plug: 對方問多少錢。請稍候，幫您轉接知道的人。
 planet.121.win.4.ring: 不用。家裡。麻煩您轉我們家裡。
 planet.121.again.1.plug: 對方說：雕像回來了，台座一直幫您空著。我說您開心得不得了。
-planet.121.hardstart.1.plug: 對方說：展期延長，客人加倍。這次換藝評家先到。
+planet.121.hardstart.1.plug: 對方說：展期延長，客人更多。這次，藝評家馬上就到。
 planet.121.visit.1.plug: 台座還幫您空著。|沒有誰站得比您更穩。
 
 planet.122: 看屋

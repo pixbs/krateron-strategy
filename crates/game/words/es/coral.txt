@@ -17,7 +17,7 @@ planet.121.win.2.hood: A mí no me miró nadie.
 planet.121.win.3.plug: Me preguntan cuánto cuestan ustedes. Un momento. Les paso con alguien que lo sabe.
 planet.121.win.4.ring: No. Con casa. Pásenos con casa.
 planet.121.again.1.plug: Me dicen que volvió la estatua. El pedestal sigue libre. Dije que ustedes están felices.
-planet.121.hardstart.1.plug: Me dicen que la exposición se prorroga. El doble de invitados. Y esta vez los críticos llegan primero.
+planet.121.hardstart.1.plug: Me dicen que la exposición se prorroga. Más invitados. Y esta vez los críticos llegan enseguida.
 planet.121.visit.1.plug: Su pedestal sigue libre.|Nadie posa como ustedes.
 
 planet.122: La visita

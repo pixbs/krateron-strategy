@@ -3,9 +3,9 @@ galaxy.pumice: Batu apung
 galaxy.pumice.loss.1.pilot: Di sini kapten Anda. Ada sedikit keterlambatan. Terima kasih atas kesabaran Anda.
 
 planet.71: Sesuai rute
-planet.71.card: Pesawat di ladang, terhalang|sungai. Katanya sesuai rute.
+planet.71.card: Pilot dan paketnya, terhalang|sungai. Katanya sesuai rute.
 planet.71.start.1.pilot: Para penumpang yang terhormat, di sini kapten Anda. Kita mendarat tepat di tempat yang saya rencanakan. Mohon tetap tenang.
-planet.71.start.2.ring: Pesawat Anda mendarat tepat di jalan kami. Dan pemilik ladang ini mau pesawatnya pergi.
+planet.71.start.2.ring: Anda mendarat tepat di jalan kami. Dan pemilik ladang ini mau Anda pergi.
 planet.71.start.3.pilot: Pendaratan singkat saja. Saya membawa satu paket, dan hari ini pasti sampai. Semua sesuai rute.
 planet.71.start.4.hood: Kalau begitu, lepas landas saja.
 planet.71.start.5.pilot: Saya butuh landasan. 60% planet ini, selama 3 giliran. Saya lebih suka tiga kali percobaan.

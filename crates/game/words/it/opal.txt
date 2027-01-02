@@ -27,7 +27,7 @@ planet.89.card: La tua base è nel suo quadro.|La vorrebbe spostare.
 planet.89.start.1.lady: Questa casa ha un solo difetto. La vostra base. Sta nel bel mezzo del quadro.
 planet.89.start.2.lady: Basterebbe un po' più a sinistra. Al trasloco pensiamo noi.
 planet.89.start.3.ring: Una base non si sposta. Ma la Signora può prenderla. Allora ne nasce un'altra, più povera, dove c'è posto sulla nostra terra.
-planet.89.start.4.ring: Due unità di grado 2 arrivano da due porte. Un grado 2 non può prenderne un altro. Promuovi le nostre due unità dove sono.
+planet.89.start.4.ring: Due unità di grado 2 arrivano da due porte. Un grado 2 non può prenderne un altro. Delle nostre tre, promuovi le due sulle porte.
 planet.89.midway.1.lady: Un po' più a sinistra. Ancora. Basta. Ecco, lì.
 planet.89.midway.2.hood: In effetti sta meglio.
 planet.89.midway.3.ring: Cappuccio.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Base in verde. È la mia opera|più discussa.
 
 planet.90: Custode
 planet.90.card: Qui lei ha molta gente.|Qualcuno pianta di nascosto.
-planet.90.start.1.lady: Questa è quasi finita. Bianco, dalla porta all'altra riva. Potete guardare.
+planet.90.start.1.lady: Questa è quasi finita. Spoglia, dalla porta all'altra riva. Potete guardare.
 planet.90.start.2.ring: I padroni di casa non la riconosceranno. Tienine verde un angolo. Ma qui la Signora ha molta gente, e ben nutrita.
 planet.90.start.3.hood: E allora che si fa?
 planet.90.start.4.ring: Si prende la terra libera finché si può. Questa casa non è vuota come crede lei.
-planet.90.midway.1.lady: Qualcuno ha piantato funghi nel mio angolo bianco. Nottetempo. In fila.
+planet.90.midway.1.lady: Qualcuno ha piantato funghi nel mio angolo spoglio. Nottetempo. In fila.
 planet.90.midway.2.ring: Una macchina della casa è ancora in funzione. I giardinieri della Signora strappano ciò che cresce da solo, non ciò che qualcuno pianta.
 planet.90.midway.3.ring: La macchina pianta ogni tre turni. Allora le trivelle della Signora si fermano: niente minerale, niente unità nuove. È il momento.
 planet.90.midway2.1.lady: Di nuovo! A quella macchina si è mandata una lettera. In bella calligrafia.

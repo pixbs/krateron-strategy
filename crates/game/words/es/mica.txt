@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Luz encontrada, color rojo. Luces apagadas. Orden cu
 planet.62: La ventana
 planet.62.card: Queda una luz encendida por si|alguien vuelve. Por ahora.
 planet.62.start.1.machine: Hay una luz encendida. Motivo: alguien puede volver a casa.
-planet.62.start.2.machine: Orden encontrada: apagar las luces. Orden en marcha. Tiempo restante de esta luz: 5 turnos.
+planet.62.start.2.machine: Orden encontrada: apagar las luces. Orden en marcha. Tiempo restante de esta luz: 4 turnos.
 planet.62.start.3.hood: Pues cancela la orden.
 planet.62.start.4.machine: Para cancelar la orden: usar interruptor. El interruptor no está perdido. Lugar del interruptor: desconocido.
 planet.62.start.5.machine: Luz nueva encontrada. Color: rojo. Orden: apagar las luces. Cuadrilla enviada.
-planet.62.start.6.ring: Esa luz debe seguir encendida, pero alimenta dos torres altas: en 5 turnos nadie llega a la colina. Y para la cuadrilla somos otra luz.
+planet.62.start.6.ring: Esa luz debe seguir encendida, pero alimenta dos torres altas: en 4 turnos nadie llega a la colina. Y para la cuadrilla somos otra luz.
 planet.62.midway.1.machine: Luces apagadas. Orden cumplida. Bien.
 planet.62.midway.2.machine: Las torres informan: no hay luz. Motivo: luces apagadas. La orden era: apagar las luces. Bien.
 planet.62.midway.3.ring: Se quedó sin paneles, y ya no nos detiene ninguna torre. Ahora toma la colina.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Nos hizo un regalo. Creo que le caemos bien.
 planet.62.win.5.machine: Objeto desconocido encontrado. Forma: capa. No es el interruptor.
 planet.62.again.1.machine: La luz estaba encendida. La luz está apagada. Las visitas son las mismas.
 planet.62.hardstart.1.machine: Luz reparada. Luz encendida.
-planet.62.hardstart.2.machine: Orden en marcha: apagar las luces. Tiempo restante: 8 turnos.
-planet.62.hardstart.3.ring: Reparó la luz y se quedó con la orden. Esta vez la colina está cerrada 8 turnos.
+planet.62.hardstart.2.machine: Orden en marcha: apagar las luces. Tiempo restante: 7 turnos.
+planet.62.hardstart.3.ring: Reparó la luz y se quedó con la orden. Esta vez la colina está cerrada 7 turnos.
 planet.62.visit.1.machine: Luz: apagada. Visitas: hubo.|Nota: dejar la puerta abierta.
 
 planet.63: La búsqueda

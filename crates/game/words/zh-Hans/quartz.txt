@@ -30,7 +30,7 @@ planet.103.card: 同一天。但一夜之间，|湖面结了冰。
 planet.103.start.1.hood: 我联系过队伍了。他们说，明天就回家。
 planet.103.start.2.ring: 你昨天就说过，一个字都不差。
 planet.103.start.3.needle: 开始录音。请别出声。冰上的一天，第一条。
-planet.103.start.4.ring: 还是同一天。只有一处不同：夜里，湖中间结了冰。那条路很近。对他们也一样。
+planet.103.start.4.ring: 还是同一天，但有点不一样：夜里，湖中间结了冰。那条路很近。对他们也一样。
 planet.103.midway.1.ring: 中午了。他们有两支小队要从东岸进来，除非有小队站在那里。
 planet.103.midway.2.hood: 又有我的小队来了。没人跟我说啊。
 planet.103.midway.3.ring: 我说了。就刚才。
@@ -48,7 +48,7 @@ planet.104.card: 同一天。他们已经背熟了，|动作更快了。
 planet.104.start.1.hood: 我联系过队伍了。他们说，明天就回家。
 planet.104.start.2.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.104.start.3.hood: 这话他以前是不是说过？
-planet.104.start.4.ring: 只有一处不同：这一天，他们背熟了。小队动过以后，花3点能量，又能再动一次。
+planet.104.start.4.ring: 有点不一样：这一天，他们背熟了。小队动过以后，花3点能量，又能再动一次。
 planet.104.start.5.ring: 能量来自他们的土地，给得最多的是那三块光能板。先拿下它们。
 planet.104.midway.1.ring: 中午了。
 planet.104.midway.2.hood: 这会儿，东岸又有我的小队要来。
@@ -65,7 +65,7 @@ planet.104.visit.1.needle: 那天真快。|中午差点没录到。
 planet.105: 今天，再来一次
 planet.105.card: 同一天。可一觉醒来，|你在他们家里。
 planet.105.start.1.hood: 我联系过队伍了。他们说，明……我们怎么在他们家里？
-planet.105.start.2.ring: 只有一处不同：今天我们在他们那一岸醒来，他们在我们这一岸。
+planet.105.start.2.ring: 有点不一样：今天我们在他们那一岸醒来，他们在我们这一岸。
 planet.105.start.3.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.105.start.4.hood: 三块光能板，还看得见湖。我的队伍日子过得不错啊。我该多来做客。
 planet.105.midway.1.needle: 中午了。东岸换岗。
@@ -86,7 +86,7 @@ planet.106.card: 同一天，时间不早了。|第6回合会跳针。
 planet.106.start.1.hood: 我联系过队伍了。他们说……
 planet.106.start.2.ring: 明天。我知道。这是第五条。我数着呢。
 planet.106.start.3.needle: 开始录音。请别出声。冰上的一天，第一条。
-planet.106.start.4.ring: 只有一处不同：时间不早了。第6回合会跳针，他们的早晨又会重来。
+planet.106.start.4.ring: 有点不一样：时间不早了。第6回合会跳针，他们的早晨又会重来。
 planet.106.start.5.ring: 到时候，他们的小队又会站在醒来的地方，除非那里已经有小队。你先去占住。
 planet.106.midway.1.hood: 中午了。东岸又有我的小队要来。
 planet.106.midway.2.ring: 你记得。

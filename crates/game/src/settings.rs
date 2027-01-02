@@ -500,6 +500,7 @@ impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
         if let Some(change) = self.change.take() {
             change(shared);
+            shared.save.reach();
             shared.settle();
         }
         self.place.input(shared, input);

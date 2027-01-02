@@ -6,7 +6,8 @@ galaxy.jet.loss.1.lamp: Are you leaving? Please close the door. Quietly.
 
 # The pier of a harbour where no ship has ever landed.
 planet.53: The dark pier
-planet.53.card: A lighthouse without a light.|Find its pier in the dark.
+# "Its land": the land around it. What one does here: take land, in fog.
+planet.53.card: A lighthouse without a light.|Take its land in the dark.
 planet.53.start.1.ring: This whole galaxy is dark. The chart shows a lighthouse here, and I see no light.
 # He does not greet. "It": his lamp, the light of the lighthouse. It shines on his book.
 planet.53.start.2.lamp: It is on. It points inwards. I am reading. Quiet, please.
@@ -48,9 +49,10 @@ planet.54.card: They sleep until it is day.|It never was. Tread softly.
 planet.54.start.1.lamp: Softly, please. The way to my stairs leads past the day shift, and they are asleep.
 planet.54.start.2.hood: Asleep? Since when?
 planet.54.start.3.lamp: They start work when it is day. They have waited ninety years. Very loyal.
-# "Two fifths": 40 % of the land. "They were cross": in a bad mood, like somebody woken too early.
-planet.54.start.4.lamp: Take two fifths of the planet, and they wake. It happened once. They were cross.
-planet.54.start.5.ring: Then choose the first two fifths well. After that they come for us, from three places at once.
+# "Two fifths": 40 % of the land. Or round 12 begins, whichever comes first. "They were cross": in a bad mood, like somebody woken too early.
+planet.54.start.4.lamp: Take two fifths of the planet, and they wake. Stay too long, and they wake too. It happened once. They were cross.
+# The exact one gives the number.
+planet.54.start.5.ring: Two fifths are 14 tiles. Choose them well. After that they come for us, from three places at once.
 # A quiet reproach.
 planet.54.midway.1.lamp: Now you have done it. They are up.
 planet.54.midway.2.hood: They ask if it is morning. Somebody tell them.
@@ -61,8 +63,8 @@ planet.54.win.2.hood: How many mornings were there?
 planet.54.win.3.lamp: Two. They say this one was worse.
 planet.54.again.1.lamp: Softly. They have only just gone back to sleep.
 planet.54.hardstart.1.lamp: They sleep lightly now. One of them always keeps watch.
-# "A quarter": 25 % of the land.
-planet.54.hardstart.2.ring: Then a quarter of the planet will wake them, not two fifths.
+# "A quarter": 25 % of the land. "Sooner": in round 10, not 12.
+planet.54.hardstart.2.ring: Then a quarter of the planet will wake them: 9 tiles, not 14. And if we stay too long, they wake sooner than before.
 # Two rows of 30 letters. They talk in their sleep.
 planet.54.visit.1.lamp: They still talk of that|morning. In their sleep.
 

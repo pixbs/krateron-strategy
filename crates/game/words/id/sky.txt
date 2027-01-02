@@ -1,0 +1,335 @@
+# The open sky in Indonesian. Names: Ububan (bellows, a smith), Sangkar (cage),
+# Colokan (plug), Waterpas (level), Jarum (needle). Only Ububan and Ceret say "aku" and "kamu". Fog is "kabut".
+
+sky.begin.1.ring: Di balik galaksi terakhir, langit masih berlanjut. Belum ada petanya. Dan di rumah, semuanya punya satu permintaan kecil.
+sky.begin.2.hood: Permintaan kecil itu yang paling gawat. Tak ada yang tega menolaknya. Kamu memang tak pernah menolak.
+
+sky.galaxy.your-attention: Mohon perhatian
+sky.galaxy.quiet-please: Harap tenang
+sky.galaxy.made-by-hand: Buatan tangan
+sky.galaxy.on-duty: Sedang bertugas
+sky.galaxy.open-house: Pintu terbuka
+sky.galaxy.once-more: Sekali lagi
+sky.galaxy.safe-and-sound: Selamat sentosa
+sky.galaxy.perfectly-calm: Adem ayem
+
+sky.sun.1: Beril
+sky.sun.2: Topaz
+sky.sun.3: Zirkon
+sky.sun.4: Giok
+sky.sun.5: Rubi
+sky.sun.6: Safir
+sky.sun.7: Zamrud
+sky.sun.8: Berlian
+sky.sun.9: Pirus
+sky.sun.10: Kecubung
+sky.sun.11: Sitrin
+sky.sun.12: Spinel
+sky.sun.13: Peridot
+sky.sun.14: Turmalin
+sky.sun.15: Malakit
+sky.sun.16: Azurit
+sky.sun.17: Hematit
+sky.sun.18: Magnetit
+sky.sun.19: Gipsum
+sky.sun.20: Grafit
+sky.sun.21: Talek
+sky.sun.22: Feldspar
+sky.sun.23: Olivin
+sky.sun.24: Fluorit
+sky.sun.25: Kalsit
+sky.sun.26: Sinabar
+sky.sun.27: Kaolin
+sky.sun.28: Dolomit
+sky.sun.29: Porfiri
+sky.sun.30: Serpentin
+sky.sun.31: Alabaster
+sky.sun.32: Travertin
+
+sky.a-day-off.name.1: Hari libur
+sky.a-day-off.name.2: Tanpa pertanyaan
+sky.a-day-off.card: Cincin menemukan planet yang|tak akan mengajakmu bicara.
+sky.a-day-off.start.1.ring: Di rumah semua mengajakmu bicara. Kamu tak menjawab, jadi mereka terus saja. Mesin di sini pendiam. Rebut sebagian besar planet ini.
+sky.a-day-off.win.1.ring: Sebagian besarnya milikmu, dan tak ada yang bicara sepatah pun padamu. Aku juga akan berhenti. Setelah kalimat ini.
+
+sky.said-yes.name.1: Secara tertulis
+sky.said-yes.name.2: Laci paling atas
+sky.said-yes.card: Kata Tudung, kamu bilang ya.|Cincin mau semua salinannya.
+sky.said-yes.start.1.ring: Tudung bilang pada petugas di sini bahwa kamu bilang ya. Untuk apa, dia juga tak tahu. Tiap markas punya salinannya: ambil semua.
+sky.said-yes.win.1.ring: Semua salinan sudah kembali. Isinya sama: ya. Tak ada yang lain. Itu bahkan tak bisa kusebut bohong.
+
+sky.nothing-to-explain.name.1: Cincin diam saja
+sky.nothing-to-explain.name.2: Tanpa penjelasan
+sky.nothing-to-explain.card: Kabut. Pandangan Cincin sama|denganmu. Ia diam saja.
+sky.nothing-to-explain.start.1.ring: Kabut. Aku tak melihat lebih jauh darimu, jadi tak ada yang bisa kujelaskan. Di sini aku diam, seperti kamu: rebut sebagian besarnya.
+sky.nothing-to-explain.win.1.ring: Satu planet penuh, tanpa sepatah kata. Ternyata dengan begitu semuanya terdengar. Pantas saja kamu betah diam.
+
+sky.mostly-mine.name.1: Planet Tudung
+sky.mostly-mine.name.2: Bohong kecil
+sky.mostly-mine.card: Tudung mengaku punya planet.|Dalam kabut, siapa yang tahu?
+sky.mostly-mine.start.1.hood: Di rumah aku bilang aku punya planet. Bohong kecil. Rebut sebagian besar yang ini, ya. Di kabut, yang bukan punyaku tak kelihatan.
+sky.mostly-mine.win.1.hood: Sebagian besar punyaku, dan sisanya tak kelihatan. Berarti semuanya punyaku. Itulah gunanya kabut.
+
+sky.not-here.name.1: Tudung tak ada
+sky.not-here.name.2: Jamur terakhir
+sky.not-here.card: Tudung sembunyi di markasmu.|Pasukan lamanya mencarinya.
+sky.not-here.start.1.hood: Pasukan lamaku mencariku di bawah tiap jamur, dan jamurnya banyak. Jaga markasnya sampai mereka selesai. Aku ada di dalamnya.
+sky.not-here.win.1.hood: Mereka sudah berhenti mencari. Cepat sekali. Padahal boleh saja dicari sebentar lagi.
+
+sky.pay-day.name.1: Hari gajian
+sky.pay-day.name.2: Kuitansi
+sky.pay-day.card: Tudung dulu mempekerjakanmu.|Kini gajian. Dari bijihmu.
+sky.pay-day.start.1.hood: Dulu kamu kuterima kerja, sekarang hari gajian. Petugas di sini maunya tertib. Hasilkan banyak bijih tiap giliran, kubayar dari situ.
+sky.pay-day.win.1.hood: Lunas. Memang bijihmu sendiri, tapi sudah lewat tanganku. Gaji itu ya begitu. Tak usah dihitung: aku percaya padamu.
+
+sky.hose-rests.name.1: Ladang kabut
+sky.hose-rests.name.2: Padang lembap
+sky.hose-rests.card: Kabut menyirami planet ini.|Mesin mau membuat ladang.
+sky.hose-rests.start.1.machine: Kabut ditemukan: planet menyiram diri sendiri. Perintah: rebut sebagian besar untuk ladang. Selang tidak diperlukan.
+sky.hose-rests.win.1.machine: Ladang ditanami. Kabut menyiram. Selang tidak ada tugas. Selang digulung. Catatan: selang tampak segar.
+
+sky.lights-at-home.name.1: Sisi yang cerah
+sky.lights-at-home.name.2: Cahaya untuk rumah
+sky.lights-at-home.card: Semua lampu rumah menyala.|Mesin harus memasok energi.
+sky.lights-at-home.start.1.machine: Lampu rumah: semua nyala. Energi kurang. Matahari ditemukan: tentara hanya berjemur. Perintah: banyak panel, banyak energi per giliran.
+sky.lights-at-home.win.1.machine: Lampu rumah: terpasok. Sisa energi: sedikit. Perintah: satu lampu lagi, di luar pintu. Alasan: untuk yang baru datang.
+
+sky.only-to-look-at.name.1: Untuk dilihat saja
+sky.only-to-look-at.name.2: Ladang bunga
+sky.only-to-look-at.card: Mesin menanam bunga. Tanpa|panen. Untuk dilihat saja.
+sky.only-to-look-at.start.1.machine: Perintah baru: tanam bunga, jangan panen. Alasan: mungkin ada yang mau melihat. Rebut sebagian besar planet untuk ladang.
+sky.only-to-look-at.win.1.machine: Bunga ditanam. Panen: tidak ada. Kegunaan: tidak ditemukan. Tamu tetap datang dan melihat. Perintah: tanam lagi.
+
+sky.waiting-room.name.1: Ruang tunggu
+sky.waiting-room.name.2: Bangku panjang
+sky.waiting-room.card: Di rumah tak ada ruang tunggu.|Petugas menemukannya di sini.
+sky.waiting-room.start.1.officer: Krateron belum punya ruang tunggu. Aturannya: lebih besar dari yang ditunggu. Mohon sebagian besar planet ini. Di es, duduknya sebentar.
+sky.waiting-room.win.1.officer: Ruang tunggu sudah dibuka. Silakan menunggu di dalam. Anda akan kami panggil bila ada yang perlu ditunggu.
+
+sky.out-of-numbers.name.1: Nomor habis
+sky.out-of-numbers.name.2: Silakan berikutnya
+sky.out-of-numbers.card: Nomor antrean di loket habis.|Nomor dibuat dari bijih.
+sky.out-of-numbers.start.1.ticket: Nomor antrean di loket ini habis. Nomor dibuat dari bijih: mohon kirim banyak tiap giliran. Sebelum itu, tidak ada yang dapat giliran.
+sky.out-of-numbers.win.1.ticket: Nomor antrean sudah tersedia lagi. Anda nomor 1. Mohon tunggu sampai nomor Anda dipanggil.
+
+sky.open-sign.name.1: Kami buka
+sky.open-sign.name.2: Papan yang padam
+sky.open-sign.card: Papan Petugas bertulis: buka.|Empat puluh tahun padam.
+sky.open-sign.start.1.officer: Papan kami bertulis: buka. Sudah empat puluh tahun padam, mungkin karena itu tidak ada tamu. Kami perlu banyak energi tiap giliran.
+sky.open-sign.win.1.officer: Papannya menyala. Langsung ada tamu masuk. Kami persilakan menunggu. Sampai sekarang masih menunggu. Semuanya berjalan sangat baik.
+
+sky.out-of-earshot.name.1: Jauh dari telinga
+sky.out-of-earshot.name.2: Ruang musik
+sky.out-of-earshot.card: Nyonya sedang berlatih harpa.|Belum boleh ada yang dengar.
+sky.out-of-earshot.start.1.lady: Berlatih harpa itu tidak pernah di depan umum. Di sini semua menguping dari balik sesuatu. Sebagian besar planet ini, bila berkenan.
+sky.out-of-earshot.win.1.lady: Tidak ada yang mendengar. Semalaman penuh bermain harpa. Angin ikut mengiringi, lumayan bagus. Itu tidak akan kami sampaikan kepadanya.
+
+sky.they-wave.name.1: Mereka melambai
+sky.they-wave.name.2: Sisi yang ramah
+sky.they-wave.card: Mesin di sini suka melambai.|Nyonya harus membalasnya.
+sky.they-wave.start.1.lady: Mesin di sini melambai setiap pagi, semuanya, dan itu harus dibalas. Bisakah Anda mengantar mereka pergi? Sampai markas terakhir.
+sky.they-wave.win.1.lady: Sekarang tidak ada yang melambai. Tadi pagi saya tetap berdiri di jendela. Hanya karena terbiasa, tentunya.
+
+sky.as-it-is.name.1: Begini saja
+sky.as-it-is.name.2: Tanpa cela
+sky.as-it-is.card: Nyonya menemukan pemandangan|yang tak ingin dia ubah.
+sky.as-it-is.start.1.lady: Lempeng hitam, sungai bara, dan tidak ada yang ingin saya ubah. Itu jarang sekali. Mohon rebut sebagian besarnya, agar tidak digeser.
+sky.as-it-is.win.1.lady: Tidak ada yang bergeser. Seharian saya pandangi, tanpa menemukan cela. Sungguh meresahkan. Saya akan datang lagi, untuk memastikan.
+
+sky.a-walk.name.1: Jalan-jalan
+sky.a-walk.name.2: Hutan jamur
+sky.a-walk.card: Komandan ingin jalan-jalan.|Hanya di lahan milikmu.
+sky.a-walk.start.1.commander: Selamat pagi. Saya ingin jalan-jalan di hutan jamur, tapi jenderal di lahan asing itu invasi. Sudikah Anda merebut sebagian besarnya?
+sky.a-walk.win.1.commander: Jalan-jalan yang indah. Di tiap jamur ada petugas menanyakan surat izin. Saya tidak punya. Rasanya hampir seperti diserang. Besok lagi.
+
+sky.their-turn.name.1: Giliran mereka
+sky.their-turn.name.2: Sembunyi rapi
+sky.their-turn.card: Mereka belum pernah diserang.|Komandan tahu rasanya.
+sky.their-turn.start.1.commander: Mereka bersembunyi begitu rapi, sampai belum pernah ada yang menyerang. Saya tahu rasanya. Sudikah Anda, sampai markas terakhir?
+sky.their-turn.win.1.commander: Sampai markas terakhir. Mereka bangga sekali. Prajurit saya yang membawa buku catatan sudah saya pinjamkan.
+
+sky.stay-a-while.name.1: Jangan pulang dulu
+sky.stay-a-while.name.2: Kunjungan panjang
+sky.stay-a-while.card: Komandan memintamu tinggal.|Prajuritnya akan menyerang.
+sky.stay-a-while.start.1.commander: Yang menyerang kami selalu langsung pulang. Sudikah Anda tinggal sebentar? Jaga satu markas, dan maafkan prajurit saya: sudah kebiasaan.
+sky.stay-a-while.win.1.commander: Anda tinggal. Prajurit saya terus menyerang, Anda tidak keberatan. Setelah seratus tahun, ada tetangga. Jangan lewatkan serangan malam.
+
+sky.as-in-the-book.name.1: Seperti di buku
+sky.as-in-the-book.name.2: Salah cetak
+sky.as-in-the-book.card: Di buku Lentera satu warna.|Di planetnya lebih dari satu.
+sky.as-in-the-book.start.1.lamp: Di buku saya bukit pasir ini satu warna, saya melihat beberapa. Bukunya sudah dicetak. Bisakah planetnya dikoreksi? Sebagian besar saja.
+sky.as-in-the-book.win.1.lamp: Sebagian besar satu warna. Kata buku: semua. Saya baca saja: sebagian besar. Dengan planet, kita harus mau sedikit mengalah.
+
+sky.one-more-chapter.name.1: Satu bab lagi
+sky.one-more-chapter.name.2: Kursi yang enak
+sky.one-more-chapter.card: Lentera membaca di markasmu.|Tinggal satu bab. Tenang, ya.
+sky.one-more-chapter.start.1.lamp: Saya membaca di markas Anda. Di sana tenang, dan kursinya enak. Tinggal satu bab. Mohon markasnya tetap berdiri sampai saya selesai.
+sky.one-more-chapter.win.1.lamp: Selesai. Bab terakhirnya tentang pengepungan. Suaranya sampai hampir terdengar. Itu baru namanya tulisan bagus.
+
+sky.half-a-book.name.1: Setengah buku
+sky.half-a-book.name.2: Cahaya redup
+sky.half-a-book.card: Cahaya Lentera sudah redup.|Dia membaca selang-seling.
+sky.half-a-book.start.1.lamp: Cahaya saya sudah redup: yang terbaca hanya halaman kiri. Mungkin yang kanan lebih bagus. Saya butuh cukup banyak energi tiap giliran.
+sky.half-a-book.win.1.lamp: Kini dua-duanya terbaca. Halaman kanan ceritanya lain. Jadi selama ini saya baru membaca setengah. Senangnya: sisanya masih baru semua.
+
+sky.rain-is-coming.name.1: Akan turun hujan
+sky.rain-is-coming.name.2: Bukit pasir kering
+sky.rain-is-coming.card: Sirene memperingatkan hujan.|Kali ini jangan pergi dulu.
+sky.rain-is-coming.start.1.siren: Perhatian. Hujan akan turun di bukit pasir ini, sudah setahun saya umumkan. Jaga satu markas sampai hujan tiba: peringatan perlu saksi.
+sky.rain-is-coming.win.1.siren: Perhatian. Hujannya turun. Tiga tetes. Anda ada di sini, Anda melihatnya. Perhatian. Perhatian. Saya benar.
+
+sky.they-stayed.name.1: Tak ada yang pergi
+sky.they-stayed.name.2: Peringatan jelas
+sky.they-stayed.card: Sirene sudah memperingatkan.|Tak ada yang pergi. Satu pun.
+sky.they-stayed.start.1.siren: Perhatian. Tentara di sini saya peringatkan, tidak satu pun pergi. Peringatan tanpa hasil cuma bising: antar mereka keluar, tiap markas.
+sky.they-stayed.win.1.siren: Perhatian. Semua sudah pergi. Berarti peringatannya jelas. Sekarang boleh kembali. Saya hanya perlu tahu.
+
+sky.this-way.name.1: Silakan ke sini
+sky.this-way.name.2: Terompet kabut
+sky.this-way.card: Kabut. Sirene memanggil, dan|semua berjalan ke suaranya.
+sky.this-way.start.1.siren: Perhatian. Dalam kabut ini hanya suara yang bisa diikuti: semua datang ke arah saya. Rebut sebagian besarnya, unit Anda saya panggil.
+sky.this-way.win.1.siren: Perhatian. Semua unit Anda sudah sampai. Sepanjang jalan mereka mengikuti suara saya. Perhatian. Perhatian. Mohon segera tersesat lagi.
+
+sky.somewhere-below.name.1: Di bawah sana
+sky.somewhere-below.name.2: Tolong lampunya
+sky.somewhere-below.card: Pilot berputar-putar di kabut.|Dia mendarat di tempat terang.
+sky.somewhere-below.start.1.pilot: Ini pilot Anda. Kita di atas Krateron, di kabut dan tepat waktu. Saya mendarat di lahan terang, yaitu lahan Anda: rebut sebagian besar.
+sky.somewhere-below.win.1.pilot: Ini pilot Anda. Kita sudah mendarat di bagian yang terang, sesuai rencana. Katanya ini bukan Krateron. Ada esnya. Bolehlah.
+
+sky.ballast.name.1: Tiba terlalu awal
+sky.ballast.name.2: Angin kencang
+sky.ballast.card: Pesawat Pilot terlalu ringan.|Selalu tiba terlalu awal.
+sky.ballast.start.1.pilot: Ini pilot Anda. Angin di sini selalu membuat kita tiba terlalu awal: kita terlalu ringan. Saya perlu pemberat: banyak bijih per giliran.
+sky.ballast.win.1.pilot: Ini pilot Anda. Sekarang kita terlalu berat untuk lepas landas. Jadi kita persis tepat waktu: kita sudah di sini.
+
+sky.last-call.name.1: Panggilan terakhir
+sky.last-call.name.2: Silakan naik
+sky.last-call.card: Pilot punya penumpang.|Belum satu pun yang naik.
+sky.last-call.start.1.pilot: Ini pilot Anda. Semua penghuni di sini memegang tiket, tapi belum satu pun naik. Mohon jemput penumpang saya, sampai markas terakhir.
+sky.last-call.win.1.pilot: Ini pilot Anda. Semua kursi terisi. Mereka bertanya kita mau ke mana. Sudah saya jawab: ke sana. Kita berangkat tepat waktu.
+
+sky.after-you.name.1: Silakan duluan
+sky.after-you.name.2: Jalan setapak
+sky.after-you.card: Ksatria berpapasan di jalan.|Tak ada yang mau mengalah.
+sky.after-you.start.1.knight: Berhenti. Di jalan setapak ada seseorang. Saya bersumpah tidak minggir, dia juga. Rebut sebagian besar lahan: tuan rumah boleh minggir.
+sky.after-you.win.1.knight: Sebagian besar lahannya milik kita. Jadi sayalah tuan rumahnya, dan saya minggir. Dia juga. Kini kami berdua berdiri di tepi jalan.
+
+sky.the-rematch.name.1: Tanding ulang
+sky.the-rematch.name.2: Utang kehormatan
+sky.the-rematch.card: Ksatria utang tanding ulang.|Hampir yakin kepada siapa.
+sky.the-rematch.start.1.knight: Berhenti. Saya berjanji tanding ulang pada satu prajurit, hampir yakin yang mana. Demi sopan santun: semuanya, sampai markas terakhir.
+sky.the-rematch.win.1.knight: Masing-masing sudah tanding ulang. Tidak ada yang ingat pernah meminta. Berarti saya datang pada waktunya: sebelum terpikir oleh mereka.
+
+sky.on-one-knee.name.1: Berlutut
+sky.on-one-knee.name.2: Tempat berlutut
+sky.on-one-knee.card: Ksatria ingin berlutut padamu.|Dia perlu tempat.
+sky.on-one-knee.start.1.knight: Berhenti. Saya ingin berlutut kepada Anda. Ksatria hanya berlutut di lahan junjungannya: rebut sebagian besar, tempatnya akan saya cari.
+sky.on-one-knee.win.1.knight: Saya sudah berlutut, di atas es, dan meluncur agak jauh. Saat itu Anda sudah di belakang saya, hampir pasti. Niatnya baik sampai akhir.
+
+sky.the-long-table.name.1: Meja panjang
+sky.the-long-table.name.2: Taplak putih
+sky.the-long-table.card: Ceret menata meja. Panjangnya|hampir satu planet.
+sky.the-long-table.start.1.kettle: Mejaku di rumah muat sebelas, yang duduk selalu lebih. Planet ini putih dan rata seperti taplak: kutata di sini. Perlu sebagian besar.
+sky.the-long-table.win.1.kettle: Semua dapat tempat duduk. Sekarang garamnya tak terjangkau siapa pun. Duduklah, kuambilkan. Agak jauh. Makan dulu sambil menunggu.
+
+sky.the-big-pot.name.1: Panci besar
+sky.the-big-pot.name.2: Tak ada yang masak
+sky.the-big-pot.card: Makanan tumbuh di sini, tapi|tak dimasak. Ceret yang masak.
+sky.the-big-pot.start.1.kettle: Mesin di sini menanam dan menyiram, tapi hasilnya tak dimasak. Komporku butuh banyak panas tiap giliran: bangun panel. Lalu kita makan.
+sky.the-big-pot.win.1.kettle: Sudah mendidih. Mesinnya tidak makan. Mereka mengelilingi panci dan menyiraminya. Kuanggap artinya: tambah sedikit lagi.
+
+sky.she-sits.name.1: Duduklah, Ceret
+sky.she-sits.name.2: Kursinya sendiri
+sky.she-sits.card: Ceret duduk untuk makan.|Yang lain harus mengaduk.
+sky.she-sits.start.1.kettle: Aku tak pernah duduk di mejaku sendiri. Hari ini aku duduk, yang lain mengaduk. Jaga markasnya sampai mangkukku kosong: makanku lambat.
+sky.she-sits.win.1.kettle: Semangkuk penuh, sambil duduk. Encer dan agak dingin. Sup terenak seumur hidupku. Sekarang semuanya berdiri: aku yang masak.
+
+sky.one-bed-short.name.1: Kurang ranjang
+sky.one-bed-short.name.2: Lempeng yang rata
+sky.one-bed-short.card: Di rumah kurang satu ranjang.|Waterpas mencari yang rata.
+sky.one-bed-short.start.1.level: Selamat siang. Kami kurang satu ranjang. Ranjang harus rata. Di sini rata: saya perlu sebagian besar, untuk mencari yang paling rata.
+sky.one-bed-short.win.1.level: Lempeng paling rata sudah ditemukan. Saya berbaring di ranjangnya untuk memeriksa. Rata. Saya tertidur. Itu tidak direncanakan.
+
+sky.the-bubble.name.1: Sisi yang berat
+sky.the-bubble.name.2: Rumah miring
+sky.the-bubble.card: Rumahnya miring. Gelembung|Waterpas ikut miring.
+sky.the-bubble.start.1.level: Selamat siang. Di rumah semua duduk di satu sisi: rumahnya miring, gelembung saya juga. Sisi lain perlu beban: banyak bijih per giliran.
+sky.the-bubble.win.1.level: Gelembungnya tepat di tengah. Sebentar. Semua pindah ke sini untuk melihatnya. Sekarang miringnya ke arah lain.
+
+sky.no-remainder.name.1: Tanpa sisa
+sky.no-remainder.name.2: Planet yang genap
+sky.no-remainder.card: Waterpas ingin planet genap.|Satu pemilik, tanpa sisa.
+sky.no-remainder.start.1.level: Selamat siang. Planet yang dibagi tidak pernah genap. Satu pemilik: genap. Bisakah Anda merebut semuanya, sampai markas terakhir?
+sky.no-remainder.win.1.level: Satu pemilik, tanpa sisa. Genap. Sebentar. Mereka bertanya apakah boleh kembali. Nanti ganjil lagi. Saya jawab boleh.
+
+sky.until-morning.name.1: Sampai pagi
+sky.until-morning.name.2: Langkah halus
+sky.until-morning.card: Jarum merekam semalam penuh.|Jika markas jatuh, ia loncat.
+sky.until-morning.start.1.needle: Merekam: satu malam di lempeng hitam, rekaman satu. Mohon jangan bersuara. Kalau markas jatuh, jarum loncat, dan saya ulang dari awal.
+sky.until-morning.win.1.needle: Indah sekali. Semalam penuh, dan ada yang mengendap-endap di sekitar markas sampai pagi. Langkahnya halus sekali. Itu tidak saya hapus.
+
+sky.the-chord.name.1: Satu nada panjang
+sky.the-chord.name.2: Es yang berdengung
+sky.the-chord.card: Satu panel berdengung. Banyak|panel jadi akor untuk Jarum.
+sky.the-chord.start.1.needle: Pelan-pelan, ya. Dengung satu panel tipis, banyak panel di es jadi akor. Saya ingin merekamnya: perlu banyak energi tiap giliran.
+sky.the-chord.win.1.needle: Nah. Seluruh planet mendengungkan satu nada. Sedikit sumbang. Tidak ingin saya ubah.
+
+sky.silence-on-sand.name.1: Hening di pasir
+sky.silence-on-sand.name.2: Bukit pasir sunyi
+sky.silence-on-sand.card: Diammu di es sudah direkam.|Jarum mau yang di pasir.
+sky.silence-on-sand.start.1.needle: Diam Anda di atas es itu rekaman terbaik saya. Kini saya ingin yang di pasir. Rebut sebagian besar planet, agar yang lain tidak menyela.
+sky.silence-on-sand.win.1.needle: Rekaman satu. Indah sekali. Di pasir, diam Anda sedikit lebih hangat. Sudah saya duga. Yang lain tidak akan mendengar bedanya.
+
+sky.the-railing.name.1: Pegangan
+sky.the-railing.name.2: Awas licin
+sky.the-railing.card: Serba es, semua terpeleset.|Ububan punya pegangan.
+sky.the-railing.start.1.bellows: Di sini serba es, semua terpeleset. Aku bikin pagar pegangan untuk rumah, kepanjangan: hampir sekeliling planet. Rebut segitu, kupasang.
+sky.the-railing.win.1.bellows: Sudah terpasang. Sekarang tak ada yang bisa terpeleset jatuh dari planet. Jangan tertawa. Memangnya pernah ada yang memeriksa?
+
+sky.six-hooks.name.1: Enam gantungan
+sky.six-hooks.name.2: Lempeng panas
+sky.six-hooks.card: Enam gantungan, banyak mantel.|Ububan menempa lagi.
+sky.six-hooks.start.1.bellows: Di rumah mantelnya di lantai: gantungannya cuma enam. Lempeng di sini cukup panas untuk menempa. Tinggal bijihnya, banyak tiap giliran.
+sky.six-hooks.win.1.bellows: Semua dapat gantungan. Tiap gantungan kuat menahan landasan besi. Sudah kucoba. Temboknya roboh. Gantungannya utuh. Aman.
+
+sky.weighs-nothing.name.1: Seringan daun
+sky.weighs-nothing.name.2: Dibawa angin
+sky.weighs-nothing.card: Buatan Ububan berat.|Kini dia mau yang ringan.
+sky.weighs-nothing.start.1.bellows: Selama ini buatanku berat semua. Sekarang aku mau yang tak ada beratnya. Tungkunya harus panas sekali: banyak energi tiap giliran.
+sky.weighs-nothing.win.1.bellows: Beratnya nol. Angin di sini langsung mengambilnya dari tanganku. Hilang. Berarti berhasil. Dan tak ada yang berdiri di bawahnya. Aman.
+
+sky.still-water.name.1: Air yang tenang
+sky.still-water.name.2: Jangan dilihat
+sky.still-water.card: Burung Sangkar suka airnya.|Tak boleh ada yang melihat.
+sky.still-water.start.1.cage: Sst. Burungnya suka bercermin di air tenang ini, tidak boleh ada yang melihat. Mohon sebagian besar planet, dan unit Anda berpaling.
+sky.still-water.win.1.cage: Ia bercermin satu jam penuh. Saya dengar ia berputar dua kali. Lalu ia bernyanyi. Rasanya ia suka yang dilihatnya.
+
+sky.it-sleeps.name.1: Jangan mendongak
+sky.it-sleeps.name.2: Atap yang hangat
+sky.it-sleeps.card: Burungnya tidur di markasmu.|Sangkar: jangan mendongak.
+sky.it-sleeps.start.1.cage: Sst. Ia tidur di atap markas Anda, di lempeng yang hangat. Jaga markasnya tetap berdiri sampai ia bangun, dan jangan mendongak.
+sky.it-sleeps.win.1.cage: Tidurnya pulas, lalu ia terbang. Tidak ada yang melihatnya: semua memandangi Anda. Anda tahan sekali dipandangi. Ia tidak pernah bisa.
+
+sky.small-bell.name.1: Lonceng kecil
+sky.small-bell.name.2: Dari bunyinya
+sky.small-bell.card: Burungnya tak boleh dilihat.|Sangkar mau lonceng di pintu.
+sky.small-bell.start.1.cage: Sst. Saya tidak boleh melihat saat ia masuk. Jadi biar terdengar: lonceng kecil di pintu. Perlu dicoba terus: banyak bijih per giliran.
+sky.small-bell.win.1.cage: Semalam loncengnya berbunyi. Sekali. Saya tidak melihat. Belum pernah saya sesenang itu mendengar bunyi.
+
+sky.never-calls.name.1: Kabel panjang
+sky.never-calls.name.2: Tiang dan angin
+sky.never-calls.card: Separuh kaummu tak menelepon.|Colokan memasang kabelnya.
+sky.never-calls.start.1.plug: Separuh kaum Anda tinggal di sini dan tidak pernah menelepon. Katanya belum ada kabel. Saya pasang di sebagian besar planet: rebutlah.
+sky.never-calls.win.1.plug: Sudah tersambung. Kabelnya terpasang. Kata mereka, minggu depan mereka menelepon. Saya jawab: Anda sedang menelepon. Berdering.
+
+sky.new-socket.name.1: Belum ada nomor
+sky.new-socket.name.2: Colokan baru
+sky.new-socket.card: Penghuninya sembunyi. Colokan|mau mereka tersambung.
+sky.new-socket.start.1.plug: Penghuni di sini tidak tersambung, katanya suka begitu. Mereka keliru. Colokan baru perlu arus: panel, dan banyak energi per giliran.
+sky.new-socket.win.1.plug: Mereka tersambung. Kata mereka: siapa yang memberi Anda nomor ini? Saya jawab: sama-sama. Sebentar. Mereka masih ingin bicara.
+
+sky.a-call-for-plug.name.1: Untuk Colokan
+sky.a-call-for-plug.name.2: Harap tunggu
+sky.a-call-for-plug.card: Colokan akan ditelepon balik.|Petugas mengangkat duluan.
+sky.a-call-for-plug.start.1.plug: Katanya ada yang akan menelepon balik: mencari saya. Di lahan petugas, petugas yang mengangkat. Rebut sebagian besar, agar saya dapat.
+sky.a-call-for-plug.win.1.plug: Berdering, dan itu untuk saya. Katanya salah sambung. Saya tahan di telepon satu jam. Nanti mereka menelepon lagi: saya punya nomornya.

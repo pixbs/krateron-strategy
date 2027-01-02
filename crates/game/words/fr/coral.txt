@@ -17,7 +17,7 @@ planet.121.win.2.hood: Moi, personne ne m’a regardé.
 planet.121.win.3.plug: On me demande combien vous coûtez. Ne quittez pas. Je vous passe quelqu’un qui le sait.
 planet.121.win.4.ring: Non. La maison. Passez-nous la maison.
 planet.121.again.1.plug: On me dit que la statue est de retour. Le socle est resté libre. J’ai dit que vous étiez aux anges.
-planet.121.hardstart.1.plug: On me dit que l’exposition est prolongée. Deux fois plus d’invités. Et cette fois, les critiques arrivent en premier.
+planet.121.hardstart.1.plug: On me dit que l’exposition est prolongée. Encore plus d’invités. Et cette fois, les critiques arrivent tout de suite.
 planet.121.visit.1.plug: Votre socle est resté libre.|Personne ne pose mieux.
 
 planet.122: La visite

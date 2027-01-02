@@ -418,21 +418,6 @@ nnn.n..n..n
 .nn.nnnnnnn
 ...........
 
-倍 11 13
-...........
-..n....n...
-..n.nnnnnn.
-.n.........
-.n..n....n.
-nn...n..n..
-.n.nnnnnnnn
-.n.........
-.n..nnnnnnn
-.n..nn...nn
-.n..nn...nn
-.n..nnnnnnn
-...........
-
 們 11 13
 ...........
 ..n.nnn.nnn
@@ -761,21 +746,6 @@ nn.n.nn.n.n
 nnnnnnn...n
 n.....n...n
 n....nn.nnn
-...........
-
-加 11 13
-...........
-..nn.......
-..nn...nnnn
-nnnnnn.nn.n
-..nn.n.nn.n
-..nn.n.nn.n
-..nn.n.nn.n
-..nn.n.nn.n
-..nn.n.nn.n
-.n...n.nn.n
-.n...n.nn.n
-n..nn..nnnn
 ...........
 
 動 11 13
@@ -2231,21 +2201,6 @@ nn.nn..n.nn
 .n.nnn.n.nn
 .n.nn..n..n
 nn.nnnnnnnn
-...........
-
-換 11 13
-...........
-.n...nnnnn.
-.n..n...n..
-nnnnnnnnnnn
-.n..n.n.n.n
-.n..n.n.n.n
-.n..nn..nnn
-.nn.n..n..n
-nn.nnnnnnnn
-.n....n.n..
-.n...n...n.
-nn.nn.....n
 ...........
 
 搬 11 13
@@ -4556,6 +4511,21 @@ nnnn...nnnn
 ..nn.n.nnn.
 ..nn..nn...
 nnnnn...nnn
+...........
+
+馬 11 13
+...........
+..nnnnnnnn.
+..n...n....
+..nnnnnnnn.
+..n...n....
+..nnnnnnnn.
+..n...n....
+..nnnnnnnnn
+.........nn
+.n.n.n.n.nn
+.n.n.n.n.nn
+n.......nn.
 ...........
 
 麻 11 13

@@ -183,7 +183,7 @@ pub enum Star {
     Hole,
 }
 
-const STARS: [(&str, Star); 3] = [("sun", Star::Sun), ("two", Star::Two), ("hole", Star::Hole)];
+pub(crate) const STARS: [(&str, Star); 3] = [("sun", Star::Sun), ("two", Star::Two), ("hole", Star::Hole)];
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rival {
@@ -314,7 +314,7 @@ pub fn take_map(other: Map) {
     OTHER.set(Some(Box::leak(Box::new(other))));
 }
 
-fn map() -> &'static Map {
+pub(crate) fn map() -> &'static Map {
     static MAP: OnceLock<Map> = OnceLock::new();
     let own = || MAP.get_or_init(|| read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}")));
     OTHER.get().unwrap_or_else(own)

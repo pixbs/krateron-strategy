@@ -64,7 +64,7 @@ Measured by the bots: `cargo x play coral`.
 | win | Plug, calm | They ask what it costs. One moment. I connect you with somebody who knows. |
 | win | Ring, worried | No. Home. Connect us with home. |
 | again | Plug, glad | They say the statue is back. They have kept the plinth free. I said you are delighted. |
-| hardstart | Plug, calm | They say the exhibition is extended. Twice the guests. This time the critics come first. |
+| hardstart | Plug, calm | They say the exhibition is extended. More guests. This time the critics come at once. |
 | visit | Plug | They kept your plinth free. / Nothing else stands so still. |
 
 ### 122. The viewing

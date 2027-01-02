@@ -1,6 +1,6 @@
 # Quartz in Spanish. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: `Grabando. ... toma uno.`, `Llamé a mi tropa. ...`,
-# `Más de los míos. A mí nadie me avisa.`, `Solo cambia una cosa`, `Y ahora, la noch...` (la noche)
+# `Más de los míos. A mí nadie me avisa.`, `Hay algo distinto`, `Y ahora, la noch...` (la noche)
 # Aguja is `ella`, says `ustedes` to the party and `usted` to the player. No bare `su` for the troop: `de la tropa`.
 galaxy.quartz: Cuarzo
 galaxy.quartz.loss.1.needle: Precioso. Lo tengo todo. ¿Otra vez, desde la mañana?
@@ -31,7 +31,7 @@ planet.103.card: El mismo día. Pero el lago|se congeló durante la noche.
 planet.103.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
 planet.103.start.2.ring: Eso dijiste ayer. Palabra por palabra.
 planet.103.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
-planet.103.start.4.ring: Es el mismo día. Solo cambia una cosa: anoche se congeló el centro del lago. Ese camino es corto. Para la tropa también.
+planet.103.start.4.ring: Es el mismo día. Hay algo distinto: anoche se congeló el centro del lago. Ese camino es corto. Para la tropa también.
 planet.103.midway.1.ring: Mediodía. Ahora llegan dos unidades de la tropa a la orilla este, a menos que ya haya alguien ahí.
 planet.103.midway.2.hood: Más de los míos. A mí nadie me avisa.
 planet.103.midway.3.ring: Te avisé yo. Hace un momento.
@@ -49,7 +49,7 @@ planet.104.card: El mismo día. La tropa se lo|sabe de memoria y va rápido.
 planet.104.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
 planet.104.start.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
 planet.104.start.3.hood: ¿Eso no lo había dicho ya Aguja?
-planet.104.start.4.ring: Solo cambia una cosa. La tropa se sabe este día de memoria: una unidad se mueve y, por 3 de energía, se mueve otra vez.
+planet.104.start.4.ring: Hay algo distinto. La tropa se sabe este día de memoria: una unidad se mueve y, por 3 de energía, se mueve otra vez.
 planet.104.start.5.ring: La energía viene del territorio de la tropa, y sobre todo de los tres paneles. Tómalos primero.
 planet.104.midway.1.ring: Mediodía.
 planet.104.midway.2.hood: Ahora llegan más de los míos a la orilla este.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Ese día fue muy rápido. Casi|me pierdo el mediodía
 planet.105: Hoy, una vez más
 planet.105.card: El mismo día. Pero despiertas|en casa de la tropa.
 planet.105.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa maña... ¿Por qué estamos en casa de mi tropa?
-planet.105.start.2.ring: Solo cambia una cosa. Hoy despertamos nosotros en la orilla de la tropa, y la tropa en la nuestra.
+planet.105.start.2.ring: Hay algo distinto. Hoy despertamos nosotros en la orilla de la tropa, y la tropa en la nuestra.
 planet.105.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
 planet.105.start.4.hood: Tres paneles. Vista al lago. Mi tropa vive bien. Debería venir más a menudo.
 planet.105.midway.1.needle: Mediodía. Cambio de guardia en la orilla este.
@@ -87,7 +87,7 @@ planet.106.card: El mismo día, pero es tarde.|En el turno 6 salta la aguja.
 planet.106.start.1.hood: Llamé a mi tropa. Dice que...
 planet.106.start.2.ring: Mañana. Ya lo sé. Esta es la toma cinco. Llevo la cuenta.
 planet.106.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
-planet.106.start.4.ring: Solo cambia una cosa: es tarde. En el turno 6 la aguja salta hacia atrás, y para la tropa vuelve a ser de mañana.
+planet.106.start.4.ring: Hay algo distinto: es tarde. En el turno 6 la aguja salta hacia atrás, y para la tropa vuelve a ser de mañana.
 planet.106.start.5.ring: Entonces las unidades de la tropa vuelven a donde despertaron, a menos que ya haya alguien ahí. Que ese alguien seas tú.
 planet.106.midway.1.hood: Mediodía. Más de los míos en la orilla este.
 planet.106.midway.2.ring: Te acuerdas.

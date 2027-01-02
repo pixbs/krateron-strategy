@@ -3,9 +3,9 @@ galaxy.pumice: 浮石
 galaxy.pumice.loss.1.pilot: 各位旅客，这里是机长广播。航班稍有延误，感谢您的耐心等待。
 
 planet.71: 平稳飞行中
-planet.71.card: 飞机在田里，河挡着路。|他说：平稳飞行中。
+planet.71.card: 机长带着包裹，河挡着路。|他说：平稳飞行中。
 planet.71.start.1.pilot: 各位旅客，这里是机长广播。本次航班已降落在预定地点，请保持镇定。
-planet.71.start.2.ring: 您的飞机正好挡在我们路上。这片田的主人也想让它走。
+planet.71.start.2.ring: 您正好降落在我们要走的路上。这片田的主人也想请您离开。
 planet.71.start.3.pilot: 临时降落而已。我有一件包裹，今天送到。目前平稳飞行中。
 planet.71.start.4.hood: 那你倒是飞啊。
 planet.71.start.5.pilot: 我需要跑道：这颗星球的60%，守住3回合。一回生，二回熟，三回起飞。

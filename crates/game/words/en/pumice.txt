@@ -7,11 +7,12 @@ galaxy.pumice.loss.1.pilot: This is your pilot. A small delay. Thank you for you
 
 # What a pilot says: he flies where he wanted to go. It is not true.
 planet.71: On course
-planet.71.card: A plane in a field, a river|in the way. He is on course.
+# His plane is not to be seen on the planet: name only him, his parcel and the river.
+planet.71.card: A pilot and a parcel, a river|in the way. He is on course.
 # An announcement on board, to all.
 planet.71.start.1.pilot: This is your pilot speaking. We have landed exactly where I planned. Please stay calm.
-# To the Pilot. "On our way": it lies in the middle of the way the player takes.
-planet.71.start.2.ring: Your plane came down right on our way. And the people of this field want it gone.
+# To the Pilot. "On our way": where the player has to go. Do not name the plane: it is not to be seen.
+planet.71.start.2.ring: You came down right on our way. And the people of this field want you gone.
 planet.71.start.3.pilot: A short landing. I carry one parcel, and it arrives today. I am on course.
 # Hood to the Pilot: what a pilot says and does when he leaves the ground.
 planet.71.start.4.hood: Then take off.

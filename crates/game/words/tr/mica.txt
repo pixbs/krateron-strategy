@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Işık bulundu. Renk: kırmızı. Işıkları kapat:
 planet.62: Pencere
 planet.62.card: Eve dönen olur diye tek bir|ışık açık. Uzun sürmez.
 planet.62.start.1.machine: Bir ışık açık. Sebep: Eve dönen olabilir.
-planet.62.start.2.machine: Emir bulundu: Işıkları kapat. Emir uygulanıyor. Bu ışığa kalan süre: 5 tur.
+planet.62.start.2.machine: Emir bulundu: Işıkları kapat. Emir uygulanıyor. Bu ışığa kalan süre: 4 tur.
 planet.62.start.3.hood: O zaman emri iptal et.
 planet.62.start.4.machine: Emri iptal etmek için: şalter. Şalter kayıp değil. Şalterin yeri: bilinmiyor.
 planet.62.start.5.machine: Yeni ışık bulundu. Renk: kırmızı. Emir: Işıkları kapat. Ekip gönderildi.
-planet.62.start.6.ring: Bu ışık sönmesin diye geldik ama iki yüksek kuleyi o besliyor: 5 tur kimse tepeye yaklaşamaz. Ekibin gözünde biz de bir ışığız.
+planet.62.start.6.ring: Bu ışık sönmesin diye geldik ama iki yüksek kuleyi o besliyor: 4 tur kimse tepeye yaklaşamaz. Ekibin gözünde biz de bir ışığız.
 planet.62.midway.1.machine: Işıkları kapat: Emir yerine getirildi. Güzel.
 planet.62.midway.2.machine: Kulelerden rapor: Işık yok. Sebep: Işıklar kapalı. Verilen emir: Işıkları kapat. Güzel.
 planet.62.midway.3.ring: Panelleri gitti, bizi durduracak kule kalmadı. Şimdi tepeyi al.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Bize bir şey verdi. Galiba bizi sevdi.
 planet.62.win.5.machine: Bilinmeyen cisim bulundu. Şekil: pelerin. Şalter değil.
 planet.62.again.1.machine: Işık açıktı. Işık kapalı. Ziyaretçiler aynı.
 planet.62.hardstart.1.machine: Işık tamir edildi. Işık açık.
-planet.62.hardstart.2.machine: Emir uygulanıyor: Işıkları kapat. Kalan süre: 8 tur.
-planet.62.hardstart.3.ring: Işığı tamir etmiş, emri olduğu gibi bırakmış. Bu sefer tepe 8 tur kapalı.
+planet.62.hardstart.2.machine: Emir uygulanıyor: Işıkları kapat. Kalan süre: 7 tur.
+planet.62.hardstart.3.ring: Işığı tamir etmiş, emri olduğu gibi bırakmış. Bu sefer tepe 7 tur kapalı.
 planet.62.visit.1.machine: Işık: kapalı. Ziyaretçi: geldi.|Not: Kapı açık kalsın.
 
 planet.63: Arama

@@ -1,0 +1,86 @@
+# Cage is `il` and says `vous`: no word of his tells more. Out is `de sortie`, back is `rentré`. Mist is `brume`, the fog of the game `brouillard`.
+galaxy.agate: Agate
+galaxy.agate.begin.1.cage: Psst. Tout bas, je vous prie. Je garde l’oiseau le plus rare qui soit. Personne ne l’a jamais vu deux fois.
+galaxy.agate.begin.2.ring: Votre cage est ouverte. Et elle est vide.
+galaxy.agate.begin.3.cage: Il est de sortie, pour le moment. M’aideriez-vous à le chercher ? Sans bruit. Personne ne doit le savoir.
+galaxy.agate.begin.4.hood: Il chuchote. Il me plaît.
+galaxy.agate.loss.1.cage: Pas si fort. Perdez sans bruit, je vous prie. Puis revenez. Il est toujours de sortie.
+
+planet.116: La cage ouverte
+planet.116.card: L’oiseau rare est de sortie.|Cherche-le. Sans bruit.
+planet.116.start.1.cage: On ne peut chercher que sur son propre terrain. Alors prenez-en. Les curieux d’ici croient que l’oiseau dort. Ne les détrompez pas.
+planet.116.start.2.cage: Et pas par la passerelle. Elle grince. Ceux de derrière se réveilleraient aussitôt.
+planet.116.start.3.ring: La passerelle, c’est le chemin court, et elle réveille un deuxième rival. Le long chemin autour du lac ne réveille personne.
+planet.116.midway.1.cage: Une plume. Il ne perd jamais de plumes. Il était donc pressé. Ou ce n’est pas la sienne.
+planet.116.midway2.1.cage: La passerelle ! J’avais dit qu’elle grince. Les voilà debout, et ils vont demander des nouvelles de l’oiseau.
+planet.116.midway2.2.hood: J’ai marché sur la pointe des pieds.
+planet.116.win.1.cage: Il n’est pas sur cette planète. Mais vous cherchez bien. Et sans bruit. Dans l’ensemble.
+planet.116.win.2.cage: Prenez ceci. Comment se poser en terrain inconnu et repartir aussitôt. Je l’avais écrit pour l’oiseau. Il ne l’a jamais lu.
+planet.116.win.3.ring: Le Largage. Une unité créée hors de ton territoire peut bouger tout de suite. Tu l’auras dès la prochaine planète.
+planet.116.win.4.cage: Il est peut-être sur la prochaine planète. Ou sur celle d’après. Il aime voyager, à ce qu’on m’a dit.
+planet.116.again.1.cage: Psst. Vous revoilà. Sans bruit. Il est toujours de sortie, et eux croient toujours qu’il dort.
+planet.116.hardstart.1.cage: Quelqu’un a parlé. Derrière la passerelle, on ne dort plus que d’un œil.
+planet.116.visit.1.cage: Toujours de sortie. Chut.|Revenez à pas de loup.
+
+planet.117: Les traces
+planet.117.card: Petites traces dans le sable.|Atteins le milieu en premier.
+planet.117.start.1.cage: Des traces dans le sable. Toutes petites. Je les ai regardées une par une, de très près.
+planet.117.start.2.cage: Les gens d’ici lisent les traces. Ils disent que vous êtes sur l’une d’elles, et vous prient d’en descendre.
+planet.117.start.3.ring: Ici, tu as le Largage : une unité créée hors de ton territoire peut bouger tout de suite. Achète, cours, et prends vite le milieu.
+planet.117.midway.1.ring: Trois longs devant, un court derrière. Tout ce terrain est une trace. Une seule.
+planet.117.midway.2.cage: Ce ne peut pas être le mien. Le mien est sorti par cette petite porte. Mais je m’y connais en cages, pas en pattes.
+planet.117.win.1.cage: Une trace, et pas de deuxième. Il s’est donc envolé d’ici. Il sait voler. Cela, au moins, je le savais.
+planet.117.win.2.hood: Il est grand comment, ton oiseau ?
+planet.117.win.3.cage: Personne ne l’a jamais vu deux fois. Et la première fois, on est trop surpris pour regarder.
+planet.117.again.1.cage: Le vent a emporté les petites traces. La grande est toujours là. Je regarde ailleurs.
+planet.117.hardstart.1.cage: Les lecteurs de traces sont fâchés. Vous avez piétiné la plus belle. Cette fois, ils sont au milieu avant vous.
+planet.117.visit.1.cage: Chaque matin, d’autres traces.|Ce ne sont que les vôtres.
+
+planet.118: La brume
+planet.118.card: La brume, cachette idéale.|D’autres cherchent aussi.
+planet.118.start.1.cage: De la brume. Si j’étais un oiseau rare, je serais ici. On n’y voit goutte.
+planet.118.start.2.hood: J’ai entendu un bruit. Là-bas. Non. Là.
+planet.118.start.3.ring: Du brouillard. À la fin de ton tour, tu vois à deux cases de ton territoire. Une longue ligne mince en voit plus qu’un rond.
+planet.118.midway.1.cage: Une deuxième équipe cherche par ici. Elle suit le bruit que nous faisons. Nous suivons le sien.
+planet.118.midway2.1.cage: Écoutez. Il chante. C’est lui. Seulement ici, où personne ne le voit. Ne regardez pas.
+planet.118.midway2.2.hood: Moi, je n’ai rien vu depuis l’atterrissage.
+planet.118.win.1.cage: Nous avons regardé partout, et il se tait. Il ne chantait que lorsqu’on n’y voyait goutte.
+planet.118.win.2.ring: Il était donc ici.
+planet.118.win.3.cage: Et il n’y est plus. Je ne comprends pas. C’est pourtant en regardant que l’on trouve.
+planet.118.again.1.cage: Aujourd’hui, il ne chante pas. Vous regardez encore. Moi aussi.
+planet.118.hardstart.1.cage: Trois équipes, à présent. Toutes l’ont entendu chanter. Aucune ne l’a vu.
+planet.118.visit.1.cage: Il a rechanté, cette nuit.|J’ai failli regarder. Failli.
+
+planet.119: Blanc sur blanc
+planet.119.card: Quatre équipes en rond.|Chacune suit la précédente.
+planet.119.start.1.cage: Une petite planète, toute blanche. Aucune cachette. Quatre équipes vont bientôt s’en apercevoir aussi.
+planet.119.start.2.hood: Il est de quelle couleur, l’oiseau ?
+planet.119.start.3.cage: Blanc. Paraît-il.
+planet.119.start.4.ring: Ici, aucun terrain n’est libre. Chaque équipe suit celle de devant, et l’une d’elles nous suit. Attaque, mais regarde derrière toi.
+planet.119.midway.1.cage: Là ! Non. C’est Capuche.
+planet.119.midway.2.hood: Je n’ai pas bougé. Dans cette lumière, je suis presque blanc.
+planet.119.win.1.cage: Il n’est pas ici. Ou il est ici, et blanc. Nous ne le saurons jamais.
+planet.119.win.2.ring: Trois équipes nous ont suivis. Ce n’est plus un secret.
+planet.119.win.3.cage: Si. Je n’ai rien dit à personne. Je leur ai seulement demandé, à tous, de chercher ailleurs.
+planet.119.again.1.cage: Tout est blanc, tout est calme. J’ai encore cherché en votre absence. Je l’ai peut-être regardé droit dans les yeux.
+planet.119.hardstart.1.cage: Elles campent ici, maintenant, toutes les trois. L’oiseau revient toujours au blanc, disent-elles. Elles ont lu cela quelque part.
+planet.119.visit.1.cage: Blanc, et calme à nouveau.|Il est peut-être juste là.
+
+planet.120: Le point de départ
+planet.120.card: Tout le monde vient regarder.|L’oiseau attend leur départ.
+planet.120.start.1.cage: Nous revoilà au point de départ. Tous les autres aussi. Ils ont monté des tribunes, pour mieux voir la cage.
+planet.120.start.2.cage: Il ne rentrera pas tant qu’ils seront là à regarder. Il ne supporte pas qu’on le regarde. Cela, je le sais maintenant.
+planet.120.start.3.ring: Trois rivaux, tout autour. Prends le terrain près de la cage. Une tribune est un bastion, et avec le Bélier, un rang 2 y entre.
+planet.120.midway.1.cage: Les premiers curieux sont rentrés chez eux. Écoutez. Des ailes. Il tourne. Que personne ne lève les yeux.
+planet.120.midway.2.hood: Ils ont oublié leurs jumelles. J’en ai onze, maintenant.
+planet.120.win.1.cage: Ils sont partis. Maintenant, tournez-vous, tous. Dos à la cage. Je vous prie.
+planet.120.win.2.ring: Nous avons le dos tourné.
+planet.120.win.3.cage: Il est rentré. Il est chez lui. Je l’entends sur son perchoir.
+planet.120.win.4.cage: Je l’ai regardé du matin au soir, tous les jours. C’est pour cela qu’il est parti. C’est de dos que je le garde le mieux.
+planet.120.win.5.hood: Juste un coup d’œil. Un petit.
+planet.120.win.6.ring: Il est de nouveau de sortie.
+planet.120.win.7.cage: Il revient quand personne ne regarde. Il l’a toujours fait. Capuche. Comment était-il ?
+planet.120.win.8.hood: J’étais trop surpris pour regarder.
+planet.120.again.1.cage: Il est rentré. Dos à la cage, je vous prie. Capuche aussi. Capuche surtout.
+planet.120.hardstart.1.cage: Il a chanté, une fois. Tout le système l’a entendu. Les revoilà, avec encore plus de tribunes.
+planet.120.visit.1.cage: Il est rentré. Je crois. Je ne|regarde pas. Vous non plus.
