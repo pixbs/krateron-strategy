@@ -265,7 +265,7 @@ enum Spoke {
 #[derive(Default)]
 pub(crate) struct Teach {
     idea: String,
-    /// For a scene: said at the start in place of what the level says.
+    /// For a scene: said at the start or midway in place of what the level says.
     pub tale: Vec<Page>,
     /// Somebody speaks here: on the planets of the map.
     speaks: bool,
@@ -383,7 +383,7 @@ impl Teach {
                 given = vec![("turns", left.into())];
             }
             let mut pages = story::pages(from, word, game.scenery().looks[PLAYER as usize].buildings, given);
-            if moment == Moment::Start && !self.tale.is_empty() {
+            if matches!(moment, Moment::Start | Moment::Midway(_)) && !self.tale.is_empty() {
                 pages.clone_from(&self.tale);
             }
             if key == Moment::Claim.word() && shared.save.heard.contains(DRAGGED) {

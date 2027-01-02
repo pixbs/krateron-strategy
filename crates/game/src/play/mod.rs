@@ -28,7 +28,7 @@ use kit::bar::Bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Purchase, Side, State, TileId, planets};
+use rules::{Command, Event, Purchase, Side, State, TileId};
 
 use crate::match_::{Match, PLAYER, begin, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
@@ -112,8 +112,8 @@ enum Begin {
     Scene(Box<Match>),
     /// The same, and the ring speaks in it.
     Told(Box<Match>),
-    /// The first planet for a scene, but these begin.
-    Tale(Vec<Page>),
+    /// One of those above for a scene, but these are said at its start or midway.
+    Tale(Box<Begin>, Vec<Page>),
 }
 
 impl Play {
@@ -179,8 +179,8 @@ impl Play {
                 shared.save.playing = Some(*game);
                 return self.again(shared);
             }
-            Some(Begin::Tale(pages)) => {
-                self.begin = Some(Begin::Level { level: planets()[0].id, hard: false });
+            Some(Begin::Tale(begin, pages)) => {
+                self.begin = Some(*begin);
                 self.ready(shared);
                 self.teach.tale = pages;
                 return;
