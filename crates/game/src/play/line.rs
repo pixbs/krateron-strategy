@@ -563,8 +563,12 @@ fn took(state: &State, stood: &Tile, unit: &Unit, there: bool) -> String {
 /// These words about a tile, after what the player lost there.
 fn since(game: &Match, at: TileId, words: Words) -> Words {
     let state = game.state();
-    let comes = fog::coming(state).into_iter().find(|(tile, ..)| *tile == at);
-    let words = comes.map_or(words, |(_, side, rank)| wave(state, side, rank));
+    let there = |units: Vec<(TileId, Side, Rank)>| units.into_iter().find(|(tile, ..)| *tile == at);
+    let words = match (there(fog::coming(state)), there(fog::sleepers(state))) {
+        (Some((_, side, rank)), _) => wave(state, side, rank),
+        (_, Some((_, side, rank))) => asleep(state, side, rank),
+        _ => words,
+    };
     let Some(lost) = lost::open(game) else { return words };
     let text = if let Some((_, stood, unit)) = lost.taken.iter().find(|(tile, ..)| *tile == at) {
         took(state, stood, unit, state.tiles[at].unit.is_some_and(|now| now.side == unit.side))
@@ -589,6 +593,11 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
 fn wave(state: &State, side: Side, rank: Rank) -> Words {
     let name = word!("name.their-rank", side = self::side(state, side), rank = rank as u8);
     Words::new(name, word!("wave.text"))
+}
+
+/// A unit sleeps here until something wakes it.
+fn asleep(state: &State, side: Side, rank: Rank) -> Words {
+    Words::new(wave(state, side, rank).name, word!("asleep.text"))
 }
 
 fn starves(units: usize, no_ore: bool) -> Words {
@@ -899,6 +908,7 @@ fn all() -> Vec<Words> {
         Goal::Hold(12),
     ];
     all.push(wave(&state, Side::Yellow, Rank::Two));
+    all.push(asleep(&state, Side::Yellow, Rank::Two));
     all.extend(goals.map(|goal| {
         let first = State { goal, ..state.clone() };
         self::goal(&Match::start(&Level { first, ..campaign().swap_remove(10) }))

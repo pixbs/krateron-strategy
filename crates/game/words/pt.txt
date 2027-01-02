@@ -334,6 +334,7 @@ goal.turns-left left=0: Você aguentou até o fim.
 goal.turns-left left=one: Falta {left}.
 goal.turns-left: Faltam {left}.
 wave.text: Chega aqui no próximo turno. Se já houver algo na casa, não vem.
+asleep.text: Está dormindo aqui. Se já houver algo na casa, não acorda.
 
 lost.name: Suas perdas
 lost.all: {list}.

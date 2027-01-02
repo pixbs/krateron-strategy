@@ -367,6 +367,7 @@ goal.turns-left left=0: Aguantaste hasta el final.
 goal.turns-left left=one: Queda {left}.
 goal.turns-left: Quedan {left}.
 wave.text: Llega aquí el próximo turno. Si ya hay algo en la casilla, no viene.
+asleep.text: Está durmiendo aquí. Si ya hay algo en la casilla, no despierta.
 
 # What is lost is always feminine: una unidad, una casilla, una base.
 lost.name: Tus pérdidas

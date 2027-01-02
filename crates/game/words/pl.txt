@@ -332,6 +332,7 @@ goal.hold-out: Utrzymaj bazę przez {turns} tur.
 goal.turns-left left=0: Baza przetrwała.
 goal.turns-left: Do końca jeszcze {left}.
 wave.text: Zjawi się tu w następnej turze, chyba że coś tu stoi.
+asleep.text: Śpi tutaj. Nie obudzi się, jeśli coś tu stoi.
 
 # The plate at the start of a turn: „1 oddział i 2 pola. Zadał je oddział niebieskich rangi 2.”
 # The sides always come in this order: blue, green, yellow.

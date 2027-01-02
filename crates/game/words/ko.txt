@@ -316,6 +316,7 @@ goal.hold-out: 기지를 {turns}턴 동안 지키면 이긴다.
 goal.turns-left left=0: 끝까지 지켰다.
 goal.turns-left: {left}턴 남았다.
 wave.text: 다음 턴에 여기로 온다. 이미 유닛이나 건물이 있으면 못 온다.
+asleep.text: 여기서 자고 있다. 다른 유닛이나 건물이 있으면 깨지 않는다.
 
 lost.name: 손실
 lost.all: {list}.

@@ -323,6 +323,7 @@ goal.turns-left left=0: Du hast durchgehalten.
 goal.turns-left left=one: Noch {left} Zug.
 goal.turns-left: Noch {left} Züge.
 wave.text: Kommt im nächsten Zug hierher, außer es steht dann schon etwas da.
+asleep.text: Schläft hier. Wacht nicht auf, wenn hier schon etwas steht.
 
 # "Deine Verluste: 1 Einheit und 2 Felder. Das war Rang 2 von Blau."
 lost.name: Deine Verluste
