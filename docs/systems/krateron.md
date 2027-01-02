@@ -12,10 +12,10 @@ Far out, the last system, and the end of the game. Planets 129 to 132 and 46, `k
 | The end | Nobody has to leave. The machine switches all lights on: everybody came home. Hood: "So it is not a no" |
 | Who speaks | All of them. 129: Officer, Lady, Commander, Machine. 130: Pilot, Siren, Lamp, Knight. 131: Kettle, Level, Needle. 132: Plug, Bellows, Cage, the other Ring (`other`, over its words stands Ring). 46: Lady, Officer, Machine, Commander. Ring and Hood on all five |
 | Who was never met | A figure whose system was left out speaks all the same. Each says in its line who it is and what it asked for |
-| The look | One planet in the look of each galaxy, the last one is home. 129, Home: each side one people in its own houses, on the moor of the Officer: it is his line. 130, Lost things: black plates in deep blue, `fog dark`. 131, Swapped houses: each side the units of one people in the houses of another, moss in copper, the garden of Kettle's inn. 132, Far out: the largest planet, ice in garnet red: it looks like home, and the red is wrong. 46: ice and basalt in the colours of home |
-| It gives | The end, and the last look, on 46 |
-| Order | 129 to 132 in any order, all four open 46 |
-| Red has for certain | Rank 2, Panels, Drill, Ram. No planet needs more |
+| The look | One planet in the look of each galaxy, the last one is home. 129, Home: each side one people in its own houses, on the moor of the Officer: it is his line. 130, Lost things: black plates in deep blue, in fog. 131, Swapped houses: each side the units of one people in the houses of another, moss in copper, the garden of Kettle's inn. 132, Far out: the largest planet, ice in garnet red: it looks like home, and the red is wrong. 46: ice and basalt in the colours of home |
+| It gives | The end, on 46: the last picture, and the last look, Everybody: the three of a squad are of three peoples, and each kind of building is that of another one |
+| Order | 129, then 130 to 132 in any order, all three open 46 |
+| Red has for certain | Rank 2, Panels, Drill, Ram. No planet needs more. On 129 Ram is learnt at the start |
 
 ## The planets
 
@@ -97,8 +97,9 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | card | | Today all change houses. / Yours goes to the next one. |
 | start | Kettle, glad | Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup? |
 | start | Level, calm | Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no. |
-| start | Ring, thinking | They camp on our way home. When round 5 begins, each outpost goes to the next side, with all that is built on it. Build at home. |
-| midway | Kettle, glad | Keys, everybody. Each outpost goes to the next house. No pushing. There is soup after. |
+| start | Ring, thinking | When turn 5 begins, each house goes to the next side, with all that is built on it. Only where a unit stands it stays. |
+| start | Ring, calm | Our garden goes to Yellow, and Blue's drills come to us. Leave them whole, and build panels at home: drills need energy. |
+| midway | Kettle, glad | Keys, everybody. Each house goes to the next guest. No pushing. There is soup after. |
 | midway2 | Kettle, calm | Soup for the ones in front. You are thin. My guests are always too full to leave. You will see. |
 | win | Needle, calm | Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no. |
 | win | Hood, worried | It is stuck. |
@@ -115,7 +116,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | card | | Everybody has a present. / None is what it looks like. |
 | start | Plug, glad | You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question. |
 | start | Hood, thinking | They want the planet. These are not presents. |
-| start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. Hold 35 of 100 tiles. |
+| start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. |
 | midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats. |
 | midway2 | Plug, glad | My present. A second home, with a line to it. It is on the far side of the planet. You are through. |
 | midway3 | Other, calm | My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them. |
@@ -137,7 +138,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Lady, calm | A little to the left. They stood in the view. |
 | start | Officer, calm | Your number has not been called. Please wait outside your planet. |
 | start | Machine, calm | Light found. Home found. Plant. Water. Plant. |
-| start | Ring, calm | Three of them live here now, and the Officer has the most ore. Hold 60 of 100 tiles. It is your home. Take your time. |
+| start | Ring, calm | Three of them live here now, and the Officer has the most ore. It is your home. Take your time. |
 | midway | Commander, glad | Good morning. You attack your own home. May I watch? Do not mind the one with the notepad. |
 | midway2 | Machine, calm | Question to the people: is it home? No answer. Go on. |
 | win | Ring, glad | Home. All of it is ours again. |

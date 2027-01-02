@@ -1,0 +1,166 @@
+# Krateron, the last solar system and the end of the game. Everybody one has met stands before the player's own planet.
+# Each asked the player for it once, and the player never says a word. So each says that it was promised.
+# "Nobody said no" is the sentence of the whole system: wherever it stands, it has the same words.
+# Who speaks may never have been met before: his line says who he is and what he asked for. docs/systems/krateron.md
+# The name of the game, and of the planet in the middle. Never translated, in the letters of the language.
+galaxy.krateron: Krateron
+# Before the first planet.
+galaxy.krateron.begin.1.ring: One more sun, and we are home. Krateron is the planet in the middle.
+galaxy.krateron.begin.2.hood: Why is there a line?
+# "Promised to them": the planet Krateron, our home.
+galaxy.krateron.begin.3.ring: Everybody we ever met is here. And all of them say the same thing: it was promised to them.
+# After a loss on any planet here. As at a counter where one has missed one's turn. He says the formal "you".
+galaxy.krateron.loss.1.officer: Your number was called. You were not there. Please take a new one.
+
+# People who wait one behind the other. Not a line that is drawn.
+planet.129: The line
+# The last place in the line: the end of it.
+planet.129.card: A line before your own home.|You are the last in it.
+# "The machine": the rival Green, the machines of the saucer, who stand before us in the line. 9,215: as the language writes thousands.
+planet.129.start.1.officer: Welcome to the line for Krateron. You are number 9,215. Please wait behind the machine.
+# "There": on Krateron.
+planet.129.start.2.ring: We live there.
+# Polite and quite unmoved: if you live there, you know how to get there.
+planet.129.start.3.officer: Then you will know the way when your number is called.
+planet.129.start.4.ring: One behind the other, and each side touches only its neighbours. Go through them one at a time.
+# The rope and posts that keep a line in order: here two towers. "Page three": his list of questions about walls, one page after the other. "The ram": the skill Ram.
+planet.129.midway.1.commander: Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought page three.
+planet.129.win.1.officer: You are at the front. That is not how a line works.
+# "One asked": she means herself. "Promised to us": to her people.
+planet.129.win.2.lady: Krateron was promised to us. One asked for the view, and nobody said no.
+planet.129.win.3.officer: To us as well. Silence counts as a yes. It is on the form.
+# To itself, as a log. It asks the planet and gets no answer.
+planet.129.win.4.machine: Question to the planet: is it home? No answer. Wait in line.
+# "The one who leads us": the player, who never speaks. No gender.
+planet.129.win.5.ring: You all asked the one who leads us. That one has never said a word.
+# He asked once whether he may stay, and got no answer: so he stayed.
+planet.129.win.6.hood: I asked once too. I am still here.
+# The player comes back after a win.
+planet.129.again.1.officer: Good day. You were at the front once. That was noted. Please join the line at the back.
+# The second visit, harder: a tower stands on each side of the front neck from the start.
+planet.129.hardstart.1.officer: The line was formed again. There were complaints about pushing. You are last, and there are barriers.
+# On the card of the planet that was won. He calls the next number, nobody comes.
+planet.129.visit.1.officer: Number 9,216, please.|Nobody? Next.
+
+# The three small lands of the player, each with a light, in the fog.
+planet.130: Three lights
+planet.130.card: Fog. Your people are in it,|in three places. Find them.
+# The calm voice from the cockpit, to his passengers. He is at the wrong place and does not know it.
+planet.130.start.1.pilot: This is your pilot. Krateron is straight ahead, and we are on time. We camp here for now. I said that we land there. Nobody said no.
+# A warning to everybody at once. "Somebody": the player's people.
+planet.130.start.2.siren: Attention. Attention. Somebody is in the fog. In three places.
+# "Us": basalt. The player starts with three lands that do not touch, each with a base.
+planet.130.start.3.ring: That is us. Our people came to meet us and lost each other in the fog: three places, three bases. Find the other two.
+# The keeper of a lighthouse. The light he makes to read by drives the fog away. "My place": the page he was on.
+planet.130.midway.1.lamp: Is it dark? I brought a book for the wait. One moment. There. Now I have lost my place.
+# "Yours": the player's. He is never quite sure of a fact.
+planet.130.win.1.knight: Halt. I have sworn to guard one planet. I am almost sure it is yours. I asked, and nobody said no. So I guard it.
+# From whom do you guard it?
+planet.130.win.2.ring: From whom?
+planet.130.win.3.knight: I did not ask that.
+planet.130.win.4.siren: Attention. I called: is anybody there? Nobody answered. So it is empty, and I may have it.
+# "Quiet": the player never speaks, and so nobody answered her.
+planet.130.win.5.hood: We were all there. We are only quiet.
+# "As it was yesterday": they have not moved at all.
+planet.130.again.1.pilot: This is your pilot. We never left. Krateron is straight ahead, as it was yesterday. We are on time.
+# The fog stays to the end this time.
+planet.130.hardstart.1.lamp: Forgive the dark. I found another book. You know the way by now, I think.
+# The three lights of the player's lands. The fourth is his reading lamp.
+planet.130.visit.1.lamp: Three lights, all yours.|I read by a fourth.
+
+# The day on which everybody changes houses.
+planet.131: Moving day
+# "The next one": the neighbour who comes next in the round.
+planet.131.card: Today all change houses.|Yours goes to the next one.
+# She has an inn. Close "you", as to guests at her table.
+planet.131.start.1.kettle: Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup?
+# A surveyor: he counts tiles, and can never stop.
+planet.131.start.2.level: Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no.
+# The rule of this planet. "House": the land beside the home with what is built on it. A tile with a unit on it does not change.
+planet.131.start.3.ring: When turn 5 begins, each house goes to the next side, with all that is built on it. Only where a unit stands it stays.
+# Red's garden has panels, Blue's house three drills. After the change Red has the drills, and they need energy.
+planet.131.start.4.ring: Our garden goes to Yellow, and Blue's drills come to us. Leave them whole, and build panels at home: drills need energy.
+# Now it happens: she hands out the keys.
+planet.131.midway.1.kettle: Keys, everybody. Each house goes to the next guest. No pushing. There is soup after.
+# The player has 35 % of the land and gets 6 energy.
+planet.131.midway2.1.kettle: Soup for the ones in front. You are thin. My guests are always too full to leave. You will see.
+# A record player that records. The record is stuck: the sentence comes three times, word for word.
+planet.131.win.1.needle: Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no.
+planet.131.win.2.hood: It is stuck.
+planet.131.win.3.ring: It is right, three times. Nobody did say no.
+# She hears each no as "a little more", and silence as a yes.
+planet.131.win.4.kettle: And I asked if I may open an inn there. You looked at the soup. I took that for a yes.
+planet.131.again.1.kettle: You are back. Sit down. The houses stay where they are until next year. The soup is the same one.
+# The houses change at turn 5, and back at turn 8.
+planet.131.hardstart.1.kettle: The keys are mixed up again. Today everybody changes twice. Eat first.
+planet.131.visit.1.kettle: There is soup. There is|always soup. Sit down.
+
+planet.132: The presents
+# "None": none of the presents.
+planet.132.card: Everybody has a present.|None is what it looks like.
+# A telephone exchange. "You are through": the connection stands. "They": all who wait here.
+planet.132.start.1.plug: You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question.
+planet.132.start.2.hood: They want the planet. These are not presents.
+# "A load": each of the three costs something.
+planet.132.start.3.ring: Their camps lie all round us. Three presents will come, and each one is a load.
+# A smith of heavy armour: a unit of rank 3 for the player, which eats 2 energy and 1 ore a turn.
+planet.132.midway.1.bellows: My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats.
+# A second base far away. "Line": a telephone line, and on the map a narrow strip of land.
+planet.132.midway2.1.plug: My present. A second home, with a line to it. It is on the far side of the planet. You are through.
+# The other Ring: the same voice as Ring, it counts spires. Spires grow on the free tiles around the player's base.
+planet.132.midway3.1.other: My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them.
+# He whispers. A bird cage whose bird is out: he waits for it and must not look.
+planet.132.win.1.cage: I have no present. Only a question. My bird may be on Krateron. I asked if I may wait there and not look. Nobody said no.
+# Armour for the whole planet.
+planet.132.win.2.bellows: I asked if the planet wants armour. All of it. Nobody said no.
+# The same name as Ring. Perfectly logical and wrong.
+planet.132.win.3.other: I am Ring. Ring lives on Krateron. So I live there. I asked nobody. It is obvious.
+planet.132.win.4.ring: It is not.
+planet.132.win.5.hood: A whole planet, and not one present for me.
+# "I said you cannot wait": that you look forward to them.
+planet.132.again.1.plug: They say: welcome home again. There are more presents. I said you cannot wait.
+# They are larger this time: two units of rank 3.
+planet.132.hardstart.1.plug: They say the presents were too small. These are larger. I said you are delighted.
+planet.132.visit.1.plug: The presents are still here.|Nobody took them back.
+
+# The name of the game and of the player's home.
+planet.46: Krateron
+# "Three": three neighbours. "You": the player.
+planet.46.card: Home. Three have moved in.|You never said no.
+# The columns of basalt, the player's own rock.
+planet.46.start.1.ring: Home. Somebody has moved the columns.
+planet.46.start.2.lady: A little to the left. They stood in the view.
+# "Outside your planet": as one waits outside a door.
+planet.46.start.3.officer: Your number has not been called. Please wait outside your planet.
+# To itself, as a log. "Plant. Water. Plant.": what it does with every field.
+planet.46.start.4.machine: Light found. Home found. Plant. Water. Plant.
+planet.46.start.5.ring: Three of them live here now, and the Officer has the most ore. It is your home. Take your time.
+# "The one with the notepad": his soldier, who writes everything down.
+planet.46.midway.1.commander: Good morning. You attack your own home. May I watch? Do not mind the one with the notepad.
+# "The people": all who live here now. The same question as on planet 129.
+planet.46.midway2.1.machine: Question to the people: is it home? No answer. Go on.
+planet.46.win.1.ring: Home. All of it is ours again.
+# He waited a hundred years for somebody to attack him, and built walls without a door.
+planet.46.win.2.commander: A fine attack. May we come in now? Through the door. You have one, I looked.
+planet.46.win.3.ring: They all still stand outside. Each asked you for this planet, and you said nothing.
+# Word for word as on The line.
+planet.46.win.4.officer: Silence counts as a yes. It is on the form.
+# To the player, for the first time a real request: say no.
+planet.46.win.5.ring: Then say no now, and they go home.
+# Nobody answers.
+planet.46.win.6.hood: Not a word.
+planet.46.win.7.machine: Question to the people: is it home? No answer.
+planet.46.win.8.machine: No answer is not a no. Home found.
+# On this line all lights go on over the whole planet, one after the other. The machine once switched all its lights off and left one on, "Reason: somebody may come home": the same form.
+planet.46.win.9.machine: Lights on. All of them. Reason: everybody came home.
+# She does not admit that she likes it.
+planet.46.win.10.lady: It is a little full. One will get used to it.
+# Half of the player's people once followed another leader. "They all came": everybody.
+planet.46.win.11.ring: Half of our people left us once. Look at it now. You never said a word, and they all came.
+# The last line of the game. "So it is not a no" has the same words as on planet 49, where he joined.
+planet.46.win.12.hood: So it is not a no. I will show them their rooms. The good one is mine.
+planet.46.again.1.ring: Home. It is full, and it is loud. The three at the front want to play for it once more. Let them.
+# "Filed": handed in, as an official paper.
+planet.46.hardstart.1.officer: A form has turned up. The planet goes to who holds it for five turns. We filed it this morning.
+# "For you": the player.
+planet.46.visit.1.ring: Home. A full house.|The light is on for you.

@@ -1,22 +1,270 @@
-# Krateron. The form of the lines: `map.txt`.
+# Krateron, everybody and home. The form of the lines: `map.txt`.
 checked
-#
-# Its words, until it stands on the map. Then they go to `crates/game/words/en-story.txt`.
-#   name    Krateron
-#   card    The great organ.|All three wait there.
-#   start   Here the light broke. Each of them holds a part.
-#   start   Bring it together, red one, before Blue does.
-#   win     Listen.
-#   win     All columns, one light.
+star sun 23
+say begin ring glad
+say begin hood surprised
+say begin ring worried
+say loss officer calm
+
+level 129
+coins 2
+par 12
+say start officer calm
+say start ring angry
+say start officer calm
+say start ring thinking
+say midway commander glad
+say win officer surprised
+say win lady calm
+say win officer calm
+say win machine calm
+say win ring thinking
+say win hood glad
+say again officer calm
+say hardstart officer calm
+say visit officer calm
+planet 6
+allow unit
+skills red rank2 panels drill walk ram
+skills yellow rank2 panels drill
+skills green rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2 walk ram
+spread 5
+goal land 60 turns 3
+stock red 8 8
+stock yellow 6 8
+stock green 6 8
+stock blue 6 8
+rival yellow short hostility 40
+rival green random hostility 40
+rival blue short hostility 40
+race yellow shell
+race green saucer
+race blue tether
+ground moor
+north
+land 106-107 109-110 112-113 115-118 121-122 193 197-202 204-206 208-210 217-220 223-226 232-233 235-236 277-278 280-283 285-292 297 299-300 303-304 306-307 309 321 352-353 355-357 359-361
+red 217-220 223-226 297
+yellow 109 352-353 356-357 359-361
+green 232 299-300 303-304 306-307 309
+blue 106-107 112-113 117-118 121-122 355
+base 225 303 357 118
+red rank2 297
+red rank1 223 217
+green rank1 306 309 232
+yellow rank1 353 360 359
+blue rank1 355 106 113
+when land 40 give blue 198 193
+when land 40 tower 198 193
+hard when round 2 give blue 198 193
+hard when round 2 tower 198 193
+hard par 14
+
+level 130
+after 129
+coins 2
+par 9
+say start pilot calm
+say start siren alarm
+say start ring calm
+say midway lamp calm
+say win knight calm
+say win ring calm
+say win knight thinking
+say win siren worried
+say win hood low
+say again pilot calm
+say hardstart lamp calm
+say visit lamp calm
+planet 6
+allow unit
+skills red rank2 panels drill walk ram
+skills yellow rank2 panels
+skills blue rank2 panels drill
+learnt red rank2
+learnt blue rank2
+fog
+spread 5
+goal land 60 turns 3
+stock red 3 4
+stock yellow 5 8
+stock blue 14 8
+rival yellow random hostility 20
+rival blue greedy hostility 40
+race yellow tether
+race blue keep
+ground lava
+colours deep
+north
+land 4-6 11-12 17 21 23-24 26 46-48 115-116 120 123-147 186 215-216 221-222 227 231 233-234 236 254-256 312-321 325 331
+red 26 116 145 147 215 236 254-255 321
+yellow 128-130 134-135 313-314
+blue 4-6 11-12 46-48 124 126
+base 46 129 254 145 321
+tower 12 6 126
+spires 17 125 141 227
+red rank1 215 147 236
+yellow rank1 128 313 135 314 130
+blue rank1 5 48
+when land 40 fog off
+hard when never
+hard par 10
+
+level 131
+after 129
+coins 2
+par 10
+say start kettle glad
+say start level calm
+say start ring thinking
+say start ring calm
+say midway kettle glad
+say midway2 kettle calm
+say win needle calm
+say win hood worried
+say win ring calm
+say win kettle glad
+say again kettle glad
+say hardstart kettle worried
+say visit kettle calm
+planet 6
+allow unit
+skills red rank2 panels drill
+skills yellow rank2 panels drill
+skills green rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+spread 5
+goal land 40 turns 3
+stock red 6 8
+stock yellow 6 8
+stock green 6 8
+stock blue 6 8
+rival yellow short hostility 40
+rival green short hostility 40
+rival blue short hostility 40
+race yellow shell tether
+race green keep shell
+race blue tether keep
+ground moss
+colours copper
+north
+land 4-6 10-12 15-17 20-21 23-24 26 46-48 115-116 118-127 131-133 136-147 215-216 220-222 225-227 230-231 233-234 236 254-256 312 315-321 325 327-331
+red 23-24 26 136 139-147 325 327-331
+yellow 4-6 10-12 15-17 20-21 46-48 126-127 133 138
+green 115-116 118-125 233-234 236 315 317-321
+blue 131-132 137 215-216 220-222 225-227 230-231 254-256 312 316
+base 330 16 122 226
+panels 142 143 145
+drill 132 256 216
+spires 5 6 48
+red rank1 331 141
+yellow rank1 11 17
+green rank1 125 123
+blue rank1 221 227
+when round 5 give yellow 23 24 142 26 139 145 147 143 146 325
+when round 5 give green 126 47 48 6 46 127 5 4 12
+when round 5 give blue 233 234 319 236 317 321 116 320 120 115
+when round 5 give red 137 255 256 131 132 254 216 215 222
+when land 35 energy red 6
+hard when round 5 give yellow 23 24 142 26 139 145 147 143 146 325
+hard when round 5 give green 126 47 48 6 46 127 5 4 12
+hard when round 5 give blue 233 234 319 236 317 321 116 320 120 115
+hard when round 5 give red 137 255 256 131 132 254 216 215 222
+hard when round 8 give red 325 146 143 147 145 139 26 142 24 23
+hard when round 8 give yellow 12 4 5 127 46 6 48 47 126
+hard when round 8 give green 115 120 320 116 321 317 236 319 234 233
+hard when round 8 give blue 222 215 216 254 132 131 256 255 137
+hard when land 35 energy red 6
+hard stock red 12 8
+hard par 11
+
+level 132
+after 129
+coins 2
+par 8
+say start plug glad
+say start hood thinking
+say start ring calm
+say midway bellows glad
+say midway2 plug glad
+say midway3 other calm
+say win cage low
+say win bellows calm
+say win other calm
+say win ring calm
+say win hood low
+say again plug glad
+say hardstart plug calm
+say visit plug calm
+planet 7
+allow unit
+skills red rank2 panels drill
+skills yellow rank2 panels drill
+skills green rank2 panels drill
+skills blue rank2 panels drill
+learnt red rank2
+spread 5
+goal land 40 turns 3
+stock red 8 8
+stock yellow 6 8
+stock green 6 8
+stock blue 6 8
+rival yellow greedy hostility 40
+rival green short hostility 40
+rival blue short hostility 40
+race yellow keep tether
+race green tether shell
+ground ice
+colours garnet
+land 3-4 6-7 10-12 16-19 22-24 26-29 31 38-39 43-47 49-52 54-61 67 72-75 77-80 82-87 144 149-152 154-157 159-164 169-175 287 316-319 322-324 327-330 333 336 339 359
+red 50-51 54-56 58-59
+yellow 73-74 78-80 83-84
+green 150-151 155-157 160-161
+blue 17-18 22-24 27-28
+base 55 79 156 23
+red rank2 50
+red rank1 54 56
+yellow rank1 78 83 73
+green rank1 155 160 161
+blue rank1 17 18 24
+when round 3 red rank3 61
+when round 5 give red 317 318 322 324 328 329
+when round 7 spires 3-4 44-46 49-52 54 56-57
+when round 5 or round 99 red rank1 323
+hard when round 3 red rank3 61 45
+hard when round 5 give red 317 318 322 324 328 329
+hard when round 7 spires 3-4 44-46 49-52 54 56-61
+hard par 9
 
 level 46
+after 130 131 132
 gives end
 coins 2
 par 28
-say start
-say start
-say win
-say win
+say start ring low
+say start lady calm
+say start officer calm
+say start machine calm
+say start ring calm
+say midway commander glad
+say midway2 machine calm
+say win ring glad
+say win commander glad
+say win ring calm
+say win officer calm
+say win ring calm
+say win hood low
+say win machine calm
+say win machine surprised
+say win machine glad
+say win lady calm
+say win ring glad
+say win hood glad
+say again ring calm
+say hardstart officer calm
+say visit ring calm
 planet 6
 allow unit
 skills red rank2 panels drill
@@ -53,4 +301,10 @@ hard goal land 60 turns 5
 hard stock yellow 1 8
 hard stock green 1 8
 hard stock blue 42 20
+race yellow shell
+race green saucer
+race blue tether
+ground ice
+when land 30
+when land 45
 hard par 31
