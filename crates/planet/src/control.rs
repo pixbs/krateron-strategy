@@ -1,15 +1,12 @@
 //! What a finger does to the planet: turn, swing out, come near, fly to a place, tap.
 //! Places are pixels of the picture from the upper left, angles are degrees.
 
-use crate::build::sphere::{acos, atan2};
+use crate::build::sphere::{Point3, atan2, length, mul};
 use crate::maths::{cos, sin};
+use crate::turn::{self, Axes, exact, rough};
 use crate::{Camera, Frame, Near, Vec3, View, camera};
 
-/// Highest latitude of the ground in the middle of what is free.
-const POLE: f64 = 84.;
-/// Where the ground cannot stay under the finger, the planet turns at most 1 / SLIP times as fast as at the equator.
-const SLIP: f64 = 0.35;
-/// Faster than so many times the finger the planet does not turn: at the rim and at the poles it would run away.
+/// Faster than so many times the finger the planet does not turn: at the rim it would run away.
 const HASTE: f64 = 16.;
 /// A press that moves less, in points, is a tap; a finger is less exact than a mouse.
 const CLICK: f64 = 6.;
@@ -58,6 +55,8 @@ struct Press {
 struct Flight {
     from: View,
     to: View,
+    /// The shortest turn from one to the other.
+    way: Point3,
     /// 0 to 1.
     done: f64,
     seconds: f64,
@@ -75,12 +74,12 @@ pub struct Control {
     fingers: Vec<Finger>,
     grip: Option<Grip>,
     press: Option<Press>,
-    /// Seconds, longitude and latitude of the last moments of a drag.
-    trail: Vec<[f64; 3]>,
+    /// Seconds, and how the planet lay, in the last moments of a drag.
+    trail: Vec<(f64, Axes)>,
     clock: f64,
     pinched: f64,
-    /// Longitude and latitude that are left to turn.
-    swing: [f64; 2],
+    /// What is left to turn around each of the [`Control::lines`].
+    swing: Point3,
     goal: f64,
     /// How fast the zoom changes.
     rush: f64,
@@ -103,7 +102,7 @@ impl Control {
             trail: Vec::new(),
             clock: 0.,
             pinched: f64::NEG_INFINITY,
-            swing: [0.; 2],
+            swing: [0.; 3],
             goal: view.zoom,
             rush: 0.,
             flight: None,
@@ -139,7 +138,7 @@ impl Control {
     pub fn moves(&self) -> bool {
         !self.fingers.is_empty()
             || self.flight.is_some()
-            || self.swing != [0.; 2]
+            || self.swing != [0.; 3]
             || self.view.zoom != self.goal
             || self.view != self.shown
     }
@@ -150,7 +149,7 @@ impl Control {
     pub fn press(&mut self, id: u32, x: f32, y: f32, finger: bool) {
         let at = [x.into(), y.into()];
         let stops = self.speed() > FLICK;
-        self.swing = [0.; 2];
+        self.swing = [0.; 3];
         self.stay();
         self.fingers.retain(|f| f.id != id);
         self.fingers.push(Finger { id, at });
@@ -220,23 +219,22 @@ impl Control {
 
     /// The planet goes on as it turned during the last moments.
     fn fling(&mut self) {
-        let recent = self.trail.iter().find(|t| self.clock - t[0] < TRAIL);
+        let recent = self.trail.iter().find(|t| self.clock - t.0 < TRAIL);
         if let (Some(a), Some(b)) = (recent, self.trail.last())
-            && b[0] > a[0]
+            && b.0 > a.0
         {
-            let part = FADE / (b[0] - a[0]);
-            self.swing = [short(b[1] - a[1]) * part, (b[2] - a[2]) * part];
+            self.swing = mul(turn::parts(turn::way(a.1, b.1), self.lines()), FADE / (b.0 - a.0));
         }
         self.trail.clear();
         if self.speed() < FLICK {
-            self.swing = [0.; 2];
+            self.swing = [0.; 3];
         }
     }
 
     /// Points per second of the swing in the middle of the picture.
     fn speed(&self) -> f64 {
-        let [east, south] = self.gear(0.);
-        (self.swing[0] * east).hypot(self.swing[1] * south) / FADE * self.frame.point
+        let [across, up] = self.gear();
+        (self.swing[1] * across).hypot(self.swing[0] * up) / FADE * self.frame.point
     }
 
     fn middle(&self) -> [f64; 2] {
@@ -266,7 +264,7 @@ impl Control {
             return;
         }
         self.flight = None;
-        self.swing = [0.; 2];
+        self.swing = [0.; 3];
         let most = self.most();
         self.goal = (self.goal + by).clamp(0., most);
         // Only on the way there: a slow wheel has to get away again.
@@ -281,13 +279,13 @@ impl Control {
         }
     }
 
-    /// An arrow key: the view goes `east` and `north`, each -1 to 1.
-    pub fn turn(&mut self, east: f64, north: f64) {
+    /// An arrow key: the view goes to the `right` and `up`, each -1 to 1.
+    pub fn turn(&mut self, right: f64, up: f64) {
         self.flight = None;
         let step = NUDGE * self.frame.side();
-        let gear = self.gear(SLIP);
-        for (i, way) in [east, north].into_iter().enumerate() {
-            let most = step / gear[i];
+        let [across, high] = self.gear();
+        for (i, way, gear) in [(0, up, high), (1, -right, across)] {
+            let most = step / gear;
             self.swing[i] = (self.swing[i] + way * most).clamp(-most, most);
         }
         if self.still {
@@ -299,14 +297,14 @@ impl Control {
 
     /// Flies the shortest way to a view that has all these places in sight; `tiles`: their directions.
     pub fn fly_to(&mut self, tiles: &[Vec3]) {
-        let to = self.sight(self.view, tiles).or_else(|| Some(self.facing(between(tiles)?, 0.)));
+        let to = self.sight(self.view, tiles).or_else(|| Some(self.facing(self.view, between(tiles)?, 0.)));
         self.fly(to.unwrap_or(self.view));
     }
 
     /// Flies the shortest way to this view, the longer the farther it is.
     pub fn fly(&mut self, to: View) {
         let from = self.view;
-        let turn = acos(direction(from).dot(direction(to)).into()).to_degrees();
+        let turn = length(turn::way(turn::of(from), turn::of(to))).to_degrees();
         let way = (turn / 90.).hypot((to.zoom - from.zoom) * 0.8);
         self.fly_in(to, 0.7 + 0.5 * way.min(1.));
     }
@@ -321,7 +319,8 @@ impl Control {
             return self.jump(to);
         }
         self.rest();
-        self.flight = Some(Flight { from, to, done: 0., seconds });
+        let way = turn::way(turn::of(from), turn::of(to));
+        self.flight = Some(Flight { from, to, way, done: 0., seconds });
     }
 
     /// This view at once.
@@ -331,22 +330,47 @@ impl Control {
         self.grab();
     }
 
-    /// The view so near that has this ground in the middle of what is free.
-    pub fn facing(&self, ground: Vec3, zoom: f64) -> View {
-        let near = View { zoom, ..self.view };
-        self.bound(self.aim(near, self.free(), ground).unwrap_or(near))
+    /// The view so near that has this ground in the middle of what is free, by the shortest turn from another one.
+    pub fn facing(&self, from: View, ground: Vec3, zoom: f64) -> View {
+        let axes = turn::of(self.nearby(from, zoom));
+        let way = turn::between(turn::parts(exact(ground), axes), self.free(zoom));
+        turn::view(turn::turned(axes, way), zoom)
     }
 
-    /// The same view, but not over a pole.
-    pub fn bound(&self, view: View) -> View {
-        let rises = self.camera(view.zoom).rises;
-        View { lat: view.lat.clamp(-POLE - rises, POLE - rises), ..view }
+    /// A view nearer or farther, with the same ground in the middle.
+    fn nearby(&self, view: View, zoom: f64) -> View {
+        if view.zoom == zoom {
+            return view;
+        }
+        let rises = [view.zoom, zoom].map(|zoom| self.camera(zoom).rises.to_radians());
+        turn::view(turn::turned(turn::of(view), [rises[0] - rises[1], 0., 0.]), zoom)
+    }
+
+    /// The same with north up.
+    pub fn upright(&self, ground: Vec3, zoom: f64) -> View {
+        let ([x, y, z], [_, high, deep]) = (exact(ground), self.free(zoom));
+        let lat = atan2(y, x.hypot(z)) - atan2(high, deep);
+        View { lon: atan2(x, z).to_degrees(), lat: lat.to_degrees(), zoom, roll: 0. }
+    }
+
+    /// The same ground in the middle, with north up.
+    pub fn level(&self, view: View, zoom: f64) -> View {
+        self.upright(rough(turn::sum(self.free(view.zoom), turn::of(view))), zoom)
+    }
+
+    /// A view so many degrees further to the right and up.
+    pub fn beside(&self, view: View, right: f64, up: f64) -> View {
+        if [right, up] == [0.; 2] {
+            return view;
+        }
+        let way = turn::sum([up.to_radians(), -right.to_radians(), 0.], self.lines_at(view.zoom));
+        turn::view(turn::turned(turn::of(view), way), view.zoom)
     }
 
     /// Ends all that the planet does by itself.
     fn rest(&mut self) {
         self.flight = None;
-        self.swing = [0.; 2];
+        self.swing = [0.; 3];
         self.stay();
     }
 
@@ -361,15 +385,9 @@ impl Control {
     pub fn sight(&self, from: View, tiles: &[Vec3]) -> Option<View> {
         let middle = between(tiles)?;
         let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
-        let to = zooms.map(|zoom| self.facing(middle, zoom)).find(|v| self.sees(*v, tiles))?;
-        let part = |t: f64| {
-            self.bound(View {
-                lon: short(from.lon + short(to.lon - from.lon) * t),
-                lat: from.lat + (to.lat - from.lat) * t,
-                zoom: to.zoom,
-            })
-        };
-        (0..50).map(|i| part(f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
+        let to = zooms.map(|zoom| self.facing(from, middle, zoom)).find(|v| self.sees(*v, tiles))?;
+        let from = self.nearby(from, to.zoom);
+        (0..50).map(|i| turn::part(from, to, f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
 
     /// Whether all these places lie in what the interface leaves free, and not at the rim of the planet.
@@ -393,12 +411,6 @@ impl Control {
 
     // ------------------------------------------------------------ the ground under a finger
 
-    /// The middle of what the interface leaves free.
-    fn free(&self) -> [f64; 2] {
-        let Frame { width, height, above, below, .. } = self.frame;
-        [width as f64 / 2., height as f64 / 2. - ((below - above) / 2. + 0.5).floor()]
-    }
-
     /// The camera over longitude and latitude 0: all others are this one, turned.
     fn camera(&self, zoom: f64) -> Camera {
         Camera::new(View { zoom, ..View::default() }, self.radius, self.frame, None)
@@ -415,40 +427,40 @@ impl Control {
         1. + (near.nearest / near.scale).ln() / self.range()
     }
 
-    fn ground(&self, at: [f64; 2]) -> Option<Vec3> {
-        let View { lon, lat, zoom } = self.view;
-        let u = self.camera(zoom).under(at[0] as f32, at[1] as f32, self.radius)?;
-        let ([sa, ca], [sb, cb]) = (turned(lon), turned(lat));
-        let (y, z) = (u.y * cb + u.z * sb, u.z * cb - u.y * sb);
-        Some(Vec3::new(u.x * ca + z * sa, y, z * ca - u.x * sa))
+    /// The direction of the ground at a place of the picture, along the axes of the view.
+    fn spot(&self, at: [f64; 2]) -> Option<Point3> {
+        self.camera(self.view.zoom).under(at[0] as f32, at[1] as f32, self.radius).map(exact)
     }
 
-    /// The view as near as `from` that has this ground at this place; none if no view has.
-    fn aim(&self, from: View, at: [f64; 2], ground: Vec3) -> Option<View> {
-        let u = self.camera(from.zoom).under(at[0] as f32, at[1] as f32, self.radius)?;
-        let [x, y, z] = [u.x, u.y, u.z].map(f64::from);
-        let high = f64::from(ground.y) / y.hypot(z);
-        if high.abs() > 1. {
-            return None;
-        }
-        // the ground of this height passes there twice: before the pole and behind it
-        let (rise, lean) = (90. - acos(high).to_degrees(), atan2(y, z).to_degrees());
-        let lat = [rise - lean, 180. - rise - lean]
-            .map(short)
-            .into_iter()
-            .map(|lat| (lat, (lat - self.bound(View { lat, ..from }).lat).abs(), (lat - from.lat).abs()))
-            .min_by(|a, b| a.1.total_cmp(&b.1).then(a.2.total_cmp(&b.2)))?
-            .0;
-        let [sb, cb] = turned(lat).map(f64::from);
-        let lon = atan2(ground.x.into(), ground.z.into()) - atan2(x, z * cb - y * sb);
-        Some(View { lon: short(lon.to_degrees()), lat, ..from })
+    /// The ground in the middle of what the interface leaves free, along the axes of a view so near.
+    fn free(&self, zoom: f64) -> Point3 {
+        let Frame { width, height, above, below, .. } = self.frame;
+        let y = height as f64 / 2. - ((below - above) / 2. + 0.5).floor();
+        self.camera(zoom).under(width as f32 / 2., y as f32, self.radius).map_or([0., 0., 1.], exact)
     }
 
-    /// Pixels that a degree of longitude and one of latitude go in the middle of what is free.
-    fn gear(&self, least: f64) -> [f64; 2] {
-        let camera = self.camera(self.view.zoom);
-        let [east, north] = camera.stride.map(|stride| (stride * f64::from(self.radius)).to_radians());
-        [east * cos((self.view.lat + camera.rises).to_radians()).max(least), north]
+    /// The direction of the ground at a place of the picture.
+    pub fn ground(&self, at: [f64; 2]) -> Option<Vec3> {
+        Some(rough(turn::sum(self.spot(at)?, turn::of(self.view))))
+    }
+
+    /// The lines to the right, up and towards the viewer, for the ground in the middle of what is free.
+    fn lines_at(&self, zoom: f64) -> Axes {
+        let rises = self.camera(zoom).rises.to_radians();
+        [[1., 0., 0.], [0., cos(rises), -sin(rises)], [0., sin(rises), cos(rises)]]
+    }
+
+    fn lines(&self) -> Axes {
+        self.lines_at(self.view.zoom)
+    }
+
+    /// Pixels that this ground goes for a turn of 1, across and up.
+    fn gear(&self) -> [f64; 2] {
+        self.camera(self.view.zoom).stride.map(|stride| stride * f64::from(self.radius))
+    }
+
+    fn by(&mut self, way: Point3) {
+        self.view = turn::view(turn::turned(turn::of(self.view), way), self.view.zoom);
     }
 
     /// Takes hold of the ground under the fingers.
@@ -463,23 +475,18 @@ impl Control {
     fn carry(&mut self, to: [f64; 2], zoom: f64) {
         let from = self.view;
         self.view.zoom = zoom;
-        let Some(Grip { at, ground }) = self.grip else {
-            self.view = self.bound(self.view);
-            return;
-        };
-        let gear = self.gear(SLIP);
+        let Some(Grip { at, ground }) = self.grip else { return };
         let way = far(at, to) + (zoom - from.zoom).abs() * self.frame.side();
-        let most = HASTE * way / f64::from(self.camera(zoom).scale * self.radius).to_radians();
-        let aimed = ground.and_then(|ground| self.aim(self.view, to, ground)).filter(|v| {
-            self.bound(*v) == *v && (v.lat - from.lat).abs() <= most && short(v.lon - from.lon).abs() <= most
-        });
-        if let Some(view) = aimed {
-            self.view = view;
+        let most = HASTE * way / f64::from(self.camera(zoom).scale * self.radius);
+        let held = ground
+            .zip(self.spot(to))
+            .map(|(ground, to)| turn::between(turn::parts(exact(ground), turn::of(self.view)), to));
+        if let Some(way) = held.filter(|way| length(*way) <= most) {
+            self.by(way);
             self.grip = Some(Grip { at: to, ground });
         } else {
-            self.view.lon = short(from.lon - (to[0] - at[0]) / gear[0]);
-            self.view.lat = from.lat + (to[1] - at[1]) / gear[1];
-            self.view = self.bound(self.view);
+            let [across, up] = self.gear();
+            self.by(turn::sum([(to[1] - at[1]) / up, (to[0] - at[0]) / across, 0.], self.lines()));
             self.grip = Some(Grip { at: to, ground: self.ground(to) });
         }
     }
@@ -488,12 +495,10 @@ impl Control {
 
     /// Goes this part of what the swing has left.
     fn swung(&mut self, part: f64) {
-        self.view.lon = short(self.view.lon + self.swing[0] * part);
-        self.view.lat += self.swing[1] * part;
-        self.view = self.bound(self.view);
-        self.swing = self.swing.map(|left| left * (1. - part));
+        self.by(turn::sum(mul(self.swing, part), self.lines()));
+        self.swing = mul(self.swing, 1. - part);
         if self.speed() < HALT {
-            self.swing = [0.; 2];
+            self.swing = [0.; 3];
         }
         if let Some(Grip { at, .. }) = self.grip {
             self.grip = Some(Grip { at, ground: self.ground(at) });
@@ -513,7 +518,7 @@ impl Control {
             }
             self.grab();
         }
-        if self.swing != [0.; 2] {
+        if self.swing != [0.; 3] {
             self.swung(1. - (-seconds / FADE).exp());
         }
         if self.view.zoom != self.goal {
@@ -528,8 +533,8 @@ impl Control {
             self.carry(self.grip.as_ref().map_or([0.; 2], |grip| grip.at), zoom);
         }
         if self.dragged() {
-            self.trail.retain(|t| self.clock - t[0] < 2. * TRAIL);
-            self.trail.push([self.clock, self.view.lon, self.view.lat]);
+            self.trail.retain(|t| self.clock - t.0 < 2. * TRAIL);
+            self.trail.push((self.clock, turn::of(self.view)));
         }
         let fresh = self.view != self.shown;
         self.shown = self.view;
@@ -546,11 +551,8 @@ impl Flight {
         // first over the place, then down; and up before it leaves
         let (soon, late) = (ease((self.done * 1.25).min(1.)), ease(self.done));
         let (turn, zoom) = if to.zoom > from.zoom { (soon, late) } else { (late, soon) };
-        View {
-            lon: short(from.lon + short(to.lon - from.lon) * turn),
-            lat: from.lat + (to.lat - from.lat) * turn,
-            zoom: from.zoom + (to.zoom - from.zoom) * zoom,
-        }
+        let axes = turn::turned(turn::of(from), mul(self.way, turn));
+        turn::view(axes, from.zoom + (to.zoom - from.zoom) * zoom)
     }
 }
 
@@ -560,23 +562,8 @@ fn ease(t: f64) -> f64 {
     s * s * (3. - 2. * s)
 }
 
-/// The shorter way round: -180 to 180.
-fn short(degrees: f64) -> f64 {
-    degrees - 360. * ((degrees + 180.) / 360.).floor()
-}
-
 fn far(a: [f64; 2], b: [f64; 2]) -> f64 {
     (a[0] - b[0]).hypot(a[1] - b[1])
-}
-
-/// Sine and cosine of an angle.
-fn turned(degrees: f64) -> [f32; 2] {
-    [sin(degrees.to_radians()) as f32, cos(degrees.to_radians()) as f32]
-}
-
-fn direction(view: View) -> Vec3 {
-    let ([sa, ca], [sb, cb]) = (turned(view.lon), turned(view.lat));
-    Vec3::new(cb * sa, sb, cb * ca)
 }
 
 /// The middle of the smallest circle around all these places, nearly.

@@ -313,6 +313,11 @@ impl Place for Answered {
     }
 }
 
+/// Somebody whose story is not written yet says words of another.
+fn new(who: Figure) -> Box<dyn Place> {
+    Box::new(tale(&[(who, Mood::Calm, story::line("planet.47.win.1.hood"))]))
+}
+
 fn two() -> [(Figure, Mood, &'static str); 3] {
     [
         (Figure::Hood, Mood::Calm, story::line("planet.47.start.1.hood")),
@@ -340,6 +345,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-name", || {
         Box::new(tale(&[(Figure::Commander, Mood::Worried, story::line("galaxy.granite.begin.3.commander"))]))
     }),
+    ("talk-siren", || new(Figure::Siren)),
+    ("talk-knight", || new(Figure::Knight)),
+    ("talk-pilot", || new(Figure::Pilot)),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
