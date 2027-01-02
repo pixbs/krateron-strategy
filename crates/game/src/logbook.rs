@@ -140,6 +140,13 @@ fn count(systems: &[Vec<bool>]) -> [usize; 2] {
     [all().filter(|won| **won).count(), all().count()]
 }
 
+/// "7 of 21", or where the name of the galaxy leaves no room for it "7/21".
+fn counted(name: &str, [won, all]: [usize; 2], room: i32) -> String {
+    let told = word!("guide.page", page = won, all = all);
+    let fits = text::width(name, false) + 8 + text::width(&told, false) <= room;
+    if fits { told } else { format!("{won}/{all}") }
+}
+
 /// From planet to planet in the row of a galaxy, so that all of them fit.
 fn step(systems: &[Vec<bool>], room: i32) -> i32 {
     let [_, all] = count(systems);
@@ -324,8 +331,7 @@ impl Logbook {
 
 /// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
 fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
-    let [won, all] = count(systems);
-    let told = word!("guide.page", page = won, all = all);
+    let told = counted(name, count(systems), room);
     text::line(picture, name, left, y, false, Tone::Night);
     text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
     let (step, mut x) = (step(systems, room), left);
@@ -471,11 +477,16 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
+                    let room = wide - 2 * FREE;
                     for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
-                        let ([won, all], room) = (count(&systems), wide - 2 * FREE);
-                        let told = word!("guide.page", page = won, all = all);
+                        assert!(step(&systems, room) >= 4, "{screen:?}: {galaxy}");
+                    }
+                    // Also those that are not on the map yet, with all their planets.
+                    for galaxy in ["cloud.home", "cloud.lost", "cloud.swapped", "cloud.far"].map(story::line)
+                    {
+                        let told = counted(galaxy, [30, 30], room);
                         let long = text::width(galaxy, false) + text::width(&told, false);
-                        assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
+                        assert!(long + 8 <= room, "{screen:?}: {galaxy} {told}");
                     }
                     for words in all() {
                         assert!(text::rows(words, wide - 2 * FREE) <= 4, "{screen:?}: {words}");
