@@ -37,7 +37,7 @@ const BEAT: f64 = 12.;
 
 /// What the menu gives or takes, whatever is won. None: nothing.
 #[derive(Default)]
-pub(crate) struct Tested {
+pub struct Tested {
     pub skills: Option<Vec<Skill>>,
     pub coins: Option<u32>,
 }

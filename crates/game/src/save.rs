@@ -68,7 +68,7 @@ pub struct Save {
     pub played: f64,
     pub later: Later,
     /// Not in the text: the save of the test menu is never kept.
-    pub(crate) tested: Tested,
+    pub tested: Tested,
 }
 
 /// What a later version wrote and this one does not know. A device that is behind takes nothing away from the others.
