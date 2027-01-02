@@ -1,0 +1,67 @@
+# Clay in Polish. What a line means: en/clay.txt.
+# Safe: bezpieczny. Nothing happened: nic się nie stało, to a person nic mu się nie stało. Its contrary in 115: coś mu się stało.
+# Armour: zbroja. The heavy one and the light one stand without the noun. The forge: kuźnia. Mind the heat: Ostrożnie, gorące.
+galaxy.clay: Glina
+galaxy.clay.loss.1.bellows: Przegrana, trudno. Ale popatrz na siebie: ani draśnięcia. Odpocznij i wracaj.
+
+planet.112: Przymiarka
+planet.112.card: Kaptur chce zbroi. Najpierw|ziemia, która ją wyżywi.
+planet.112.start.1.bellows: Ostrożnie, gorące. Kuję zbroje. Każda jest cięższa od poprzedniej, a kto ją nosi, temu nic nie może się stać.
+planet.112.start.2.hood: Chcę taką. Bezpieczną.
+planet.112.start.3.bellows: Zbroja musi jeść. Ziemię trzymają tu moi klienci. Pokaż mi 20 pól, które ją wyżywią, a zrobię ci pierwszą.
+planet.112.start.4.ring: Jego klienci noszą rangę 3. Biorą każdy oddział, a my ich nie ruszymy. Zejdź im z drogi i zajmuj ziemię, którą zostawią.
+planet.112.midway.1.bellows: Twoja ziemia już ją wyżywi. Oto pierwsza. Najlżejsza, jaką w życiu zrobiłem. Nie jestem z niej dumny.
+planet.112.midway.2.hood: A moja?
+planet.112.midway.3.bellows: Na twoją trzeba poczekać. Miała być bezpieczna.
+planet.112.win.1.bellows: Popatrz na tę zbroję: ani draśnięcia. Dobra robota, nie chwaląc się.
+planet.112.win.2.bellows: Twoja też gotowa, Kapturze. Zrobiłem ją trochę cięższą. Wyglądałeś na zmartwionego.
+planet.112.win.3.hood: Leży jak ulał. Jestem bezpieczny. Pomoże mi ktoś wejść na ten schodek?
+planet.112.again.1.bellows: Znowu przymiarka? Od tamtej pory nic się tu nie stało. Tak lubimy najbardziej.
+planet.112.hardstart.1.bellows: Ci w lekkich zbrojach narzekali. Że za lekkie. Więc jeszcze dwóch nosi teraz ciężką.
+planet.112.visit.1.bellows: Nadal nic się tu nie stało.|Tak lubimy najbardziej.
+
+planet.113: Jeszcze cięższa
+planet.113.card: Twoje oddziały noszą zbroje.|Jedzą więcej, niż masz.
+planet.113.start.1.bellows: Kułem całą noc. Wszystkie twoje oddziały noszą teraz ciężką. Nie, nie dziękuj.
+planet.113.start.2.hood: Nie czuję nóg. To znaczy, że jest bezpieczna, tak?
+planet.113.start.3.ring: Oddział rangi 3 je 2 energii i 1 rudę na turę. Mamy trzy, a ziemi na jeden. Resztę mają ci w lekkich zbrojach. Zajmij ją, szybko.
+planet.113.midway.1.bellows: Blado wyglądają w środku te twoje oddziały. Masz tu ciepło z kuźni. Ostatnie, jakie mogę oddać.
+planet.113.win.1.bellows: Najedzone, i nic im się nie stało. A nie mówiłem?
+planet.113.win.2.ring: Żeby się najeść, nasze oddziały zajęły pół planety.
+planet.113.win.3.bellows: Tak. Ciężkie dużo jedzą. A w kuźni tydzień temu było goręcej. Zabierają mi całe ciepło.
+planet.113.again.1.bellows: Nadal w tej ciężkiej? Dobrze. Usiądź. Nie. Nie da się. To stój, tak jest bezpieczniej.
+planet.113.hardstart.1.bellows: Kiedy cię nie było, zrobiłem cięższe zbroje. Wszystkim. Jedzą teraz trochę więcej.
+planet.113.visit.1.bellows: Zjadły mi pół planety.|Ale wszystkie są bezpieczne.
+
+planet.114: Najcięższa
+planet.114.card: Nikt tu nie może się ruszyć.|Wygrywają, stojąc w miejscu.
+planet.114.start.1.bellows: Moja najlepsza zbroja. Kto ją nosi, w ogóle nie może się ruszyć. Więc nic, ale to nic nie może mu się stać.
+planet.114.start.2.hood: Ja też jestem w takiej. Chciałem powiedzieć „nie”. Był szybszy.
+planet.114.start.3.ring: Stoją na większości planety. Za 3 tury wygrają, a Kaptur zostanie w środku. Rangi 3 nikt nie weźmie: bierz pola między nimi.
+planet.114.midway.1.bellows: Posłuchaj. Nie słychać młota. Ogień w kuźni gaśnie. Ja nie mogę od niego odejść, a oni nie mogą do niego podejść.
+planet.114.win.1.bellows: Światła im zgasły. To przez zbroję, oszczędza energię. W środku nic im nie jest. Chyba.
+planet.114.win.2.hood: Moje świeci. Ja tego nie widzę. Miech tak mówi.
+planet.114.win.3.ring: Ziemia jest nasza. Teraz wyciągniemy ciebie. Gdzie się to otwiera?
+planet.114.win.4.bellows: W kuźni, na gorąco. Zaspawałem ją. Dla bezpieczeństwa.
+planet.114.again.1.bellows: Nadal stoją. Nikt się nie ruszył, nikt się nie poskarżył. Przymierz jedną, skoro już tu jesteś.
+planet.114.hardstart.1.bellows: Przyszli następni po najcięższą. Dobrze się sprzedaje. Jeszcze nikt nie wrócił ze skargą.
+planet.114.visit.1.bellows: Nadal nikt się nie ruszył.|Ani jednej skargi.
+
+planet.115: Zimna kuźnia
+planet.115.card: Kuźnia jest zimna, a Kaptur|utknął w swojej zbroi.
+planet.115.start.1.bellows: Kuźnia wystygła. Dmucham, ale nikt nie może podejść i dołożyć do ognia. Wszyscy są o wiele za bezpieczni.
+planet.115.start.2.hood: Pierścieniu. Chciałbym już stąd wyjść. Proszę.
+planet.115.start.3.ring: Jego kuźnia stoi pośrodku, pod szklanymi iglicami. Zajmij ją, a ogień znów zapłonie. Ciepło otwiera zbroję.
+planet.115.start.4.ring: Potem trzeba 25 energii na turę, żeby nie zgasł. Ci w lekkich zbrojach chcą tej samej ziemi.
+planet.115.midway.1.bellows: Pali się! Słyszysz? Zbroje się otwierają. Trzech już wyszło. Chcą pomóc. Jacy oni są szybcy.
+planet.115.midway.2.ring: Reszta stoi przy swoich domach. Weź dom oddziałem rangi 2, a tamta zbroja też się otworzy.
+planet.115.win.1.bellows: Pali się i już nie zgaśnie. Wszyscy wyszli. Weź trochę żaru do swojego sklepu.
+planet.115.win.2.hood: Czuję nogi. Stęskniłem się za obiema.
+planet.115.win.3.bellows: Jeden od razu się przewrócił. Coś mu się stało. Po tylu latach.
+planet.115.win.4.ring: On się śmieje.
+planet.115.win.5.bellows: Rzeczywiście. W środku nigdy nic im się nie stało. Myślałem, że właśnie to jest w tym najlepsze.
+planet.115.win.6.hood: Przez trzy planety nic mi się nie stało. To było straszne.
+planet.115.win.7.bellows: Następną zrobię lżejszą. Trochę. Tylko nikomu nie mów.
+planet.115.again.1.bellows: Nadal się pali. Przychodzą na własnych nogach, żeby się ogrzać. Robię teraz haczyki na płaszcze. Nic nie ważą.
+planet.115.hardstart.1.bellows: Jeden poprosił o swoją starą zbroję. Potem poprosili wszyscy. Kuźnia znowu jest zimna.
+planet.115.visit.1.bellows: Nadal się pali. Ogrzej się.|Ostrożnie, gorące.

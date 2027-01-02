@@ -1,0 +1,67 @@
+# Clay in Turkish. What a line means: en/clay.txt.
+# Safe: güvenli, of a person güvende. Nothing happened: hiçbir şey olmadı, ona hiçbir şey olmadı. Its contrary in 115: ona bir şey oldu.
+# Armour: zırh. The forge: ocak. Its planet is "Sönmüş ocak": "Soğuk ocak" is also a cold January. Mind the heat: Dikkat, sıcak.
+galaxy.clay: Kil
+galaxy.clay.loss.1.bellows: Bu sefer kaybettin. Ama kendine bir bak: çizik bile yok. Dinlenince yine gel.
+
+planet.112: Prova
+planet.112.card: Kukuleta zırh istiyor.|Zırh yemek ister: toprak al.
+planet.112.start.1.bellows: Dikkat, sıcak. Ben zırh yaparım. Her biri öncekinden ağırdır, giyene de hiçbir şey olmaz.
+planet.112.start.2.hood: Ben de bir tane isterim. Güvenlisinden.
+planet.112.start.3.bellows: Zırh da yemek ister. Buranın toprağı müşterilerimde. Bana onu doyuracak 20 karo göster, ilkini sana yapayım.
+planet.112.start.4.ring: Müşterileri 3. rütbe giyiyor. Her birimi alırlar, biz onları alamayız. Kenara çekil, bıraktıkları toprağı al.
+planet.112.midway.1.bellows: Toprağın artık onu doyurur. İşte ilki. Bugüne kadar yaptığım en hafif zırh. Bununla övünmem.
+planet.112.midway.2.hood: Ya benimki?
+planet.112.midway.3.bellows: Seninki uzun sürer. Güvenlisinden istedin.
+planet.112.win.1.bellows: Üstünde çizik bile yok. Övünmek gibi olmasın ama iyi iş çıkarmışım.
+planet.112.win.2.bellows: Seninki de hazır, Kukuleta. Biraz daha ağır yaptım. Endişeli görünüyordun.
+planet.112.win.3.hood: Tam oturdu. Güvendeyim. Biri şu basamağı çıkmama yardım eder mi?
+planet.112.again.1.bellows: Yine mi prova? O günden beri burada hiçbir şey olmadı. Tam sevdiğimiz gibi.
+planet.112.hardstart.1.bellows: Hafif zırhlılar şikâyet etti. Çok hafifmiş. Artık ikisi daha ağırını giyiyor.
+planet.112.visit.1.bellows: Hâlâ hiçbir şey olmadı.|Tam sevdiğimiz gibi.
+
+planet.113: Daha ağırı
+planet.113.card: Bütün birimlerin zırhlı.|Zırh, elindekinden çok yiyor.
+planet.113.start.1.bellows: Bütün gece çalıştım. Artık birimlerinin hepsi ağır zırh giyiyor. Yok, teşekkür etme.
+planet.113.start.2.hood: Bacaklarımı hissetmiyorum. Demek ki güvenli, değil mi?
+planet.113.start.3.ring: 3. rütbe birim turda 2 enerji ve 1 cevher yer. Bizde üç tane var, toprak birine yeter. Gerisi hafif zırhlılarda. Onu al, çabuk.
+planet.113.midway.1.bellows: İçeride birimlerinin benzi solmuş. Al, ocağımdan biraz ısı. Verebileceğim son ısı bu.
+planet.113.win.1.bellows: Karınları doydu ve onlara hiçbir şey olmadı. Ben demiştim.
+planet.113.win.2.ring: Birimlerimiz doymak için yarım gezegen aldı.
+planet.113.win.3.bellows: Evet. Ağır zırh çok yer. Ocak da geçen hafta daha sıcaktı. Bütün ısımı alıyorlar.
+planet.113.again.1.bellows: Hâlâ ağır zırhın içinde misin? İyi. Otur. Yok. Oturamazsın. O zaman ayakta dur, daha güvenli.
+planet.113.hardstart.1.bellows: Sen yokken zırhları ağırlaştırdım. Hepsini. Artık biraz daha çok yiyorlar.
+planet.113.visit.1.bellows: Gezegenimin yarısını yediler.|Ama hepsi güvende.
+
+planet.114: En ağırı
+planet.114.card: Burada kimse kıpırdayamıyor.|Öylece durarak kazanıyorlar.
+planet.114.start.1.bellows: En iyi işim. Giyen hiç kıpırdayamaz. Yani ona hiçbir şey, ama hiçbir şey olmaz.
+planet.114.start.2.hood: Ben de içindeyim. Hayır diyecektim. Benden hızlı davrandı.
+planet.114.start.3.ring: Gezegenin çoğunda onlar duruyor. 3 tur sonra burası onların, Kukuleta da içeride kalır. 3. rütbe alınmaz: aradaki karoları al.
+planet.114.midway.1.bellows: Dinle. Çekiç sesi yok. Ocak sönüyor. Ben başından ayrılamam, onlar da buraya gelemez.
+planet.114.win.1.bellows: Işıkları sönmüş. Zırhtandır, enerji tasarrufu yapıyor. İçeride iyiler. Sanırım.
+planet.114.win.2.hood: Benimki yanıyor. Ben göremiyorum. Körük öyle diyor.
+planet.114.win.3.ring: Toprak bizde. Şimdi seni çıkaralım. Bu nerede açılır?
+planet.114.win.4.bellows: Ocakta, sıcakken. Kaynakla kapattım. Güvenlik için.
+planet.114.again.1.bellows: Hâlâ duruyorlar. Ne kıpırdayan oldu ne şikâyet eden. Hazır gelmişken bir tane de sen dene.
+planet.114.hardstart.1.bellows: En ağırını isteyenler çoğaldı. İyi satıyor. Şikâyet için geri dönen hiç olmadı.
+planet.114.visit.1.bellows: Hâlâ kıpırdayan yok.|Şikâyet eden de yok.
+
+planet.115: Sönmüş ocak
+planet.115.card: Ocak söndü, Kukuleta da|zırhının içinde kaldı.
+planet.115.start.1.bellows: Ocak söndü. Üflüyorum ama kimse gelip onu besleyemiyor. Hepsi fazlasıyla güvende.
+planet.115.start.2.hood: Çember. Artık çıkmak istiyorum. Lütfen.
+planet.115.start.3.ring: Ocağı ortada, camdan sivri kayaların altında. Orayı al, ocak yanar. Isı zırhı açar.
+planet.115.start.4.ring: Sonra sönmemek için turda 25 enerji ister. Hafif zırhlılar da aynı toprağı istiyor.
+planet.115.midway.1.bellows: Yanıyor! Duyuyor musun? Zırhlar açılıyor. Üçü çıktı bile. Yardım etmek istiyorlar. Ne kadar da hızlılar.
+planet.115.midway.2.ring: Ötekiler evlerinin önünde duruyor. Bir evi 2. rütbe birimle al, oradaki zırh da açılır.
+planet.115.win.1.bellows: Yanıyor, hep de yanacak. Hepsi çıktı. Mağazan için biraz kor al.
+planet.115.win.2.hood: Bacaklarımı hissediyorum. İkisini de özlemişim.
+planet.115.win.3.bellows: Biri hemen düştü. Ona bir şey oldu. Bunca yıldan sonra.
+planet.115.win.4.ring: Gülüyor.
+planet.115.win.5.bellows: Sahiden gülüyor. İçerideyken onlara hiçbir şey olmadı. İşin güzel yanı bu sanıyordum.
+planet.115.win.6.hood: Üç gezegen boyunca bana hiçbir şey olmadı. Korkunçtu.
+planet.115.win.7.bellows: Bir sonrakini daha hafif yapacağım. Birazcık. Kimseye söyleme.
+planet.115.again.1.bellows: Hâlâ yanıyor. Isınmaya kendi ayaklarıyla geliyorlar. Artık pelerin askısı yapıyorum. Hiçbir ağırlığı yok.
+planet.115.hardstart.1.bellows: Biri eski zırhını geri istedi. Sonra hepsi istedi. Ocak yine söndü.
+planet.115.visit.1.bellows: Hâlâ yanıyor. Gel, ısın.|Dikkat, sıcak.

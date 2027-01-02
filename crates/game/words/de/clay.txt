@@ -1,0 +1,67 @@
+# Clay in German. What a line means: en/clay.txt.
+# The rock is `Lehm`, as `Ton` is the sound in the settings. Safe: `sicher`, and `Sicher ist sicher`. Nothing happened: `nichts passiert`, `ihm ist etwas passiert`.
+# Armour: `Rüstung`, the heavy one is `die schwere`. The forge as a place: `Schmiede`. What burns in it: `das Feuer`. Mind the heat: `Vorsicht, heiß.`
+galaxy.clay: Lehm
+galaxy.clay.loss.1.bellows: Du hast verloren. Aber sieh dich an: kein einziger Kratzer. Komm wieder, wenn du dich ausgeruht hast.
+
+planet.112: Die Anprobe
+planet.112.card: Kapuze will eine Rüstung.|Die frisst. Also erst Land.
+planet.112.start.1.bellows: Vorsicht, heiß. Ich mache Rüstungen. Jede ist schwerer als die letzte, und wer eine trägt, dem kann nichts passieren.
+planet.112.start.2.hood: Ich will eine. Eine sichere.
+planet.112.start.3.bellows: Eine Rüstung frisst. Das Land hier gehört meinen Kunden. Zeig mir 20 Felder, die eine satt machen, und du bekommst die erste.
+planet.112.start.4.ring: Seine Kunden tragen Rang 3. Sie nehmen jede Einheit, und wir können sie nicht nehmen. Weich aus, und nimm das Land, das sie verlassen.
+planet.112.midway.1.bellows: Jetzt reicht dein Land. Hier ist die erste. Eine leichtere habe ich nie gemacht. Stolz bin ich nicht darauf.
+planet.112.midway.2.hood: Und meine?
+planet.112.midway.3.bellows: Deine dauert länger. Du wolltest ja die sichere.
+planet.112.win.1.bellows: Kein einziger Kratzer dran. Gute Arbeit, wenn ich das selbst sagen darf.
+planet.112.win.2.bellows: Deine ist auch fertig, Kapuze. Ich habe sie etwas schwerer gemacht. Du sahst besorgt aus.
+planet.112.win.3.hood: Sie passt. Ich fühle mich sicher. Würde mir jemand die Stufe hochhelfen?
+planet.112.again.1.bellows: Wieder zur Anprobe? Hier ist seitdem nichts passiert. So haben wir es gern.
+planet.112.hardstart.1.bellows: Die in den leichten Rüstungen haben sich beschwert. Zu leicht, sagen sie. Also tragen jetzt zwei mehr von ihnen die schwere.
+planet.112.visit.1.bellows: Seitdem ist nichts passiert.|So haben wir es gern.
+
+planet.113: Etwas schwerer
+planet.113.card: Alle Einheiten tragen Rüstung.|Sie frisst mehr, als du hast.
+planet.113.start.1.bellows: Ich habe die ganze Nacht gearbeitet. Alle deine Einheiten tragen jetzt die schwere. Nein, bedank dich nicht.
+planet.113.start.2.hood: Ich spüre meine Beine nicht mehr. Das heißt, sie ist sicher, ja?
+planet.113.start.3.ring: Ein Rang 3 frisst 2 Energie und 1 Erz pro Zug. Wir haben drei und Land für einen. Den Rest haben die leichten Rüstungen. Nimm ihn rasch.
+planet.113.midway.1.bellows: Deine Einheiten sind ganz blass da drin. Hier, etwas Hitze aus der Schmiede. Mehr kann ich nicht entbehren.
+planet.113.win.1.bellows: Sie sind satt, und es ist ihnen nichts passiert. Ich habe es ja gesagt.
+planet.113.win.2.ring: Um satt zu bleiben, haben sie einen halben Planeten gebraucht.
+planet.113.win.3.bellows: Ja. Die schweren fressen. Und letzte Woche war es in der Schmiede noch heißer. Sie nehmen mir die ganze Hitze weg.
+planet.113.again.1.bellows: Noch in der schweren? Gut. Setz dich. Nein. Das geht ja nicht. Dann bleib stehen, das ist sicherer.
+planet.113.hardstart.1.bellows: Während du weg warst, habe ich die Rüstungen schwerer gemacht. Alle. Sie fressen jetzt ein bisschen mehr.
+planet.113.visit.1.bellows: Mein halber Planet ist weg.|Alle satt, alle sicher.
+
+planet.114: Die schwerste
+planet.114.card: Hier kann sich keiner bewegen.|Sie stehen still und gewinnen.
+planet.114.start.1.bellows: Meine beste Arbeit. Darin kann sich keiner mehr bewegen. Also kann ihnen nichts, aber auch gar nichts passieren.
+planet.114.start.2.hood: Ich stecke in einer. Ich wollte Nein sagen. Er war schneller als ich.
+planet.114.start.3.ring: Sie haben das meiste Land. In 3 Zügen ist es ihr Planet, und Kapuze bleibt da drin. Rang 3 ist tabu. Nimm die Felder dazwischen.
+planet.114.midway.1.bellows: Hör mal. Kein Hammer. Das Feuer geht aus. Ich kann hier nicht weg, und von ihnen kann keiner herkommen.
+planet.114.win.1.bellows: Ihre Lichter sind aus. Das macht die Rüstung, sie spart Energie. Denen geht es gut da drin. Glaube ich.
+planet.114.win.2.hood: Meins ist an. Sagt Blasebalg. Ich kann es nicht sehen.
+planet.114.win.3.ring: Das Land haben wir. Jetzt holen wir dich da raus. Wo geht die Rüstung auf?
+planet.114.win.4.bellows: Am Feuer, wenn es heiß ist. Ich habe sie zugeschweißt. Sicher ist sicher.
+planet.114.again.1.bellows: Sie stehen noch. Keiner hat sich bewegt, keiner hat sich beschwert. Probier doch eine an, wenn du schon da bist.
+planet.114.hardstart.1.bellows: Noch mehr Kunden wollten die schwerste. Sie verkauft sich gut. Es kommt nie jemand zurück und beschwert sich.
+planet.114.visit.1.bellows: Keiner hat sich bewegt.|Keiner hat sich beschwert.
+
+planet.115: Die kalte Schmiede
+planet.115.card: Die Schmiede ist kalt. Kapuze|steckt in der Rüstung fest.
+planet.115.start.1.bellows: Die Schmiede ist kalt. Ich puste und puste, aber keiner kann herkommen und nachlegen. Sie sind alle viel zu sicher.
+planet.115.start.2.hood: Ring. Ich würde jetzt gern rauskommen. Bitte.
+planet.115.start.3.ring: Seine Schmiede liegt in der Mitte, unter Felsnadeln aus Glas. Nimm sie, dann brennt das Feuer. Die Hitze öffnet die Rüstungen.
+planet.115.start.4.ring: Danach braucht das Feuer 25 Energie pro Zug, sonst geht es aus. Die in den leichten Rüstungen wollen dasselbe Land.
+planet.115.midway.1.bellows: Das Feuer brennt! Hörst du das? Die Rüstungen gehen auf. Drei sind schon draußen. Sie wollen helfen. Sie sind so schnell.
+planet.115.midway.2.ring: Die anderen stehen vor ihren Häusern. Nimm mit einem Rang 2 ein Haus, dann geht auch die Rüstung davor auf.
+planet.115.win.1.bellows: Das Feuer brennt, und es brennt weiter. Alle sind draußen. Nimm etwas Glut mit, für deinen Shop.
+planet.115.win.2.hood: Ich spüre meine Beine. Ich habe sie beide vermisst.
+planet.115.win.3.bellows: Einer ist gleich umgefallen. Ihm ist etwas passiert. Nach all den Jahren.
+planet.115.win.4.ring: Er lacht.
+planet.115.win.5.bellows: Stimmt. Da drin ist ihnen nie etwas passiert. Ich dachte, das ist das Gute daran.
+planet.115.win.6.hood: Mir ist drei Planeten lang nichts passiert. Es war furchtbar.
+planet.115.win.7.bellows: Die nächste mache ich leichter. Ein bisschen. Das bleibt aber unter uns.
+planet.115.again.1.bellows: Das Feuer brennt noch. Sie kommen auf eigenen Beinen her und wärmen sich. Ich mache jetzt Kleiderhaken. Die wiegen gar nichts.
+planet.115.hardstart.1.bellows: Einer wollte seine alte Rüstung zurück. Dann wollten es alle. Jetzt ist die Schmiede wieder kalt.
+planet.115.visit.1.bellows: Das Feuer brennt noch.|Wärm dich. Vorsicht, heiß.

@@ -1,0 +1,67 @@
+# Clay in Korean. What a line means: en/clay.txt.
+# Safe: 안전하다. Nothing happened: 아무 일도 안 생기다, and at the end 무슨 일이 생기다. Armour: 갑옷. The forge: 화로. Not a scratch: 흠집 하나 없다.
+# Bellows: 반말, warm and plain, 나, no word for "you" but 네 once to Hood. Ring to him 합니다. Never 가만히: a real disaster, as in Slate.
+galaxy.clay: 점토
+galaxy.clay.loss.1.bellows: 졌네. 그래도 봐, 흠집 하나 없잖아. 푹 쉬고 또 와.
+
+planet.112: 맞춤 갑옷
+planet.112.card: 후드가 갑옷을 갖고 싶어 한다.|먼저 갑옷을 먹여 살릴 땅부터.
+planet.112.start.1.bellows: 뜨거우니까 조심해. 우리 집 갑옷은 만들 때마다 더 무거워져. 입으면 아무 일도 안 생겨.
+planet.112.start.2.hood: 나 하나 줘. 안전한 걸로.
+planet.112.start.3.bellows: 갑옷은 많이 먹어. 여긴 손님들 땅이고. 먹여 살릴 땅이 20칸 생기면, 첫 벌을 만들어 줄게.
+planet.112.start.4.ring: 손님들 갑옷은 랭크 3이에요. 뭐든 빼앗고, 빼앗기진 않아요. 비켜 주고, 저쪽이 비운 땅을 차지하세요.
+planet.112.midway.1.bellows: 이 땅이면 먹여 살리겠네. 자, 첫 벌이야. 지금까지 중에 제일 가벼워. 자랑할 건 못 돼.
+planet.112.midway.2.hood: 내 건?
+planet.112.midway.3.bellows: 네 건 좀 더 걸려. 안전한 걸로 달라며.
+planet.112.win.1.bellows: 흠집 하나 없네. 내 입으로 말하긴 뭐하지만, 참 잘 만들었어.
+planet.112.win.2.bellows: 후드, 네 것도 다 됐어. 조금 더 무겁게 했어. 불안해 보이길래.
+planet.112.win.3.hood: 딱 맞아. 난 이제 안전해. 누가 나 계단 오르는 것 좀 도와줄래?
+planet.112.again.1.bellows: 또 맞추러 왔어? 그 뒤로 아무 일도 안 생겼어. 그게 제일이지.
+planet.112.hardstart.1.bellows: 가벼운 갑옷 손님들이 불평했어. 너무 가볍대. 그래서 또 두 명한테 무거운 걸 입혔어.
+planet.112.visit.1.bellows: 그 뒤로 아무 일도 안 생겼어.|그게 제일이지.
+
+planet.113: 더 무거운 갑옷
+planet.113.card: 유닛이 모두 갑옷을 입었다.|가진 것보다 더 많이 먹는다.
+planet.113.start.1.bellows: 밤새 만들었어. 이제 유닛 전부 무거운 걸 입고 있어. 아니, 고맙단 말은 됐어.
+planet.113.start.2.hood: 다리에 감각이 없어. 안전하다는 뜻이지?
+planet.113.start.3.ring: 랭크 3은 턴마다 전기 2, 광석 1을 먹어요. 셋인데 땅은 하나 몫이니, 어서 가벼운 갑옷 땅을 빼앗으세요.
+planet.113.midway.1.bellows: 갑옷 속에서 다들 안색이 안 좋네. 화로의 열을 나눠 줄게. 줄 수 있는 건 이게 마지막이야.
+planet.113.win.1.bellows: 다들 배부르고, 아무 일도 안 생겼어. 내가 뭐랬어.
+planet.113.win.2.ring: 셋을 먹여 살리느라 별을 반이나 차지했습니다.
+planet.113.win.3.bellows: 그래. 무거운 건 많이 먹지. 화로도 지난주엔 더 뜨거웠어. 내 열을 다 가져가네.
+planet.113.again.1.bellows: 아직 무거운 걸 입고 있네? 좋아. 앉아. 아, 못 앉지. 그럼 서 있어. 그게 더 안전해.
+planet.113.hardstart.1.bellows: 없는 사이에 더 무겁게 해 놨어. 한 벌도 안 빼고. 이제 조금 더 먹어.
+planet.113.visit.1.bellows: 갑옷들이 내 별을 반이나 먹었어.|그래도 다들 안전해.
+
+planet.114: 제일 무거운 갑옷
+planet.114.card: 여기선 아무도 못 움직인다.|상대는 서 있기만 해도 이긴다.
+planet.114.start.1.bellows: 내 최고의 작품이야. 입으면 꼼짝도 못 해. 그러니까 아무 일도, 정말 아무 일도 안 생겨.
+planet.114.start.2.hood: 나 벌써 그 안에 있어. 싫다고 하려 했는데, 풀무가 더 빨랐어.
+planet.114.start.3.ring: 이 별은 거의 손님 땅이에요. 3턴이면 지고, 후드도 못 나와요. 랭크 3 사이 칸을 차지하세요.
+planet.114.midway.1.bellows: 들어 봐. 망치 소리가 안 나. 화로가 꺼져 가. 난 여길 못 떠나고, 손님들은 못 걸어와.
+planet.114.win.1.bellows: 다들 불이 꺼졌네. 갑옷이 절전하는 거야. 안에선 다들 괜찮아. 아마도.
+planet.114.win.2.hood: 내 불은 켜져 있대. 난 안 보이는데, 풀무가 그랬어.
+planet.114.win.3.ring: 땅은 차지했어요. 후드, 이제 꺼내 줄게. 이건 어디서 엽니까?
+planet.114.win.4.bellows: 화로에서, 뜨거울 때. 용접해 놨거든. 안전을 위해서.
+planet.114.again.1.bellows: 다들 아직 서 있어. 움직인 손님도, 불평한 손님도 없어. 온 김에 하나 입어 봐.
+planet.114.hardstart.1.bellows: 제일 무거운 걸 찾는 손님이 더 왔어. 잘 팔려. 불평하러 돌아온 손님이 하나도 없어.
+planet.114.visit.1.bellows: 그 뒤로 아무도 안 움직였어.|불평 한마디 없어.
+
+planet.115: 식은 화로
+planet.115.card: 화로는 식었고, 후드는|갑옷에서 못 나온다.
+planet.115.start.1.bellows: 화로가 식었어. 내가 아무리 불어도, 땔감을 넣으러 올 손님이 없어. 다들 너무 안전해.
+planet.115.start.2.hood: 고리. 나 이제 나가고 싶어. 부탁합니다.
+planet.115.start.3.ring: 화로는 한가운데, 유리 뾰족바위 밑에 있어요. 차지하면 불이 붙어요. 뜨거우면 갑옷이 열려요.
+planet.115.start.4.ring: 그 불을 지키려면 턴마다 전기 25이 필요해요. 가벼운 갑옷 쪽도 같은 땅을 노려요.
+planet.115.midway.1.bellows: 불이 붙었어! 들려? 갑옷이 열리는 소리야. 벌써 셋이 나왔어. 돕고 싶대. 정말 빠르네.
+planet.115.midway.2.ring: 나머지는 자기 집 앞에 서 있어요. 랭크 2로 집을 빼앗으면 그 갑옷도 열려요.
+planet.115.win.1.bellows: 잘 타네. 이제 안 꺼져. 다들 나왔어. 불씨 좀 가져가. 상점에 둬.
+planet.115.win.2.hood: 다리에 감각이 있어. 보고 싶었어, 둘 다.
+planet.115.win.3.bellows: 한 명이 나오자마자 넘어졌어. 그 손님한테 무슨 일이 생긴 거야. 이게 몇 년 만이야.
+planet.115.win.4.ring: 웃고 있습니다.
+planet.115.win.5.bellows: 그러네. 저 안에선 아무 일도 안 생겼어. 난 그게 좋은 점인 줄 알았지.
+planet.115.win.6.hood: 난 별 세 개를 도는 동안 아무 일도 안 생겼어. 끔찍했어.
+planet.115.win.7.bellows: 다음 건 더 가볍게 만들게. 조금만. 아무한테도 말하지 마.
+planet.115.again.1.bellows: 아직 타고 있어. 다들 제 발로 불 쬐러 와. 요즘은 외투 걸이를 만들어. 무게랄 것도 없지.
+planet.115.hardstart.1.bellows: 한 명이 옛날 갑옷을 돌려 달래. 그러니까 다들 달래. 화로가 또 식었어.
+planet.115.visit.1.bellows: 아직 타고 있어. 불 쬐러 와.|뜨거우니까 조심하고.

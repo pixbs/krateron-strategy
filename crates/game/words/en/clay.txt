@@ -1,0 +1,115 @@
+# Clay, of Far out. A smith makes armour, each one heavier than the last, until nobody in it can move. docs/systems/clay.md
+# Bellows says "safe" and "nothing happened" as the highest praise. It is the joke of the whole system: one word each, kept.
+galaxy.clay: Clay
+# After a loss on any of the four. Bellows is a smith, warm and proud. "Not a scratch": nothing happened to you, the best that can be to him. He says the close "you" to everybody.
+galaxy.clay.loss.1.bellows: You lost. But look at you: not a scratch. Come back when you have rested.
+
+# The first time one puts on a thing that was made for one: at a tailor, here at a smith.
+planet.112: The fitting
+# "It": the armour eats energy.
+planet.112.card: Hood wants an armour.|First the land to feed it.
+# "Mind the heat": what a smith says to who comes in. "Each one is heavier than the last": his pride, and the joke of the whole system.
+planet.112.start.1.bellows: Mind the heat. I make armour. Each one is heavier than the last, and nothing can happen to who wears it.
+# "Safe": the word of this system. In each language one word, kept in every line.
+planet.112.start.2.hood: I want one. A safe one.
+# Armour eats: it costs energy and ore each turn. To Hood and the player. "20 tiles": so much land has to be yours, then the first armour comes.
+planet.112.start.3.bellows: Armour eats. My customers hold the land here. Show me 20 tiles that can feed one, and I make you the first.
+# To the player. They "wear rank 3": what rank they have is what they wear.
+planet.112.start.4.ring: His customers wear rank 3. They take any unit, and we cannot take them. Step aside, and take the land they leave.
+# A unit of rank 3 comes to the player. "Not proud": because it is light.
+planet.112.midway.1.bellows: Your land can carry it now. Here is the first one. It is the lightest I ever made. I am not proud of it.
+planet.112.midway.2.hood: And mine?
+# To Hood. "Yours takes longer": the making of it.
+planet.112.midway.3.bellows: Yours takes longer. You asked for the safe one.
+# He looks at the armour of the player's unit.
+planet.112.win.1.bellows: Not a scratch on it. That is good work, if I say so myself.
+# To Hood.
+planet.112.win.2.bellows: Yours is ready too, Hood. I made it a little heavier. You looked worried.
+# The armour is so heavy that he cannot climb a step.
+planet.112.win.3.hood: It fits. I am safe. Would somebody help me up the step?
+# When one comes back to the planet one has won.
+planet.112.again.1.bellows: Back for a fitting? Nothing has happened here since. That is how we like it.
+# "The light ones": his customers in light armour, a rival. "Too light": the armour.
+planet.112.hardstart.1.bellows: The light ones complained. Too light, they said. So two more of them wear the heavy one now.
+# On the card of the won planet, two rows of 30 letters.
+planet.112.visit.1.bellows: Nothing happened since.|That is how we like it.
+
+planet.113: A heavier one
+planet.113.card: All your units wear armour.|It eats more than you have.
+# He has put the heavy armour on every unit of the player, as a present, unasked.
+planet.113.start.1.bellows: I worked all night. All your units wear the heavy one now. No, do not thank me.
+# Hopeful, to Bellows.
+planet.113.start.2.hood: I cannot feel my legs. That means it is safe, yes?
+# To the player. "Land for one": our land feeds one of them.
+planet.113.start.3.ring: A rank 3 eats 2 energy and 1 ore a turn. We have three, and land for one. The ones in light armour hold the rest. Take it, fast.
+# "Pale": their light is weak. "Heat" is energy. "The last I can spare": his forge will lack it, on the next planets.
+planet.113.midway.1.bellows: Your units look pale in there. Here is heat from the forge. It is the last I can spare.
+# "They": the units of the player.
+planet.113.win.1.bellows: They are fed, and nothing happened to them. I said so.
+planet.113.win.2.ring: Our units took half a planet to stay fed.
+# To Ring, on "half a planet". He begins to worry about his fire.
+planet.113.win.3.bellows: Yes. The heavy ones eat. And the forge was hotter last week. They take all the heat I have.
+# One cannot sit down in that armour.
+planet.113.again.1.bellows: Still in the heavy one? Good. Sit down. No. You cannot. Then stand, it is safer.
+planet.113.hardstart.1.bellows: I made it heavier while you were away. All of them. They eat a little more now.
+# On the card of the won planet, two rows of 30 letters. "They": the player's units in armour.
+planet.113.visit.1.bellows: They ate half my planet.|Safe, all of them.
+
+planet.114: The heaviest
+# The rival stands on more than half of the land from the start.
+planet.114.card: Nobody here can move.|They win by standing still.
+# He means it as the best news there is.
+planet.114.start.1.bellows: My best work. Nobody in it can move at all. So nothing, nothing can happen to them.
+# Bellows has put him into one of them.
+planet.114.start.2.hood: I am in one. I wanted to say no. He was faster than I was.
+# To the player. "They": the rival in armour. If the rival wins, Hood stays in his.
+planet.114.start.3.ring: They stand on most of this planet. In 3 turns it is theirs, and Hood stays in there. Nobody takes a rank 3: take the tiles between them.
+# He hears that his own hammer is silent. "Them": his customers.
+planet.114.midway.1.bellows: Listen. No hammer. The forge is going out. I cannot leave it, and none of them can come to it.
+# "Their lights are out": units without energy go dark. He finds a good reason for it and does not quite believe it.
+planet.114.win.1.bellows: Their lights are out. That is the armour, it saves energy. They are fine in there. I think.
+# "Mine": his light. He cannot look at himself in there.
+planet.114.win.2.hood: Mine is on. I cannot see it. Bellows says so.
+# The first sentence to the player, the second to Hood, the third to Bellows.
+planet.114.win.3.ring: We have the land. Now we get you out. Where does one open this?
+# To weld: to join metal by heat, for good.
+planet.114.win.4.bellows: At the forge, when it is hot. I welded it shut. For safety.
+planet.114.again.1.bellows: They still stand. Not one has moved, not one has complained. Try one on while you are here.
+# He does not see why nobody complains: they cannot come back.
+planet.114.hardstart.1.bellows: More came for the heaviest. It sells well. Nobody ever comes back to complain.
+# On the card of the won planet, two rows of 30 letters.
+planet.114.visit.1.bellows: Nobody moved since you left.|Not one complaint.
+
+planet.115: The cold forge
+# "Stuck": he cannot get out of it.
+planet.115.card: The forge is cold, and Hood|is stuck in his armour.
+# "I blow": he is the bellows of this forge.
+planet.115.start.1.bellows: The forge is cold. I blow, but nobody can walk over to feed it. They are all much too safe.
+# To Ring. For once he says please.
+planet.115.start.2.hood: Ring. I would like to come out now. Please.
+# To the player. "Spires of glass": the wild rock of the planet, as it looks here.
+planet.115.start.3.ring: His forge lies in the middle, under spires of glass. Take it, and it is lit. Heat opens the armour.
+# "It": the forge. Keep the number as a digit.
+planet.115.start.4.ring: Then it needs 25 energy a turn to stay lit. The ones in light armour want the same land.
+# The player has taken the forge. Three units come to him: customers who were in there.
+planet.115.midway.1.bellows: It burns! Do you hear that? The armour opens. Three are out already. They want to help. They are so fast.
+# To the player. Each of the others stands before his own house, shut in. "House": a base of the rival, rank 2 takes it. "Opens": he is out and no longer in the way.
+planet.115.midway.2.ring: The others stand at their houses. Take a house with rank 2, and that armour opens too.
+# To the player. "The glow", "ember": a set of colours for the own planets, now for sale in the store. Ember is its name there: colours-ember.
+planet.115.win.1.bellows: It burns, and it will keep burning. All of them are out. Take the glow with you: ember, for your store.
+planet.115.win.2.hood: I can feel my legs. I have missed them both.
+# "Them": his customers. "Something has happened to him" is the contrary of all he ever wanted.
+planet.115.win.3.bellows: One of them fell over at once. Something has happened to him. After all these years.
+planet.115.win.4.ring: He is laughing.
+# "The good part": that nothing happened.
+planet.115.win.5.bellows: So he is. Nothing ever happened to them in there. I thought that was the good part.
+# He was in the armour since the first planet.
+planet.115.win.6.hood: Nothing happened to me for three planets. It was terrible.
+# To everybody, as a secret.
+planet.115.win.7.bellows: I will make the next one lighter. A little. Do not tell anybody.
+# "They": his customers, who walk again. Hooks to hang coats on.
+planet.115.again.1.bellows: It still burns. They come by on their own legs to get warm. I make hooks for coats now. They weigh nothing.
+# "Then all of them did": asked for it too.
+planet.115.hardstart.1.bellows: One of them asked for the old armour back. Then all of them did. The forge is cold again.
+# On the card of the won planet, two rows of 30 letters.
+planet.115.visit.1.bellows: Still burning. Come and|get warm. Mind the heat.

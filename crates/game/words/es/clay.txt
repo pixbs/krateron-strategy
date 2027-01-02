@@ -1,0 +1,67 @@
+# Clay in Spanish. What a line means: en/clay.txt.
+# Safe: `seguro`, `por seguridad`. Nothing happened: `no pasó nada`, `no ha pasado nada`, `le ha pasado algo`.
+# Armour: `armadura`, the heavy one is `la pesada`. The forge: `fragua`. Mind the heat: `Cuidado, que quema.`
+galaxy.clay: Arcilla
+galaxy.clay.loss.1.bellows: Perdiste. Pero mírate: ni un rasguño. Vuelve después de descansar un poco.
+
+planet.112: A medida
+planet.112.card: Capucha quiere una armadura.|Y eso come. Toma más terreno.
+planet.112.start.1.bellows: Cuidado, que quema. Hago armaduras. Cada una pesa más que la anterior, y a quien la lleva no le puede pasar nada.
+planet.112.start.2.hood: Quiero una. Una segura.
+planet.112.start.3.bellows: Una armadura come. Este terreno es de mis clientes. Muéstrame 20 casillas que puedan alimentar una, y te hago la primera.
+planet.112.start.4.ring: Los clientes de Fuelle llevan el rango 3. Toman cualquier unidad, y a ellos no los podemos tomar. Apártate, y toma el terreno que dejan.
+planet.112.midway.1.bellows: Tu terreno ya alcanza. Aquí está la primera. Nunca hice una más ligera. De esta no estoy orgulloso.
+planet.112.midway.2.hood: ¿Y la mía?
+planet.112.midway.3.bellows: La tuya tarda más. La querías segura.
+planet.112.win.1.bellows: Ni un rasguño. Buen trabajo, aunque esté mal que lo diga yo.
+planet.112.win.2.bellows: La tuya también está lista, Capucha. La hice un poco más pesada. Te vi preocupado.
+planet.112.win.3.hood: Me queda bien. Me siento seguro. ¿Alguien me ayuda a subir el escalón?
+planet.112.again.1.bellows: ¿Otra vez a probarte una? Aquí no ha pasado nada desde entonces. Así nos gusta.
+planet.112.hardstart.1.bellows: Los de armadura ligera se quejaron. Pesa muy poco, dicen. Así que ahora otros dos llevan la pesada.
+planet.112.visit.1.bellows: No ha pasado nada desde|entonces. Así nos gusta.
+
+planet.113: Un poco más pesada
+planet.113.card: Tus unidades llevan armadura.|Come más de lo que tienes.
+planet.113.start.1.bellows: Trabajé toda la noche. Ahora todas tus unidades llevan la pesada. No, no me des las gracias.
+planet.113.start.2.hood: No siento las piernas. Eso quiere decir que es segura, ¿verdad?
+planet.113.start.3.ring: Un rango 3 come 2 de energía y 1 de mineral por turno. Tenemos tres, y terreno para uno. Quítales el resto a los de la ligera, rápido.
+planet.113.midway.1.bellows: Tus unidades están pálidas ahí dentro. Toma, calor de la fragua. Es lo último que puedo darte.
+planet.113.win.1.bellows: Comieron bien, y no les pasó nada. Ya lo decía yo.
+planet.113.win.2.ring: Para comer bien necesitaron medio planeta.
+planet.113.win.3.bellows: Sí. Las pesadas comen. Y la semana pasada la fragua estaba más caliente. Me quitan todo el calor.
+planet.113.again.1.bellows: ¿Sigues con la pesada? Bien. Siéntate. No. No puedes. Entonces quédate de pie, es más seguro.
+planet.113.hardstart.1.bellows: Mientras no estabas, hice las armaduras más pesadas. Todas. Ahora comen un poco más.
+planet.113.visit.1.bellows: Se comieron medio planeta.|Todas seguras, eso sí.
+
+planet.114: La más pesada
+planet.114.card: Aquí nadie puede moverse.|Ganan por quedarse quietos.
+planet.114.start.1.bellows: Mi mejor trabajo. Ahí dentro no hay quien se mueva. Así que no les puede pasar nada. Nada de nada.
+planet.114.start.2.hood: Yo estoy dentro de una. Quise decir que no. Él fue más rápido que yo.
+planet.114.start.3.ring: Tienen casi todo el planeta. En 3 turnos ganan, y Capucha se queda ahí dentro. Nadie toma un rango 3: toma las casillas de en medio.
+planet.114.midway.1.bellows: Escucha. Ni un martillazo. La fragua se apaga. Yo no puedo dejarla, y ninguno de ellos puede venir.
+planet.114.win.1.bellows: Tienen las luces apagadas. Es la armadura, que ahorra energía. Ahí dentro están bien. Creo.
+planet.114.win.2.hood: La mía está encendida. Yo no la veo. Lo dice Fuelle.
+planet.114.win.3.ring: Ya tenemos el terreno. Ahora te sacamos de ahí. ¿Dónde se abre esto?
+planet.114.win.4.bellows: En la fragua, cuando está caliente. Lo dejé todo soldado. Por seguridad.
+planet.114.again.1.bellows: Siguen de pie. Ninguno se ha movido, ninguno se ha quejado. Pruébate una, ya que estás aquí.
+planet.114.hardstart.1.bellows: Vinieron más clientes por la más pesada. Se vende bien. Nadie vuelve nunca a quejarse.
+planet.114.visit.1.bellows: Nadie se movió desde que te|fuiste. Ni una sola queja.
+
+planet.115: La fragua fría
+planet.115.card: La fragua está fría, y Capucha|no puede salir de la armadura.
+planet.115.start.1.bellows: La fragua está fría. Yo soplo, pero nadie puede venir a alimentarla. Ahí dentro están todos demasiado seguros.
+planet.115.start.2.hood: Anillo. Ahora quisiera salir. Por favor.
+planet.115.start.3.ring: La fragua está en el centro, bajo agujas de cristal. Tómala, y se enciende. El calor abre las armaduras.
+planet.115.start.4.ring: Luego necesita 25 de energía por turno para seguir encendida. Los de armadura ligera quieren el mismo terreno.
+planet.115.midway.1.bellows: ¡Arde! ¿Oyes eso? Las armaduras se abren. Ya salieron tres. Quieren ayudar. Qué rápidos son.
+planet.115.midway.2.ring: Los demás están delante de sus casas. Toma una casa con un rango 2, y esa armadura también se abre.
+planet.115.win.1.bellows: Arde, y seguirá ardiendo. Ya salieron todos. Llévate unas brasas, para tu tienda.
+planet.115.win.2.hood: Siento las piernas. Las eché de menos a las dos.
+planet.115.win.3.bellows: Uno se cayó enseguida. Le ha pasado algo. Después de tantos años.
+planet.115.win.4.ring: Se está riendo.
+planet.115.win.5.bellows: Es verdad. Ahí dentro nunca les pasó nada. Yo creía que eso era lo bueno.
+planet.115.win.6.hood: A mí no me pasó nada en tres planetas. Fue horrible.
+planet.115.win.7.bellows: La próxima la haré más ligera. Un poco. Que quede entre nosotros.
+planet.115.again.1.bellows: Sigue ardiendo. Vienen por su propio pie a entrar en calor. Ahora hago percheros. No pesan nada.
+planet.115.hardstart.1.bellows: Uno pidió su armadura vieja. Luego, todos la suya. La fragua está fría otra vez.
+planet.115.visit.1.bellows: Aún arde. Ven junto al fuego.|Cuidado, que quema.

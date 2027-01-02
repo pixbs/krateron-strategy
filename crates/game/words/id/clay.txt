@@ -1,0 +1,67 @@
+# Clay in Indonesian. What a line means: en/clay.txt.
+# Safe: aman. Nothing happened: tak terjadi apa-apa. Its contrary in 115: terjadi sesuatu padanya.
+# Armour: zirah. The forge: tungku. Mind the heat: Awas, panas. Not a scratch: lecet pun tidak, of a person and of a thing.
+galaxy.clay: Tanah liat
+galaxy.clay.loss.1.bellows: Kamu kalah. Tapi lihat dirimu: lecet pun tidak. Istirahat dulu, nanti datang lagi.
+
+planet.112: Mengepas zirah
+planet.112.card: Tudung mau zirah.|Zirah perlu makan: cari lahan.
+planet.112.start.1.bellows: Awas, panas. Aku membuat zirah. Yang baru selalu lebih berat, dan tak mungkin terjadi apa-apa pada pemakainya.
+planet.112.start.2.hood: Aku mau satu. Yang aman.
+planet.112.start.3.bellows: Zirah perlu makan. Lahan di sini dipegang pelangganku. Tunjukkan 20 petak yang bisa memberinya makan, dan kubuatkan yang pertama.
+planet.112.start.4.ring: Pelanggannya memakai pangkat 3. Mereka bisa merebut unit kita, kita tidak. Menyingkir, lalu rebut lahan yang mereka tinggalkan.
+planet.112.midway.1.bellows: Lahanmu sudah sanggup memberinya makan. Ini yang pertama. Paling ringan dari semua buatanku. Aku tak bangga.
+planet.112.midway.2.hood: Punyaku mana?
+planet.112.midway.3.bellows: Punyamu lebih lama. Kamu minta yang aman.
+planet.112.win.1.bellows: Lihat zirah itu: lecet pun tidak. Bukannya sombong, ini memang kerja bagus.
+planet.112.win.2.bellows: Punyamu juga sudah jadi, Tudung. Kubuat sedikit lebih berat. Kamu kelihatan cemas.
+planet.112.win.3.hood: Pas sekali. Aku aman. Ada yang bisa membantuku naik anak tangga ini?
+planet.112.again.1.bellows: Mau mengepas lagi? Sejak itu tak terjadi apa-apa di sini. Kami suka begitu.
+planet.112.hardstart.1.bellows: Yang zirahnya ringan mengeluh. Katanya terlalu ringan. Jadi sekarang dua lagi memakai yang berat.
+planet.112.visit.1.bellows: Masih tak terjadi apa-apa.|Kami suka begitu.
+
+planet.113: Lebih berat
+planet.113.card: Semua unitmu memakai zirah.|Makannya lebih dari yang ada.
+planet.113.start.1.bellows: Aku bekerja semalaman. Semua unitmu sekarang memakai yang berat. Tidak, tak usah berterima kasih.
+planet.113.start.2.hood: Kakiku tak terasa. Berarti ini aman, kan?
+planet.113.start.3.ring: Unit pangkat 3 makan 2 energi dan 1 bijih per giliran. Kita punya tiga, lahan untuk satu. Sisanya di tangan zirah ringan. Rebut, cepat.
+planet.113.midway.1.bellows: Unitmu kelihatan pucat di dalam sana. Ini panas dari tungkuku. Cuma ini yang masih bisa kuberikan.
+planet.113.win.1.bellows: Mereka kenyang, dan tak terjadi apa-apa pada mereka. Sudah kubilang.
+planet.113.win.2.ring: Supaya kenyang, unit kita merebut separuh planet.
+planet.113.win.3.bellows: Ya. Yang berat makannya banyak. Dan minggu lalu tungkuku lebih panas. Mereka mengambil semua panasku.
+planet.113.again.1.bellows: Masih memakai yang berat? Bagus. Duduklah. Oh. Tak bisa. Kalau begitu berdiri saja, lebih aman.
+planet.113.hardstart.1.bellows: Selama kamu pergi, zirahnya kubuat lebih berat. Semuanya. Sekarang makannya sedikit lebih banyak.
+planet.113.visit.1.bellows: Mereka makan separuh planetku.|Tapi semuanya aman.
+
+planet.114: Paling berat
+planet.114.card: Tak ada yang bisa bergerak.|Mereka menang dengan diam.
+planet.114.start.1.bellows: Karya terbaikku. Pemakainya tak bisa bergerak sedikit pun. Jadi tak mungkin, sama sekali tak mungkin terjadi apa-apa pada mereka.
+planet.114.start.2.hood: Aku ada di dalam salah satunya. Tadinya mau kutolak. Dia lebih cepat.
+planet.114.start.3.ring: Sebagian besar planet mereka duduki. 3 giliran lagi mereka menang, Tudung terkurung. Unit pangkat 3 kebal: rebut petak di antaranya.
+planet.114.midway.1.bellows: Dengar. Tak ada bunyi palu. Tungkunya mulai padam. Aku tak bisa meninggalkannya, mereka tak bisa mendatanginya.
+planet.114.win.1.bellows: Cahaya mereka padam. Itu karena zirahnya, hemat energi. Di dalam mereka baik-baik saja. Kurasa.
+planet.114.win.2.hood: Punyaku menyala. Aku sendiri tak bisa melihatnya. Kata Ububan begitu.
+planet.114.win.3.ring: Lahannya sudah milik kita. Sekarang kita keluarkan kamu. Di mana ini dibuka?
+planet.114.win.4.bellows: Di tungku, waktu panas. Aku mengelasnya rapat-rapat. Demi keamanan.
+planet.114.again.1.bellows: Mereka masih berdiri. Tak ada yang bergerak, tak ada yang mengeluh. Mumpung di sini, coba pakai satu.
+planet.114.hardstart.1.bellows: Makin banyak yang mencari yang paling berat. Laris. Belum pernah ada yang kembali untuk mengeluh.
+planet.114.visit.1.bellows: Masih tak ada yang bergerak.|Tak ada satu pun keluhan.
+
+planet.115: Tungku dingin
+planet.115.card: Tungkunya dingin, dan Tudung|terjebak di dalam zirahnya.
+planet.115.start.1.bellows: Tungkunya dingin. Aku meniup, tapi tak ada yang bisa datang memberinya makan. Mereka semua terlalu aman.
+planet.115.start.2.hood: Cincin. Aku mau keluar sekarang. Tolong.
+planet.115.start.3.ring: Tungkunya di tengah, di bawah pilar kaca. Rebut, dan tungkunya menyala. Panas membuka zirah.
+planet.115.start.4.ring: Setelah itu perlu 25 energi per giliran supaya tetap menyala. Yang zirahnya ringan mengincar lahan yang sama.
+planet.115.midway.1.bellows: Menyala! Kamu dengar itu? Zirahnya terbuka. Tiga sudah keluar. Mereka mau membantu. Cepat sekali mereka.
+planet.115.midway.2.ring: Yang lain berdiri di depan rumahnya. Rebut satu rumah dengan unit pangkat 2, dan zirah itu juga terbuka.
+planet.115.win.1.bellows: Menyala, dan akan terus menyala. Semuanya sudah keluar. Bawalah sedikit bara, untuk tokomu.
+planet.115.win.2.hood: Kakiku terasa lagi. Aku rindu dua-duanya.
+planet.115.win.3.bellows: Salah satunya langsung jatuh. Terjadi sesuatu padanya. Setelah sekian tahun.
+planet.115.win.4.ring: Dia tertawa.
+planet.115.win.5.bellows: Benar juga. Di dalam sana tak terjadi apa-apa pada mereka. Kukira justru itu bagusnya.
+planet.115.win.6.hood: Selama tiga planet tak terjadi apa-apa padaku. Itu mengerikan.
+planet.115.win.7.bellows: Yang berikutnya kubuat lebih ringan. Sedikit. Jangan bilang siapa-siapa.
+planet.115.again.1.bellows: Masih menyala. Mereka datang dengan kaki sendiri untuk menghangatkan badan. Sekarang aku membuat gantungan jubah. Beratnya nol.
+planet.115.hardstart.1.bellows: Salah satunya minta zirah lamanya kembali. Lalu semuanya minta. Tungkunya dingin lagi.
+planet.115.visit.1.bellows: Masih menyala. Mari mampir.|Awas, panas.
