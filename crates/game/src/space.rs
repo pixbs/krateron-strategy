@@ -321,19 +321,20 @@ impl Space {
                     [(right - width) / 2. - y * ((right - 100.) / 2.).min(195.), x * high - name]
                 }
             };
-            // A sun that would stand at the plate moves all of them to its left.
+            // A sun or the weekly planet that would stand at the plate moves all of them to its left.
             let is_hidden = |spot: &[f64; 2]| {
                 let [x, y] = pixels(*spot, width);
                 !upright && middle[0] + x > plate - 20. && middle[1] + y < under + 14.
             };
             let suns = form.map_or(&[][..], |form| &FORMS[form]);
-            let right = if suns.iter().any(is_hidden) { plate } else { width };
+            let lies = if upright { usize::from(is_low) } else { 2 };
+            let way = WAYS[form.map_or(0, |form| form + 1)][lies];
+            let right = if suns.iter().chain(&way).any(is_hidden) { plate } else { width };
             let spot = |at: [f64; 2]| {
                 let [x, y] = pixels(at, right);
                 [first[0] + hub[0] + x / zoom, first[1] + hub[1] + y / zoom]
             };
-            let lies = if upright { usize::from(is_low) } else { 2 };
-            self.ways.push(WAYS[form.map_or(0, |form| form + 1)][lies].map(spot));
+            self.ways.push(way.map(spot));
             let Some(form) = form else { continue };
             // Fewer suns leave out places between the first and the last one.
             let (count, last) = (one.galaxies.len(), suns.len() - 1);

@@ -6,7 +6,7 @@ galaxy.krateron.begin.2.hood: Warum ist da eine Schlange?
 galaxy.krateron.begin.3.ring: Alle, die wir je getroffen haben, sind hier. Und alle sagen dasselbe: Krateron wurde ihnen versprochen.
 galaxy.krateron.loss.1.officer: Ihre Nummer wurde aufgerufen. Sie waren nicht da. Bitte ziehen Sie eine neue.
 
-planet.129: Die Warteschlange
+planet.129: Anstehen
 planet.129.card: Schlange vor deinem Zuhause.|Und du stehst ganz hinten.
 planet.129.start.1.officer: Willkommen in der Warteschlange für Krateron. Sie haben die Nummer 9.215. Bitte warten Sie hinter der Maschine.
 planet.129.start.2.ring: Wir wohnen dort.
