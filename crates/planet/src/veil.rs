@@ -369,12 +369,29 @@ impl Veil {
         self.covered = covered;
     }
 
-    /// A lid over hidden water: steps would tell it from land.
+    /// Whether clouds hide all of a tile, whatever stands on it.
+    fn lies_under(&self, tile: usize) -> bool {
+        self.hides(tile) && !self.around[tile].edge
+    }
+
+    /// What nobody sees takes no time.
+    pub fn cover(&self, sight: &mut Sight) {
+        for (id, tile) in sight.tiles.iter_mut().enumerate().take(self.tiles.len()) {
+            tile.under = self.lies_under(id);
+        }
+    }
+
+    /// A lid over hidden water, for steps would tell it from land, and over all that is not drawn itself.
     pub fn lay(&self, world: &World, maker: &mut Maker) {
-        let water = |id: &usize| self.hides(*id) && world.sites[*id].kind == Kind::Sea;
-        for tile in world.tiles.iter().filter(|tile| water(&tile.id)) {
+        for tile in world.tiles.iter().filter(|tile| self.hides(tile.id)) {
+            let stuff = match () {
+                // it asks for no light in any pixel
+                () if self.lies_under(tile.id) => Stuff::Core,
+                () if world.sites[tile.id].kind == Kind::Sea => Stuff::Ice,
+                () => continue,
+            };
             let lid: Vec<Point3> = inset(&tile.outline, -0.02).iter().map(|[x, y]| [*x, *y, 0.]).collect();
-            maker.on(tile).face(&lid, Stuff::Ice, Top::default());
+            maker.on(tile).face(&lid, stuff, Top::default());
         }
     }
 }

@@ -55,7 +55,8 @@ impl Painter {
 
     /// The same; calls `done` with the name of each step after it.
     pub fn draw_timed(&mut self, scene: &Scene, fresh: Fresh, mut done: impl FnMut(&'static str)) -> Picture {
-        let sight = Sight::new(scene);
+        let mut sight = Sight::new(scene);
+        self.veil.cover(&mut sight);
         if fresh != Fresh::Glow {
             let again = fresh == Fresh::Figures;
             self.solids.draw(&sight, again);

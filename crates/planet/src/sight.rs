@@ -27,6 +27,8 @@ pub struct Ground {
     pub day: bool,
     /// Whether all that it carries keeps its whole height: `Sight::left` is 1 there.
     pub stands: bool,
+    /// Clouds hide all of it: of what it carries only the last layer is drawn, where its lid is.
+    pub under: bool,
 }
 
 pub struct Sight<'a> {
@@ -148,6 +150,7 @@ impl<'a> Sight<'a> {
                     turns: tall == TOWER,
                     day,
                     stands: day && (camera.upright == 0. || flat(radius) == 0. || steep),
+                    under: false,
                 }
             })
             .collect();
