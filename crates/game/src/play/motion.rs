@@ -427,7 +427,11 @@ pub(super) fn finish(state: &mut State, event: &Event) {
             tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });
         }
         Event::Spread { to, .. } => tiles[to].cover = Cover::Spires,
-        Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+        Event::Idle { .. }
+        | Event::Income { .. }
+        | Event::Turn { .. }
+        | Event::Won { .. }
+        | Event::Midway { .. } => {}
     }
 }
 
