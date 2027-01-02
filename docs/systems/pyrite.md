@@ -69,7 +69,7 @@ The first row is the same on all three, as the map is.
 | win | Ring, angry | You will pay them back. |
 | win | Hood, thinking | As soon as I know where safe is. But look what they left. Drills, panels. Nobody wants those. |
 | win | Hood, glad | I call it Salvage. 2 ore a piece. You may have it. I take only a small share. |
-| win | Ring, calm | He takes no share. Salvage is yours: 2 ore for each drill, panels or tower you take. |
+| win | Ring, calm | He takes no share. Salvage is yours: 2 ore for each drill, tile of panels or tower you take. |
 | again | Hood, worried | Them again. Tell them I am another one. There are many hoods. |
 | hardstart | Hood, worried | They looked for the small print on the map. There is none. Now they are twice as cross. |
 | hardstart | Ring, low | A second boat lands early. And they have saved ore for this. |
