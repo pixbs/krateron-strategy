@@ -36,7 +36,7 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
 | 71 | He left his cap in their field. It lies under the new greenhouse | Four tiles of panels stand on the runway, and a rank 2 on the bridge. A tower there made the match drag to 30 turns. Who has Crossing by now steps over the river too |
-| 72 | The tank has a small leak. He planned for it | 24 energy a turn. Blue starts with 7 tiles and a unit more |
+| 72 | The tank has a small leak. He planned for it | 24 energy a turn. Blue starts with 7 tiles, a unit more and a tower beside the base |
 | 73 | A second parcel, this time for the people here. They do not believe him | They come from the far side in round 2. 55 %, 1 ore less |
 
 ## The words
