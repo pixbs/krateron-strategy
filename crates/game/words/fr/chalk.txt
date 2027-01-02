@@ -1,0 +1,84 @@
+# White shell in our houses. Level is `Niveau`, he, a `géomètre`. Even is `pair`, odd `impair`.
+# `De niveau` is what a builder says of a thing that is level: the play on his name on planet 86 holds.
+galaxy.chalk: Craie
+galaxy.chalk.loss.1.level: Merci pour vos cases. Je recompte tout de suite.
+
+planet.84: L’avis de travaux
+planet.84.card: Ici, il y a une case de trop.|Il prend les nôtres pour voir.
+planet.84.start.1.ring: Une lettre de ceux qui logent dans nos maisons sur Craie. « Votre planète est trop large d’une case. Les travaux ont commencé. »
+planet.84.start.2.level: Bonjour. Je suis Niveau, géomètre. Votre planète a 53 cases, et 53 ne se partage pas en deux parts égales.
+planet.84.start.3.ring: Il a raison. 53 ne se divise pas par deux. Les demi-cases, ça n’existe pas.
+planet.84.start.4.hood: Ne l’aide pas, en plus.
+planet.84.start.5.level: Il y a donc une case de trop, et personne ne sait laquelle. Je les enlève une par une, et je recompte.
+planet.84.claim.1.ring: Ses unités font 6 cases sur leur territoire, les nôtres 4. Sur cette bande, elles vont d’un bout à l’autre en un seul coup.
+planet.84.rival.1.level: Cette année, nous avons reçu vos maisons. Six côtés, tous égaux. J’ai mesuré. De bonnes maisons.
+planet.84.rival.2.ring: Je vous remercie.
+planet.84.rival.3.hood: Anneau.
+planet.84.midway.1.level: Je prends celle-ci. Un instant. 53. Ce n’était pas celle-ci.
+planet.84.midway.2.ring: Vous nous l’avez prise, et vous l’avez gardée. La planète a autant de cases qu’avant.
+planet.84.midway.3.level: C’est exact. Il faudra que je les emporte plus loin.
+planet.84.win.1.level: Vous en avez la plus grande partie, à présent. Et en tout, cela fait toujours 53.
+planet.84.win.2.hood: Alors la case de trop, maintenant, c’est nous qui l’avons.
+planet.84.win.3.level: C’est possible. Je chercherai sur les planètes suivantes. Elles sont toutes trop larges d’une case.
+planet.84.again.1.level: Bonjour. Vous revoilà. Cela ne fait pas une case de plus. J’ai vérifié.
+planet.84.hardstart.1.level: J’ai recompté cette nuit. Toujours 53. Je recommence donc, avec plus de monde, et plus tôt.
+planet.84.hardstart.2.ring: Ils sont plus nombreux, et avides. Il nous prend une case au tour 2, et encore une au tour 5.
+planet.84.visit.1.level: 53 cases. J’ai recompté.|Il y en a toujours 53.
+
+planet.85: La passoire
+planet.85.card: Au moindre doute, il enlève.|Le terrain tient à un fil.
+planet.85.start.1.level: Je suis déjà passé ici. J’ai enlevé toutes les cases dont je n’étais pas sûr.
+planet.85.start.2.hood: Il n’y a plus que des trous.
+planet.85.start.3.level: J’ai eu beaucoup de doutes. Il reste 45 cases. C’est toujours impair.
+planet.85.start.4.ring: Voilà ce qu’il nous laisse : des fils entre des trous. Des pans entiers tiennent à une case, chez lui et chez nous. Garde ces cases.
+planet.85.midway.1.level: C’est peut-être celle-ci.
+planet.85.midway.2.ring: Une case, et notre territoire est coupé en deux. Chaque partie a maintenant sa base et sa réserve.
+planet.85.midway.3.ring: Son territoire aussi tient à des cases isolées. Prends-en une, et tout ce qui est derrière est coupé du reste.
+planet.85.win.1.level: Vous avez coupé mon territoire avec une case. Une seule case.
+planet.85.win.2.level: J’ai toujours dit qu’une case, cela compte. Personne n’écoute.
+planet.85.win.3.hood: Il est fier de toi.
+planet.85.again.1.level: Bonjour. Je n’ai rien remis en place. Je ne suis toujours pas sûr.
+planet.85.hardstart.1.level: Je suis repassé la nuit dernière. Deux autres cases ne m’ont pas paru justes.
+planet.85.hardstart.2.ring: Notre territoire est donc coupé en deux dès le départ. Et ses gens sont avides.
+planet.85.visit.1.level: 45 cases et 10 trous.|Je compte aussi les trous.
+
+planet.86: Moitié-moitié
+planet.86.card: Une ligne, deux moitiés.|Et une case sur la ligne.
+planet.86.start.1.level: J’ai tracé une ligne. 18 cases pour vous, 18 pour moi, et une sur la ligne. Celle-là est de trop.
+planet.86.start.2.hood: Si elle est de trop, je la prends.
+planet.86.start.3.level: Je l’enlève moi-même. Et encore une, par précaution.
+planet.86.start.4.ring: Une, et une par précaution. Cela fait deux. Impair moins deux, c’est impair.
+planet.86.start.5.level: C’est une façon de voir.
+planet.86.claim.1.ring: Ici, aucune case n’est libre. Pour gagner, il faut plus de la moitié, et la garder. Une case de plus que lui suffit.
+planet.86.midway.1.level: Vous en avez plus que moi. Ce n’est pas de niveau. J’en reprends une.
+planet.86.midway.2.ring: Il a égalisé. Prends deux cases d’avance. Comme ça, il pourra en prendre une.
+planet.86.win.1.level: Vous en avez plus. J’en ai moins. Rien n’est de niveau, ici.
+planet.86.win.2.ring: Rien ne l’a jamais été. Sur la dernière planète, je compterai avec vous.
+planet.86.win.3.level: Vous feriez cela ?
+planet.86.win.4.hood: Moi aussi, je sais compter. Mais personne ne me demande.
+planet.86.again.1.level: Bonjour. La ligne est là où elle était. Je l’ai retracée, pour en être sûr.
+planet.86.hardstart.1.level: J’ai retracé la ligne. Plus droite. Elle passe maintenant un peu plus près de votre base.
+planet.86.hardstart.2.ring: Au départ, il a cinq cases de plus que nous. Et il égalise deux fois.
+planet.86.visit.1.level: 18 et 18, et une.|Elle est toujours là.
+
+planet.87: La dernière case
+planet.87.card: La plus petite. Tout chemin|passe par sa propre case.
+planet.87.start.1.level: La dernière. 21 cases. J’ai enlevé tout ce que je pouvais, et c’est impair.
+planet.87.start.2.ring: Cette fois, je compte avec vous.
+planet.87.start.3.hood: Anneau. Voilà que tu recommences.
+planet.87.start.4.ring: Ici, tous les chemins passent par une case, et sa base est dessus. Seul un rang 2 entre dans une base.
+planet.87.midway.1.level: Vous êtes sur ma case. Je ne l’avais jamais vue de l’extérieur.
+planet.87.midway.2.ring: L’avez-vous comptée ?
+planet.87.midway.3.level: On ne compte pas la case où l’on se tient. On se tient dessus.
+planet.87.win.1.ring: Recomptez. Avec la case où vous étiez.
+planet.87.win.2.level: Un instant. 19, 20, 21. 22.
+planet.87.win.3.level: 22. C’est pair. C’était pair depuis le début. Sur chaque planète.
+planet.87.win.4.hood: Et toutes les cases que tu as emportées ?
+planet.87.win.5.level: Je vais les remettre. Une par une. Je compterai à voix haute.
+planet.87.win.6.level: Mes gens arpentent tout un territoire pour le mesurer : 6 cases d’un coup, et non 4. Prenez la Marche forcée. Vous irez loin.
+planet.87.win.7.ring: Un compte exact. J’ai aimé travailler avec lui.
+planet.87.win.8.hood: Je sais. J’étais là.
+planet.87.again.1.level: Bonjour. Ne bougez pas, je vous prie. Je compte. 22. Merci.
+planet.87.hardstart.1.level: J’ai compté ma propre case. Puis je me suis dit : et le trépied de mon instrument ? 23.
+planet.87.hardstart.2.ring: Encore impair. Il recommence donc, et deux de ses unités sont maintenant au rang 2.
+planet.87.visit.1.level: 22. Je compte chaque matin.|C’est un bon nombre.

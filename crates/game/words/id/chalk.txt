@@ -1,0 +1,84 @@
+# Level, a surveyor: Waterpas, juru ukur. He says "saya" and "Anda", and Cincin says both to him. His people: regu.
+# Even: genap, odd: ganjil. One too many: berlebih, lebih. Level, shared evenly: rata, as the bubble of a waterpas shows it.
+galaxy.chalk: Kapur
+galaxy.chalk.loss.1.level: Terima kasih atas petak-petak Anda. Saya langsung hitung lagi.
+
+planet.84: Pemberitahuan
+planet.84.card: Ada satu petak berlebih.|Petak kita diambil satu-satu.
+planet.84.start.1.ring: Ada surat dari penghuni rumah kita di Kapur. “Planet Anda terlalu lebar satu petak. Kami sudah mulai memperbaikinya.”
+planet.84.start.2.level: Selamat siang. Saya Waterpas, juru ukur. Planet Anda punya 53 petak, dan 53 tidak bisa dibagi rata untuk dua pihak.
+planet.84.start.3.ring: Dia benar. Tidak ada yang namanya setengah petak.
+planet.84.start.4.hood: Jangan bantu dia.
+planet.84.start.5.level: Jadi ada satu petak berlebih, dan tidak ada yang tahu yang mana. Saya ambil satu per satu, lalu saya hitung lagi.
+planet.84.claim.1.ring: Unitnya bisa jalan 6 petak di lahannya sendiri, unit kita 4. Di jalur ini, dia sampai di kedua ujung dalam sekali jalan.
+planet.84.rival.1.level: Tahun ini kami mendapat rumah-rumah Anda. Enam sisi, semuanya sama. Sudah saya ukur. Rumah yang bagus.
+planet.84.rival.2.ring: Terima kasih.
+planet.84.rival.3.hood: Cincin.
+planet.84.midway.1.level: Yang ini saya ambil. Sebentar. 53. Ternyata bukan yang ini.
+planet.84.midway.2.ring: Anda mengambilnya dari kami, lalu menyimpannya sendiri. Jumlah petak di planet ini tetap sama.
+planet.84.midway.3.level: Betul juga. Harus saya bawa lebih jauh.
+planet.84.win.1.level: Sekarang sebagian besar milik Anda. Jumlah semuanya tetap 53.
+planet.84.win.2.hood: Berarti yang berlebih itu sekarang punya kita.
+planet.84.win.3.level: Mungkin saja. Akan saya cari di planet berikutnya. Semuanya terlalu lebar satu petak.
+planet.84.again.1.level: Selamat siang. Anda kembali. Petaknya tidak jadi bertambah. Sudah saya periksa.
+planet.84.hardstart.1.level: Semalam saya hitung lagi. Tetap 53. Jadi saya mulai lagi, lebih awal dan dengan regu yang lebih besar.
+planet.84.hardstart.2.ring: Mereka lebih banyak dan bermain rakus. Dia ambil satu petak kita di giliran kedua, dan satu lagi di giliran kelima.
+planet.84.visit.1.level: 53 petak. Saya hitung lagi.|Tetap 53.
+
+planet.85: Saringan
+planet.85.card: Yang meragukan diambil semua.|Lahan tinggal seutas benang.
+planet.85.start.1.level: Saya sudah pernah ke sini. Setiap petak yang meragukan sudah saya ambil.
+planet.85.start.2.hood: Bolong semua.
+planet.85.start.3.level: Yang meragukan ternyata banyak. Sekarang tinggal 45. Masih ganjil.
+planet.85.start.4.ring: Inilah sisa planet kita: benang di antara lubang. Bagian besar bergantung pada satu petak, di kedua pihak. Jaga sambungannya.
+planet.85.midway.1.level: Mungkin yang ini.
+planet.85.midway.2.ring: Satu petak, dan lahan kita jadi dua. Sekarang masing-masing punya markas dan simpanan sendiri.
+planet.85.midway.3.ring: Lahannya juga bergantung pada satu petak di sana-sini. Rebut satu, dan semua di belakangnya terputus.
+planet.85.win.1.level: Anda memutus lahan saya dengan satu petak. Satu petak.
+planet.85.win.2.level: Dari dulu saya bilang, satu petak itu penting. Tidak ada yang mendengarkan.
+planet.85.win.3.hood: Dia bangga padamu.
+planet.85.again.1.level: Selamat siang. Belum ada yang saya kembalikan. Saya masih belum yakin.
+planet.85.hardstart.1.level: Semalam saya ke sini lagi. Ada dua petak lagi yang tampak janggal.
+planet.85.hardstart.2.ring: Jadi sejak awal lahan kita terbagi dua. Dan regunya bermain rakus.
+planet.85.visit.1.level: 45 petak dan 10 lubang.|Lubang pun kini saya hitung.
+
+planet.86: Bagi dua
+planet.86.card: Satu garis membelah planet.|Satu petak ada di garis itu.
+planet.86.start.1.level: Saya sudah menarik garis. 18 petak untuk Anda, 18 untuk saya, dan satu tepat di garis. Itulah yang berlebih.
+planet.86.start.2.hood: Kalau berlebih, buat aku saja.
+planet.86.start.3.level: Biar saya yang mengambilnya. Dan satu lagi, untuk berjaga-jaga.
+planet.86.start.4.ring: Satu, dan satu untuk berjaga-jaga. Jadi dua. Ganjil dikurangi dua tetap ganjil.
+planet.86.start.5.level: Bisa juga dilihat begitu.
+planet.86.claim.1.ring: Di sini tak ada petak bebas. Siapa merebut lebih dari separuh dan mempertahankannya, menang. Unggul satu petak sudah cukup.
+planet.86.midway.1.level: Punya Anda lebih banyak dari punya saya. Itu tidak rata. Saya ambil kembali satu.
+planet.86.midway.2.ring: Dia menyamakan kedudukan. Unggullah dua petak. Kalau begitu, dia boleh ambil satu.
+planet.86.win.1.level: Punya Anda lebih banyak. Punya saya lebih sedikit. Tidak ada yang rata di sini.
+planet.86.win.2.ring: Memang tidak pernah. Di planet terakhir, saya akan menghitung bersama Anda.
+planet.86.win.3.level: Bersama saya?
+planet.86.win.4.hood: Aku juga bisa menghitung. Tak ada yang tanya.
+planet.86.again.1.level: Selamat siang. Garisnya masih di tempatnya. Saya tarik sekali lagi, supaya pasti.
+planet.86.hardstart.1.level: Garisnya saya tarik ulang. Lebih lurus. Sekarang letaknya sedikit lebih dekat ke markas Anda.
+planet.86.hardstart.2.ring: Dia mulai dengan lima petak lebih banyak dari kita. Dan dia menyamakan kedudukan dua kali.
+planet.86.visit.1.level: 18, 18, dan satu.|Yang satu itu masih ada.
+
+planet.87: Petak terakhir
+planet.87.card: Yang terkecil. Semua jalan|melewati petak miliknya.
+planet.87.start.1.level: Yang terakhir. 21 petak. Semua yang bisa diambil sudah saya ambil, dan tetap ganjil.
+planet.87.start.2.ring: Kali ini saya menghitung bersama Anda.
+planet.87.start.3.hood: Cincin. Kamu mulai lagi.
+planet.87.start.4.ring: Semua jalan di sini melewati satu petak, dan di situ berdiri markasnya. Hanya unit pangkat 2 yang bisa masuk markas.
+planet.87.midway.1.level: Anda berdiri di petak saya. Baru kali ini saya melihatnya dari luar.
+planet.87.midway.2.ring: Petak itu Anda hitung?
+planet.87.midway.3.level: Petak tempat kita berdiri tidak dihitung. Itu tempat berdiri.
+planet.87.win.1.ring: Silakan hitung sekali lagi. Dengan petak tempat Anda berdiri tadi.
+planet.87.win.2.level: Sebentar. 19, 20, 21. 22.
+planet.87.win.3.level: 22. Genap. Ternyata selama ini genap. Di semua planet.
+planet.87.win.4.hood: Lalu semua petak yang sudah kamu bawa pergi?
+planet.87.win.5.level: Akan saya kembalikan. Satu per satu. Sambil berhitung keras-keras.
+planet.87.win.6.level: Regu saya mengukur lahan dengan berjalan kaki: 6 petak sekali jalan, bukan 4. Ambillah Jalan jauh. Anda akan melangkah jauh.
+planet.87.win.7.ring: Hitungan yang tepat. Aku senang bekerja dengannya.
+planet.87.win.8.hood: Aku tahu. Aku ada di sana.
+planet.87.again.1.level: Selamat siang. Mohon jangan bergerak. Saya sedang menghitung. 22. Terima kasih.
+planet.87.hardstart.1.level: Petak saya sendiri sudah saya hitung. Lalu terpikir: bagaimana dengan kaki tiga alat ukur saya? 23.
+planet.87.hardstart.2.ring: Ganjil lagi. Jadi dia beraksi lagi, dan dua unitnya sekarang pangkat 2.
+planet.87.visit.1.level: 22. Saya hitung tiap pagi.|Angka yang bagus.

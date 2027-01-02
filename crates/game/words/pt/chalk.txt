@@ -1,0 +1,84 @@
+# White shell in our houses. Level is "Nível", he, a "topógrafo". Even is "par", odd "ímpar". Too many is "sobrando".
+# A tile is "casa", so our houses are "bases" here. "Nivelado" is level: the play on his name on planet 86 holds.
+galaxy.chalk: Giz
+galaxy.chalk.loss.1.level: Obrigado pelas casas. Já vou contar de novo.
+
+planet.84: Aviso
+planet.84.card: Uma casa aqui está sobrando.|Ele tira as nossas para achar.
+planet.84.start.1.ring: Uma carta de quem está morando nas nossas bases em Giz. "O planeta de vocês tem uma casa a mais na largura. Já começamos o conserto."
+planet.84.start.2.level: Bom dia. Sou Nível, topógrafo. O planeta de vocês tem 53 casas, e dois lados não podem dividir 53 por igual.
+planet.84.start.3.ring: Ele tem razão. A metade de 53 não dá casas inteiras.
+planet.84.start.4.hood: Não ajuda ele.
+planet.84.start.5.level: Portanto, uma casa está sobrando, e ninguém sabe qual. Eu tiro uma por uma e conto de novo.
+planet.84.claim.1.ring: O pessoal dele anda 6 casas na própria terra, o nosso anda 4. Nesta faixa, ele vai de uma ponta à outra numa jogada.
+planet.84.rival.1.level: Este ano, ficamos com as bases de vocês. Seis lados, todos iguais. Eu medi. Boas bases.
+planet.84.rival.2.ring: Muito obrigado.
+planet.84.rival.3.hood: Anel.
+planet.84.midway.1.level: Vou levar esta. Um momento. 53. Não era esta.
+planet.84.midway.2.ring: O senhor tirou a casa de nós e ficou com ela. O planeta tem tantas casas quanto antes.
+planet.84.midway.3.level: É verdade. Terei que levar as casas para mais longe.
+planet.84.win.1.level: Agora a maior parte é de vocês. E, somando tudo, continuam sendo 53.
+planet.84.win.2.hood: Então a que está sobrando agora é nossa.
+planet.84.win.3.level: É possível. Vou procurar nos próximos planetas. Todos têm uma casa a mais na largura.
+planet.84.again.1.level: Bom dia. Vocês voltaram. Isso não dá nenhuma casa a mais. Eu conferi.
+planet.84.hardstart.1.level: Contei de novo durante a noite. Continuam sendo 53. Então recomeço, com mais gente e mais cedo.
+planet.84.hardstart.2.ring: Agora são mais, e estão gananciosos. Ele tira uma casa nossa no turno 2 e outra no turno 5.
+planet.84.visit.1.level: 53 casas. Contei de novo.|Continuam sendo 53.
+
+planet.85: Peneira
+planet.85.card: Na dúvida, ele tirou a casa.|A terra está por um fio.
+planet.85.start.1.level: Já estive aqui. Tirei todas as casas de que eu não tinha certeza.
+planet.85.start.2.hood: Isso aqui é só buraco.
+planet.85.start.3.level: De muitas eu não tinha certeza. Agora são 45. Continua ímpar.
+planet.85.start.4.ring: É isto que ele nos deixa: fios entre buracos. Partes inteiras dependem de uma casa só, as dele e as nossas. Proteja essas casas.
+planet.85.midway.1.level: Talvez seja esta.
+planet.85.midway.2.ring: Uma casa, e a nossa terra virou duas. Agora cada uma tem a própria base e o próprio estoque.
+planet.85.midway.3.ring: A terra dele também depende de casas isoladas. Tome uma, e o que fica atrás dela se separa do resto.
+planet.85.win.1.level: Vocês cortaram a minha terra com uma casa. Uma única casa.
+planet.85.win.2.level: Eu sempre disse que cada casa conta. Ninguém escuta.
+planet.85.win.3.hood: Ele está orgulhoso de você.
+planet.85.again.1.level: Bom dia. Não devolvi nada ao lugar. Ainda não tenho certeza.
+planet.85.hardstart.1.level: Estive aqui de novo ontem à noite. Mais duas casas me pareceram erradas.
+planet.85.hardstart.2.ring: Por isso a nossa terra já começa dividida em duas. E o pessoal dele ficou ganancioso.
+planet.85.visit.1.level: 45 casas e 10 buracos.|Agora conto os buracos também.
+
+planet.86: Meio a meio
+planet.86.card: Uma linha corta o planeta.|Uma casa fica bem na linha.
+planet.86.start.1.level: Tracei uma linha. 18 casas para vocês, 18 para mim e uma em cima da linha. Essa está sobrando.
+planet.86.start.2.hood: Se está sobrando, eu fico com ela.
+planet.86.start.3.level: Eu mesmo vou tirar. E mais uma, por segurança.
+planet.86.start.4.ring: Uma, e mais uma por segurança. São duas. E ímpar menos dois é ímpar.
+planet.86.start.5.level: É uma maneira de ver.
+planet.86.claim.1.ring: Aqui não há casa livre. Vence quem tiver mais da metade e segurar. Basta uma casa a mais que ele.
+planet.86.midway.1.level: Vocês têm mais do que eu. Isso não está nivelado. Vou pegar uma de volta.
+planet.86.midway.2.ring: Ele igualou. Abra duas casas de vantagem. Aí ele pode levar uma.
+planet.86.win.1.level: Vocês têm mais. Eu tenho menos. Aqui nada está nivelado.
+planet.86.win.2.ring: Nunca esteve. No último planeta, eu conto junto com o senhor.
+planet.86.win.3.level: Faria isso mesmo?
+planet.86.win.4.hood: Eu também sei contar. Só que ninguém me pergunta.
+planet.86.again.1.level: Bom dia. A linha está onde estava. Tracei outra vez, para ter certeza.
+planet.86.hardstart.1.level: Tracei a linha de novo. Mais reta. Agora ela passa um pouco mais perto da base de vocês.
+planet.86.hardstart.2.ring: Ele começa com cinco casas a mais que nós. E vai igualar duas vezes.
+planet.86.visit.1.level: 18 e 18, e mais uma.|Ela continua no lugar.
+
+planet.87: Última casa
+planet.87.card: O menor. Todos os caminhos|passam pela casa dele.
+planet.87.start.1.level: O último. 21 casas. Tirei todas as que pude, e é ímpar.
+planet.87.start.2.ring: Desta vez, eu conto junto com o senhor.
+planet.87.start.3.hood: Anel. Lá vem você de novo.
+planet.87.start.4.ring: Aqui todos os caminhos passam por uma casa, e a base dele está em cima dela. Só uma patente 2 entra em bases.
+planet.87.midway.1.level: Vocês estão em cima da minha casa. Eu nunca a tinha visto de fora.
+planet.87.midway.2.ring: O senhor contou essa?
+planet.87.midway.3.level: Ninguém conta a casa em que está. Está em cima dela.
+planet.87.win.1.ring: Conte de novo. Com a casa em que o senhor estava.
+planet.87.win.2.level: Um momento. 19, 20, 21. 22.
+planet.87.win.3.level: 22. É par. Sempre foi par. Em todos os planetas.
+planet.87.win.4.hood: E todas as casas que você levou embora?
+planet.87.win.5.level: Vou devolver todas. Uma de cada vez. Vou contar em voz alta.
+planet.87.win.6.level: Meu pessoal percorre uma terra inteira para medir: 6 casas por jogada, não 4. Fiquem com o Passo largo. Vocês vão longe.
+planet.87.win.7.ring: Uma conta exata. Gostei de trabalhar com ele.
+planet.87.win.8.hood: Eu sei. Eu estava lá.
+planet.87.again.1.level: Bom dia. Não se mexam, por favor. Estou contando. 22. Obrigado.
+planet.87.hardstart.1.level: Contei a minha própria casa. Depois pensei: e o tripé do meu instrumento? 23.
+planet.87.hardstart.2.ring: Deu ímpar de novo. Então ele recomeça, e duas unidades dele já são patente 2.
+planet.87.visit.1.level: 22. Conto toda manhã.|É um bom número.
