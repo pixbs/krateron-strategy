@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. Manzara.
 
 planet.52: Yeni komşu
 planet.52.card: Önce o buradaydı.|Burası senin de hoşuna gitti.
-planet.52.start.1.ring: Yeni bir galaksi. Boş görünüyor, üssümüz için de güzel bir yer.
+planet.52.start.1.ring: Yeni bir güneş sistemi. Boş görünüyor, üssümüz için de güzel bir yer.
 planet.52.start.2.lady: Affedersiniz. O nedir?
 planet.52.start.3.ring: Üssümüz. Daha yeni geldik.
 planet.52.start.4.lady bought=1: Onu satın almışsınız. Belli oluyor. Üstelik manzaramın önünde duruyor.
