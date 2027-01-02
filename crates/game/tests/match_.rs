@@ -189,7 +189,7 @@ fn a_broken_text_costs_only_itself() {
         assert!(read.playing.is_none(), "cut at {cut}");
         assert!(cut < start || (read.settings, &read.won) == (save.settings, &save.won), "cut at {cut}");
     }
-    for bad in ["match 13\nmove 9999 1\n.", "match 13\nmove 1\n.", "match 99\n.", "won 1\nplanet 2\nred 1\n."]
+    for bad in ["match 13\nmove 9999 1\n.", "match 13\nmove 1\n.", "match 999\n.", "won 1\nplanet 2\nred 1\n."]
     {
         let read = Save::read(&format!("{}{bad}\n", &text[..start]), &levels);
         assert!(read.playing.is_none(), "{bad}");
