@@ -1,0 +1,89 @@
+# Agate in simplified Chinese. What a line means: en/agate.txt.
+# Out: 出门, as one says of a person who will be back, and in is 在家. The bird: 它. Seen twice: 见过它第二次. Too surprised: 光顾着吃惊，忘了看.
+# Cage: 我, 您, 请. Whispers, short, no 啊 or 呗: those are Hood's. He says 笼子, for 鸟笼 is his name. Ring says 您 to him.
+# The watchers 看客, a search party 搜索队 支, the boardwalk 栈道, a track 脚印, a stand 看台. 120.win.4 plays on 看守: to guard is 看 and 守.
+galaxy.agate: 玛瑙
+galaxy.agate.begin.1.cage: 嘘。请小声。我看守的，是天下最稀有的鸟。从来没人见过它第二次。
+galaxy.agate.begin.2.ring: 您的笼子开着。里面是空的。
+galaxy.agate.begin.3.cage: 它只是暂时出门了。您能帮我找找吗？悄悄地。千万别让人知道。
+galaxy.agate.begin.4.hood: 他说悄悄话。我喜欢他。
+galaxy.agate.loss.1.cage: 动静太大了。请输得安静一点。然后再来吧。它出门还没回来。
+
+planet.116: 敞开的鸟笼
+planet.116.card: 天下最稀有的鸟出门了。|去找它。悄悄地。
+planet.116.start.1.cage: 您的地到哪儿，才能找到哪儿。请占地吧。看客都以为鸟在睡觉。别说破。
+planet.116.start.2.cage: 还有，请别走栈道。它会嘎吱响。一响，那头的就全醒了。
+planet.116.start.3.ring: 走栈道近，但会吵醒第二个对手。绕湖走远，谁也不会吵醒。
+planet.116.midway.1.cage: 一根羽毛。它从来不掉羽毛。看来走得很急。要不，这根不是它的。
+planet.116.midway2.1.cage: 栈道！我说过它会响的。这下他们全醒了，要来问鸟的事了。
+planet.116.midway2.2.hood: 我是踮着脚走的。
+planet.116.win.1.cage: 它不在这颗星球上。不过，您很会找。也很安静。大体上。
+planet.116.win.2.cage: 请收下这个：怎么降到陌生的地上，落地就能走。我写给鸟的。它一眼也没看。
+planet.116.win.3.ring: “空降”。买来的小队放到自己的地外面，当回合还能走。下一颗星球起就能用。
+planet.116.win.4.cage: 它也许在下一颗星球。也许在再下一颗。它爱出远门。我也是听说的。
+planet.116.again.1.cage: 嘘。您回来了。请小声。它出门还没回来，他们也还以为它在睡觉。
+planet.116.hardstart.1.cage: 有谁说漏了嘴。栈道那头的，现在都睁着一只眼睡觉。
+planet.116.visit.1.cage: 它出门还没回来。请别说出去。|您来的时候，脚步请放轻。
+
+planet.117: 脚印
+planet.117.card: 沙地上有小小的脚印。|它们在中间碰头，你得先到。
+planet.117.start.1.cage: 沙地上有脚印。很小。每一个我都看过了，凑得很近很近。
+planet.117.start.2.cage: 这里的都是看脚印的行家。他们说，您正踩在一个上面，要请您下去。
+planet.117.start.3.ring: 你会“空降”：买来的小队放到自己的地外面，还能走。买了就跑，抢先到中间。
+planet.117.midway.1.ring: 前面三根长的，后面一根短的。这片地就是一个脚印。整片都是。
+planet.117.midway.2.cage: 那不可能是我的鸟。它是从这扇小门出去的。不过，我懂笼子，不懂脚。
+planet.117.win.1.cage: 只有一个脚印，没有第二个。那它是从这儿飞走的。它会飞。这我倒知道。
+planet.117.win.2.hood: 你那只鸟，到底有多大啊？
+planet.117.win.3.cage: 从来没人见过它第二次。第一次见的，都光顾着吃惊，忘了看。
+planet.117.again.1.cage: 小脚印让风吹走了。大的那个还在。我看别处。
+planet.117.hardstart.1.cage: 看脚印的行家生气了。您把他们最好的那个踩了个遍。这回，他们先占了中间。
+planet.117.visit.1.cage: 每天早上都有新脚印。|到现在，全是您的。
+
+planet.118: 雾里看鸟
+planet.118.card: 这么大的雾，正好藏一只鸟。|来找它的，不止你一家。
+planet.118.start.1.cage: 好大的雾。我要是一只稀有的鸟，就待在这里。什么都看不见。
+planet.118.start.2.hood: 有动静。在那边。不对。在那边。
+planet.118.start.3.ring: 有雾。你的回合结束时，能看到自己的地周围两格。地拉成长条，比一团看得多。
+planet.118.midway.1.cage: 雾里还有一支搜索队。他们跟着我们的动静走。我们跟着他们的。
+planet.118.midway2.1.cage: 您听。它在唱。就是它。只在这里，在谁也看不见它的地方。请别看。
+planet.118.midway2.2.hood: 我从落地到现在，什么也没看见啊。
+planet.118.win.1.cage: 现在全都看过了，它也不出声了。只有谁都看不见的时候，它才唱。
+planet.118.win.2.ring: 那它刚才就在这里。
+planet.118.win.3.cage: 现在又不在了。我不明白。找东西，不就是靠看的吗？
+planet.118.again.1.cage: 它今天不唱。您又在看了。我也是。
+planet.118.hardstart.1.cage: 现在有三支搜索队了。个个都听见它唱。没有一个看见它。
+planet.118.visit.1.cage: 夜里它又唱了。|我没看。差一点。
+
+planet.119: 白上加白
+planet.119.card: 四支搜索队绕着圈走。|每一支都跟着前一支。
+planet.119.start.1.cage: 一颗小星球，全是白的。躲都没处躲。四支搜索队很快也会发现的。
+planet.119.start.2.hood: 那只鸟是什么颜色的？
+planet.119.start.3.cage: 白的。听说。
+planet.119.start.4.ring: 这里没有空地。每一支都跟着前一支，也有一支跟着我们。出手吧，但留神背后。
+planet.119.midway.1.cage: 在那儿！不是。那是兜帽。
+planet.119.midway.2.hood: 我站着没动。这光线一照，我差不多就是白的。
+planet.119.win.1.cage: 不在这里。也可能在，可它是白的。我们永远不会知道了。
+planet.119.win.2.ring: 有三支搜索队跟着我们来了。这已经不是秘密了。
+planet.119.win.3.cage: 还是秘密。我谁也没告诉。我只是请他们都去别处找。
+planet.119.again.1.cage: 一片白，一片静。您不在的时候，我又看了一遍。说不定正好看着它。
+planet.119.hardstart.1.cage: 三支搜索队都在这里扎营了。说是鸟会回到白的地方。不知从哪儿读来的。
+planet.119.visit.1.cage: 一片白，又安静了。|说不定它就在这儿。
+
+planet.120: 开始的地方
+planet.120.card: 大家都跑来盯着看。|等他们走了，它才回来。
+planet.120.start.1.cage: 我们回到了开始的地方。大家也都来了。还搭了看台，好把笼子看清楚些。
+planet.120.start.2.cage: 他们这么盯着，它不会回家的。它受不了被看。这个我现在知道了。
+planet.120.start.3.ring: 三群看客围着我们。清出笼子四周。看台就是哨塔，有“攻城锤”，2级拿得下。
+planet.120.midway.1.cage: 前几排已经回家了。您听。翅膀声。它在打转。请谁都别抬头。
+planet.120.midway.2.hood: 他们把望远镜落下了。我已经捡了十一副。
+planet.120.win.1.cage: 他们走了。现在，请各位转过身去。背对笼子。拜托了。
+planet.120.win.2.ring: 都转过去了。
+planet.120.win.3.cage: 它进来了。它到家了。我听见它站在横杆上。
+planet.120.win.4.cage: 我从早到晚看着它，天天看。它就走了。原来看守这一行，要守，不要看。
+planet.120.win.5.hood: 就看一眼。小小的一眼。
+planet.120.win.6.ring: 它又出门了。
+planet.120.win.7.cage: 没人看，它就会回来。一向这样。兜帽。请问，它长什么样？
+planet.120.win.8.hood: 我光顾着吃惊，忘了看。
+planet.120.again.1.cage: 它在家。请背对笼子。兜帽也请。尤其是兜帽。
+planet.120.hardstart.1.cage: 它唱了一声。整个恒星系都听见了。他们又来了，看台也更多了。
+planet.120.visit.1.cage: 它在家。大概吧。我没看。|您也请别看。

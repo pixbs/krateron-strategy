@@ -1,0 +1,87 @@
+# Cage is Gabbia, he, and says "voi". Ring says "Lei" to him. The bird is "volatile", never "uccello": with "out" and "how big" that one is rude.
+# Out is "fuori", back is "dentro". Mist is "foschia", the fog of the game "nebbia".
+galaxy.agate: Agata
+galaxy.agate.begin.1.cage: Psst. Piano, per favore. Custodisco il volatile più raro che ci sia. Nessuno l'ha mai visto due volte.
+galaxy.agate.begin.2.ring: La Sua gabbia è aperta. Ed è vuota.
+galaxy.agate.begin.3.cage: È fuori, per il momento. Mi aiutereste a cercarlo? Piano. Non deve saperlo nessuno.
+galaxy.agate.begin.4.hood: Bisbiglia. Mi piace.
+galaxy.agate.loss.1.cage: Non così forte. Perdete piano, per favore. Poi tornate. È ancora fuori.
+
+planet.116: Gabbia aperta
+planet.116.card: Il volatile più raro è fuori.|Cercalo. Senza far rumore.
+planet.116.start.1.cage: Si può cercare solo sulla propria terra. Quindi prendete terra. I curiosi di qui credono che il volatile dorma. Lasciateglielo credere.
+planet.116.start.2.cage: E non dalla passerella. Scricchiola. Quelli dall'altra parte si svegliano subito.
+planet.116.start.3.ring: La passerella è la strada corta, e sveglia un secondo rivale. La strada lunga, intorno al lago, non sveglia nessuno.
+planet.116.midway.1.cage: Una piuma. Non perde mai piume. Quindi aveva fretta. Oppure non è sua.
+planet.116.midway2.1.cage: La passerella! L'avevo detto che scricchiola. Adesso sono in piedi, e chiederanno del volatile.
+planet.116.midway2.2.hood: Io camminavo in punta di piedi.
+planet.116.win.1.cage: Su questo pianeta non c'è. Ma cercate bene. E piano. Nel complesso.
+planet.116.win.2.cage: Prendete questo. Come posarsi su terra altrui e ripartire subito. L'avevo scritto per il volatile. Non l'ha mai letto.
+planet.116.win.3.ring: Lo Sbarco. Un'unità comprata fuori dalla tua terra può muoversi subito. Ce l'hai dal prossimo pianeta.
+planet.116.win.4.cage: Forse è sul prossimo pianeta. O su quello dopo. Gli piace viaggiare, mi dicono.
+planet.116.again.1.cage: Psst. Rieccovi. Piano. È ancora fuori, e loro credono ancora che dorma.
+planet.116.hardstart.1.cage: Qualcuno ha parlato. Quelli oltre la passerella adesso dormono con un occhio aperto.
+planet.116.visit.1.cage: Ancora fuori. Non una parola.|Tornate in punta di piedi.
+
+planet.117: Impronte
+planet.117.card: Piccole impronte sulla sabbia.|Vinci la corsa al centro.
+planet.117.start.1.cage: Impronte sulla sabbia. Piccole. Le ho guardate una per una, da molto vicino.
+planet.117.start.2.cage: La gente di qui legge le impronte. Dice che voi ci state sopra, a una, e vi prega di scendere.
+planet.117.start.3.ring: Qui hai lo Sbarco: un'unità comprata fuori dalla tua terra può muoversi subito. Compra, corri, e prendi il centro prima dei Blu.
+planet.117.midway.1.ring: Tre punte lunghe davanti, una corta dietro. Tutta questa terra è un'impronta. Una sola.
+planet.117.midway.2.cage: Non può essere del mio. Il mio è uscito da questa porticina. Ma io m'intendo di gabbie, non di zampe.
+planet.117.win.1.cage: Un'impronta, e nessun'altra. Quindi da qui ha preso il volo. Sa volare. Questo, almeno, lo sapevo.
+planet.117.win.2.hood: Quanto è grande, il tuo volatile?
+planet.117.win.3.cage: Nessuno l'ha mai visto due volte. E la prima volta si è troppo sorpresi per guardare.
+planet.117.again.1.cage: Il vento ha portato via le impronte piccole. Quella grande c'è ancora. Io guardo altrove.
+planet.117.hardstart.1.cage: I lettori di impronte sono offesi. Avete calpestato la più bella. Stavolta al centro ci sono già loro.
+planet.117.visit.1.cage: Ogni mattina nuove impronte.|Sempre e solo le vostre.
+
+planet.118: Foschia
+planet.118.card: Foschia. Un buon nascondiglio.|E c'è qualcun altro che cerca.
+planet.118.start.1.cage: Foschia. Se fossi un volatile raro, sarei qui. Non si vede niente.
+planet.118.start.2.hood: Un fruscio. Laggiù. No. Là.
+planet.118.start.3.ring: Nebbia. A fine turno vedi fino a due caselle dalla tua terra. Una linea lunga e sottile vede più di una macchia tonda.
+planet.118.midway.1.cage: C'è una seconda squadra di ricerca, qui. Segue il nostro fruscio. Noi seguiamo il suo.
+planet.118.midway2.1.cage: Sentite. Canta. È lui. Solo qui, dove nessuno lo vede. Non guardate.
+planet.118.midway2.2.hood: Io non vedo niente da quando siamo atterrati.
+planet.118.win.1.cage: Ormai abbiamo guardato dappertutto, e lui tace. Cantava solo finché non si vedeva niente.
+planet.118.win.2.ring: Quindi era qui.
+planet.118.win.3.cage: E adesso non c'è più. Non capisco. Eppure è guardando che si trovano le cose.
+planet.118.again.1.cage: Oggi non canta. State guardando di nuovo. Anch'io.
+planet.118.hardstart.1.cage: Adesso le squadre sono tre. Tutte l'hanno sentito cantare. Nessuna l'ha visto.
+planet.118.visit.1.cage: Stanotte ha cantato ancora.|Non ho guardato. Quasi.
+
+planet.119: Bianco su bianco
+planet.119.card: Quattro squadre in cerchio.|Ognuna segue quella davanti.
+planet.119.start.1.cage: Un pianeta piccolo, tutto bianco. Nessun nascondiglio. Quattro squadre di ricerca stanno per scoprirlo.
+planet.119.start.2.hood: Di che colore è, il volatile?
+planet.119.start.3.cage: Bianco. Dicono.
+planet.119.start.4.ring: Qui non c'è terra libera. Ogni squadra segue quella davanti, e una segue noi. Attacca, ma guardati le spalle.
+planet.119.midway.1.cage: Eccolo! No. È Cappuccio.
+planet.119.midway.2.hood: Sono rimasto fermo. Con questa luce sono quasi bianco.
+planet.119.win.1.cage: Qui non c'è. Oppure c'è, ed è bianco. Non lo sapremo mai.
+planet.119.win.2.ring: Ci hanno seguito tre squadre. Non è più un segreto.
+planet.119.win.3.cage: Sì che lo è. Non l'ho detto a nessuno. Ho solo chiesto a tutti di cercare da un'altra parte.
+planet.119.again.1.cage: Tutto bianco, tutto tranquillo. Ho cercato ancora, mentre non c'eravate. Forse l'ho guardato dritto negli occhi.
+planet.119.hardstart.1.cage: Adesso sono accampate qui, tutte e tre. Dicono che il volatile torna sempre al bianco. L'hanno letto da qualche parte.
+planet.119.visit.1.cage: Bianco, e di nuovo silenzio.|Forse ce l'ho davanti.
+
+planet.120: Punto di partenza
+planet.120.card: Tutti sono venuti a guardare.|Lui torna quando se ne vanno.
+planet.120.start.1.cage: Eccoci di nuovo al punto di partenza. Anche tutti gli altri. Hanno montato tribune, per vedere meglio la gabbia.
+planet.120.start.2.cage: Finché restano lì a fissare, non torna a casa. Non sopporta di essere guardato. Adesso lo so.
+planet.120.start.3.ring: Tre rivali, tutto intorno. Prendi la terra vicino alla gabbia. Una tribuna è una torre, e con l'Ariete un grado 2 ci entra.
+planet.120.midway.1.cage: Le prime file sono andate a casa. Sentite. Ali. Sta volando in cerchio. Nessuno guardi in su.
+planet.120.midway.2.hood: Hanno dimenticato i binocoli. Ormai ne ho undici.
+planet.120.win.1.cage: Se ne sono andati. Adesso giratevi, tutti. Spalle alla gabbia. Per favore.
+planet.120.win.2.ring: Siamo di spalle.
+planet.120.win.3.cage: È dentro. È a casa. Lo sento sul trespolo.
+planet.120.win.4.cage: Lo guardavo tutto il giorno, ogni giorno. Per questo se n'è andato. Lo custodisco meglio voltandogli le spalle.
+planet.120.win.5.hood: Solo un'occhiata. Piccola.
+planet.120.win.6.ring: È di nuovo fuori.
+planet.120.win.7.cage: Torna quando nessuno guarda. È sempre stato così. Cappuccio. Com'era?
+planet.120.win.8.hood: Ero troppo sorpreso per guardare.
+planet.120.again.1.cage: È dentro. Spalle alla gabbia, per favore. Anche Cappuccio. Soprattutto Cappuccio.
+planet.120.hardstart.1.cage: Ha cantato, una volta sola. L'ha sentito tutto il sistema. Sono tornati, con altre tribune.
+planet.120.visit.1.cage: È dentro. Credo. Non guardo.|Non guardate neanche voi.

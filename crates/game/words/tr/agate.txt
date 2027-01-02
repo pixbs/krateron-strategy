@@ -1,0 +1,86 @@
+# Agate, the cage is open
+galaxy.agate: Akik
+galaxy.agate.begin.1.cage: Hişt. Sessiz olun, lütfen. Var olan en nadir kuşun bekçisiyim. Onu iki kez gören yok.
+galaxy.agate.begin.2.ring: Kapınız açık. İçiniz de boş.
+galaxy.agate.begin.3.cage: Şimdilik dışarıda. Aramama yardım eder misiniz? Sessizce. Kimse duymasın.
+galaxy.agate.begin.4.hood: Fısıldıyor. Sevdim onu.
+galaxy.agate.loss.1.cage: O kadar gürültü etmeyin. Sessizce kaybedin, lütfen. Sonra yine gelin. Kuş hâlâ dışarıda.
+
+planet.116: Açık kafes
+planet.116.card: En nadir kuş dışarıda.|Onu ara. Ama sessizce.
+planet.116.start.1.cage: Ancak kendi toprağınızda arayabilirsiniz. Onun için toprak alın. Buradaki gözlemciler kuşu uyuyor sanıyor. Öyle bilsinler.
+planet.116.start.2.cage: Bir de tahta köprüden geçmeyin. Gıcırdıyor. Arkasındakiler hemen uyanır.
+planet.116.start.3.ring: Tahta köprü kısa yol, ama ikinci bir rakibi uyandırır. Gölün çevresinden dolanan uzun yol kimseyi uyandırmaz.
+planet.116.midway.1.cage: Bir tüy. O hiç tüy dökmez. Demek ki acelesi vardı. Ya da tüy onun değil.
+planet.116.midway2.1.cage: Köprü! Gıcırdar demiştim. Şimdi uyandılar, kuşu da soracaklar.
+planet.116.midway2.2.hood: Parmak uçlarımda yürüdüm.
+planet.116.win.1.cage: Bu gezegende yok. Ama iyi arıyorsunuz. Hem de sessizce. Çoğunlukla.
+planet.116.win.2.cage: Bunu alın. Yabancı toprağa nasıl konulur, sonra hemen nasıl yola devam edilir. Kuş için yazmıştım. Hiç okumadı.
+planet.116.win.3.ring: Çıkarma. Yabancı toprağa satın aldığın birim de hemen yürür. Bir sonraki gezegenden itibaren senin.
+planet.116.win.4.cage: Belki sıradaki gezegendedir. Belki ondan sonrakinde. Gezmeyi severmiş. Bana öyle dediler.
+planet.116.again.1.cage: Hişt. Geri geldiniz. Sessiz olun. Kuş hâlâ dışarıda, onlar da hâlâ uyuyor sanıyor.
+planet.116.hardstart.1.cage: Biri ağzından kaçırmış. Köprünün arkasındakiler artık tek gözü açık uyuyor.
+planet.116.visit.1.cage: Hâlâ dışarıda. Kimse duymasın.|Gelirseniz usulca yürüyün.
+
+planet.117: İzler
+planet.117.card: Kumda küçük izler.|Buluştukları yere ilk sen git.
+planet.117.start.1.cage: Kumda izler var. Küçük. Hepsine tek tek baktım, çok yakından.
+planet.117.start.2.cage: Buradakiler iz okur. Şu anda bir izin üstünde duruyormuşsunuz. Oradan inmenizi istiyorlar.
+planet.117.start.3.ring: Burada Çıkarma becerisini biliyorsun: yabancı toprağa aldığın birim de hemen yürür. Al, koş, kolların buluştuğu ortaya ilk sen ulaş.
+planet.117.midway.1.ring: Önde üç uzun, arkada bir kısa. Bu toprak bir ayak izi. Tamamı.
+planet.117.midway.2.cage: Benimkinin olamaz. Benimki şu küçük kapıdan çıktı. Gerçi ben kafesten anlarım, ayaktan değil.
+planet.117.win.1.cage: Tek bir iz, ikincisi yok. Demek buradan uçmuş. Uçabiliyor. O kadarını biliyordum.
+planet.117.win.2.hood: Ne kadar büyük bu senin kuş?
+planet.117.win.3.cage: Onu iki kez gören yok. İlkinde de herkes şaşkınlıktan bakamıyor.
+planet.117.again.1.cage: Küçük izleri rüzgâr aldı. Büyüğü hâlâ orada. Görmezden geliyorum.
+planet.117.hardstart.1.cage: İz okuyanlar kızgın. En iyi izlerini baştan sona çiğnemişsiniz. Bu sefer ortada önce onlar duruyor.
+planet.117.visit.1.cage: Her sabah yeni izler var.|Hâlâ yalnız sizinkiler.
+
+planet.118: Pus
+planet.118.card: Pus. Nadir bir kuşa göre yer.|Onu bir başkası da arıyor.
+planet.118.start.1.cage: Pus. Nadir bir kuş olsam burada olurdum. Göz gözü görmüyor.
+planet.118.start.2.hood: Bir şey hışırdadı. Şurada. Yok. Orada.
+planet.118.start.3.ring: Sis. Turun bitince toprağının iki karo ötesini görürsün. İnce uzun bir hat, yuvarlak topraktan daha çok görür.
+planet.118.midway.1.cage: Burada ikinci bir arama ekibi var. Onlar bizim hışırtımızın peşinde. Biz onlarınkinin.
+planet.118.midway2.1.cage: Dinleyin. Ötüyor. Bu o. Yalnız burada, kimsenin onu görmediği yerde. Bakmayın.
+planet.118.midway2.2.hood: İndiğimizden beri hiçbir şey gördüğüm yok.
+planet.118.win.1.cage: Artık her yerine baktık, ses kesildi. Yalnız kimse görmezken ötüyordu.
+planet.118.win.2.ring: Demek ki buradaydı.
+planet.118.win.3.cage: Artık değil. Anlamıyorum. Oysa aranan şey bakarak bulunur.
+planet.118.again.1.cage: Bugün ötmüyor. Yine bakıyorsunuz. Ben de bakıyorum.
+planet.118.hardstart.1.cage: Artık üç ekip var. Öttüğünü hepsi duymuş. Gören yok.
+planet.118.visit.1.cage: Gece yine öttü.|Bakmadım. Ramak kaldı.
+
+planet.119: Beyaz üstüne beyaz
+planet.119.card: Dört ekip halka hâlinde yürür.|Herkes öndekinin peşinde.
+planet.119.start.1.cage: Küçük bir gezegen, bembeyaz. Arkasına saklanacak hiçbir şey yok. Dört arama ekibi de bunu görecek.
+planet.119.start.2.hood: Kuş ne renk?
+planet.119.start.3.cage: Beyazmış.
+planet.119.start.4.ring: Burada boş toprak yok. Her ekip öndekinin peşinde, biri de bizim peşimizde. Vur, ama arkana da bak.
+planet.119.midway.1.cage: Orada! Yok. Kukuleta'ymış.
+planet.119.midway.2.hood: Kıpırdamadan durdum. Bu ışıkta neredeyse beyazım.
+planet.119.win.1.cage: Burada yok. Ya da burada ve beyaz. Bunu hiç bilemeyeceğiz.
+planet.119.win.2.ring: Peşimizden üç ekip geldi. Bu artık sır değil.
+planet.119.win.3.cage: Sır. Kimseye söylemedim. Yalnız hepsinden başka yerde aramalarını rica ettim.
+planet.119.again.1.cage: Her yer beyaz, her yer sessiz. Siz yokken yine baktım. Belki de tam ona baktım.
+planet.119.hardstart.1.cage: Artık burada kamp kuruyorlar, üçü de. Kuş hep beyaza dönermiş. Bir yerde okumuşlar.
+planet.119.visit.1.cage: Beyaz ve yine sessiz.|Belki de tam burada.
+
+planet.120: Başladığı yer
+planet.120.card: Herkes onu seyretmeye geldi.|Onlar gidince konacak.
+planet.120.start.1.cage: Başladığımız yere döndük. Herkes de burada. Kafesi daha iyi görmek için tribün kurmuşlar.
+planet.120.start.2.cage: Onlar gözünü dikmiş bakarken eve dönmez. Bakılmaya hiç gelemiyor. Artık biliyorum.
+planet.120.start.3.ring: Üç kalabalık, dört yanımızda. Kafesin çevresini boşalt. Her tribün bir kuledir. Koçbaşı ile 2. rütbe birim içine girer.
+planet.120.midway.1.cage: Ön sıralar evine gitti. Dinleyin. Kanat sesi. Tepemizde dönüyor. Kimse yukarı bakmasın.
+planet.120.midway.2.hood: Dürbünlerini unutmuşlar. Bende on bir tane oldu.
+planet.120.win.1.cage: Gittiler. Şimdi hepiniz arkanızı dönün. Sırtlar kafese. Lütfen.
+planet.120.win.2.ring: Döndük.
+planet.120.win.3.cage: İçeride. Evinde. Tüneğe konduğunu duyuyorum.
+planet.120.win.4.cage: Ona bütün gün baktım, her gün. O yüzden gitti. Onu en iyi sırtım dönükken koruyorum.
+planet.120.win.5.hood: Bir kerecik bakayım. Azıcık.
+planet.120.win.6.ring: Yine dışarıda.
+planet.120.win.7.cage: Kimse bakmayınca geri gelir. Hep öyle oldu. Kukuleta. Nasıl bir şeydi?
+planet.120.win.8.hood: Şaşkınlıktan bakamadım.
+planet.120.again.1.cage: İçeride. Sırtlar kafese, lütfen. Kukuleta'nınki de. En çok Kukuleta'nınki.
+planet.120.hardstart.1.cage: Bir kez öttü. Bütün güneş sistemi duydu. Geri geldiler, daha çok tribünle.
+planet.120.visit.1.cage: İçeride. Galiba. Bakmıyorum.|Siz de bakmayın.

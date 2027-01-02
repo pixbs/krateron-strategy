@@ -1,4 +1,5 @@
 # Agate, the cage is open. The form of the lines: `map.txt`.
+checked
 star hole 15
 
 say begin cage low

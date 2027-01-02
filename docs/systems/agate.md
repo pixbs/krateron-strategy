@@ -13,32 +13,34 @@ Far out. Planets 116 to 120, `agate.txt`. The voice: `docs/story.md`.
 | Who speaks | Cage (`cage`), new. Ring, Hood |
 | Sides | The watchers, in up to three parties: Blue, Yellow, Green |
 | The look | Units white shell, buildings tether, colours mint on all five |
-| From the first planet to the last | Each another ground, the search goes everywhere: 116 moor, 117 dunes, 118 moss in `fog mist`, 119 white skin, 120 moor again. 120 is the planet of 116: where it began |
+| From the first planet to the last | Each another ground, the search goes everywhere: 116 moor, 117 dunes, 118 moss in `fog`, 119 white skin, 120 moor again. 120 is the planet of 116: where it began |
 | It gives | Landing, on 116 |
 | Order | 116, then 117, 118 and 119 in any order, all three open 120 |
-| Red has for certain | Rank 2, Panels, Drill, Ram. On 117 to 120 Landing is learnt at the start: it stands behind Long walk in its chain |
+| Red has for certain | Rank 2, Panels, Drill. On 117 to 120 Long walk, Ram and Landing are learnt at the start, the whole chain |
 
 ## The planets
 
-Numbers are a first guess, the bots measure them.
+Measured by the bots, `cargo x play agate`. The shape of each says its idea in the first picture. All open with `north`, so 116 and 120 are seen to be one planet.
 
 | Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway |
 |---|---|---|---|---|---|---|
-| 116 The open cage | Quietly. The short way to the wide land leads over the boardwalk, and that wakes a second rival: the watchers behind it found a base and come out. The long way round the lake wakes nobody. Fast and loud, or slow and quiet | n 5, some 50 land, moor. Red at the cage in the middle, Blue in the east. West of the lake the wide land, nobody's. Into it: the boardwalk, one tile, or the long way round | Red: two units, 6 ore. Blue: two units, plays short, hostility 30, can learn Rank 2. Yellow: nothing until it wakes, then short, hostility 60 | 60 % for 3 turns | Red takes the boardwalk and has two rivals. Or goes round so slowly that Blue has the wide land first | `when tile` the boardwalk `taken`: three tiles behind it are Yellow's, with two units. `when land 40`: he only speaks |
-| 117 Tracks | Landing: a unit that is bought onto strange land still moves. So each unit bought is two tiles in its first turn. Five small plates lie in a row, joined by single tiles, and Blue comes from the other end: who is first on the middle plate holds three of five | n 5, some 50 land, dunes. Five plates of ten tiles from south to north, a rock on each | Red: one unit, 12 ore, Landing. Blue: three units, 4 ore, Rank 2, plays short, hostility 40 | 60 % for 3 turns | Blue stands on the middle plate first and shuts the single tile | `when tile` the rock of the middle plate `taken`: he only speaks |
-| 118 Mist | Fog. Each side sees two tiles around its land and units, and a second search party is in here somewhere. A long thin line of land sees more than a round one: look first, then take | n 5, some 54 land, moss that winds between black bays, `fog mist`. The two bases far apart | Red: two units, 8 ore. Blue: two units, Rank 2, plays short, hostility 40 | 60 % for 3 turns | Red grows round and blind. Blue's line comes out of the mist where nobody stands | `when round 5` and `when land 35`: he only speaks |
-| 119 White on white | Four search parties on the smallest planet far out. There is no back land: every tile is a border, and a base stands three steps from the next. Who strikes first has two others at its back | n 3, some 36 land, white skin, bare. Four bases in a square | Red, Blue, Yellow, Green: nine tiles, two units and 6 ore each. All three play short, hostility 50, Rank 2 | 40 % for 2 turns | Red takes a base and loses its own behind it | `when round 4`: he only speaks |
-| 120 Where it began (final) | Red stands in the middle, three crowds stand around it. Every side is a neighbour, and each crowd has built stands to see better: towers. A unit of rank 2 with Ram walks into a stand. Clear one crowd at a time, the other two fill the room | The planet of 116, all of it lived in now. Red at the cage in the middle with seven tiles. Blue east, Yellow west on the wide land, Green north, two towers each | Red: three units, one of rank 2, 10 ore. Each crowd: three units, Rank 2, plays short, hostility 40 | 40 % for 3 turns | Red strikes at all three at once and is thin everywhere | `when land 30`: 5 ore for Red |
+| 116 The open cage | Quietly. The boardwalk is the short way to the wide land, and it wakes a second rival: the watchers behind it found a base and come out. The long way round the lake wakes nobody. Fast and loud, or slow and quiet | n 5, 47 land, moor. The cage on its island of six tiles in the middle of a round lake, a shore two tiles wide all around it, wider in the west. Two ways off the island, one tile each: the boardwalk in the west, a causeway in the south. Blue in the east | Red: two units, 4 ore. Blue: two units, 8 ore, plays random, hostility 60, can learn Rank 2. Yellow: nothing until it wakes, then random, hostility 80 | 60 % for 3 turns | Red takes the boardwalk and has two rivals. Or goes round so slowly that Blue has the wide land first | `when land 40`: he only speaks. `when tile` the boardwalk `taken`: three tiles behind it are Yellow's, with two units and 4 ore |
+| 117 Tracks | The land is the track of a bird: three long toes in front, a short one behind. Nobody down there has noticed. Where the toes meet one holds all of them, and Blue is nearer. Landing: each unit bought is two tiles in its first turn, so a store of ore is a run, straight to the middle | n 7, 44 land, dunes. Four toes two to three tiles wide that meet in the south of the middle, and a claw of spires at the tip of each. Red at the heel, Blue at the tip of the middle toe | Red: one unit, 9 ore. Blue: three units, 6 ore, Rank 2, plays short, hostility 60 | 60 % for 3 turns | Red spends its ore on a skill, or runs to the middle, and its units starve or stand there alone. Or Blue is there first | `when land 40`: Ring sees from above what the land is |
+| 118 Mist | Fog. Each side sees two tiles around its land, brought up to date when its turn ends, and a second search party is in here somewhere. A long thin line of land sees more than a round one: look first, then take. The short ways are found only by who looks | n 6, 51 land, moss. Three strands side by side, two black bays between them. At the far ends the strands join, the long way. One tile crosses each bay, the short way. Red at the lower end of the left strand, Blue at the upper end of the right one | Red: two units, 6 ore. Blue: three units, 8 ore, Rank 2, plays short, hostility 60 | 60 % for 3 turns | Red grows round and blind. Blue's line comes out of the mist over a way that nobody has seen | `when round 5` and `when land 35`: he only speaks |
+| 119 White on white | No land is free. Four search parties walk in a ring around a lake, each follows the one ahead, and the units of each stand behind the base of the next. Strike ahead, and the one behind you does the same to you | n 4, the smallest, 28 land, white skin, bare. A ring two tiles wide, four parts of seven tiles: Red in the south, Yellow in the west, Green in the north, Blue in the east, and so they walk | Each: seven tiles, two units, 4 ore. All three play short, hostility 40, and can learn Rank 2. Red has it | 60 % for 3 turns | Red takes the base ahead and loses its own behind it | `when round 4`: he only speaks |
+| 120 Where it began (final) | Red stands in the middle, three crowds stand on the shore around it and stare. Each has built two stands at the water: towers. A unit of rank 2 with Ram walks into a stand. Clear one crowd, the other two fill the room | The planet of 116, with one boardwalk more in the north. Red on the island, Blue east, Yellow west on the wide land, Green north. The south is free | Red: three units, one of rank 2, 14 ore. Each crowd: two units, two towers, 2 ore, Rank 2, plays short, hostility 20 | 55 % for 3 turns | Red strikes at all three at once and is thin everywhere | `when land 30`: 5 ore for Red |
+
+Changed from the script: 117 was five plates in a row, a plain race. 119 was an even match of four around a middle. 116 and 120 had the cage in open land: now the lake is between it and those who stare.
 
 ## The second visit
 
 | Planet | Why there is trouble again | What is other on the map |
 |---|---|---|
-| 116 | Somebody talked | Yellow is awake from the start |
-| 117 | The track readers are cross: you walked over their best tracks | Blue holds the middle plate from the start |
-| 118 | Everybody heard it sing | A third party, Yellow, is in the mist |
-| 119 | They camp here now | The three start with a unit more, and 45 % is asked for |
-| 120 | It sang once, and the whole system heard | Two stands more for each crowd, and they play greedy |
+| 116 | Somebody talked | Yellow is awake from the start, and both play short |
+| 117 | The track readers are cross: you walked over their best track | Blue holds the middle from the start, with a unit of rank 2 in it |
+| 118 | Everybody heard it sing | A third party, Yellow, is in the middle of the mist. Both play greedy |
+| 119 | They camp here now | All three have Rank 2 and 7 ore at the start |
+| 120 | It sang once, and the whole system heard | One stand more for each crowd, 4 ore each, and they play greedy |
 
 ## The words
 

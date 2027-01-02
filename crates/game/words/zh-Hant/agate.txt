@@ -1,0 +1,89 @@
+# Agate in traditional Chinese, for Taiwan. What a line means: en/agate.txt.
+# Out: 出門, as one says of a person who will be back, and in is 在家. The bird: 牠. Seen twice: 見過牠第二次. Too surprised: 太驚訝，忘了看.
+# Cage: 我, 您, 請, 麻煩您. Whispers, short, no 啦, 喔 or 耶: those are Hood's. He says 籠子, for 鳥籠 is his name. Ring says 您 to him.
+# The watchers 賞鳥客, a search party 搜尋隊 支, the boardwalk 棧道, a track 腳印, a stand 看台 座.
+galaxy.agate: 瑪瑙
+galaxy.agate.begin.1.cage: 噓。請小聲一點。我看守全銀河最稀有的鳥。從來沒有人見過牠第二次。
+galaxy.agate.begin.2.ring: 您的籠子開著。而且是空的。
+galaxy.agate.begin.3.cage: 牠只是暫時出門。可以請您幫忙找嗎？小聲地找。不能讓別人知道。
+galaxy.agate.begin.4.hood: 他講悄悄話耶。我喜歡他。
+galaxy.agate.loss.1.cage: 太大聲了。輸的時候請小聲一點。然後再來。牠出門還沒回來。
+
+planet.116: 開著的鳥籠
+planet.116.card: 全銀河最稀有的鳥出門了。|去找牠。小聲一點。
+planet.116.start.1.cage: 您的土地到哪裡，才能找到哪裡。請佔地。賞鳥客都以為牠在睡覺。請別說破。
+planet.116.start.2.cage: 還有，請不要走棧道。它會嘎吱嘎吱叫。另一頭的馬上就會醒。
+planet.116.start.3.ring: 走棧道比較近，但會吵醒第二個對手。繞湖比較遠，但誰都不會醒。
+planet.116.midway.1.cage: 一根羽毛。牠從來不掉羽毛。所以牠走得很急。不然，就不是牠的羽毛。
+planet.116.midway2.1.cage: 棧道！我說過它會叫的。現在他們都起來了，等一下就會問鳥在哪裡。
+planet.116.midway2.2.hood: 我有踮腳尖耶。
+planet.116.win.1.cage: 牠不在這顆星球上。不過，您很會找。也很安靜。大部分的時候。
+planet.116.win.2.cage: 這個請您帶著。怎麼降落在陌生的地方，馬上再走。我寫給牠的。牠沒讀過。
+planet.116.win.3.ring: 「空降」。買來的小隊放在自己的地外面，當回合也能走。下一顆星球起就能用。
+planet.116.win.4.cage: 牠可能在下一顆星球。也可能在下下一顆。牠喜歡出遠門。我聽說的。
+planet.116.again.1.cage: 噓。您回來了。請小聲。牠出門還沒回來，他們也還以為牠在睡覺。
+planet.116.hardstart.1.cage: 有人說出去了。棧道另一頭的，現在睡覺都睜著一隻眼睛。
+planet.116.visit.1.cage: 牠出門還沒回來。請保密。|您來的時候，請走輕一點。
+
+planet.117: 腳印
+planet.117.card: 沙地上有小小的腳印。|全都在中間交會。你要先到。
+planet.117.start.1.cage: 沙地上有腳印。小小的。每一個我都看過了，靠得非常近。
+planet.117.start.2.cage: 這裡的居民會看腳印。他們說，您現在就站在一個上面。麻煩您離開。
+planet.117.start.3.ring: 你會「空降」：買來的小隊放在自己的土地外面，也能走。買了就跑，先到中間。
+planet.117.midway.1.ring: 前面三根長的，後面一根短的。這片土地是一個腳印。整片都是。
+planet.117.midway.2.cage: 那不會是我的鳥。牠是從這扇小門出去的。不過我懂的是籠子，不是腳。
+planet.117.win.1.cage: 只有一個腳印，沒有第二個。所以牠從這裡飛走了。牠會飛。這點我知道。
+planet.117.win.2.hood: 你的鳥到底多大隻啊？
+planet.117.win.3.cage: 從來沒有人見過牠第二次。第一次見到的，都太驚訝，忘了看。
+planet.117.again.1.cage: 小腳印被風吹掉了。大的還在。我都假裝沒看到。
+planet.117.hardstart.1.cage: 看腳印的居民很不高興。您把他們最好的那個從頭踩到尾。這次他們先到中間。
+planet.117.visit.1.cage: 每天早上都有新的腳印。|目前都是您的。
+
+planet.118: 霧裡
+planet.118.card: 起霧了。稀有的鳥會躲在這裡。|也有別人在找。
+planet.118.start.1.cage: 起霧了。如果我是一隻稀有的鳥，就會在這裡。什麼都看不到。
+planet.118.start.2.hood: 有聲音。那邊。不對。那邊啦。
+planet.118.start.3.ring: 有霧。你的回合結束時，看得到土地周圍兩格。細細長長的，比圓圓一塊看得多。
+planet.118.midway.1.cage: 霧裡還有另一支搜尋隊。他們跟著我們的聲音走。我們跟著他們的。
+planet.118.midway2.1.cage: 您聽。牠在唱歌。是牠。就在這裡，沒有人看得到的地方。請不要看。
+planet.118.midway2.2.hood: 我從降落到現在，什麼都沒看到喔。
+planet.118.win.1.cage: 現在整片都看過了，牠就安靜了。大家都看不到的時候，牠才唱。
+planet.118.win.2.ring: 所以牠剛剛在這裡。
+planet.118.win.3.cage: 現在不在了。我不懂。找東西，不是都用看的嗎？
+planet.118.again.1.cage: 牠今天不唱。您又在看了。我也是。
+planet.118.hardstart.1.cage: 現在有三支搜尋隊。每一支都聽到牠唱歌。沒有一支看到牠。
+planet.118.visit.1.cage: 晚上牠又唱歌了。|我沒有看。差一點。
+
+planet.119: 一片白
+planet.119.card: 四支搜尋隊繞著圈走。|每一支都跟著前面那支。
+planet.119.start.1.cage: 一顆小星球，全是白的。沒有地方可以躲。四支搜尋隊也會發現這件事。
+planet.119.start.2.hood: 鳥是什麼顏色的啊？
+planet.119.start.3.cage: 白色。據說。
+planet.119.start.4.ring: 這裡沒有空地。每一支都跟著前面那支，也有一支跟著我們。出手吧，小心後面。
+planet.119.midway.1.cage: 在那裡！不對。那是兜帽。
+planet.119.midway.2.hood: 我站著都沒動喔。在這種光線下，我幾乎是白的耶。
+planet.119.win.1.cage: 不在這裡。或者在，但牠是白的。我們永遠不會知道。
+planet.119.win.2.ring: 有三支搜尋隊跟著我們來。這已經不是秘密了。
+planet.119.win.3.cage: 還是秘密。我誰都沒說。我只是請他們都去別的地方找。
+planet.119.again.1.cage: 全是白的，很安靜。您不在的時候，我又看了一次。說不定剛好看著牠。
+planet.119.hardstart.1.cage: 三支搜尋隊都在這裡露營了。說是鳥會回到白色的地方。不知道在哪裡讀到的。
+planet.119.visit.1.cage: 還是白的，又安靜了。|說不定牠就在這裡。
+
+planet.120: 最初的地方
+planet.120.card: 大家都跑來盯著看。|等他們走了，牠才會回來。
+planet.120.start.1.cage: 我們回到最初的地方。大家也都來了。還搭了看台，想把籠子看清楚一點。
+planet.120.start.2.cage: 他們這樣盯著，牠不會回家的。牠受不了被看。我現在知道了。
+planet.120.start.3.ring: 三面都是賞鳥客。先清出籠子四周。看台就是哨塔，有「攻城槌」，2級拿得下。
+planet.120.midway.1.cage: 前幾排已經回家了。您聽。翅膀的聲音。牠在繞圈。請大家不要抬頭。
+planet.120.midway.2.hood: 他們忘了帶走望遠鏡。我已經有十一副了喔。
+planet.120.win.1.cage: 他們走了。現在請大家轉過身去。背對籠子。拜託了。
+planet.120.win.2.ring: 我們轉過去了。
+planet.120.win.3.cage: 牠進來了。牠回家了。我聽得到牠站在棲木上。
+planet.120.win.4.cage: 我以前整天看著牠，每天都看。所以牠才走。背對著牠，我才守得最好。
+planet.120.win.5.hood: 看一眼就好。一下下啦。
+planet.120.win.6.ring: 牠又出門了。
+planet.120.win.7.cage: 沒有人看，牠就會回來。一直都是這樣。兜帽。請問，牠長什麼樣子？
+planet.120.win.8.hood: 我太驚訝，忘了看。
+planet.120.again.1.cage: 牠在家。請背對籠子。兜帽也是。尤其是兜帽。
+planet.120.hardstart.1.cage: 牠唱了一聲。整個恆星系都聽到了。他們又來了，看台還變多了。
+planet.120.visit.1.cage: 牠在家。應該吧。我沒有看。|也請您不要看。

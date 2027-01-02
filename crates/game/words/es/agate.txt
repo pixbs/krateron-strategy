@@ -1,0 +1,87 @@
+# Cage is Jaula, `él`, and says `ustedes`. The bird is `el ave`, `ella`: `pájaro` would be a small one. Out is `fuera`, back is `dentro`.
+# Mist is `bruma`, the fog of the game `niebla`.
+galaxy.agate: Ágata
+galaxy.agate.begin.1.cage: Psst. Bajito, por favor. Custodio el ave más rara que existe. Nadie la ha visto dos veces.
+galaxy.agate.begin.2.ring: Su jaula está abierta. Y vacía.
+galaxy.agate.begin.3.cage: De momento está fuera. ¿Me ayudarían a buscarla? Sin ruido. Que no se entere nadie.
+galaxy.agate.begin.4.hood: Susurra. Me cae bien.
+galaxy.agate.loss.1.cage: Más bajito. Pierdan sin ruido, por favor. Y luego vuelvan. Sigue fuera.
+
+planet.116: La jaula abierta
+planet.116.card: El ave más rara está fuera.|Búscala. Sin ruido.
+planet.116.start.1.cage: Solo se puede buscar en terreno propio. Así que tomen terreno. Los curiosos de aquí creen que el ave duerme. Que lo sigan creyendo.
+planet.116.start.2.cage: Y por la pasarela no. Cruje. Los de detrás se despiertan enseguida.
+planet.116.start.3.ring: La pasarela es el camino corto, y despierta a un segundo rival. El camino largo, alrededor del lago, no despierta a nadie.
+planet.116.midway.1.cage: Una pluma. Nunca pierde plumas. Así que tenía prisa. O la pluma no es suya.
+planet.116.midway2.1.cage: ¡La pasarela! Ya dije que cruje. Ahora están despiertos, y van a preguntar por el ave.
+planet.116.midway2.2.hood: Yo iba de puntillas.
+planet.116.win.1.cage: En este planeta no está. Pero buscan bien. Y sin ruido. En general.
+planet.116.win.2.cage: Tomen esto. Cómo posarse en suelo ajeno y seguir sin esperar. Lo escribí para el ave. Nunca lo leyó.
+planet.116.win.3.ring: La Avanzada. Una unidad que compres fuera de tu territorio aún puede moverse. La tendrás desde el próximo planeta.
+planet.116.win.4.cage: Quizá esté en el próximo planeta. O en el de después. Le gusta viajar, según me cuentan.
+planet.116.again.1.cage: Psst. Han vuelto. Sin ruido. Sigue fuera, y ellos siguen creyendo que duerme.
+planet.116.hardstart.1.cage: Alguien habló. Los de la pasarela duermen ahora con un ojo abierto.
+planet.116.visit.1.cage: Sigue fuera. Ni una palabra.|Vuelvan de puntillas.
+
+planet.117: Huellas
+planet.117.card: Huellas pequeñas en la arena.|Gana la carrera al centro.
+planet.117.start.1.cage: Huellas en la arena. Pequeñas. Las he mirado una por una, muy de cerca.
+planet.117.start.2.cage: La gente de aquí lee huellas. Dicen que ustedes están encima de una, y que hagan el favor de bajarse.
+planet.117.start.3.ring: Aquí tienes la Avanzada: una unidad que compres fuera de tu territorio aún puede moverse. Compra, corre y llega antes al centro.
+planet.117.midway.1.ring: Tres largos delante, uno corto detrás. Todo este terreno es una huella. Una sola.
+planet.117.midway.2.cage: No puede ser de la mía. La mía salió por esta puertecita. Aunque yo entiendo de jaulas, no de patas.
+planet.117.win.1.cage: Una huella, y ninguna más. Así que desde aquí voló. Sabe volar. Eso, al menos, ya lo sabía.
+planet.117.win.2.hood: ¿Y qué tamaño tiene tu ave?
+planet.117.win.3.cage: Nadie la ha visto dos veces. Y la primera vez, la sorpresa no deja mirar.
+planet.117.again.1.cage: El viento se llevó las huellas pequeñas. La grande sigue ahí. Yo miro hacia otro lado.
+planet.117.hardstart.1.cage: Los lectores de huellas están molestos. Ustedes les pisaron la mejor. Esta vez ya están ellos en el centro.
+planet.117.visit.1.cage: Huellas nuevas cada mañana.|Y siempre son de ustedes.
+
+planet.118: Bruma
+planet.118.card: Bruma. Buen escondite para un|ave rara. Alguien más busca.
+planet.118.start.1.cage: Bruma. Si yo fuera un ave rara, estaría aquí. No se ve nada de nada.
+planet.118.start.2.hood: Oí un ruido. Allí. No. Allá.
+planet.118.start.3.ring: Niebla. Al acabar tu turno, ves hasta dos casillas más allá de tu territorio. Una línea larga y fina ve más que un círculo.
+planet.118.midway.1.cage: Por aquí anda otro grupo de búsqueda. Ellos siguen nuestro ruido. Nosotros, el de ellos.
+planet.118.midway2.1.cage: Escuchen. Canta. Es ella. Solo aquí, donde nadie la ve. No miren.
+planet.118.midway2.2.hood: Yo no he visto nada desde que aterrizamos.
+planet.118.win.1.cage: Ya hemos mirado en todas partes, y se ha callado. Solo cantaba mientras nadie veía nada.
+planet.118.win.2.ring: Entonces estaba aquí.
+planet.118.win.3.cage: Y ya no está. No lo entiendo. Si las cosas se encuentran mirando.
+planet.118.again.1.cage: Hoy no canta. Ustedes están mirando otra vez. Yo también.
+planet.118.hardstart.1.cage: Ahora son tres grupos. Todos la oyeron cantar. Ninguno la vio.
+planet.118.visit.1.cage: Cantó otra vez, de noche.|No miré. Casi nada.
+
+planet.119: Blanco sobre blanco
+planet.119.card: Cuatro grupos en círculo.|Cada uno sigue al de delante.
+planet.119.start.1.cage: Un planeta pequeño, todo blanco. No hay dónde esconderse. Cuatro grupos de búsqueda están a punto de descubrirlo.
+planet.119.start.2.hood: ¿De qué color es el ave?
+planet.119.start.3.cage: Blanca. Eso dicen.
+planet.119.start.4.ring: Aquí no hay terreno libre. Cada grupo sigue al de delante, y uno nos sigue a nosotros. Ataca, pero mira también atrás.
+planet.119.midway.1.cage: ¡Ahí! No. Es Capucha.
+planet.119.midway.2.hood: Me quedé quieto. Con esta luz soy casi blanco.
+planet.119.win.1.cage: Aquí no está. O está, y es blanca. Nunca lo sabremos.
+planet.119.win.2.ring: Nos siguieron tres grupos. Ya no es un secreto.
+planet.119.win.3.cage: Sí lo es. No se lo dije a nadie. Solo les pedí a todos que buscaran en otra parte.
+planet.119.again.1.cage: Todo blanco, todo en calma. Volví a buscar mientras ustedes no estaban. Puede que la haya mirado de frente.
+planet.119.hardstart.1.cage: Ahora acampan aquí, los tres. Dicen que el ave siempre vuelve al blanco. Lo leyeron en alguna parte.
+planet.119.visit.1.cage: Blanco, y otra vez en calma.|Quizá la tengo delante.
+
+planet.120: Donde todo empezó
+planet.120.card: Vinieron todos a mirar.|Ella vuelve cuando se van.
+planet.120.start.1.cage: Estamos otra vez donde empezamos. Todos los demás también. Han montado gradas, para ver mejor la jaula.
+planet.120.start.2.cage: Mientras sigan ahí mirando, no vuelve a casa. No soporta que la miren. Ahora lo sé.
+planet.120.start.3.ring: Tres rivales, todo alrededor. Toma el terreno junto a la jaula. Una grada es una torre, y con el Ariete un rango 2 entra en ella.
+planet.120.midway.1.cage: Las primeras filas se han ido a casa. Escuchen. Alas. Está dando vueltas. Que nadie mire hacia arriba.
+planet.120.midway.2.hood: Se dejaron los binoculares. Ya tengo once.
+planet.120.win.1.cage: Se han ido. Ahora dense la vuelta, todos. De espaldas a la jaula. Por favor.
+planet.120.win.2.ring: Estamos de espaldas.
+planet.120.win.3.cage: Está dentro. Está en casa. La oigo en su percha.
+planet.120.win.4.cage: La miraba todo el día, todos los días. Por eso se fue. Como mejor la custodio es de espaldas.
+planet.120.win.5.hood: Solo una mirada. Pequeñita.
+planet.120.win.6.ring: Está fuera otra vez.
+planet.120.win.7.cage: Vuelve cuando nadie mira. Siempre ha sido así. Capucha. ¿Cómo era?
+planet.120.win.8.hood: La sorpresa no me dejó mirar.
+planet.120.again.1.cage: Está dentro. De espaldas a la jaula, por favor. Capucha también. Capucha sobre todo.
+planet.120.hardstart.1.cage: Cantó, una vez. Lo oyó todo el sistema. Han vuelto, con más gradas.
+planet.120.visit.1.cage: Está dentro. Creo. Yo no miro.|Ustedes tampoco, por favor.
