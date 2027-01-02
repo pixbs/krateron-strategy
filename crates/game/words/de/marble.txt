@@ -58,6 +58,7 @@ planet.110.start.1.commander: Frage vier. Wie nah darf eine Mauer stehen? Hier i
 planet.110.start.2.hood: Aber wir sagen doch nie etwas.
 planet.110.start.3.commander: Eben. Darum ist es ja so spannend.
 planet.110.start.4.ring: Zu Beginn deiner Züge 4 und 7 kommen Mauern, zwischen den Felsnadeln. Wo eine Einheit von uns steht, kann er nicht bauen.
+planet.110.start.5.ring: Ramme und Eilmarsch hast du hier schon gelernt. Ein Rang 2 zieht auf Türme, und alle Einheiten ziehen auf unserem Land 6 Felder weit.
 planet.110.midway.1.commander: Die zweite Mauer. Ist das zu nah? Sie würden es doch sagen, oder?
 planet.110.midway2.1.hood: Stopp. Stopp! Warum schreibt das keiner auf?
 planet.110.midway2.2.commander: Nicht Sie, bitte. Ich frage die stille Person neben Ihnen.

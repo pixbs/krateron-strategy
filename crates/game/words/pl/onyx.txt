@@ -4,14 +4,14 @@ galaxy.onyx: Onyks
 galaxy.onyx.loss.1.knight: Trzyma się. Trochę. Proszę spróbować jeszcze raz.
 
 planet.75: Przysięga
-planet.75.card: Cztery małe posterunki, cztery|wieże. Strzeże ich po trochu.
+planet.75.card: Cztery wysokie bazy, za każdą|mała wieża. Trochę strzeżone.
 planet.75.start.1.knight: Stać. Ta planeta jest pod moją strażą. Przysiągłem z całego serca strzec jednej planety.
 planet.75.start.2.ring: Tej?
 planet.75.start.3.knight: Jestem prawie pewien. Była okrągła. Dlatego strzegę wszystkich. Po trochu.
 planet.75.start.4.hood: Zapomniałeś której.
 planet.75.start.5.knight: Nie zapomniałem. Jestem sumienny.
 planet.75.start.6.ring: Rycerz czuje to w piersi, gdy pada planeta, której przysiągł strzec. Odbierzemy panu tę. Wtedy będzie pan wiedział.
-planet.75.start.7.ring: Cztery małe posterunki, każdy z własną bazą. A on wymienia 4 energii na 1 rudę. Bierz je po kolei.
+planet.75.start.7.ring: Cztery wysokie szpice to jego bazy, małe wieże stoją za nimi. A on wymienia 4 energii na 1 rudę. Bierz posterunki po kolei.
 planet.75.claim.1.knight: To wysoce niestosowne. Proszę kontynuować.
 planet.75.midway.1.knight: Brakuje mi rudy. Oddałem za nią ciepło swoich kuchni. Kolacja będzie dziś zimna.
 planet.75.midway.2.ring: Wymienił energię na rudę. Przy jego posterunkach pojawią się nowe oddziały.

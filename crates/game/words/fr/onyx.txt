@@ -4,14 +4,14 @@ galaxy.onyx: Onyx
 galaxy.onyx.loss.1.knight: Cela tient. Un peu. Essayez encore, je vous en prie.
 
 planet.75: Le serment
-planet.75.card: Quatre postes avec bastion.|Il veille un peu sur tout.
+planet.75.card: Hautes bases, petits bastions|derrière. Il veille un peu.
 planet.75.start.1.knight: Halte. Cette planète est sous ma garde. J’ai juré de garder une planète, de tout mon cœur.
 planet.75.start.2.ring: Celle-ci ?
 planet.75.start.3.knight: J’en suis presque sûr. Elle était ronde. Alors je les garde toutes. Un peu.
 planet.75.start.4.hood: Tu as oublié laquelle.
 planet.75.start.5.knight: Je n’ai rien oublié. Je suis consciencieux.
 planet.75.start.6.ring: Un chevalier le sent dans sa poitrine, quand tombe la planète qu’il a juré de garder. Nous vous prenons celle-ci, et vous serez fixé.
-planet.75.start.7.ring: Quatre petits postes, chacun avec sa base. Et il échange 4 d’énergie contre 1 de minerai. Prends-les un par un.
+planet.75.start.7.ring: Les quatre hautes pointes sont ses bases, les petits bastions sont derrière. Il change 4 d’énergie en 1 de minerai. Un poste à la fois.
 planet.75.claim.1.knight: Cela ne se fait pas. Continuez, je vous en prie.
 planet.75.midway.1.knight: Je manque de minerai. J’ai donné en échange la chaleur de mes cuisines. Ce soir, le dîner est froid.
 planet.75.midway.2.ring: Il a changé de l’énergie en minerai. Attends-toi à de nouvelles unités dans ses postes.

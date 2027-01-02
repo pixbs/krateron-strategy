@@ -58,6 +58,7 @@ planet.110.start.1.commander: Pertanyaan empat. Seberapa dekat tembok boleh berd
 planet.110.start.2.hood: Tapi kami tak pernah bilang apa-apa.
 planet.110.start.3.commander: Memang tidak. Justru itu yang menarik.
 planet.110.start.4.ring: Tembok muncul di awal giliranmu yang ke-4 dan ke-7, di antara karang. Di tempat unit kita berdiri, dia tak bisa membangun.
+planet.110.start.5.ring: Di sini kamu sudah punya Dobrak dan Jalan jauh. Unit pangkat 2 bisa masuk ke menara, dan semua unit bisa jalan 6 petak di lahan kita.
 planet.110.midway.1.commander: Tembok kedua. Terlalu dekat? Kalau ya, Anda pasti bilang, bukan?
 planet.110.midway2.1.hood: Berhenti. Berhenti! Kenapa tak ada yang mencatatnya?
 planet.110.midway2.2.commander: Bukan Anda, maaf. Saya bertanya kepada yang pendiam itu.

@@ -4,14 +4,14 @@ galaxy.onyx: オニキス
 galaxy.onyx.loss.1.knight: 持ちこたえました。少しだけ。ぜひ、もう一度。
 
 planet.75: 誓い
-planet.75.card: 小さな陣地が四つ、塔も四つ。|どれも、少しだけ守っている。
+planet.75.card: 高い基地四つ、後ろに小さな塔。|どれも、少しだけ守っている。
 planet.75.start.1.knight: お止まりを。ここは私が守る星。ひとつの星を全身全霊で守ると誓いました。
 planet.75.start.2.ring: この星を、ですか。
 planet.75.start.3.knight: ほぼ、間違いありません。丸い星でした。ですから全部守ります。少しだけ。
 planet.75.start.4.hood: どれか忘れたんだね。
 planet.75.start.5.knight: 忘れてはおりません。念を入れているのです。
 planet.75.start.6.ring: 誓った星を取られると、騎士は胸が痛むとか。ここをいただけば、わかります。
-planet.75.start.7.ring: 陣地は四つ、基地も四つ。騎士は電力4を鉱石1に変える。ひとつずつ取ろう。
+planet.75.start.7.ring: 高い四つが基地、後ろは塔。騎士は電力4を鉱石1にする。ひとつずつ取ろう。
 planet.75.claim.1.knight: はなはだ無作法です。どうぞ、お続けを。
 planet.75.midway.1.knight: 鉱石が足りず、台所の電力と交換しました。今夜の夕食は冷たいままです。
 planet.75.midway.2.ring: 騎士が電力を鉱石に変えた。どの陣地にも、新しいユニットが出るだろう。
