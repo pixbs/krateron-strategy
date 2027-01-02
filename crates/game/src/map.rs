@@ -1962,7 +1962,7 @@ impl Place for Map {
     }
 
     #[cfg(test)]
-    fn planet(&mut self) -> Option<&mut Stage> {
+    fn stands(&mut self) -> Option<&mut Stage> {
         self.near.stage()
     }
 

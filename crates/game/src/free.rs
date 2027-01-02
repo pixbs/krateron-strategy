@@ -4,8 +4,8 @@
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, motion, text};
+use planet::Home;
 use planet::build::world::{Look, Looks, Race};
-use planet::{Frame as Space, Home};
 use rules::{FREE, Free, Level, Random, State as Board, planets};
 
 use crate::match_::{PLAYER, Scenery};
