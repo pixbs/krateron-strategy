@@ -1,0 +1,44 @@
+# The favours, in the order in which they are asked. Three stand open at a time: docs/play.md, "Favours".
+#
+#   cut-off ring drill cut>=2
+#
+# Its id: the save keeps it by this word, so it never changes, and no other favour gets it. Its line and its thanks are
+# `favour.cut-off` and `favour.cut-off.thanks` in `words/en.txt`.
+# Who asks. He does so once a planet was won on which he speaks, so a figure no planet has yet asks nothing.
+# What has to be found before it can be done on any planet: a word of `gives`. `free` is free play, `-` nothing.
+# What has to be done, in one match, all of it. With `won` it counts at the win, else at the end of the turn in which it
+# was done, and a loss takes nothing away. The words: `Deeds::count` in `favours.rs`.
+#
+# Two that stand one after the other are played in another way. What bots do in most of their matches without being asked
+# is no favour: in free play they cut off a unit, have four drills and six units, and attack five turns in a row.
+
+cut-off ring drill cut>=2
+base-first hood - base-first>=1
+six-drills machine - drills>=6
+lose-base hood - won lost-bases>=1
+build-nothing commander - won built=0
+three-bases officer - bases>=3
+one-hunter machine - hunter>=3
+sweep-land lady - won own-spires=0
+two-units ring free won units<=2
+three-taken commander - strike>=3
+play-on machine - won passed>=2
+no-tower hood tower won towers=0
+rank-three lamp free rank-three>=1
+spare-one knight free won rivals>=2 spared>=1
+ten-fed kettle - fed>=10
+stay-put siren - won stayed>=1
+second-base pilot free over-water>=1
+equal-build level - won pairs>=2
+take-none bellows - won taken=0
+again-twice needle free again>=2
+late-attack cage - won attack>=8
+two-lines plug free lines>=2
+high-tower lamp free high>=1
+spare-spires siren - won cleared=0
+three-quarters pilot - won land>=75
+spare-buildings knight - won raided=0
+three-rivals kettle rivals3 won rivals>=3
+exact-tiles level - won off=0
+idle-turn needle - won idle>=1
+all-raised bellows - won standing>=2 lowest>=2

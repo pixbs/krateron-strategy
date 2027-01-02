@@ -83,7 +83,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 
 | System | First | Then | Last | Who receives you | Rival | Its joke |
 |---|---|---|---|---|---|---|
-| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Your wall in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
+| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Say stop in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
 | [Clay](systems/clay.md) | The fitting | A heavier one, The heaviest, in any order | The cold forge | Bellows | his customers, in armour | so safe that nothing happens at all |
 | [Agate](systems/agate.md) | The open cage | Tracks, Mist, White on white, in any order | Where it began | Cage | the watchers of the bird | a quiet search for a bird that cannot be found by looking |
 | [Coral](systems/coral.md) | The statue | The viewing, The away team, in any order | The exchange | Plug | whoever is on the line | each connection is wrong, and Plug is sure that the people are |
@@ -133,7 +133,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
-| Lamp, he | the lantern of a lighthouse on a seaman's jumper: a lens of glass rings, and its light falls inwards on an open book | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
+| Lamp, he | a keeper in a sou'wester and a seaman's jumper. His visor is the lens of a lighthouse: a clear belt between rings of glass | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
 | Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |

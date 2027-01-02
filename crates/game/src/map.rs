@@ -76,6 +76,8 @@ enum Item {
     Play,
     /// The plate of what a planet gives: to its page in the guide.
     Thing,
+    /// On the plate of the suns or of one sun: to what the figures have asked.
+    Favours,
     /// To the store.
     Coins,
     Pause,
@@ -119,6 +121,8 @@ pub(crate) struct Map {
     worlds: Vec<World>,
     /// Those that can be spent.
     coins: u32,
+    /// Whether one of the favours that stand open was done. None: nobody asks for anything.
+    asks: Option<bool>,
     look: Look,
     /// How each closed galaxy can be opened, and free play.
     gates: Vec<Option<String>>,
@@ -165,6 +169,12 @@ pub(crate) struct Map {
     pause: Pause,
     leaves: Option<Leaves>,
     go: Option<Go>,
+}
+
+/// What the hexagon of the favours tells.
+fn asks(save: &Save) -> Option<bool> {
+    let open = save.favours();
+    (!open.is_empty()).then(|| open.iter().any(|favour| save.is_favour_done(favour)))
 }
 
 /// How a closed planet can be opened.
@@ -238,6 +248,8 @@ struct Plan {
 const ASIDE: i32 = 76;
 /// With less room above the keys of the pause there is no map behind them.
 const LOW: i32 = 96;
+/// The hexagon on the corner of a plate.
+const HANGS: i32 = 14;
 /// The hexagon a thing looks out of.
 const LOOKS: i32 = 30;
 
@@ -394,6 +406,7 @@ impl Map {
         let mut new = Self {
             gates: (0..galaxies().len()).map(gate).collect(),
             coins: save.purse(),
+            asks: asks(save),
             look: save.look,
             free_gate: (!save.given().contains(&"free")).then(|| first(planets()[gives_free()].id)),
             week: save.week(shared.now),
@@ -604,6 +617,14 @@ impl Map {
         Some(places(zones, Main::Outside(3), Row::None, &told).plate)
     }
 
+    /// The hexagon of the favours hangs on a corner of the plate that is there anyway, where no word of it stands.
+    fn favours(&self, zones: &Zones) -> Option<[i32; 2]> {
+        self.asks.filter(|_| matches!(self.at, At::Cloud(_) | At::Sun(_)))?;
+        let [x, y, wide, high] = self.plate(zones)?;
+        // Upright the dots of the galaxies stand at its right.
+        Some(if zones.upright { [x + 3, y + 1] } else { [x + wide - 6, y + high + 2] })
+    }
+
     /// How far the name of a closed planet and its plate, so high, stand higher: below them is what the planet gives.
     fn risen(&self, zones: &Zones, high: i32) -> i32 {
         let gift = self.worlds[self.hand].level.gives.as_deref().and_then(gift);
@@ -676,6 +697,7 @@ impl Map {
             }
         }
         self.coins = save.purse();
+        self.asks = asks(save);
         if self.free.is_old(save) {
             self.free = Tabs::new(shared);
             self.near.forget();
@@ -755,6 +777,9 @@ impl Map {
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
+            Item::Favours => self.favours(zones).map_or([0; 4], |[x, y]| {
+                column::finger([x - HANGS, y - HANGS, 2 * HANGS, 2 * HANGS], zones.points)
+            }),
             // The next one shows at the edge, the one before lies behind the keys.
             Item::Cloud(cloud) if self.at == At::Cloud(cloud + 1) => seats(zones)[0],
             Item::Cloud(cloud) => self.place(Item::Galaxy(clouds()[cloud].galaxies.start), zones),
@@ -783,8 +808,14 @@ impl Map {
 
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
         let thing = self.page().map(|_| Item::Thing);
-        let mut keys =
-            self.keys().into_iter().map(|(item, ..)| item).chain(thing).chain([Item::Coins, Item::Pause]);
+        let asks = self.favours(zones).map(|_| Item::Favours);
+        let mut keys = self
+            .keys()
+            .into_iter()
+            .map(|(item, ..)| item)
+            .chain(thing)
+            .chain(asks)
+            .chain([Item::Coins, Item::Pause]);
         let key = keys.find(|item| inside(self.place(*item, zones), spot));
         if key.is_some() {
             return key;
@@ -864,6 +895,7 @@ impl Map {
         self.things()
             .chain(keys)
             .chain(self.page().map(|_| Item::Thing))
+            .chain(self.asks.filter(|_| matches!(self.at, At::Cloud(_) | At::Sun(_))).map(|_| Item::Favours))
             .chain([Item::Coins, Item::Pause])
             .collect()
     }
@@ -946,6 +978,10 @@ impl Map {
             }
             Item::Coins => {
                 self.go = Some(Go::Store);
+                Sound::Tap
+            }
+            Item::Favours => {
+                self.go = Some(Go::Favours);
                 Sound::Tap
             }
             Item::Thing => {
@@ -1681,6 +1717,27 @@ impl Map {
         if let Some((gift, place)) = self.thing(zones) {
             self.draw_thing(picture, zones, &gift, place);
         }
+        if let Some(at) = self.favours(zones) {
+            self.draw_favours(picture, at);
+        }
+    }
+
+    /// A key without a word. A dot on it: one of them is done.
+    fn draw_favours(&self, picture: &mut Picture, [x, y]: [i32; 2]) {
+        let held = self.finger.as_ref().is_some_and(|(_, held)| *held == Some(Item::Favours));
+        let lit = held || self.over == Some(Item::Favours);
+        let (quiet, sign) = (picture.quiet(Tone::Night), sprite(Sheet::Signs, "talk"));
+        let [face, ink] = if lit { [quiet, Tone::Night] } else { [Tone::Shade, Tone::Snow] };
+        shape::hexagon(picture, [x, y], HANGS + 1, [Tone::Night, Tone::Night]);
+        shape::hexagon(picture, [x, y], HANGS, [face, quiet]);
+        let paint = Paint { ink: Some(ink), ..Paint::default() };
+        sign.draw(picture, x - sign.width / 2, y - sign.height / 2 + 1, paint);
+        if self.asks == Some(true) {
+            // On the night, away from the words.
+            let x = if x < picture.width as i32 / 2 { x - 15 } else { x + 6 };
+            plate::cut(picture, [x, y - 14, 9, 9], Tone::Night, 2);
+            plate::cut(picture, [x + 2, y - 12, 5, 5], Tone::Snow, 1);
+        }
     }
 
     /// The thing itself looks out of a hexagon, beside it its name and what it does.
@@ -1846,6 +1903,10 @@ impl Map {
                 words::commas(&[own(item), stands, short.as_deref().unwrap_or_default()])
             }
             Item::Thing => word!("key.guide").into(),
+            Item::Favours => {
+                let done = if self.asks == Some(true) { word!("said.favour-done") } else { "" };
+                words::commas(&[word!("key.favours"), done])
+            }
             Item::Coins => {
                 words::commas(&[word!("said.coins", now = self.coins).as_str(), word!("key.store")])
             }
@@ -2311,6 +2372,13 @@ pub(crate) const SCENES: &[Scene] = &[
         })
     }),
     ("map", || rests(At::Sun(1), some())),
+    ("map-favours", || {
+        let mut shared = some();
+        let first = shared.save.favours()[0].id;
+        shared.save.do_favours(&[first]);
+        rests(At::Sun(1), shared)
+    }),
+    ("galaxy-favours", || rests(At::Cloud(0), shown(14, 0))),
     ("map-first", || rests(At::Sun(0), shown(0, 0))),
     ("map-bought", || rests(At::Planet(4), bought())),
     ("map-closed", || rests(At::Planet(18), shown(3, 1))),

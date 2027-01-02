@@ -17,8 +17,8 @@ use crate::tabs::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, guide, languages, logbook, map, play, settings,
-    speed, store, test, title,
+    Control, Input, Output, Player, Screen, Service, anew, favours, guide, languages, logbook, map, play,
+    settings, speed, store, test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -378,6 +378,8 @@ pub(crate) enum Go {
     Logbook,
     /// Where coins buy looks. The map waits as it is.
     Store,
+    /// What the figures have asked. The map waits as it is.
+    Favours,
     /// The settings. The pause they were opened from waits as it is.
     Settings,
     /// The test menu, and how fast the device draws. What they were opened from waits as it is.
@@ -414,6 +416,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
         Go::Logbook => Box::new(logbook::Logbook::default()),
         Go::Store => Box::new(store::Store::default()),
+        Go::Favours => Box::new(favours::Favours::new(shared)),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Test => Box::new(test::Test::default()),
         Go::Speed => Box::new(speed::Speed::new()),

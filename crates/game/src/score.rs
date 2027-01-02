@@ -4,6 +4,7 @@ use planet::build::world::{Dress, Race};
 use planet::{Colours, Home};
 use rules::{Level, planets};
 
+use crate::favours;
 use crate::match_::{Match, PLAYER, begin};
 use crate::play::Play;
 use crate::save::Save;
@@ -151,6 +152,7 @@ impl Save {
             + hard as u32
             + self.systems_of_sky()
             + self.coins_kept()
+            + self.favour_coins()
     }
 
     /// R-STAT-05. The coins that can be spent.
@@ -158,9 +160,9 @@ impl Save {
         self.coins().saturating_sub(self.bought.values().sum())
     }
 
-    /// As many as there can be: one more for each hard win.
+    /// As many as there can be: one more for each hard win, and one for each favour.
     pub fn all_coins(&self) -> u32 {
-        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept()
+        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept() + favours::coins()
     }
 }
 
