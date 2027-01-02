@@ -1,5 +1,5 @@
 # Garnet in Portuguese. What a line means: en/garnet.txt.
-# The belt is "cinturão", tended is "cuidada". "O seu" for the player would be a he: "liderança", for both leaders.
+# The belt is "cinturão", tended is "cuidada". "O seu" for the player would be a he, so 128.win.6 says "quem guia você".
 galaxy.garnet: Granada
 galaxy.garnet.begin.1.ring: Metade do povo seguia outro líder. Depois ele me pediu emprego. Eu disse: "Conte as agulhas de rocha." Vamos ver até onde ele chegou.
 galaxy.garnet.begin.2.other: Que bom, você acordou. Eu sou Anel. Ajudo o líder a guiar o nosso povo. Nós contamos agulhas.
@@ -13,8 +13,8 @@ planet.125.card: A outra metade conta agulhas.|O anel deles diz que é Anel.
 planet.125.start.1.other: 4.212 agulhas até agora. Cada uma em que pisamos rende 2 de minério. Por favor, não toque em nenhuma. Estão contadas.
 planet.125.start.2.ring: Eles contam uma agulha pisando nela. Depois ela some. Então o número nunca está certo.
 planet.125.start.3.other: Está certo todas as vezes. Por um instante.
-planet.125.start.4.ring: A ideia foi minha, então nós acabamos com isso. Limpe o cinturão antes deles e construa painéis. Em terra cuidada não nasce nada.
-planet.125.midway.1.other: 4.260. O cinturão cresceu de novo. Recomeçamos do início. Não nos incomoda. É trabalho.
+planet.125.start.4.ring: A ideia foi minha, então acabamos com isso. Limpe o cinturão de agulhas antes deles e construa painéis. Em terra cuidada nada nasce.
+planet.125.midway.1.other: 4.260. O cinturão de agulhas cresceu de novo. Recomeçamos do início. Não nos incomoda. É trabalho.
 planet.125.win.1.other: Você construiu em cima da nossa contagem. Faltam 31 agulhas. Anotei quem foi.
 planet.125.win.2.ring: Terra cuidada não dá agulha. É a coisa mais antiga que sabemos.
 planet.125.win.3.other: Eu sei. Fui eu que ensinei a você.
@@ -31,12 +31,12 @@ planet.126.card: O gêmeo de Contagem.|Desta vez quem conta é você.
 planet.126.start.1.other: É o mesmo planeta de novo.
 planet.126.start.2.ring: É o gêmeo dele. Ninguém sabe qual é qual. Então ninguém sabe qual dos dois vocês contaram.
 planet.126.start.3.other: Então contamos este também. O meu povo achou o seu lado mais fácil. Agora eles ficam lá construindo, e você conta.
-planet.126.start.4.ring: Que seja. Aqui você já tem a Pedreira: cada agulha em que você pisa rende 2 de minério. Chegue antes dos painéis deles.
+planet.126.start.4.ring: Que seja. Aqui você já tem a técnica Pedreira: cada agulha em que você pisa rende 2 de minério. Chegue antes dos painéis deles.
 planet.126.midway.1.other: Você conta bem. Aqui está o pagamento, igual ao de todos nós. Não gaste com unidades.
 planet.126.midway.2.ring: Gaste com unidades.
 planet.126.win.1.other: Pronto. 4.212, igual ao outro. Então são gêmeos. Eu avisei.
 planet.126.win.2.ring: Eu avisei.
-planet.126.win.3.other: Você guia bem. O meu líder ainda estaria explicando como se faz.
+planet.126.win.3.other: Você sabe guiar um povo. O meu líder ainda estaria explicando como se faz.
 planet.126.win.4.hood: Já não sei quem é quem. Vou fazer o que nenhum dos dois disser.
 planet.126.again.1.other: Este já foi contado. Ou foi o outro. Sente-se. Vamos refazer os dois, por garantia.
 planet.126.hardstart.1.other: A contagem errou por uma. O meu povo diz que foi do seu lado. Metade do cinturão já está coberta de painéis.
@@ -57,12 +57,12 @@ planet.127.again.1.other: Esquerda e direita ainda contam uma contra a outra. Pe
 planet.127.hardstart.1.other: Eles fizeram as pazes. Agora as duas metades contam a partir da esquerda. Na sua direção.
 planet.127.visit.1.other: Esquerda 2.106. Direita 2.106.|Ainda não se falam.
 
-planet.128: Metade a mais
-planet.128.card: Três metades, um meio só.|A terceira só dá palpite.
+planet.128: Metade sobrando
+planet.128.card: Três metades e o mesmo meio.|A terceira só dá palpite.
 planet.128.start.1.other: Uma terceira metade foi embora. Ela não conta, dá palpite. Umas quatro mil, diz ela.
 planet.128.start.2.ring: Não existe terceira metade.
 planet.128.start.3.other: Diga isso a ela. As três querem o meio. As últimas agulhas estão lá, e quem contar decide o número.
-planet.128.start.4.ring: Aqui você também tem a Pedreira. Pise bem no meio, e todas as agulhas crescem de novo, para todos. Então tome o meio por último.
+planet.128.start.4.ring: Aqui você também tem a técnica Pedreira. Pise bem no meio, e todas as agulhas crescem de novo, para todos. Tome o meio por último.
 planet.128.start.5.other: Tome o meio primeiro.
 planet.128.midway.1.other: O meio cresceu de novo. Voltamos a 4.213. Eles tinham acabado de concordar com um número.
 planet.128.win.1.other: O meio está contado: 4.212. A terceira metade diz: umas quatro mil, como dissemos. Então todos têm razão, e a contagem parou.
@@ -70,7 +70,7 @@ planet.128.win.2.other: Leve as cores do nosso gelo para a sua loja. Vermelho gr
 planet.128.win.3.ring: Esse era o meu plano.
 planet.128.win.4.other: Esse era o meu plano.
 planet.128.win.5.hood: Tinha um plano?
-planet.128.win.6.other: A minha liderança fala o dia inteiro. A sua nunca diz uma palavra. Você trocaria?
+planet.128.win.6.other: O meu líder fala o dia inteiro. Quem guia você nunca diz uma palavra. Você trocaria?
 planet.128.win.7.ring: Não.
 planet.128.win.8.other: Não. Eu também não.
 planet.128.win.9.hood: Agora eles concordam. Isso é pior.

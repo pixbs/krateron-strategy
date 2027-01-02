@@ -2,7 +2,7 @@
 # Belt: sivri kaya kuşağı. Tended: bakımlı toprak. "Sayı tutuyor": the number is right.
 galaxy.garnet: Granat
 galaxy.garnet.begin.1.ring: Halkımızın yarısı eskiden başka bir liderin peşindeydi. Sonra o lider benden iş istedi. Sivri kayaları say, dedim. Bakalım ne durumda.
-galaxy.garnet.begin.2.other: Güzel, uyandın. Ben Çember. Halkımıza önderlik ederken onun yanındayım. Sivri kayaları sayıyoruz.
+galaxy.garnet.begin.2.other: Güzel, uyandın. Ben Çember. Liderimiz halkımıza önderlik ederken yanındayım. Sivri kayaları sayıyoruz.
 galaxy.garnet.begin.3.ring: Ben Çember.
 galaxy.garnet.begin.4.other: Ben de onu dedim.
 galaxy.garnet.begin.5.hood: Bunlardan iki tane var. Neden iki tane var?
@@ -14,7 +14,7 @@ planet.125.start.1.other: Şimdilik 4.212 sivri kaya. İçine girdiğimiz her ka
 planet.125.start.2.ring: Sivri kayayı içine girerek sayıyorlar. Sonra kaya yok oluyor. Yani sayı hiç tutmuyor.
 planet.125.start.3.other: Her seferinde tutuyor. Bir anlığına.
 planet.125.start.4.ring: Bu işi onlara ben verdim, biz bitirelim. Onlar saymadan kuşaktaki kayaları temizle, panel kur. Bakımlı toprakta sivri kaya büyümez.
-planet.125.midway.1.other: 4.260. Sivri kaya kuşağı yine büyüdü. Baştan başlıyoruz. Bizce sorun yok. İş iştir.
+planet.125.midway.1.other: 4.260. Kuşağı yine sivri kaya bürüdü. Baştan başlıyoruz. Bizce sorun yok. İş iştir.
 planet.125.win.1.other: Saydığımız yere panel kurdun. 31 sivri kaya eksik. Kimin yaptığını yazdım.
 planet.125.win.2.ring: Bakımlı toprakta sivri kaya büyümez. Bildiğimiz en eski şey budur.
 planet.125.win.3.other: Biliyorum. Onu sana ben öğrettim.
@@ -31,7 +31,7 @@ planet.126.card: “Sayım” gezegeninin ikizi.|Bu kez sen sayıyorsun.
 planet.126.start.1.other: Bu yine aynı gezegen.
 planet.126.start.2.ring: Bu onun ikizi. İkisini kimse ayırt edemiyor. Yani hangisini saydığınızı bilen yok.
 planet.126.start.3.other: O zaman bunu da sayarız. Bizimkilere göre sizin taraf daha kolaymış. Şimdi orada oturup panel kuruyorlar, siz de sayıyorsunuz.
-planet.126.start.4.ring: Öyle olsun. Taş kırmayı burada biliyorsun: içine girdiğin her sivri kaya 2 cevher. Onlar panel kurmadan sen gir.
+planet.126.start.4.ring: Öyle olsun. “Taş kırma” becerisi burada zaten sende: içine girdiğin her sivri kaya 2 cevher. Onlar panel kurmadan sen gir.
 planet.126.midway.1.other: İyi sayıyorsun. İşte ücretin, hepimizinki kadar. Onu birimlere harcama.
 planet.126.midway.2.ring: Onu birimlere harca.
 planet.126.win.1.other: Tamam. 4.212, ötekiyle aynı. Demek ki ikizler. Demiştim.
@@ -62,17 +62,17 @@ planet.128.card: Üç yarı, tek bir orta.|Üçüncü sadece tahmin ediyor.
 planet.128.start.1.other: Üçüncü bir yarı da ayrıldı. Saymıyorlar, tahmin ediyorlar. Dört bin civarı, diyorlar.
 planet.128.start.2.ring: Üçüncü yarı diye bir şey yok.
 planet.128.start.3.other: Bunu onlara söyle. Üçü de ortayı istiyor. Son sivri kayalar orada, onları kim sayarsa sayıyı o söyler.
-planet.128.start.4.ring: Taş kırmayı burada da biliyorsun. Tam ortaya girersen bütün sivri kayalar yeniden büyür, herkes için. O yüzden orayı en son al.
+planet.128.start.4.ring: “Taş kırma” becerisi burada da sende. Tam ortaya girersen bütün sivri kayalar yeniden büyür, herkes için. O yüzden orayı en son al.
 planet.128.start.5.other: Orayı en önce al.
-planet.128.midway.1.other: Orta yine büyüdü. Yani yeniden 4.213. Oysa daha yeni bir sayıda anlaşmışlardı.
+planet.128.midway.1.other: Ortayı yine sivri kaya bürüdü. Yani yeniden 4.213. Oysa daha yeni bir sayıda anlaşmışlardı.
 planet.128.win.1.other: Orta sayıldı: 4.212. Üçüncü yarı, dediğimiz gibi dört bin civarı, diyor. Yani herkes haklı, saymayı da bıraktılar.
 planet.128.win.2.other: Buzumuzun renklerini yanında götür, mağazan için. Granat kırmızısı. Sekiz ton. Saydım.
 planet.128.win.3.ring: Planım buydu.
 planet.128.win.4.other: Planım buydu.
 planet.128.win.5.hood: Bir plan mı vardı?
-planet.128.win.6.other: Benim liderim bütün gün konuşur. Seninki tek kelime etmez. Değişir miydin?
+planet.128.win.6.other: Benim liderim bütün gün konuşur. Seninki tek kelime etmez. Takas eder miydin?
 planet.128.win.7.ring: Hayır.
-planet.128.win.8.other: Hayır. Ben de değişmezdim.
+planet.128.win.8.other: Hayır. Ben de etmezdim.
 planet.128.win.9.hood: Şimdi de anlaştılar. Bu daha kötü.
 planet.128.again.1.other: Hâlâ 4.212, herkes de haklı. Canları sıkılıyor. Bir sivri kaya daha getirir misin, diye soruyorlar.
 planet.128.hardstart.1.other: Bir sivri kaya büyümüş. 4.213. Üçüncü yarıya göre bu hâlâ dört bin civarı. Öteki ikisine göre değil.

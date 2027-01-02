@@ -10,33 +10,33 @@ Far out. Planets 125 to 128, `garnet.txt`. It goes on from Tuff. The voice: `doc
 | The story | The other half of basalt has a ring too. It says the same things in the same voice, and each of the two says it is the real one. Their count never ends, because they count a spire by walking into it. The two rings agree on one thing only: neither would trade its leader |
 | The joke | Two of the same, equally dry, and each has said it first |
 | The end | The count and the guess meet: 4,212 is about four thousand. "Mine talks all day. Yours never says a word. Would you trade?" "No." "No. Neither would I" |
-| Who speaks | Ring. The other Ring (`other`): in the tables Other, over its words stands Ring, and its light is blue. Hood |
+| Who speaks | Ring. The other Ring, `other`: in the tables Other, over its words stands Ring, and its light is blue. Hood |
 | Sides | All of them basalt, like Red. Blue is the other half. Yellow and Green are halves of that half |
-| The look | Units basalt, buildings stealth keep, ice in garnet red |
+| The look | Units basalt, buildings stealth keep, ice in garnet red. All four open with north up: one sees which two are twins |
 | From the first planet to the last | Two pairs of twins. 125 and 126 are one planet: nobody knows which of the two was counted. 127 and 128 are one planet: on 127 its north is wild, on 128 somebody lives there |
-| It gives | The colours garnet red for the store, on 128 |
+| It gives | The colours garnet red for the store, once 128 is won |
 | Order | 125, then 126 and 127 in any order, both open 128 |
-| Red has for certain | Rank 2, Panels, Drill, Ram. On 126 Harvest is learnt at the start |
+| Red has for certain | Rank 2, Panels, Drill, Ram. On 126 and 128 Harvest is learnt at the start |
 
 ## The planets
 
-Numbers are a first guess, the bots measure them.
+Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second visit.
 
-| Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway |
-|---|---|---|---|---|---|---|
-| 125 The count | They count a spire by walking into it, and each one pays them 2 ore: Harvest. The belt of spires between the two lands is their store, and it grows back. Clear it first and build panels on the tiles: nothing grows where something is tended | n 5, some 52 land. Red south, Blue north. Between them a belt of spires three tiles wide, from sea to sea | Red: three units, 6 ore. Blue: two units, Harvest, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Red clears the belt and walks on. It grows back behind Red and pays Blue a second time | `when round 5`: spires on the free tiles of the belt |
-| 126 The recount | The twin: the same planet from the other seat. Here Red counts: each spire it walks into is 2 ore. Blue sits where Red sat and builds on the belt. Walk into the spires before he does | The planet of 125. Red north, Blue south | Red: two units, 4 ore, Harvest. Blue: three units, Panels, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Blue paves the belt. Then there is nothing to count, and Red has two units against five | `when land 30`: 4 ore for Red |
-| 127 Left and right | Twin rivals. Their people split: Blue counts from the left, Yellow from the right, and they start alike. If one of them falls, the other takes what it had and is twice as large. Take from the one that is ahead | n 6, some 76 land. Four quarters around a small middle of spires. Red south, Blue west, Yellow east. The north is wild: spires, nobody's | Red, Blue, Yellow: a base, twelve tiles, two units and 6 ore each. Both play short, hostility 40, Harvest, can learn Rank 2 | 45 % for 3 turns | Red breaks one of them. The other takes its land and the wild north too | `when round 5`: spires on the free tiles between the wild north and each of the two |
-| 128 The odd one (final) | The twin of 127, and the north is lived in: a third half, Green, who do not count but guess. Four quarters and a middle that touches all of them. Who stands in the middle has three neighbours: it is taken last, and then it decides | The planet of 127. Green in the north | Red, Blue, Yellow, Green: as on 127. All three play short, hostility 40, Harvest, can learn Rank 2 | 40 % for 3 turns | Red takes the middle early, and all three come | `when round 6`: spires on the free tiles of the middle |
+| Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway | Turns |
+|---|---|---|---|---|---|---|---|
+| 125 The count | They count a spire by walking into it, and each one pays them 2 ore: Harvest. The belt of spires between the two lands is their store, and it grows back. Clear it first and build panels on the tiles: nothing grows where something is tended | n 5, 56 land. Red south, Blue north, twelve tiles each. Between them a belt of 32 spires, three to four wide, from sea to sea | Red: three units, 7 ore. Blue: two units, 5 ore, Drill and Harvest, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Red clears the belt and walks on. It grows back behind Red and pays Blue a second time | `when round 5`: spires on the free tiles of the belt | 8, 7 |
+| 126 The recount | The twin: the same planet from the other seat. Here Red counts: each spire it walks into is 2 ore. Blue sits where Red sat, is strong and builds. Walk into the spires before he does, and buy units with them | The planet of 125. Red north, Blue south | Red: two units, 2 ore, Rank 2 and Harvest. Blue: three units, 10 ore, Rank 2, Panels and Drill, plays greedy, hostility 50. Spires spread at 20 % | 60 % for 3 turns | Blue is over the belt with rank 2 before Red has bought anything | `when land 45`: 4 ore for Red | 7, 9 |
+| 127 Left and right | Twin rivals. Their people split: Blue counts from the left, Yellow from the right, and they start alike. If one of them falls, the other takes what it had and is twice as large. Take from the one that is ahead | n 6, 67 land. Four leaves of twelve tiles, sea between them, around a middle of seven spires and a ring of twelve free tiles. Red south, Blue west, Yellow east. The north is wild: spires, nobody's | Red: twelve tiles, a unit of rank 2 and one of rank 1, 10 ore. Blue and Yellow: twelve tiles, two units and 4 ore each, play short, hostility 40, Drill and Harvest, can learn Rank 2 | 50 % for 3 turns | Red breaks one of them. The other takes its land and the wild north too | `when round 5`: spires on the free tiles between the wild north and each of the two | 8, 11 |
+| 128 The odd one (final) | The twin of 127, and the north is lived in: a third half, Green, who do not count but guess, and so they play. All four know Harvest, and the middle is one wood of spires, 2 ore each. Whoever walks into its very middle as Red lets all of them grow again, for everybody: Red chooses when. First, and there is twice as much to fetch, for three others too. Last, and nobody gets it but Red | The planet of 127. Green in the north. The middle and the ring around it are spires, nineteen | Each: twelve tiles, two units, 5 ore, Drill and Harvest. Red has Rank 2, the three can learn it. Blue and Yellow play short, Green random, hostility 40 | 55 % for 3 turns | Red lets the middle grow while the units of the others stand around it | `when tile` the very middle `taken`: spires on all free tiles of the middle and its ring | 9, 14 |
 
 ## The second visit
 
 | Planet | Why there is trouble again | What is other on the map |
 |---|---|---|
-| 125 | They learnt from you: they build on what they have counted | Blue has Panels and 6 ore more. Spires spread at 30 % |
-| 126 | The count was wrong by one, and they say it was on your side | Blue's panels stand on half of the belt from the start |
-| 127 | The two halves have made up | Both have Rank 2 and hostility 70 |
-| 128 | One spire has grown, and the two that count say the guess is wrong now | The three have Rank 2. 45 % is asked for |
+| 125 | They learnt from you: they build on what they have counted | Blue has Rank 2, Panels and 6 ore more, hostility 50. Red has 1 ore less. Spires spread at 30 % |
+| 126 | The count was wrong by one, and they say it was on your side | Blue's panels stand on seven tiles of the belt from the start, and it has 4 ore more |
+| 127 | The two halves have made up | Both have Rank 2 and hostility 60 |
+| 128 | One spire has grown, and the two that count say the guess is wrong now | The three have Rank 2, and each of them plays a step sharper |
 
 ## The words
 

@@ -2,15 +2,15 @@
 # Belt: sabuk karang. Tended: lahan terawat. A half: separuh, also the third one.
 galaxy.garnet: Garnet
 galaxy.garnet.begin.1.ring: Dulu separuh kaum kita ikut pemimpin lain. Lalu dia minta pekerjaan padaku. Kubilang: hitung karang. Mari kita lihat sudah sampai mana.
-galaxy.garnet.begin.2.other: Bagus, kamu sudah bangun. Aku Cincin. Kubantu dia memimpin kaum kita. Kami menghitung karang.
+galaxy.garnet.begin.2.other: Bagus, kamu sudah bangun. Aku Cincin. Aku membantunya memimpin kaum kita. Kami menghitung karang.
 galaxy.garnet.begin.3.ring: Aku Cincin.
 galaxy.garnet.begin.4.other: Itu yang tadi kubilang.
-galaxy.garnet.begin.5.hood: Mereka ada dua. Kenapa mereka ada dua?
+galaxy.garnet.begin.5.hood: Cincinnya ada dua. Kenapa ada dua?
 galaxy.garnet.loss.1.other: Satu kekalahan. Sudah kucatat. Datanglah lagi, kita lanjut menghitung.
 
 planet.125: Hitungan
 planet.125.card: Separuh lain sibuk berhitung.|Cincin mereka mengaku Cincin.
-planet.125.start.1.other: Sejauh ini 4.212 karang. Tiap karang yang kami masuki berharga 2 bijih. Tolong jangan sentuh satu pun. Semua sudah dihitung.
+planet.125.start.1.other: Sejauh ini 4.212 karang. Tiap karang yang kami masuki memberi 2 bijih. Tolong jangan sentuh satu pun. Semua sudah dihitung.
 planet.125.start.2.ring: Mereka menghitung karang dengan memasukinya. Lalu karangnya hilang. Jadi angkanya tak pernah tepat.
 planet.125.start.3.other: Tiap kali tepat. Untuk sesaat.
 planet.125.start.4.ring: Pekerjaan ini dariku, jadi kita yang mengakhirinya. Bersihkan sabuk karang duluan, bangun panel. Di lahan terawat karang tak tumbuh.
@@ -31,7 +31,7 @@ planet.126.card: Kembaran planet “Hitungan”.|Kali ini kamu yang menghitung.
 planet.126.start.1.other: Ini planet yang sama lagi.
 planet.126.start.2.ring: Ini kembarannya. Tak ada yang bisa membedakan keduanya. Jadi tak ada yang tahu mana yang sudah kalian hitung.
 planet.126.start.3.other: Kalau begitu yang ini juga dihitung. Kata kaumku, sisi kalian lebih mudah. Jadi mereka duduk dan membangun di sana, kalian menghitung.
-planet.126.start.4.ring: Baiklah. Di sini kamu sudah bisa Bongkar: tiap karang yang kamu masuki berharga 2 bijih. Masuki sebelum panel mereka berdiri di sana.
+planet.126.start.4.ring: Baiklah. Di sini kamu sudah punya keahlian Bongkar: tiap karang yang kamu masuki memberi 2 bijih. Masuki sebelum ada panel mereka.
 planet.126.midway.1.other: Hitunganmu bagus. Ini upahnya, sama seperti kami semua. Jangan dipakai untuk unit.
 planet.126.midway.2.ring: Pakai untuk unit.
 planet.126.win.1.other: Selesai. 4.212, sama dengan yang satunya. Jadi memang kembar. Sudah kubilang.
@@ -62,8 +62,8 @@ planet.128.card: Tiga separuh, satu tengah.|Yang ketiga cuma menebak.
 planet.128.start.1.other: Separuh ketiga juga pergi. Mereka tidak menghitung, mereka menebak. Kira-kira empat ribu, katanya.
 planet.128.start.2.ring: Tidak ada separuh ketiga.
 planet.128.start.3.other: Bilang itu pada mereka. Ketiganya mau bagian tengah. Karang terakhir ada di sana, dan siapa yang menghitungnya menentukan angkanya.
-planet.128.start.4.ring: Di sini pun kamu bisa Bongkar. Masuki petak paling tengah, dan semua karang tumbuh lagi, untuk semua. Jadi rebut itu paling akhir.
-planet.128.start.5.other: Rebut itu paling awal.
+planet.128.start.4.ring: Keahlian Bongkar juga ada di sini. Masuki petak paling tengah, dan semua karang tumbuh lagi bagi semua. Jadi masuki petak itu terakhir.
+planet.128.start.5.other: Masuki petak itu duluan.
 planet.128.midway.1.other: Bagian tengah tumbuh lagi. Jadi 4.213 lagi. Padahal mereka baru saja sepakat soal angkanya.
 planet.128.win.1.other: Tengahnya sudah dihitung: 4.212. Kata separuh ketiga: kira-kira empat ribu, seperti kata kami. Semua benar, jadi mereka berhenti.
 planet.128.win.2.other: Bawalah warna es kami, untuk tokomu. Merah garnet. Delapan rona. Sudah kuhitung.

@@ -2233,21 +2233,6 @@ n.n....nn..
 ..n....nn..
 ...........
 
-根 11 13
-...........
-..n..nnnnnn
-..n..n...nn
-nnnn.nnnnnn
-..n..n...nn
-..n..n...nn
-.nn..nnnnnn
-.nnn.n.nn..
-n.n..n.nn.n
-..n..n...n.
-..n..n.n.n.
-..n..nn...n
-...........
-
 格 11 13
 ...........
 ..n...n....
@@ -2621,21 +2606,6 @@ nn.nn...n.n
 nn.nn.....n
 nn.nn.....n
 nnnnn...nn.
-...........
-
-盖 11 13
-...........
-...n...n...
-nnnnnnnnnnn
-.....n.....
-.nnnnnnnnn.
-.....n.....
-nnnnnnnnnnn
-...........
-.nnnnnnnnn.
-.nn.n.nn.n.
-.nn.n.nn.n.
-nnnnnnnnnnn
 ...........
 
 看 11 13
@@ -3686,21 +3656,6 @@ nnnnn..nnnn
 nnnnn..nnnn
 ...nn..nn..
 ...nn..nn..
-...........
-
-面 11 13
-...........
-nnnnnnnnnnn
-.....n.....
-....n......
-nnnnnnnnnnn
-nn.nn..nn.n
-nn.nnnnnn.n
-nn.nn..nn.n
-nn.nn..nn.n
-nn.nnnnnn.n
-nn.nn..nn.n
-nnnnnnnnnnn
 ...........
 
 领 11 13
