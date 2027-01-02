@@ -314,7 +314,7 @@ All lines of 1.1 stay, these are new:
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
-| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave` |
+| `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave`. `hard when never`: nothing happens |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
 A planet is a place, not a board: something can happen there between the start and the end. Each `when` happens once in a match.
@@ -325,6 +325,7 @@ A planet is a place, not a board: something can happen there between the start a
 | `when land 40` | the player has 40 % of the land or more |
 | `when base 31 falls` | somebody takes the base that stands there from the start |
 | `when tile 12 taken` | the player takes this tile |
+| `when land 40 or round 12` | two of them, whichever comes first |
 
 Behind it stands what happens, one thing in a line. Lines with the same `when` happen at once, in whatever order they stand.
 

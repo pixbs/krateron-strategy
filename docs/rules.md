@@ -155,6 +155,7 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 | R-MID-05 | A unit comes as if it was bought there, without a price: its tile is its side's, with all that follows (R-UNIT-10). Not where a unit or anything built stands, nor where a tower keeps its rank out. Spires are no hindrance. It has its move. |
 | R-MID-06 | Land changes its side with what stands on it, tile by tile in the order of the level, as if it was claimed: realms are cut, join, or found a base (R-CAP-02 to R-CAP-05), a base falls. A tile with a unit stays. |
 | R-MID-07 | Ore and energy go to the base of the side's largest realm, of two alike that with the lowest tile. They are not earned (R-STAT-01). |
+| R-MID-08 | A rival may have no land at the start, if he gets some midway. Until then he has no turn and counts as one who has a base: nobody wins because he is not there (R-VIC-01). |
 
 ## Winning
 

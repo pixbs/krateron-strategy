@@ -37,6 +37,7 @@
 #                                       land 40           red has 40 % of the land or more
 #                                       base 31 falls     somebody takes the base that stands there from the start
 #                                       tile 12 taken     red takes this tile
+#                                       land 40 or round 12   whichever comes first
 #                                     Then, one thing in a line. Lines with the same `when` happen at once, in whatever
 #                                     order they stand:
 #                                       spires 12 14      they grow on free tiles
@@ -71,7 +72,8 @@
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
 #                                     No such line: it is one more. All hard lines may stand in any order. One line
-#                                     `hard when` takes the place of all lines `when`, and so does `hard wave`
+#                                     `hard when` takes the place of all lines `when`, and so does `hard wave`.
+#                                     `hard when never`: nothing happens
 #
 # Played hard, every rival is one step sharper by itself. A `hard rival` line is taken as it stands.
 

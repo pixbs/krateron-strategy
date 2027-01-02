@@ -7,7 +7,7 @@ use std::ops::Range;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
-use crate::midway::{When, check};
+use crate::midway::{When, check, comes};
 use crate::random::Random;
 use crate::skill::Skill;
 use crate::state::{Cover, Side, State, Store, TileId};
@@ -578,7 +578,7 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
         }
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
-    match state.sides.iter().find(|&&side| !has_base(side)) {
+    match state.sides.iter().find(|&&side| !has_base(side) && !comes(state, side)) {
         Some(side) => Err(format!("this level has no base for {side:?}")),
         None => Ok(()),
     }
