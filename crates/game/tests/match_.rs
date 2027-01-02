@@ -127,7 +127,7 @@ fn a_save_of_1_1_with_free_play_opens() {
     );
     assert!(planets().iter().all(|planet| save.stands(planet) == &planet.first));
     assert_eq!((save.coins(), save.best.len(), save.hard.len()), (19, 0, 0));
-    assert_eq!(save.found(), Skill::ALL);
+    assert_eq!(save.found(), Skill::FIRST);
     let mut parts: Vec<_> = save.given().into_iter().filter(|word| word.parse::<Skill>().is_err()).collect();
     parts.sort_unstable();
     assert_eq!(parts, ["free", "rivals3", "sharp3", "size6"]);

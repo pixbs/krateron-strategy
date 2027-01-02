@@ -168,7 +168,7 @@ fn sites(state: &State, realm: &Realm) -> Vec<TileId> {
 }
 
 /// Steps from a tile to each tile that a walk through `inside` meets.
-fn steps(n: usize, from: TileId, inside: impl Fn(TileId) -> bool) -> Vec<Option<u32>> {
+pub(crate) fn steps(n: usize, from: TileId, inside: impl Fn(TileId) -> bool) -> Vec<Option<u32>> {
     let mut steps = vec![None; 10 * n * n + 2];
     steps[from] = Some(0);
     let mut queue = VecDeque::from([(from, 0)]);

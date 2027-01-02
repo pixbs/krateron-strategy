@@ -50,6 +50,22 @@ Everybody here has lost something, and nobody admits it. Jet is first, Onyx last
 | [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
 | [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
 
+### Swapped houses, the third galaxy
+
+Once a year all peoples change houses. This year the keys were mixed up, so units of one people live in the houses of another. Salt is first, Quartz last, the four between in any order. Each solar system has a page in `docs/systems`.
+
+| System | First | Then | Last | Who receives you | Rival | In whose house |
+|---|---|---|---|---|---|---|
+| [Salt](systems/salt.md) | The kitchen | The cellar, The back garden, in any order | The hall | Kettle | her guests, who are ours | basalt in the inn of the station |
+| [Chalk](systems/chalk.md) | The notice | The sieve, Half and half, in any order | The last tile | Level | his surveyors | white shell in our houses |
+| [Opal](systems/opal.md) | The invitation | A little to the left, The caretaker, Wet paint, in any order | The white home | Lady | her painters | white shell in the homes of the saucer |
+| [Jasper](systems/jasper.md) | The open fortress | The parade, Homesick, in any order | Next door | Lady, Commander | her household, his soldiers | she in the desert fortress, he in the white shell |
+| [Gneiss](systems/gneiss.md) | The key office | Opening hours, Please try your key, in any order | The right key | Officer, Ticket | officers with a form of their own | officers in fortresses on the wrong ground |
+| [Quartz](systems/quartz.md) | Today | Today again, Still today, Today, once more, in any order | Tonight | Needle | the troop of Hood | stealth keep in white houses |
+
+- Who mixed up the keys is told at the end of Gneiss, and nowhere before.
+- A story that goes on never needs the one before it: a line that looks back also stands alone.
+
 How to read a page of `docs/systems`:
 
 - The first table is the system: who lives there, the story, its joke and its end, the sides and the look.
@@ -86,6 +102,9 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
+| Kettle | Salt | `kettle`, #901 |
+| Level | Chalk | `level`, #900 |
+| Needle | Quartz | `needle`, #902 |
 | Bellows | Clay: a smith of heavy armour | `bellows` |
 | Cage | Agate: the guard of a bird that is out | `cage` |
 | Plug | Coral: the exchange | `plug` |
@@ -109,6 +128,9 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
+| Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
+| Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
+| Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
 | Bellows, he | the bellows of a forge: folds between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
 | Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
@@ -132,6 +154,9 @@ For a language with two forms.
 | Pilot | everybody | formal, to his passengers as a whole. At the end to the player alone, still formal |
 | Knight | everybody | formal, with old courtesy. To his guards: a short order |
 | Machine | | speaks to nobody |
+| Kettle | everybody | close, as to guests at her own table |
+| Level, Needle | everybody | formal |
+| Ring | Kettle, Level, Needle | formal. To Level with respect: he counts too |
 | Bellows | everybody | close. A smith and his customers |
 | Cage, Plug | everybody | formal |
 | Ring | Bellows, Cage, Plug | formal, cool |
