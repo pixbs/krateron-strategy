@@ -188,6 +188,7 @@ impl Play {
             Some(Begin::Level { level, hard }) => {
                 begin(shared, level, hard, false);
                 self.teach = Teach::of(shared);
+                self.teach.tale = std::mem::take(&mut shared.tale);
                 self.lessons = Lessons::of(shared);
                 let Some(game) = &shared.save.playing else { return };
                 (game.state().clone(), game.scenery())
@@ -316,12 +317,13 @@ impl Play {
             Press::Buy(what) => self.hand.buy(game, what),
             // It stays in hand: now it can go.
             Press::Again(at) => Some(Command::Again(at)),
+            Press::Barter(at) => Some(Command::Barter(at)),
             Press::Skills => {
                 self.tree.open(game);
                 None
             }
         };
-        let chosen = matches!(press, Press::Go(_) | Press::Again(_));
+        let chosen = matches!(press, Press::Go(_) | Press::Again(_) | Press::Barter(_));
         self.act(shared, command);
         if press == Press::Win {
             self.give(shared, Command::End, Match::win);

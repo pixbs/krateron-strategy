@@ -3,17 +3,20 @@
 
 use std::f64::consts::TAU;
 
+use kit::key::{Form, Key as Cap, State};
+use kit::plate::Told;
 use kit::{Picture, Tone, plate, text};
-use planet::build::sphere::sphere;
+use planet::build::sphere::{dot, sphere};
 use planet::build::world::{Kind, Pose, Race, Stand, Unit};
 use planet::{Frame as Space, Globe, View};
 
 use crate::ball::played;
-use crate::place::{Frame, Place, Shared};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
 use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::scenes::Scene;
-use crate::{Control, Input};
+use crate::words::word;
+use crate::{Control, Input, Key, Sound};
 
 /// Seconds for each of the two, and those at its start that do not count: a browser runs new code in haste first.
 const LONG: f64 = 10.;
@@ -45,7 +48,8 @@ impl Run {
         took.sort_by(f64::total_cmp);
         let Some(worst) = took.last() else { return std::array::from_fn(|_| "-".into()) };
         let second = took.len() as f64 / self.seconds;
-        [format!("{:.1}", took[took.len() / 2]), format!("{worst:.1}"), format!("{second:.0}")]
+        let short = |ms: f64| if ms < 10. { format!("{ms:.1}") } else { format!("{ms:.0}") };
+        [short(took[took.len() / 2]), short(*worst), format!("{second:.0}")]
     }
 }
 
@@ -55,6 +59,14 @@ pub(crate) struct Speed {
     figures: [[String; 3]; 2],
     /// Since the start. None: with less motion it begins with a tap.
     time: Option<f64>,
+    /// Where one looks, in degrees to the east and to the north.
+    at: [f64; 2],
+    go: Option<Go>,
+}
+
+/// The star: back to where it was opened.
+fn star(zones: &Zones) -> [i32; 4] {
+    places(zones, Main::Outside(1), Row::None, &Told::default()).main[0]
 }
 
 impl Speed {
@@ -62,7 +74,10 @@ impl Speed {
         let state = played(11, 9);
         let tiles = sphere(state.n);
         let mut front: Vec<usize> = (0..tiles.len()).filter(|id| state.tiles[*id].land).collect();
-        front.sort_by(|a, b| tiles[*b].ground.up[2].total_cmp(&tiles[*a].ground.up[2]));
+        // The middle of all land: there the squads stand side by side, and there one looks.
+        let middle = [0, 1, 2].map(|k| front.iter().map(|id| tiles[*id].ground.up[k]).sum::<f64>());
+        let far = |id: &usize| -dot(tiles[*id].ground.up, middle);
+        front.sort_by(|a, b| far(a).total_cmp(&far(b)));
         front.truncate(UNITS);
         let squad = |id: usize| {
             let at = front.iter().position(|one| *one == id)?;
@@ -91,13 +106,19 @@ impl Speed {
             Globe::of(state.n, worst.collect(), [Race::Shell; 4]),
         ];
         let runs = <[Run; 2]>::default();
-        Self { globes, figures: runs.each_ref().map(Run::figures), runs, time: None }
+        let [x, y, z] = middle;
+        let at = [x.atan2(z), y.atan2(x.hypot(z))].map(f64::to_degrees);
+        Self { at, globes, figures: runs.each_ref().map(Run::figures), runs, time: None, go: None }
     }
 
     fn tell(&self, picture: &mut Picture, zones: &Zones) {
         let [wide, high] = PLATE;
         let x = if zones.upright { (zones.width - wide) / 2 } else { 14 };
-        let y = zones.height - zones.bottom - 14 - high;
+        let star = star(zones);
+        let low = if zones.upright { star[1] } else { zones.height - zones.bottom - 6 };
+        let y = low - 8 - high;
+        Cap { word: word!("key.back"), form: Form::Star, state: State::Next, ..Cap::default() }
+            .draw(picture, star);
         plate::bare(picture, [x, y, wide, high]);
         let right = |column: usize| x + wide - plate::FREE - (2 - column as i32) * COLUMN;
         for (column, head) in ["ms", "worst", "a second"].into_iter().enumerate() {
@@ -121,9 +142,19 @@ impl Speed {
 }
 
 impl Place for Speed {
-    fn input(&mut self, _shared: &mut Shared, input: Input) {
-        if let Input::Release { .. } = input {
-            (self.runs, self.time) = (Default::default(), Some(0.));
+    fn input(&mut self, shared: &mut Shared, input: Input) {
+        let zones = Zones::new(&shared.screen);
+        let [left, top, wide, high] = star(&zones);
+        let is_star = |(x, y)| (left..left + wide).contains(&x) && (top..top + high).contains(&y);
+        match input {
+            Input::Release { x, y, .. } if !is_star(zones.pixel(x, y)) => {
+                (self.runs, self.time) = (Default::default(), Some(0.));
+            }
+            Input::Release { .. } | Input::Key(Key::Back | Key::Accept) => {
+                shared.output.sounds.push(Sound::Tap);
+                self.go = Some(Go::Back);
+            }
+            _ => {}
         }
     }
 
@@ -147,7 +178,7 @@ impl Place for Speed {
         let plays = self.time.is_some_and(|time| time < 2. * LONG);
         let moved = self.time != before;
         if !moved && !shared.stale {
-            return Frame::default();
+            return Frame { go: self.go.take(), ..Frame::default() };
         }
         if !plays || before.is_none_or(|before| (before * BEAT).floor() != (time * BEAT).floor()) {
             self.figures = self.runs.each_ref().map(Run::figures);
@@ -160,15 +191,21 @@ impl Place for Speed {
             below: 0.,
             point: zones.points.into(),
         };
-        let view = View { lon: TURN * (time / BACK * TAU).sin(), lat: -TURN, zoom: 1., roll: 0. };
+        let [east, north] = self.at;
+        let view = View { lon: east + TURN * (time / BACK * TAU).sin(), lat: north - TURN, zoom: 1., roll: 0. };
         let globe = &mut self.globes[usize::from(time >= LONG)];
         *picture = globe.paint(view, frame, time as f32, true, false);
         self.tell(picture, &zones);
-        Frame { fresh: true, next: plays.then_some(0.), ..Frame::default() }
+        Frame { fresh: true, next: plays.then_some(0.), go: self.go.take() }
     }
 
-    fn controls(&self, _shared: &Shared) -> Vec<Control> {
-        Vec::new()
+    fn controls(&self, shared: &Shared) -> Vec<Control> {
+        let place = star(&Zones::new(&shared.screen));
+        vec![Control { name: word!("key.back").into(), place, on: true }]
+    }
+
+    fn goes_back(&self) -> bool {
+        true
     }
 }
 
@@ -196,7 +233,8 @@ mod tests {
             game.frame(0.02);
         });
         let figures: Vec<_> = written.iter().map(|(text, _)| text.as_str()).collect();
-        assert_eq!(figures[3..], ["Match", "20.0", "30.0", "50", "Towers", "20.0", "30.0", "50"]);
+        let match_ = figures.iter().position(|text| *text == "Match").unwrap();
+        assert_eq!(figures[match_..], ["Match", "20", "30", "50", "Towers", "20", "30", "50"]);
         game.input(Input::Release { id: 0, x: 0., y: 0. });
         assert!(run(&mut game) >= 1000, "a tap begins it again");
     }
