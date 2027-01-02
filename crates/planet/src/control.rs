@@ -458,9 +458,9 @@ impl Control {
         let Some(Grip { at, ground }) = self.grip else { return };
         let way = far(at, to) + (zoom - from.zoom).abs() * self.frame.side();
         let most = HASTE * way / f64::from(self.camera(zoom).scale * self.radius);
-        let held = ground.zip(self.spot(to)).map(|(ground, to)| {
-            turn::between(turn::parts(exact(ground), turn::of(self.view)), to)
-        });
+        let held = ground
+            .zip(self.spot(to))
+            .map(|(ground, to)| turn::between(turn::parts(exact(ground), turn::of(self.view)), to));
         if let Some(way) = held.filter(|way| length(*way) <= most) {
             self.by(way);
             self.grip = Some(Grip { at: to, ground });

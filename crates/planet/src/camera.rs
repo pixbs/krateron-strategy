@@ -168,7 +168,8 @@ impl Camera {
         let stride = [focal / away, focal * (away * wide - high * high) / (away * away * r)];
 
         // it moves only when it is well past half a pixel, so nothing trembles
-        let snap = |v: f64, step: f64| if v.abs() < 0.75 * step { 0. } else { (v / step + 0.5).floor() * step };
+        let snap =
+            |v: f64, step: f64| if v.abs() < 0.75 * step { 0. } else { (v / step + 0.5).floor() * step };
         let [east, north] = stride.map(|stride| 1. / (stride * r));
         let axes = match last {
             None => {

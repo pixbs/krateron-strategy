@@ -57,7 +57,8 @@ fn settle(control: &mut Control, rate: f64) -> f64 {
 fn the_ground_stays_under_the_finger() {
     for n in 2..=6 {
         for zoom in [0., 0.25, 0.5, 0.75, 1.] {
-            for (lat, roll) in [(-90., 0.), (-75., 30.), (-50., 180.), (0., 0.), (50., -90.), (75., 0.), (90., 0.)]
+            for (lat, roll) in
+                [(-90., 0.), (-75., 30.), (-50., 180.), (0., 0.), (50., -90.), (75., 0.), (90., 0.)]
             {
                 let start = || open(n, View { lon: 170., lat, zoom, roll });
                 let spots = spots(n, &start());

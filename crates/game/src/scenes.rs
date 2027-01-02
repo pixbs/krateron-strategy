@@ -320,7 +320,8 @@ fn towers_turn(picture: &mut Picture) {
         stands[at] = Stand { kind: Kind::Tower { high }, side: 1, unit: None };
         let mut globe = Globe::of(N, stands, [Race::ALL[race].1; 4]);
         let [x, y, z] = turned;
-        let view = View { lon: x.atan2(z).to_degrees(), lat: y.asin().to_degrees() - 20., zoom: 0.8, roll: 0. };
+        let view =
+            View { lon: x.atan2(z).to_degrees(), lat: y.asin().to_degrees() - 20., zoom: 0.8, roll: 0. };
         // three pictures are the most a tower goes on by at once
         for beat in (0..4 * APART).step_by(3) {
             let whole = globe.paint(view, frame, beat as f32 / 12., false, false);

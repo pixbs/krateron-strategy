@@ -195,7 +195,12 @@ fn main() {
         (w.parse().expect("a width"), h.parse().expect("a height"))
     });
     let zoom = number("zoom", if has("far") { 0. } else { 1. });
-    let view = View { lon: number("lon", 0.), lat: number("lat", if zoom > 0. { -30. } else { 0. }), zoom, roll: 0. };
+    let view = View {
+        lon: number("lon", 0.),
+        lat: number("lat", if zoom > 0. { -30. } else { 0. }),
+        zoom,
+        roll: 0.,
+    };
     let named = Home::ALL.iter().any(|(name, _)| has(name));
     let chosen: Vec<(Home, Race)> = Home::ALL
         .iter()
