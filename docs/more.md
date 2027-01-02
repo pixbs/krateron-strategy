@@ -9,7 +9,8 @@ Taken from games where a side learns what it may do: one tree for all sides, pai
 |---|---|
 | The 53 recorded games | none. No line `skills`: no rule, key or sign of this page. `tests/golden` is not touched |
 | The campaign | those red has found |
-| Free play | all, always |
+| Free play | all twenty, always |
+| The weekly planet | the first ten, always |
 
 ## Words
 
@@ -64,6 +65,29 @@ Measured with `cargo x play skills`: 100 free planets of size 4 and 5, 40 of siz
 - **Cold eyes** on the screen of the skills: 5 of 5. What was not seen: the way back out.
 - **Blind play**, levels 18 to 20 and planet 4110007: won in 2, 2, 4 and 12 turns, a skill learnt in turn 1 of each level and in turn 2 of the planet. Taps without an answer: 9 of 89 in the levels, 40 of 165 on the planet, where they were sent several at once while it turned. Limit: 1 in 10.
 - **Two greedy rivals are the good bot's equals.** It wins its share against them, not 60 %: `docs/play.md`, check A.
+
+### The new ten
+
+Gate, Ways, Care and Trade of 2.0.0: what they do stands in `docs/rules.md`, R-SKL-11 to R-SKL-20. Measured with `cargo x play each`: 100 free planets of each size, three greedy sides, sharp 3 (2027-01-02). One side can learn the skill, the two others cannot. All can learn the first ten and what stands before it in its chain. The same planets once more where nobody can learn it: "without".
+
+| Skill | Its number | Learnt in matches, n = 4, 5, 6 | The side wins with it, all three sizes | Without it | As a gift from the start, n = 4, 5 |
+|---|---|---|---|---|---|
+| Gate | any tower of the realm | 0, 0, 0 % | 34, 34, 27: **32 %** | 34, 34, 27: 32 % | 34, 34 % |
+| Long walk | 6 steps | 37, 59, 82 % | 35, 42, 34: **37 %** | 34, 34, 27: 32 % | 35, 37 % |
+| Ram | rank 2 | 1, 2, 8 % | 35, 32, 35: **34 %** | 34, 32, 34: 33 % | 38, 34 % |
+| Landing | its move at once | 0, 0, 3 % | 37, 33, 34: **35 %** | 37, 33, 35: 35 % | 35, 45 % |
+| Bright panels | 3 energy | 5, 2, 12 % | 36, 34, 27: **32 %** | 34, 34, 27: 32 % | 35, 35 % |
+| Ember | 1 turn | 0, 0, 0 % | 35, 34, 27: **32 %** | 35, 34, 27: 32 % | 34, 34 % |
+| Gardener | own land | 0, 0, 0 % | 35, 34, 27: **32 %** | 35, 34, 27: 32 % | 33, 37 % |
+| Salvage | 2 ore | 4, 5, 35 % | 35, 35, 24: **31 %** | 34, 34, 27: 32 % | 39, 44 % |
+| Barter | 4 energy for 1 ore | 36, 47, 63 % | 34, 42, 39: **38 %** | 37, 33, 25: 32 % | **93, 93** % |
+| Call-up | 4 ore at most | 10, 33, 47 % | 27, 35, 32: **31 %** | 26, 37, 35: 33 % | 31, 41 % |
+
+- **The limit is 30 to 55 %** over the three sizes. All ten hold it, so each keeps the number it was planned with.
+- **The last column is a warning for who makes a level.** There the side has the skill in turn 1, for nothing, and nothing gets dearer by it; 34 % is a gift without any effect. It was measured with a change to the code that was not kept. With Barter the side wins nearly always: a young realm has energy it cannot use, and little ore. It is no better at 8 energy (85, 86 %), 12 (75, 76 %), 20 (61, 67 %) or 30 (50, 53 %). Learnt it costs 4 ore for Salvage and 8 more, +1 for each skill, and comes in turn 17 to 20: then it is fair. **No level gives Barter with `learnt`.**
+- **Gate, Ember and Gardener are hardly ever learnt by a rival.** Gate needs two towers far apart. Ember and Gardener save what a greedy side never risks or does not miss. They do no harm to who learns them, and they are for people.
+- **How much a rival counts decides more than the number.** Who counted Barter in full saved for it too early and won 8 % on n = 4, without it 36 %. Counted at a third it pays. With Call-up a rival bought units without end: 28 % and 32 % as a gift. Now he buys as many as before, only for less.
+- **With all twenty in free play**, 60 planets of each size: Salvage and Barter are learnt in most matches, Long walk in 61 to 86 %. Crossing and Again go down to 8 % at most, from 5 to 16 % with the first ten alone.
 
 ### Towers
 
@@ -130,10 +154,15 @@ The reckoning behind the prices, from `docs/rules.md` and the rival's own bar in
 | Skill | Scored as |
 |---|---|
 | Rank 2, Rank 3, Panels, Drill | all purchases it opens that are worth their price, for 10 ore. Ranks count only with a rival's land within n − 3 tiles |
-| Crossing | the best move it opens |
+| Crossing, Ram, Long walk, Gate | the best move it opens. For Long walk only onto new land |
 | Again | each Again the energy pays for, together with the move it buys |
-| Harvest | 2 ore for each tile of spires its units reach in two turns |
-| Deep drill | one ore a turn for each drill that runs |
+| Harvest, Salvage | 2 ore for each tile of spires, or of what a rival has built, that its units reach in two turns. Salvage: and what Barter is worth after it |
+| Deep drill, Bright panels | one ore a turn for each drill that runs, one energy for each tile of panels. Bright panels: and what more panels bring |
+| Landing | the best move of the next new unit |
+| Ember | the units that go dark at the end of this turn or the next |
+| Gardener | the own tiles that spires take in eight turns, by chance |
+| Barter | the energy that is left next turn, and what comes in eight turns: a third of it, in ore |
+| Call-up | what the next four units cost less |
 | Tower, High tower | what the best three towers would close, less their price. Tower: the price of the skill High tower too, where only high ones help |
 
 - A need comes first: a rival's unit of rank 2 or 3 that no own unit can take, 6 tiles or nearer to own land, asks for the next skill of the chain of rank. From 3 tiles the answer came too late: the base fell in 41 of 47 rushes, now in 1 of 20 at most.

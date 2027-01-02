@@ -1,0 +1,70 @@
+# Pumice: the Pilot. 승객 여러분, 기장입니다: 합니다 and 하십시오, the calm announcement on board
+galaxy.pumice: 부석
+galaxy.pumice.loss.1.pilot: 승객 여러분, 기장입니다. 잠시 지연되고 있습니다. 기다려 주셔서 감사합니다.
+
+planet.71: 순항 중
+planet.71.card: 밭에는 비행기, 앞에는 강.|본인 말로는 순항 중이다.
+planet.71.start.1.pilot: 승객 여러분, 기장입니다. 계획한 곳에 정확히 착륙했습니다. 안심하십시오.
+planet.71.start.2.ring: 비행기가 우리 길을 막고 있습니다. 밭 주인들도 치워 달라고 합니다.
+planet.71.start.3.pilot: 잠시 착륙했을 뿐입니다. 소포 하나를 오늘 안에 배달합니다. 지금 순항 중입니다.
+planet.71.start.4.hood: 그럼 날아 봐.
+planet.71.start.5.pilot: 활주로로 이 별의 60%가 3턴 동안 필요합니다. 이륙은 원래 삼세번입니다.
+planet.71.start.6.ring: 소포는 도착해야죠. 강을 조심하세요. 저쪽은 물 한 칸을 건너요. 우리는 못 건너요.
+planet.71.midway.1.pilot: 브레이크는 이상 없습니다. 온실 바로 뒤에서 멈췄습니다.
+planet.71.midway.2.ring: 그건 저쪽 패널이었어요. 이제 없어요. 비행기가 밀고 지나갔어요.
+planet.71.midway.3.pilot: 제 항공 지도에 그 온실은 없었습니다. 그러니 없었던 겁니다.
+planet.71.win.1.pilot: 역시 삼세번입니다. 이륙했습니다. 언제나처럼 정시입니다.
+planet.71.win.2.hood: 어디로 가는데?
+planet.71.win.3.pilot: 받는 주소로 갑니다. 외우고 있으니 읽어 볼 필요도 없습니다.
+planet.71.win.4.ring: 저 강을 세 번이나 빙 돌아가셨습니다. 저쪽은 한 걸음에 건넜습니다.
+planet.71.win.5.pilot: 기장은 발을 적시지 않습니다.
+planet.71.again.1.pilot: 승객 여러분, 기장입니다. 예정된 두 번째 착륙입니다.
+planet.71.hardstart.1.pilot: 예정된 귀환입니다. 밭에 모자를 두고 왔습니다. 지금은 새 온실 밑에 있습니다.
+planet.71.hardstart.2.ring: 활주로에 온실을 짓고, 다리에 랭크 2를 세웠어요. 그 착륙을 못 잊은 거죠.
+planet.71.visit.1.pilot: 안부 편지가 왔습니다.|온실 청구서도 왔습니다.
+
+planet.72: 경유지
+planet.72.card: 연료 바닥. 말로는 경유지.|턴마다 전기 22가 필요.
+planet.72.start.1.pilot: 승객 여러분, 기장입니다. 경유지에 착륙했습니다. 원래 일정에 있던 곳입니다.
+planet.72.start.2.ring: 온통 모래군요. 소포 받을 곳이 모래 별입니까?
+planet.72.start.3.pilot: 아닙니다. 다만 연료가 없습니다. 턴마다 전기 22가 없으면 비행기가 못 뜹니다.
+planet.72.start.4.hood: 여기가 어딘지 누구한테 좀 물어봐.
+planet.72.start.5.pilot: 묻지 않습니다. 현재 위치는 정확히 압니다. 여기입니다.
+planet.72.start.6.ring: 저쪽은 연못을 건너 패널을 노려요. 건너면 물가에서 멈추니, 한 칸 안쪽에 지으세요.
+planet.72.midway.1.pilot: 좋은 소식입니다. 예비 연료통이 제 좌석 밑에 있었습니다. 비었지만 광석 5는 됩니다.
+planet.72.midway.2.ring: 별 두 개를 지나도록 깔고 앉아 계셨군요.
+planet.72.midway.3.pilot: 기장은 예비품을 한시도 몸에서 떼지 않습니다.
+planet.72.win.1.pilot: 연료를 가득 채웠습니다. 정시에 출발합니다.
+planet.72.win.2.hood: 무슨 정시? 여기가 어딘지도 모르면서.
+planet.72.win.3.pilot: 조기 도착입니다. 길을 잃은 것과는 다릅니다.
+planet.72.win.4.ring: 주소를 읽어 주십시오. 길은 저희가 알려 드리겠습니다.
+planet.72.win.5.pilot: 괜찮습니다. 그 별은 보면 압니다. 얼음이 있습니다.
+planet.72.again.1.pilot: 승객 여러분, 기장입니다. 이번에도 경유지입니다. 지난번 그곳입니다.
+planet.72.hardstart.1.pilot: 다시 경유지입니다. 연료 탱크가 조금 샙니다. 이미 계획에 넣어 두었습니다.
+planet.72.hardstart.2.ring: 그래서 이번엔 턴마다 전기 24가 필요해요. 예비 연료통은 또 좌석 밑에 있고요.
+planet.72.visit.1.pilot: 연료는 가득. 확인했습니다.|이제 날마다 확인합니다.
+
+planet.73: 잠시 후 도착
+planet.73.card: 고향처럼 얼음뿐, 물 없음.|본인은 틀림없다고 한다.
+planet.73.start.1.pilot: 승객 여러분, 기장입니다. 도착했습니다. 얼음, 바위 기둥, 추위. 이 주소가 맞습니다.
+planet.73.start.2.ring: 고향이랑 닮긴 했네요.
+planet.73.start.3.pilot: 이곳 분들이 소포에 서명을 안 해 주십니다. 주문한 적이 없다고 합니다.
+planet.73.start.4.hood: 진짜 안 했나 보지.
+planet.73.start.5.pilot: 별은 맞습니다. 그러니 받는 분들도 맞습니다. 서명을 받도록 협조 부탁드립니다.
+planet.73.start.6.ring: 땅 절반을 3턴 동안 지켜요. 그러면 서명할지도 몰라요. 여긴 물이 하나도 없어서 저쪽은 어디서든 와요.
+planet.73.midway.1.pilot: 소포가 왔다고 별 전체에 방송했습니다. 다들 보러 오고 계십니다.
+planet.73.midway.2.ring: 정말 와요. 반대쪽에서도요! 이 별엔 안전한 뒤쪽이 없어요.
+planet.73.win.1.pilot: 아직도 서명을 안 해 주십니다. 여기 똑똑히 적혀 있습니다. 읽어 드리겠습니다.
+planet.73.win.2.pilot: 받는 주소, ‘첫걸음’이라는 별.
+planet.73.win.3.ring: 여긴 ‘첫걸음’이 아닙니다. ‘첫걸음’은 여기서 먼 우리 별입니다. 우리가 시작한 곳입니다.
+planet.73.win.4.pilot: 그럼 여러분이셨군요. 온 은하를 돌며 찾아다녔습니다.
+planet.73.win.5.ring: 저희는 내내 옆에 서 있었습니다.
+planet.73.win.6.pilot: 말씀을 하시지 그러셨습니까.
+planet.73.win.7.hood: 내가 사인할게. 나 사인 하나는 진짜 멋져.
+planet.73.win.8.ring: 안에 든 건 기술이에요. 건너기. 이제 우리 유닛도 물 한 칸을 건너요.
+planet.73.win.9.hood: 그걸 들고 호수마다 빙 돌아다닌 거야. 근데 여긴 물이 하나도 없어.
+planet.73.win.10.pilot: 덕분에 미사용 새 제품으로 도착했습니다. 상태 최상입니다.
+planet.73.again.1.pilot: 승객 여러분, 기장입니다. 요즘 여기를 자주 지납니다. 어느 항로로 가도 나옵니다.
+planet.73.hardstart.1.pilot: 두 번째 소포입니다. 이번엔 정말 이곳 분들 것입니다. 그런데 안 믿으십니다.
+planet.73.hardstart.2.ring: 저쪽은 이제 그 목소리를 알아요. 이번엔 처음부터 별을 돌아서 와요.
+planet.73.visit.1.pilot: 순항 중. 자주 지납니다.|어느 항로로 가도 나옵니다.

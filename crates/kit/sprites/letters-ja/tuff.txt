@@ -1888,6 +1888,21 @@ nn...nnnnn.
 .....nnnnn.
 ...........
 
+壊 11 13
+...........
+.n.....nn..
+.n..nnnnnnn
+.n.....nn..
+nnn.nnnnnnn
+.n..n.n.n.n
+.n..nnnnnnn
+.n.....n...
+.nn.nnnnnnn
+nn....n.n.n
+....nn.n.n.
+.....nn...n
+...........
+
 変 11 13
 ...........
 .....n.....
