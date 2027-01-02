@@ -600,6 +600,7 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Пані
 who.commander: Комендант
+who.kettle: Чайник
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

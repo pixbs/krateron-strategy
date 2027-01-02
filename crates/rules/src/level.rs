@@ -45,9 +45,10 @@ pub enum Figure {
     Ticket,
     Lady,
     Commander,
+    Kettle,
 }
 
-const FIGURES: [(&str, Figure); 7] = [
+const FIGURES: [(&str, Figure); 8] = [
     ("ring", Figure::Ring),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
@@ -55,6 +56,7 @@ const FIGURES: [(&str, Figure); 7] = [
     ("ticket", Figure::Ticket),
     ("lady", Figure::Lady),
     ("commander", Figure::Commander),
+    ("kettle", Figure::Kettle),
 ];
 
 impl fmt::Display for Figure {

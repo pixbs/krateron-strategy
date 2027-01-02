@@ -518,6 +518,7 @@ who.officer: Funcionário
 who.ticket: Funcionário
 who.lady: Senhora
 who.commander: Comandante
+who.kettle: Chaleira
 
 said.unit: unidade, patente {rank}
 said.free: livre

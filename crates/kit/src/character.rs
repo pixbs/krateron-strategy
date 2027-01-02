@@ -25,6 +25,7 @@ pub enum Who {
     Cap,
     Ticket,
     Harp,
+    Kettle,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -135,7 +136,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 10] = [
+static FIGURES: [Figure; 11] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -275,6 +276,20 @@ static FIGURES: [Figure; 10] = [
         ink: Tone::Snow,
         wave: harp_wave,
         moves: harp_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/kettle.bin"))),
+        rest: 2,
+        half: 44,
+        high: 22.0,
+        bend: 10.0,
+        seed: 5,
+        upright: true,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: kettle_wave,
+        moves: kettle_moves,
     },
 ];
 
@@ -481,6 +496,23 @@ fn harp_moves(play: &mut Play, now: &Now) -> usize {
             five_turns(play, now, 1.2, (now.seconds * 0.5).sin() * 1.4) + if leans { 5 } else { 0 }
         }
     }
+}
+
+/// Steam: round bubbles that rise, large ones among small ones.
+fn kettle_wave(q: f64, t: f64) -> f64 {
+    let bubbles = q * 0.5 + t * 8.0;
+    bubbles.sin().abs().powf(0.7) * (0.35 + 0.65 * chance((bubbles / std::f64::consts::PI).floor()))
+}
+
+/// The lid hops while it speaks, and once in a while when it is silent: closed and hopping × five turns.
+fn kettle_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let (beat, of) = if now.speech.loud.is_some() { (0.2, 2) } else { (0.3, 14) };
+    let hops = (now.seconds / beat) as usize % of == 1;
+    five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + if hops { 5 } else { 0 }
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

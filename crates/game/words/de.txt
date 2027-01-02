@@ -518,6 +518,7 @@ who.officer: Beamter
 who.ticket: Beamter
 who.lady: Dame
 who.commander: Kommandant
+who.kettle: Teekessel
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
