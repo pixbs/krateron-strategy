@@ -1,0 +1,88 @@
+# Marble. The Commander of Granite is at page two of ninety: each question is a wall, what the player does to it is the answer.
+galaxy.marble: Mármore
+galaxy.marble.begin.1.commander: Bom dia. Vocês chegaram. Construímos muralhas durante cem anos, e antes de vocês não veio ninguém.
+galaxy.marble.begin.2.commander: Ainda tenho perguntas. Esta é a página dois de noventa, e vocês nunca dizem uma palavra.
+galaxy.marble.begin.3.commander: Por isso, cada pergunta agora é uma muralha, bem no caminho de vocês para esta galáxia. O que fizerem com ela é a resposta.
+galaxy.marble.begin.4.hood: Noventa páginas. Eu esperava uma visita rápida.
+galaxy.marble.loss.1.commander: Isso ainda não foi uma resposta. Que tal amanhã, na mesma muralha?
+
+planet.107: Muralha inacabada
+planet.107.card: A muralha nova tem uma brecha.|Ela fecha em três turnos.
+planet.107.start.1.commander: Pergunta um. Poderiam esperar, por favor? A muralha ainda tem uma brecha. Fica pronta em três turnos.
+planet.107.start.2.hood: Uma muralha com brecha. Dessas eu gosto.
+planet.107.start.3.ring: A brecha fecha no começo do seu quarto turno. Terra isolada atrás da muralha funda uma base, mas só em uma casa sem unidade.
+planet.107.midway.1.commander: Pronto. Terminamos. Tomara que tenham esperado.
+planet.107.midway.2.ring: À esquerda, a muralha dele termina em agulhas de rocha. Elas nos deixam passar.
+planet.107.midway2.1.commander: Vocês estão atrás da muralha. Já. Anote isso, soldado.
+planet.107.win.1.commander: A resposta um está anotada. Vocês não gostam de esperar. Nem eu, depois de cem anos.
+planet.107.win.2.commander: Uma vez construímos um aríete, para testar as nossas muralhas. Ninguém aqui quis empurrar. Levem, por favor.
+planet.107.win.3.ring: Aríete. Com ele, uma patente 2 entra em uma torre, como a patente 3 já faz. Ele é seu a partir do próximo planeta.
+planet.107.win.4.hood: Ele nos deu justo o que derruba as muralhas dele.
+planet.107.win.5.commander: Mas é claro. De que outro jeito responderiam à pergunta dois?
+planet.107.again.1.commander: Bom dia. A brecha está aberta, como da última vez. Não tive coragem de fechar.
+planet.107.hardstart.1.commander: Lemos as anotações. Agora a muralha fica pronta em dois turnos, e há alguém parado na brecha.
+planet.107.visit.1.commander: A brecha continua aberta.|Fica assim, para vocês.
+
+planet.108: Aríete
+planet.108.card: Duas muralhas, de mar a mar.|Sem brecha. Você tem o aríete.
+planet.108.start.1.commander: Pergunta dois. Fina ou grossa? A primeira muralha tem uma torre de espessura, a segunda tem duas.
+planet.108.start.2.commander: Desta vez não há brecha, nem caminho por fora. Eu mesmo procurei.
+planet.108.start.3.ring: Aqui você já conhece o Aríete. Uma patente 2 entra em uma torre, e a torre some.
+planet.108.start.4.hood: Sinto falta da porta dos fundos.
+planet.108.midway.1.commander: Vocês derrubaram a primeira. Já consertamos. Ela fica em terra de vocês, então agora é a muralha de vocês.
+planet.108.midway.2.hood: Ele constrói muralhas para a gente.
+planet.108.win.1.commander: Resposta dois: fina ou grossa, vocês vão de aríete. Ficou muito claro.
+planet.108.win.2.commander: A pergunta três é mais difícil. Para essa, preciso de uma segunda companhia.
+planet.108.win.3.hood: Então tem mais deles.
+planet.108.again.1.commander: As duas muralhas estão de pé de novo. Meus homens dizem que consertam mais rápido do que vocês derrubam. Vamos ver?
+planet.108.hardstart.1.commander: Nós também aprendemos. Agora as duas muralhas são grossas, e os meus homens têm um aríete só deles.
+planet.108.visit.1.commander: As duas muralhas estão de pé.|Venham derrubar outra vez.
+
+planet.109: Duas companhias
+planet.109.card: Cada companhia, uma muralha.|As duas querem ser atacadas.
+planet.109.start.1.commander: Pergunta três. Qual das minhas companhias defende melhor uma muralha? A primeira está à esquerda, a segunda, à direita.
+planet.109.start.2.commander: Elas não se dão bem. Cada uma diz que a muralha preferida de vocês é a dela.
+planet.109.start.3.ring: Dois rivais, e eles também tomam terra um do outro. Essa briga não vai durar. Aproveite.
+planet.109.midway.1.commander: Enfim concordam em alguma coisa: uma muralha entre as duas. Com essa, são três.
+planet.109.midway.2.hood: E agora as duas estão de olho na gente.
+planet.109.win.1.commander: Resposta três: a segunda companhia. Não, a primeira. Vocês passaram pelas duas. Anote as duas, soldado.
+planet.109.win.2.hood: Elas fizeram uma muralha uma contra a outra.
+planet.109.win.3.commander: A melhor que já fizeram. Nenhuma das duas admite.
+planet.109.again.1.commander: As companhias fizeram as pazes. Querem saber qual delas vocês vão atacar primeiro.
+planet.109.hardstart.1.commander: Desta vez fizeram a muralha entre elas logo no primeiro dia. Agora só lhes resta esperar por vocês.
+planet.109.visit.1.commander: As duas mandam lembranças.|Cada uma diz que mandou mais.
+
+planet.110: Diga "pare"
+planet.110.card: As muralhas vêm chegando.|Ele espera você dizer "pare".
+planet.110.start.1.commander: Pergunta quatro. Quão perto pode ficar uma muralha? Eis a primeira. Cada nova vem mais perto, até vocês dizerem "pare".
+planet.110.start.2.hood: Mas a gente nunca diz nada.
+planet.110.start.3.commander: Pois é. Por isso é tão interessante.
+planet.110.start.4.ring: As muralhas surgem no começo dos seus turnos 4 e 7, entre as agulhas. Onde há uma unidade nossa, ele não pode construir.
+planet.110.midway.1.commander: A segunda muralha. Ficou perto demais? Vocês me diriam, não é?
+planet.110.midway2.1.hood: Pare. Pare! Por que ninguém anota isso?
+planet.110.midway2.2.commander: O senhor não, por favor. Estou perguntando a quem nunca fala.
+planet.110.win.1.commander: Resposta quatro: nenhuma muralha fica perto demais. Vocês passaram antes que eu pudesse perguntar de novo.
+planet.110.win.2.hood: Eu disse "pare". Duas vezes.
+planet.110.win.3.commander: Está anotado. Página nove, em ruídos diversos.
+planet.110.again.1.commander: Gostaríamos de tentar a pergunta quatro mais uma vez. Quem sabe hoje vocês dizem "pare".
+planet.110.hardstart.1.commander: Meus homens pegaram prática, então as muralhas vêm mais cedo. Uma palavra de vocês, e nós paramos.
+planet.110.visit.1.commander: As três muralhas estão de pé.|Ninguém disse "pare".
+
+planet.111: Muralhas em volta
+planet.111.card: São cinco muralhas em volta.|Ele pensou em tudo.
+planet.111.start.1.commander: A última pergunta desta página. Existe uma muralha que ninguém atravesse? Aqui estão cinco, todas em volta.
+planet.111.start.2.commander: Desta vez, nem brecha, nem porta dos fundos. Aprendemos com vocês.
+planet.111.start.3.hood: Em volta de quê?
+planet.111.start.4.ring: De nós. Construíram enquanto pousávamos. Estamos dentro, a terra está fora. Use o aríete, muralha por muralha.
+planet.111.midway.1.commander: Vocês já estão a meio caminho da saída. O soldado do bloquinho agora tem uma mesa aqui dentro. Não liguem para ele.
+planet.111.win.1.commander: Cinco muralhas, cinco respostas. É sempre a mesma. Atravessar.
+planet.111.win.2.commander: Então nenhuma muralha agrada a vocês.
+planet.111.win.3.ring: Eram boas muralhas. Mas em cem anos não veio ninguém. Onde fica a entrada?
+planet.111.win.4.commander: A entrada? Não tem. A ideia era justamente essa.
+planet.111.win.5.hood: Porta é coisa boa. As pessoas batem na porta.
+planet.111.win.6.commander: Uma porta. A muralha fica de pé, e as pessoas vêm mesmo assim. Cem anos, e ninguém teve essa ideia. Anote isso, soldado.
+planet.111.win.7.commander: Página três, então. Agora é toda sobre portas. Faltam oitenta e oito páginas.
+planet.111.win.8.hood: Eu não devia ter falado em porta.
+planet.111.again.1.commander: As cinco estão de pé de novo, cada uma com uma porta. Usariam o aríete mesmo assim? Pelos velhos tempos.
+planet.111.hardstart.1.commander: Experimentamos as portas. Veio todo mundo de uma vez. Então fechamos tudo de novo, e os meus homens estão aqui dentro com vocês.
+planet.111.visit.1.commander: Agora há uma porta. Entrem.|Cuidado com o degrau.

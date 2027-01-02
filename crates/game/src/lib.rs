@@ -8,6 +8,7 @@ mod ball;
 mod controls;
 #[cfg(test)]
 mod crowd;
+mod favours;
 mod free;
 mod guide;
 mod join;
@@ -374,6 +375,7 @@ impl Game {
         let over = matches!(
             go,
             Go::Store
+                | Go::Favours
                 | Go::Logbook
                 | Go::Guide(_)
                 | Go::Settings
