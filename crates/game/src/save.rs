@@ -1206,7 +1206,7 @@ mod tests {
     }
 
     #[test]
-    fn four_of_six_open_the_next_cloud_and_three_of_four_its_last() {
+    fn the_last_galaxy_opens_the_next_cloud_and_three_of_four_its_last() {
         crate::unwritten::on_whole_map(opens_in_turn);
     }
 
@@ -1220,12 +1220,13 @@ mod tests {
         };
         let home = ["tuff", "obsidian", "galena", "amber", "flint", "granite"];
         assert_eq!(open(&home[..3]), home[..5]);
-        assert_eq!(open(&home[..4]), [&home[..], &["jet"]].concat());
+        assert_eq!(open(&home[..5]), home);
         let lost = ["jet", "slate", "mica", "pyrite", "pumice", "onyx"];
-        let won = |more: usize| open(&[&home[..4], &lost[..more]].concat());
+        let won = |more: usize| open(&[&home[..], &lost[..more]].concat());
         assert_eq!(won(1), [&home[..], &lost[..5]].concat());
         assert_eq!(won(3), won(1));
-        assert_eq!(won(4), [&home[..], &lost[..], &["salt"]].concat());
+        assert_eq!(won(4), [&home[..], &lost[..]].concat());
+        assert_eq!(won(6), [&home[..], &lost[..], &["salt"]].concat());
     }
 
     /// The lines as 1.5 wrote them.

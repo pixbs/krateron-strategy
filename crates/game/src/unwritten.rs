@@ -58,7 +58,7 @@ pub fn take_whole_map() {
             let own =
                 |from: usize, to: usize| map.galaxies[from..to].iter().map(|one| one.id.clone()).collect();
             let (needs, after) = match place {
-                0 => (4, own(before.start, before.end)),
+                0 => (1, own(before.end - 1, before.end)),
                 5 => (3, own(begins + 1, begins + 5)),
                 _ => (1, own(begins, begins + 1)),
             };

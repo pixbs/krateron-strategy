@@ -74,8 +74,6 @@ key.hard: 困难
 key.title: Krateron
 key.play: 开始
 key.free: 自由模式
-key.week: 每周星球
-key.galaxies: 全部银河
 key.galaxy: 银河
 key.page-before: 上一页
 key.next-page: 下一页
@@ -423,19 +421,14 @@ advice.ore: 矿石堆着没用，花出去才算数。
 advice.faster: 他们更快。先看看整颗星球，从没人的一边占起。
 
 # The map.
-map.galaxies: 银河
-map.tap-galaxy: 已赢下{won}/{all}颗。请选择银河。
 map.tap-system: 已赢下{won}/{all}颗。请选择恒星系。
 map.tap-planet: 已赢下{won}/{all}颗。请选择星球。
 map.closed: 未开放
 map.win-first: 先赢下{planets}。
 map.win-some: 赢下{names}中的{needs}个即可开放。|已赢下{won}个。
-map.win-systems: 先赢下“{galaxy}”的{needs}个恒星系。|已赢下{won}个。
-map.win-all-first: 先赢下全部{all}颗星球。|已赢下{won}颗。
 map.of-all: {now}/{all}
 map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
-map.win-all: 全部{all}颗 都赢下
 map.you-have: 已获得
 map.you-get: 奖励
 cloud.home: 家乡

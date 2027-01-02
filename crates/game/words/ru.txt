@@ -65,8 +65,6 @@ key.guide: Справка
 key.title: Krateron
 key.play: Играть
 key.free: Свободная игра
-key.week: Планета недели
-key.galaxies: Галактики
 key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
@@ -526,23 +524,14 @@ advice.ore: Ты копишь руду. В запасе от неё нет то�
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
 map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
 map.win-some: Пройди любые {needs}: {names}.|Уже пройдено: {won}.
-map.win-systems: {galaxy}: пройди {needs} солнечных систем.|Уже пройдено: {won}.
-map.win-systems needs=one: {galaxy}: пройди {needs} солнечную систему.|Уже пройдено: {won}.
-map.win-systems needs=few: {galaxy}: пройди {needs} солнечные системы.|Уже пройдено: {won}.
-map.win-all-first: Сначала пройди все {all} планет.|Уже пройдено: {won}.
-map.win-all-first all=one: Сначала пройди {all} планету.|Уже пройдено: {won}.
-map.win-all-first all=few: Сначала пройди все {all} планеты.|Уже пройдено: {won}.
 map.of-all: {now} из {all}
 map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
-map.win-all: Пройди все {all}
 map.you-have: Уже твоё
 map.you-get: Награда
 cloud.home: Родные края

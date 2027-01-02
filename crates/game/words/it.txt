@@ -81,8 +81,6 @@ key.guide: Guida
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
-key.week: Pianeta settimana
-key.galaxies: Galassie
 key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
@@ -457,19 +455,14 @@ advice.units: Avevano più unità. Ognuna prende una casella a turno.
 advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
 
-map.galaxies: Galassie
-map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
 map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
 map.win-some: Vinci {needs} di questi sistemi: {names}.|Finora: {won}.
-map.win-systems: {galaxy}: prima vinci {needs} sistemi solari.|Finora: {won}.
-map.win-all-first: Prima vinci tutti i {all} pianeti.|Finora: {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
-map.win-all: Vinci tutti e {all}
 map.you-have: Hai
 map.you-get: Premio
 cloud.home: Casa

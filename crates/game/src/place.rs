@@ -438,16 +438,17 @@ pub(crate) fn make_room(star: (&mut Area, &str), beside: &mut [(&mut Area, &str)
     }
 }
 
-/// Upright, with a hexagon at each side whose word has two rows, [`Key::room`] 0: the star gets what these leave free.
-pub(crate) fn amid(star: &mut Area, beside: [(&Area, &str); 2], wide: i32) {
-    let reaches = beside.map(|(place, word)| {
+/// Upright, with hexagons at the sides whose words have two rows, [`Key::room`] 0: the star gets what these leave free.
+pub(crate) fn amid<'a>(star: &mut Area, beside: impl Iterator<Item = (&'a Area, &'a str)>, wide: i32) {
+    let reach = |(place, word): (&Area, &str)| {
         let (first, second) = text::whole(word, place[2]);
         let half = text::width(first, false).max(second.map_or(0, |row| text::width(row, false))) / 2;
         let middle = place[0] + place[2] / 2;
-        middle.min(wide - middle) + half.max(place[3] / 2)
-    });
-    let side = reaches.into_iter().max().unwrap_or(0) + 4;
-    (star[0], star[2]) = (side, wide - 2 * side);
+        middle.min(wide - middle) + half.max((place[3] - key::BELOW) / 2)
+    };
+    if let Some(side) = beside.map(reach).max() {
+        (star[0], star[2]) = (side + 4, wide - 2 * (side + 4));
+    }
 }
 
 /// How many main keys there are: the star, and up to two hexagons beside it. In a match a lying picture keeps its lower

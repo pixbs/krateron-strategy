@@ -96,20 +96,21 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
+| All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
 | The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
-| Key M | The whole planet, and back |
+| Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
 
 ## The map
 
-Four galaxies, each has six solar systems, each of them three to five planets: 102 in all. So far Home is written, with 21. Pictures: [all galaxies](interface/clouds-phone.png), [Home](interface/map-galaxies-phone.png), [one sun](interface/map-phone.png). The stories stand in `docs/systems`.
+Four galaxies, each has six solar systems, each of them three to five planets. So far Home is written, with 21 planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
-- One space, four distances: all galaxies, one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
+- One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
 - From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a solar system that one.
-- **Home**, then Lost things, Swapped houses, Far out. A galaxy opens when 4 of the 6 solar systems of the one before are won, so nobody is stuck on one planet. Each has one that opens with it, four in any order, and a last one that opens after 3 of these 4. Home is older and opens as said below.
-- **The open sky** lies behind all galaxies. It opens when all planets are won.
+- **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map leads over to it, and the way stays open both ways. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
+- Free play and the weekly planet stand in every galaxy at the same place, and are the same everywhere.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
 - A solar system of Home: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the solar system.
 - A closed planet says what must be won first.
@@ -300,7 +301,7 @@ All lines of 1.1 stay, these are new:
 
 | Line | Means |
 |---|---|
-| `cloud lost after 4 of home` | in `map.txt`: a galaxy of the player, and how many solar systems of an earlier one open it. Its own stand below it, six at most |
+| `cloud lost after home` | in `map.txt`: a galaxy of the player, and the one before it, whose last solar system opens it. Its own stand below it, six at most |
 | `galaxy flint after obsidian` | below it: file, the galaxy that must be won. `after 2 of galena amber flint`: any two of them. No `after`: it opens with its cloud |
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
@@ -474,7 +475,7 @@ One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly lead
 - **One try a day**, a day begins at 07:00 UTC too. The same commands bring the same end, so without a limit the list would go to whoever repeats most.
 - The number is shown nowhere, and what the rivals do and where spires grow is not as in free play: else one could practise there.
 - A try begins with its match and ends with it. It has a place of its own beside the other match, neither costs the other. No Again, no Easier, no Hard.
-- **It calls.** The first way to the map after The stolen base shows Home with its suns, once. There its name is brighter as long as a try is ready.
+- **It calls.** The first way to the map after The stolen base shows its galaxy with all suns, once. There its name is brighter as long as a try is ready.
 - An open try goes first, and it takes nothing from today's: that one waits. Given up, it is lost. With its week it ends by itself.
 - Its score: `docs/rules.md`, R-STAT-06. A try that ends after its week does not count.
 - **In the save**: `days 20884 20885`, the days on which a try began, only these are closed. `week 2983 114`, the best of each week, 0 if all its tries were lost. The match that has the screen stands under `match`, the one that waits beside it under `left`. The level of a try is 9000000 and the number of its week.

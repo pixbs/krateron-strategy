@@ -64,8 +64,6 @@ key.guide: Panduan
 key.title: Krateron
 key.play: Main
 key.free: Bebas
-key.week: Planet pekan ini
-key.galaxies: Galaksi
 key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
@@ -431,19 +429,14 @@ advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
 
 # THE MAP
-map.galaxies: Galaksi
-map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
 map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
 map.win-some: Menangkan {needs} dari {names}.|Baru {won}.
-map.win-systems: Raih {needs} tata surya di {galaxy} dulu.|Baru {won}.
-map.win-all-first: Menangkan semua {all} planet dulu.|Baru {won}.
 map.of-all: {now}/{all}
 map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
-map.win-all: Menangkan semua {all}
 map.you-have: Punyamu
 map.you-get: Hadiah
 cloud.home: Kampung kita

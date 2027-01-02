@@ -78,8 +78,6 @@ key.hard: 어려움
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
-key.week: 이번 주의 별
-key.galaxies: 모든 은하
 key.galaxy: 은하
 key.page-before: 이전
 key.next-page: 다음
@@ -438,19 +436,14 @@ advice.ore: 광석을 쌓아 두기만 했다. 쓰지 않으면 소용없다.
 advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 차지하자.
 
 # THE MAP
-map.galaxies: 은하
-map.tap-galaxy: 내 별 {won}/{all}. 은하를 누르자.
 map.tap-system: 내 별 {won}/{all}. 행성계를 누르자.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
 map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.
 map.win-some: {names} 중 {needs}곳에서 이기면 열린다.|지금 {won}곳.
-map.win-systems: "{galaxy}"의 행성계 {needs}곳에서 이기면 열린다.|지금 {won}곳.
-map.win-all-first: 별 {all}곳에서 모두 이기면 열린다.|지금 {won}곳.
 map.of-all: {now}/{all}
 map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
-map.win-all: {all}곳 모두 승리
 map.you-have: 받은 보상
 map.you-get: 보상
 cloud.home: 고향

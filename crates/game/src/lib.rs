@@ -5,7 +5,6 @@
 mod achievements;
 mod anew;
 mod ball;
-mod cloud;
 mod controls;
 #[cfg(test)]
 mod crowd;

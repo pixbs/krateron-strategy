@@ -548,11 +548,10 @@ mod tests {
             tap(&mut game, "Back");
         }
         tap(&mut game, "Galaxy");
-        tap(&mut game, "Galaxies");
         game.join(&format!("{THERE}best 33 80\n"));
         settle(&mut game);
         assert!(game.said().contains(&format!("{NEWS}. {} are yours.", planets_are(3))), "{}", game.said());
-        tap(&mut game, "Home");
+        tap(&mut game, "Tuff");
         assert!(!game.said().contains(NEWS));
     }
 

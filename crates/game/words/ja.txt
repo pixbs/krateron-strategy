@@ -79,8 +79,6 @@ key.hard: 難しい
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
-key.week: 日曜の星
-key.galaxies: すべての 銀河
 key.galaxy: 銀河
 key.page-before: 前へ
 key.next-page: 次へ
@@ -429,19 +427,14 @@ advice.ore: 鉱石を使わずにいた。倉庫の中では、何も生まな�
 advice.faster: 相手のほうが速かった。星全体を見て、空いている側から取ろう。
 
 # THE MAP
-map.galaxies: 銀河
-map.tap-galaxy: 獲得した星 {won}/{all}。銀河をタップ。
 map.tap-system: 獲得した星 {won}/{all}。星系をタップ。
 map.tap-planet: 獲得した星 {won}/{all}。星をタップ。
 map.closed: まだ行けない
 map.win-first: 先に{planets}で勝とう。
 map.win-some: {names}のうち{needs}つで勝つと行ける。|今は{won}。
-map.win-systems: 「{galaxy}」の星系{needs}つで勝つと行ける。|今は{won}。
-map.win-all-first: {all}の星すべてで勝つと行ける。|今は{won}。
 map.of-all: {now}/{all}
 map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
-map.win-all: {all}の星 すべてで勝つ
 map.you-have: 獲得済み
 map.you-get: 報酬
 cloud.home: ふるさと

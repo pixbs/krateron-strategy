@@ -62,12 +62,8 @@ key.title: Krateron
 key.play: Play
 # To free play. Room: 66 pixels, 2 rows.
 key.free: Free play
-# To the weekly planet, as `week.name` says it. Room: 66 pixels, 2 rows.
-key.week: Weekly planet
-# From one galaxy out to all of them, beside the name of a solar system. A galaxy has six solar systems, each of them
-# three to five planets around a sun. Room: 60 pixels, 2 rows.
-key.galaxies: Galaxies
-# From one sun out to its galaxy, beside the long name of a planet. Room: 60 pixels, 2 rows.
+# From one sun out to its galaxy, beside the long name of a planet. A galaxy has six solar systems, each of them three to
+# five planets around a sun. Room: 60 pixels, 2 rows.
 key.galaxy: Galaxy
 # In the guide. Room: 72 pixels, 2 rows.
 key.page-before: Before
@@ -145,7 +141,7 @@ service.other-text: This progress is not theirs.
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
-# planets. On a plate of the map, under the name Galaxies. Room: 172 pixels, 4 rows.
+# planets. On a plate of the map, under the name of a galaxy. Room: 172 pixels, 4 rows.
 progress.map: Your progress from another device is here. {won} of {all} planets are yours.
 # Ring says it in the first match on a new device. The key below leads to the map. 136 letters at most.
 progress.ring: Your progress from another device is here: {won} of {all} planets are yours.
@@ -558,38 +554,31 @@ advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.
 
 # THE MAP. {won} of {all}: planets. On a plate, two rows of about 40 letters.
-map.galaxies: Galaxies
 # On a plate, small on a desktop. Room: 118 pixels, 3 rows.
-map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
 map.tap-system: {won} of {all} planets are yours. Tap a solar system.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
 # How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# A galaxy: {galaxy} is the name of the one before, `cloud.home`. {won}: of its solar systems.
-map.win-systems: Win {needs} solar systems in {galaxy} first.|You have {won}.
-# The open sky.
-map.win-all-first: Win all {all} planets first.|You have {won}.
-# Small, under the name of a solar system or of a galaxy. Room: 74 pixels.
+# Small, under the name of a solar system. Room: 74 pixels.
 map.of-all: {now} of {all}
 # How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
 map.win-of: Win {needs} of {all}
-# Below the open sky: all planets.
-map.win-all: Win all {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
 map.you-get: You get
 
-# The galaxies. Home: where one's own people live, not the home screen. Lost things: everybody there has lost something
-# and does not admit it. Swapped houses: once a year all peoples change houses, and somebody has mixed up the keys. Far
-# out: the farthest away, and a little odd. Room: 100 pixels.
+# The galaxies, one after the other: on the plate, and on the key that leads from one to the next. Home: where one's own
+# people live, not the home screen. Lost things: everybody there has lost something and does not admit it. Swapped
+# houses: once a year all peoples change houses, and somebody has mixed up the keys. Far out: the farthest away, and a
+# little odd. Room: 100 pixels.
 cloud.home: Home
 cloud.lost: Lost things
 cloud.swapped: Swapped houses
 cloud.far: Far out
-# Behind them all: nobody has a map of it, there is always one more sun. Room: 92 pixels.
+# Behind the last of them: nobody has a map of it, there is always one more sun. Room: 92 pixels.
 cloud.sky: Open sky
 
 # THE LIGHTS: four small ones at each planet: won, won in good time, no unit lost, won a second time, harder. What the

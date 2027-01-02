@@ -64,8 +64,6 @@ key.guide: Rehber
 key.title: Krateron
 key.play: Oyna
 key.free: Serbest
-key.week: Haftalık gezegen
-key.galaxies: Galaksiler
 key.galaxy: Galaksi
 key.page-before: Önceki
 key.next-page: Sonraki
@@ -420,9 +418,6 @@ advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 
 # THE MAP
-map.galaxies: Galaksiler
-map.tap-galaxy: {all} gezegenden {won} tanesi senin. Bir galaksiye dokun.
-map.tap-galaxy won=0: {all} gezegenden hiçbiri senin değil. Bir galaksi seç.
 map.tap-system: {all} gezegenden {won} tanesi senin. Bir güneş sistemi seç.
 map.tap-system won=0: {all} gezegen seni bekliyor. Bir güneş sistemi seç.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
@@ -431,14 +426,9 @@ map.closed: Kilitli
 map.win-first: Önce şunu kazan: {planets}.
 map.win-some: Şunlardan {needs} tanesini kazan: {names}.|Sende {won} var.
 map.win-some won=0: Şunlardan {needs} tanesini kazan: {names}.|Henüz hiçbiri senin değil.
-map.win-systems: Önce {galaxy}: {needs} güneş sistemi kazan.|Sende {won} var.
-map.win-systems won=0: Önce {galaxy}: {needs} güneş sistemi kazan.|Henüz hiçbiri senin değil.
-map.win-all-first: Önce {all} gezegenin hepsini kazan.|Sende {won} var.
-map.win-all-first won=0: Önce {all} gezegenin hepsini kazan.|Henüz hiçbiri senin değil.
 map.of-all: {now}/{all}
 map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
-map.win-all: Hepsini kazan: {all}
 map.you-have: Sende
 map.you-get: Ödül
 cloud.home: Memleket
