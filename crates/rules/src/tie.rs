@@ -2,6 +2,7 @@
 
 use crate::ask::{beside, needs};
 use crate::board::neighbours;
+use crate::midway::waits;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Realm, Side, State, TileId, living, realms};
 use crate::turn::{feeds, settle};
@@ -36,7 +37,7 @@ pub fn tie(state: &State) -> Option<Side> {
 
 /// Whether no person can ever take a tile any more.
 pub(crate) fn shut_in(state: &State) -> bool {
-    is_shut(state, &state.people)
+    !waits(state) && is_shut(state, &state.people)
 }
 
 /// Whether none of these sides can ever take a tile any more. One step is enough to look at: what stands in the way goes
@@ -287,6 +288,17 @@ mod tests {
             assert_eq!(state.since, state.turn);
         }
         assert!(state.shut, "now nobody can take anything");
+    }
+
+    #[test]
+    fn nobody_is_stuck_while_a_round_to_come_changes_the_planet() {
+        let shut = format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8");
+        for (more, sides) in
+            [("", 1), ("when round 9", 1), ("when round 9 clear 8", 0), ("wave 9 blue rank1 8", 0)]
+        {
+            assert_eq!(tie(&state(&format!("{shut}\n{more}"))).iter().count(), sides, "{more}");
+        }
+        assert!(tie(&state(&format!("{shut}\nwhen round 9 clear 8\nhappened 0"))).is_some());
     }
 
     /// Four islands. Crossing leads from one to the other.

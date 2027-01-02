@@ -13,6 +13,7 @@ use super::Play;
 use super::hand;
 use super::hud::Zones;
 use super::lost::Loss;
+use super::midway::Comes;
 use super::motion::Motion;
 use super::skills;
 use super::stage::{Stage, Tap};
@@ -74,6 +75,8 @@ pub(crate) struct Watch {
     ear: Ear,
     /// This side was heard to begin. It is not if there is nothing to see.
     announced: bool,
+    /// What happened midway when his turn ended: the player sees it in his own.
+    pub comes: Option<Comes>,
     /// Due now.
     pub sounds: Vec<Sound>,
 }
@@ -160,15 +163,25 @@ impl Watch {
             step.motion.show(stage, &Marks::default());
         }
         if over {
-            (0..step.count).for_each(|_| drop(game.rival()));
+            (0..step.count).for_each(|_| self.obey(game));
             self.step = None;
         }
+    }
+
+    /// His next command is carried out.
+    fn obey(&mut self, game: &mut Match) {
+        if let Some(Ahead { events, next, .. }) =
+            game.ahead().front().filter(|first| first.next.side == PLAYER)
+        {
+            self.comes = Comes::cut(game.state(), next, &mut events.clone());
+        }
+        game.rival();
     }
 
     fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
         // What nobody can see takes no time.
         while game.ahead().front().is_some_and(|first| !seen(first)) {
-            game.rival();
+            self.obey(game);
         }
         // The planet turns for the next move too.
         while game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {}
@@ -197,12 +210,16 @@ impl Watch {
             _ => None,
         };
         let events: Vec<Event> =
-            game.ahead().iter().take(count).flat_map(|ahead| ahead.events.clone()).collect();
+            game.ahead().iter().take(count).flat_map(|ahead| his(ahead).to_vec()).collect();
         let sounds = self.ear.hear(&events);
         if !std::mem::replace(&mut self.announced, true) {
             self.sounds.push(Sound::Rival);
         }
-        let motion = Motion::new(game.state(), &last.next, &events, still || count > 1);
+        let before = if count > 1 { &game.ahead()[count - 2].next } else { game.state() };
+        let comes = Comes::cut(before, &last.next, &mut last.events.clone());
+        let comes = comes.filter(|_| last.next.side == PLAYER);
+        let after = comes.as_ref().map_or(&last.next, Comes::between);
+        let motion = Motion::new(game.state(), after, &events, still || count > 1);
         let lead = match way {
             Some(_) if still => WHOLE,
             Some(_) => STONE * STONES as f64,
@@ -286,7 +303,7 @@ impl Watch {
 
 /// The planet shows it, or the edge.
 fn seen(ahead: &Ahead) -> bool {
-    matches!(ahead.command, Command::Learn(..)) || !places(ahead).is_empty()
+    matches!(ahead.command, Command::Learn(..)) || !places(his(ahead)).is_empty()
 }
 
 /// Stones from one tile to another in the colour of a side, `laid` of them at most.
@@ -332,10 +349,16 @@ fn stone(picture: &mut Picture, [x, y]: [i32; 2], side: Side) {
     picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
 }
 
-/// Where a command is seen.
-fn places(ahead: &Ahead) -> Vec<TileId> {
+/// What comes of a command in his own turn. What happens midway when it ends is seen in the turn of the player.
+fn his(ahead: &Ahead) -> &[Event] {
+    let midway = ahead.events.iter().position(|event| matches!(event, Event::Midway { .. }));
+    &ahead.events[..midway.filter(|_| ahead.next.side == PLAYER).unwrap_or(ahead.events.len())]
+}
+
+/// Where events are seen.
+pub(super) fn places(events: &[Event]) -> Vec<TileId> {
     let mut places = Vec::new();
-    for event in &ahead.events {
+    for event in events {
         match *event {
             Event::Taken { at, .. }
             | Event::Moved { to: at, .. }
@@ -350,7 +373,11 @@ fn places(ahead: &Ahead) -> Vec<TileId> {
             | Event::Dark { at, .. }
             | Event::Spread { to: at, .. } => places.push(at),
             Event::Fell { ref tiles, .. } => places.extend(tiles),
-            Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+            Event::Idle { .. }
+            | Event::Income { .. }
+            | Event::Turn { .. }
+            | Event::Won { .. }
+            | Event::Midway { .. } => {}
         }
     }
     places
@@ -358,7 +385,7 @@ fn places(ahead: &Ahead) -> Vec<TileId> {
 
 /// Tiles of the player that a command changes.
 fn touched(before: &State, ahead: &Ahead) -> Vec<TileId> {
-    places(ahead).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
+    places(his(ahead)).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
 }
 
 /// What the player has to see of the next `count` commands: with the `more` moves after them, with ever fewer of these,
@@ -383,7 +410,7 @@ fn lists(game: &Match, count: usize, more: usize) -> Vec<Vec<TileId>> {
 fn look(before: &State, ahead: &Ahead) -> Vec<TileId> {
     let mut look = touched(before, ahead);
     if look.is_empty() {
-        look = places(ahead);
+        look = places(his(ahead));
     }
     look.sort_unstable();
     look.dedup();
