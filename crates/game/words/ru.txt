@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The solar systems are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -65,7 +65,7 @@ key.guide: Справка
 key.title: Krateron
 key.play: Играть
 key.free: Свободная игра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
@@ -537,8 +537,8 @@ advice.ore: Ты копишь руду. В запасе от неё нет то�
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
+map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
+map.swipe: Твои планеты: {won} из {all}. Листай к другим галактикам.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
@@ -548,6 +548,11 @@ map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
+cloud.home: Родные края
+cloud.lost: Пропажи
+cloud.swapped: Обмен домами
+cloud.far: На отшибе
+cloud.sky: Открытое небо
 
 # THE WEEKLY PLANET
 week.name: Планета недели
