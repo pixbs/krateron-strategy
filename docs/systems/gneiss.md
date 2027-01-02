@@ -35,11 +35,11 @@ Each planet has one lock: a single tile of spires that stands alone, so that it 
 
 The land behind the wall of 100 is more than 40 % of the planet, so nobody wins without the lock.
 
-## What is said
+## The words
 
-`loss`, on every planet of Gneiss: Officer, calm: The house goes to the other form. You may object within forty years.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
-### 97 The key office
+### 97. The key office, entrance
 
 Card: The wrong form is right here. / It gets you a key. To what?
 
@@ -63,7 +63,7 @@ Card: The wrong form is right here. / It gets you a key. To what?
 | hardstart | Ring, low | He starts with more of it, and with a third gate. And counter 2 has emptied the cash box. |
 | visit | Officer | Not your house. But you are / the tenant. Both are in order. |
 
-### 98 Opening hours
+### 98. Opening hours, free
 
 Card: One door, and his shutter in / it. Open from round 4 to 6.
 
@@ -88,7 +88,7 @@ Card: One door, and his shutter in / it. Open from round 4 to 6.
 | hardstart | Ring, low | One round. And the staff that is left has learnt Rank 2. |
 | visit | Ticket | The shutter is still stuck. / The form is on its way. |
 
-### 99 Please try your key
+### 99. Please try your key, free
 
 Card: The door is open. He asks / you to try your key anyway.
 
@@ -111,7 +111,7 @@ Card: The door is open. He asks / you to try your key anyway.
 | hardstart | Ring, low | So nobody opens the back before he is in at the front. And his units stand at both doors. |
 | visit | Officer | Front locked, back open. / It is in the files now. |
 
-### 100 The right key
+### 100. The right key, final
 
 Card: A fortress in the dunes, and / the last key on the board.
 
@@ -140,3 +140,8 @@ Card: A fortress in the dunes, and / the last key on the board.
 | hardstart | Hood, alarm | It was not me. I was with you the whole time. |
 | hardstart | Ring, low | So the wall is shut again. And this time the lock lies deeper in his land. |
 | visit | Officer | The key is on its hook. / We look every hour. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Officer, calm | The house goes to the other form. You may object within forty years. |

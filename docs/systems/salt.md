@@ -31,11 +31,11 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | 82 | Blue: random, 20. 9 tiles, four units. Red: 10 tiles, two units, 5 ore. Spires spread at 25 % | 60 % for 3 turns | Your land grows over, your units go dark, the guests sit on what is left | Round 5: mushrooms on a third of all free tiles | It rained for a week: they spread at 50 %, and it rains in rounds 3 and 6 |
 | 83 | Blue: short, 60, has Bright panels and Ember, a land with a base behind each door. Waves through both doors: round 2 two of rank 1, round 4 four, round 6 two of rank 1 and two of rank 2, round 8 four of rank 2. Red: 9 tiles, three units, one of rank 2, 6 ore | A base stands after 9 rounds | The last base falls, or Blue has 60 % for 3 turns | Round 5: she only speaks. That was the soup | A new menu: 12 rounds, the first wave in round 1, the last two of rank 2 only |
 
-## What is said
+## The words
 
-`loss`, on every planet of Salt: Kettle, glad: You are staying? Good. I will lay one more place.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
-### 80 The kitchen
+### 80. The kitchen, entrance
 
 Card: Our people went in for a meal. / They are still at the table.
 
@@ -58,7 +58,7 @@ Card: Our people went in for a meal. / They are still at the table.
 | hardstart | Ring, low | They came back by themselves. They are rested, so this time they push back. |
 | visit | Kettle | Mind the plates. They are hot. / They are also the floor. |
 
-### 81 The cellar
+### 81. The cellar, free
 
 Card: The rest went down for a jar. / The cellar has three rooms.
 
@@ -82,7 +82,7 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 | hardstart | Ring, low | Two units in each room now, one of them rank 2. And the new jars are small: 4 ore. |
 | visit | Kettle | I put a jar aside for you. / It has your name on it. |
 
-### 82 The garden
+### 82. The garden, free
 
 Card: They went out for some air. / Mushrooms grew around them.
 
@@ -104,7 +104,7 @@ Card: They went out for some air. / Mushrooms grew around them.
 | hardstart | Ring, low | They spread twice as fast now. And it will rain twice. |
 | visit | Kettle | The mushrooms are ready now. / You may pick one. |
 
-### 83 The hall
+### 83. The hall, final
 
 Card: Her farewell dinner for all. / Nine courses. Nobody gets up.
 
@@ -129,3 +129,8 @@ Card: Her farewell dinner for all. / Nine courses. Nobody gets up.
 | hardstart | Kettle, glad | A new menu. Twelve courses. I wrote it for you. |
 | hardstart | Ring, low | Then it is 12 rounds. And the first course is on its way already. |
 | visit | Kettle | Your chair is still warm. / I kept it so. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Kettle, glad | You are staying? Good. I will lay one more place. |

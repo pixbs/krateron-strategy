@@ -37,6 +37,23 @@ For everybody who writes words, in any language. What each language decides firs
 - The entrance opens the two free planets, both of them open the final one.
 - Hood joins after The stolen base and speaks in all later galaxies.
 
+### Swapped houses, the third galaxy of 2.0.0
+
+Once a year all peoples change houses. This year the keys were mixed up, so units of one people live in the houses of another. Salt is first, Quartz last, the four between in any order. In a system the first planet opens those between, and all of them open the last.
+
+| System | First | In any order | Last | Who lives there | Speaks | Gives |
+|---|---|---|---|---|---|---|
+| Salt | The kitchen | The cellar, The garden | The hall | ours, in the inn of the station | Kettle | Ember |
+| Chalk | The notice | The sieve, The straight line | The last tile | white shell, in our houses | Level | Long walk |
+| Opal | The invitation | A little to the left, The caretaker, Wet paint | The white home | the Lady's people, in the homes of the saucer | Lady | Gardener |
+| Jasper | The open fortress | The parade, Homesick | Neighbours | the Lady in the fortress, the Commander in the white shell | Lady, Commander | Call-up |
+| Gneiss | The key office | Opening hours, Please try your key | The right key | officers, in fortresses on the wrong ground | Officer, Ticket | Gate |
+| Quartz | Today | Today again, Still today, Today, once more | Tonight | the troop of Hood, in white houses | Needle | Again |
+
+- 26 planets: 80 to 100 and 102 to 106. 101 is left out.
+- Who mixed up the keys is told at the end of Gneiss, and nowhere before.
+- A story that goes on never needs the one before it: a line that looks back also stands alone.
+
 ## Figures
 
 | Name | Speaks for | Drawn |
@@ -47,6 +64,9 @@ For everybody who writes words, in any language. What each language decides firs
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
+| Kettle | the inn of Salt | `kettle` |
+| Level | the surveyors of Chalk | `level` |
+| Needle | the record of Quartz | `needle` |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -62,6 +82,9 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+| Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
+| Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
+| Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
 
 ### Who says which "you"
 
@@ -76,6 +99,9 @@ For a language with two forms.
 | Officer, Lady | everybody | formal, to the whole party |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
 | Machine | | speaks to nobody |
+| Kettle | everybody | close, as to guests at her own table |
+| Level, Needle | everybody | formal |
+| Ring | Kettle, Level, Needle | formal. To Level with respect: he counts too |
 | The interface | the player | close, one person |
 
 - No form gives the player a gender. But who is meant comes first: "the one who fought for you" stays one person.

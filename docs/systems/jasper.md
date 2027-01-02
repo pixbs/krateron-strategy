@@ -33,11 +33,11 @@ Who asks for an attack is never the one who is attacked, and each of them helps 
 | 95 | Blue, fortress units: short, 80, has Call-up. Two camps with a base each. Waves from both: round 3 four of rank 1, round 5 five, round 7 three of rank 1 and two of rank 2, round 9 four of rank 2. Red: 10 tiles, two towers, a high tower, three units, 6 ore, 6 energy | A base stands after 10 rounds | The last base falls, or Blue has 60 % for 3 turns | Round 6: 9 energy for Red. He feeds your high tower | They wrote home and the reserve came too: 12 rounds, two more in each wave |
 | 96 | Yellow, the Lady, shell units in fortress houses: short, 40. 14 tiles, two towers, three units. Green, the Commander, fortress units in shell houses: short, 40, has Call-up. 14 tiles, eight of rank 1. Red: 8 tiles, three units, 8 ore | 45 % for 3 turns | One of them eats the other and turns to you | Her first base falls: six units of rank 1 for Yellow, he sent them. His first base falls: two towers on Green's land, she sent them | They quarrel about the bench: both start with 18 tiles and Rank 2 |
 
-## What is said
+## The words
 
-`loss`, on every planet of Jasper: Commander, glad: A fine try. Come back tomorrow. We will still be cross with each other.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
-### 93 The open fortress
+### 93. The open fortress, entrance
 
 Card: She lives in his fortress and / had the towers taken away.
 
@@ -61,7 +61,7 @@ Card: She lives in his fortress and / had the towers taken away.
 | hardstart | Ring, low | The short way is shut from round 2. And two of her units are rank 2 now. |
 | visit | Lady | Three towers. One has hung / curtains. He must not know. |
 
-### 94 The parade
+### 94. The parade, free
 
 Card: His soldiers stand on her / terrace. In rows. Fifteen.
 
@@ -85,7 +85,7 @@ Card: His soldiers stand on her / terrace. In rows. Fifteen.
 | hardstart | Ring, low | Eighteen now, three of them rank 2. And they play greedy. |
 | visit | Commander | The rows are full again. / She looks. I have seen it. |
 
-### 95 Homesick
+### 95. Homesick, free
 
 Card: His homesick soldiers want in. / Hold the fortress 10 rounds.
 
@@ -110,7 +110,7 @@ Card: His homesick soldiers want in. / Hold the fortress 10 rounds.
 | hardstart | Ring, low | 12 rounds this time, and every wave is larger. |
 | visit | Lady | They come on Sundays. One at / a time. They wipe their feet. |
 
-### 96 Neighbours
+### 96. Neighbours, final
 
 Card: Both on one planet, you / between. Each asks for help.
 
@@ -140,3 +140,8 @@ Card: Both on one planet, you / between. Each asks for help.
 | hardstart | Commander, calm | It is a wall. |
 | hardstart | Ring, low | So both have armed again, and both start larger. |
 | visit | Commander | At four we sit at the window. / You are in the view. Stay. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Commander, glad | A fine try. Come back tomorrow. We will still be cross with each other. |

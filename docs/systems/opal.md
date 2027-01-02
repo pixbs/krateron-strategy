@@ -33,11 +33,11 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | 91 | Blue: short, 40. 8 tiles, three units. Red: 7 tiles, four units, 8 ore | 60 % for 3 turns | She keeps her 60 % for 3 turns: the paint is dry | Round 3: the 16 tiles of the far side are hers, and the planet turns bone white | A second coat with guards: four of her units stand on the far side when it turns, and it dries in 2 turns |
 | 92 | Blue, the Lady: greedy, 40, has Gardener. 24 tiles, six units. Yellow, the owners, saucer units in saucer houses: random, 0, one tile with a base, no unit, no ore. Red: 8 tiles, three units, 6 ore | 50 % for 3 turns | She gets her few tiles and holds 50 % for 3 turns before round 6 | Round 6: twelve tiles of hers and four units on them are Yellow's. Mushrooms on six more of hers. The planet turns green | A second white period: the owners come in round 8, and she starts with 26 tiles |
 
-## What is said
+## The words
 
-`loss`, on every planet of Opal: Lady, glad: Ah. White again. How restful.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
-### 88 The invitation
+### 88. The invitation, entrance
 
 Card: She paints a home that is not / hers, and asks what you think.
 
@@ -61,7 +61,7 @@ Card: She paints a home that is not / hers, and asks what you think.
 | hardstart | Ring, low | She kept half of our land for it. And her people play greedy now. |
 | visit | Lady | Still green. One tells people / it is a statement. |
 
-### 89 A little to the left
+### 89. A little to the left, free
 
 Card: Your base stands in her / picture. She wants it moved.
 
@@ -82,7 +82,7 @@ Card: Your base stands in her / picture. She wants it moved.
 | hardstart | Ring, low | Three of rank 2 this time, through three doors. We have two units. |
 | visit | Lady | Base, in green. It is my / most talked-about work. |
 
-### 90 The caretaker
+### 90. The caretaker, free
 
 Card: Her people are many here. / Somebody plants behind her.
 
@@ -108,7 +108,7 @@ Card: Her people are many here. / Somebody plants behind her.
 | hardstart | Ring, low | She is wrong. But it plants less now: every fourth round, and half as much. |
 | visit | Lady | It left a mushroom at my door. / One has kept it. |
 
-### 91 Wet paint
+### 91. Wet paint, free
 
 Card: She paints the far side white. / It dries in 3 turns.
 
@@ -128,7 +128,7 @@ Card: She paints the far side white. / It dries in 3 turns.
 | hardstart | Ring, low | Four of her units stand on the far side when it turns white. And it dries in 2 turns. |
 | visit | Lady | The footprints stay. One has / put a frame around them. |
 
-### 92 The white home
+### 92. The white home, final
 
 Card: All is white. Tomorrow she / signs it. One light is on.
 
@@ -153,3 +153,8 @@ Card: All is white. Tomorrow she / signs it. One light is on.
 | hardstart | Lady, calm | A second white period. The owners are away again. One asked them to go. |
 | hardstart | Ring, low | They come home later this time, in round 8. And she is nearer to her share. |
 | visit | Lady | Green on white. Everybody / asks how one thought of it. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Lady, glad | Ah. White again. How restful. |

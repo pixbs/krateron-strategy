@@ -33,11 +33,11 @@ His count is always one short: he never counts the tile under his own base. The 
 | 86 | Blue: short, 60, has Long walk and Rank 2. 19 tiles with the base, three panels, four units of rank 1 and one of rank 2. Red: 18 tiles, the same things | More than half, 51 %, for 3 turns | He holds more than half for 3 turns | Red has more than half for the first time: one tile of Red beside his land is his | He drew the line again, nearer to your base: he starts with 21 tiles, you with 16, and he evens it twice |
 | 87 | Blue: short, 40, has Long walk and Rank 2. Four units behind his base. Red: three units, 6 ore | 60 % for 3 turns | His rank 2 comes over his tile into your base before you are in his | His base falls: only words. It is the moment the story turns on | Now he counts his instrument too, and it is odd again: two of his units are rank 2 and he plays greedy |
 
-## What is said
+## The words
 
-`loss`, on every planet of Chalk: Level, glad: Thank you for your tiles. I count again at once.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
-### 84 The notice
+### 84. The notice, entrance
 
 Card: One tile here is too many. / He takes ours to find it.
 
@@ -63,7 +63,7 @@ Card: One tile here is too many. / He takes ours to find it.
 | hardstart | Ring, low | More of them, and they play greedy. He takes a tile of ours in round 2 and again in round 5. |
 | visit | Level | 53 tiles. I counted again. / It is still 53. |
 
-### 85 The sieve
+### 85. The sieve, free
 
 Card: He took every doubtful tile. / The land hangs by threads.
 
@@ -84,7 +84,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | hardstart | Ring, low | So our land is in two parts from the start. And his people play greedy. |
 | visit | Level | 45 tiles and 19 holes. / I count the holes too now. |
 
-### 86 The straight line
+### 86. The straight line, free
 
 Card: A line cuts the planet in two. / One tile lies on the line.
 
@@ -107,7 +107,7 @@ Card: A line cuts the planet in two. / One tile lies on the line.
 | hardstart | Ring, low | He starts with five tiles more than we have. And he evens it twice. |
 | visit | Level | 18 and 18 and one. / The one is still there. |
 
-### 87 The last tile
+### 87. The last tile, final
 
 Card: The smallest one. All ways / lead over his own tile.
 
@@ -132,3 +132,8 @@ Card: The smallest one. All ways / lead over his own tile.
 | hardstart | Level, worried | I counted my own tile. Then I thought: and the stand of my instrument? 23. |
 | hardstart | Ring, low | Odd again. So he is at it again, and two of his units are rank 2 now. |
 | visit | Level | 22. I count it every morning. / It is a good number. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Level, glad | Thank you for your tiles. I count again at once. |

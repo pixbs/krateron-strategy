@@ -36,13 +36,13 @@ What is the same on all five, and meant to be learnt:
 | 105 Today, once more | You wake in their house: your base on the east shore with the panels, theirs on the west. And the noon guard belongs to the house: it comes in for you. The easy day, and the same map seen from the other side | You get used to it | Noon: the two units are Red's | They want their house back: two of them are rank 2, and they play greedy |
 | 106 Tonight, final | It is late. In round 6 the needle jumps: their three units of the morning stand again on the three tiles where they woke, and those tiles are theirs. Not where something stands: be standing in their morning when it comes back | Their morning comes back into the middle of what you took | Noon in round 4, the jump in round 6 | He dropped the record: it jumps in round 5, and once more in round 8 |
 
-## What is said
+## The words
 
-`loss`, on every planet of Quartz: Needle, glad: Lovely. I have all of it. Once more, from the morning?
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
 
 The words that come back each day are the same to the letter, and short. That is the joke: do not vary them, and do not add to them.
 
-### 102 Today
+### 102. Today, entrance
 
 Card: His troop is late. They say / they come home tomorrow.
 
@@ -66,7 +66,7 @@ Card: His troop is late. They say / they come home tomorrow.
 | hardstart | Ring, low | So their noon comes in round 3 already. And it brings three. |
 | visit | Needle | A day on the ice, take one. / I have a good feeling. |
 
-### 103 Today again
+### 103. Today again, free
 
 Card: The same day. But in the / night the lake froze over.
 
@@ -88,7 +88,7 @@ Card: The same day. But in the / night the lake froze over.
 | hardstart | Ring, low | One of rank 2 of theirs stands at the crossing from the start. And their noon brings three. |
 | visit | Needle | Somebody walked over the lake. / I play that part every night. |
 
-### 104 Still today
+### 104. Still today, free
 
 Card: The same day. They know it / by heart now, and are faster.
 
@@ -111,7 +111,7 @@ Card: The same day. They know it / by heart now, and are faster.
 | hardstart | Ring, low | More practice: two of them are rank 2. And a unit stands on each of their panels. |
 | visit | Needle | Very quick that day. I nearly / missed the noon. |
 
-### 105 Today, once more
+### 105. Today, once more, free
 
 Card: The same day. But you wake / up in their house.
 
@@ -134,7 +134,7 @@ Card: The same day. But you wake / up in their house.
 | hardstart | Ring, low | They want their house back: two of them are rank 2, and they play greedy. |
 | visit | Needle | It sounded the wrong way / round that day. But fine. |
 
-### 106 Tonight
+### 106. Tonight, final
 
 Card: The same day, and it is late. / In round 6 the needle jumps.
 
@@ -164,3 +164,8 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 | hardstart | Needle, worried | I dropped the record. There is a new scratch. Only a small one. |
 | hardstart | Ring, low | It jumps in round 5 now. And once more in round 8. |
 | visit | Needle | The quietest record I have. / I play it loud. |
+
+### After a loss, on every planet
+| When | Who | Words |
+|---|---|---|
+| loss | Needle, glad | Lovely. I have all of it. Once more, from the morning? |
