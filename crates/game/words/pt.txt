@@ -595,6 +595,74 @@ guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patente
 guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, você perde.
 guide.hold-out: Às vezes basta manter uma base de pé até o fim do último turno. A barra em volta do planeta mostra quantos já passaram. Se uma casa marcada estiver vazia, uma unidade rival chega ali no próximo turno.
 
+# FAVOURS. Who speaks formally says "vocês" here too, as at a counter.
+key.favours: Favores
+key.other-favour: Outro
+said.favour-done: um já está feito
+end.favour: Favor: {who}
+end.favours favours=one: {favours} favor
+end.favours: {favours} favores
+favour.cut-off: Isole duas unidades rivais com uma só jogada. Assim se evitam duas lutas.
+favour.cut-off.thanks: Bastou uma casa. Ninguém precisou lutar.
+favour.base-first: Toma primeiro uma base, só depois as unidades. Ninguém pode perceber.
+favour.base-first.thanks: Foi entrar e sair. Até eu quase não vi.
+favour.six-drills: Ordem: construir broca. Repetir até haver seis brocas.
+favour.six-drills.thanks: Seis brocas encontradas. Estoque cheio. Jogar fora.
+favour.lose-base: Deixa tomarem uma base sua e vence mesmo assim. Base roubada recebe visita.
+favour.lose-base.thanks: Roubada é uma palavra forte. Diz que você olhou para o outro lado.
+favour.build-nothing: Pergunta 12. Poderiam vencer sem construir nenhum edifício? Eu sempre quis fazer isso.
+favour.build-nothing.thanks: Nenhum edifício. E nós estamos construindo há cem anos.
+favour.three-bases: Tomem três bases na mesma partida, por favor. Precisamos de três carimbos.
+favour.three-bases.thanks: Três carimbos, muito bem. Lemos o formulário daqui a quarenta anos.
+favour.one-hunter: Tarefa para uma unidade: tomar três unidades rivais. Motivo: erva daninha.
+favour.one-hunter.thanks: Ervas daninhas removidas: três. Unidades usadas: uma. Bom.
+favour.sweep-land: Vençam sem nenhuma agulha na sua terra. Aprecia-se uma vista limpa.
+favour.sweep-land.thanks: Nem uma agulha. Quase dá gosto de ver.
+favour.two-units: Vença sem nunca ter mais de duas unidades. Cada uma come.
+favour.two-units.thanks: Duas bastaram. Não conte para as outras.
+favour.three-taken: Pergunta 30. Poderiam tomar três unidades ou edifícios num só turno?
+favour.three-taken.thanks: Três num só turno. O bloquinho já está bem cheio.
+favour.play-on: Ao cumprir o objetivo, não vencer. Continuar dois turnos. Motivo: sem resposta.
+favour.play-on.thanks: Resposta encontrada. Já bastava dois turnos atrás. Bom.
+favour.no-tower: Tenta vencer sem nenhuma torre. Quero ver se dá.
+favour.no-tower.thanks: Dá, sim. Eu sempre disse. Só não pergunta a ninguém.
+favour.rank-three: Promovam uma unidade à patente 3. O livro diz que elas são muito grandes.
+favour.rank-three.thanks: Já passou? Levantei os olhos tarde demais. Não faz mal.
+favour.spare-one: Vençam dois rivais sem nunca entrar na terra de um deles. A esse eu jurei paz.
+favour.spare-one.thanks: A paz foi mantida. Com qual deles, tenho quase certeza.
+favour.ten-fed: Tenha dez unidades ao mesmo tempo, sem que nenhuma se apague. Ninguém sai com fome.
+favour.ten-fed.thanks: Dez, e todas bem alimentadas. Ainda estão magras. Sente-se.
+favour.stay-put: Atenção. Vençam com uma unidade que fique na mesma casa a partida inteira.
+favour.stay-put.thanks: Mandei que ela saísse, duas vezes. Ela ficou. Muito bem.
+favour.second-base: Aqui quem fala é o seu piloto. Próxima parada: uma segunda base, do outro lado da água.
+favour.second-base.thanks: Uma segunda base. Agora estou na rota das duas.
+favour.equal-build: Vençam com painéis e brocas em número igual, no mínimo dois de cada. Aí fica nivelado.
+favour.equal-build.thanks: Painéis e brocas, um para um. Enfim, nivelado.
+favour.take-none: Vença sem tomar nenhuma unidade rival. Nada pode acontecer com elas.
+favour.take-none.thanks: Nem um arranhão nelas. Isso é trabalho seguro.
+favour.again-twice: Usem "Jogar de novo" duas vezes no mesmo turno. Uma boa jogada merece bis.
+favour.again-twice.thanks: Duas vezes no mesmo turno. Que beleza. Guardei a segunda gravação.
+favour.late-attack: Psiu. Vençam, mas só entrem na terra dos rivais a partir do turno 8. O pássaro dorme.
+favour.late-attack.thanks: Ninguém acordou. Ninguém perguntou. Agradeço. Baixinho.
+favour.two-lines: No mesmo turno, tomem unidades de dois rivais diferentes. Eu conecto vocês com os dois.
+favour.two-lines.thanks: Ligação completada com os dois ao mesmo tempo. Eles dizem: foi engano.
+favour.high-tower: Construam um torreão. O meu livro chama isso de farol.
+favour.high-tower.thanks: Então é assim um farol. No livro é maior.
+favour.spare-spires: Atenção. Vençam sem limpar nenhuma agulha. Elas são muito corajosas.
+favour.spare-spires.thanks: Atenção, agulhas. Vocês estão todas a salvo. Eu contei. Duas vezes.
+favour.three-quarters: Vençam com três quartos da terra. Gosto de pista longa.
+favour.three-quarters.thanks: Espaço de sobra. Usei tudo. De propósito.
+favour.spare-buildings: Vençam sem tomar painéis nem brocas dos rivais. Um cavaleiro poupa as cozinhas.
+favour.spare-buildings.thanks: O jantar deles continuou quente. É assim que se vence. Acho eu.
+favour.three-rivals: Vença três rivais. A mesa está posta para quatro.
+favour.three-rivals.thanks: Quatro à mesa. Três saíram cedo. Sobra mais para você.
+favour.exact-tiles: Vençam com o número exato de casas que o objetivo pede. Nem uma a mais.
+favour.exact-tiles.thanks: Um momento. Vou contar de novo. Nem uma a mais. Obrigado.
+favour.idle-turn: Vençam, mas passem um turno inteiro sem fazer nada. Estou gravando o silêncio.
+favour.idle-turn.thanks: Que beleza. Um turno inteiro de nada. A minha melhor gravação.
+favour.all-raised: Vença com duas unidades ou mais, nenhuma de patente 1. Patente 1 é leve demais.
+favour.all-raised.thanks: Pesadas, todas elas. Pesei uma por uma. Seguras.
+
 logbook.title: Diário
 logbook.nobody: Vocês ainda não se conhecem.
 logbook.nowhere: Você ainda não esteve lá.
