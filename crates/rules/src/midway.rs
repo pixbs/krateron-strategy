@@ -1,9 +1,13 @@
 //! What a level lets happen between its start and its end, and how it is written.
 
+use std::cmp::Reverse;
 use std::fmt;
 use std::sync::Arc;
 
-use crate::state::{Cover, Rank, Side, State, TileId};
+use crate::act::{Event, arrive};
+use crate::ask::needs;
+use crate::base::settle;
+use crate::state::{Cover, Purchase, Rank, Side, State, Store, Tile, TileId, Unit, realms};
 use crate::text::{RANKS, entry, name_of_rank, name_of_side, named, number, side};
 
 /// Something that happens once in a match.
@@ -154,6 +158,115 @@ pub(crate) fn check(state: &State) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// What is due now happens: R-MID-01. `events` are those of the command that was given; what comes of it stands behind
+/// them.
+pub(crate) fn happen(state: &mut State, events: &mut Vec<Event>) {
+    if state.midway.is_empty() {
+        return;
+    }
+    let all = Arc::clone(&state.midway);
+    while state.winner.is_none()
+        && let Some(nth) = all.iter().enumerate().position(|(nth, one)| is_due(state, nth, one.when, events))
+    {
+        state.happened.push(nth);
+        events.push(Event::Midway { nth });
+        let mut then: Vec<&Then> = all[nth].then.iter().collect();
+        // First there is room, then units, so that no base is founded under them.
+        then.sort_by_key(|then| match then {
+            Then::Clear(_) => 0,
+            Then::Units(..) => 1,
+            Then::Give(..) => 2,
+            Then::Spires(_) => 3,
+            _ => 4,
+        });
+        then.into_iter().for_each(|then| bring(state, then, events));
+    }
+}
+
+fn is_due(state: &State, nth: usize, when: When, events: &[Event]) -> bool {
+    let due = || match when {
+        When::Round(round) | When::Wave(round) => state.turn + 1 >= round,
+        When::Land(percent) => {
+            let land = state.tiles.iter().filter(|tile| tile.land).count();
+            let own = state.tiles.iter().filter(|tile| tile.side == Some(Side::Red)).count();
+            own * 100 >= percent as usize * land
+        }
+        When::Falls(base) => events.iter().any(|e| matches!(e, Event::BaseTaken { at, .. } if *at == base)),
+        When::Taken(at) => state.tiles[at].side == Some(Side::Red),
+    };
+    !state.happened.contains(&nth) && due()
+}
+
+/// Whether a round is still to come in which the planet changes by itself: until then nobody is stuck, R-VIC-07.
+pub(crate) fn waits(state: &State) -> bool {
+    let to_come = |(nth, one): (usize, &Midway)| {
+        let by_itself = matches!(one.when, When::Round(_) | When::Wave(_));
+        by_itself && one.then.iter().any(|then| !then.tiles().is_empty()) && !state.happened.contains(&nth)
+    };
+    state.midway.iter().enumerate().any(to_come)
+}
+
+fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
+    let is_free = |tile: Tile| tile.cover == Cover::Empty && tile.unit.is_none();
+    for &at in then.tiles() {
+        let tile = state.tiles[at];
+        match *then {
+            Then::Clear(_) if !matches!(tile.cover, Cover::Empty | Cover::Base) => {
+                state.tiles[at].cover = Cover::Empty;
+                events.push(Event::Cleared { at, cover: tile.cover });
+            }
+            Then::Units(side, rank, _) => land(state, at, side, rank, events),
+            Then::Give(side, _) if tile.side != Some(side) && tile.unit.is_none() => {
+                state.tiles[at].side = Some(side);
+                state.since = state.turn + 1;
+                events.push(Event::Claimed { at, side, before: tile.side });
+                settle(state, at, tile.side, events);
+            }
+            Then::Spires(_) if is_free(tile) => {
+                state.tiles[at].cover = Cover::Spires;
+                events.push(Event::Spread { from: at, to: at });
+            }
+            Then::Tower(_)
+                if is_free(tile)
+                    && let Some(side) = tile.side =>
+            {
+                state.tiles[at].cover = Cover::Tower;
+                events.push(Event::Made { at, what: Purchase::Tower, side });
+            }
+            _ => {}
+        }
+    }
+    let more = match *then {
+        Then::Ore(side, ore) => (side, Store { ore: ore as i32, energy: 0 }),
+        Then::Energy(side, energy) => (side, Store { ore: 0, energy: energy as i32 }),
+        _ => return,
+    };
+    if let Some(base) = seat(state, more.0) {
+        *state.stores.entry(base).or_default() += more.1;
+    }
+}
+
+/// The base of the side's largest realm.
+pub fn seat(state: &State, side: Side) -> Option<TileId> {
+    let own = realms(state).into_iter().filter(|realm| realm.side == side && realm.base.is_some());
+    own.max_by_key(|realm| (realm.tiles.len(), Reverse(realm.tiles[0])))?.base
+}
+
+/// A unit stands there, if it could have walked in and nothing is in its way.
+fn land(state: &mut State, at: TileId, side: Side, rank: Rank, events: &mut Vec<Event>) {
+    let tile = state.tiles[at];
+    let is_bare = matches!(tile.cover, Cover::Empty | Cover::Spires) && tile.unit.is_none();
+    if !is_bare || needs(state, at, side).is_none_or(|needs| needs > rank) {
+        return;
+    }
+    state.tiles[at].unit = Some(Unit { side, rank, born: state.turn, acted: false });
+    arrive(state, at, side, events);
+    events.push(Event::Made { at, what: Purchase::Unit, side });
+    for raised in [Rank::Two, Rank::Three].into_iter().filter(|raised| *raised <= rank) {
+        events.push(Event::Ranked { at, rank: raised, side });
+    }
 }
 
 impl fmt::Display for When {

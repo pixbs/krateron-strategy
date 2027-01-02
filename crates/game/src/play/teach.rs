@@ -3,14 +3,15 @@
 use std::collections::BTreeSet;
 
 use rules::{
-    Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, Purchase, Side, Skill, State, Store, TileId,
-    campaign, galaxies, neighbours, planets,
+    Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, MIDWAY, Purchase, Side, Skill, State, Store,
+    TileId, campaign, galaxies, neighbours, planets,
 };
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
 use super::lesson::hungry;
 use super::line::Words;
+use super::midway;
 use super::signs::Sign;
 use super::talk::Speech;
 use super::{Begin, Play, keep, line, rival, skills};
@@ -60,13 +61,18 @@ enum Moment {
     Rival,
     Founds,
     Poor,
+    /// By its place in `MIDWAY`.
+    Midway(usize),
 }
 
 impl Moment {
     /// The most urgent first. The start stands before them all: nothing has happened yet.
-    const ALL: [Moment; 16] = [
+    const ALL: [Moment; 19] = [
         Moment::Begin,
         Moment::Start,
+        Moment::Midway(0),
+        Moment::Midway(1),
+        Moment::Midway(2),
         Moment::Holds,
         Moment::Count,
         Moment::Base,
@@ -102,6 +108,7 @@ impl Moment {
             Moment::Rival => "rival",
             Moment::Founds => "founds",
             Moment::Poor => "poor",
+            Moment::Midway(which) => MIDWAY[which],
         }
     }
 
@@ -112,7 +119,7 @@ impl Moment {
 
     /// Only the planet itself tells it: elsewhere the words of another one mean nothing.
     fn is_here(self) -> bool {
-        matches!(self, Moment::Begin | Moment::Holds | Moment::Falls | Moment::Rival)
+        matches!(self, Moment::Begin | Moment::Holds | Moment::Falls | Moment::Rival | Moment::Midway(_))
     }
 
     /// The word for it in `Save::heard`. `first`: the first planet that has words for this moment.
@@ -124,6 +131,7 @@ impl Moment {
                 format!("{word}-{}", galaxy.map_or("", |galaxy| &galaxy.id))
             }
             Moment::Start | Moment::Holds | Moment::Falls => format!("{word}{level}"),
+            Moment::Midway(_) => format!("{word}-{level}"),
             // The first one teaches it, on all others it belongs to their story.
             Moment::Claim if first.is_some_and(|first| first.id != level) => format!("{word}{level}"),
             _ => word.to_owned(),
@@ -160,6 +168,11 @@ impl Moment {
             Moment::Rival => front(state, strongest(state).filter(|_| game.tally().turns > 0)?),
             Moment::Founds => game.lost().founded,
             Moment::Poor => poor(game),
+            // It may have no place of its own. Then the planet stays as it is.
+            Moment::Midway(which) => {
+                let nth = midway::told(state, which)?;
+                midway::place(state, nth).or_else(|| state.stores.keys().next().copied())
+            }
         }
     }
 }
@@ -244,6 +257,8 @@ fn front(state: &State, side: Side) -> Option<TileId> {
 enum Spoke {
     Start,
     Turn(u32),
+    /// Of what happened midway in this turn. That a rival wins soon is still said.
+    Midway(u32),
 }
 
 /// What the level teaches, and how the player gets on with it. The default teaches nothing.
@@ -312,25 +327,47 @@ impl Teach {
             let (won, all) = News::count(&shared.save);
             return Some(Speech { keys: Vec::new(), pages: vec![Page::news(won, all)], at: vec![None] });
         }
-        let rests = self.spoke.is_some_and(|spoke| match spoke {
-            Spoke::Start => game.kept().is_empty(),
-            Spoke::Turn(turn) => turn == game.state().turn,
-        });
-        let level = find(&shared.levels, game.level()).filter(|_| !rests)?;
+        // What happens midway is said at once.
+        let rests = |moment: Moment| {
+            let counts = matches!(moment, Moment::Holds | Moment::Count);
+            !matches!(moment, Moment::Midway(_))
+                && self.spoke.is_some_and(|spoke| match spoke {
+                    Spoke::Start => game.kept().is_empty(),
+                    Spoke::Turn(turn) => turn == game.state().turn,
+                    Spoke::Midway(turn) => turn == game.state().turn && !counts,
+                })
+        };
+        let level = find(&shared.levels, game.level())?;
         let here = played(level, game.is_hard());
         let tell = |moment: Moment| {
-            let word = moment.word();
+            if rests(moment) {
+                return None;
+            }
+            // Who was here before hears something else.
+            let has = |word: &str| here.says.iter().any(|say| say.moment == word);
+            let instead = match moment {
+                Moment::Start if game.is_hard() => Some("hardstart").filter(|word| has(word)),
+                Moment::Start if shared.save.has_won(level) => Some("again").filter(|word| has(word)),
+                _ => None,
+            };
+            let word = instead.unwrap_or(moment.word());
             let tells = |level: &&Level| level.says.iter().any(|say| say.moment == word);
             let first = planets().iter().find(tells);
             let from = Some(here).filter(tells).or_else(|| first.filter(|_| !moment.is_here()))?;
-            let key = moment.key(if moment == Moment::Start { level.id } else { from.id }, first);
+            let key = match instead {
+                Some(word) => format!("{word}{}", level.id),
+                None => moment.key(if moment == Moment::Start { level.id } else { from.id }, first),
+            };
             // A galaxy begins again only where one enters it.
             let own = from.id == here.id && (moment != Moment::Begin || level.after.is_empty());
             let known = match shared.save.retold().filter(|_| own) {
                 Some(told) => told.contains(&key),
                 None => {
                     shared.save.heard.contains(&key)
-                        || moment.is_sure() && shared.save.unheard.is_none() && shared.save.has_played(from)
+                        || instead.is_none()
+                            && moment.is_sure()
+                            && shared.save.unheard.is_none()
+                            && shared.save.has_played(from)
                 }
             };
             // The turns that are left are counted each time.
@@ -355,8 +392,10 @@ impl Teach {
             let helps = pages.iter().rposition(|say| say.who.is_guide());
             // After an own move the planet stays, but for the tile that was just claimed.
             let turns = !game.can_undo() || moment == Moment::Claim;
+            let midway = |which| midway::place(game.state(), midway::told(game.state(), which)?);
             let looks = |(page, say): (usize, &Page)| match say.about {
                 Some(what) => nearest(game.state(), at, what),
+                None if let Moment::Midway(which) = moment => midway(which).filter(|_| page == 0),
                 None => (turns && helps == Some(page)).then_some(at),
             };
             let at = pages.iter().enumerate().map(looks).collect();
@@ -388,7 +427,12 @@ impl Teach {
     pub fn heard(&mut self, shared: &mut Shared, speech: Speech) {
         let Some(game) = &shared.save.playing else { return };
         let turn = Spoke::Turn(game.state().turn);
-        self.spoke = Some(if game.kept().is_empty() { Spoke::Start } else { turn });
+        let midway = speech.keys.iter().all(|key| key.starts_with(MIDWAY[0]));
+        self.spoke = Some(match turn {
+            _ if game.kept().is_empty() => Spoke::Start,
+            _ if midway => Spoke::Midway(game.state().turn),
+            _ => turn,
+        });
         self.drags = speech.tells_how() && !shared.save.heard.contains(DRAGGED);
         // The turns that are left are no help later: `hold` leaves that to the plate.
         let lasts = |say: &Page| say.who.is_guide() && say.moment != Moment::Hold.word();

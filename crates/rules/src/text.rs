@@ -145,6 +145,7 @@ pub(crate) fn blank() -> State {
         spires: 10,
         goal: Goal::Land { percent: 60, turns: 3 },
         midway: Default::default(),
+        happened: Vec::new(),
         taken: [0; 4],
         lost: [0; 4],
         earned: [0; 4],
@@ -234,6 +235,9 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         }
         "when" => read_when(state, rest)?,
         "wave" => read_wave(state, rest)?,
+        "happened" => {
+            state.happened = rest.iter().map(|word| number(word)).collect::<Result<_, _>>()?;
+        }
         "turn" => match rest {
             [turn, word] => (state.turn, state.side) = (number(turn)?, side(word)?),
             _ => return Err("a turn is a number and a side".into()),
@@ -374,6 +378,7 @@ impl fmt::Display for State {
             Goal::Ore(more) => writeln!(f, "goal ore {more}")?,
         }
         self.midway.iter().try_for_each(|midway| write!(f, "{midway}"))?;
+        write_list(f, "happened", self.happened.iter().map(usize::to_string))?;
         writeln!(f, "turn {} {}", self.turn, name(&SIDES, self.side))?;
         writeln!(f, "random {}", self.random.0)?;
         write_list(f, "winner", self.winner.iter().map(|&s| name(&SIDES, s).into()))?;

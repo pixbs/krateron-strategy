@@ -501,7 +501,7 @@ impl Map {
             At::Planet(planet) => {
                 keys.push((Item::Out, "back", word!("key.back"), 0));
                 if self.worlds[planet].stands >= Stands::Won {
-                    keys.push((Item::Hard, "hard", word!("key.hard"), 1));
+                    keys.push((Item::Hard, "visit", word!("key.hard"), 1));
                 }
                 if self.is_open(planet) {
                     keys.push((Item::Play, "", word!("key.play"), STAR));

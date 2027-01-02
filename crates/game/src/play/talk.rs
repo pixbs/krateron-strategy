@@ -92,6 +92,11 @@ impl Talk {
         self.look(stage, zones);
     }
 
+    /// The planet turns away before he comes: afterwards it goes back to here.
+    pub fn leaves(&mut self, from: View) {
+        self.from.get_or_insert(from);
+    }
+
     /// The planet turns if what he speaks of now would lie under him or out of sight.
     pub fn look(&mut self, stage: &mut Stage, zones: &Zones) {
         if !std::mem::take(&mut self.turns_to) {

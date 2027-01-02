@@ -156,6 +156,8 @@ pub struct State {
     pub goal: Goal,
     /// What the level lets happen between its start and its end, in the order of its file.
     pub midway: Arc<Vec<Midway>>,
+    /// The places in that list of what has happened, in the order it did.
+    pub happened: Vec<usize>,
     /// By side: units taken, units lost, ore ever earned, own turns in a row with the share of land.
     pub taken: [u32; 4],
     pub lost: [u32; 4],

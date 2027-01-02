@@ -329,6 +329,7 @@ pub struct Forecast {
 }
 
 pub fn forecast(state: &State) -> Forecast {
-    let (next, events) = apply(state, Command::End).unwrap_or_else(|_| (state.clone(), Vec::new()));
+    // What the level lets happen then is not foretold.
+    let (next, events) = if state.winner.is_some() { (state.clone(), Vec::new()) } else { end(state) };
     Forecast { wins: next.winner == Some(state.side), state: next, events }
 }

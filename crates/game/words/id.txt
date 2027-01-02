@@ -5,7 +5,7 @@
 #   spires karang       unit unit           rank pangkat       ore bijih          energy energi
 #   skill keahlian     coin koin           realm, land lahan  turn giliran       tile petak
 #   move jalan         raise naikkan       goes dark padam    guard jaga         take rebut
-#   sharp tangguh      hard sulit
+#   sharp tangguh      hard, second visit kunjungan kedua
 #   a unit of a rank is "unit pangkat 2": a rank alone never acts
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
@@ -58,7 +58,7 @@ key.next-line: Lanjut
 key.next-planet: Lanjut
 key.again: Ulangi
 key.easier: Mudah +{ore}
-key.hard: Sulit
+key.hard: Kunjungan kedua
 key.language: Bahasa
 key.guide: Panduan
 key.title: Krateron
@@ -539,7 +539,7 @@ said.off: {what} mati
 said.go-on: Lanjutkan
 said.skip: Lewati
 said.easier: Lebih mudah, bijih +{ore}
-said.hard-coin: Sulit, koin +1
+said.hard-coin: Kunjungan kedua, koin +1
 said.another-planet: Planet lain
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -548,7 +548,7 @@ said.points: Skor {score}
 said.closed: terkunci
 said.open: terbuka
 said.won: menang
-said.won-hard: menang di tingkat sulit
+said.won-hard: menang di kunjungan kedua
 said.final: penutup
 said.gives: memberi {gift}
 said.coins: Koin, {now}

@@ -480,16 +480,17 @@ nnnnnnnnnn
 nnnnnnnnnn
 nnnnnnnnnn
 
-hard 10 9
-..nnnnnn..
-.nnnnnnnn.
-nnnnnnnnnn
-n...nn...n
-n...nn...n
-nnnn..nnnn
-.nnnnnnnn.
-..n.nn.n..
-..n.nn.n..
+visit 9 10
+...nnn...
+...nnnnnn
+...nnn...
+...n.....
+..nnn....
+.nnnnn...
+nnnnnnn..
+nnnnnnn..
+.nnnnn...
+..nnn....
 
 back 10 8
 ...n......
