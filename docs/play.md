@@ -127,7 +127,7 @@ A galaxy has up to six solar systems, each of them three to five planets. Pictur
 - One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
 - From the title the next planet is near: two taps to its match. Map after a match shows its sun, and after a win that opens a solar system that one.
 - **After a win the star is the next planet**, `follows` in `crates/game/src/play/ending.rs`. One flight leads there and its talk begins: over the sun, or out to all suns where it has another one. Was it the last planet of a galaxy, the flight goes out to this galaxy first and then over to the new one. A touch ends the flight, and one stays at the planet.
-  - Next is the next open planet of this solar system that was not won, then one before it, then the first open one of the solar system that opened last: the one with the longest way to it, of several the first.
+  - Next is the next open planet of this solar system that was not won, then one before it, then the first one of the next open solar system of this galaxy, in the order of the map. Only when none of its planets is left the star leads to the next galaxy, and last of all to what was left out before.
   - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
   - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
@@ -643,7 +643,7 @@ Galaxies behind the last one, one after the other without an end, until more are
 - The units of the rivals are of the people who live there. Every second rival has moved into the houses that belong to the ground.
 - **The maps** are those of free play, one for each planet of the first 13 galaxies, `crates/rules/levels/sky-maps.txt`: its number, its `par`, and how much ore or energy it asks for. Where one holds out, 12 to 16 rounds, it is the ore the others begin with: so much that who does nothing loses. Bots have found them, `cargo x play sky find`, so nobody waits and nothing is reckoned on the device. After them the maps of the last eight galaxies come again.
 - It gets harder slowly: size, rivals and how sharp they are go up a step every second galaxy, from the ninth on they stay. Inside a galaxy the later systems and the last planet of each are harder. Five planets of 48 lie in fog.
-- One coin for each solar system. It counts for no achievement and for no leaderboard.
+- One coin for each solar system. Each planet counts for the achievements that ask for a number of planets, such as One hundred, and for no leaderboard.
 - **In the save** only numbers: `sky 3`, so many galaxies are complete, and the scores of the planets of the galaxy that is open. The level of a planet is 100000, twelve for each galaxy before, and its place.
 - The list of wishes changes: the planets are other ones, so look for the maps anew. A galaxy that is open then keeps its scores.
 

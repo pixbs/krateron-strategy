@@ -370,6 +370,25 @@ mod tests {
         assert_eq!(joined(&of_1_4, &old).heard, ["ore".to_string()].into(), "it did not count yet");
     }
 
+    /// Real ones, but for the lands of most planets. 2.0.0 sent the first one in its eleventh galaxy of the open sky, and
+    /// others like it before. 1.5.0 was played by itself, met them one after the other, won three planets more and sent
+    /// the second one.
+    #[test]
+    fn what_went_through_1_5_comes_back_whole() {
+        let [new, old] = [
+            include_str!("../tests/saves/2.0-sent.txt"),
+            include_str!("../tests/saves/1.5-sent.txt"),
+        ];
+        assert_eq!(old.lines().filter(|line| line.starts_with("sky ")).count(), 10, "it keeps what it was sent");
+        let (new, old) = (read(new), read(old));
+        // Nobody has anything to add, so nobody writes again.
+        assert_eq!(joined(&old, &new).progress(), old.progress());
+        assert_eq!(joined(&new, &old).progress(), old.progress());
+        assert_eq!((new.sky, old.sky), (10, 10));
+        assert_eq!(old.coins(), new.coins() + 3, "nothing counts twice");
+        assert!(old.later == Later::default(), "{:?}", old.later);
+    }
+
     #[test]
     fn what_a_later_version_wrote_comes_out_as_it_went_in() {
         let state = planets()[0].first.to_string();

@@ -233,7 +233,10 @@ impl Save {
                 // A device that is behind hands on each of these lines it was sent.
                 ("swift", _) => save.swift.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
                 ("intact", _) => save.intact.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
-                ("sky", _) => save.sky = value.parse().ok().filter(|done| *done < 1_000).unwrap_or(0),
+                ("sky", _) => {
+                    let done = value.parse().ok().filter(|done| *done < 1_000);
+                    save.sky = done.unwrap_or(0).max(save.sky);
+                }
                 ("table", _) => table = value,
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
@@ -271,6 +274,8 @@ impl Save {
         save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
+        // Before 2.0 that was the last planet of the first galaxy. Who has won the last one has it by that.
+        save.parts.remove("end");
         let is_known =
             |word: &&str| GIFTS.contains(word) || word.parse::<Skill>().is_ok() || *word == "guard";
         save.later.found = words().filter(|word| !is_known(word)).map(String::from).collect();
@@ -442,7 +447,7 @@ impl Save {
         self.has_points(planet.id) || sky::Place::of(planet.id).is_some_and(is_done)
     }
 
-    fn has_points(&self, id: u32) -> bool {
+    pub(crate) fn has_points(&self, id: u32) -> bool {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&id))
     }
 
