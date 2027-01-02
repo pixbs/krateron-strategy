@@ -137,7 +137,8 @@ key.motion: Animation
 key.speed-1: Allure 1
 key.speed-2: Allure 2
 key.speed-3: Allure 3
-key.follow: Suivre
+key.follow: Suivre les rivaux
+key.north: Nord en haut
 key.talks-once: Dialogues une fois
 key.talks-every: Dialogues toujours
 key.unhear: Réécouter
@@ -486,10 +487,12 @@ gift.free: Libre
 gift.size-6: Taille 6
 gift.rivals-3: 3 rivaux
 gift.sharp: Ruse 3
+gift.end: Tout le monde
 gift-text.free: Des planètes sans nom.
 gift-text.size-6: La taille 6 en jeu libre.
 gift-text.rivals-3: Un troisième rival en jeu libre.
 gift-text.sharp: Les rivaux les plus rusés en jeu libre.
+gift-text.end: Unités et édifices de tous les peuples, à la boutique.
 
 # THE END of a match, on a receipt.
 end.name: {planet}|est {side}

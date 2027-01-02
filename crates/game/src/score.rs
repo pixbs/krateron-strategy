@@ -23,6 +23,7 @@ pub struct Ware {
     /// A race can have several things of a kind.
     pub race: &'static str,
     pub skin: Skin,
+    /// Nothing: it comes with the win.
     pub price: u32,
     /// The galaxy whose win puts it up for sale.
     pub after: &'static str,
@@ -58,7 +59,7 @@ const fn colours(name: &'static str, colours: Colours, price: u32, after: &'stat
 }
 
 /// All there is for sale, race by race, then the colours of the other solar systems.
-pub static WARES: [Ware; 27] = [
+pub static WARES: [Ware; 29] = [
     ware("keep-units", "keep", Skin::Units(Dress::Keep), 6, "obsidian"),
     ware("keep-buildings", "keep", Skin::Buildings(Race::Keep), 10, "obsidian"),
     ware("keep-planet", "keep", Skin::Planet(Home::LAVA), 4, "obsidian"),
@@ -74,6 +75,8 @@ pub static WARES: [Ware; 27] = [
     ware("fortress-units", "fortress", Skin::Units(Dress::Fortress), 6, "granite"),
     ware("fortress-buildings", "fortress", Skin::Buildings(Race::Fortress), 10, "granite"),
     ware("fortress-planet", "fortress", Skin::Planet(Home::SAND), 4, "granite"),
+    ware("every-units", "every", Skin::Units(Dress::Every), 0, "krateron"),
+    ware("every-buildings", "every", Skin::Buildings(Race::Every), 0, "krateron"),
     colours("colours-deep", Colours::Deep, 12, "jet"),
     colours("colours-ash", Colours::Ash, 12, "slate"),
     colours("colours-ink", Colours::Ink, 12, "mica"),
