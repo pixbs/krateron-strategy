@@ -673,6 +673,7 @@ logbook.needle.1: 조용히 해 주십시오. 눈 깜박이는 소리가 들립�
 logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
 logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
 logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
+logbook.plug.2: 선은 늘 비워 둡니다. 말씀만 하시면 됩니다.
 logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.

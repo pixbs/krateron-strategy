@@ -88,7 +88,7 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Needle => vec![("", word!("logbook.needle.1"))],
         Figure::Bellows => vec![("", word!("logbook.bellows.1"))],
         Figure::Cage => vec![("", word!("logbook.cage.1"))],
-        Figure::Plug => vec![("", word!("logbook.plug.1"))],
+        Figure::Plug => vec![("", word!("logbook.plug.1")), ("coral", word!("logbook.plug.2"))],
         Figure::Other => vec![("", word!("logbook.other.1"))],
     }
 }

@@ -657,6 +657,7 @@ logbook.needle.1: 请轻声。我听得见您眨眼。
 logbook.bellows.1: 你太轻了。这个有办法。
 logbook.cage.1: 请小声。鸟只是出去一会儿。
 logbook.plug.1: 已为您接通。对方说是找您的。
+logbook.plug.2: 您的线，我一直留着。您只要说句话就行。
 logbook.other.1: 数数归我。这话是我先说的。
 logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
 logbook.keep: 他们什么都藏，连没人找的东西也藏。

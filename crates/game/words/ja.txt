@@ -662,6 +662,7 @@ logbook.needle.1: お静かに。まばたきの音が聞こえます。
 logbook.bellows.1: 軽すぎるな。まあ、なんとかしてやれる。
 logbook.cage.1: どうか、お静かに。鳥は少し出ているだけです。
 logbook.plug.1: おつなぎしました。あなた宛てだそうです。
+logbook.plug.2: お客さまの回線は、空けております。何かひと言、どうぞ。
 logbook.other.1: 数えるのは私の仕事。先に言ったのも、私だ。
 logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
 logbook.keep: 何でも隠す民。誰も探していない物まで隠す。

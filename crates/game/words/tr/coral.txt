@@ -1,0 +1,80 @@
+# The telephone exchange and its wrong connections. "Yanlış numara" is what one says after a wrong call, here and at the end of 124.
+# "Evi arıyoruz" is we call home, "ev arıyoruz" is we look for a house: that is why the exchange finds a planet for sale.
+galaxy.coral: Mercan
+galaxy.coral.begin.1.ring: Çok uzaktayız. Evi arayıp her şey yolunda demek istiyorum.
+galaxy.coral.begin.2.plug: Santral, buyurun. Herkesi herkese bağlarım. Hangi numara? Ayrılmayın, bağlıyorum.
+galaxy.coral.loss.1.plug: Diyorlar ki: Geldiğiniz için teşekkürler. Yine deneyeceğinizi söyledim. Bağlandınız.
+
+planet.121: Heykel
+planet.121.card: Bir heykel ısmarlamışlar.|O sensin. Kıpırdama.
+planet.121.start.1.plug: Bağlandınız. Diyorlar ki: Nihayet, inin aşağı. Heykel iki hafta gecikti, bahçe de misafir dolu.
+planet.121.start.2.ring: Biz heykel değiliz. Yanlış numara.
+planet.121.start.3.plug: Yanlış numara yoktur. Yanlış insan vardır. Diyorlar ki: Ortada durun, hiç kıpırdamayın.
+planet.121.start.4.ring: Bu görüşme bitmeden yenisi yok. Demek ki duracağız. Bir üssünü 10 tur ayakta tut, iki kalabalık da birbirine girsin.
+planet.121.midway.1.plug: Heykele telefon var. Arayan, eleştirmenler. Yola çıkmışlar. Dört gözle beklediğinizi söyledim.
+planet.121.midway.2.ring: İçlerinde 3. rütbe bir birim var, önüne gelen birimi alır. Bırak geçsin, sonra arkasından köprüyü kapat. Bağlantısı kesilen yok olur.
+planet.121.win.1.plug: Diyorlar ki: Bundan iyi heykelimiz olmadı. Ne kadar hareketsiz. Ne kadar sessiz.
+planet.121.win.2.hood: Bana bakan olmadı.
+planet.121.win.3.plug: Fiyatını soruyorlar. Ayrılmayın, bilen birine bağlıyorum.
+planet.121.win.4.ring: Hayır. Eve. Bizi eve bağlayın.
+planet.121.again.1.plug: Diyorlar ki: Heykel geri geldi. Kaidesini boş tuttuk. Çok sevindiğinizi söyledim.
+planet.121.hardstart.1.plug: Diyorlar ki: Sergi uzatıldı. Misafir iki katı. Bu sefer önce eleştirmenler geliyor.
+planet.121.visit.1.plug: Kaidenizi boş tuttular.|Sizin gibi duran yok.
+
+planet.122: Satılık
+planet.122.card: Alıcı sensin. Gezegeni gez.|Fiyatı turda 12 cevher.
+planet.122.start.1.plug: Bağlandınız. Diyorlar ki: Satılık gezegen. İlk sahibinden, kendisi çoktan gitti. Alıcı sizsiniz, gezmeye de geç kaldınız.
+planet.122.start.2.hood: Gezegen mi alıyoruz?
+planet.122.start.3.plug: Diyorlar ki: Fiyatı turda 12 cevher. Bir alıcı daha var. Hep vardır.
+planet.122.start.4.ring: Toprağı bize parça parça gösterecekler. Üstüne matkap kur, matkapları besleyecek panelleri de. Hedef turda 12 cevher.
+planet.122.midway.1.plug: Diyorlar ki: Burası tarla. Sizindir, buyurun bakın. Yalnız otların kusuruna bakmayın.
+planet.122.midway.2.hood: Tarla baştan başa ot.
+planet.122.midway2.1.plug: Diyorlar ki: Atölye öbür alıcının. Ana bina satılık değil. Sahibi döner diye bir ışık açık duruyor.
+planet.122.win.1.plug: Turda 12 cevher. Diyorlar ki: Satıldı. Gezegen sizin. Şurayı imzalayın.
+planet.122.win.2.ring: Biz gezegen istemiyoruz. Evi arıyoruz.
+planet.122.win.3.plug: Ev arıyorsunuz. Ben de buldum.
+planet.122.win.4.hood: Bizde mi kalıyor?
+planet.122.again.1.plug: Diyorlar ki: Sahipleri dönmüş. Bir yer su kaçırıyor. Bir bakacağınızı söyledim.
+planet.122.hardstart.1.plug: Diyorlar ki: Fiyat arttı. Turda 15. Bu sefer önce öbür alıcı geziyor.
+planet.122.visit.1.plug: Gezegen sizin. Sulayan yok.|Işık hâlâ açık.
+
+planet.123: Konuk takım
+planet.123.card: Seni konuk takım sandılar.|Dört taraf. Hakem Kukuleta.
+planet.123.start.1.plug: Bağlandınız. Diyorlar ki: Konuk takım, nihayet. Kupada dört takım var, üçü bekliyor.
+planet.123.start.2.plug: Hakem kim diye soruyorlar.
+planet.123.start.3.hood: Ben.
+planet.123.start.4.ring: Dört taraf, hepsi eşit. Her tarafın başlangıç üssü bir kale. O üs düşünce Kukuleta golü bize yazıyor, kim atarsa atsın: 5 cevher.
+planet.123.midway.1.hood: Gol. Bizim. 5 cevher.
+planet.123.midway.2.ring: Neden?
+planet.123.midway.3.hood: Kuralları bilmiyorum.
+planet.123.midway.1.plug: Diyorlar ki: Gol. Onların hakemi kuralları okumuş. Golü üç takıma birden yazıyor.
+planet.123.midway2.1.hood: Gol. Bizim. Ben çok sıkı hakemim.
+planet.123.midway3.1.hood: Bizim kaleye girdi. Demek ki gol bizim. 5 cevher.
+planet.123.win.1.plug: Diyorlar ki: Kupa sizin. Bildiğiniz kupa, çay bile içilir. Seneye geri isteriz.
+planet.123.win.2.hood: Temiz maçtı. Hepsini gördüm.
+planet.123.win.3.plug: Hakemin adını soruyorlar. Mektup yazacaklarmış.
+planet.123.win.4.hood: Çember dersin.
+planet.123.again.1.plug: Diyorlar ki: Kupanın sahipleri geldi. Hakeme bir mektup var. Uzun.
+planet.123.hardstart.1.plug: Diyorlar ki: Rövanş. Bu sefer kendi hakemimizle geliyoruz. Okuması var.
+planet.123.visit.1.plug: Kupa parlıyor, idman sürüyor.|Çember'i soruyorlar.
+
+planet.124: Santral
+planet.124.card: Santralin ta kendisi. Üç|görüşme hatlara takılmış.
+planet.124.start.1.plug: Beni tamir edecek olan siz misiniz? Diyorlar ki: Yanlış bağlıyor. Ben öyle bir şey görmüyorum.
+planet.124.start.2.ring: Biz değiliz. Ama bir bakarız. Sonra bizi eve bağlarsınız.
+planet.124.start.3.plug: Hatlarıma üç görüşme takıldı. Heykel, satılık gezegen ve kupa. Üçü birden.
+planet.124.start.4.ring: Her görüşme iki priz, aralarında tek bir kablo. Kablonun üstüne bir birim koy: kablo kopar, iki parça da yoksullaşır. Üçünü de kopar.
+planet.124.midway.1.plug: Bahçe hattan düştü. Diyorlar ki: Heykel kıpırdadı. Olur öyle, dedim.
+planet.124.midway2.1.plug: Satılık gezegen hattan düştü. Diyorlar ki: Fiyat da düştü.
+planet.124.midway3.1.plug: Kupa hattan düştü. Kim kazandı diye soruyorlar. Evet, dedim.
+planet.124.win.1.plug: Bütün hatlar boş. İlk defa. İçerisi ne kadar sessiz.
+planet.124.win.2.plug: Evet. Siz evi arayacaktınız. Ayrılmayın, bağlıyorum.
+planet.124.win.3.ring: Nihayet.
+planet.124.win.4.plug: Bağlandınız. Doğru numara, iki kere baktım. Buyurun, konuşun. Hayır Çember, siz değil. Telefon liderinize.
+planet.124.win.5.hood: Eyvah.
+planet.124.win.6.plug: Alo? Alo, orada mısınız? Ses gelmiyor. Kimse yok.
+planet.124.win.7.plug: Yanlış numara.
+planet.124.win.8.ring: Doğru numaraydı.
+planet.124.again.1.plug: Bütün hatlar boş. O günden beri arayan yok. Bir ses duyayım diye kendimi kendime bağlıyorum.
+planet.124.hardstart.1.plug: Biri hepsini yeniden takmış. Üçü de yine hatta. Arkadaşlarını da getirmişler.
+planet.124.visit.1.plug: Eve giden hat boş. Konuşan|yok. Ben dinliyorum.
