@@ -740,7 +740,9 @@ impl Play {
         if game.winner().is_none() {
             shared.output.sounds.push(Sound::Turn);
         }
-        self.line.answer(line::news(game).map(|words| (words, true)));
+        // That it can be won now is more than what was lost.
+        let news = line::news(game).filter(|_| self.teach.offer(game).is_none());
+        self.line.answer(news.map(|words| (words, true)));
         if game.is_shared() && game.winner().is_none() {
             self.pass(game);
         }
@@ -762,14 +764,16 @@ fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
 }
 
 /// Hands the text to keep to the shell.
-/// The tile a tap means: that of the ready unit seen there, else the ground.
+/// The tile a tap means: that of the ready unit or the sign seen there, else the ground.
 fn means(game: &Match, stage: &Stage, hand: &Hand, teach: &Teach, tap: Tap) -> Option<TileId> {
     let mut signs = signs::signs(game, hand, None);
     teach.first(game, &mut signs);
     // Behind the body of the chosen unit may lie where it is to go.
     let goes = tap.tile.is_some_and(|at| hand.stops(game).contains(&at));
     let hides = |at: &TileId| goes && hand.chosen == Some(Chosen::Unit(*at));
-    signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at)).or(tap.tile)
+    let ready = signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at));
+    let hangs = || signs::hangs(stage, &signs, teach.high(), tap.spot).filter(|_| !goes);
+    ready.or_else(hangs).or(tap.tile)
 }
 
 fn keep(shared: &mut Shared) {

@@ -1,0 +1,67 @@
+# Clay in French. What a line means: en/clay.txt.
+# Safe: `en sécurité`, `par sécurité`, never `sûr`. Nothing happened: `il n’est rien arrivé`, `il lui est arrivé quelque chose`.
+# Armour: `armure`, the heavy one is `la lourde`. The forge: `forge`. Mind the heat: `Attention, c’est chaud.`
+galaxy.clay: Argile
+galaxy.clay.loss.1.bellows: Tu as perdu. Mais regarde-toi : pas une égratignure. Reviens après un peu de repos.
+
+planet.112: L’essayage
+planet.112.card: Capuche veut une armure.|Ça mange. Il faut du terrain.
+planet.112.start.1.bellows: Attention, c’est chaud. Je fais des armures. Chacune est plus lourde que la précédente, et dedans, il ne peut rien t’arriver.
+planet.112.start.2.hood: J’en veux une. Pour être en sécurité.
+planet.112.start.3.bellows: Une armure, ça mange. Ici, le terrain est à mes clients. Montre-moi 20 cases qui peuvent en nourrir une, et je te fais la première.
+planet.112.start.4.ring: Ses clients portent le rang 3. Ils prennent tout, et on ne peut pas les prendre. Écarte-toi, et prends le terrain qu’ils quittent.
+planet.112.midway.1.bellows: Ton terrain suffit, maintenant. Voici la première. Je n’en ai jamais fait de plus légère. Je n’en suis pas fier.
+planet.112.midway.2.hood: Et la mienne ?
+planet.112.midway.3.bellows: La tienne prend plus de temps. Tu voulais être en sécurité.
+planet.112.win.1.bellows: Pas une égratignure. C’est du bon travail, sans me vanter.
+planet.112.win.2.bellows: La tienne est prête aussi, Capuche. Je l’ai faite un peu plus lourde. Tu avais l’air inquiet.
+planet.112.win.3.hood: Elle me va. Je suis en sécurité. Quelqu’un peut m’aider à monter la marche ?
+planet.112.again.1.bellows: Encore un essayage ? Il n’est rien arrivé ici depuis. On est bien comme ça.
+planet.112.hardstart.1.bellows: Ceux en armure légère se sont plaints. Trop légère, disent-ils. Alors deux de plus portent la lourde.
+planet.112.visit.1.bellows: Il n’est rien arrivé depuis.|On est bien comme ça.
+
+planet.113: Un peu plus lourde
+planet.113.card: Toutes tes unités en armure.|Ça mange plus que tu n’as.
+planet.113.start.1.bellows: J’ai travaillé toute la nuit. Toutes tes unités portent la lourde, maintenant. Non, ne me remercie pas.
+planet.113.start.2.hood: Je ne sens plus mes jambes. Ça veut dire que je suis en sécurité, hein ?
+planet.113.start.3.ring: Un rang 3 mange 2 d’énergie et 1 de minerai par tour. On en a trois, et du terrain pour un. Prends vite le reste aux armures légères.
+planet.113.midway.1.bellows: Tes unités sont toutes pâles, là-dedans. Tiens, de la chaleur de la forge. Après, je n’en aurai plus à donner.
+planet.113.win.1.bellows: Elles ont bien mangé, et il ne leur est rien arrivé. Je l’avais dit.
+planet.113.win.2.ring: Pour les nourrir, il a fallu la moitié d’une planète.
+planet.113.win.3.bellows: Oui. Les lourdes, ça mange. Et la forge était plus chaude la semaine dernière. Elles me prennent toute ma chaleur.
+planet.113.again.1.bellows: Toujours dans la lourde ? Bien. Assieds-toi. Non. Tu ne peux pas. Alors reste debout, c’est pour ta sécurité.
+planet.113.hardstart.1.bellows: Pendant ton absence, j’ai alourdi les armures. Toutes. Elles mangent un peu plus, maintenant.
+planet.113.visit.1.bellows: Ma planète, à moitié mangée.|Tes unités, en sécurité.
+
+planet.114: La plus lourde
+planet.114.card: Ici, personne ne peut bouger.|C’est comme ça qu’ils gagnent.
+planet.114.start.1.bellows: Mon plus beau travail. Là-dedans, on ne peut plus bouger du tout. Donc il ne peut rien leur arriver. Mais alors rien du tout.
+planet.114.start.2.hood: Je suis dedans, moi aussi. Je voulais dire non. Il a été plus rapide que moi.
+planet.114.start.3.ring: Presque tout est à eux. Dans 3 tours, ils gagnent, et Capuche reste là-dedans. Un rang 3 ne se prend pas : prends les cases entre eux.
+planet.114.midway.1.bellows: Écoute. Plus un coup de marteau. La forge s’éteint. Je ne peux pas la quitter, et aucun d’eux ne peut venir.
+planet.114.win.1.bellows: Leurs lumières sont éteintes. C’est l’armure, elle économise l’énergie. Ils sont bien, là-dedans. Je crois.
+planet.114.win.2.hood: La mienne est allumée. Je ne la vois pas. C’est Soufflet qui le dit.
+planet.114.win.3.ring: On a le terrain. Maintenant, on te sort de là. Et ça s’ouvre où ?
+planet.114.win.4.bellows: À la forge, quand elle est chaude. J’ai tout soudé. Par sécurité.
+planet.114.again.1.bellows: Ils sont toujours debout. Pas un n’a bougé, pas un ne s’est plaint. Essaies-en une, puisque tu es là.
+planet.114.hardstart.1.bellows: D’autres sont venus pour la plus lourde. Elle se vend bien. Personne ne revient jamais se plaindre.
+planet.114.visit.1.bellows: Depuis, personne n’a bougé.|Aucune réclamation.
+
+planet.115: La forge froide
+planet.115.card: La forge est froide. Capuche|est coincé dans son armure.
+planet.115.start.1.bellows: La forge est froide. Je souffle, mais personne ne peut venir la nourrir. Ils sont tous beaucoup trop en sécurité.
+planet.115.start.2.hood: Anneau. Je voudrais sortir, maintenant. S’il te plaît.
+planet.115.start.3.ring: Sa forge est au milieu, sous des aiguilles de verre. Prends-la, et elle se rallume. La chaleur ouvre les armures.
+planet.115.start.4.ring: Ensuite, il lui faut 24 d’énergie par tour pour rester allumée. Et les armures légères veulent le même terrain.
+planet.115.midway.1.bellows: Le feu reprend ! Tu entends ça ? Les armures s’ouvrent. Trois sont déjà dehors. Ils veulent aider. Ils vont si vite.
+planet.115.midway.2.ring: Les autres sont devant leur maison. Prends une maison avec un rang 2, et l’armure devant s’ouvre aussi.
+planet.115.win.1.bellows: Le feu a pris, et il ne s’éteindra plus. Ils sont tous dehors. Emporte un peu de braise, pour ta boutique.
+planet.115.win.2.hood: Je sens mes jambes. Elles m’ont manqué toutes les deux.
+planet.115.win.3.bellows: L’un d’eux est tombé tout de suite. Il lui est arrivé quelque chose. Après toutes ces années.
+planet.115.win.4.ring: Il rit.
+planet.115.win.5.bellows: C’est vrai. Là-dedans, il ne leur est jamais rien arrivé. Je croyais que c’était le bon côté.
+planet.115.win.6.hood: Il ne m’est rien arrivé pendant trois planètes. C’était affreux.
+planet.115.win.7.bellows: La prochaine, je la ferai plus légère. Un peu. Mais ça reste entre nous.
+planet.115.again.1.bellows: Le feu tient toujours. Ils viennent s’y chauffer sur leurs deux jambes. Maintenant, je fais des portemanteaux. Ça ne pèse rien.
+planet.115.hardstart.1.bellows: L’un d’eux a redemandé son ancienne armure. Puis tous les autres. La forge est de nouveau froide.
+planet.115.visit.1.bellows: Le feu tient. Réchauffe-toi.|Attention, c’est chaud.

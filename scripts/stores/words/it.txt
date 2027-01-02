@@ -58,8 +58,8 @@ planets21.name: Ventuno
 planets21.text: Vinci 21 pianeti
 planets50.name: Cinquanta
 planets50.text: Vinci 50 pianeti
-planets75.name: Settantacinque
-planets75.text: Vinci 75 pianeti
+planets100.name: Cento
+planets100.text: Vinci 100 pianeti
 hard1.name: Ancora una volta
 hard1.text: Vinci un pianeta alla seconda visita
 hard10.name: Più tosto

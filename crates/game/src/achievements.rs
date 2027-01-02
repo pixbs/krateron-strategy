@@ -108,7 +108,7 @@ impl Save {
         let won = |is: &dyn Fn(u32) -> bool| planets().iter().filter(|planet| is(planet.id)).count() as u32;
         let counted = |what: &str| self.counts.get(what).copied().unwrap_or(0);
         match id {
-            "first" | "planets21" | "planets50" | "planets75" => won(&|planet| self.has_won_number(planet)),
+            "first" | "planets21" | "planets50" | "planets100" => won(&|planet| self.has_won_number(planet)),
             "hard1" | "hard10" | "hard21" => won(&|planet| self.hard.contains_key(&planet)),
             "full1" | "full10" => {
                 won(&|planet| self.best.get(&planet).max(self.hard.get(&planet)) == Some(&100))
@@ -256,7 +256,7 @@ mod tests {
         let told = game.frame(0.1).achieved.unwrap();
         assert_eq!(
             told,
-            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\nplanets50 15\nplanets75 15\ncoins30 19\nskills8 8\n"
+            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\nplanets50 15\nplanets100 15\ncoins30 19\nskills8 8\n"
         );
         assert_eq!(game.frame(0.1).achieved, None, "once");
         assert_eq!(Game::new(None).frame(0.1).achieved, None);
@@ -473,7 +473,7 @@ mod tests {
         let save = won(shared.save, &planets()[0], 3);
         assert_eq!(
             save.achieved(),
-            "first 1\nplanets21 1\nplanets50 1\nplanets75 1\ncoins30 1\nskills8 1\nscore 91\n"
+            "first 1\nplanets21 1\nplanets50 1\nplanets100 1\ncoins30 1\nskills8 1\nscore 91\n"
         );
     }
 

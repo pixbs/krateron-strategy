@@ -1,0 +1,67 @@
+# Clay in Portuguese. What a line means: en/clay.txt.
+# Safe: "seguro", "por segurança". Nothing happened: "não aconteceu nada", "aconteceu alguma coisa com ele". Armour: "armadura", the heavy one is "a pesada".
+# The forge: "forja". Mind the heat: "Cuidado, está quente." Bellows commands as one speaks: "olha", "volta". A house is "base" on 115: "casa" is a tile.
+galaxy.clay: Argila
+galaxy.clay.loss.1.bellows: Você perdeu. Mas olha só: nem um arranhão. Volta depois de descansar.
+
+planet.112: Sob medida
+planet.112.card: Capuz quer uma armadura.|Antes, terra para alimentá-la.
+planet.112.start.1.bellows: Cuidado, está quente. Eu faço armaduras. Cada uma é mais pesada que a anterior, e com quem usa não pode acontecer nada.
+planet.112.start.2.hood: Eu quero uma. Uma segura.
+planet.112.start.3.bellows: Uma armadura come. Aqui a terra é dos meus clientes. Me mostra 20 campos que alimentem uma, e eu faço a primeira para você.
+planet.112.start.4.ring: Os clientes dele usam a patente 3. Tomam qualquer unidade, e nós não podemos tomar as deles. Desvie, e tome a terra que eles deixam.
+planet.112.midway.1.bellows: Agora a sua terra dá conta. Aqui está a primeira. É a mais leve que eu já fiz. Não tenho orgulho dela.
+planet.112.midway.2.hood: E a minha?
+planet.112.midway.3.bellows: A sua demora mais. Você pediu uma segura.
+planet.112.win.1.bellows: Nem um arranhão. Bom trabalho, modéstia à parte.
+planet.112.win.2.bellows: A sua também está pronta, Capuz. Fiz um pouco mais pesada. Você parecia preocupado.
+planet.112.win.3.hood: Serviu. Estou seguro. Alguém me ajuda a subir o degrau?
+planet.112.again.1.bellows: Veio provar outra? Não aconteceu nada aqui desde então. A gente gosta assim.
+planet.112.hardstart.1.bellows: Os da armadura leve reclamaram. Leve demais, disseram. Então agora mais dois deles usam a pesada.
+planet.112.visit.1.bellows: Não aconteceu nada desde|então. A gente gosta assim.
+
+planet.113: Um pouco mais pesada
+planet.113.card: Suas unidades usam armadura.|Ela come mais do que você tem.
+planet.113.start.1.bellows: Trabalhei a noite toda. Agora todas as suas unidades usam a pesada. Não, não precisa agradecer.
+planet.113.start.2.hood: Não sinto as pernas. Isso quer dizer que é segura, né?
+planet.113.start.3.ring: Uma patente 3 come 2 de energia e 1 de minério por turno. Temos três, e terra para uma. O resto é de quem usa a leve. Tome tudo, rápido.
+planet.113.midway.1.bellows: Suas unidades estão pálidas aí dentro. Toma, calor da forja. É o último que eu posso dar.
+planet.113.win.1.bellows: Comeram bem, e não aconteceu nada com elas. Eu avisei.
+planet.113.win.2.ring: Para comer bem, precisaram de meio planeta.
+planet.113.win.3.bellows: É. As pesadas comem. E na semana passada a forja estava mais quente. Elas levam todo o meu calor.
+planet.113.again.1.bellows: Ainda com a pesada? Que bom. Senta. Não. Não dá. Então fica de pé, é mais seguro.
+planet.113.hardstart.1.bellows: Enquanto você estava fora, deixei as armaduras mais pesadas. Todas. Agora elas comem um pouco mais.
+planet.113.visit.1.bellows: Comeram metade do planeta.|Mas estão todas seguras.
+
+planet.114: A mais pesada
+planet.114.card: Aqui ninguém pode se mexer.|Eles vencem ficando parados.
+planet.114.start.1.bellows: Meu melhor trabalho. Lá dentro ninguém consegue se mexer. Então não pode acontecer nada com eles. Nada mesmo.
+planet.114.start.2.hood: Estou dentro de uma. Eu queria dizer não. Ele foi mais rápido do que eu.
+planet.114.start.3.ring: Quase todo o planeta é deles. Em 3 turnos eles vencem, e Capuz fica lá dentro. Ninguém toma uma patente 3: tome as casas entre elas.
+planet.114.midway.1.bellows: Escuta. Nenhuma martelada. A forja está se apagando. Eu não posso sair daqui, e nenhum deles consegue vir.
+planet.114.win.1.bellows: As luzes deles se apagaram. É a armadura, ela economiza energia. Eles estão bem lá dentro. Eu acho.
+planet.114.win.2.hood: A minha está acesa. Eu não consigo ver. O Fole que disse.
+planet.114.win.3.ring: A terra é nossa. Agora vamos tirar você daí. Onde o senhor abre isto?
+planet.114.win.4.bellows: Na forja, quando está quente. Eu soldei tudo. Por segurança.
+planet.114.again.1.bellows: Continuam de pé. Nenhum se mexeu, nenhum reclamou. Prova uma, já que você está aqui.
+planet.114.hardstart.1.bellows: Veio mais gente atrás da mais pesada. Ela vende bem. Ninguém nunca volta para reclamar.
+planet.114.visit.1.bellows: Desde então, ninguém se mexeu.|Nem uma reclamação.
+
+planet.115: Forja fria
+planet.115.card: A forja está fria, e Capuz|está preso na armadura.
+planet.115.start.1.bellows: A forja está fria. Eu sopro, mas ninguém consegue vir alimentar o fogo. Estão todos seguros demais.
+planet.115.start.2.hood: Anel. Agora eu queria sair. Por favor.
+planet.115.start.3.ring: A forja dele fica no meio, sob agulhas de vidro. Tome a forja, e ela se acende. O calor abre as armaduras.
+planet.115.start.4.ring: Depois ela precisa de 24 de energia por turno para ficar acesa. E quem usa a armadura leve quer a mesma terra.
+planet.115.midway.1.bellows: Acendeu! Está ouvindo? As armaduras estão abrindo. Três já saíram. Eles querem ajudar. Como são rápidos.
+planet.115.midway.2.ring: Cada um dos outros está diante da própria base. Tome uma base com uma patente 2, e essa armadura também se abre.
+planet.115.win.1.bellows: Está acesa, e vai continuar acesa. Todos já saíram. Leva um pouco de brasa, para a sua loja.
+planet.115.win.2.hood: Estou sentindo as pernas. Que saudade das duas.
+planet.115.win.3.bellows: Um deles caiu na hora. Aconteceu alguma coisa com ele. Depois de tantos anos.
+planet.115.win.4.ring: Ele está rindo.
+planet.115.win.5.bellows: Está mesmo. Lá dentro nunca aconteceu nada com eles. Eu achava que essa era a parte boa.
+planet.115.win.6.hood: Não aconteceu nada comigo por três planetas. Foi horrível.
+planet.115.win.7.bellows: A próxima eu faço mais leve. Um pouco. Fica entre nós.
+planet.115.again.1.bellows: Continua acesa. Eles vêm com as próprias pernas se aquecer. Agora eu faço ganchos para casacos. Não pesam nada.
+planet.115.hardstart.1.bellows: Um deles pediu a armadura antiga de volta. Depois todos pediram. A forja está fria de novo.
+planet.115.visit.1.bellows: Continua acesa. Vem se|aquecer. Cuidado, está quente.

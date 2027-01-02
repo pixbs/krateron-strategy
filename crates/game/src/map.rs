@@ -1774,7 +1774,15 @@ impl Map {
         let [x, y, wide, _] = place;
         let has = self.worlds[self.hand].stands >= Stands::Won;
         plate::bare(picture, place);
-        looks_out(picture, [x + 38, y + 38], gift.stands, if has { Tone::Glacier } else { Tone::Shade });
+        let (middle, face) = ([x + 38, y + 38], if has { Tone::Glacier } else { Tone::Shade });
+        if gift.is_sign {
+            let (sign, ink) = (gift.stands, if has { Tone::Night } else { Tone::Snow });
+            shape::hexagon(picture, middle, LOOKS, [face, Tone::Night]);
+            let corner = [middle[0] - sign.width / 2, middle[1] - sign.height / 2];
+            sign.draw(picture, corner[0], corner[1], Paint { ink: Some(ink), ..Paint::default() });
+        } else {
+            looks_out(picture, middle, gift.stands, face);
+        }
         let left = x + if zones.upright { ASIDE } else { ASIDE - 4 };
         let whose = if has { word!("map.you-have") } else { word!("map.you-get") };
         // Lying the page sign stands beside the first row.
@@ -2140,10 +2148,12 @@ impl Place for Map {
             let fresh = shared.stale || moves;
             return Frame { fresh, next: self.pause.next(still), go: self.go.take() };
         }
-        let mut moves = self.step(ms, still, &space);
+        let moves = self.step(ms, still, &space);
         if let Some(hard) = self.plays.take_if(|_| self.flight.is_none()) {
+            // Without a picture of the map in between: its name and its keys would flash up.
             self.play(hard, shared);
-            moves = true;
+            let go = self.leave(0., picture, &zones, &space);
+            return Frame { fresh: true, next: Some(0.), go };
         }
         let now = self.time * 1000.;
         let keys: Vec<_> = self.keys().iter().rev().map(|(item, ..)| (*item, self.meant(*item))).collect();
@@ -2434,6 +2444,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("map-galena", || rests(At::Sun(2), some())),
     ("map-tower", || gives("tower", false)),
     ("map-high-tower", || gives("high", true)),
+    ("map-ram", || gives("ram", false)),
     ("map-flint", || rests(At::Sun(4), some())),
     ("space-sun", || rests(At::Sun(3), some())),
     ("space-planet", || rests(At::Planet(8), some())),

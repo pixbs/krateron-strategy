@@ -1,0 +1,67 @@
+# Clay in simplified Chinese. What a line means: en/clay.txt.
+# Safe: 安全. Nothing happened: 什么事都没出, and at the end 他出事了. Armour: 盔甲 副. The forge: 炉子. Not a scratch: 毫发无伤.
+# Bellows: 我, 你, short and plain, no 啊 or 呗: those are Hood's. Ring says 您 to him. The customers are 客人, 位.
+galaxy.clay: 黏土
+galaxy.clay.loss.1.bellows: 输了。可你看你，毫发无伤。歇好了再来。
+
+planet.112: 试穿
+planet.112.card: 兜帽想要一副盔甲。|先得有地养得起它。
+planet.112.start.1.bellows: 小心烫。我是做盔甲的，一副比一副重。穿上它，什么事都不会出。
+planet.112.start.2.hood: 给我来一副。要安全的。
+planet.112.start.3.bellows: 盔甲很能吃。这里的地都是客人的。你先凑够20格养它的地，我就做第一副。
+planet.112.start.4.ring: 他的客人穿的是3级，谁都拿得下，谁也拿不下他们。让开，去拿他们空出来的地。
+planet.112.midway.1.bellows: 你的地养得起了。来，第一副。我从来没做过这么轻的，有点拿不出手。
+planet.112.midway.2.hood: 那我的呢？
+planet.112.midway.3.bellows: 你的要久一点。你要的是安全的。
+planet.112.win.1.bellows: 毫发无伤。不是我自夸，这活儿做得真好。
+planet.112.win.2.bellows: 兜帽，你的也好了。我给你加重了一点。看你挺担心的。
+planet.112.win.3.hood: 正合身。我安全了。谁来扶我上个台阶？
+planet.112.again.1.bellows: 又来试穿？你走以后，什么事都没出。图的就是这个。
+planet.112.hardstart.1.bellows: 穿轻甲的客人不满意，说太轻了。所以又有两位换上了重的。
+planet.112.visit.1.bellows: 你走以后，什么事都没出。|图的就是这个。
+
+planet.113: 更重的一副
+planet.113.card: 你的小队都穿上了盔甲。|你有多少，都不够它们吃。
+planet.113.start.1.bellows: 我忙了一整夜。你的小队现在全穿上重的了。不，不用谢。
+planet.113.start.2.hood: 我的腿没知觉了。这就说明很安全，对吧？
+planet.113.start.3.ring: 3级每回合吃2点能量和1块矿石。我们有三支，地只够一支。快去拿轻甲那边的地。
+planet.113.midway.1.bellows: 你的小队在里面，脸色不太好。炉子的热，你拿去吧。我能匀的，就这些了。
+planet.113.win.1.bellows: 都喂饱了，什么事都没出。我早说了吧。
+planet.113.win.2.ring: 为了喂饱它们，我们拿下了半颗星球。
+planet.113.win.3.bellows: 是啊。重的就是能吃。上个星期，炉子比现在热。我的热，全让它们吃走了。
+planet.113.again.1.bellows: 还穿着重的？好。坐吧。哦，你坐不下来。那就站着，站着更安全。
+planet.113.hardstart.1.bellows: 你不在的时候，我又加重了一点。每一副都加了。现在吃得也多一点。
+planet.113.visit.1.bellows: 它们吃掉了我半颗星球。|个个都安全。
+
+planet.114: 最重的一副
+planet.114.card: 这里谁也动不了。|他们站着不动就能赢。
+planet.114.start.1.bellows: 这是我的得意之作。穿上它，动都动不了。所以什么事，真的什么事都不会出。
+planet.114.start.2.hood: 我已经在里面了。我想说不要的。他比我快。
+planet.114.start.3.ring: 他们占着大半颗星球，3回合就赢，兜帽也出不来。3级拿不下，去拿他们之间的格子。
+planet.114.midway.1.bellows: 你听。没有锤声了。炉火快灭了。我走不开，他们又没一个走得过来。
+planet.114.win.1.bellows: 他们的灯灭了。那是盔甲在省电。他们在里面好着呢。大概吧。
+planet.114.win.2.hood: 我的还亮着。我自己看不见，风箱说的。
+planet.114.win.3.ring: 地到手了。兜帽，这就放你出来。请问您，这个从哪儿打开？
+planet.114.win.4.bellows: 在炉子边上，等它烧热了。我给焊死了。安全起见。
+planet.114.again.1.bellows: 他们还站着。没一个动过，没一个抱怨过。来都来了，试一副吧。
+planet.114.hardstart.1.bellows: 又有客人来订最重的。卖得真好。从来没人回来抱怨过。
+planet.114.visit.1.bellows: 你走以后，谁也没动过。|一句抱怨都没有。
+
+planet.115: 冷掉的炉子
+planet.115.card: 炉子冷了。兜帽|困在盔甲里出不来。
+planet.115.start.1.bellows: 炉子冷了。我一直在吹，可没人能走过来添柴。他们都太安全了。
+planet.115.start.2.hood: 小环。我想出去了。求你了。
+planet.115.start.3.ring: 炉子在正中间，玻璃石林下面。拿下它，火就着了。一热，盔甲就开。
+planet.115.start.4.ring: 之后每回合要24点能量，火才不灭。轻甲那边也想要同一片地。
+planet.115.midway.1.bellows: 着了！听见没有？盔甲开了。已经出来三位了。他们想帮忙。跑得可真快。
+planet.115.midway.2.ring: 其他的都站在自己家门口。用2级小队拿下他们的家，那副盔甲也会打开。
+planet.115.win.1.bellows: 火着了，再也不会灭。他们全出来了。带点余烬走吧，给你的商店。
+planet.115.win.2.hood: 我的腿有知觉了。两条我都好想啊。
+planet.115.win.3.bellows: 有一位一出来就摔倒了。他出事了。这么多年，头一回。
+planet.115.win.4.ring: 他在笑。
+planet.115.win.5.bellows: 还真是。在那里面，他们什么事都没出过。我还以为，好就好在这儿。
+planet.115.win.6.hood: 我连着三颗星球，什么事都没出。太可怕了。
+planet.115.win.7.bellows: 下一副，我做轻一点。就一点。可别说出去。
+planet.115.again.1.bellows: 火还旺着。他们自己走过来烤火。我现在做挂衣钩了。一点分量都没有。
+planet.115.hardstart.1.bellows: 有一位想把旧盔甲要回去。然后，他们全都要。炉子又冷了。
+planet.115.visit.1.bellows: 火还旺着。来烤烤火吧。|小心烫。

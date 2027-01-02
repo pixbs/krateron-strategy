@@ -3403,6 +3403,21 @@ n.n...nn.n.
 ..nn.....nn
 ...........
 
+思 11 13
+...........
+.nnnnnnnnnn
+.nn..nn..nn
+.nnnnnnnnnn
+.nn..nn..nn
+.nn..nn..nn
+.nnnnnnnnnn
+...........
+.n.n.n...n.
+.n.n..n...n
+n..n....n.n
+....nnnnn..
+...........
+
 恆 11 13
 ...........
 ..n.nnnnnnn
@@ -6941,6 +6956,21 @@ nn..n.nn..n
 .nnnnnnnnn.
 .n.......n.
 .nnnnnnnnn.
+...........
+
+考 11 13
+...........
+....nn...n.
+.nnnnnn.n..
+....nn.n...
+nnnnnnnnnnn
+.....n.....
+...nnnnnnn.
+..nn.......
+nn.nnnnnnnn
+.........nn
+.........nn
+......nnn..
 ...........
 
 而 11 13
