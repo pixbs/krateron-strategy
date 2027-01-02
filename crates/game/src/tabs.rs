@@ -1120,7 +1120,7 @@ mod tests {
 
     #[test]
     fn one_can_hold_out_where_it_was_won_and_nobody_else_plays() {
-        let mut desk = Desk::new();
+        let mut desk = Desk::after(41, true);
         desk.press("Planet");
         for name in ["Land 60%", "Land 80%", "Land 40%"] {
             desk.press(name);
