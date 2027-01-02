@@ -40,16 +40,16 @@ rival blue random hostility 40
 race blue keep fortress
 ground lava
 colours brass
-land 1-3 5-9 11 15 16 19 22-24 26 29 30 32 33 36 45 46 48 49 52 55 56 58 59 62 65 66 68 69
+land 1-3 5-9 11 15 16 19 22-24 29 30 32-34 45-49 51 52 55 56 58 65 66 68-70
 red 1-3 6 7 19 22
-blue 26 32 36 46 55 59 62 68
-base 2 32 46 55 68
-tower 26 36 59 62
+blue 29 34 45 47 51 58 65 70
+base 2 29 45 58 65
+tower 34 47 51 70
 red rank1 1 3 6
 red rank2 7
 when land 40 ore blue 4
-hard blue 26 32 33 36 46 49 52 55 59 62 68 69
-hard blue rank1 33 49 52 69
+hard blue 29 30 34 45 47 48 51 56 58 65 66 70
+hard blue rank1 30 48 56 66
 hard stock blue 3 8
 hard rival blue short hostility 50
 hard stock red 12 8
@@ -88,17 +88,17 @@ colours brass
 land 1-3 9-13 16 17 20 21 23 25 26 29 32 35 36 39 45 46 55 58-62 65 68 148
 red 25 26 29 35 36 39 45
 blue 1-3 58-62 65 148
-base 39 148
+base 25 61
 tower 1-3
-red rank1 25 29 45
+red rank1 29 39 45
 red rank2 35
-blue rank1 58 60 61 65
+blue rank1 58 60 65 148
 when round 4 energy red 4
 when round 4 energy blue 4
 hard red rank1 29 45
-hard red rank2 25 35
-hard blue rank1 58 59 60 65
-hard blue rank2 61
+hard red rank2 35 39
+hard blue rank1 58 59 65 148
+hard blue rank2 60
 hard rival blue short hostility 40
 hard goal land 55 turns 2
 hard par 4

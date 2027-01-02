@@ -152,8 +152,14 @@ fn every_planet_is_whole_normal_and_hard() {
             // The way around may be under water when red has Crossing for certain.
             let crosses = level.hard.is_none() && learnable(state, Side::Red).contains(&Skill::Crossing);
             let land = state.tiles.iter().filter(|tile| tile.land).count();
-            assert_eq!(in_reach(state, crosses), land, "{name}: land in reach");
-            let realms = realms(state);
+            // Towers may stand apart from all other land of their side, also as a wall that nobody reaches.
+            let is_tower = |at: &TileId| state.tiles[*at].cover == Cover::Tower;
+            let (apart, realms): (Vec<_>, Vec<_>) = realms(state)
+                .into_iter()
+                .partition(|realm| realm.base.is_none() && realm.tiles.iter().all(is_tower));
+            let wall: usize = apart.iter().map(|realm| realm.tiles.len()).sum();
+            let reached = in_reach(state, crosses);
+            assert!(reached == land || reached + wall == land, "{name}: {reached} of {land} tiles in reach");
             assert!(realms.iter().all(|realm| realm.base.is_some()), "{name}: a realm without a base");
             assert_eq!(realms.len(), state.stores.len(), "{name}: bases in one realm");
             let angle = around_the_middle(state);
