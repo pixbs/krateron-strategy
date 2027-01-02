@@ -453,7 +453,11 @@ impl Space {
             let after = &galaxies()[galaxy].after;
             for &before in all.iter().filter(|i| after.contains(&galaxies()[**i].id)) {
                 let (tone, long) = if sun(before).won { (Tone::Glacier, 3) } else { (Tone::Shade, 1) };
-                line(picture, at(before), at(galaxy), tone, long);
+                if cloud_of(before) == cloud_of(galaxy) {
+                    line(picture, at(before), at(galaxy), tone, long);
+                } else {
+                    self.draw_way(picture, at(before), at(galaxy), tone);
+                }
             }
         }
         for galaxy in all.into_iter().filter(|galaxy| !is_covered(*galaxy)) {
@@ -479,6 +483,29 @@ impl Space {
         }
         self.draw_free(picture, camera, seconds, free);
         self.draw_week(picture, camera, seconds, week);
+    }
+
+    /// From the last sun of a cloud to the first one of the next: a smooth curve that leaves and comes the way the
+    /// clouds lie.
+    fn draw_way(&self, picture: &mut Picture, from: [i32; 2], to: [i32; 2], tone: Tone) {
+        let k = usize::from(self.upright);
+        let [from, to] = [from, to].map(|spot| spot.map(f64::from));
+        let (mut a, mut b) = (from, to);
+        (a[k], b[k]) = (mix(from[k], to[k], 0.5), mix(from[k], to[k], 0.5));
+        let steps = ((to[0] - from[0]).hypot(to[1] - from[1]) * 3.).min(3000.) as i32;
+        let (mut last, mut far) = (from, 0.);
+        for i in 1..=steps {
+            let part = f64::from(i) / f64::from(steps);
+            let rest = 1. - part;
+            let parts = [rest.powi(3), 3. * rest * rest * part, 3. * rest * part * part, part.powi(3)];
+            let spot =
+                [0, 1].map(|i| parts[0] * from[i] + parts[1] * a[i] + parts[2] * b[i] + parts[3] * to[i]);
+            far += (spot[0] - last[0]).hypot(spot[1] - last[1]);
+            last = spot;
+            if far % 6. < 3. {
+                picture.set(spot[0].round() as i32, spot[1].round() as i32, tone);
+            }
+        }
     }
 
     /// One orbit with one planet.

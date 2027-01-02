@@ -12,7 +12,7 @@ use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near};
-use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, amid, make_room, places};
+use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
@@ -514,23 +514,10 @@ impl Map {
                     keys.push((Item::Play, "", word!("key.play"), STAR));
                 }
             }
-            At::Cloud(cloud) => {
-                // A swipe leads there too, and the next planet may be there already.
-                let goes_on = self.is_there(cloud + 1);
-                let leads_on = goes_on && cloud_of(of(self.next)) > cloud;
-                let name = |cloud: usize| story::cloud(&clouds()[cloud]);
-                if cloud > 0 {
-                    keys.push((Item::Cloud(cloud - 1), "galaxies", name(cloud - 1), 0));
-                }
-                if leads_on {
-                    keys.push((Item::Cloud(cloud + 1), "", name(cloud + 1), STAR));
-                } else {
-                    if goes_on {
-                        keys.push((Item::Cloud(cloud + 1), "galaxies", name(cloud + 1), 1));
-                    }
-                    if self.gates[self.galaxy].is_none() {
-                        keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
-                    }
+            // One swipes from cloud to cloud: that has no key.
+            At::Cloud(_) => {
+                if self.gates[self.galaxy].is_none() {
+                    keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
                 }
             }
             At::Sun(_) => {
@@ -703,11 +690,6 @@ impl Map {
         let mut seats = seats(zones);
         let keys = self.keys();
         let word = |seat: usize| keys.iter().find(|key| key.3 == seat).map_or("", |key| key.2);
-        if matches!(self.at, At::Cloud(_)) && zones.upright {
-            let [left, right, star] = &mut seats;
-            let beside = [(&*left, word(0)), (&*right, word(1))];
-            amid(star, beside.into_iter().filter(|(_, word)| !word.is_empty()), zones.width);
-        }
         if self.at != At::Week {
             return seats;
         }
@@ -749,6 +731,9 @@ impl Map {
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
+            // The next one shows at the edge, the one before lies behind the keys.
+            Item::Cloud(cloud) if self.at == At::Cloud(cloud + 1) => seats(zones)[0],
+            Item::Cloud(cloud) => self.place(Item::Galaxy(clouds()[cloud].galaxies.start), zones),
             Item::Coins => corners(zones, self.coins)[0],
             Item::Pause => corners(zones, self.coins)[1],
             _ => {
@@ -857,6 +842,16 @@ impl Map {
             .chain(self.page().map(|_| Item::Thing))
             .chain([Item::Coins, Item::Pause])
             .collect()
+    }
+
+    /// The same for who listens, and the ways to other clouds: they have no key, one swipes.
+    fn spoken(&self) -> Vec<Item> {
+        let mut all = self.items();
+        if let At::Cloud(cloud) = self.at {
+            let beside = [cloud.checked_sub(1), Some(cloud + 1).filter(|next| self.is_there(*next))];
+            all.extend(beside.into_iter().flatten().map(Item::Cloud));
+        }
+        all
     }
 
     /// What a key does there: another planet or galaxy makes it another key.
@@ -1650,9 +1645,8 @@ impl Map {
                 () => key::State::Ready,
             };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
-            // Two beside the long name of a galaxy have two rows each.
-            let room = if matches!(self.at, At::Cloud(_)) && zones.upright { 0 } else { key::ALONE };
-            let key = key::Key { sign, word, room, form, state, touch, ms: now, ..Default::default() };
+            let key =
+                key::Key { sign, word, room: key::ALONE, form, state, touch, ms: now, ..Default::default() };
             let ms = self.flaps.ms(count - 1 - i, now);
             key.appear(picture, seats[seat], ms);
         }
@@ -1771,6 +1765,7 @@ impl Map {
                 words::commas(&[word!("said.coins", now = self.coins).as_str(), word!("key.store")])
             }
             Item::Pause => word!("said.pause").into(),
+            Item::Cloud(cloud) => story::cloud(&clouds()[cloud]).into(),
             _ => named(item).unwrap_or_default(),
         }
     }
@@ -1923,7 +1918,7 @@ impl Place for Map {
                     At::Cloud(_) if self.is_there(1) => self.pulls_to(&zones, aside.into()).map(Item::Cloud),
                     _ => Some(if up > 0. { Item::In } else { Item::Out }),
                 };
-                if let Some(item) = item.filter(|item| up + aside != 0. && self.items().contains(item)) {
+                if let Some(item) = item.filter(|item| up + aside != 0. && self.spoken().contains(item)) {
                     self.tap(item, &zones, shared);
                 }
             }
@@ -1998,7 +1993,7 @@ impl Place for Map {
         }
         let control =
             |item| Control { name: self.name(item), place: self.place(item, &zones), on: self.is_on(item) };
-        self.items().into_iter().map(control).collect()
+        self.spoken().into_iter().map(control).collect()
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
@@ -2006,7 +2001,7 @@ impl Place for Map {
             return crate::place::touch(self, shared, control);
         }
         // Not by its place: the planets go on.
-        let item = self.items().get(control).copied();
+        let item = self.spoken().get(control).copied();
         if let Some(item) = item.filter(|_| self.leaves.is_none()) {
             self.tap(item, &Zones::new(&shared.screen), shared);
         }
@@ -2353,9 +2348,13 @@ mod tests {
         assert!(map.flight.is_none());
     }
 
-    /// A finger on the middle of something.
+    /// A finger on the middle of something. To another cloud there is no key: who listens presses it by its name.
     fn tap(all: &mut (Map, Shared, Picture), item: Item) {
         let (map, shared, _) = all;
+        if matches!(item, Item::Cloud(_)) {
+            let control = map.spoken().into_iter().position(|one| one == item);
+            return map.press(shared, control.expect("there is a way"));
+        }
         let place = map.place(item, &Zones::new(&shared.screen));
         let (x, y) = Control { name: String::new(), place, on: true }.finger(&shared.screen);
         map.input(shared, Input::Press { id: 1, x, y });
@@ -2580,7 +2579,8 @@ mod tests {
             };
             let sees = |all: &(Map, Shared, Picture)| -> Vec<Item> {
                 let is_cloud = |item: &Item| matches!(item, Item::Cloud(_));
-                all.0.items().into_iter().filter(is_cloud).collect()
+                assert!(!all.0.items().iter().any(is_cloud), "a key");
+                all.0.spoken().into_iter().filter(is_cloud).collect()
             };
             let all = begin(won(5, None), PHONE, far);
             assert_eq!((all.0.at, sees(&all)), (At::Cloud(0), vec![]));
