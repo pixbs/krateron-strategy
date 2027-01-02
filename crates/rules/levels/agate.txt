@@ -66,7 +66,7 @@ hard par 14
 level 117
 after 116
 coins 1
-par 9
+par 8
 say start cage low
 say start cage worried
 say start ring calm
