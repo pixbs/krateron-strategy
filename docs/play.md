@@ -219,6 +219,16 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
+- **Colours**: the twelve sets that are no race's are for sale one by one, each once the solar system is won that shows it first. Those of a race come with its planet. The ground is chosen with the planet of a race, the colours apart, so they mix. Pairs that no level may have are refused here too: "Not on this ground".
+- **What can be earned and what it costs.** A planet gives 2 coins with its hard win, a few give 3. All of them buy about two thirds of everything, and a test counts that from the map: `the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them`.
+
+| Solar systems | Coins | Put up for sale | Cost |
+|---|---|---|---|
+| Tuff to Granite, 21 planets | 46 | units 6, buildings 10 and planet 4 of five races | 100 |
+| Jet, Slate, Mica, Pyrite, Pumice, Onyx | 2 or more a planet | deep blue, ash, ink, violet, rust, brass: 12 each | 72 |
+| Salt, Chalk, Opal, Jasper, Gneiss, Quartz | 2 or more a planet | copper, rose, bone and mint: 18 each | 72 |
+| Marble, Clay, Agate, Coral, Garnet, Krateron | 2 or more a planet | ember and dark red: 24 each | 48 |
+
 - The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.
 

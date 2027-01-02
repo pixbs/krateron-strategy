@@ -594,6 +594,26 @@ key.store: Крамниця
 store.units: Загони
 store.buildings: Будівлі
 store.planet: Планета
+store.colours: Кольори
+colours.ice: Лід
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Пісок
+colours.moor: Болото
+colours.deep: Сапфір
+colours.ash: Попіл
+colours.ink: Чорнило
+colours.violet: Фіалка
+colours.rust: Іржа
+colours.brass: Латунь
+colours.copper: Мідь
+colours.rose: Троянда
+colours.bone: Кістка
+colours.mint: М’ята
+colours.ember: Жарина
+colours.garnet: Гранатовий
+store.unfit: Не для цієї поверхні
 store.buy: Купити
 store.use: Вибрати
 store.in-use: Вибрано
