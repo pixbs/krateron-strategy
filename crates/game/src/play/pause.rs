@@ -46,7 +46,7 @@ enum Item {
 
 impl Item {
     /// As they stand and as Tab goes through them, the star last.
-    const ALL: [Item; 10] = [
+    const ALL: [Item; 11] = [
         Item::Achievements,
         Item::Leaderboards,
         Item::Settings,
