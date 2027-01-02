@@ -244,6 +244,9 @@ guarded.tower: Ada menara di sebelahnya.
 guarded.high-tower: Ada menara tinggi di sebelahnya.
 guarded.needs: Butuh unit pangkat {rank}.
 guarded.never: Tak ada yang bisa masuk selama ia punya energi.
+fog.name: Kabut
+fog.text: Kamu belum pernah ke sini. Unit tak bisa masuk selama ada kabut.
+fog.before: Ini yang terakhir kamu lihat. Unit tak bisa masuk sebelum kamu lihat lagi.
 guarded.nobody: Tutup
 missed.name: Bukan di situ
 missed.text: Tak ada yang dibeli.
@@ -273,6 +276,7 @@ stuck.open: Tarik mundur satu unit, lalu permainan berlanjut.
 rival.lost-base: {side} kehilangan markas
 rival.lost-base-text ore=0: Mereka mendirikan yang baru.
 rival.lost-base-text: Bagus: sebagian bijihnya jadi milikmu. Mereka mendirikan yang baru.
+rival.lost-base-fog: Kalau ada yang baru, letaknya di dalam kabut.
 rival.cut: {side} terbelah
 rival.cut-energy: Mereka dapat tambahan 1 bijih. Bagus kalau unit mereka kelaparan di sana.
 rival.cut-ore: Buruk bagimu: markas barunya memberi mereka tambahan 1 bijih.

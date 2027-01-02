@@ -248,6 +248,9 @@ guarded.tower: Daneben steht ein Turm.
 guarded.high-tower: Daneben steht ein Hochturm.
 guarded.needs: Hier brauchst du einen Rang {rank}.
 guarded.never: Solange er Energie hat, kommt niemand hinein.
+fog.name: Nebel
+fog.text: Hier war noch niemand. Erst ohne Nebel kann eine Einheit hin.
+fog.before: So sah es zuletzt aus. Keine Einheit geht hin, bevor du es wieder siehst.
 guarded.nobody: Niemand
 missed.name: Daneben
 missed.text: Es wurde nichts gekauft.
@@ -281,6 +284,7 @@ stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
 rival.lost-base-text ore=0: Sie gründen eine neue.
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
+rival.lost-base-fog: Falls sie eine neue haben, dann im Nebel.
 rival.cut: {side} ist geteilt
 rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.
 rival.cut-ore: Schlecht für dich: Die neue Basis gibt ihnen 1 Erz mehr.

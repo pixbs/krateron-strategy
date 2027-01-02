@@ -1,5 +1,6 @@
 //! One match: whose turn, undo, rivals, what the screen asks at every moment. Draws nothing.
 
+use std::borrow::Cow;
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
@@ -7,14 +8,15 @@ use planet::build::world::{Dress, Look, Looks, Race};
 use planet::{Colours, Home};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, learnable, living, needs, planets,
-    price, range, reach, realms, useful,
+    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Seen, Side, Skill,
+    State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, learnable, living, needs,
+    planets, price, range, reach, realms, seen, useful,
 };
 
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::place::Shared;
+use crate::play::fog;
 use crate::week;
 
 /// Who holds the device. Where several people play that is another side each turn, and the match is seen with red in its
@@ -97,15 +99,35 @@ pub struct Match {
     pub(crate) feats: Feats,
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
+    /// What the player knows of a planet in fog.
+    known: OnceCell<Option<State>>,
     answers: OnceCell<Answers>,
 }
 
 /// What a rival has chosen but not done yet.
 pub struct Ahead {
     pub command: Command,
+    /// What the player sees of it.
     pub events: Vec<Event>,
-    /// The state after it.
+    /// The state after it, as far as the player knows it.
     pub next: State,
+    /// In fog: all of it.
+    truth: Option<State>,
+}
+
+impl Ahead {
+    fn new(before: &State, command: Command) -> Self {
+        let (next, events) = apply(before, command).expect("a rival gives legal commands");
+        let events = fog::shown(before, events);
+        match fog::known(&next) {
+            Cow::Borrowed(_) => Self { command, events, next, truth: None },
+            Cow::Owned(known) => Self { command, events, next: known, truth: Some(next) },
+        }
+    }
+
+    fn truth(&self) -> &State {
+        self.truth.as_ref().unwrap_or(&self.next)
+    }
 }
 
 /// What the end tells of a match, besides the units taken and lost that `State` counts.
@@ -317,6 +339,7 @@ impl Match {
             late: false,
             feats: Feats::default(),
             before: None,
+            known: OnceCell::new(),
             answers: OnceCell::new(),
         };
         new.begin();
@@ -353,8 +376,20 @@ impl Match {
         &self.terms
     }
 
+    /// As far as the player knows it. When the match is over all is known.
     pub fn state(&self) -> &State {
-        &self.state
+        let known = || match (&self.state.fog, self.winner()) {
+            (None, _) => None,
+            (_, Some(_)) => Some(State { fog: None, ..self.state.clone() }),
+            _ => Some(fog::known(&self.state).into_owned()),
+        };
+        self.known.get_or_init(known).as_ref().unwrap_or(&self.state)
+    }
+
+    /// The state is another one.
+    fn changed(&mut self) {
+        self.known.take();
+        self.answers.take();
     }
 
     /// How it looks now, by the names of the sides, whoever holds the device.
@@ -391,7 +426,7 @@ impl Match {
             unit.side = unit.side.swapped(PLAYER, side);
         }
         self.tally.bought.swap(PLAYER as usize, side as usize);
-        self.answers.take();
+        self.changed();
     }
 
     /// Who has won. Where no person has a base none of them gets a turn any more or ever comes back: that is a loss, and
@@ -421,7 +456,7 @@ impl Match {
     /// For the test menu: changes the state by hand. Nothing leads back before it, and the text of the save does not know.
     pub(crate) fn force(&mut self, change: impl FnOnce(&mut State)) {
         change(&mut self.state);
-        self.answers.take();
+        self.changed();
         self.undo.clear();
         self.before = None;
         if self.mind.is_none() || self.state.winner.is_some() {
@@ -437,7 +472,7 @@ impl Match {
 
     /// Computed at the first question about a state, then kept until it changes.
     pub fn answers(&self) -> &Answers {
-        self.answers.get_or_init(|| Answers::new(&self.state))
+        self.answers.get_or_init(|| Answers::new(self.state(), &self.state))
     }
 
     /// A command of the side whose turn it is. The end of the turn goes on where the player has met the goal.
@@ -454,6 +489,7 @@ impl Match {
             next.winner = Some(PLAYER);
             events.push(Event::Won { side: PLAYER });
         }
+        let shown = fog::shown(&self.state, events.clone());
         self.take(command, next, &events);
         // The turn of the last tile counts too, though nobody ends it.
         if whole && command != Command::End {
@@ -463,7 +499,7 @@ impl Match {
         if met {
             self.tally.met.get_or_insert(self.tally.turns);
         }
-        Ok(events)
+        Ok(shown)
     }
 
     /// Ends the turn and the match, if the goal is met. None: it is not.
@@ -482,7 +518,7 @@ impl Match {
         let before = std::mem::replace(&mut self.state, next);
         let tally = self.tally;
         self.tally.add(command, events, &before);
-        self.answers.take();
+        self.changed();
         self.commands.push(command);
         if command == Command::End {
             self.lost[side as usize] = Lost::default();
@@ -524,10 +560,9 @@ impl Match {
         if last.is_some_and(|last| last.command == Command::End || last.next.winner.is_some()) {
             return false;
         }
-        let state = last.map_or(&self.state, |last| &last.next);
-        let command = mind.choose(state);
-        let (next, events) = apply(state, command).expect("a rival gives legal commands");
-        self.ahead.push_back(Ahead { command, events, next });
+        let state = last.map_or(&self.state, Ahead::truth);
+        let ahead = Ahead::new(state, mind.choose(state));
+        self.ahead.push_back(ahead);
         true
     }
 
@@ -557,7 +592,7 @@ impl Match {
             return left.map(|left| *self = *left).is_some();
         };
         (self.state, self.tally) = (state, tally);
-        self.answers.take();
+        self.changed();
         self.commands.pop();
         true
     }
@@ -641,7 +676,9 @@ impl Lost {
                 }
                 Event::BaseMoved { from, to, side } if side == own => self.bases.push((from, to)),
                 Event::BaseFounded { at, side } if side == own => self.cut = Some(at),
-                Event::BaseFounded { at, .. } => self.founded = Some(at),
+                Event::BaseFounded { at, .. } if seen(before, own)[at] == Seen::Now => {
+                    self.founded = Some(at)
+                }
                 Event::Spread { to, .. } if before.tiles[to].side == Some(own) => self.grown.push(to),
                 _ => {}
             }
@@ -650,8 +687,9 @@ impl Lost {
 }
 
 impl Answers {
-    fn new(state: &State) -> Answers {
-        let forecast = forecast(state);
+    /// `state`: what the side knows. `truth`: who wins is found with all land, R-FOG-06.
+    fn new(state: &State, truth: &State) -> Answers {
+        let forecast = forecast(truth);
         let dark = |event: &Event| if let Event::Dark { at, .. } = event { Some(*at) } else { None };
         let idle = |event: &Event| if let Event::Idle { at, .. } = event { Some(*at) } else { None };
         let things = things(state);
