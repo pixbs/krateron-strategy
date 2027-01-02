@@ -618,4 +618,23 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 - Limits not held: Tuff needs up to 54 taps, not 40. The three did not see how one loses before it happened to them.
 - By hand, on the same rules: The field won in turn 8, The garden in turn 12.
 
+2027-01-02, three more, before the second galaxy was finished. Two began with First steps, on a phone and at 585 × 745, one in the middle of the game with seven planets won and 14 coins.
+
+| | From zero | In the middle |
+|---|---|---|
+| Won | 5 of 6, the sixth was open and ahead. 33 to 53 taps a planet, 4 or 5 turns | The field and The workshop, 5 turns each |
+| Lost | no match, no base | no match, no base, no unit |
+| Would play on | yes, "if the next group is as easy, I stop" | yes, "not for long if the rush at the base always wins" |
+
+What two of them met was mended at once: the plate over the own land (#1054), zeros on the receipt and closed colours in the store (#1055), nine lines and a word for land that joins (#1056).
+
+**What holds for every planet**
+
+- **A rival has to be able to hurt.** His base is not left alone: a unit of rank 2 beside it, or a second base far away. Else the quickest way is always to run at it with Rank 2, and nothing else on the planet is met.
+- **The goal of a planet is its quickest way to win.** At The workshop one made 3 ore of the 12 and took all bases.
+- **A name is said where the thing is first seen**, in what it looks like there: spires are dark rock on ice and trees on moss.
+- **What is said names what to do and what comes of it.** "Raise both, and one goes dark": nobody knew that it is gone then.
+- **What changes by itself gets a word**: ore, energy, a base that comes back.
+- **Why one is there** can be told back after the planet, or the card and the first talk are not clear yet.
+
 A runs in `ci`. B and C run once at the end of a milestone, never on a pull request.
