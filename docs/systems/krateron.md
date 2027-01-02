@@ -37,7 +37,7 @@ The bots have measured them: `cargo x play krateron`. 46 was built before, and i
 | 130 | He found another book | The fog stays to the end, and both rivals start with more |
 | 131 | The keys were mixed up once more | When round 8 begins all houses go back again. Red has 12 ore |
 | 132 | The presents were too small | Two units of rank 3, more spires, and the far home comes without a unit. Red has only the tiles around its base, the camps have 10 ore |
-| 46 | A form has turned up: the planet goes to who holds it for five turns | 60 % for 5 turns, Blue starts with 42 ore, Yellow and Green with 1, and all three think |
+| 46 | A form has turned up: the planet goes to who holds it for five turns | 60 % for 5 turns, Blue starts with 26 ore, Yellow and Green with 1 |
 
 ## The words
 

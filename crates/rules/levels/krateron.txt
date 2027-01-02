@@ -317,10 +317,10 @@ drill 122
 hard goal land 60 turns 5
 hard stock yellow 1 8
 hard stock green 1 8
-hard stock blue 42 20
-hard rival yellow short hostility 20
-hard rival green short hostility 20
-hard stock red 12 8
+hard stock blue 26 20
+hard rival yellow random hostility 20
+hard rival green random hostility 20
+hard stock red 13 8
 race yellow shell
 race green saucer
 race blue tether

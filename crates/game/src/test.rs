@@ -32,6 +32,8 @@ const ROW: i32 = 34;
 const HEAD: i32 = 34;
 /// More rows than this stand in two columns.
 const COLUMN: usize = 7;
+/// Where a row would be lower than this there are three.
+const LEAST: i32 = 20;
 /// Pictures a second of the star and the night.
 const BEAT: f64 = 12.;
 
@@ -285,7 +287,10 @@ impl Plan {
             (star[0], zones.height - zones.bottom.max(EDGE))
         };
         let top = if zones.upright { zones.top + 9 } else { EDGE } + HEAD;
-        let columns = if count > COLUMN || page == Page::Menu { 2 } else { 1 };
+        let columns = match if count > COLUMN || page == Page::Menu { 2 } else { 1 } {
+            2 if (low - top) / (count.div_ceil(2) as i32) < LEAST => 3,
+            columns => columns,
+        };
         let rows = count.div_ceil(columns) as i32;
         let high = ((low - top) / rows.max(1)).min(ROW.max((44. / zones.points).ceil() as i32));
         let wide = ((width - 2 * EDGE) / columns as i32).min(if columns == 1 { 200 } else { 150 });
