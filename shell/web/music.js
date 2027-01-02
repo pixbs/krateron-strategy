@@ -1,58 +1,84 @@
-// The one song that the game names, in a loop. `song.js` makes it, with a second more at both ends.
+// The one song that the game names, in a loop. `song.js` makes it part by part, and it sounds from the first one on.
 
 // How loud, how much of that is left while a win or a loss sounds, and in seconds how long one song goes over into
 // another, how fast it is silent, and how fast it steps back and comes again.
 const LOUD = 0.6, LOW = 1 / 7, FADE = 1.5, OFF = 0.05, BACK = 0.1, AGAIN = 0.8
+// Samples a second. In seconds how soon a part can sound, and how far ahead of what is heard parts are laid.
+const RATE = 32000, SOON = 0.05, AHEAD = 4
 let asked = '', playing, all, maker
 
-/** Never comes back if another song is asked for meanwhile. */
-async function make(context, name) {
-  const worker = maker = new Worker('song.js', { name })
-  const file = await new Promise((done, failed) => { worker.onmessage = ({ data }) => done(data); worker.onerror = failed })
-  worker.terminate()
-  return context.decodeAudioData(file)
-}
-
-function start(context, text, buffer, seconds) {
+function begin(context, text, seconds) {
   if (!all) {
     all = new GainNode(context, { gain: LOUD })
     all.connect(context.destination)
   }
-  const source = new AudioBufferSourceNode(context, { buffer, loop: true, loopStart: 1, loopEnd: 1 + seconds })
-  const gain = new GainNode(context, { gain: 0 })
-  source.connect(gain).connect(all)
-  // A song takes 37 MB: nothing holds it once it is over.
-  source.onended = () => gain.disconnect()
-  gain.gain.setValueAtTime(0, context.currentTime)
-  gain.gain.linearRampToValueAtTime(1, context.currentTime + FADE)
-  source.start(0, 1)
-  return { text, source, gain }
+  const gain = new GainNode(context, { gain: 0 }), start = context.currentTime + SOON
+  gain.connect(all)
+  gain.gain.setValueAtTime(0, start)
+  gain.gain.linearRampToValueAtTime(1, start + FADE)
+  // `start` is when its first sample sounds. So many samples are made, so many are laid to be heard.
+  return { text, gain, start, buffer: room(seconds * RATE), made: 0, laid: 0, sources: new Set() }
+}
+
+const room = (length) => new AudioBuffer({ numberOfChannels: 2, length, sampleRate: RATE })
+
+/** Lays what is made behind what sounds already. Once all of it is made, the whole song goes on from there in a loop. */
+function lay(context, song) {
+  const { buffer, made, laid, gain, sources } = song, whole = made === buffer.length
+  let due = song.start + laid / RATE
+  if (!whole && due - context.currentTime > AHEAD) return
+  // The next part was not there in time: what follows comes later.
+  const late = context.currentTime + SOON - due
+  if (laid && late > SOON) { song.start += late; due += late }
+  let part = buffer
+  if (!whole) {
+    part = room(made - laid)
+    for (const side of [0, 1]) part.copyToChannel(buffer.getChannelData(side).subarray(laid, made), side)
+  }
+  const source = new AudioBufferSourceNode(context, { buffer: part, loop: whole })
+  source.connect(gain)
+  sources.add(source)
+  // A song takes 32 MB: nothing holds it once it is over.
+  source.onended = () => { if (sources.delete(source) && !sources.size && song !== playing) gain.disconnect() }
+  source.start(due, whole ? laid / RATE : 0)
+  song.laid = made
 }
 
 function stop(context, seconds) {
   if (!playing) return
-  const { source, gain } = playing, end = context.currentTime + seconds
+  const { sources, gain } = playing, end = context.currentTime + seconds
   gain.gain.cancelScheduledValues(context.currentTime)
   gain.gain.setValueAtTime(gain.gain.value, context.currentTime)
   gain.gain.linearRampToValueAtTime(0, end)
-  source.stop(end)
+  for (const source of sources) source.stop(end)
   playing = undefined
 }
 
 /** Plays the song of this text, `thaw 144`: its name and its length in seconds. Without a text it is silent.
  *  Called with every frame. There is no `context` before the first touch. */
-export async function sing(text, context) {
+export function sing(text, context) {
   if (!context || text === asked) return
   asked = text
   maker?.terminate()
   if (!text) return stop(context, OFF)
-  const [name, seconds] = text.split(' ')
-  // Without a song the game is silent, not broken.
-  const buffer = playing?.text !== text && await make(context, name).catch(() => {})
-  // Meanwhile another one may be asked for, or this one plays already.
-  if (text !== asked || playing?.text === text) return
-  stop(context, FADE)
-  if (buffer) playing = start(context, text, buffer, Number(seconds))
+  // It plays still: another one was asked for meanwhile and did not come.
+  if (playing?.text === text && playing.made === playing.buffer.length) return
+  const [name, seconds] = text.split(' '), worker = maker = new Worker('song.js', { name })
+  let song
+  worker.onmessage = ({ data: sides }) => {
+    if (worker !== maker) return
+    if (!song) {
+      stop(context, FADE)
+      // Without a song the game is silent, not broken.
+      if (!sides) return
+      song = playing = begin(context, text, Number(seconds))
+    }
+    if (!sides) return
+    sides.forEach((side, at) => song.buffer.copyToChannel(side, at, song.made))
+    song.made += sides[0].length
+    lay(context, song)
+    if (song.made === song.buffer.length) worker.terminate()
+  }
 }
 
 /** Something more important sounds for so many seconds. */

@@ -1,20 +1,16 @@
-// Makes one song with a game of its own, beside the page, so that no picture waits for it. The song has the name of the
-// worker. What a program once took it never gives back, so `music.js` ends this one after its song.
-const RATE = 32000
-
+// Makes one song with a game of its own, beside the page, so that no picture waits for it, and hands over each part as
+// soon as it is made. The song has the name of the worker. What a program once took it never gives back, so `music.js`
+// ends this one after its song.
 WebAssembly.instantiateStreaming(fetch('krateron.wasm')).then(({ instance: { exports: game } }) => {
   // Each call can move the memory, so the place comes first.
   const name = new TextEncoder().encode(self.name), room = game.text(name.length)
   new Uint8Array(game.memory.buffer, room, name.length).set(name)
-  const at = game.song(), song = new Int16Array(game.memory.buffer, at, game.song_length())
-  // A song is a ring. With a second more at both ends the browser can bring it to its own rate, and the loop has no seam.
-  const second = RATE * 2, bytes = (song.length + 2 * second) * 2, file = new ArrayBuffer(44 + bytes)
-  const words = ['RIFF', 36 + bytes, 'WAVE', 'fmt ', 16, 1 | 2 << 16, RATE, RATE * 4, 4 | 16 << 16, 'data', bytes]
-  const number = (word) => word.charCodeAt ? [...word].reduceRight((sum, letter) => sum << 8 | letter.charCodeAt(), 0) : word
-  new Uint32Array(file, 0, 11).set(words.map(number))
-  const samples = new Int16Array(file, 44)
-  samples.set(song.subarray(-second))
-  samples.set(song, second)
-  samples.set(song.subarray(0, second), second + song.length)
-  postMessage(file, [file])
+  game.song()
+  for (;;) {
+    const at = game.song_part(), part = new Int16Array(game.memory.buffer, at, game.song_length()), length = part.length / 2
+    if (!length) return
+    const sides = [new Float32Array(length), new Float32Array(length)]
+    for (let k = 0; k < length; k++) for (let side = 0; side < 2; side++) sides[side][k] = part[2 * k + side] / 32768
+    postMessage(sides, sides.map((side) => side.buffer))
+  }
 }).catch(() => postMessage(null))

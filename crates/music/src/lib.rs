@@ -8,6 +8,7 @@ mod mix;
 mod room;
 mod sound;
 
+pub use mix::Parts;
 pub use sound::RATE;
 
 /// The songs by name.
@@ -24,12 +25,24 @@ pub const SONGS: [(&str, &[u8]); 7] = [
 /// A song: left and right in turn, exactly one round long, so that its last sample leads into its first.
 /// None if the list is none.
 pub fn song(list: &[u8]) -> Option<Vec<i16>> {
-    list::List::read(list).map(|list| mix::play(&list))
+    let parts = Parts::new(list::List::read(list)?);
+    let mut song = Vec::with_capacity(parts.count());
+    parts.for_each(|part| song.extend(part));
+    Some(song)
 }
 
 /// The song of this name. None if there is no such song.
 pub fn named(name: &str) -> Option<Vec<i16>> {
-    SONGS.iter().find(|(song, _)| *song == name).and_then(|(_, list)| song(list))
+    find(name).and_then(song)
+}
+
+/// The same in parts, each made when it is asked for.
+pub fn parts(name: &str) -> Option<Parts> {
+    find(name).and_then(list::List::read).map(Parts::new)
+}
+
+fn find(name: &str) -> Option<&'static [u8]> {
+    SONGS.iter().find(|(song, _)| *song == name).map(|(_, list)| *list)
 }
 
 /// Each different note of a list alone, for `compare.py`. A sound has one side or two.
