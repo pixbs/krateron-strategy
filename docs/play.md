@@ -227,7 +227,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 | Land | on First steps | a tile was taken | page Land |
 | Unit | a base can buy one | one was bought | a base sells a unit |
 | Energy | a unit goes dark at the end of this turn, or of the next one if no land is taken: `hungry` in `lesson.rs` | at once when that is no longer so, and it is back with an undo. For good after a turn that ended so | page Energy |
-| Skills | there is ore for the first one | one was learnt | page Skills |
+| Skills | there is ore for the first one | at once when the ore is gone, and it is back when there is enough again. For good when one was learnt | page Skills |
 | Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
 | Bases | rank 2 reaches a rival's base | one was taken | page Bases |
 | Panels, Drill, Tower, High tower | learnt, there is ore, and a tile without a unit | one was built | its skill |
