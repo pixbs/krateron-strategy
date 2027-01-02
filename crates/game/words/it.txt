@@ -91,6 +91,7 @@ key.small: Piccolo
 key.middle: Medio
 key.large: Grande
 key.land: Terra {percent}%
+key.hold-out: Resistere
 key.ground: Suolo
 key.colours: Colori
 seat.sharp: Astuzia {sharp}
@@ -284,31 +285,35 @@ climbs.name: I prezzi salgono
 climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
 climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.
 starves.name: Poca energia
-starves.text units=one: {units} unità si spegne alla fine di questo turno.
-starves.text: {units} unità si spengono alla fine di questo turno.
+starves.text units=one: {units} unità si spegne alla fine di questo turno, e la perdi.
+starves.text: {units} unità si spengono alla fine di questo turno, e le perdi.
 wins.name: I {side} vincono tra {turns} turni
 wins.name turns=1: I {side} vincono al prossimo turno
 wins.text: Prendi più terra di quella che possono riprendersi.
 can-win.name: Puoi vincere
-can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo.
+can-win.text: Vinci ora, o gioca finché tutto il pianeta è tuo. Più turni non costano punti.
 hold.name: La terra basta
 hold.text turns=one: Tienila ancora per {turns} turno e vinci.
 hold.text: Tienila ancora per {turns} turni e vinci.
 cut.name: Terra divisa
 cut.text: Ogni parte ha base e scorte sue. Riuniscile.
+joins.name: Terra riunita
+joins.text: Una base basta: l'altra non c'è più. Anche le scorte sono riunite.
+wakes.name: La tua trivella riparte
+wakes.text: Trasforma {energy} di energia in {ore} di minerale a turno.
 stuck.name: Nessuno avanza più
 stuck.text: Dopo questo turno avrai perso.
 stuck.open: Ritira un'unità e si continua.
 rival.lost-base: I {side} hanno perso una base
-rival.lost-base-text ore=0: Ne fondano un'altra.
-rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
+rival.lost-base-text ore=0: Costruiscono un'altra base finché hanno una casella libera.
+rival.lost-base-text: Parte del minerale è tua. Costruiscono un'altra base finché hanno una casella libera.
 rival.lost-base-fog: Se ne hanno una nuova, è nella nebbia.
 rival.cut: I {side} sono divisi in due
-rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
+rival.cut-energy: Ora ogni parte ha la sua base. Dove manca energia, perderanno unità.
 rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
 rival.lost-units units=one: I {side} hanno perso {units} unità
 rival.lost-units: I {side} hanno perso {units} unità
-rival.lost-units-text: Tagliate fuori, senza posto per una base.
+rival.lost-units-text: Terra tagliata fuori, senza caselle libere per una base.
 
 goal.name: Obiettivo
 goal.hold: Tieni {wanted} caselle su {land} per {turns} turni.
@@ -340,11 +345,11 @@ lost.took: Le ha prese un grado {rank} dei {side}.
 lost.took count=1: L'ha presa un grado {rank} dei {side}.
 lost.took-two: Le hanno prese un grado {rank} dei {side} e un grado {other_rank} dei {other}.
 lost.took-many: Le hanno prese {units} unità.
-lost.cut: Un grado {rank} dei {side} le ha tagliate fuori. Non c'era posto per una base.
-lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} le hanno tagliate fuori. Non c'era posto per una base.
-lost.cut-many: {units} unità le hanno tagliate fuori. Non c'era posto per una base.
-lost.cut-some units=one: {units} unità era tagliata fuori, senza posto per una base.
-lost.cut-some: {units} unità erano tagliate fuori, senza posto per una base.
+lost.cut: Un grado {rank} dei {side} le ha tagliate fuori, senza caselle libere per una base.
+lost.cut-two: Un grado {rank} dei {side} e un grado {other_rank} dei {other} le hanno tagliate fuori, senza caselle libere per una base.
+lost.cut-many: {units} unità le hanno tagliate fuori, senza caselle libere per una base.
+lost.cut-some units=one: {units} unità era tagliata fuori, senza caselle libere per una base.
+lost.cut-some: {units} unità erano tagliate fuori, senza caselle libere per una base.
 lost.dark: Non avevano più energia.
 lost.dark count=1: Non aveva più energia.
 lost.dark-some: {units} non avevano energia.
@@ -366,7 +371,7 @@ since.it-took-both thing=high-tower: Ha preso il tuo grado {lost} e il tuo {thin
 since.it-took-both: Ha preso il tuo grado {lost} e la tua {thing}.
 since.base: La tua base è caduta. Qui ce n'è una nuova.
 since.dark: La tua unità non aveva energia.
-since.cut-off: La tua unità era tagliata fuori, senza posto per una base.
+since.cut-off: La tua unità era tagliata fuori, senza caselle libere per una base.
 since.land: Un turno fa era tua.
 
 lesson-name.land: Terra
@@ -376,7 +381,7 @@ lesson-name.skills: Abilità
 lesson-name.bases: Basi
 lesson.land: Un'unità prende una casella a turno. Toccala, poi tocca una casella accesa.
 lesson.unit: La base vende unità in cambio di minerale. Ognuna prende una casella a turno.
-lesson.energy: Le unità la mangiano, la terra la dà. Prendi terra, o un'unità si spegne.
+lesson.energy: Le unità la mangiano, la terra la dà. Prendi terra, o un'unità si spegne e la perdi.
 lesson.skills: Paga minerale per impararne una. Vale su questo pianeta.
 lesson.bases: Il grado 2 entra nelle basi. Un quarto del minerale è tuo.
 lesson.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
@@ -557,6 +562,7 @@ store.unfit: Non si abbina a questo suolo
 store.buy: Compra
 store.use: Usa
 store.in-use: In uso
+store.free: Per il gioco libero
 store.yours: Ce l'hai già
 store.short coins=one: Manca {coins} moneta
 store.short: Mancano {coins} monete
@@ -588,6 +594,75 @@ guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagli
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
 guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, perdi.
 guide.hold-out: A volte basta tenere in piedi una base fino all'ultimo turno. La barra attorno al pianeta conta i turni. Se una casella segnata è vuota, al prossimo turno arriva un'unità rivale.
+
+# FAVOURS. Who is formal says "voi" here too, as the Comandante does to the player alone.
+key.favours: Favori
+key.other-favour: Un altro
+said.favour-done: uno è fatto
+end.favour: Favore fatto: {who}
+end.favours favours=one: {favours} favore fatto
+end.favours: {favours} favori fatti
+
+favour.cut-off: Prendi una casella che tagli fuori due unità rivali. Ti risparmi due scontri.
+favour.cut-off.thanks: È bastata una casella. Nessuno ha dovuto combattere.
+favour.base-first: Prendi una base prima di prendere un'unità. Nessuno deve accorgersene.
+favour.base-first.thanks: Dentro e fuori. Quasi non me ne accorgevo neanch'io.
+favour.six-drills: Ordine: costruire trivella. Ripetere fino ad avere sei trivelle.
+favour.six-drills.thanks: Sei trivelle trovate. Scorte piene. Buttare.
+favour.lose-base: Perdi una base e vinci lo stesso. Una base rubata, la gente va a trovarla.
+favour.lose-base.thanks: Rubata è una parola grossa. Di' che guardavi da un'altra parte.
+favour.build-nothing: Domanda 12. Potete vincere senza costruire nemmeno un edificio? L'ho sempre sognato.
+favour.build-nothing.thanks: Nemmeno un edificio. E noi costruiamo da cent'anni.
+favour.three-bases: Si prega di prendere tre basi in una sola partita. Ci servono tre timbri.
+favour.three-bases.thanks: Tre timbri, molto bene. Leggeremo il modulo tra quarant'anni.
+favour.one-hunter: Compito per una sola unità: prendere tre unità. Motivo: erbacce.
+favour.one-hunter.thanks: Erbacce tolte: tre. Giardinieri: uno. Bene.
+favour.sweep-land: Vincete senza una sola guglia sulla vostra terra. Si gradisce una vista libera.
+favour.sweep-land.thanks: Nemmeno una guglia. Si potrebbe quasi guardare.
+favour.two-units: Vinci senza avere mai più di due unità. Ognuna mangia.
+favour.two-units.thanks: Due sono bastate. Non dirlo alle altre.
+favour.three-taken: Domanda 30. Potete prendere tre unità o edifici in un solo turno?
+favour.three-taken.thanks: Tre in un solo turno. Il taccuino è quasi pieno.
+favour.play-on: Obiettivo raggiunto. Non vincere subito. Continuare due turni. Motivo: nessuna risposta.
+favour.play-on.thanks: Risposta trovata. Bastava già due turni fa. Bene.
+favour.no-tower: Vinci senza nemmeno una torre. Voglio vedere se si può.
+favour.no-tower.thanks: Si può. L'ho sempre detto. Non chiedere in giro.
+favour.rank-three: Promuovete un'unità al grado 3. Il libro dice che sono molto grandi.
+favour.rank-three.thanks: È già passata? Ho alzato lo sguardo tardi. Pazienza.
+favour.spare-one: Due rivali: vincete senza mai entrare nella terra di uno dei due. Gli ho giurato pace.
+favour.spare-one.thanks: La pace è salva. Con quale dei due, ne sono quasi certo.
+favour.ten-fed: Sfama dieci unità insieme, e che nessuna si spenga. Qui nessuno va via a pancia vuota.
+favour.ten-fed.thanks: Dieci, e tutte sazie. Ancora magre, però. Siediti.
+favour.stay-put: Attenzione. Vincete, e lasciate un'unità sulla sua casella dall'inizio alla fine.
+favour.stay-put.thanks: Le ho detto due volte di andarsene. È rimasta. Molto bene.
+favour.second-base: Vi parla il vostro pilota. Prossima fermata: la vostra seconda base, oltre l'acqua.
+favour.second-base.thanks: Una seconda base. Ora sono in rotta per tutte e due.
+favour.equal-build: Vincete con tanti pannelli quante trivelle, almeno due per tipo. Così è in bolla.
+favour.equal-build.thanks: Tanti pannelli quante trivelle. Finalmente è in bolla.
+favour.take-none: Vinci senza prendere nessuna unità rivale. Non gli deve succedere niente.
+favour.take-none.thanks: Neanche un graffio. Questo è un lavoro sicuro.
+favour.again-twice: Usate «Muovi ancora» due volte in un turno. Un bel passaggio merita il bis.
+favour.again-twice.thanks: Due volte in un turno. Delizioso. Ho tenuto la seconda registrazione.
+favour.late-attack: Psst. Vincete, ma non entrate in terra rivale prima del turno 8. L'uccellino dorme.
+favour.late-attack.thanks: Non si è svegliato nessuno. Nessuno ha chiesto niente. Grazie. Sottovoce.
+favour.two-lines: Prendete unità a due rivali diversi nello stesso turno. Vi metto in linea con tutti e due.
+favour.two-lines.thanks: Siete in linea con tutti e due insieme. Dicono: avete sbagliato numero.
+favour.high-tower: Costruite un torrione. Il mio libro lo chiama faro.
+favour.high-tower.thanks: È questo, dunque. Nel libro è più grande.
+favour.spare-spires: Attenzione. Vincete senza abbattere guglie. Sono molto coraggiose.
+favour.spare-spires.thanks: Attenzione, guglie. Siete tutte in salvo. Ho contato. Due volte.
+favour.three-quarters: Vincete con tre quarti della terra. Mi piacciono le piste lunghe.
+favour.three-quarters.thanks: Tanto spazio. L'ho usato tutto. Era previsto.
+favour.spare-buildings: Vincete senza prendere pannelli o trivelle ai rivali. Un cavaliere risparmia le cucine.
+favour.spare-buildings.thanks: La loro cena è rimasta calda. Così si vince. Credo.
+favour.three-rivals: Vinci contro tre rivali. La tavola è apparecchiata per quattro.
+favour.three-rivals.thanks: Quattro a tavola. Tre sono andati via presto. Ce n'è di più per te.
+favour.exact-tiles: Vincete con il numero esatto di caselle che chiede l'obiettivo. Non una di più.
+favour.exact-tiles.thanks: Un momento. Riconto. Nemmeno una di troppo. Grazie.
+favour.idle-turn: Vincete, e per un turno intero non fate niente. Sto registrando il silenzio.
+favour.idle-turn.thanks: Delizioso. Un turno intero di niente. La mia registrazione migliore.
+favour.all-raised: Vinci con almeno due unità, nessuna di grado 1. Il grado 1 è troppo leggero.
+favour.all-raised.thanks: Tutte belle pesanti. Le ho pesate una per una. Sicure.
 
 logbook.title: Diario
 logbook.nobody: Non vi conoscete ancora.

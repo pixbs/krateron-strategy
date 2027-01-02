@@ -1,16 +1,17 @@
-Strategia a turni su un piccolo pianeta. Prendi terra, minerale e basi.
+Strategia a turni su piccoli pianeti. Prendi terra, minerale e basi.
 
-Ogni partita è un piccolo pianeta, e tutta la sua terra è da prendere.
+Ogni partita è un piccolo pianeta. Qualcuno ci abita, e tutta la terra è da prendere.
 
 Le tue unità avanzano su nuove caselle, e quelle caselle sono tue. Terra e pannelli danno energia, basi e trivelle danno minerale. Col minerale compri unità, l'energia le tiene accese. Se spendi troppo, un'unità si spegne.
 
-- Sei galassie con 21 pianeti. I primi sono piccoli e insegnano una cosa alla volta.
-- Sei popoli, ognuno con i suoi edifici, le sue unità e il suo pianeta.
-- Sette personaggi con qualcosa da dire, da Anello, la tua guida, a una macchina bloccata in un ciclo.
-- Dieci abilità. Un pianeta vinto può dartene una per sempre.
-- Gioco libero: ogni volta un pianeta nuovo. Con il suo numero un amico gioca sullo stesso.
+- {galaxies} galassie, {systems} sistemi solari, {planets} pianeti. I primi sono piccoli e insegnano una cosa alla volta.
+- Una storia su ogni pianeta. Incontri il guardiano di un faro con la lampada puntata verso l'interno, una locandiera con gli ospiti troppo sazi per alzarsi e una macchina bloccata in un ciclo.
+- Sei popoli, ognuno con i suoi edifici e le sue unità. Alcuni si sono scambiati le case.
+- Alcuni pianeti sono avvolti nella nebbia. Su altri devi resistere fino alla fine dell'ultimo turno.
+- Abilità: un pianeta vinto può dartene una per sempre.
+- Gioco libero: ogni volta un pianeta nuovo, da una a quattro persone su un solo dispositivo. Con il suo numero un amico gioca sullo stesso pianeta. Il gioco prende il posto di chi manca.
 - Il pianeta settimanale: lo stesso per tutti, un tentativo al giorno, uno nuovo ogni domenica.
-- 32 obiettivi, due classifiche e gli stessi progressi su tutti i tuoi dispositivi, con Play Games.
+- Obiettivi, due classifiche e gli stessi progressi su tutti i tuoi dispositivi, con Play Games.
 - “Annulla” cancella tutto quello che hai fatto nel turno.
 - Un punteggio per ogni pianeta, e una modalità difficile per quelli che conosci già.
 

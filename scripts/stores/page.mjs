@@ -2,6 +2,7 @@
 // Fills the page of a version in the App Store and sends it to the review: docs/app-store.md.
 //   page.mjs                       says how all versions, builds and reviews stand
 //   page.mjs <version>             says what differs between the repo and App Store Connect
+//   page.mjs <version> --check     looks at texts and pictures in the repo only, and needs no key
 //   page.mjs <version> --send      writes that and nothing else
 //   page.mjs <version> --review    sends the version and what is new of Game Center to the review, if nothing differs
 //   page.mjs <version> --withdraw  takes out what is with the review
@@ -11,6 +12,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { all, call, missing, ref, upload } from './apple.mjs';
+import { GOOGLE, news, page } from './texts.mjs';
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const TEXTS = join(ROOT, 'docs/app-store');
@@ -39,27 +41,21 @@ function stop(...why) {
 
 // ---- What stands in the repo
 
-function readTexts() {
+function readTexts(version) {
   const wrong = [];
   const texts = {};
   for (const file of readdirSync(TEXTS).filter((name) => name.endsWith('.txt') && name !== 'review.txt')) {
-    const [head, ...body] = readFileSync(join(TEXTS, file), 'utf8').replace(/\r/g, '').split('\n\n');
+    const [head, ...body] = page(`docs/app-store/${file}`, wrong).split('\n\n');
     const text = { ...Object.fromEntries(head.split('\n').map((line) => line.split(/: (.*)/))), description: body.join('\n\n').trim() };
     for (const [part, most] of Object.entries(MOST)) if ([...(text[part] ?? '')].length > most) wrong.push(`${file}: ${part} has more than ${most} letters`);
     if (!text.promotion || !text.description) wrong.push(`${file}: promotion or description is missing`);
-    if (/Google|Android|Play (Store|Games)/.test(Object.values(text).join(' '))) wrong.push(`${file} names another store or system, Apple refuses it`);
+    if (GOOGLE.test(Object.values(text).join(' '))) wrong.push(`${file} names another store or system, Apple refuses it`);
     texts[file.slice(0, -4)] = text;
   }
-  for (const text of Object.values(texts)) text.keywords ??= texts.en.keywords;
+  const said = news(version, Object.keys(texts), wrong);
+  for (const [language, text] of Object.entries(texts)) Object.assign(text, { keywords: text.keywords ?? texts.en.keywords, news: said[language] });
   if (wrong.length) stop(...wrong);
   return Object.entries(texts).flatMap(([language, text]) => (LOCALES[language] ?? [language]).map((locale) => ({ language, locale, ...text })));
-}
-
-function news(version) {
-  const lines = readFileSync(new URL('new.txt', import.meta.url), 'utf8').split(/\r?\n/);
-  const said = Object.fromEntries(lines.filter((line) => line && !line.startsWith('#')).map((line) => line.split(/: (.*)/)));
-  if (said.version !== version) stop(`scripts/stores/new.txt tells of ${said.version}, not of ${version}`);
-  return said;
 }
 
 // The pictures of a language by Apple's name for the screen, in the order of their names.
@@ -113,11 +109,9 @@ async function differences(version, texts, { app, open, first }) {
   const info = infos.find(({ attributes }) => !DONE.includes(attributes.state)) ?? infos[0];
   const names = (await all(`/v1/appInfos/${info.id}/appInfoLocalizations?limit=50`)).data;
   const pages = (await all(`${here}/appStoreVersionLocalizations?limit=50`)).data;
-  // The first version of an app has no "What is new": Apple refuses it.
-  const said = first ? {} : news(version);
-  for (const { language, locale, subtitle, keywords, promotion, description } of texts) {
+  for (const { language, locale, subtitle, keywords, promotion, description, news } of texts) {
     const page = pages.find(({ attributes }) => attributes.locale === locale);
-    const wanted = { description, keywords, promotionalText: promotion, marketingUrl: SITE, supportUrl: `${SITE}/support`, whatsNew: said[language] };
+    const wanted = { description, keywords, promotionalText: promotion, marketingUrl: SITE, supportUrl: `${SITE}/support`, whatsNew: first ? undefined : news }; // Apple refuses it for the first version of an app
     if (!page) {
       const type = 'appStoreVersionLocalizations';
       add(`${locale} is missing, its pictures are compared once it is there`, () => call('POST', `/v1/${type}`, { type, attributes: { locale, ...wanted }, relationships: { appStoreVersion: ref('appStoreVersions', id) } }));
@@ -270,11 +264,21 @@ async function compare(version, texts) {
   console.log(changes.length ? `${changes.length} differ. --send writes them.` : 'Nothing differs.');
 }
 
+// Whether all is there that --send would write, as far as one can tell without Apple.
+function check(version, texts) {
+  const wrong = [];
+  const sets = (language) => readPictures(language).map(([screen, { length }]) => `${screen} ${length}`).join(', ');
+  const wanted = sets('en');
+  for (const language of new Set(texts.map((text) => text.language))) if (sets(language) !== wanted) wrong.push(`${language} has other pictures than en: ${sets(language)}`);
+  if (wrong.length) stop(...wrong);
+  console.log(`${version} is whole in ${texts.length} languages. Pictures in each: ${wanted}`);
+}
+
 const [version, flag, ...more] = process.argv.slice(2);
-const ways = { undefined: compare, '--send': send, '--review': review, '--withdraw': withdraw };
+const ways = { undefined: compare, '--check': check, '--send': send, '--review': review, '--withdraw': withdraw };
 if (version !== undefined && (!/^\d+\.\d+\.\d+$/.test(version) || !(flag in ways) || more.length)) {
-  console.error('page.mjs [<version> [--send | --review | --withdraw]]');
+  console.error('page.mjs [<version> [--check | --send | --review | --withdraw]]');
   process.exit(2);
 }
-if (missing().length) stop(...missing());
-await (version ? ways[flag](version, readTexts()) : state()).catch((error) => { console.error(error.message); process.exitCode = 1; });
+if (flag !== '--check' && missing().length) stop(...missing());
+await (async () => (version ? ways[flag](version, readTexts(version)) : state()))().catch((error) => { console.error(error.message); process.exitCode = 1; });
