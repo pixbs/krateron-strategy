@@ -375,15 +375,21 @@ mod tests {
     fn a_trackpad_turns_the_planet_and_a_wheel_zooms() {
         for scene in ALL {
             let mut hand = Hand::of(scene);
-            let (before, held) = (hand.view(), hand.ground(AT));
+            let before = hand.view();
+            let middle = |hand: &mut Hand, [right, down]: [i32; 2]| {
+                let stage = hand.place.stands().unwrap();
+                let [x, y, _] = stage.circle().unwrap().map(|at| at as i32);
+                stage.ground((x + right, y + down)).unwrap()
+            };
+            let held = middle(&mut hand, [0, 0]);
             for _ in 0..10 {
                 hand.place.input(&mut hand.shared, Input::Slide { right: 3., down: 4.5 });
                 hand.wait(0.04);
             }
             let view = hand.view();
-            // It goes as far as the ground in the middle does, and there is nothing to hold.
-            let off = (hand.ground([AT[0] + 60., AT[1] + 90.]) - held).length();
-            assert!(view.zoom == before.zoom && off < 12., "{scene}: {off}, {view:?}");
+            // The ground in the middle goes along: 30 and 45 points, a pixel has one and a half.
+            let off = (middle(&mut hand, [20, 30]) - held).length();
+            assert!(view.zoom == before.zoom && off < 5., "{scene}: {off}, {view:?}");
             hand.place.input(&mut hand.shared, Input::Wheel { x: AT[0], y: AT[1], notches: 3. });
             assert!(hand.view().zoom > before.zoom + 0.4, "{scene}");
         }
