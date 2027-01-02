@@ -283,7 +283,7 @@ struct Now {
     leads: Leads,
     /// The last turn in which it could be done.
     turn: u32,
-    /// Nobody is hungry any more: the warning goes at once, and is back with an undo.
+    /// Nobody is hungry any more, or no skill can be paid: the plate goes at once, and is back with an undo.
     fed: bool,
     scene: Shown,
     /// The planet has not turned yet for it.
@@ -312,7 +312,7 @@ impl Lessons {
         if let Some(now) = &mut self.now {
             let leads = now.lesson.leads(game);
             now.leads = leads.unwrap_or_default();
-            now.fed = now.lesson == Lesson::Energy && leads.is_none();
+            now.fed = matches!(now.lesson, Lesson::Energy | Lesson::Skills) && leads.is_none();
             if leads.is_some() {
                 now.turn = turn;
             }
@@ -631,6 +631,23 @@ mod tests {
         give(&mut table, Command::End);
         assert!(table.shared.save.heard.contains("did-energy"));
         assert_eq!(table.game().tally().dark, 0);
+    }
+
+    #[test]
+    fn skills_are_spoken_of_only_while_one_can_be_paid() {
+        let saved = "rules 6\nheard did-land did-unit did-energy";
+        let mut table = Table::on(PHONE, Some(saved), Play::start(32, false));
+        assert_eq!(read(&table), Some(Lesson::Skills));
+        while Lesson::Skills.leads(table.game()).is_some() {
+            let mut all = rules::legal(table.game().state()).into_iter();
+            let unit = all.find(|command| matches!(command, Command::Unit(_)));
+            table.play.act(&mut table.shared, Some(unit.expect("what is left buys no skill")));
+            table.wait();
+        }
+        assert!(table.play.lessons.words().is_none());
+        table.press("Undo");
+        table.wait();
+        assert_eq!(read(&table), Some(Lesson::Skills));
     }
 
     #[test]
