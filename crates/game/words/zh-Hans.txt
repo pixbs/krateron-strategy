@@ -124,6 +124,7 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 镜头跟随
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
@@ -285,6 +286,10 @@ goal.you-make-energy: 现在{energy}点。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下对手的每一格土地。
 goal.left: 还剩{tiles}格。
+goal.hold-out: 守住基地{turns}回合就赢。
+goal.turns-left left=0: 守住了。
+goal.turns-left: 还剩{left}回合。
+wave.text: 下回合会来到这里。要是这里已经有小队或建筑，就来不了。
 
 # What rivals took since the last turn.
 lost.name: 你的损失
@@ -381,6 +386,8 @@ skill.learnt: 已学会。
 skill.you-have: 你有{ore}块。
 skill.learn-first: 先学会{skill}。
 skill.win-planet: 赢下“{planet}”就能得到。
+skill.has-it: {side}已学会。
+skill.have-it: 他们已学会。
 
 gift.free: 自由模式
 gift.size-6: 大小6
@@ -465,6 +472,26 @@ key.store: 商店
 store.units: 小队
 store.buildings: 建筑
 store.planet: 星球
+store.colours: 配色
+colours.ice: 冰
+colours.pearl: 珍珠
+colours.moss: 青苔
+colours.lava: 熔岩
+colours.sand: 黄沙
+colours.moor: 湿地
+colours.deep: 青金石
+colours.ash: 火山灰
+colours.ink: 水墨
+colours.violet: 紫水晶
+colours.rust: 铁锈
+colours.brass: 黄铜
+colours.copper: 红铜
+colours.rose: 玫瑰
+colours.bone: 骨头
+colours.mint: 薄荷
+colours.ember: 余烬
+colours.garnet: 石榴红
+store.unfit: 不适合~现在的地面
 store.buy: 购买
 store.use: 使用
 store.in-use: 使用中
@@ -491,6 +518,7 @@ guide-name.skills: 技能
 guide-name.bases: 基地
 guide-name.towers: 塔
 guide-name.win: 赢和输
+guide-name.hold-out: 坚守
 guide.land: 小队每回合能拿下一格，要挨着你的土地。途中最多能在自己的土地上走4格。
 guide.ore: 基地每回合产出1块矿石，钻机给2块。同样的东西，你有得越多，下一个就越贵。
 guide.units: 1级，一道杠：能拿下空着的土地，对手的也行。2级，两道杠：能拿下1级小队、钻机和基地。3级还能拿下哨塔和所有小队。
@@ -499,6 +527,7 @@ guide.skills: 赢下一颗星球，就解锁它的技能。每一局都要花矿
 guide.bases: 2级小队能拿下基地。丢了基地或被切断的土地，会在没有小队的格子上冒出一座。没地方建，这片土地和上面的小队就全没了。
 guide.towers: 哨塔守护它那一格，还有旁边属于你的格子，1级和2级小队进不来。高塔让所有小队都进不来，每回合要3点能量。能量没了，就什么都拦不住。
 guide.win: 占地占到目标线，多半要守3回合，就能获胜。打掉对手所有基地也行。之后可以接着玩。对手先做到，或者你一座基地都不剩，你就输了。谁也无法前进时，你就输了。
+guide.hold-out: 有的星球守得住就赢：最后一回合结束，还剩一座基地就行。守了几回合，看星球周围的进度条。有标记的格子，下回合对手小队会来。那里先有小队或建筑，就来不了。
 
 who.ring: 小环
 who.hood: 兜帽
@@ -512,6 +541,7 @@ who.knight: 骑士
 who.pilot: 飞行员
 who.kettle: 水壶
 who.lamp: 提灯
+who.bellows: 风箱
 
 # Screen reader.
 said.unit: {rank}级小队
@@ -546,6 +576,7 @@ said.goal-land: 目标：{wanted}格土地，现有{own}格。要守{turns}回�
 said.goal-land turns=1: 目标：{wanted}格土地，现有{own}格
 said.goal-ore: 目标：一回合多赚{wanted}块矿石
 said.goal-energy: 目标：一回合多赚{wanted}点能量
+said.goal-hold-out: 目标：守住基地{turns}回合，还剩{left}回合
 said.can-win: 你可以获胜了
 said.has-it: {side}已学会
 said.costs: {ore}块矿石

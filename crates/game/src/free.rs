@@ -69,8 +69,8 @@ enum Did {
 }
 
 /// How a planet and its sides look: as its file says. In free play and on the weekly planet every rival has a race of his
-/// own, by the number of the planet, and stands on ice as long as no other planet is chosen: `Save::home`. Red is basalt here:
-/// `Scenery::with` gives him what he has chosen.
+/// own, by the number of the planet, and stands on ice as long as no other planet is chosen: `Save::home`. Red is basalt here,
+/// or in the house his planet gives him: `Scenery::with` adds what he has chosen.
 pub(crate) fn scenery(level: &Level) -> Scenery {
     let mut looks = Looks::default();
     for (side, [buildings, units]) in &level.races {
@@ -850,6 +850,9 @@ mod tests {
             (Race::Saucer.into(), Look { buildings: Race::Keep, units: Dress::Fortress })
         );
         assert_eq!(scenery(&level).home, Home::MOSS, "never the planet of red");
+        let bought = Look { buildings: Race::Keep, units: Dress::Keep };
+        let red = scenery(&level).with(bought).looks[PLAYER as usize];
+        assert_eq!(red, Look { buildings: Race::Shell, ..bought }, "the house of the planet, his own units");
         let level = rules::read_levels(&format!("{text}\nground sand\nhard colours ice")).unwrap().remove(0);
         let [home, hard] = [&level, level.hard.as_ref().unwrap()].map(|level| scenery(level).home.name());
         assert_eq!((home.as_str(), hard.as_str()), ("sand/moss", "sand/ice"));
