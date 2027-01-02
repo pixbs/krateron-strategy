@@ -1,5 +1,5 @@
-# The neighbours. The Lady goes on with the impersonal "si" for herself. "In rows" is "tutti in fila", a row is "fila".
-# The short way is "scorciatoia".
+# The neighbours. The Lady says "noi" for what she does herself, the impersonal "si" only in a saying, and "la Signora"
+# where she speaks as her servant at the door. "In rows" is "tutti in fila", a row is "fila", the short way "scorciatoia".
 galaxy.jasper: Diaspro
 galaxy.jasper.loss.1.commander: Bel tentativo. Tornate domani. Io e la Signora non avremo ancora fatto pace.
 
@@ -32,12 +32,12 @@ planet.94.start.4.commander: Quindici. Domani di più.
 planet.94.start.5.ring: Un'unità non gli costa mai più di 4 di minerale. Sono tutte di grado 1: non prendono unità, ma ogni casella rimasta vuota sì.
 # "Non si può guardare" is both: one cannot look, and what an eyesore.
 planet.94.midway.1.lady: Aspettate. Tre file. Una terrazza ne vuole quattro. Non si può guardare.
-planet.94.midway.2.lady: Gli si è chiesta una fila in più.
+planet.94.midway.2.lady: Ci siamo permessi di chiedergli una fila in più.
 planet.94.midway.3.hood: Ancora? Ma li stavamo togliendo.
-planet.94.midway.4.lady: Si sa. Ma tre file sono peggio di quattro.
-planet.94.win.1.lady: La terrazza è libera. Di nuovo non si vede assolutamente nulla. Perfetto.
+planet.94.midway.4.lady: Ne siamo al corrente. Ma tre file sono peggio di quattro.
+planet.94.win.1.lady: La terrazza è libera. Davanti alla vista non c'è più assolutamente nulla. Perfetto.
 planet.94.win.2.commander: Stavano così bene. Avete visto che file?
-planet.94.win.3.lady: Si sono viste. Erano dritte.
+planet.94.win.3.lady: Impossibile non vederle. Erano dritte.
 planet.94.win.4.commander: Dritte. Ha detto dritte. Soldato, prendi nota.
 planet.94.again.1.commander: Buongiorno. Arrivate giusto in tempo per la parata. Mettetevi di lato, per favore. Le file sono perfette così.
 planet.94.hardstart.1.commander: Ho richiamato la riserva. E la riserva della riserva.
@@ -51,7 +51,7 @@ planet.95.start.2.commander: Io no. La difendereste da loro? Dieci turni, poi si
 planet.95.start.3.hood: L'altra volta dovevamo attaccarla.
 planet.95.start.4.commander: Sì. Ed è caduta, senza nessuno sulle mura. Adesso vorrei vederla resistere. Una volta in cent'anni.
 planet.95.start.5.ring: Tieni in piedi una base per 10 turni. Le torri sono nostre: due fermano i gradi 1 e 2, il torrione ferma tutti finché ha energia.
-planet.95.rival.1.lady: Non si è in casa. Se chiedono: non si è in casa.
+planet.95.rival.1.lady: La Signora non è in casa. Se chiedono: la Signora non è in casa.
 planet.95.midway.1.commander: Allora è così, quando resiste. Magnifico. Cent'anni, e nessuno è mai venuto a vederlo.
 planet.95.midway.2.commander: Il vostro torrione tremolava. Gli ho mandato energia. Un muro non si lascia al buio.
 planet.95.midway.3.ring: Aiuta chiunque stia dietro le sue mura.
@@ -60,8 +60,8 @@ planet.95.win.2.lady: Possono venire la domenica. Dal portone. Uno alla volta.
 planet.95.win.3.commander: Li fareste entrare?
 planet.95.win.4.lady: Dopotutto non si è di pietra.
 planet.95.win.5.hood: Lui sì.
-planet.95.again.1.lady: Non è domenica. Ma si è in casa. Per voi.
-planet.95.hardstart.1.commander: I miei soldati hanno scritto a casa. Adesso è arrivata anche la riserva.
+planet.95.again.1.lady: Non è domenica. Ma per voi la Signora è in casa.
+planet.95.hardstart.1.commander: I miei soldati hanno scritto alle famiglie. Adesso è arrivata anche la riserva.
 planet.95.hardstart.2.ring: Stavolta sono 12 turni, e ogni ondata è più grande.
 planet.95.visit.1.lady: Ogni domenica, uno alla volta.|Si puliscono i piedi.
 
@@ -72,12 +72,12 @@ planet.96.start.1.lady: Lui mi ha costruito un muro sulla terrazza. Un muro bass
 planet.96.start.2.commander: Lei ha aperto una finestra nella mia cinta esterna. Una finestra. In un muro.
 # "Fare qualcosa" is to do something, "farle qualcosa" to do something to her: midway.2 takes it up.
 planet.96.start.3.commander: Potreste fare qualcosa, per favore?
-planet.96.start.4.lady: Si stava per chiedervi la stessa cosa. Per via di lui.
+planet.96.start.4.lady: Stavamo per chiedervi la stessa cosa. Per via di lui.
 planet.96.start.5.ring: L'hanno chiesto tutti e due, e tutti e due stanno a guardare. Qualunque cosa tu faccia a uno, l'altro avrà da ridire.
 planet.96.midway.1.commander: Era la casa di una signora. In casa di una signora non si entra così.
 planet.96.midway.2.commander: Vi avevo chiesto di fare qualcosa. Non di farle qualcosa. Ho appena richiamato sei soldati per lei.
 planet.96.midway2.1.lady: Un vecchio soldato aspetta visite per cent'anni. E voi non bussate nemmeno.
-planet.96.midway2.2.lady: Gli si sono mandate due torri. Non lo ammetterà, ma dorme meglio.
+planet.96.midway2.2.lady: Gli abbiamo mandato due torri. Non lo ammetterà, ma dorme meglio.
 planet.96.win.1.ring: Le due case sono aperte. Adesso volete scambiarvi di nuovo le chiavi?
 planet.96.win.2.lady: No. Dietro le sue mura non si vede assolutamente nulla. È perfetto.
 planet.96.win.3.commander: No. Senza mura viene gente. Ogni giorno. Non volevo dirlo.

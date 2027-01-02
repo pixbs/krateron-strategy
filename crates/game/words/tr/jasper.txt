@@ -9,7 +9,7 @@ planet.93.start.1.commander: Günaydın. Anahtarlar karışmış. Ben şimdi bey
 planet.93.start.2.ring: O hâlde evleri yeniden değişin.
 planet.93.start.3.lady: Katiyen olmaz.
 planet.93.start.4.commander: Söz konusu bile olamaz. Ama kulelerimi kaldırttı. Manzarasının önünde duruyorlarmış.
-planet.93.start.5.commander: Kaleye saldırır mısınız, lütfen? Birinin ona duvarın ne işe yaradığını göstermesi gerek.
+planet.93.start.5.commander: Rica etsem kaleye saldırır mısınız? Birinin ona duvarın ne işe yaradığını göstermesi gerek.
 planet.93.claim.1.ring: Tek bir kule yok, giriş yolu da kısa. Kaleye benzemiyor. Biri bunu düzeltmeden içeri gir.
 planet.93.midway.1.commander: Kusura bakmayın. Seyretmeye dayanamadım. Kısa yola üç kule geri gönderdim. Küçük olanlardan.
 planet.93.midway.2.ring: Saldırmamızı siz istediniz.
@@ -34,7 +34,7 @@ planet.94.midway.1.lady: Bir dakika. Üç sıra. Bir terasa dört sıra yakış�
 planet.94.midway.2.lady: Ondan bir sıra daha rica ettik.
 planet.94.midway.3.hood: Bir sıra daha mı? Hani onları kaldırıyorduk?
 planet.94.midway.4.lady: Biliyoruz. Ama üç sıra, dört sıradan beterdir.
-planet.94.win.1.lady: Teras boşaldı. Yine hiçbir şey görünmüyor. Kusursuz.
+planet.94.win.1.lady: Teras boşaldı. Manzarada yine hiçbir şey yok. Kusursuz.
 planet.94.win.2.commander: Ne güzel duruyorlardı. Sıraları gördünüz mü?
 planet.94.win.3.lady: Gördük. Dümdüzdü.
 planet.94.win.4.commander: Dümdüz. Dümdüz dedi. Yaz bunu.
@@ -47,7 +47,7 @@ planet.94.visit.1.commander: Sıralar yine tamam.|O da bakıyor. Gözümle görd
 planet.95: Sıla özlemi
 planet.95.card: Askerler eve dönmek istiyor.|Kaleyi 10 tur savun.
 planet.95.start.1.commander: Günaydın. Askerlerim evlerini özledi. Kaleye dönmek istiyorlar. Hem de bu gece.
-planet.95.start.2.commander: Ben istemiyorum. Kaleyi onlara karşı savunur musunuz, lütfen? On tur, sonra vazgeçerler.
+planet.95.start.2.commander: Ben istemiyorum. Zahmet olmazsa kaleyi onlara karşı savunur musunuz? On tur, sonra vazgeçerler.
 planet.95.start.3.hood: Geçen sefer saldırmamızı istemiştin.
 planet.95.start.4.commander: Evet. Kale de düştü, çünkü duvarların başında kimse yoktu. Şimdi dayandığını görmek istiyorum. Yüz yılda bir kere olsun.
 planet.95.start.5.ring: Bir üssünü 10 tur ayakta tut. Kuleler bizim: ikisi 1. ve 2. rütbeyi durdurur, yüksek kule enerjisi varken hepsini.
@@ -70,8 +70,8 @@ planet.96: Bitişik evler
 planet.96.card: İki komşunun arasında kaldın.|İkisi de yardım istiyor.
 planet.96.start.1.lady: Terasıma duvar örmüş. Alçak bir duvar. Bunun bank olduğuna inanmamız bekleniyor.
 planet.96.start.2.commander: Dış duvarıma pencere açmış. Pencere. Duvara.
-planet.96.start.3.commander: Bu konuda bir şey yapar mısınız, lütfen?
-planet.96.start.4.lady: Biz de tam bunu rica edecektik. Ama onun hakkında.
+planet.96.start.3.commander: Rica etsem bu konuda bir şey yapar mısınız?
+planet.96.start.4.lady: Biz de tam bunu rica edecektik. Bizim derdimiz de o.
 planet.96.start.5.ring: İkisi de rica etti, ikisi de izleyecek. Birine ne yaparsan yap, öbürünün söyleyecek bir sözü olacak.
 planet.96.midway.1.commander: Orası bir hanımefendinin eviydi. Hanımefendinin evine öyle dalınmaz.
 planet.96.midway.2.commander: Bir şey yapın dedim. Ona yapın demedim. Onun için altı birim çağırdım.
@@ -83,7 +83,7 @@ planet.96.win.2.lady: Hayır. Onun duvarlarının arkasından hiçbir şey gör�
 planet.96.win.3.commander: Hayır. Duvar olmayınca gelen giden oluyor. Her gün. Söylemek istememiştim.
 planet.96.win.4.hood: Madem öyle, niye şikâyet ettiniz?
 planet.96.win.5.commander: Yeni eve taşınan şikâyet eder. Âdettendir.
-planet.96.win.6.lady: Duvarındaki pencere, terasımdaki banka bakıyor. Orada oturulabilir. Saat dörtte.
+planet.96.win.6.lady: Duvarındaki pencereden terasımdaki bank görünüyor. Orada oturulabilir. Saat dörtte.
 planet.96.win.7.commander: Artık kimin geldiğini görüyorum. Bunun için ordu gerekmez. Gönüllülerim sizin olsun: yeni birimin fiyatı 4 cevheri geçmez.
 planet.96.win.8.ring: Bu, “Gönüllü” becerisi. Artık öğrenebilirsin.
 planet.96.win.9.hood: Dörtte gelirim.
@@ -92,4 +92,4 @@ planet.96.again.1.commander: İyi günler. Erken geldiniz. Bank dörde kadar bo�
 planet.96.hardstart.1.lady: Aramız bozuldu. Bankın yüksekliği yüzünden.
 planet.96.hardstart.2.commander: O bir duvar.
 planet.96.hardstart.3.ring: Yani ikisi de yine silahlandı. Üstelik daha çok toprakla başlıyorlar.
-planet.96.visit.1.commander: Dörtte pencerede otururuz.|Siz manzaradasınız. Kalın.
+planet.96.visit.1.commander: Dörtte pencerede otururuz.|Manzaramız sizsiniz. Gitmeyin.

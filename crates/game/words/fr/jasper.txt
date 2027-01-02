@@ -18,7 +18,7 @@ planet.93.midway.3.commander: Une vraie attaque. Sans bastions, ce n’est qu’
 planet.93.win.1.commander: Vous y êtes. Et Madame ne s’est même pas défendue. Pas un seul ordre.
 planet.93.win.2.lady: Chez soi, on ne crie pas.
 planet.93.win.3.commander: C’est chez moi.
-planet.93.win.4.lady: C’était. À propos, vos soldats sont sur ma terrasse. Bien alignés. Il faudrait que quelqu’un s’en occupe.
+planet.93.win.4.lady: C’était chez vous. À propos, vos soldats sont sur ma terrasse. Bien alignés. Il faudrait que quelqu’un s’en occupe.
 planet.93.again.1.commander: Bonjour. Mes trois bastions sont toujours là. Madame y a accroché quelque chose. Ne me dites pas quoi.
 planet.93.hardstart.1.commander: J’ai mal dormi. Cette fois, j’ai donc envoyé les bastions tout de suite.
 planet.93.hardstart.2.ring: Le raccourci est fermé dès le tour 2. Et deux unités de Madame sont maintenant de rang 2.
@@ -30,12 +30,12 @@ planet.94.start.1.ring: Une lettre d’elle. « Les soldats du Commandant sont 
 planet.94.start.2.commander: Une maison sans un seul mur. Alors j’ai mobilisé tout le monde. Le mur, c’est eux.
 planet.94.start.3.hood: Tout le monde, ça fait combien ?
 planet.94.start.4.commander: Quinze. Demain, davantage.
-planet.94.start.5.ring: Une unité ne lui coûte jamais plus de 4 de minerai. Ses rangs 1 ne prennent aucune unité, mais toute case où il n’y a personne.
+planet.94.start.5.ring: Une unité ne lui coûte jamais plus de 4 de minerai. Ses rangs 1 ne prennent pas d’unités, mais ils prennent toutes les cases vides.
 planet.94.midway.1.lady: Attendez. Trois rangées. Une terrasse en demande quatre. C’est insoutenable.
-planet.94.midway.2.lady: On lui a demandé une rangée de plus.
+planet.94.midway.2.lady: On s’est permis de lui demander une rangée de plus.
 planet.94.midway.3.hood: Encore ? Mais on était en train de les enlever.
 planet.94.midway.4.lady: On le sait bien. Mais trois rangées, c’est pire que quatre.
-planet.94.win.1.lady: La terrasse est libre. De nouveau, on ne voit absolument rien. C’est parfait.
+planet.94.win.1.lady: La terrasse est libre. Plus rien dans la vue, absolument rien. C’est parfait.
 planet.94.win.2.commander: Ils se tenaient si bien. Vous avez vu ces rangées ?
 planet.94.win.3.lady: On les a vues. Elles étaient bien droites.
 planet.94.win.4.commander: Bien droites. Elle a dit : bien droites. Notez ça.
@@ -62,7 +62,7 @@ planet.95.win.3.commander: Vous les laisseriez entrer ?
 planet.95.win.4.lady: On n’est pas de pierre.
 planet.95.win.5.hood: Lui, si.
 planet.95.again.1.lady: Ce n’est pas dimanche. Mais pour vous, on y est.
-planet.95.hardstart.1.commander: Mes soldats ont écrit chez eux. Maintenant, la réserve est là aussi.
+planet.95.hardstart.1.commander: Mes soldats ont écrit à leurs familles. Maintenant, la réserve est là aussi.
 planet.95.hardstart.2.ring: Cette fois, c’est 12 tours, et chaque vague est plus grosse.
 planet.95.visit.1.lady: Un par un, tous les dimanches.|Ils s’essuient les pieds.
 
@@ -93,4 +93,4 @@ planet.96.hardstart.1.lady: Nous sommes fâchés. C’est à cause de la hauteur
 # He corrects her last word: "of the wall".
 planet.96.hardstart.2.commander: Du mur.
 planet.96.hardstart.3.ring: Ils ont donc tous deux repris les armes, et ils commencent avec plus de terrain.
-planet.96.visit.1.commander: À quatre heures, nous sommes|à la fenêtre. Restez en vue.
+planet.96.visit.1.commander: À quatre heures, à la fenêtre.|La vue, c’est vous. Restez.

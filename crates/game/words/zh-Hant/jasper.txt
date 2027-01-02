@@ -1,4 +1,4 @@
-# The neighbours. "Short way" 近路, "in rows" 一排一排的, her house 貝殼屋. His soldiers are 士兵, counted 支 as units.
+# The neighbours. "Short way" 近路, "in rows" 一排一排的, her house 貝殼屋. His soldiers are 士兵, counted 隊 by him, 支小隊 by Ring.
 # 空城: the city left open, as in the old story of the general who opened his gates and played the zither.
 galaxy.jasper: 碧玉
 galaxy.jasper.loss.1.commander: 打得很好。請您明天再來。我們兩個明天還是會吵架。
@@ -13,7 +13,7 @@ planet.93.start.5.commander: 能請您去攻打一下嗎？總要有人讓她看
 planet.93.claim.1.ring: 沒有哨塔，又有近路。一點都不像要塞。趁還沒有人來補，趕快進去。
 planet.93.midway.1.commander: 請您原諒。我實在看不下去，送了三座哨塔回去，就在近路上。小小的而已。
 planet.93.midway.2.ring: 是您請我們來攻打的。
-planet.93.midway.3.commander: 我說的是來真的。沒有人守，那只是散步。
+planet.93.midway.3.commander: 我要的是真正的進攻。沒有人守，那只是散步。
 planet.93.win.1.commander: 您進來了。她居然完全沒有守，一道命令都沒下。
 planet.93.win.2.lady: 在自己家裡，不必大呼小叫。
 planet.93.win.3.commander: 那是我家。
@@ -24,11 +24,11 @@ planet.93.hardstart.2.ring: 近路從第2回合起就擋住了。她還有兩支
 planet.93.visit.1.lady: 三座哨塔，我都掛了窗簾。|千萬不要讓他知道。
 
 planet.94: 閱兵
-planet.94.card: 他的士兵站在她的露台上，|一排一排的。總共十五支。
+planet.94.card: 他的士兵站在她的露台上，|一排一排的。總共十五隊。
 planet.94.start.1.ring: 她來信了。「他的士兵站在我的露台上，一排一排的。請移走。敬祝安康。」
 planet.94.start.2.commander: 這間房子一道牆都沒有。所以我把大家都徵召來了。他們就是牆。
 planet.94.start.3.hood: 「大家」是多少啊？
-planet.94.start.4.commander: 十五支。明天會更多。
+planet.94.start.4.commander: 十五隊。明天會更多。
 planet.94.start.5.ring: 他買小隊，最多只要4塊礦石。1級拿不下小隊，可是沒人站的格子，他們全都佔。
 planet.94.midway.1.lady: 等一下。三排。露台就該有四排。看了好難受。
 planet.94.midway.2.lady: 我已經請他再加一排了。
@@ -40,7 +40,7 @@ planet.94.win.3.lady: 看到了。很直。
 planet.94.win.4.commander: 很直。她說很直。記下來。
 planet.94.again.1.commander: 早安。您剛好趕上閱兵。請往旁邊站一點，隊伍現在排得剛剛好。
 planet.94.hardstart.1.commander: 我把預備隊徵召來了。還有預備隊的預備隊。
-planet.94.hardstart.2.ring: 這次有十八支。其中三支是2級，拿得下我們的小隊。
+planet.94.hardstart.2.ring: 這次有十八支小隊。其中三支是2級，拿得下我們的小隊。
 planet.94.visit.1.commander: 一排一排，又站滿了。|她在看。我看到了。
 
 planet.95: 想家
@@ -60,7 +60,7 @@ planet.95.win.3.commander: 您願意讓他們進來？
 planet.95.win.4.lady: 我的心又不是石頭做的。
 planet.95.win.5.hood: 他的頭是。
 planet.95.again.1.lady: 今天不是星期天。不過您來的話，我在家。
-planet.95.hardstart.1.commander: 他們寫信回家了。這下連預備隊都來了。
+planet.95.hardstart.1.commander: 他們寫信回老家了。這下連預備隊都來了。
 planet.95.hardstart.2.ring: 這次要守12回合，而且每一波都比上次多。
 planet.95.visit.1.lady: 他們星期天來，一個一個來。|還會先把腳擦乾淨。
 

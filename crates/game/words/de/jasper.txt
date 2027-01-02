@@ -4,11 +4,11 @@ galaxy.jasper: Jaspis
 galaxy.jasper.loss.1.commander: Ein schöner Versuch. Kommen Sie morgen wieder. Die Dame und ich sind dann immer noch zerstritten.
 
 planet.93: Die offene Festung
-planet.93.card: Sie wohnt in seiner Festung|und ließ die Türme entfernen.
+planet.93.card: Die Dame wohnt in der Festung.|Die Türme ließ sie entfernen.
 planet.93.start.1.commander: Guten Morgen. Die Schlüssel wurden vertauscht. Ich wohne jetzt in einer weißen Muschel, und die Dame in meiner Festung.
 planet.93.start.2.ring: Dann tauschen Sie zurück.
 planet.93.start.3.lady: Ganz gewiss nicht.
-planet.93.start.4.commander: Kommt nicht infrage. Aber sie hat meine Türme entfernen lassen. Sie standen ihr in der Aussicht.
+planet.93.start.4.commander: Kommt nicht infrage. Aber sie hat meine Türme entfernen lassen. Sie versperrten ihr die Aussicht.
 planet.93.start.5.commander: Würden Sie die Festung bitte angreifen? Jemand muss der Dame zeigen, wozu eine Mauer da ist.
 planet.93.claim.1.ring: Kein Turm, und ein kurzer Weg hinein. Das passt nicht zu einer Festung. Sei drin, bevor es jemand in Ordnung bringt.
 planet.93.midway.1.commander: Verzeihen Sie. Ich konnte nicht zusehen. Ich habe drei Türme zurück~geschickt, auf den kurzen Weg. Ganz kleine.
@@ -32,10 +32,10 @@ planet.94.start.3.hood: Wie viele sind alle?
 planet.94.start.4.commander: Fünfzehn. Morgen mehr.
 planet.94.start.5.ring: Eine Einheit kostet ihn nie mehr als 4 Erz. Alle haben Rang 1 und nehmen keine Einheiten, aber jedes Feld, auf dem niemand steht.
 planet.94.midway.1.lady: Warten Sie. Drei Reihen. Auf eine Terrasse gehören vier. Man kann gar nicht hinsehen.
-planet.94.midway.2.lady: Man hat ihn gebeten, noch eine Reihe aufzustellen.
+planet.94.midway.2.lady: Man war so frei, ihn um eine vierte Reihe zu bitten.
 planet.94.midway.3.hood: Noch eine? Wir räumen sie doch gerade weg.
 planet.94.midway.4.lady: Man weiß es. Aber drei Reihen sind schlimmer als vier.
-planet.94.win.1.lady: Die Terrasse ist frei. Man sieht wieder gar nichts. Vollkommen.
+planet.94.win.1.lady: Die Terrasse ist frei. In der Aussicht steht wieder gar nichts. Vollkommen.
 planet.94.win.2.commander: Dabei standen sie so schön. Haben Sie die Reihen gesehen?
 # Not `gerade`: that is also "just now".
 planet.94.win.3.lady: Man hat sie gesehen. Sie waren kerzengerade.
@@ -62,7 +62,7 @@ planet.95.win.3.commander: Sie lassen sie herein?
 planet.95.win.4.lady: Man ist ja nicht aus Stein.
 planet.95.win.5.hood: Er schon.
 planet.95.again.1.lady: Es ist nicht Sonntag. Aber man ist zu Hause. Für Sie.
-planet.95.hardstart.1.commander: Meine Soldaten haben nach Hause geschrieben. Jetzt ist auch die Reserve da.
+planet.95.hardstart.1.commander: Meine Soldaten haben ihren Familien geschrieben. Jetzt ist auch die Reserve da.
 planet.95.hardstart.2.ring: Diesmal sind es 12 Züge, und jede Welle ist größer.
 planet.95.visit.1.lady: Sonntags kommen sie. Einzeln.|Sie treten sich die Füße ab.
 
@@ -93,5 +93,5 @@ planet.96.hardstart.1.lady: Wir haben uns gestritten. Es geht um die Höhe der B
 # He corrects her last word: "of the wall".
 planet.96.hardstart.2.commander: Der Mauer.
 planet.96.hardstart.3.ring: Also haben beide wieder aufgerüstet, und beide beginnen mit mehr Land.
-# "You stand in the picture!" was her complaint on The best view.
-planet.96.visit.1.commander: Um vier sitzen wir am Fenster.|Bleiben Sie ruhig im Bild.
+# "You do not spoil the view": her complaint since The new neighbour, turned round.
+planet.96.visit.1.commander: Um vier sitzen wir am Fenster.|Sie stören die Aussicht nicht.
