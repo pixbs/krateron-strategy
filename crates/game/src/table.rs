@@ -356,7 +356,7 @@ impl Tabs {
     fn mixed(&self, mix: impl Fn(Home, Home) -> Home) -> Vec<Home> {
         let mut all: Vec<Home> = Vec::new();
         for home in self.homes.iter().map(|one| mix(*one, self.home)) {
-            if !home.is_unread() && !all.contains(&home) {
+            if !home.is_refused() && !all.contains(&home) {
                 all.push(home);
             }
         }

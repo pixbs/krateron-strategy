@@ -468,28 +468,29 @@ In the pause, and from the map. One page for each thing: a small real scene that
 A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `table::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
-- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is near for four sides: the table below. Three rivals sit there too, for who wants that: 2.0.0.
+- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 four sides sit close: whoever begins wins 40 % there, the other three 13 to 30 %. It is allowed all the same, as on every size.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red has the look he has chosen. **Three places stand against him**, yellow, green and blue, each with a seat of its own: a rival as sharp as chosen, each for itself, a person, or nobody, at least one is somebody: `Seat`, `Table` in `crates/game/src/match_.rs`. As many as sit there is the second digit of the number; who sits where changes the names of the sides, never the land. Units and buildings of each place are chosen apart and cost nothing. 60, 80 or 40 percent of the land win. The save keeps all of it for the next planet.
 - A kept match keeps its seats, its looks and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it, until something of it is changed.
-- Every number stands on ice, until a planet of another race is bought in the store. Then ground and colours are chosen here too, and can be mixed, but for pairs on which nobody can read: `Home::is_unread`. The number does not hold them: the same number stays the same land.
+- Every number stands on ice, until a planet of another race is bought in the store. Then ground and colours are chosen here too, and can be mixed, but for pairs that do not go together: `Home::is_refused`. The number does not hold them: the same number stays the same land.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
-60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+60 planets of each kind (bot, 2027-01-02). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
-| 4, 2 | 59 to 71 | 56, 43 % | 100, 100, 66 % | 14, 17, 20 |
-| 4, 3 | 60 to 72 | 30, 40, 28 % | 100, 71, 31 % | 16, 26, 24 |
-| 5, 2 | 90 to 110 | 51, 40 % | 100, 100, 50 % | 18, 21, 21 |
-| 5, 3 | 90 to 111 | 51, 23, 21 % | 100, 98, 41 % | 19, 32, 30 |
-| 5, 4 | 90 to 112 | 26, 11, 15, 15 % | 100, 76, 20 % | 21, 38, 38 |
-| 6, 2 | 131 to 159 | 51, 36 % | 100, 96, 63 % | 22, 23, 25 |
-| 6, 3 | 130 to 160 | 40, 25, 25 % | 98, 88, 31 % | 24, 27, 38 |
-| 6, 4 | 131 to 161 | 13, 20, 20, 20 % | 98, 85, 23 % | 27, 39, **48** |
+| 4, 2 | 59 to 71 | 61, 38 % | 100, 90, 68 % | 13, 20, 22 |
+| 4, 3 | 60 to 72 | 35, 30, 31 % | 100, 71, 31 % | 15, 28, 27 |
+| 4, 4 | 59 to 73 | 40, 16, 30, 13 % | 100, 60, 30 % | 15, 27, 27 |
+| 5, 2 | 90 to 110 | 60, 40 % | 100, 100, 56 % | 18, 23, 22 |
+| 5, 3 | 90 to 111 | 26, 33, 40 % | 100, 85, 33 % | 19, 32, 35 |
+| 5, 4 | 90 to 112 | 20, 20, 30, 10 % | 100, 68, 40 % | 20, 40, 35 |
+| 6, 2 | 131 to 159 | 71, 28 % | 100, 98, 55 % | 21, 26, 26 |
+| 6, 3 | 130 to 160 | 48, 33, 15 % | 98, 100, 33 % | 23, 34, 34 |
+| 6, 4 | 131 to 161 | 23, 15, 20, 13 % | 100, 80, 23 % | 26, **50**, 43 |
 
-**In bold: 3 turns over the limit of 45.**
+**In bold: 5 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
