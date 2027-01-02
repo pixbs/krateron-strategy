@@ -399,10 +399,12 @@ impl Space {
         self.stand(At::Cloud(cloud), 0.).at
     }
 
-    /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer.
-    pub fn opened(&self, camera: &Camera) -> Option<usize> {
+    /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer, nor
+    /// the planet of free play or that of the week.
+    pub fn opened(&self, camera: &Camera, seconds: f64) -> Option<usize> {
         let far = |[x, y]: &[f64; 2]| (x - camera.at[0]).hypot(y - camera.at[1]);
-        let own = self.own();
+        let [free, week] = self.own();
+        let own = [free, week, self.belt(0, seconds), self.weekly(seconds)];
         let suns = self.suns.iter().chain(&own).map(far).enumerate();
         let (sun, _) = suns.min_by(|a, b| a.1.total_cmp(&b.1))?;
         (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
