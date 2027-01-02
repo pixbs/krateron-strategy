@@ -30,7 +30,7 @@ const VOICES: &[(Who, &str, u8)] = &[
 /// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
-/// the whistle of the kettle.
+/// the whistle of the kettle, the lens of the lamp as it clicks on.
 const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
