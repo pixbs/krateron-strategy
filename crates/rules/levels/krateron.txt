@@ -8,7 +8,7 @@ say loss officer calm
 
 level 129
 coins 2
-par 12
+par 9
 say start officer calm
 say start ring angry
 say start officer calm
@@ -31,8 +31,8 @@ skills green rank2 panels drill
 skills blue rank2 panels drill
 learnt red rank2 walk ram
 spread 5
-goal land 60 turns 3
-stock red 8 8
+goal land 55 turns 3
+stock red 12 8
 stock yellow 6 8
 stock green 6 8
 stock blue 6 8
@@ -57,14 +57,17 @@ yellow rank1 353 360 359
 blue rank1 355 106 113
 when land 40 give blue 198 193
 when land 40 tower 198 193
-hard when round 2 give blue 198 193
-hard when round 2 tower 198 193
-hard par 14
+hard green 232 280-281 285-286 289-290 299-300 303-304 306-307 309
+hard yellow 109-110 115-116 321 352-353 356-357 359-361
+hard blue 106-107 112-113 117-118 121-122 193 198 202 206 209 355
+hard tower 289-290 321 198 193
+hard when land 40
+hard par 12
 
 level 130
 after 129
 coins 2
-par 9
+par 10
 say start pilot calm
 say start siren alarm
 say start ring calm
@@ -87,7 +90,7 @@ learnt blue rank2
 fog
 spread 5
 goal land 60 turns 3
-stock red 3 4
+stock red 1 4
 stock yellow 5 8
 stock blue 14 8
 rival yellow random hostility 20
@@ -109,12 +112,15 @@ yellow rank1 128 313 135 314 130
 blue rank1 5 48
 when land 40 fog off
 hard when never
-hard par 10
+hard rival yellow greedy hostility 60
+hard stock yellow 14 10
+hard stock blue 22 10
+hard par 11
 
 level 131
 after 129
 coins 2
-par 10
+par 12
 say start kettle glad
 say start level calm
 say start ring thinking
@@ -136,7 +142,7 @@ skills green rank2 panels drill
 skills blue rank2 panels drill
 learnt red rank2
 spread 5
-goal land 40 turns 3
+goal land 45 turns 3
 stock red 6 8
 stock yellow 6 8
 stock green 6 8
@@ -178,7 +184,7 @@ hard when round 8 give green 115 120 320 116 321 317 236 319 234 233
 hard when round 8 give blue 222 215 216 254 132 131 256 255
 hard when land 35 energy red 6
 hard stock red 12 8
-hard par 11
+hard par 10
 
 level 132
 after 129
@@ -206,8 +212,8 @@ skills green rank2 panels drill
 skills blue rank2 panels drill
 learnt red rank2
 spread 5
-goal land 40 turns 3
-stock red 8 8
+goal land 38 turns 3
+stock red 10 8
 stock yellow 6 8
 stock green 6 8
 stock blue 6 8
@@ -236,6 +242,7 @@ when round 5 or round 99 red rank1 323
 hard when round 3 red rank3 61 45
 hard when round 5 give red 317 318 322 324 328 329
 hard when round 7 spires 3-4 44-46 49-52 54 56-61
+hard stock yellow 10 8
 hard par 9
 
 level 46

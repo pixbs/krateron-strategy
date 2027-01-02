@@ -534,16 +534,6 @@ impl Save {
         given
     }
 
-    /// The coins of a planet that is not on the map now.
-    pub fn coins_kept(&self) -> u32 {
-        let (id, coins) = AWAY;
-        let [best, hard] = [&self.best, &self.hard].map(|list| list.contains_key(&id));
-        if find(planets(), id).is_some() {
-            return 0;
-        }
-        u32::from(best || hard) * coins + u32::from(hard)
-    }
-
     /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
     /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
@@ -619,9 +609,6 @@ fn named_number(value: &str) -> Option<(String, u32)> {
     let (name, number) = value.split_once(' ')?;
     Some((name.into(), number.parse().ok()?))
 }
-
-/// The planet that waits for a later galaxy, and its coins.
-const AWAY: (u32, u32) = (46, 2);
 
 /// The map before the line `map`: how many planets had to be won for a system, its planets in the order they
 /// opened, and what each gave.
@@ -1370,7 +1357,7 @@ mod tests {
         assert_eq!(skills, all);
         assert!(save.given().contains(&"free") && save.given().contains(&"size6"));
         assert_eq!(save.coins(), 10);
-        // The planet that is not on the map any more.
+        // The last planet of all was on that map too.
         let save = twice(&format!("{}hard 46 70\n", old(&[46])));
         assert_eq!((save.coins(), save.given()), (3, vec!["end"]));
     }

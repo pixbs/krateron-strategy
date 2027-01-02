@@ -1254,12 +1254,12 @@ fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     Ending::won(level, level.first.clone(), win, false, brought)
 }
 
-/// The last planet of the game, with so much of the talk over.
-fn everybody(said: usize) -> Ending {
-    let last = quick(planets().last().expect("the map has planets"), Some("end"));
-    let machine = (Figure::Machine, Mood::Glad, story::line("planet.39.win.3.machine"));
-    let last = self::said(last, "win", &[machine]);
-    Ending { everybody: Everybody::of(&last.state, &last.says, Looks::default()), said, ..last }
+/// The last planet of the game: the line that turns the lights on, or the last picture.
+fn everybody(rests: bool) -> Ending {
+    let level = planets().iter().find(|planet| planet.gives.as_deref() == Some("end"));
+    let last = quick(level.expect("the game has an end"), Some("end"));
+    let all = Everybody::of(&last.state, &last.says, Looks::default()).expect("somebody turns them on");
+    Ending { said: if rests { last.says.len() } else { all.at }, everybody: Some(all), ..last }
 }
 
 fn lost(id: u32) -> Ending {
@@ -1325,8 +1325,8 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
     // All lights go on, and the last picture.
-    ("win-lights", || Shown::scene(|| everybody(0))),
-    ("win-everybody", || Shown::scene(|| everybody(1))),
+    ("win-lights", || Shown::scene(|| everybody(false))),
+    ("win-everybody", || Shown::scene(|| everybody(true))),
     ("win-talk", || {
         Shown::scene(|| {
             let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
@@ -1611,11 +1611,11 @@ mod tests {
     fn the_last_picture_stands_there_alone_until_a_tap() {
         let mut shared = Shared::new(None);
         shared.screen = PHONE;
-        let (mut ending, zones) = (everybody(0), Zones::new(&PHONE));
+        let (mut ending, zones) = (everybody(false), Zones::new(&PHONE));
         let mut stage = Stage::new(&ending.state);
         ending.step(30., &mut shared, &mut stage);
         assert!(ending.rests().is_none(), "the line that turns the lights on is not over");
-        ending.input(&mut shared, Input::Key(Key::Accept));
+        ending.said = ending.says.len();
         let alone =
             |ending: &Ending| ending.controls(&zones).iter().map(|one| one.name.clone()).collect::<Vec<_>>();
         assert_eq!(alone(&ending), ["Next"]);

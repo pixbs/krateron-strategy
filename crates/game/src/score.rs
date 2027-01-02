@@ -147,9 +147,7 @@ impl Save {
         }
         let first = |planet: &&Level| self.has_won(planet);
         let hard = planets().iter().filter(|planet| self.hard.contains_key(&planet.id)).count();
-        planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
-            + hard as u32
-            + self.coins_kept()
+        planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>() + hard as u32
     }
 
     /// R-STAT-05. The coins that can be spent.
@@ -159,7 +157,7 @@ impl Save {
 
     /// As many as there can be: one more for each hard win.
     pub fn all_coins(&self) -> u32 {
-        planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + self.coins_kept()
+        planets().iter().map(|planet| planet.coins + 1).sum::<u32>()
     }
 }
 
