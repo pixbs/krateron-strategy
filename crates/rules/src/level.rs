@@ -216,7 +216,7 @@ fn map() -> &'static Maps {
         return map;
     }
     let mut all = MAP.write().expect("nobody panics with it");
-    *all.get_or_insert_with(|| {
+    all.get_or_insert_with(|| {
         let (mut galaxies, mut planets) = read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}"));
         crate::more::add(&mut galaxies, &mut planets);
         crate::more::next_sky(&mut galaxies, &mut planets);

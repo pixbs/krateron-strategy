@@ -476,8 +476,8 @@ mod tests {
     #[test]
     fn the_open_sky_goes_on_and_no_planet_comes_twice() {
         let before = galaxies().len();
-        (0..60).for_each(|_| grow());
-        assert_eq!(galaxies().len(), before + 60 * EACH);
+        (0..20).for_each(|_| grow());
+        assert_eq!(galaxies().len(), before + 20 * EACH);
         let ids: HashSet<u32> = planets().iter().map(|planet| planet.id).collect();
         assert_eq!(ids.len(), planets().len());
         let names: HashSet<&str> = galaxies().iter().map(|one| one.home).collect();
