@@ -2295,7 +2295,7 @@ mod tests {
     fn an_open_galaxy_has_the_colours_of_its_planets() {
         let ice = kit::PALETTE;
         for screen in SCREENS {
-            let shared = Shared { screen, last: Some(planets()[0].id), ..shown(planets().len(), 0) };
+            let shared = Shared { screen, ..home() };
             let zones = Zones::new(&screen);
             let mut map = Map { flight: None, ..Map::far(&shared, 0) };
             let mut flown = |to: At, over: bool| {
@@ -2342,6 +2342,12 @@ mod tests {
                 flown(At::Cloud(cloud), false);
             }
         }
+    }
+
+    /// All is won, and the last match was on the last planet of the first cloud: there the map opens.
+    fn home() -> Shared {
+        let last = within(clouds()[0].galaxies.end - 1).last().map(|planet| planets()[planet].id);
+        Shared { last, ..shown(planets().len(), 0) }
     }
 
     fn far(shared: &Shared) -> Map {
@@ -2565,8 +2571,7 @@ mod tests {
 
     #[test]
     fn on_a_flight_no_planet_is_painted_for_the_first_time() {
-        let shared = Shared { last: Some(planets()[0].id), ..shown(planets().len(), 0) };
-        let mut all = begin(shared, PHONE, far);
+        let mut all = begin(home(), PHONE, far);
         let frame =
             |(map, shared, picture): &mut (Map, Shared, Picture)| _ = map.frame(shared, 0.02, picture);
         let known = |map: &Map| (0..planets().len()).filter(|planet| map.near.knows(*planet)).count();
