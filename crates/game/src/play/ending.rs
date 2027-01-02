@@ -211,7 +211,8 @@ pub(crate) fn flat(word: &str) -> &'static str {
 /// The rows of the score.
 fn counted(score: &Score, par: u32) -> [Line; 5] {
     let Score { turns, units, bases, more } = *score;
-    let takes = |less: u32| if less > 0 { format!("-{less}") } else { "0".to_owned() };
+    // Nothing was taken, nothing stands there: three zeros above the score read as no points.
+    let takes = |less: u32| if less > 0 { format!("-{less}") } else { String::new() };
     let early = if more > 0 { format!("+{more}") } else { takes(turns.less) };
     [
         Line::Count(word!("end.turns-of", turns = turns.count, par = par), early),
@@ -400,7 +401,8 @@ impl Line {
         match self {
             Line::Name(name) => words::whole(name),
             Line::Count(what, less) => {
-                word!("said.count", what = what.as_str(), less = less.as_str())
+                let less = if less.is_empty() { "0" } else { less.as_str() };
+                word!("said.count", what = what.as_str(), less = less)
             }
             Line::Rule => String::new(),
             Line::Score(score) => word!("said.score", score = *score),
