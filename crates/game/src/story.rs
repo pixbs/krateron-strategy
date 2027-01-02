@@ -176,7 +176,7 @@ mod tests {
                 ["begin", "start", "win"].iter().flat_map(|at| says(&level, at)).map(|(name, _)| name),
             );
             // No ground, colours or people that nobody knows, and no pair that is hard to see.
-            free::scenery(&level);
+            crate::free::scenery(&level);
             let rows = card(&level, Race::Basalt);
             assert!(
                 rows.split('|').count() == 2 && rows.split('|').all(|row| row.chars().count() <= 30),

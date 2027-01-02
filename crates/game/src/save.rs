@@ -7,9 +7,7 @@ use std::fmt::{self, Write as _};
 
 use planet::build::world::{Dress, Look, Race};
 use planet::{Colours, Home};
-use rules::{
-    Command, FREE, Free, GIFTS, Galaxy, Goal, Level, Skill, State, galaxies, planets, sky, weekly,
-};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Goal, Level, Skill, State, galaxies, planets, sky, weekly};
 
 use crate::achievements::Feats;
 use crate::favours::Stand;
