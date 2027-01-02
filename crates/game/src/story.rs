@@ -2,7 +2,7 @@
 //! and when.
 
 use planet::build::world::Race;
-use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies, sky};
+use rules::{Cloud, Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies, sky};
 
 use crate::free;
 use crate::play::line;
@@ -43,12 +43,22 @@ pub(crate) fn planet(id: u32) -> &'static str {
     words::seen(&name).unwrap_or_default()
 }
 
-pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
+/// What the player calls a galaxy.
+pub(crate) fn cloud(cloud: &Cloud) -> &'static str {
+    let name = match sky::of_cloud(&cloud.id) {
+        Some(galaxy) => format!("sky.galaxy.{}", sky::theme(galaxy)),
+        None => format!("cloud.{}", cloud.id),
+    };
+    words::seen(&name).unwrap_or_default()
+}
+
+/// What he calls a solar system.
+pub(crate) fn galaxy(galaxy: &'static Galaxy) -> &'static str {
     let name = match sky::name_of(&galaxy.id) {
         Some(at) => format!("sky.sun.{}", at + 1),
         None => format!("galaxy.{}", galaxy.id),
     };
-    words::seen(&name).unwrap_or_default()
+    words::seen(&name).unwrap_or(&galaxy.id)
 }
 
 /// The name in the file under which a planet has its card and what is said on it.
@@ -149,6 +159,25 @@ mod tests {
         }
         let there =
             words::names().filter(|name| ["galaxy", "planet"].contains(&name.split('.').next().unwrap()));
+        assert_eq!(there.map(str::to_owned).collect::<BTreeSet<_>>(), wanted);
+    }
+
+    #[test]
+    fn the_open_sky_has_all_its_words_and_none_is_left_over() {
+        // All planets have had both their names after twelve galaxies.
+        let clouds = (0..12).map(|galaxy| format!("sky.galaxy.{}", sky::theme(galaxy)));
+        let suns = (1..=sky::NAMES).map(|name| format!("sky.sun.{name}"));
+        let mut wanted: BTreeSet<String> = clouds.chain(suns).collect();
+        for place in (0..12).flat_map(sky::Place::all) {
+            let level = place.level();
+            wanted.insert(format!("sky.{}.name.{}", place.wish().id, place.name()));
+            wanted.insert(format!("{}.card", of(&level)));
+            wanted.extend(["begin", "start", "win"].iter().flat_map(|at| says(&level, at)).map(|(name, _)| name));
+            let rows = card(&level, Race::Basalt);
+            assert!(rows.split('|').count() == 2 && rows.split('|').all(|row| row.chars().count() <= 30), "{rows}");
+            assert!(all(&level, Race::Basalt).iter().all(|page| page.words.chars().count() <= 136));
+        }
+        let there = words::names().filter(|name| name.starts_with("sky."));
         assert_eq!(there.map(str::to_owned).collect::<BTreeSet<_>>(), wanted);
     }
 

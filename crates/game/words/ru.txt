@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The solar systems are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -65,7 +65,7 @@ key.guide: Справка
 key.title: Krateron
 key.play: Играть
 key.free: Свободная игра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
@@ -241,6 +241,9 @@ guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
 guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
+fog.name: Туман
+fog.text: Твоих здесь ещё не было. Отряд не войдёт, пока туман не рассеется.
+fog.before: Это последнее, что было видно. Отряд не войдёт, пока снова не станет видно.
 guarded.nobody: Никто
 missed.name: Не сюда
 missed.text: Ничего не куплено.
@@ -284,6 +287,7 @@ stuck.open: Отведи отряд назад, и игра продолжитс
 rival.lost-base: {side} потеряли базу
 rival.lost-base-text ore=0: Они ставят новую базу.
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.lost-base-fog: Если у них есть новая, то она в тумане.
 rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
@@ -533,8 +537,8 @@ advice.ore: Ты копишь руду. В запасе от неё нет то�
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
+map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
+map.swipe: Твои планеты: {won} из {all}. Листай к другим галактикам.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
@@ -544,6 +548,11 @@ map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
+cloud.home: Родные края
+cloud.lost: Пропажи
+cloud.swapped: Обмен домами
+cloud.far: На отшибе
+cloud.sky: Открытое небо
 
 # THE WEEKLY PLANET
 week.name: Планета недели
@@ -663,6 +672,7 @@ who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
 who.level: Ватерпас
+who.needle: Игла
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

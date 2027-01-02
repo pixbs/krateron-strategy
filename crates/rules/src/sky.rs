@@ -260,6 +260,9 @@ pub fn reach(count: u32) {
     if WHOLE.get().map_or(0, |(count, _)| count) == count {
         return;
     }
+    if count == 0 {
+        return WHOLE.set(None);
+    }
     let mut whole = level::map().clone();
     for galaxy in 0..count {
         let begins = whole.galaxies.len();

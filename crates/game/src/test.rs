@@ -213,7 +213,7 @@ impl Page {
                 rows
             }
             Page::Systems { talks } => {
-                let system = |(system, galaxy): (usize, &Galaxy)| {
+                let system = |(system, galaxy): (usize, &'static Galaxy)| {
                     let more = if talks { String::new() } else { won(&galaxy.planets) };
                     row(story::galaxy(galaxy), more, Act::Open(Page::Planets { system, talks }))
                 };

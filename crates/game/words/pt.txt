@@ -8,7 +8,7 @@
 #   Lady       Senhora                Commander  Comandante
 #   Siren      Sirene, "ela"          Knight     Cavaleiro          Pilot  Piloto
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Obsidiana, Galena, Âmbar, Sílex (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -81,7 +81,7 @@ key.guide: Guia
 key.title: Krateron
 key.play: Jogar
 key.free: Jogo livre
-key.galaxies: Galáxias
+key.galaxy: Galáxia
 key.page-before: Anterior
 key.next-page: Próxima
 key.find: Buscar
@@ -260,6 +260,9 @@ guarded.tower: Há uma torre ao lado.
 guarded.high-tower: Há um torreão ao lado.
 guarded.needs: Precisa de patente {rank}.
 guarded.never: Ninguém entra enquanto ele tiver energia.
+fog.name: Névoa
+fog.text: Ninguém esteve aqui. Nenhuma unidade entra até a névoa sumir.
+fog.before: Era assim da última vez. Nenhuma unidade entra até você ver de novo.
 guarded.nobody: Ninguém
 missed.name: Aí não
 missed.text: Nada foi comprado.
@@ -291,6 +294,7 @@ stuck.open: Recue uma unidade e o jogo continua.
 rival.lost-base: O {side} perdeu uma base
 rival.lost-base-text ore=0: Ele funda outra.
 rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
+rival.lost-base-fog: Se ele fundou outra, ela está na névoa.
 rival.cut: O {side} foi dividido em dois
 rival.cut-energy: Mais 1 de minério para ele. Bom, se as unidades de lá ficarem sem energia.
 rival.cut-ore: Ruim para você: a nova base dá a ele mais 1 de minério.
@@ -464,8 +468,8 @@ advice.units: Ele tinha mais unidades. Cada uma toma uma casa por turno.
 advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para nada.
 advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o lado vazio.
 
-map.galaxies: Galáxias
-map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
+map.tap-system: Seus planetas: {won} de {all}. Toque num sistema solar.
+map.swipe: Seus planetas: {won} de {all}. Deslize para outras galáxias.
 map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
 map.closed: Bloqueado
 map.win-first: Vença {planets} primeiro.
@@ -475,6 +479,11 @@ map.win: Vença {galaxy}
 map.win-of: Vença {needs} de {all}
 map.you-have: Você tem
 map.you-get: Prêmio
+cloud.home: Lar
+cloud.lost: Coisas perdidas
+cloud.swapped: Casas trocadas
+cloud.far: Lá longe
+cloud.sky: Céu aberto
 
 # THE WEEKLY PLANET
 week.name: Planeta semanal
@@ -584,6 +593,7 @@ who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
 who.level: Nível
+who.needle: Agulha
 
 said.unit: unidade, patente {rank}
 said.free: livre
