@@ -654,8 +654,8 @@ mod tests {
 
     #[test]
     fn through_a_gate_a_unit_sinks_at_one_tower_and_comes_up_at_the_other() {
-        let text = "level 1\nplanet 4\nland 0-60\nskills tower high gate\nlearnt red tower high gate
-            rival blue still\nred 0-60\nblue 100\nland 100\nbase 0 100\ntower 4 38\nred rank1 3";
+        let text = "level 1\nplanet 4\nland 0-60 100\nskills tower high gate\nlearnt red tower high gate
+            rival blue greedy hostility 0\nred 0-60\nblue 100\nbase 0 100\ntower 4 38\nred rank1 3";
         let before = rules::read_levels(text).unwrap().remove(0).first;
         let side = Side::Red;
         let to = (0..61).find(|&to| gate(&before, 3, to, side).is_some()).unwrap();
