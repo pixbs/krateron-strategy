@@ -21,10 +21,10 @@ Lost things. Planets 62 to 65, `mica.txt`. 62 first, then 63 and 64 in any order
 
 | Planet | Idea of its own | n, land | Red starts with | Blue: how it plays, hostility, has, starts with | Won by | How it is lost | Midway |
 |---|---|---|---|---|---|---|---|
-| 62 The window | A lit hill: four panes of bright panels feed two high towers, and nobody gets in. In round 5 their own order puts all of it out. One takes the land around, outlasts the light, and then takes the hill | 3, 24 | base at the foot of the hill, 4 tiles, 2 units, 8 ore | random 40, Rank 2, Bright panels; the hill, 7 tiles: base, four of panels, two high towers that face each other, 3 units | 60 % for 3 turns | The crew takes the land around the hill while it is closed | `when round 5`: `clear` the panels and the towers, `colours ash` |
-| 63 The search | Three places to search, at the ends of three tongues of land. One holds ore, one energy, and one a crew that was switched off and is not now. Nobody knows which holds what | 4, 34 | base in the south, 5 tiles, 2 units, 6 ore | short 40, Rank 2; base in the north, 8 tiles, 2 units | 60 % for 3 turns: the rule of its search | The box is opened while the units are far: its crew stands behind them | `when tile` the shed `taken`: `ore red 5`. `when tile` the well `taken`: `energy red 6`. `when tile` the box `taken`: `give blue` two tiles beside it with a unit of rank 1 and one of rank 2 |
+| 62 The window | A lit hill: four panes of bright panels feed two high towers, and nobody gets near. In round 5 their own order puts all of it out. One takes the land around, outlasts the light, and then takes the hill | 3, 24 | base at the foot of the hill, 4 tiles, 2 units, 8 ore | random 40, Rank 2, Bright panels; the hill, 7 tiles: base, four of panels, two high towers that face each other, 2 tiles beside it, 2 units | 60 % for 3 turns | The crew takes the land around the hill while it is closed | `when round 5`: `clear` the panels and the towers, `colours ash` |
+| 63 The search | Three places to search, at the ends of three tongues of land. One holds ore, one energy, and one a crew that was switched off and is not now. Nobody knows which holds what | 4, 37 | base in the south, 5 tiles, 2 units, 10 ore | short 40, Rank 2; base in the north, 8 tiles, 2 units | 60 % for 3 turns: the rule of its search | The box is opened while the units are far: its crew stands beside them, and its rank 2 takes a rank 1 | `when tile` the shed `taken`: `ore red 5`. `when tile` the well `taken`: `energy red 6`. `when tile` the box `taken`: `give blue` the three tiles behind it, a unit of rank 1 on one, one of rank 2 on another, a base on the third |
 | 64 Three lamps | Red starts rich: three lamps, bright panels, and three drills. One lamp feeds one drill. They go out in rounds 3, 5 and 7. One wins with the ore of the first rounds, or has land and panels of its own that feed the drills | 4, 31 | base, 9 tiles, three lamps in a row behind it, three drills before it, 2 units, 6 ore. Has learnt Bright panels | greedy 40, Rank 2, Drill; base in the north, 9 tiles, two drills, 3 units, one of rank 2 | 60 % for 3 turns | The ore is kept, the lamps go out, the drills stand still, and Blue has more units | `when round 3`, `when round 5`, `when round 7`: `clear` one lamp each, with the last `colours ink` |
-| 65 The dark house, last | No light is left: fog, and the only light is Red's. Energy wins, 16 a turn. Land, units and towers see 2 tiles, and Blue knows only what it sees: panels at the rim are seen and taken, panels 3 tiles deep in own land are not. Nobody steps onto a tile never seen, and sight grows only when a turn ends: so Red lights the way one turn ahead | 4, 36 | base in the south, 5 tiles, 2 units, 8 ore. Has learnt Panels and Bright panels | short 60, Rank 2; base in the north, 10 tiles, 3 units | `goal energy 16` | Blue holds 60 % for 3 turns, or takes the panels at the rim faster than Red builds | `when land 30`: `colours ash` |
+| 65 The dark house, last | No light is left: fog, and the only light is Red's. Energy wins, 22 a turn. Land, units and towers see 2 tiles, and Blue knows only what it sees: panels at the rim are seen and taken, panels 3 tiles deep in own land are not. Nobody steps onto a tile never seen, and sight grows only when a turn ends: so Red lights the way one turn ahead | 4, 35 | base in the heart of the south, 5 tiles, 2 units, one of rank 2, 8 ore. Has learnt Panels and Bright panels | short 40, Rank 2; base in the north, 10 tiles, 2 units | `goal energy 22` | Blue holds 60 % for 3 turns, or takes the panels at the rim faster than Red builds | `when land 30`: `colours ash` |
 
 Red has Rank 2 at the start on all four. 62 needs no more than Rank 2, Panels and Drill. 64 and 65 use Bright panels, which 62 has given.
 
@@ -33,14 +33,14 @@ Red has Rank 2 at the start on all four. 62 needs no more than Rank 2, Panels an
 | 62 | One light is still on, in case / somebody comes home. Not long. | A round hill in the middle, all of it lit: Blue's base, four panels and two high towers around it: the window. Land all around it. Red's base at its south foot |
 | 63 | A shed, a well and a box. / It has not looked in them yet. | A middle field and three tongues of land, each with a round end, and in the middle of each end a thing under spires, the only ones here. The shed lies in the south-west, beside Red's base, the well in the east, the box in the north-west, beside Blue. Red in the south, Blue in the north |
 | 64 | Three lamps feed your drills. / They go out, one by one. | One round land. Red's base in the south with its three lamps in a row behind it, away from Blue, and its three drills in a row before it. Blue in the north |
-| 65 | The last light is out. / Be one: 16 energy a turn. | A broad land in the south, so deep that its heart lies three tiles from every border. A neck. Blue's land in the north |
+| 65 | The last light is out. / Be one: 22 energy a turn. | A broad land in the south, so deep that its heart lies three tiles from every border. A neck. Blue's land in the north |
 
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
-| 62 | The light was mended. The order still runs | The light lasts 8 rounds. HARD62 |
+| 62 | The light was mended. The order still runs | The light lasts 8 rounds. The crew has one unit more and attacks twice as often |
 | 63 | All things were put back, in other places | The box stands beside Red's base, the shed beside Blue. Both units in the box have rank 2 |
 | 64 | The lamps were mended, and the order has had practice | They go out in rounds 3, 4 and 5 |
-| 65 | The yearly test of the lights. Nobody told the crews | 20 energy a turn. Blue has two units more |
+| 65 | The yearly test of the lights. Nobody told the crews | 26 energy a turn, and the crews attack more |
 
 ## The words
 
@@ -54,7 +54,7 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | start | Hood, calm | Then stop the order. |
 | start | Machine, calm | To stop order: use switch. Switch is not lost. Place of switch: not known. |
 | start | Machine, calm | New light found. Colour: red. Order: lights off. Crew is sent. |
-| start | Ring, thinking `high` | We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets onto that hill for 5 rounds. |
+| start | Ring, thinking `high` | We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets near that hill for 5 rounds. |
 | midway | Machine, calm | Lights off. Order carried out. Good. |
 | midway | Machine, worried | Towers report: no light. Reason: lights are off. Order was: lights off. Good. |
 | midway | Ring, calm | Their panels are gone, and no tower stops us. Now take the hill. |
@@ -122,7 +122,7 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | start | Machine, calm | Search for switch goes on. Light for search: none. |
 | start | Hood, worried | I cannot see my own visor. |
 | start | Ring, thinking | We carry light. Our land is lit wherever we stand. Here it is the only light there is. |
-| start | Ring, calm | Make 16 energy a turn, and this house is lit. The crews switch off what they see: build deep in our land. |
+| start | Ring, calm | Make 22 energy a turn, and this house is lit. The crews switch off what they see: build deep in our land. |
 | midway | Machine, surprised | Light found. Source: not a lamp. Colour: red. |
 | midway | Machine, thinking | Light was not ordered. Light is on anyway. |
 | win | Machine, calm | House is lit. Source: visitors. Question: is somebody home? |
@@ -135,7 +135,7 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | win | Machine, low | Door stays open too. Reason: somebody came home. |
 | again | Machine, calm | Lights are on. Visitors are known. Come in. |
 | hardstart | Machine, calm | Yearly test of lights. All lights off. Crews were not told. Reason: it is a test. |
-| hardstart | Ring, low | So it is dark again, and they switch off whatever shines. 20 energy a turn this time. |
+| hardstart | Ring, low | So it is dark again, and they switch off whatever shines. 26 energy a turn this time. |
 | visit | Machine | Lights: on. Door: open. / Switch: under lid. Not in use. |
 
 ### After a loss, on every planet

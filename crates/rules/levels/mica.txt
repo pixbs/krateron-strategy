@@ -1,4 +1,5 @@
 # Mica, the switch that is not lost: the Machine and its own crews. The form of the lines: `map.txt`.
+checked
 star sun 11
 say loss machine calm
 
@@ -36,30 +37,30 @@ goal land 60 turns 3
 stock red 8 6
 stock blue 2 0
 rival blue random hostility 40
-race blue keep
+race blue keep saucer
 ground moss
 colours moss
 land 0-10 13 15 22 28 29 37-42 87 88
 red 38 40-42
-blue 0-2 4-8 13 28
+blue 1 2 4-8 13 28
 base 5 41
 panels 1 2 7 8
 high 4 6
 red rank1 40 42
-blue rank1 28 0 13
+blue rank1 28 13
 when round 5 clear 1 2 4 6-8
 when round 5 colours ash
 hard when round 8 clear 1 2 4 6-8
 hard when round 8 colours ash
 hard rival blue random hostility 80
-hard blue 0-2 4-8 13 28 10
-hard blue rank1 28 0 13 10
-hard par 11
+hard blue 0-2 4-8 13 28
+hard blue rank1 0 13 28
+hard par 10
 
 level 63
 after 62
 coins 1
-par 8
+par 7
 say start machine calm
 say start machine calm
 say start hood glad
@@ -87,10 +88,10 @@ learnt red rank2
 learnt blue rank2
 spread 0
 goal land 60 turns 3
-stock red 8 6
+stock red 10 6
 stock blue 8 6
 rival blue short hostility 40
-race blue keep
+race blue keep saucer
 ground moss
 colours ash
 land 0-9 11 15 17-22 24-26 34-36 39 46-49 51 60 61 66 68-70 100
@@ -109,8 +110,8 @@ hard when tile 46 taken ore red 5
 hard when tile 18 taken energy red 6
 hard when tile 68 taken blue rank2 69 70
 hard when tile 68 taken give blue 66
-hard stock red 5 6
-hard par 11
+hard stock red 8 6
+hard par 9
 
 level 64
 after 62
@@ -146,7 +147,7 @@ goal land 60 turns 3
 stock red 6 0
 stock blue 10 4
 rival blue greedy hostility 40
-race blue keep
+race blue keep saucer
 ground moss
 colours ash
 land 0-24 34 47 51 70 71 100
@@ -198,19 +199,22 @@ skills blue rank2
 learnt red rank2 panels bright
 learnt blue rank2
 spread 5
-goal energy 20
+goal energy 22
 stock red 8 6
-stock blue 6 6
-rival blue short hostility 20
-race blue keep
+stock blue 2 6
+rival blue short hostility 40
+race blue keep saucer
 ground moss
 colours ink
+fog
 land 0-11 15-24 33 34 51 52 95-100 159-161
 red 1-3 6 7
 blue 34 51 95-100 160 161
 base 2 99
-red rank1 1 3
-blue rank1 34 51 100
+red rank1 1
+red rank2 3
+blue rank1 34 51
 when land 30 colours ash
-hard goal energy 25
+hard goal energy 26
+hard rival blue short hostility 60
 hard par 10

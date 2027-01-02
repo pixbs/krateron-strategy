@@ -1,0 +1,91 @@
+# Saucer. The machines of Galena once more: two of their orders run at once.
+galaxy.mica: Mica
+galaxy.mica.loss.1.machine: Luz encontrada, cor vermelha. Luzes desligadas. Ordem cumprida. Boa noite.
+
+planet.62: Janela
+planet.62.card: Ainda há uma luz acesa, caso|alguém volte. Por enquanto.
+planet.62.start.1.machine: Uma luz está acesa. Motivo: alguém pode voltar para casa.
+planet.62.start.2.machine: Ordem encontrada: luzes desligadas. Ordem em curso. Tempo restante desta luz: 5 turnos.
+planet.62.start.3.hood: Então cancela a ordem.
+planet.62.start.4.machine: Para cancelar ordem: usar interruptor. Interruptor não está perdido. Local do interruptor: desconhecido.
+planet.62.start.5.machine: Nova luz encontrada. Cor: vermelha. Ordem: luzes desligadas. Equipe enviada.
+planet.62.start.6.ring: Aquela luz tem que ficar acesa. Alimenta dois torreões: por 5 turnos ninguém chega perto da colina. Para a equipe, somos mais uma luz.
+planet.62.midway.1.machine: Luzes desligadas. Ordem cumprida. Bom.
+planet.62.midway.2.machine: Torreões informam: sem luz. Motivo: luzes desligadas. Ordem era: luzes desligadas. Bom.
+planet.62.midway.3.ring: Ela ficou sem painéis, e nenhum torreão nos barra mais. Agora tome a colina.
+planet.62.win.1.machine: Luz desligada. Alguém pode voltar para casa e não ver nada.
+planet.62.win.2.ring: Nos próximos planetas ainda há luzes acesas. Não por muito tempo. Vamos ajudar a máquina a procurar o interruptor.
+planet.62.win.3.machine: Coisa encontrada sob painéis escuros: sol forte. Com ele, painéis dão 3. Para viagem. Motivo: luz faz falta.
+planet.62.win.4.hood: Ela nos deu um presente. Acho que ela gosta da gente.
+planet.62.win.5.machine: Coisa desconhecida encontrada. Forma: capa. Não é o interruptor.
+planet.62.again.1.machine: Luz estava acesa. Luz está desligada. Visitas são as mesmas.
+planet.62.hardstart.1.machine: Luz consertada. Luz acesa.
+planet.62.hardstart.2.machine: Ordem em curso: luzes desligadas. Tempo restante: 8 turnos.
+planet.62.hardstart.3.ring: Ela consertou a luz e manteve a ordem. Desta vez a colina fica fechada por 8 turnos.
+planet.62.visit.1.machine: Luz: desligada. Visitas: houve.|Bilhete: deixar porta aberta.
+
+planet.63: Busca
+planet.63.card: Um galpão, um poço e uma caixa.|Ela ainda não olhou lá dentro.
+planet.63.start.1.machine: Procurar interruptor. Lista: galpão, poço, caixa. Sequência: qualquer uma.
+planet.63.start.2.machine: Regra de busca: olhar 60% de um planeta por 3 turnos. Depois disso, a coisa consta como inexistente.
+planet.63.start.3.hood: Eu sou bom em achar coisas. As coisas é que me acham.
+planet.63.start.4.machine: Capa revistada. Encontradas: duas canetas. Não são o interruptor.
+planet.63.start.5.ring: Três lugares, cada um na ponta de uma língua de terra. Em cada um há alguma coisa. Ela não sabe o quê.
+planet.63.midway.1.machine: Galpão revistado. Encontrado: 5 de minério. Não é o interruptor. Pode ficar.
+planet.63.midway2.1.machine: Poço revistado. Encontrado: 6 de energia, um pouco molhada. Não é o interruptor.
+planet.63.midway3.1.machine: Caixa aberta. Encontrada: equipe, desligada. Equipe não está mais desligada.
+planet.63.midway3.2.hood: Fecha. Fecha a caixa.
+planet.63.midway3.3.machine: Caixa não tem tampa. Tampa está em uso.
+planet.63.win.1.machine: Busca concluída. Resultado: barbante, mais barbante, um bilhete.
+planet.63.win.2.ring: O que diz o bilhete?
+planet.63.win.3.machine: Bilhete diz: interruptor não está aqui.
+planet.63.win.4.hood: Quem escreveu isso?
+planet.63.win.5.machine: Letra é letra própria. Data: desconhecida. Bilhete volta para o lugar.
+planet.63.again.1.machine: Procurar de novo. Motivo: coisas podem ter mudado de lugar. Coisas não mudam de lugar.
+planet.63.hardstart.1.machine: Tudo foi guardado. Regra diz: guardar as coisas. Regra não diz onde.
+planet.63.hardstart.2.ring: Então a caixa não está mais onde estava. Pode estar bem ao nosso lado, e a equipe dentro dela é mais forte.
+planet.63.visit.1.machine: Galpão: barbante. Poço: idem.|Caixa aberta. Bilhete guardado.
+
+planet.64: Três lâmpadas
+planet.64.card: Três lâmpadas para suas brocas.|Elas se apagam, uma a uma.
+planet.64.start.1.machine: Três lâmpadas encontradas. Todas acesas. Busca continua com luz boa.
+planet.64.start.2.machine: Ordem em curso: luzes desligadas. Lâmpada 1: turno 3. Lâmpada 2: turno 5. Lâmpada 3: turno 7.
+planet.64.start.3.hood: E depois?
+planet.64.start.4.machine: Depois, busca continua com luz ruim.
+planet.64.start.5.ring: Aqui as lâmpadas são nossos painéis. Cada uma alimenta uma broca, que dá 2 de minério. Quando ela se apaga, nossa terra assume.
+planet.64.midway.1.machine: Lâmpada 1 desligada. Ordem cumprida. Duas lâmpadas encontradas.
+planet.64.midway2.1.machine: Lâmpada 2 desligada. Uma lâmpada encontrada.
+planet.64.midway2.2.hood: Ela precisa mesmo contar?
+planet.64.midway3.1.machine: Lâmpada 3 desligada. Nenhuma lâmpada encontrada. Busca continua pelo tato.
+planet.64.midway3.2.ring: Agora está escuro. Quem alimenta nossas brocas é a terra, e os painéis que nós construímos.
+planet.64.win.1.machine: Busca concluída. Interruptor não encontrado. Lâmpadas: nenhuma.
+planet.64.win.2.hood: Você podia parar de dar essa ordem.
+planet.64.win.3.machine: Ordem não pode ser cancelada. Para cancelar ordem: usar interruptor.
+planet.64.win.4.hood: Eu sabia que ela ia dizer isso.
+planet.64.win.5.machine: Capa revistada. Encontrada: uma colher. Não é o interruptor. Dono da colher: desconhecido.
+planet.64.again.1.machine: Três lâmpadas encontradas. Todas desligadas. A conta bate.
+planet.64.hardstart.1.machine: Três lâmpadas consertadas. Todas acesas.
+planet.64.hardstart.2.machine: Com a prática, ordem vai mais rápido. Lâmpada 1: turno 3. Lâmpada 2: turno 4. Lâmpada 3: turno 5.
+planet.64.visit.1.machine: Lâmpadas: 0. Painéis: alguns.|A ordem não sabe dos vermelhos.
+
+planet.65: Casa escura
+planet.65.card: A última luz se foi. Seja uma:|22 de energia por turno.
+planet.65.start.1.machine: Última luz desligada. Alguém pode voltar para casa e não ver nada.
+planet.65.start.2.machine: Busca do interruptor continua. Luz para buscar: nenhuma.
+planet.65.start.3.hood: Não enxergo um palmo diante do visor.
+planet.65.start.4.ring: Nós trazemos luz. Onde estamos, nossa terra brilha. Aqui, é a única luz que existe.
+planet.65.start.5.ring: Produza 22 de energia por turno, e a casa se ilumina. As equipes desligam o que veem: construa bem no fundo da nossa terra.
+planet.65.midway.1.machine: Luz encontrada. Fonte: não é lâmpada. Cor: vermelha.
+planet.65.midway.2.machine: Ninguém ordenou esta luz. Luz está acesa mesmo assim.
+planet.65.win.1.machine: Casa iluminada. Fonte: visitas. Pergunta: tem alguém em casa?
+planet.65.win.2.ring: Ela está perguntando a você.
+planet.65.win.3.machine: Resposta encontrada. Tem alguém em casa. Ordem cancelada: luzes desligadas. Motivo: não há mais motivo.
+planet.65.win.4.hood: E o interruptor?
+planet.65.win.5.machine: Interruptor encontrado. Local: sob a tampa. Tampa não foi revistada. Motivo: quem procurava era a tampa.
+planet.65.win.6.hood: Estava na cabeça dela o tempo todo.
+planet.65.win.7.machine: Cabeça: desconhecida. Interruptor não faz falta. Luzes ficam acesas.
+planet.65.win.8.machine: Porta também fica aberta. Motivo: alguém voltou para casa.
+planet.65.again.1.machine: Luzes acesas. Visitas conhecidas. Favor entrar.
+planet.65.hardstart.1.machine: Teste anual: luzes desligadas. Equipes não foram avisadas. Motivo: é um teste.
+planet.65.hardstart.2.ring: Então está escuro de novo, e as equipes desligam tudo o que brilha. Desta vez são 26 de energia por turno.
+planet.65.visit.1.machine: Luzes: acesas. Porta: aberta.|Interruptor sob tampa, sem uso.

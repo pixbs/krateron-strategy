@@ -1,0 +1,91 @@
+# Saucer
+galaxy.mica: Glimmer
+galaxy.mica.loss.1.machine: Licht gefunden, Farbe: Rot. Licht aus. Befehl ausgeführt. Gute Nacht.
+
+planet.62: Das Fenster
+planet.62.card: Ein Licht bleibt an, falls|jemand heimkommt. Noch.
+planet.62.start.1.machine: Ein Licht ist an. Grund: Es könnte jemand heimkommen.
+planet.62.start.2.machine: Befehl gefunden: Licht aus. Befehl läuft. Restzeit für dieses Licht: 5 Runden.
+planet.62.start.3.hood: Dann stopp den Befehl.
+planet.62.start.4.machine: Zum Stoppen: Schalter benutzen. Schalter ist nicht verloren. Ort des Schalters: unbekannt.
+planet.62.start.5.machine: Neues Licht gefunden. Farbe: Rot. Befehl: Licht aus. Trupp ist unterwegs.
+planet.62.start.6.ring: Das Licht soll anbleiben. Es füttert zwei Hochtürme: 5 Runden kommt niemand an den Hügel heran. Für ihren Trupp sind wir das nächste.
+planet.62.midway.1.machine: Licht aus. Befehl ausgeführt. Gut.
+planet.62.midway.2.machine: Türme melden: kein Licht. Grund: Licht ist aus. Befehl war: Licht aus. Gut.
+planet.62.midway.3.ring: Ihre Solarzellen sind weg, und kein Turm hält uns mehr auf. Jetzt nimm den Hügel.
+planet.62.win.1.machine: Licht ist aus. Es könnte jemand heimkommen und nichts sehen.
+planet.62.win.2.ring: Auf den nächsten Planeten sind noch Lichter an. Nicht mehr lange. Wir helfen ihr, den Schalter zu suchen.
+planet.62.win.3.machine: Unter dunklen Solarzellen gefunden: volle Sonne. Solarzellen geben damit 3. Mitnehmen. Grund: Licht wird gebraucht.
+planet.62.win.4.hood: Sie hat uns etwas geschenkt. Ich glaube, sie mag uns.
+planet.62.win.5.machine: Unbekanntes Ding gefunden. Form: Umhang. Es ist nicht der Schalter.
+planet.62.again.1.machine: Licht war an. Licht ist aus. Besucher sind dieselben.
+planet.62.hardstart.1.machine: Licht ist repariert. Licht ist an.
+planet.62.hardstart.2.machine: Befehl läuft: Licht aus. Restzeit: 8 Runden.
+planet.62.hardstart.3.ring: Sie hat das Licht repariert und den Befehl behalten. Diesmal ist der Hügel 8 Runden lang zu.
+planet.62.visit.1.machine: Licht: aus. Besucher: waren da.|Zettel: Tür offen lassen.
+
+planet.63: Die Suche
+planet.63.card: Schuppen, Brunnen, Kiste.|Da hat sie noch nicht gesucht.
+planet.63.start.1.machine: Schalter suchen. Suchliste: Schuppen, Brunnen, Kiste. Reihenfolge: beliebig.
+planet.63.start.2.machine: Suchregel: 60 % eines Planeten ansehen, 3 Züge lang. Danach gilt ein Ding als nicht vorhanden.
+planet.63.start.3.hood: Im Finden bin ich gut. Die Sachen finden mich.
+planet.63.start.4.machine: Umhang durchsucht. Gefunden: zwei Stifte. Sie sind nicht der Schalter.
+planet.63.start.5.ring: Drei Orte, jeder am Ende einer Landzunge. In jedem liegt etwas. Sie weiß nicht, was.
+planet.63.midway.1.machine: Schuppen durchsucht. Gefunden: 5 Erz. Es ist nicht der Schalter. Behalten.
+planet.63.midway2.1.machine: Brunnen durchsucht. Gefunden: 6 Energie, etwas nass. Es ist nicht der Schalter.
+planet.63.midway3.1.machine: Kiste geöffnet. Gefunden: Trupp, ausgeschaltet. Trupp ist jetzt nicht mehr ausgeschaltet.
+planet.63.midway3.2.hood: Mach sie zu. Mach die Kiste zu.
+planet.63.midway3.3.machine: Kiste hat keinen Deckel. Deckel ist in Gebrauch.
+planet.63.win.1.machine: Suche beendet. Ergebnis: Schnur, noch mehr Schnur, ein Zettel.
+planet.63.win.2.ring: Was steht auf dem Zettel?
+planet.63.win.3.machine: Auf dem Zettel steht: Schalter ist nicht hier.
+planet.63.win.4.hood: Wer hat das geschrieben?
+planet.63.win.5.machine: Schrift ist eigene Schrift. Datum: unbekannt. Zettel wird zurückgelegt.
+planet.63.again.1.machine: Noch einmal suchen. Grund: Dinge könnten gewandert sein. Dinge wandern nicht.
+planet.63.hardstart.1.machine: Alle Dinge wurden zurückgelegt. Regel sagt: Dinge zurücklegen. Regel sagt nicht, wohin.
+planet.63.hardstart.2.ring: Die Kiste steht also nicht mehr, wo sie war. Vielleicht direkt neben uns, und ihr Trupp ist stärker.
+planet.63.visit.1.machine: Schuppen, Brunnen: nur Schnur.|Kiste: offen. Zettel: zurück.
+
+planet.64: Drei Lampen
+planet.64.card: Drei Lampen für deine Bohrer.|Eine nach der anderen geht aus.
+planet.64.start.1.machine: Drei Lampen gefunden. Alle an. Suche geht weiter, bei gutem Licht.
+planet.64.start.2.machine: Befehl läuft: Licht aus. Lampe 1: Runde 3. Lampe 2: Runde 5. Lampe 3: Runde 7.
+planet.64.start.3.hood: Und dann?
+planet.64.start.4.machine: Dann geht Suche weiter, bei schlechtem Licht.
+planet.64.start.5.ring: Hier sind die Lampen unsere Solarzellen. Jede füttert einen Bohrer, und der gibt 2 Erz. Ist sie aus, muss unser Land ihn füttern.
+planet.64.midway.1.machine: Lampe 1 aus. Befehl ausgeführt. Zwei Lampen gefunden.
+planet.64.midway2.1.machine: Lampe 2 aus. Eine Lampe gefunden.
+planet.64.midway2.2.hood: Muss sie die auch noch zählen?
+planet.64.midway3.1.machine: Lampe 3 aus. Keine Lampe gefunden. Suche geht weiter, durch Tasten.
+planet.64.midway3.2.ring: Jetzt ist es dunkel. Die Bohrer füttern wir mit Land und mit Solarzellen, die wir selbst bauen.
+planet.64.win.1.machine: Suche beendet. Schalter nicht gefunden. Lampen: keine.
+planet.64.win.2.hood: Du könntest den Befehl einfach nicht mehr geben.
+planet.64.win.3.machine: Befehl ist nicht zu stoppen. Zum Stoppen: Schalter benutzen.
+planet.64.win.4.hood: Ich wusste, dass sie das sagt.
+planet.64.win.5.machine: Umhang durchsucht. Gefunden: ein Löffel. Es ist nicht der Schalter. Besitzer des Löffels: unbekannt.
+planet.64.again.1.machine: Drei Lampen gefunden. Alle aus. Zahl stimmt.
+planet.64.hardstart.1.machine: Drei Lampen repariert. Alle an.
+planet.64.hardstart.2.machine: Befehl läuft schneller, dank Übung. Lampe 1: Runde 3. Lampe 2: Runde 4. Lampe 3: Runde 5.
+planet.64.visit.1.machine: Lampen: 0. Solarzellen: rote.|Davon weiß der Befehl nichts.
+
+planet.65: Das dunkle Haus
+planet.65.card: Das letzte Licht ist aus.|Sei eins: 22 Energie pro Zug.
+planet.65.start.1.machine: Letztes Licht ist aus. Es könnte jemand heimkommen und nichts sehen.
+planet.65.start.2.machine: Suche nach Schalter geht weiter. Licht für die Suche: keins.
+planet.65.start.3.hood: Ich sehe das eigene Visier vor Augen nicht.
+planet.65.start.4.ring: Wir haben Licht dabei. Wo wir stehen, leuchtet unser Land. Ein anderes Licht gibt es hier nicht.
+planet.65.start.5.ring: Mach 22 Energie pro Zug, dann ist das Haus hell. Die Trupps schalten aus, was sie sehen: Bau tief in unserem Land.
+planet.65.midway.1.machine: Licht gefunden. Quelle: keine Lampe. Farbe: Rot.
+planet.65.midway.2.machine: Licht wurde nicht befohlen. Licht ist trotzdem an.
+planet.65.win.1.machine: Haus ist hell. Quelle: Besucher. Frage: Ist jemand zu Hause?
+planet.65.win.2.ring: Sie fragt dich.
+planet.65.win.3.machine: Antwort gefunden. Es ist jemand zu Hause. Befehl gestoppt: Licht aus. Grund: Es gibt keinen Grund mehr.
+planet.65.win.4.hood: Und der Schalter?
+planet.65.win.5.machine: Schalter gefunden. Ort: unter dem Deckel. Deckel wurde nicht durchsucht. Grund: Deckel hat gesucht.
+planet.65.win.6.hood: Sie hatte ihn die ganze Zeit auf dem Kopf.
+planet.65.win.7.machine: Kopf: unbekannt. Schalter wird nicht gebraucht. Licht bleibt an.
+planet.65.win.8.machine: Tür bleibt auch offen. Grund: Es ist jemand heimgekommen.
+planet.65.again.1.machine: Licht ist an. Besucher sind bekannt. Bitte hereinkommen.
+planet.65.hardstart.1.machine: Jährlicher Test: Licht aus. Trupps wurden nicht informiert. Grund: Es ist ein Test.
+planet.65.hardstart.2.ring: Also ist es wieder dunkel, und sie schalten aus, was leuchtet. Diesmal sind es 26 Energie pro Zug.
+planet.65.visit.1.machine: Licht: an. Tür: offen.|Schalter: unter Deckel. Ruht.

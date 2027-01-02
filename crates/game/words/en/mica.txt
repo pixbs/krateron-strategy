@@ -16,7 +16,7 @@ planet.62.start.4.machine: To stop order: use switch. Switch is not lost. Place 
 # The new light is the player.
 planet.62.start.5.machine: New light found. Colour: red. Order: lights off. Crew is sent.
 # "One more": one more light to switch off. "It": the light, four panels on the hill.
-planet.62.start.6.ring: We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets onto that hill for 5 rounds.
+planet.62.start.6.ring: We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets near that hill for 5 rounds.
 # Round 5: the panels and the high towers of its own crew are gone.
 planet.62.midway.1.machine: Lights off. Order carried out. Good.
 planet.62.midway.2.machine: Towers report: no light. Reason: lights are off. Order was: lights off. Good.
@@ -96,13 +96,13 @@ planet.64.visit.1.machine: Lamps: 0. Panels, red: some.|Order does not know thos
 
 planet.65: The dark house
 # "Be one": be a light. Said to the player.
-planet.65.card: The last light is out.|Be one: 16 energy a turn.
+planet.65.card: The last light is out.|Be one: 22 energy a turn.
 planet.65.start.1.machine: Last light is off. Somebody may come home and see nothing.
 planet.65.start.2.machine: Search for switch goes on. Light for search: none.
 # His face is a visor.
 planet.65.start.3.hood: I cannot see my own visor.
 planet.65.start.4.ring: We carry light. Our land is lit wherever we stand. Here it is the only light there is.
-planet.65.start.5.ring: Make 16 energy a turn, and this house is lit. The crews switch off what they see: build deep in our land.
+planet.65.start.5.ring: Make 22 energy a turn, and this house is lit. The crews switch off what they see: build deep in our land.
 # The red light is the player.
 planet.65.midway.1.machine: Light found. Source: not a lamp. Colour: red.
 planet.65.midway.2.machine: Light was not ordered. Light is on anyway.
@@ -121,5 +121,5 @@ planet.65.win.7.machine: Head is not known. Switch is not needed. Lights stay on
 planet.65.win.8.machine: Door stays open too. Reason: somebody came home.
 planet.65.again.1.machine: Lights are on. Visitors are known. Come in.
 planet.65.hardstart.1.machine: Yearly test of lights. All lights off. Crews were not told. Reason: it is a test.
-planet.65.hardstart.2.ring: So it is dark again, and they switch off whatever shines. 20 energy a turn this time.
+planet.65.hardstart.2.ring: So it is dark again, and they switch off whatever shines. 26 energy a turn this time.
 planet.65.visit.1.machine: Lights: on. Door: open.|Switch: under lid. Not in use.
