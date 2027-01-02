@@ -92,8 +92,8 @@ pub fn apart(from: View, to: View) -> f64 {
 
 /// A part of the shortest way from one view to another.
 pub fn part(from: View, to: View, part: f64) -> View {
-    if part >= 1. {
-        return to;
+    if part <= 0. || part >= 1. {
+        return if part <= 0. { from } else { to };
     }
     let (start, zoom) = (of(from), from.zoom + (to.zoom - from.zoom) * part);
     view(turned(start, mul(way(start, of(to)), part)), zoom)
