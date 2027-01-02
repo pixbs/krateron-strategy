@@ -32,7 +32,7 @@ pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
-pub const GIFTS: [&str; 6] = ["free", "size6", "rivals3", "sharp3", "hold", "end"];
+pub const GIFTS: [&str; 7] = ["free", "size6", "rivals3", "sharp3", "hold", "fog", "end"];
 /// When somebody speaks.
 const MOMENTS: [&str; 24] = [
     "begin",

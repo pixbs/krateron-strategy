@@ -300,21 +300,24 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
-        // `sky find 7 12-35`: for these planets alone, by their lines in the file, from 0.
-        "sky" if rest.first() == Some(&"find") => {
+        // `sky find 7 12-35`, `sky 24 7 12-35`: these planets alone, by their lines in the file, from 0.
+        "sky" => {
             let number = |word: &str| word.parse::<u32>().map_err(|_| format!("`{word}` is no planet"));
             let mut wanted = Vec::new();
-            for word in &rest[1..] {
+            for word in rest.iter().skip(1) {
                 let (first, last) = word.split_once('-').unwrap_or((word, word));
                 wanted.extend(number(first)?..=number(last)?);
             }
             if wanted.is_empty() {
                 wanted.extend(0..GALAXIES * sky::SYSTEMS * sky::PLANETS);
             }
-            find_sky(&wanted);
-            Ok(())
+            let places: Vec<Place> = wanted.iter().filter_map(|at| Place::of(sky::SKY + at)).collect();
+            if rest.first() == Some(&"find") {
+                find_sky(&places);
+                return Ok(());
+            }
+            play_sky(&places, games.unwrap_or(LOOKS[1]))
         }
-        "sky" => play_sky(games.unwrap_or(LOOKS[1])),
         "towers" => {
             play_towers(games.unwrap_or(FREE));
             Ok(())
@@ -591,7 +594,11 @@ fn look_for(state: &State, buys: bool) -> Command {
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
 fn play_weeks(games: u32) -> Outcome {
     let phone = screen("phone")?;
-    let levels: Vec<Level> = weeks().map(|(free, par)| Level { par: Some(par), ..free.level() }).collect();
+    let level = |(free, par): (Free, u32)| {
+        let level = free.level();
+        Level { par: Some(par), first: State { skills: Skill::FIRST.to_vec(), ..level.first }, ..level }
+    };
+    let levels: Vec<Level> = weeks().map(level).collect();
     let mut ends = shared(levels.len() as u32 * games, None, |job| {
         let level = &levels[(job / games) as usize];
         one_game(level, Bot::Good, seed(level.id, job % games), MOST)
@@ -671,9 +678,9 @@ fn amounts(aim: Aim, size: u32) -> Vec<u32> {
 }
 
 /// Looks for a map for each planet of the open sky and prints `levels/sky-maps.txt`.
-fn find_sky(wanted: &[u32]) {
+fn find_sky(places: &[Place]) {
     let phone = screen("phone").expect("a phone is known");
-    for place in wanted.iter().filter_map(|at| Place::of(sky::SKY + at)) {
+    for &place in places {
         let (size, rivals, sharp) = kind(place);
         let mut random = Random((place.id().wrapping_mul(0x9e37_79b9)) as i32);
         let all: Vec<u32> = (0..10_000).collect();
@@ -703,12 +710,12 @@ fn find_sky(wanted: &[u32]) {
     }
 }
 
-/// The planets of the open sky that have maps of their own, so many matches each.
-fn play_sky(games: u32) -> Outcome {
+/// Planets of the open sky, so many matches each.
+fn play_sky(places: &[Place], games: u32) -> Outcome {
     println!("system  planet  goal    size sides  good bot             par                      ");
     let mut failed = 0;
     let (mut won, mut lost, mut all, mut aims) = (0, 0, 0, std::collections::BTreeMap::new());
-    for place in (0..sky::measured()).flat_map(Place::all) {
+    for &place in places {
         let level = place.level();
         let (good, mut faults) = on_sky(&level, games);
         let (line, wrong) = par(&level, quarter(&good.won));
@@ -946,7 +953,7 @@ fn play_towers(planets: u32) {
 
 /// A greedy side that can learn a skill more against two that cannot: `docs/more.md`, "The new ten". All have the first
 /// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
-/// side did not learn it both are one match.
+/// side did not learn it both are mostly one match.
 fn play_each(planets: u32, named: Option<Skill>) {
     println!(
         "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
@@ -1093,9 +1100,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played
 }
 
-/// What this side can learn, but for towers.
+/// What this side can learn, but for the chain of towers.
 fn no_towers(state: &State) -> Vec<Skill> {
-    learnable(state, state.side).iter().copied().filter(|&skill| skill < Skill::Tower).collect()
+    let towers = Skill::Tower.place().0;
+    learnable(state, state.side).iter().copied().filter(|skill| skill.place().0 != towers).collect()
 }
 
 /// The greedy rival without a thought of towers. What it leaves goes into a tower that is clearly worth it, or into

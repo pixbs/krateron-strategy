@@ -561,6 +561,7 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+gift.fog: Fog
 gift.hold: Hold out
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
@@ -568,6 +569,7 @@ gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.fog: Fog in free play.
 gift-text.hold: A new goal in free play.
 gift-text.end: Units and buildings of all peoples, in the store.
 
@@ -923,6 +925,8 @@ logbook.commander.2: Page two of ninety. Which tower did you like best?
 logbook.siren.1: Attention. Everybody is looking well today. This means you.
 # He does not look up from his book, and answers a beat late.
 logbook.lamp.1: Pardon? Ah, yes. I am only finishing the page.
+# He looked up, and the harbour is lit. He waits for a ship and does not say so.
+logbook.lamp.2: I read by the window now. Nobody has knocked yet.
 # The calm voice from the cockpit. He is always wrong about where he is, and never knows it.
 logbook.pilot.1: This is your pilot. We are exactly where I planned.
 # Solemn. He swore to guard something, and has lost sight of what.
@@ -939,6 +943,8 @@ logbook.bellows.1: You weigh too little. Something can be done about that.
 logbook.cage.1: Please, quietly. The bird is only out for a moment.
 # A cheerful operator. Whoever is connected, it is right.
 logbook.plug.1: You are through. They say it is for you.
+# After Coral: its line home is free, and nobody has spoken. The player never says a word. Friendly, no reproach.
+logbook.plug.2: I keep your line open. You only have to say something.
 # The other Ring says what Ring says, logbook.ring.1, and has said it first.
 logbook.other.1: I keep the count. I said it first.
 # One sentence about each people, told dry and friendly. Three rows at most.

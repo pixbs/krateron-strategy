@@ -493,12 +493,14 @@ gift.free: Libre
 gift.size-6: Taille 6
 gift.rivals-3: 3 rivaux
 gift.sharp: Ruse 3
+gift.fog: Brouillard
 gift.hold: Tenir bon
 gift.end: Tout le monde
 gift-text.free: Des planètes sans nom.
 gift-text.size-6: La taille 6 en jeu libre.
 gift-text.rivals-3: Un troisième rival en jeu libre.
 gift-text.sharp: Les rivaux les plus rusés en jeu libre.
+gift-text.fog: Du brouillard en jeu libre.
 gift-text.hold: Un nouveau but en jeu libre.
 gift-text.end: Unités et édifices de tous les peuples, à la boutique.
 
@@ -738,6 +740,7 @@ logbook.commander.1: Avez-vous vu nos murs ? Prenez tout votre temps.
 logbook.commander.2: Page deux sur quatre-vingt-dix. Quel bastion avez-vous préféré ?
 logbook.siren.1: Attention. Tout le monde a bonne mine aujourd’hui. Je parle de vous.
 logbook.lamp.1: Pardon ? Ah, oui. Je finis juste ma page.
+logbook.lamp.2: Je lis près de la fenêtre, maintenant. Personne n’a encore frappé.
 logbook.pilot.1: Ici votre pilote. Nous sommes exactement là où je l’avais prévu.
 logbook.knight.1: J’ai juré de garder ceci. Je suis presque sûr de ce que c’est.
 logbook.kettle.1: D’abord, à table. Qui dit non aura une petite assiette.
@@ -746,6 +749,7 @@ logbook.needle.1: Doucement, je vous prie. Je vous entends cligner des yeux.
 logbook.bellows.1: Tu ne pèses pas assez. Ça peut s’arranger.
 logbook.cage.1: Moins fort, je vous prie. L’oiseau n’est sorti qu’un instant.
 logbook.plug.1: Vous êtes en ligne. On me dit que c’est pour vous.
+logbook.plug.2: Je vous garde la ligne. Il suffit de dire quelque chose.
 logbook.other.1: Je tiens le compte. C’est moi qui l’ai dit en premier.
 logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
 logbook.keep: Ils cachent tout, même ce que personne ne cherche.

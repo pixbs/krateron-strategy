@@ -1,0 +1,89 @@
+# Jet in French. What a line means: en/jet.txt.
+# The crew is `les dockers`, their small light `le fanal`, never `lanterne`: that is the name of the keeper.
+# The day shift is `l’équipe de jour`, `elle`. Never `plus de dockers`: that reads as none left.
+galaxy.jet: Jais
+galaxy.jet.loss.1.lamp: Vous partez ? Fermez la porte, je vous prie. Sans bruit.
+
+planet.53: Le quai sombre
+planet.53.card: Un phare sans lumière.|Trouve son quai dans le noir.
+planet.53.start.1.ring: Toute cette galaxie est dans le noir. La carte indique un phare ici, et je ne vois aucune lumière.
+planet.53.start.2.lamp: Il est allumé. Il éclaire vers l’intérieur. Je lis. Un peu de silence, je vous prie.
+planet.53.start.3.hood: Et les vaisseaux ?
+planet.53.start.4.lamp: Aucun vaisseau ne vient jamais. Donc personne n’a besoin de la lumière. Donc je lis.
+planet.53.start.5.lamp: Attention aux dockers, sur le quai. Ils le gardent libre pour le vaisseau, et ils enlèvent tout le reste.
+planet.53.start.6.ring: Cette lampe doit de nouveau éclairer vers l’extérieur. On monte par le quai. Autour de notre territoire, on voit à deux cases.
+planet.53.claim.1.ring: Le noir recule à la fin du tour. Et personne ne met le pied là où on n’a pas encore regardé.
+planet.53.claim.2.hood: Enfin. Un endroit où il est normal de chuchoter.
+planet.53.midway.1.lamp: Les dockers ont allumé le fanal du port. Ils font cela quand du bois flotté se met à bouger.
+planet.53.midway.2.ring: Leur fanal est un bastion. Il arrête les rangs 1 et 2, sur sa case et à côté. Contourne l’étang.
+planet.53.win.1.lamp: Quelque chose a accosté ? Il m’a semblé entendre le quai.
+planet.53.win.2.ring: Oui, nous. Il y a un bon moment.
+planet.53.win.3.lamp: J’ai donc manqué mon premier vaisseau. Tant pis. Le livre dit qu’ils sont très grands.
+planet.53.win.4.hood: Il lit un livre sur les vaisseaux. Le nôtre est amarré à son quai.
+planet.53.win.5.lamp: La salle de la lampe est en haut. Montez, s’il le faut. Doucement.
+planet.53.again.1.lamp: Encore vous. Le quai est là où il était. Sans bruit, je vous prie.
+planet.53.hardstart.1.lamp: Les dockers ne parlent plus que de votre vaisseau. Ils laissent le fanal allumé, pour ne pas manquer le prochain.
+planet.53.hardstart.2.ring: Le prochain, c’est encore nous. Cette fois, ils nous voient venir.
+planet.53.visit.1.lamp: Pas de vaisseau aujourd’hui.|Le vôtre ne compte pas double.
+
+planet.54: L’équipe de jour
+planet.54.card: Elle dort jusqu’au jour.|Il n’est jamais venu. Chut.
+planet.54.start.1.lamp: Doucement, je vous prie. Pour aller à mon escalier, on passe devant l’équipe de jour, et elle dort.
+planet.54.start.2.hood: Elle dort ? Depuis quand ?
+planet.54.start.3.lamp: Elle commence quand il fait jour. Elle attend depuis quatre-vingt-dix ans. Très fidèle.
+planet.54.start.4.lamp: Prenez deux cinquièmes de la planète, et elle se réveille. C’est arrivé une fois. Elle était de mauvaise humeur.
+planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle nous attaquera, de trois endroits à la fois.
+planet.54.midway.1.lamp: Et voilà. Vous l’avez réveillée.
+planet.54.midway.2.hood: Ils demandent si c’est le matin. Que quelqu’un leur réponde.
+planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Défends ce qu’on a pris.
+planet.54.win.1.lamp: L’équipe est retournée se coucher. Elle dit que c’était le pire matin en quatre-vingt-dix ans.
+planet.54.win.2.hood: Il y en a eu combien, des matins ?
+planet.54.win.3.lamp: Deux. Elle dit que celui-ci était pire.
+planet.54.again.1.lamp: Doucement. L’équipe de jour vient à peine de se rendormir.
+planet.54.hardstart.1.lamp: L’équipe de jour a le sommeil léger, maintenant. Il y en a toujours un qui veille.
+planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller, et non deux cinquièmes.
+planet.54.visit.1.lamp: Ils parlent de ce matin-là.|Encore. En dormant.
+
+planet.55: L’escalier
+planet.55.card: 400 marches, pas d’ascenseur.|Son thé attend à mi-chemin.
+planet.55.start.1.lamp: La salle de la lampe est tout en haut. Quatre cents marches. Je les ai comptées une fois, en montant.
+planet.55.start.2.hood: Il y a un ascenseur ?
+planet.55.start.3.lamp: Il y a un livre sur les ascenseurs. Il est en haut.
+planet.55.start.4.lamp: Les dockers habitent ici, en haut, et n’aiment pas les pieds dans l’escalier. Ils vont descendre vous le dire.
+planet.55.start.5.ring: Un seul chemin monte, large de deux cases. Par-dessus le vide, on voit les marches d’en haut. On verra donc les dockers venir.
+planet.55.midway.1.lamp: Vous êtes à la marche deux cents. Mon thé est là. Je l’y ai posé au chapitre trois.
+planet.55.midway.2.hood: Il est froid. Il est très froid.
+planet.55.midway.3.ring: Il donne 6 d’énergie. Prends-le.
+planet.55.win.1.hood: Trois cent quatre-vingt-dix-neuf. Quatre cents. Je ne sens plus ma cape.
+planet.55.win.2.lamp: Vous voilà à la porte. Avez-vous apporté le thé ?
+planet.55.win.3.ring: Nous l’avons bu.
+planet.55.win.4.lamp: Ah. Entrez quand même.
+planet.55.again.1.lamp: Encore l’escalier ? Il y a toujours quatre cents marches. Je n’en ai pas ajouté.
+planet.55.hardstart.1.lamp: Attention dans l’escalier, aujourd’hui. Les dockers montent mes nouveaux livres. Il y en a beaucoup.
+planet.55.hardstart.2.ring: Ils seront donc plus nombreux, eux aussi. Et ils gardent sa nouvelle tasse : pas de thé pour nous, cette fois.
+planet.55.visit.1.lamp: Nouvelle tasse, marche 200.|N’y touchez pas.
+
+planet.56: La salle de la lampe
+planet.56.card: La salle de la lampe, en haut.|Il n’a qu’à lever les yeux.
+planet.56.start.1.lamp: Entrez. Attention aux livres. Je suis au milieu, là où il y a de la lumière.
+planet.56.start.2.ring: Votre lampe éclaire une page. Tournez-la vers l’extérieur, et elle éclaire une galaxie.
+planet.56.start.3.lamp: Je perdrais ma page. Redemandez-le-moi après ce chapitre.
+planet.56.start.4.hood: Ce chapitre dure depuis trois planètes.
+planet.56.start.5.ring: Alors on va chez lui. Sa salle, c’est la foreuse au milieu du territoire des dockers. Un rang 2 peut y entrer.
+planet.56.midway.1.lamp: Encore vous. Quatre cents marches, et pas un mot.
+planet.56.midway.2.lamp: Ici, tout le monde parle. Vous, non. Que lisez-vous, en ce moment ?
+planet.56.midway.3.ring: Il a levé les yeux, et sa lumière avec. Il fait jour.
+planet.56.midway.4.hood: Regarde ma cape. J’avais oublié comme elle est belle.
+planet.56.midway.5.ring: Maintenant, on voit tous les dockers. Et tous les dockers nous voient.
+planet.56.win.1.lamp: C’est donc cela, le port. Dans le livre, il est plus grand.
+planet.56.win.2.ring: La galaxie est éclairée. Maintenant, les vaisseaux vont vous trouver.
+planet.56.win.3.lamp: Des vaisseaux ? Ici ? Mais je n’en suis qu’au chapitre neuf.
+planet.56.win.4.hood: Tu as attendu un vaisseau pendant quatre-vingt-dix ans.
+planet.56.win.5.lamp: J’ai lu des livres sur eux pendant quatre-vingt-dix ans. C’est bien plus calme.
+planet.56.win.6.ring: Vos dockers ont vu notre vaisseau. Ils font de grands signes. Ils avaient répété.
+planet.56.win.7.lamp: Emportez le noir, si vous voulez. Je n’en ai plus besoin.
+planet.56.win.8.lamp: Et si un vaisseau vient, dites-lui de frapper avant d’entrer.
+planet.56.again.1.lamp: Il fait jour, je sais. Je lis près de la fenêtre, maintenant.
+planet.56.hardstart.1.lamp: Excusez l’obscurité. J’ai trouvé le tome deux.
+planet.56.hardstart.2.ring: Il s’est remis à lire. Et les dockers ont mis un bastion à côté de sa porte, contre les visites.
+planet.56.visit.1.lamp: Un vaisseau est venu frapper.|J’étais à un bon passage.
