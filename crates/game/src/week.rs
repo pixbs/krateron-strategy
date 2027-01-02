@@ -374,7 +374,7 @@ mod tests {
         let mut game = shown(SUN);
         assert!(
             game.said()
-                .starts_with("Weekly planet, open, Today's try is ready\nThe same planet for everybody"),
+                .starts_with("Weekly planet, open, Today's try is ready\nA wanderer, the same for everybody"),
             "{}",
             game.said()
         );
@@ -428,7 +428,7 @@ mod tests {
         tap(&mut game, "Give up");
         assert_eq!((game.asks().as_deref(), game.asks()), (Some("week 0 1805007600"), None));
         assert!(
-            game.said().contains("The same planet for everybody\nNext try in 24 hours. Ends in 7 days."),
+            game.said().contains("A wanderer, the same for everybody\nNext try in 24 hours. Gone in 7 days."),
             "{}",
             game.said()
         );
@@ -528,7 +528,7 @@ mod tests {
             format!("week {} 104\n", at - 2),
             format!("week {} 104\nweek {at} 0\n", at - 1),
         ] {
-            assert_eq!(first(&text), "The same planet for everybody", "{text}");
+            assert_eq!(first(&text), "A wanderer, the same for everybody", "{text}");
         }
     }
 }
