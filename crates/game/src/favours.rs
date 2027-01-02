@@ -225,9 +225,16 @@ pub(crate) struct Deeds {
     commands: u32,
     struck: u32,
     agains: u32,
+    /// Whom it has taken units of, and whether it has entered land of a rival or taken a unit.
+    called: Vec<Side>,
+    attacks: bool,
+    /// So many turns in a row did, and the most of them.
+    row: u32,
+    pressed: u32,
     /// The most of a turn.
     strike: u32,
     again: u32,
+    lines: u32,
     /// The most that stood at one time.
     units: u32,
     fed: u32,
@@ -304,7 +311,10 @@ impl Deeds {
             }
             self.idle += u32::from(self.commands == 0);
             self.turns += 1;
-            (self.commands, self.struck, self.agains) = (0, 0, 0);
+            self.row = if self.attacks { self.row + 1 } else { 0 };
+            self.pressed = self.pressed.max(self.row);
+            (self.commands, self.struck, self.agains, self.attacks) = (0, 0, 0, false);
+            self.called.clear();
             return;
         }
         self.commands += 1;
@@ -317,11 +327,16 @@ impl Deeds {
                 Event::Taken { unit, .. } => {
                     self.taken[unit.side as usize] += 1;
                     self.attack.get_or_insert(self.turns + 1);
+                    self.attacks = true;
+                    if !self.called.contains(&unit.side) {
+                        self.called.push(unit.side);
+                    }
                     (self.struck, hunted) = (self.struck + 1, hunted + 1);
                 }
                 Event::Claimed { before: Some(side), .. } if *side != PLAYER => {
                     self.entered[*side as usize] += 1;
                     self.attack.get_or_insert(self.turns + 1);
+                    self.attacks = true;
                     rival = Some(*side);
                 }
                 Event::Cleared { cover: Cover::Spires, .. } => self.cleared += 1,
@@ -356,6 +371,7 @@ impl Deeds {
         }
         self.cut = self.cut.max(cut);
         self.strike = self.strike.max(self.struck);
+        self.lines = self.lines.max(self.called.len() as u32);
     }
 
     /// The turn that has just ended met the goal, and the player goes on.
@@ -371,10 +387,9 @@ impl Deeds {
         let land = state.tiles.iter().filter(|tile| tile.land).count();
         match what {
             "won" => u32::from(state.winner == Some(PLAYER)),
-            // At the start, those whose land was never entered, and those of whom no unit was taken.
+            // At the start, and those whose land was never entered.
             "rivals" => self.rivals.len() as u32,
             "spared" => sides(&self.entered),
-            "missed" => sides(&self.taken),
             // The most that stood at one time. Towers of both heights.
             "units" => self.units,
             "drills" => self.drills,
@@ -385,6 +400,8 @@ impl Deeds {
             "cut" => self.cut,
             "strike" => self.strike,
             "again" => self.again,
+            // Of so many rivals a unit was taken in one turn.
+            "lines" => self.lines,
             "hunter" => self.hunters.values().copied().max().unwrap_or(0),
             "taken" => self.taken.iter().sum(),
             "bases" => self.bases,
@@ -392,6 +409,8 @@ impl Deeds {
             "lost-bases" => self.lost_bases,
             // The turn in which the first unit was taken or the first tile of a rival entered.
             "attack" => self.attack.unwrap_or(u32::MAX),
+            // So many own turns in a row had one of these.
+            "pressed" => self.pressed,
             // Before any unit.
             "base-first" => u32::from(self.base_first),
             "passed" => self.passed,
@@ -756,7 +775,7 @@ green 10 27 28",
             "unit 1, unit 3, unit 6, unit 9, end",
         ),
         ("stay-put", 2, "", "end", "move 4 3, on, end, move 3 4, end"),
-        ("second-base", 2, "land 0-6 8 9 12 19-21 27 28 34", "move 4 27, unit 28 0", "move 4 27, unit 5 0"),
+        ("second-base", 2, "land 0-6 8 9 12 19-21 27 28 34", "move 4 27, on, end, move 27 28", "move 4 27, on, end, unit 5 0"),
         (
             "equal-build",
             2,
