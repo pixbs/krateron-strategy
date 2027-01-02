@@ -201,13 +201,14 @@ fn rushed(level: &Level, good: &Played, rush: &Played) -> Vec<String> {
         return Vec::new();
     }
     let mut faults = Vec::new();
-    let (often, usual) = (rush.percent(&rush.won), good.percent(&good.won));
+    // Who wins without a base has met what the planet is about.
+    let (often, usual) = (rush.percent(&rush.raids), good.percent(&good.won));
     if often > usual {
         faults.push(format!("wins {} % more often than the good bot", often - usual));
     }
     let par = level.par.unwrap_or(0);
     let least = if matches!(level.first.goal, Goal::Land { .. }) { (par * 2).div_ceil(3) } else { par };
-    if let Some(turns) = middle(&rush.won).filter(|&turns| turns < least && often >= RARE) {
+    if let Some(turns) = middle(&rush.raids).filter(|&turns| turns < least && often >= RARE) {
         faults.push(format!("{turns} turns, {least} at least"));
     }
     faults
@@ -219,6 +220,8 @@ struct Played {
     /// Turns of the red side, of each match that was won and of each that was lost, the shortest first.
     won: Vec<u32>,
     lost: Vec<u32>,
+    /// Those of the wins in which red took a base.
+    raids: Vec<u32>,
     turns: u32,
     /// Turns with nothing ready at their start.
     empty: u32,
@@ -240,6 +243,7 @@ impl Played {
         for one in ends {
             all.won.extend(one.won);
             all.lost.extend(one.lost);
+            all.raids.extend(one.raids);
             all.turns += one.turns;
             all.empty += one.empty;
             all.points.extend(one.points);
@@ -250,6 +254,7 @@ impl Played {
         }
         all.won.sort_unstable();
         all.lost.sort_unstable();
+        all.raids.sort_unstable();
         all.points.sort_unstable();
         all
     }
@@ -388,7 +393,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
                 .find(|&at| row.bot == Bot::Rush && rows[at].bot == Bot::Good && rows[at].hard == row.hard)
             {
                 faults = rushed(&row.level(level), &all[good], played);
-                let apart = played.percent(&played.won).abs_diff(all[good].percent(&all[good].won));
+                let apart = played.percent(&played.raids).abs_diff(all[good].percent(&all[good].won));
                 close = apart <= played.chance(2.);
             }
             lines.push((line, faults, close));
@@ -908,7 +913,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     let mut played = Played::default();
     let mut state = start(level, seed as i32);
     let mut random = Random(!seed as i32);
-    let (mut turns, mut fell) = (0, 0);
+    let (mut turns, mut fell, mut took) = (0, 0, false);
     let red_lives = |state: &State| {
         state.tiles.iter().any(|tile| tile.cover == Cover::Base && tile.side == Some(Side::Red))
     };
@@ -961,6 +966,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
             let (next, events) = apply(&state, command).expect("the command is legal");
             let mine = |event: &&Event| matches!(event, Event::BaseTaken { side: Side::Red, .. });
             fell += events.iter().filter(mine).count() as u32;
+            took |= events.iter().any(|event| matches!(event, Event::BaseTaken { by: Side::Red, .. }));
             state = next;
             if command == Command::End {
                 break;
@@ -970,6 +976,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played.turns += turns;
     if state.winner == Some(Side::Red) {
         played.won.push(turns);
+        played.raids.extend(took.then_some(turns));
         let score = Score::new(level.par, turns, state.lost[Side::Red as usize], fell);
         played.points.push(score.points());
     } else if state.winner.is_some() || !red_lives(&state) {
