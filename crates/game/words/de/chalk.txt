@@ -35,7 +35,7 @@ planet.85.midway.1.level: Vielleicht ist es dieses.
 planet.85.midway.2.ring: Ein Feld, und aus unserem Land sind zwei geworden. Jedes hat jetzt seine eigene Basis und sein eigenes Lager.
 planet.85.midway.3.ring: Auch sein Land hängt an einzelnen Feldern. Nimm eines davon, und alles dahinter ist abgeschnitten.
 planet.85.win.1.level: Sie haben mein Land mit einem Feld durchgeschnitten. Mit einem einzigen Feld.
-planet.85.win.2.level: Ich habe immer gesagt, dass es auf ein Feld ankommt. Niemand hört zu.
+planet.85.win.2.level: Ich habe immer gesagt, dass es auf jedes einzelne Feld ankommt. Niemand hört zu.
 planet.85.win.3.hood: Er ist stolz auf dich.
 planet.85.again.1.level: Guten Tag. Ich habe nichts zurückgebracht. Ich bin immer noch nicht sicher.
 planet.85.hardstart.1.level: Letzte Nacht war ich wieder hier. Zwei weitere Felder kamen mir falsch vor.
@@ -47,7 +47,7 @@ planet.86.card: Eine Linie teilt den Planeten.|Ein Feld liegt auf der Linie.
 planet.86.start.1.level: Ich habe eine Linie gezogen. 18 Felder für Sie, 18 für mich und eines auf der Linie. Dieses eine ist zu viel.
 planet.86.start.2.hood: Ach, das nehme ich.
 planet.86.start.3.level: Ich nehme es selbst weg. Und zur Sicherheit noch eines.
-planet.86.start.4.ring: Eines, und zur Sicherheit noch eines. Das sind zwei. Ungerade minus zwei ist ungerade.
+planet.86.start.4.ring: Eines, und zur Sicherheit noch eines. Das sind zwei. Ungerade minus zwei bleibt ungerade.
 planet.86.start.5.level: So kann man es auch sehen.
 planet.86.claim.1.ring: Freies Land gibt es hier nicht. Wer mehr als die Hälfte hat und sie hält, gewinnt. Ein Feld mehr als er genügt.
 planet.86.midway.1.level: Sie haben mehr als ich. Das ist nicht in der Waage. Ich nehme eines zurück.
@@ -62,7 +62,7 @@ planet.86.hardstart.2.ring: Er beginnt mit fünf Feldern mehr als wir. Und er gl
 planet.86.visit.1.level: 18 und 18 und eines.|Das eine ist immer noch da.
 
 planet.87: Das letzte Feld
-planet.87.card: Der kleinste. Alle Wege|führen über sein eigenes Feld.
+planet.87.card: Der kleinste. Alle Wege|führen über Wasserwaages Feld.
 planet.87.start.1.level: Der letzte Planet. 21 Felder. Ich habe weggenommen, was ich konnte, und es ist ungerade.
 planet.87.start.2.ring: Diesmal zähle ich mit Ihnen.
 planet.87.start.3.hood: Ring. Du tust es schon wieder.

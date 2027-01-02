@@ -7,7 +7,7 @@ planet.84: Avviso
 planet.84.card: Qui c'è una casella di troppo.|Toglie le nostre per trovarla.
 planet.84.start.1.ring: Una lettera da chi abita nelle nostre case su Gesso. «Il vostro pianeta è troppo largo di una casella. I lavori sono iniziati.»
 planet.84.start.2.level: Buongiorno. Sono Livella, geometra. Il vostro pianeta ha 53 caselle, e 53 non si divide in due parti uguali.
-planet.84.start.3.ring: Ha ragione. La metà di 53 non dà caselle intere.
+planet.84.start.3.ring: Ha ragione. 53 non si divide per due. Le mezze caselle non esistono.
 planet.84.start.4.hood: Non aiutarlo pure tu.
 planet.84.start.5.level: Quindi una casella è di troppo, e nessuno sa quale. Le tolgo una alla volta e riconto.
 planet.84.claim.1.ring: La sua gente fa 6 caselle sulla propria terra, la nostra 4. Su questa striscia va da un'estremità all'altra in una mossa.
@@ -51,7 +51,7 @@ planet.86.start.4.ring: Una, e una per sicurezza. Fanno due. Dispari meno due fa
 planet.86.start.5.level: È un punto di vista.
 planet.86.claim.1.ring: Qui nessuna casella è libera. Vince chi ha più della metà e la tiene. Basta una casella in più di lui.
 planet.86.midway.1.level: Ne avete più di me. Non è in bolla. Ne riprendo una.
-planet.86.midway.2.ring: Ha pareggiato. Portati avanti di due caselle. Così una può anche prenderla.
+planet.86.midway.2.ring: Ha pareggiato. Portati in vantaggio di due caselle. Così una può anche prenderla.
 planet.86.win.1.level: Voi ne avete di più. Io ne ho di meno. Qui niente è in bolla.
 planet.86.win.2.ring: Non lo è mai stato. Sull'ultimo pianeta conterò insieme a Lei.
 planet.86.win.3.level: Lo farebbe davvero?
@@ -62,7 +62,7 @@ planet.86.hardstart.2.ring: Parte con cinque caselle più di noi. E pareggia due
 planet.86.visit.1.level: 18 e 18, più una.|Quella è ancora lì.
 
 planet.87: Ultima casella
-planet.87.card: Il più piccolo. Ogni strada|passa sulla sua casella.
+planet.87.card: Il più piccolo. Si passa solo|dalla casella di Livella.
 planet.87.start.1.level: L'ultimo. 21 caselle. Ho tolto tutte quelle che potevo, e il numero è dispari.
 planet.87.start.2.ring: Stavolta conto insieme a Lei.
 planet.87.start.3.hood: Anello. Ci risiamo.

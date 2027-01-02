@@ -10,7 +10,7 @@ planet.84.start.2.level: Dzień dobry. Jestem Poziomica, z zawodu geodeta. Pańs
 planet.84.start.3.ring: Ma rację. Nie ma czegoś takiego jak pół pola.
 planet.84.start.4.hood: Nie pomagaj mu.
 planet.84.start.5.level: Jedno pole jest więc zbędne i nikt nie wie które. Zabieram po jednym i za każdym razem liczę od nowa.
-planet.84.claim.1.ring: Jego oddziały przechodzą po swojej ziemi 6 pól, nasze 4. Na tej wstędze jednym ruchem zdąży na oba końce.
+planet.84.claim.1.ring: Jego oddziały przechodzą po swojej ziemi 6 pól, nasze 4. Ten wąski pas przejdą jednym ruchem od końca do końca.
 planet.84.rival.1.level: W tym roku przypadły nam Państwa domy. Sześć boków, wszystkie równe. Zmierzone. Dobre domy.
 planet.84.rival.2.ring: Dziękuję.
 planet.84.rival.3.hood: Pierścieniu.
@@ -27,18 +27,18 @@ planet.84.visit.1.level: 53 pola. Liczę jeszcze raz.|Wciąż 53.
 
 planet.85: Sito
 planet.85.card: Zabrał każde niepewne pole.|Ziemia wisi na włosku.
-planet.85.start.1.level: Tu pomiary mam już za sobą. Zabrane jest każde pole, co do którego nie mam pewności.
+planet.85.start.1.level: Tu już byłem. Zabrałem każde pole, którego nie byłem pewien.
 planet.85.start.2.hood: Przecież to same dziury.
 planet.85.start.3.level: Takich pól było sporo. Zostało 45. To wciąż liczba nieparzysta.
 planet.85.start.4.ring: Tyle zostawia z naszej planety: nitki między dziurami. Całe części wiszą na jednym polu, jego i nasze. Pilnuj tych łączeń.
-planet.85.midway.1.level: Może to będzie to.
+planet.85.midway.1.level: Może właśnie to.
 planet.85.midway.2.ring: Jedno pole, a z naszej ziemi zrobiły się dwie. Każda ma teraz własną bazę i własne zapasy.
 planet.85.midway.3.ring: Jego ziemia też wisi na pojedynczych polach. Weź jedno, a wszystko za nim będzie odcięte.
 planet.85.win.1.level: Jednym polem przecięli Państwo moją ziemię. Jednym polem.
 planet.85.win.2.level: Zawsze powtarzam, że jedno pole ma znaczenie. Nikt nie słucha.
 planet.85.win.3.hood: Jest z ciebie dumny.
 planet.85.again.1.level: Dzień dobry. Nic nie wróciło na miejsce. Pewności nadal brak.
-planet.85.hardstart.1.level: Zeszłej nocy był tu jeszcze jeden pomiar. Kolejne dwa pola wyglądały podejrzanie.
+planet.85.hardstart.1.level: Zeszłej nocy znowu tu byłem. Kolejne dwa pola wydały mi się podejrzane.
 planet.85.hardstart.2.ring: Dlatego nasza ziemia od początku jest w dwóch częściach. A jego ekipa gra zachłannie.
 planet.85.visit.1.level: 45 pól i 10 dziur.|Dziury też już liczę.
 

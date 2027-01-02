@@ -5,7 +5,7 @@ galaxy.chalk.loss.1.level: Terima kasih atas petak-petak Anda. Saya langsung hit
 
 planet.84: Pemberitahuan
 planet.84.card: Ada satu petak berlebih.|Petak kita diambil satu-satu.
-planet.84.start.1.ring: Ada surat dari penghuni rumah kita di Kapur. “Planet Anda terlalu lebar satu petak. Kami sudah mulai memperbaikinya.”
+planet.84.start.1.ring: Ada surat dari penghuni rumah kita di Kapur. “Planet Anda kelebaran satu petak. Kami sudah mulai memperbaikinya.”
 planet.84.start.2.level: Selamat siang. Saya Waterpas, juru ukur. Planet Anda punya 53 petak, dan 53 tidak bisa dibagi rata untuk dua pihak.
 planet.84.start.3.ring: Dia benar. Tidak ada yang namanya setengah petak.
 planet.84.start.4.hood: Jangan bantu dia.
@@ -19,7 +19,7 @@ planet.84.midway.2.ring: Anda mengambilnya dari kami, lalu menyimpannya sendiri.
 planet.84.midway.3.level: Betul juga. Harus saya bawa lebih jauh.
 planet.84.win.1.level: Sekarang sebagian besar milik Anda. Jumlah semuanya tetap 53.
 planet.84.win.2.hood: Berarti yang berlebih itu sekarang punya kita.
-planet.84.win.3.level: Mungkin saja. Akan saya cari di planet berikutnya. Semuanya terlalu lebar satu petak.
+planet.84.win.3.level: Mungkin saja. Akan saya cari di planet berikutnya. Semuanya kelebaran satu petak.
 planet.84.again.1.level: Selamat siang. Anda kembali. Petaknya tidak jadi bertambah. Sudah saya periksa.
 planet.84.hardstart.1.level: Semalam saya hitung lagi. Tetap 53. Jadi saya mulai lagi, lebih awal dan dengan regu yang lebih besar.
 planet.84.hardstart.2.ring: Mereka lebih banyak dan bermain rakus. Dia ambil satu petak kita di giliran kedua, dan satu lagi di giliran kelima.
@@ -30,7 +30,7 @@ planet.85.card: Yang meragukan diambil semua.|Lahan tinggal seutas benang.
 planet.85.start.1.level: Saya sudah pernah ke sini. Setiap petak yang meragukan sudah saya ambil.
 planet.85.start.2.hood: Bolong semua.
 planet.85.start.3.level: Yang meragukan ternyata banyak. Sekarang tinggal 45. Masih ganjil.
-planet.85.start.4.ring: Inilah sisa planet kita: benang di antara lubang. Bagian besar bergantung pada satu petak, di kedua pihak. Jaga sambungannya.
+planet.85.start.4.ring: Inilah sisa planet kita: benang di antara lubang. Di kedua pihak, ada bagian yang hanya tersambung lewat satu petak. Jaga petak itu.
 planet.85.midway.1.level: Mungkin yang ini.
 planet.85.midway.2.ring: Satu petak, dan lahan kita jadi dua. Sekarang masing-masing punya markas dan simpanan sendiri.
 planet.85.midway.3.ring: Lahannya juga bergantung pada satu petak di sana-sini. Rebut satu, dan semua di belakangnya terputus.
@@ -50,9 +50,9 @@ planet.86.start.3.level: Biar saya yang mengambilnya. Dan satu lagi, untuk berja
 planet.86.start.4.ring: Satu, dan satu untuk berjaga-jaga. Jadi dua. Ganjil dikurangi dua tetap ganjil.
 planet.86.start.5.level: Bisa juga dilihat begitu.
 planet.86.claim.1.ring: Di sini tak ada petak bebas. Siapa merebut lebih dari separuh dan mempertahankannya, menang. Unggul satu petak sudah cukup.
-planet.86.midway.1.level: Punya Anda lebih banyak dari punya saya. Itu tidak rata. Saya ambil kembali satu.
-planet.86.midway.2.ring: Dia menyamakan kedudukan. Unggullah dua petak. Kalau begitu, dia boleh ambil satu.
-planet.86.win.1.level: Punya Anda lebih banyak. Punya saya lebih sedikit. Tidak ada yang rata di sini.
+planet.86.midway.1.level: Petak Anda lebih banyak daripada petak saya. Itu tidak rata. Saya ambil kembali satu.
+planet.86.midway.2.ring: Dia menyamakan kedudukan. Usahakan unggul dua petak. Jadi kalau dia ambil satu, tidak apa-apa.
+planet.86.win.1.level: Petak Anda lebih banyak. Petak saya lebih sedikit. Tidak ada yang rata di sini.
 planet.86.win.2.ring: Memang tidak pernah. Di planet terakhir, saya akan menghitung bersama Anda.
 planet.86.win.3.level: Bersama saya?
 planet.86.win.4.hood: Aku juga bisa menghitung. Tak ada yang tanya.
@@ -62,7 +62,7 @@ planet.86.hardstart.2.ring: Dia mulai dengan lima petak lebih banyak dari kita. 
 planet.86.visit.1.level: 18, 18, dan satu.|Yang satu itu masih ada.
 
 planet.87: Petak terakhir
-planet.87.card: Yang terkecil. Semua jalan|melewati petak miliknya.
+planet.87.card: Yang terkecil. Semua jalan|melewati petak Waterpas.
 planet.87.start.1.level: Yang terakhir. 21 petak. Semua yang bisa diambil sudah saya ambil, dan tetap ganjil.
 planet.87.start.2.ring: Kali ini saya menghitung bersama Anda.
 planet.87.start.3.hood: Cincin. Kamu mulai lagi.

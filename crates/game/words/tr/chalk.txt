@@ -1,5 +1,5 @@
 # Level, a surveyor: Su terazisi, "arazi ölçerim". Çember says "siz" to him, Kukuleta "sen".
-# Even: çift, odd: tek, both of "sayı", so a single tile is "bir karo", never "tek karo". One too many: fazla. Level: eşit. His people: ekip.
+# Even: çift, odd: tek, both of "sayı", so a single tile is "bir karo", never "tek karo". One too many: fazla. Level: `terazisinde`, his name is in it. His people: ekip.
 galaxy.chalk: Tebeşir
 galaxy.chalk.loss.1.level: Karolarınız için teşekkür ederim. Hemen yeniden sayıyorum.
 
@@ -20,7 +20,7 @@ planet.84.midway.3.level: Doğru. Daha uzağa taşımam gerekecek.
 planet.84.win.1.level: Gezegenin çoğu artık sizin. Toplam hâlâ 53.
 planet.84.win.2.hood: Demek fazla olan artık bizde.
 planet.84.win.3.level: Olabilir. Sonraki gezegenlerde de ararım. Hepsi bir karo fazla geniş.
-planet.84.again.1.level: İyi günler. Geri geldiniz. Karo sayısı bununla artmadı. Kontrol ettim.
+planet.84.again.1.level: İyi günler. Geri geldiniz. Siz geldiniz diye karo sayısı artmadı. Kontrol ettim.
 planet.84.hardstart.1.level: Gece bir daha saydım. Hâlâ 53. O yüzden baştan başlıyorum, daha kalabalık bir ekiple ve daha erken.
 planet.84.hardstart.2.ring: Daha kalabalıklar ve açgözlü oynuyorlar. 2. turda bir karomuzu alacak, 5. turda bir tane daha.
 planet.84.visit.1.level: 53 karo. Yeniden saydım.|Hâlâ 53.
@@ -50,9 +50,9 @@ planet.86.start.3.level: Onu kendim kaldırırım. Bir tane daha, ne olur ne olm
 planet.86.start.4.ring: Bir, ne olur ne olmaz bir daha. İki eder. Tek sayıdan iki çıkınca yine tek sayı kalır.
 planet.86.start.5.level: Öyle de bakılabilir.
 planet.86.claim.1.ring: Burada boş karo yok. Yarıdan fazlasını alıp elde tutan kazanır. Ondan bir karo fazlası yeter.
-planet.86.midway.1.level: Sizin karonuz benimkinden çok. Bu eşit değil. Birini geri alıyorum.
+planet.86.midway.1.level: Sizin karonuz benimkinden çok. Bu terazisinde değil. Birini geri alıyorum.
 planet.86.midway.2.ring: Eşitledi. İki karo öne geç. O zaman birini alsa da olur.
-planet.86.win.1.level: Sizde daha çok var. Bende daha az. Burada hiçbir şey eşit değil.
+planet.86.win.1.level: Sizde daha çok var. Bende daha az. Burada hiçbir şey terazisinde değil.
 planet.86.win.2.ring: Hiç olmadı ki. Son gezegende sizinle birlikte sayacağım.
 planet.86.win.3.level: Benimle birlikte mi?
 planet.86.win.4.hood: Ben de saymayı bilirim. Soran yok.
@@ -62,11 +62,11 @@ planet.86.hardstart.2.ring: Bizden beş karo fazlayla başlıyor. Üstelik iki k
 planet.86.visit.1.level: 18, 18 ve bir tane.|O bir tane hâlâ yerinde.
 
 planet.87: Son karo
-planet.87.card: En küçüğü. Bütün yollar|onun karosundan geçiyor.
+planet.87.card: En küçüğü. Bütün yollar|Su terazisi’nden geçiyor.
 planet.87.start.1.level: Sonuncusu. 21 karo. Kaldırabildiğim her şeyi kaldırdım, yine de tek sayı.
 planet.87.start.2.ring: Bu sefer sizinle birlikte sayıyorum.
 planet.87.start.3.hood: Çember. Yine başladın.
-planet.87.start.4.ring: Burada bütün yollar aynı karodan geçiyor, üstünde de onun üssü var. Üsse yalnızca 2. rütbe birim girer.
+planet.87.start.4.ring: Burada bütün yollar aynı karodan geçiyor, üstünde de onun üssü var. Üsse yalnızca 2. rütbeden birimler girer.
 planet.87.midway.1.level: Benim karomda duruyorsunuz. Onu hiç dışarıdan görmemiştim.
 planet.87.midway.2.ring: Onu saydınız mı?
 planet.87.midway.3.level: Üstünde durulan karo sayılmaz. Üstünde durulur.
@@ -80,5 +80,5 @@ planet.87.win.7.ring: Kusursuz bir sayım. Onunla çalışmayı sevdim.
 planet.87.win.8.hood: Biliyorum. Ben de oradaydım.
 planet.87.again.1.level: İyi günler. Lütfen kımıldamayın. Sayıyorum. 22. Teşekkür ederim.
 planet.87.hardstart.1.level: Kendi karomu saydım. Sonra aklıma takıldı: peki ya aletimin sehpası? 23.
-planet.87.hardstart.2.ring: Yine tek sayı. O yüzden yine iş başında, iki birimi de artık 2. rütbe.
+planet.87.hardstart.2.ring: Yine tek sayı. O yüzden yine iş başında. Birimlerinden ikisi artık 2. rütbede.
 planet.87.visit.1.level: 22. Her sabah sayıyorum.|İyi bir sayı.

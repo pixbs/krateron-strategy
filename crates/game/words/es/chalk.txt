@@ -7,8 +7,8 @@ planet.84: El aviso
 planet.84.card: Sobra una casilla. Nivel quita|las nuestras para encontrarla.
 planet.84.start.1.ring: Una carta de quienes viven en nuestras casas en Tiza. «A su planeta le sobra una casilla de ancho. Ya hemos empezado a arreglarlo».
 planet.84.start.2.level: Buenos días. Soy Nivel, topógrafo. Su planeta tiene 53 casillas, y 53 no se puede repartir por igual entre dos.
-planet.84.start.3.ring: Tiene razón. La mitad de 53 no da casillas enteras.
-planet.84.start.4.hood: Encima no lo ayudes.
+planet.84.start.3.ring: Tiene razón. 53 entre dos no da exacto, y medias casillas no hay.
+planet.84.start.4.hood: Y encima lo ayudas.
 planet.84.start.5.level: Por lo tanto, sobra una casilla, y nadie sabe cuál. Las quito una por una y vuelvo a contar.
 planet.84.claim.1.ring: La gente de Nivel recorre 6 casillas por su territorio, y la nuestra, 4. En esta franja va de una punta a la otra en una jugada.
 planet.84.rival.1.level: Este año nos tocaron sus casas. Seis lados, todos iguales. Los he medido. Buenas casas.

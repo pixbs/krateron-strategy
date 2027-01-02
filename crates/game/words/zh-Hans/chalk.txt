@@ -5,12 +5,12 @@ galaxy.chalk.loss.1.level: 谢谢您的格子。我这就重新数一遍。
 
 planet.84: 通知
 planet.84.card: 他说，这里多了一格。|找的办法，是拿走你的。
-planet.84.start.1.ring: 今年住我们房子的邻居来信了。“贵星球宽了一格。我们已经动手修了。”
+planet.84.start.1.ring: 今年住我们房子的邻居来信了。“贵星球宽了一格。整改工作已经开始。”
 planet.84.start.2.level: 您好，我是水平尺，做测量的。这颗星球有53格，两家没法平分。
 planet.84.start.3.ring: 他说得对。53格对半分，就得劈开一格。
 planet.84.start.4.hood: 你别向着他啊。
 planet.84.start.5.level: 所以多了一格，谁也不知道是哪一格。我一格一格拿掉，再重新数。
-planet.84.claim.1.ring: 他的小队在自己的土地上走6格，我们走4格。这片地像条带子，两头他都一次就到。
+planet.84.claim.1.ring: 他的小队在自己的土地上走6格，我们走4格。这片地又窄又长，他一次就能从这头走到那头。
 planet.84.rival.1.level: 今年我们住进了您的房子。六条边，一样长。我量过了。好房子。
 planet.84.rival.2.ring: 谢谢您。
 planet.84.rival.3.hood: 喂，小环。

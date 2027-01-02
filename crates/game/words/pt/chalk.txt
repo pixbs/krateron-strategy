@@ -11,11 +11,11 @@ planet.84.start.3.ring: Ele tem razão. A metade de 53 não dá casas inteiras.
 planet.84.start.4.hood: Não ajuda ele.
 planet.84.start.5.level: Portanto, uma casa está sobrando, e ninguém sabe qual. Eu tiro uma por uma e conto de novo.
 planet.84.claim.1.ring: O pessoal dele anda 6 casas na própria terra, o nosso anda 4. Nesta faixa, ele vai de uma ponta à outra numa jogada.
-planet.84.rival.1.level: Este ano, ficamos com as bases de vocês. Seis lados, todos iguais. Eu medi. Boas bases.
+planet.84.rival.1.level: Este ano, fomos morar nas bases de vocês. Seis lados, todos iguais. Eu medi. Boas bases.
 planet.84.rival.2.ring: Muito obrigado.
 planet.84.rival.3.hood: Anel.
 planet.84.midway.1.level: Vou levar esta. Um momento. 53. Não era esta.
-planet.84.midway.2.ring: O senhor tirou a casa de nós e ficou com ela. O planeta tem tantas casas quanto antes.
+planet.84.midway.2.ring: O senhor tomou essa casa de nós e ficou com ela. O planeta tem tantas casas quanto antes.
 planet.84.midway.3.level: É verdade. Terei que levar as casas para mais longe.
 planet.84.win.1.level: Agora a maior parte é de vocês. E, somando tudo, continuam sendo 53.
 planet.84.win.2.hood: Então a que está sobrando agora é nossa.
@@ -62,14 +62,14 @@ planet.86.hardstart.2.ring: Ele começa com cinco casas a mais que nós. E vai i
 planet.86.visit.1.level: 18 e 18, e mais uma.|Ela continua no lugar.
 
 planet.87: Última casa
-planet.87.card: O menor. Todos os caminhos|passam pela casa dele.
+planet.87.card: O menor. Todos os caminhos|passam pela casa do Nível.
 planet.87.start.1.level: O último. 21 casas. Tirei todas as que pude, e é ímpar.
 planet.87.start.2.ring: Desta vez, eu conto junto com o senhor.
 planet.87.start.3.hood: Anel. Lá vem você de novo.
-planet.87.start.4.ring: Aqui todos os caminhos passam por uma casa, e a base dele está em cima dela. Só uma patente 2 entra em bases.
+planet.87.start.4.ring: Aqui todos os caminhos passam por uma casa, e a base dele está em cima dela. Só uma patente 2 entra numa base.
 planet.87.midway.1.level: Vocês estão em cima da minha casa. Eu nunca a tinha visto de fora.
 planet.87.midway.2.ring: O senhor contou essa?
-planet.87.midway.3.level: Ninguém conta a casa em que está. Está em cima dela.
+planet.87.midway.3.level: A casa em que estamos não se conta. Estamos em cima dela.
 planet.87.win.1.ring: Conte de novo. Com a casa em que o senhor estava.
 planet.87.win.2.level: Um momento. 19, 20, 21. 22.
 planet.87.win.3.level: 22. É par. Sempre foi par. Em todos os planetas.
