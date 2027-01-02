@@ -218,6 +218,8 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
             Command::Again(_) => {}
             // What a rival learns is only seen, on his edge.
             Command::Learn(..) if side != PLAYER => learnt = true,
+            // The star falls, it hits, the skill turns white.
+            Command::Learn(..) => now.extend(["claim-5", "build", "rank"].map(String::from)),
             _ => now.push("build".into()),
         }
         if side == PLAYER {

@@ -32,7 +32,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Desktop 1440 × 900 | 3 | 480 × 300 |
 | Desktop 1920 × 1080 | 3 | 640 × 360 |
 
-- **Low**: upright, and less than 430 pixels between what the device covers. The tiers of the skills are 65 apart, their plate lies 24 below the lowest, its scene is 68 wide.
+- **Low**: upright, and less than 430 pixels between what the device covers. The sky of the skills is smaller, its scene is 68 wide.
 
 ## Zones
 
@@ -103,21 +103,24 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - The planet turns with each message, by the least that brings what it speaks of whole into the free part, above the sheet and beside the figure. That is what the line names, `play.md`, else with the last words of the ring the unit or base they are about. Who only tells the story turns nothing, and after an own move nothing turns but for the tile just claimed. All is said, or a tap on the board has sent them away: it turns back.
 - A figure without a drawing: the sheet alone.
 
-**Skills**, [phone](interface/skills-phone.png), [desktop](interface/skills-desktop.png): a constellation on the night with stars. Ten hexagons in four chains side by side, the first skill below, tiers up to 72 apart (lying 82). Radius 17, the big sign in it, the name 24 below its middle.
+**Skills**, at the [start](interface/skills-first-phone.png), in the [middle](interface/skills-phone.png), on a [desktop](interface/skills-desktop.png), [all learnt](interface/skills-all-phone.png): trails of stars. The planet of the match stands in the distance, half behind the left edge. Each of the seven chains is the trail of one star around it, one outside the other, and its skills are hexagons on it: the first one the lowest.
 
 | State | Face | Sign | Border |
 |---|---|---|---|
 | Learnt | snow | night | snow |
-| Can be learnt | shade | snow | glacier |
-| Not now: too dear, or the one before is missing | night | glacier | shade |
+| Can be learnt | shade | snow | snow |
+| Too dear | night, `ore` at its lower right | glacier | glacier |
+| The one before is missing | night | shade | shade |
 | Not found | night | `guide`, the question mark, shade | shade |
 
-- The one in hand is 4 larger, its border and its name are snow. No ring. Other names are glacier.
-- Between two skills dots of shade. Learnt: a line of snow, 2 wide, from the one before up to it.
-- One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for. The tree never moves with it.
-- **A rival's stone**, `stones`: 7 × 9, a line of night around his colour, his cuts across. One for each rival that has the skill, 1 apart, above the right end of its name.
+- **Nothing large moves and nothing turns**: it makes people sick. Only the star that falls and the light on its trail move.
+- The one in hand is 3 larger, with a line of snow around it. Its name stands on the plate, the others have none.
+- A trail is dots of shade, that of the one in hand a whole line of glacier. Learnt: a line of snow, 3 wide, from below up to it. The night behind has the short trails of 170 other stars, shade.
+- Hexagons have radius 10 to 15, small signs. The middle skills stand at the height of the planet, the first and the last ones as far below and above it as there is room. The planet has radius 24 to 44.
+- **Opening**: the planet goes out to the distance, from where it stands in the match, and night spreads from it. The trails come up around it, the inner one first, and each skill is there as its trail comes to it. One movement, 480 ms, then head, plate and keys. Back: the same way round, 400 ms. A tap ends it. Less motion: at once.
+- One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for, and the reason behind it where there is room. The sky never moves with it.
+- **Learnt**: a star falls onto the planet from the upper right, 520 ms. A small ring, then light runs along the trail to the skill. It turns white at 880 ms, and at 1120 ms what it opens turns too, each with a small ring. The ore is paid when the star hits. A tap ends it and does nothing else. Less motion: at once.
 - Keys: the star is Learn, only while the one in hand can be learnt. Back is the hexagon beside it. Learn stands where End turn did: it takes no tap for the first 300 ms.
-- On a low screen (260 × 370) the tiers are nearer, the scene is 68 wide instead of 96, and the head stands beside the highest tier.
 - **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink, and for those of 2.0 `gate`, `walk`, `ram`, `landing`, `bright`, `ember`, `gardener`, `salvage`, `barter`, `callup`; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 - **Signs of the settings**, small and big: `language`, 文 and A as everybody knows them; `settings`, a wheel with eight teeth; `talk`, a speech bubble; `talk-once`, the bubble with a 1 cut out; `anew`, two triangles that point left.
 
@@ -296,7 +299,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | Goal of income, Takachiho [phone](interface/income-phone.png) [desktop](interface/income-desktop.png) | the bar fills up from the left | as a turn |
 | First steps | as every match, but without energy: what was not taught is not there | as a turn |
 | The way to the skills [phone](interface/skills-key-phone.png) [desktop](interface/skills-key-desktop.png), nothing to pay with [phone](interface/skills-key-low-phone.png) [desktop](interface/skills-key-low-desktop.png) | nothing chosen, in a level with skills: the key Skills, last in the row, also with nothing to pay with | key: the skills |
-| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the constellation, the plate of the one in hand, back, learn if it can be. The planet is away | a hexagon: in hand. Learn: learnt. Enter on one that cannot be learnt: it shakes, the plate says why. Back: the turn |
+| Skills [phone](interface/skills-phone.png) [desktop](interface/skills-desktop.png) | ore, head, the trails around the planet, the plate of the one in hand, back, learn if it can be | a hexagon: in hand. Learn: learnt. Enter on one that cannot be learnt: it shakes, the plate says why. Back: the turn |
 | A unit that is done, chosen [phone](interface/again-phone.png) [desktop](interface/again-desktop.png), too dear [phone](interface/again-dear-phone.png) [desktop](interface/again-dear-desktop.png) | with the skill Again: the key Move again with its price in energy. No rank up: it cannot be done now | key: the unit is ready again. Too dear: it shakes, the plate says what is missing |
 
 - Six keys in the row upright, five lying: more units than that are chosen on the planet, or when the first ones are done.
@@ -307,7 +310,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 - Long words in the settings: of two words that come nearer than 12 the wider one gets a second row, if it has a blank, and what is below that row stands 12 lower. In English no word has one. Where the rows have no room the title goes first, then the hexagons are 38 high.
 - Languages: two columns, three where two do not fit, read from above to below. A row is 24 to 34 high and never less than 44 points. All of them are seen, nothing scrolls. The title goes where there is no room for it.
 - A key is never smaller than a finger, 44 × 44 CSS pixels. Everywhere no key is, drag, wheel and two fingers move the planet. On pause: 44 × 44 CSS pixels.
-- Keys: Esc pause, Space end, Backspace Close, then undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: arrows go through the tree, Enter learns, Esc goes back. On the languages: up, down and Tab go through the rows from the chosen one on, Enter takes one, Esc goes back. Before a new start: Tab goes to Back first, then to the other key, Enter held fills it. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
+- Keys: Esc pause, Space end, Backspace Close, then undo, arrows turn the planet, M the whole planet and back, Tab goes through tiles that are bright or have a sign, then through keys, Enter taps. First steps is won so in a test. The ring: Enter or Space goes on. On the skills: up and down go along the trail, left and right to the one beside it, Enter learns, Esc goes back. On the languages: up, down and Tab go through the rows from the chosen one on, Enter takes one, Esc goes back. Before a new start: Tab goes to Back first, then to the other key, Enter held fills it. On the map: arrows go to the next galaxy or planet, on a planet that is near they turn it. Enter does what the main key does, H plays hard, Esc and Backspace go out, from the galaxies to the title.
 
 ## The store
 
@@ -418,9 +421,9 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Somebody speaks | the sheet stands there at once, a new figure comes in from his side, then the letters come. Gone at once. The keys are away | 280 ms |
 | The map | a flight to a planet, that of free play too, 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
 | A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
-| Skills | the planet goes, the constellation stands there at once, its keys come. Back: at once | `flap` |
+| Skills | the planet goes out to the distance and the trails come up around it, 480 ms, then its keys come. Back: the same way round, 400 ms | `flap` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
-| Learnt | light climbs to it from the skill before, 500 ms. The star Learn goes at once | |
+| Learnt | a star falls onto the planet, the skill turns white, what it opens turns, 1.7 s: "Skills" above. Heard: `claim-5`, `build` when it hits, `rank` when it turns white. The star Learn goes at once | `flap` |
 | Nothing left to do | End turn turns white with the next picture | |
 | The goal is met | the realm flashes ring by ring from the base, 83 ms each: its snow takes the side's colour. Again every 2 s | |
 | Win, loss | after 700 ms the receipt comes up from its lower edge, 400 ms for a line, 520 for one of three rows, 80 for the rule. Heard: the paper `step`, the score `claim-3`, the coin `claim-5`, what is new `rank`. A tap shows all at once | it stands there |

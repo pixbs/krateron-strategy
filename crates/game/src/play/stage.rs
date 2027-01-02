@@ -555,12 +555,34 @@ impl Stage {
         Some(Tap { spot: [x, y], tile })
     }
 
-    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
-    pub fn circle(&self) -> Option<[f64; 3]> {
+    /// The air around the planet as it is seen: its middle and its radius.
+    pub fn air(&self) -> Option<[f64; 3]> {
         let Room { x, y, frame } = self.room?;
         let radius = radius(self.n) as f32;
         let [right, below, wide] = Camera::new(self.seen, radius, frame, None).air(radius);
-        Some([right + f64::from(x), below + f64::from(y), wide + bar::FAR].map(f64::round))
+        Some([right + f64::from(x), below + f64::from(y), wide])
+    }
+
+    /// This room, moved and made smaller until the air comes out like this.
+    pub fn room_for(&self, [x, y, wide]: [f64; 3], mut room: Room) -> Room {
+        let (view, radius) = (self.control.view(), radius(self.n) as f32);
+        let air = |frame| Camera::new(view, radius, frame, None).air(radius);
+        let height = room.frame.height as f64;
+        // How large it comes out is not even with the room it has, so it is tried out.
+        let mut side = 2.0 * wide;
+        for _ in 0..6 {
+            (room.frame.above, room.frame.below) = ((height - side) / 2.0, (height - side) / 2.0);
+            side = (side * wide / air(room.frame)[2]).clamp(8.0, height);
+        }
+        let [right, below, _] = air(room.frame);
+        (room.x, room.y) = ((x - right).round() as i32, (y - below).round() as i32);
+        room
+    }
+
+    /// The circle on which the bar of land lies, in whole pixels, so that it stands still while the planet turns.
+    pub fn circle(&self) -> Option<[f64; 3]> {
+        let [x, y, wide] = self.air()?;
+        Some([x, y, wide + bar::FAR].map(f64::round))
     }
 
     /// Another sky behind a planet that has the whole picture, as in a match.
