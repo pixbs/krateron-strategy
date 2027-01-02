@@ -930,13 +930,10 @@ mod tests {
         assert_eq!(seat.words(), said("midway3"));
         let colours = |game: &Match| game.scenery().home.colours;
         assert_eq!(colours(seat.game()), planet::Colours::Sand);
-        // The same commands bring the same again.
-        let mut again = Match::start(&level);
-        seat.game().kept().iter().for_each(|command| drop(again.send(*command).unwrap()));
-        assert_eq!((again.state(), colours(&again)), (seat.game().state(), planet::Colours::Sand));
-        // And they do so from a save.
+        // A save holds only the commands, and they bring the same again.
         let save = Save::read(&seat.shared.save.to_string(), &[level]);
-        assert_eq!(save.playing.unwrap().state(), again.state());
+        let again = save.playing.unwrap();
+        assert!(again.state() == seat.game().state() && colours(&again) == planet::Colours::Sand);
     }
 
     #[test]
@@ -948,7 +945,7 @@ mod tests {
             let seat = Seat::new(Play::start(900, hard), Some(save), level());
             assert_eq!(seat.words(), said(moment));
         }
-        let known = Seat::new(Play::start(900, true), Some("best 900 90\nheard hardstart900\n"), level());
+        let known = Seat::new(Play::start(900, true), Some("best 900 90\nheard hardstart900 ore\n"), level());
         assert_eq!(known.words(), None);
         let visit = story::visit(&level().unwrap(), Race::Basalt);
         assert_eq!(visit, said("visit").map(|words| format!("Ring: {words}")));
