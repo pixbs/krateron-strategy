@@ -3,9 +3,9 @@
 
 use std::fmt::Write;
 
-use rules::{Command, Cover, Event, FREE, Free, State, apply, galaxies, is_whole, planets};
+use rules::{Command, Cover, Event, FREE, Free, Goal, Level, State, apply, galaxies, is_whole, planets};
 
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, played};
 use crate::save::Save;
 
 /// For the stores too. A line for each: its id, its points, and its steps if it takes more than one.
@@ -55,13 +55,16 @@ impl Save {
     }
 
     /// The same for a match that the player has won.
-    pub(crate) fn note_win(&mut self, game: &Match) {
+    pub(crate) fn note_win(&mut self, game: &Match, level: &Level) {
         let free = Free::of(game.level());
+        let first = &played(level, game.is_hard()).first;
         let done = [
             ("whole", game.state().lost[PLAYER as usize] == 0),
             ("land", is_whole(game.state())),
             ("late", game.was_late()),
             ("moved", game.tally().bases > 0),
+            ("hold", matches!(first.goal, Goal::Hold(_))),
+            ("fog", first.fog.is_some()),
             ("rivals3", free.is_some_and(|free| free.rivals == 3)),
             ("sharp3", free.is_some_and(|free| free.sharp == 3)),
         ];
@@ -98,7 +101,7 @@ impl Save {
         let won = |is: &dyn Fn(u32) -> bool| planets().iter().filter(|planet| is(planet.id)).count() as u32;
         let counted = |what: &str| self.counts.get(what).copied().unwrap_or(0);
         match id {
-            "first" | "planets21" => won(&|planet| self.has_won_number(planet)),
+            "first" | "planets21" | "planets50" | "planets75" => won(&|planet| self.has_won_number(planet)),
             "hard1" | "hard10" | "hard21" => won(&|planet| self.hard.contains_key(&planet)),
             "full1" | "full10" => {
                 won(&|planet| self.best.get(&planet).max(self.hard.get(&planet)) == Some(&100))
@@ -325,6 +328,17 @@ mod tests {
                 "without the end of the turn too"
             );
         }
+    }
+
+    #[test]
+    fn a_win_tells_what_the_planet_asked_for() {
+        let of = |text: &str| {
+            let save = won(Save::default(), &level(text), 0);
+            ["hold", "fog"].map(|id| far(&save, id))
+        };
+        assert_eq!(of(LEVEL), [0, 0]);
+        assert_eq!(of(&LEVEL.replace("land 100 turns 3", "hold 4")), [1, 0]);
+        assert_eq!(of(&format!("{LEVEL}\nfog")), [0, 1]);
     }
 
     #[test]

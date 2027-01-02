@@ -66,7 +66,13 @@ function readList() {
   const points = list.reduce((sum, one) => sum + one.points, 0);
   if (points > 1000) stops.push(`${points} points in all, Apple allows 1000`);
   if (list.length > 100) stops.push(`${list.length} achievements, Apple allows 100`);
-  return list;
+  // Nobody gets to see one that he cannot achieve: a solar system comes with its line in the map, a favour with its list.
+  const map = readFileSync(join(ROOT, 'crates/rules/levels/map.txt'), 'utf8');
+  const isThere = ({ id }) =>
+    id === 'favour' ? existsSync(join(ROOT, 'crates/game/favours.txt')) : !existsSync(join(ROOT, `docs/systems/${id}.md`)) || new RegExp(`^galaxy ${id}\\b`, 'm').test(map);
+  const later = list.filter((one) => !isThere(one)).map(({ id }) => id);
+  if (later.length) notes.add(`Not in the game yet, left out: ${later.join(', ')}`);
+  return list.filter(isThere);
 }
 
 function readWords(list) {

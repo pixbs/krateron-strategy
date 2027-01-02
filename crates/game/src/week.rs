@@ -168,8 +168,9 @@ impl Save {
         let game = self.playing.take()?;
         let at = of(game.level())?;
         let score = game.is_won().then(|| {
-            self.note_win(&game);
-            Score::of(&game, weekly(at).par)
+            let level = weekly(at);
+            self.note_win(&game, &level);
+            Score::of(&game, level.par)
         });
         let mut tried = Tried { week: at, score, best: None };
         if week(now) == at {
