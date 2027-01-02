@@ -28,7 +28,7 @@ const REACH: f64 = 50.;
 /// With rivals the own base and units lie no farther, or as near as a rival's base stays within `RIM`.
 const HOME: f64 = 30.;
 /// No base lies farther. At the rim it stands up against the sky.
-const RIM: f64 = 76.;
+const RIM: f64 = 68.;
 /// So much higher the planet stands in a low upright window. There its bar fits between the stock and the pause.
 const RISE: i32 = 24;
 /// The view turns no farther north or south for the middle of a level.
@@ -75,9 +75,10 @@ impl Room {
         let (above, below) = if zones.upright {
             let row = places(zones, Main::Match(1), Row::Things(1), &Told::default()).row[0][1];
             let (above, below) = (zones.top + 54, height - row);
-            // What a planet as wide as the screen leaves free is for Win and for the plate.
+            // What a planet as wide as the screen leaves free is for Win, and most of it for the plate: the land of the
+            // player begins low.
             let free = (height - above - below - width).max(0);
-            let win = (free * 2 / 5).min(34);
+            let win = (free / 5).min(20);
             // A low window has nothing free, and the plate would lie over the land of the player, who begins below.
             let up = if zones.low() { RISE } else { 0 };
             (above + win - up, below + (free - win).min(62) + up)
