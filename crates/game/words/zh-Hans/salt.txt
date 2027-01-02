@@ -1,0 +1,97 @@
+# Salt, the inn of the station. The story: docs/systems/salt.md. How the other figures talk: the top of story.txt.
+#
+# Kettle 水壶, she: the woman who runs an inn. 我, 你 to everybody, 你们 to all at once. Short and warm, with 啦, 呀, 呢, and a
+#   host's own words: 添一副碗筷, 空着肚子, 吃了晚饭再走. Ring is cool with her, 您 where it needs the word.
+# The guests are 客人, ours 族人. A mushroom 蘑菇 朵, a jar 罐, its plums 梅子, its cucumbers 酸黄瓜. A course 道.
+galaxy.salt: 盐
+galaxy.salt.loss.1.kettle: 不走啦？好。我再添一副碗筷。
+
+planet.80: 厨房
+planet.80.card: 族人只是进去吃个饭。|到现在还没下桌。
+planet.80.start.1.ring: 每年一次，各族换房子住。有族人拿到一家客栈的钥匙，进去吃个饭，吃了九天。
+planet.80.start.2.kettle: 来客人啦！坐，坐。看你们瘦的。三个都瘦。
+planet.80.start.3.ring: 我是个环。
+planet.80.start.4.kettle: 那就是个瘦环。汤这就来。
+planet.80.start.5.ring: 蓝方都是客人，也是族人，靠两块光能板养着。1级小队拿下一块，就有一位起身。
+planet.80.claim.1.ring: 喝了九天汤，他们都2级了。你拿不下，他们也饱得打不动。可每位要吃2点能量。
+planet.80.rival.1.ring: 还有客人来，坐满就是她赢。下回合坐哪格，有标记。你先站上去，他就坐不了。
+planet.80.midway.1.kettle: 你的小队太瘦了。我给他们送了汤。不用谢。
+planet.80.midway.2.ring: 她送来10点能量。我们没点过汤。
+planet.80.midway.3.hood: 我点的。
+planet.80.midway2.1.kettle: 那块不行！他还没吃完呢。
+planet.80.midway2.2.ring: 厨房少了2点能量。看那张桌子：她的回合一结束，就会有一位起身。
+planet.80.midway3.1.kettle: 那是留着添第二碗的！
+planet.80.midway3.2.hood: 还有第二碗？
+planet.80.win.1.kettle: 都站起来啦？汤不好喝吗？
+planet.80.win.2.ring: 汤没问题。他们该回家了。
+planet.80.win.3.kettle: 空着肚子走？其他客人在地窖和后院呢。等着，我给你们包点吃的。
+planet.80.again.1.kettle: 又来啦。好。还是这么瘦。火一直没关呢。
+planet.80.hardstart.1.kettle: 我又做了一锅。香味一出门，座位就满了。
+planet.80.hardstart.2.ring: 是他们自己回来的。休息够了，这回会还手。
+planet.80.visit.1.kettle: 小心铁板，烫脚。|对，地板就是铁板。
+
+planet.81: 地窖
+planet.81.card: 其他族人下去拿一罐吃的。|地窖里有三间屋。
+planet.81.start.1.ring: 其他族人去地窖拿一罐吃的。那里又冷又黑，到处是冰。他们说，跟家里一样。
+planet.81.start.2.kettle: 下面的罐子可别开。那是给客人留的。
+planet.81.start.3.ring: 我们就是客人。
+planet.81.start.4.kettle: 那就开吧。
+planet.81.start.5.ring: 三间屋都有族人和基地。2级小队能走进基地。每拿下一座，就从罐子里得到6块矿石。
+planet.81.midway.1.kettle: 那是梅子罐。放了四十年啦。还能吃吗？
+planet.81.midway.2.hood: 可好吃了。
+planet.81.midway2.1.kettle: 酸黄瓜呀。这一罐，从来没人找得到。
+planet.81.midway3.1.kettle: 最里面的架子。我自己都忘了。里面是什么？
+planet.81.midway3.2.hood: 还是梅子。
+planet.81.win.1.kettle: 三间屋，罐子全开了。四十年的梅子呀。
+planet.81.win.2.hood: 三十九年。有一年是酸黄瓜。
+planet.81.win.3.kettle: 你还数了。从来没人数过。都上来吧，你们一定饿了。
+planet.81.again.1.kettle: 架子又摆满了。空着，我看不下去。
+planet.81.hardstart.1.kettle: 架子我又摆满了。这回，客人就坐在罐子上。
+planet.81.hardstart.2.ring: 现在每间屋有两支小队，一支是2级。新罐子小，只有4块矿石。
+planet.81.visit.1.kettle: 我给你留了一罐。|上面写着你的名字。
+
+planet.82: 后院
+planet.82.card: 他们出去透透气。|身上长满了蘑菇。
+planet.82.start.1.kettle: 还走得动的，都去后院了。说是透透气。那是一个星期前的事。
+planet.82.start.2.hood: 有一个头上长了蘑菇。
+planet.82.start.3.kettle: 那朵长得真漂亮。别摘，它还没好呢。
+planet.82.start.4.ring: 那是石林。
+planet.82.start.5.kettle: 在我的院子里，那就是蘑菇。
+planet.82.start.6.ring: 族人就在它们底下，一共三处。走上去停下，底下那位就会起来跟你走。
+planet.82.start.7.ring: 然后拿下院子。还站着的客人也想要，他们比我们多。所以，先去接族人。
+planet.82.midway.1.kettle: 你把它摘了。它还没好呢。
+planet.82.midway.2.hood: 他好了。
+planet.82.midway2.1.kettle: 那位一天喝两碗。看得出来吧。
+planet.82.midway2.2.ring: 他都2级了。
+planet.82.midway3.1.hood: 这位还在睡呢。
+planet.82.midway3.2.kettle: 他吃了梅子。
+planet.82.win.1.kettle: 你把我的院子摘光了。自从他们坐下，就没人摘过。
+planet.82.win.2.kettle: 摘下来的都下锅了。所以，吃了晚饭再走。
+planet.82.win.3.ring: 我们接上族人就走。
+planet.82.win.4.hood: 吃完晚饭就走。
+planet.82.again.1.kettle: 又长满了。他们出去透透气，一坐下就不起来了。
+planet.82.hardstart.1.kettle: 蘑菇你一朵也没给我留。我又种了些，你的族人就出去看了。
+planet.82.hardstart.2.ring: 族人又坐在蘑菇底下了。这回别的客人都醒着，还学会了“2级小队”。
+planet.82.visit.1.kettle: 蘑菇现在好了。|你可以摘一朵。
+
+planet.83: 大厅
+planet.83.card: 她请大家吃送行饭。|九道菜，谁也不许下桌。
+planet.83.start.1.kettle: 总算都坐到一桌了。不吃送行饭，谁也别想回家。一共九道菜。
+planet.83.start.2.hood: 有人吃到过最后一道吗？
+planet.83.start.3.kettle: 这是空间站的客栈。客人等自己那道门，一等四十年。随便吃两口的饭，我可不会做。
+planet.83.start.4.ring: 这里不用占地。守住一座基地9回合，族人就都能下桌。
+planet.83.start.5.ring: 两边的门都会上菜，一道比一道多。
+planet.83.rival.1.ring: 上菜的也吃过了。能量不足，还会多亮一回合才熄灭。
+planet.83.midway.1.kettle: 刚才那是汤。
+planet.83.midway.2.hood: 刚才那些全是汤？
+planet.83.win.1.kettle: 最后一道了。从来没人吃到最后一道。
+planet.83.win.2.kettle: 那你们是吃饱了。那你们都要走了。
+planet.83.win.3.ring: 族人订了明年的同一桌。一个不少。
+planet.83.win.4.kettle: 一个不少！那把这个带上，路上用。有了它，能量不足的小队会多亮一回合。
+planet.83.win.5.ring: 这是“余烬”。从现在起，你可以学了。
+planet.83.win.6.hood: 我来拿。
+planet.83.win.7.ring: 不行。
+planet.83.again.1.kettle: 你那桌空着呢。一直空着。我谁也不给。
+planet.83.hardstart.1.kettle: 新菜单。十二道菜。特地为你写的。
+planet.83.hardstart.2.ring: 那就是12回合。第一道菜已经在路上了。
+planet.83.visit.1.kettle: 你的椅子还热着呢。|我一直给你暖着。
