@@ -31,7 +31,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 8 8
+stock red 7 8
 stock blue 0 6
 rival blue short hostility 10
 race blue shell keep
