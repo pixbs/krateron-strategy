@@ -1,0 +1,84 @@
+# White shell in our houses. Level is "Livella", he, a "geometra". Even is "pari", odd "dispari".
+# "In bolla" is what a builder says of a thing that is level, after the bubble: it is the play on words on planet 86.
+galaxy.chalk: Gesso
+galaxy.chalk.loss.1.level: Grazie per le vostre caselle. Riconto subito.
+
+planet.84: Avviso
+planet.84.card: Qui c'è una casella di troppo.|Toglie le nostre per trovarla.
+planet.84.start.1.ring: Una lettera da chi abita nelle nostre case su Gesso. «Il vostro pianeta è troppo largo di una casella. I lavori sono iniziati.»
+planet.84.start.2.level: Buongiorno. Sono Livella, geometra. Il vostro pianeta ha 53 caselle, e 53 non si divide in due parti uguali.
+planet.84.start.3.ring: Ha ragione. 53 non si divide per due. Le mezze caselle non esistono.
+planet.84.start.4.hood: Non aiutarlo pure tu.
+planet.84.start.5.level: Quindi una casella è di troppo, e nessuno sa quale. Le tolgo una alla volta e riconto.
+planet.84.claim.1.ring: La sua gente fa 6 caselle sulla propria terra, la nostra 4. Su questa striscia va da un'estremità all'altra in una mossa.
+planet.84.rival.1.level: Quest'anno le vostre case sono toccate a noi. Sei lati, tutti uguali. Ho misurato. Case fatte bene.
+planet.84.rival.2.ring: La ringrazio.
+planet.84.rival.3.hood: Anello.
+planet.84.midway.1.level: Prendo questa. Un momento. 53. Non era questa.
+planet.84.midway.2.ring: Lei ce l'ha presa e se l'è tenuta. Il pianeta ha tante caselle quante prima.
+planet.84.midway.3.level: È vero. Dovrò portarle più lontano.
+planet.84.win.1.level: Adesso la parte più grande è vostra. E in tutto sono sempre 53.
+planet.84.win.2.hood: Quindi quella di troppo adesso è nostra.
+planet.84.win.3.level: È possibile. Cercherò sui prossimi pianeti. Sono tutti troppo larghi di una casella.
+planet.84.again.1.level: Buongiorno. Rieccovi. Questo non fa una casella in più. Ho controllato.
+planet.84.hardstart.1.level: Stanotte ho ricontato. Sono ancora 53. Quindi ricomincio, con più gente e in anticipo.
+planet.84.hardstart.2.ring: Sono di più, e sono avidi. Ci toglie una casella al turno 2 e un'altra al turno 5.
+planet.84.visit.1.level: 53 caselle. Ho ricontato.|Sono ancora 53.
+
+planet.85: Colabrodo
+planet.85.card: Ha tolto le caselle dubbie.|La terra è appesa a un filo.
+planet.85.start.1.level: Qui sono già passato. Ho tolto ogni casella di cui non ero sicuro.
+planet.85.start.2.hood: È tutto un buco.
+planet.85.start.3.level: Di molte non ero sicuro. Adesso sono 45. Ancora dispari.
+planet.85.start.4.ring: Ecco che cosa ci lascia: fili tra i buchi. Parti intere sono appese a una casella sola, le sue e le nostre. Proteggi quelle caselle.
+planet.85.midway.1.level: Forse è questa.
+planet.85.midway.2.ring: Una casella, e la nostra terra è divisa in due. Ogni parte adesso ha la sua base e le sue scorte.
+planet.85.midway.3.ring: Anche la sua terra è appesa a singole caselle. Prendine una, e quello che c'è dietro resta tagliato fuori.
+planet.85.win.1.level: Avete tagliato la mia terra con una casella. Una casella sola.
+planet.85.win.2.level: L'ho sempre detto che una casella conta. Nessuno ascolta.
+planet.85.win.3.hood: È fiero di te.
+planet.85.again.1.level: Buongiorno. Non ho rimesso a posto niente. Non sono ancora sicuro.
+planet.85.hardstart.1.level: Stanotte sono ripassato. Altre due caselle non mi sembravano giuste.
+planet.85.hardstart.2.ring: Quindi la nostra terra è divisa in due fin dall'inizio. E la sua gente è diventata avida.
+planet.85.visit.1.level: 45 caselle e 10 buchi.|Ora conto anche i buchi.
+
+planet.86: Metà per uno
+planet.86.card: Una linea taglia il pianeta.|Una casella sta sulla linea.
+planet.86.start.1.level: Ho tracciato una linea. 18 caselle a voi, 18 a me e una sulla linea. Quella è di troppo.
+planet.86.start.2.hood: Se è di troppo, la prendo io.
+planet.86.start.3.level: La tolgo io stesso. E un'altra ancora, per sicurezza.
+planet.86.start.4.ring: Una, e una per sicurezza. Fanno due. Dispari meno due fa dispari.
+planet.86.start.5.level: È un punto di vista.
+planet.86.claim.1.ring: Qui nessuna casella è libera. Vince chi ha più della metà e la tiene. Basta una casella in più di lui.
+planet.86.midway.1.level: Ne avete più di me. Non è in bolla. Ne riprendo una.
+planet.86.midway.2.ring: Ha pareggiato. Portati in vantaggio di due caselle. Così una può anche prenderla.
+planet.86.win.1.level: Voi ne avete di più. Io ne ho di meno. Qui niente è in bolla.
+planet.86.win.2.ring: Non lo è mai stato. Sull'ultimo pianeta conterò insieme a Lei.
+planet.86.win.3.level: Lo farebbe davvero?
+planet.86.win.4.hood: So contare anch'io. Ma a me non lo chiede nessuno.
+planet.86.again.1.level: Buongiorno. La linea è dov'era. L'ho tracciata di nuovo, per sicurezza.
+planet.86.hardstart.1.level: Ho tracciato di nuovo la linea. Più dritta. Adesso passa un po' più vicino alla vostra base.
+planet.86.hardstart.2.ring: Parte con cinque caselle più di noi. E pareggia due volte.
+planet.86.visit.1.level: 18 e 18, più una.|Quella è ancora lì.
+
+planet.87: Ultima casella
+planet.87.card: Il più piccolo. Si passa solo|dalla casella di Livella.
+planet.87.start.1.level: L'ultimo. 21 caselle. Ho tolto tutte quelle che potevo, e il numero è dispari.
+planet.87.start.2.ring: Stavolta conto insieme a Lei.
+planet.87.start.3.hood: Anello. Ci risiamo.
+planet.87.start.4.ring: Qui tutte le strade passano per una casella, e sopra c'è la sua base. Solo un grado 2 entra in una base.
+planet.87.midway.1.level: Siete sulla mia casella. Non l'avevo mai vista da fuori.
+planet.87.midway.2.ring: L'ha contata?
+planet.87.midway.3.level: La casella su cui si sta non si conta. Ci si sta sopra.
+planet.87.win.1.ring: Conti di nuovo. Con la casella su cui stava.
+planet.87.win.2.level: Un momento. 19, 20, 21. 22.
+planet.87.win.3.level: 22. È pari. È sempre stato pari. Su ogni pianeta.
+planet.87.win.4.hood: E tutte le caselle che hai portato via?
+planet.87.win.5.level: Le rimetterò a posto. Una alla volta. Conterò ad alta voce.
+planet.87.win.6.level: La mia gente percorre una terra intera per misurarla: 6 caselle a mossa, non 4. Prendete il Passo lungo. Andrete lontano.
+planet.87.win.7.ring: Un conto esatto. Mi è piaciuto lavorare con lui.
+planet.87.win.8.hood: Lo so. C'ero anch'io.
+planet.87.again.1.level: Buongiorno. Non muovetevi, per cortesia. Sto contando. 22. Grazie.
+planet.87.hardstart.1.level: Ho contato la mia casella. Poi ho pensato: e il treppiede del mio strumento? 23.
+planet.87.hardstart.2.ring: Di nuovo dispari. Quindi ricomincia da capo, e due delle sue unità sono ora di grado 2.
+planet.87.visit.1.level: 22. Le conto ogni mattina.|È un buon numero.

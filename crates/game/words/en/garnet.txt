@@ -1,0 +1,106 @@
+# Garnet. The other half of basalt has a ring of its own, `other`: over its words stands Ring too. Both speak in the
+# same voice, calm and dry, and each has said it first. What repeats in English word for word repeats in every language.
+galaxy.garnet: Garnet
+# Ring to the player. The other leader and the count: the end of Tuff. "He": that leader.
+galaxy.garnet.begin.1.ring: Half of our people once followed another leader. Then he asked me for work. I said: count the spires. Let us see how far he is.
+# `other` is the other Ring, and "him" its leader. Nearly word for word what Ring said at the very first, planet.31.start.1:
+# take the same words.
+galaxy.garnet.begin.2.other: Good, you are awake. I am Ring. I help him lead our people. We count spires.
+# Flat, not angry: a statement against a statement.
+galaxy.garnet.begin.3.ring: I am Ring.
+galaxy.garnet.begin.4.other: That is what I said.
+galaxy.garnet.begin.5.hood: There are two of them. Why are there two of them?
+# It counts losses too, and counting goes on. Kind, in its way.
+galaxy.garnet.loss.1.other: That is one loss. I have written it down. Come back, and we count on.
+
+# "The count": counting, the act. Not a nobleman.
+planet.125: The count
+planet.125.card: The other half counts spires.|Their ring says it is Ring.
+# "We": the other half. 4,212: written as the language writes thousands, the same each time it comes back.
+planet.125.start.1.other: 4,212 spires so far. Each one we walk into is 2 ore. Please do not touch any. They are counted.
+# Ring to the player, over the other one's head.
+planet.125.start.2.ring: They count a spire by walking into it. Then it is gone. So the number is never right.
+planet.125.start.3.other: It is right each time. For a moment.
+# "Tended": what somebody looks after, land with something built on it. The same word as in win.2. "Belt": the wide band
+# of spires from sea to sea, a word for all lines of 125 and 126.
+planet.125.start.4.ring: I gave them this work, so we end it. Clear the belt before they count it, and build panels. Nothing grows where something is tended.
+# Spires have grown on the belt once more, just now.
+planet.125.midway.1.other: 4,260. The belt has grown again. We start again at the front. We do not mind. It is work.
+planet.125.win.1.other: You built on our count. 31 spires are missing. I have written down who.
+# A proud old sentence of basalt.
+planet.125.win.2.ring: What is tended grows no spires. It is the oldest thing we know.
+planet.125.win.3.other: I know. I taught it to you.
+planet.125.win.4.hood: Say something only our Ring would say.
+# Ring to Hood, close and sharp. The next line is the same, word for word: now nobody knows which is ours.
+planet.125.win.5.ring: Hood. Whatever you took, put it back.
+planet.125.win.6.other: Hood. Whatever you took, put it back.
+# Hood took a pen from each of the two Rings. He gives in.
+planet.125.win.7.hood: Both pens, then.
+planet.125.again.1.other: You are back. 4,212. Good. We have just started again.
+# "Tidy, and slow to take": proud of it.
+planet.125.hardstart.1.other: We learnt from you. Now we build on each tile we have counted. It is tidy, and slow to take.
+planet.125.visit.1.other: 4,212. Or 4,213. Come and|see. Touch nothing.
+
+# "The recount": counting once more, to be sure.
+planet.126: The recount
+planet.126.card: The twin of The count.|This time you count.
+planet.126.start.1.other: This is the same planet again.
+planet.126.start.2.ring: It is its twin. Nobody can tell them apart. So nobody knows which of the two you counted.
+planet.126.start.3.other: Then we count this one too. My people say your side looked easier. So they sit there and build, and you count.
+planet.126.start.4.ring: So be it. You know Harvest here: a spire you walk into is 2 ore. Walk into them before their panels stand there.
+# "All of us": its own people are paid for each spire they count.
+planet.126.midway.1.other: You count well. Here is the pay, as for all of us. Do not spend it on units.
+planet.126.midway.2.ring: Spend it on units.
+planet.126.win.1.other: Done. 4,212, the same as the other one. So they are twins. I said so.
+planet.126.win.2.ring: I said so.
+# Other to the player. "Mine": my leader, who talks all day. Nothing may show a gender of the player.
+planet.126.win.3.other: You lead well. Mine would still be explaining how.
+planet.126.win.4.hood: I cannot tell them apart any more. I will do what neither of them says.
+planet.126.again.1.other: This one is counted. Or the other one. Sit down. We do both again, to be sure.
+planet.126.hardstart.1.other: The count was wrong by one. My people say it was on your side. They have paved half the belt already.
+planet.126.visit.1.other: Counted. Unless it was the|other one. Come and help.
+
+# Left and right, the two directions: Blue counts from the left, Yellow from the right.
+planet.127: Left and right
+planet.127.card: Their people split in two.|Twins. Keep them even.
+planet.127.start.1.other: Half of our people follow another leader now.
+# It said so at the very beginning of the game, planet.31.start.2.
+planet.127.start.2.ring: I have said that sentence before.
+planet.127.start.3.other: They could not agree where to begin. So one half counts from the left, and one from the right.
+planet.127.start.4.ring: Twins. If one falls, the other takes all it had and is twice as large. Keep them even: take from the one that is ahead.
+planet.127.midway.1.other: They met in the wild north, and both lost count. It has grown over again. They blame each other.
+planet.127.win.1.other: Left has 2,106. Right has 2,106. Each says that the other one copied.
+planet.127.win.2.hood: Twins.
+# "Take sides": help one against the other. Dry.
+planet.127.win.3.ring: You took from both alike. Nobody can say that we took sides.
+planet.127.win.4.other: I was about to say that.
+planet.127.again.1.other: Left and right still count against each other. They ask you to stand between them again. Evenly.
+planet.127.hardstart.1.other: They have made up. Now both halves count from the left. Towards you.
+planet.127.visit.1.other: Left 2,106. Right 2,106.|They still do not speak.
+
+# "The odd one": the one that is left over and does not fit, the third half.
+planet.128: The odd one
+planet.128.card: Three halves, one middle.|The third one only guesses.
+# "Half" three times is the joke: keep the word for a half, "a third half".
+planet.128.start.1.other: A third half has left. They do not count, they guess. About four thousand, they say.
+planet.128.start.2.ring: There is no third half.
+planet.128.start.3.other: Tell them that. All three want the middle. The last spires stand there, and who counts them names the number.
+# "The very middle": the one tile of spires in the middle of the planet. "It" in this line and the next: the middle.
+planet.128.start.4.ring: You know Harvest here too. Walk into the very middle, and all the spires grow again, for everybody. So take it last.
+planet.128.start.5.other: Take it first.
+planet.128.midway.1.other: The middle has grown again. That is 4,213 once more. They had just agreed on a number.
+planet.128.win.1.other: The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped.
+planet.128.win.2.other: Take the colours of our ice with you, for your store. Garnet red. Eight tones. I counted.
+# The same four words twice, one after the other.
+planet.128.win.3.ring: That was my plan.
+planet.128.win.4.other: That was my plan.
+planet.128.win.5.hood: There was a plan?
+# Other to Ring. "Mine", "yours": the leaders. Yours is the player.
+planet.128.win.6.other: Mine talks all day. Yours never says a word. Would you trade?
+planet.128.win.7.ring: No.
+planet.128.win.8.other: No. Neither would I.
+planet.128.win.9.hood: Now they agree. That is worse.
+planet.128.again.1.other: Still 4,212, and all are right. They are bored. They ask if you could bring one more spire.
+planet.128.hardstart.1.other: One spire has grown. 4,213. The third half says that is still about four thousand. The other two do not.
+# "Plant nothing": or a spire grows, and the count is wrong.
+planet.128.visit.1.other: About four thousand. All are|right. Plant nothing.
