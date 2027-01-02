@@ -583,6 +583,7 @@ who.pilot: Piloto
 who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
+who.level: Nível
 
 said.unit: unidade, patente {rank}
 said.free: livre

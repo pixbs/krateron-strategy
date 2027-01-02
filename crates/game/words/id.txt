@@ -551,6 +551,7 @@ who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
 who.bellows: Ububan
+who.level: Waterpas
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

@@ -108,7 +108,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
 | Kettle | Salt | `kettle`, #901 |
-| Level | Chalk | `level`, #900 |
+| Level | Chalk | yes, `level` |
 | Needle | Quartz | `needle`, #902 |
 | Bellows | Clay: a smith of heavy armour | yes, `bellows` |
 | Cage | Agate: the guard of a bird that is out | `cage` |
@@ -134,7 +134,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
-| Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
+| Level, he | a spirit level on a tripod: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
 | Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
 | Bellows, he | the bellows of a forge on shoulders of heavy plate: folds of leather between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |

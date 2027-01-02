@@ -583,6 +583,7 @@ who.pilot: Pilot
 who.kettle: Teekessel
 who.lamp: Laterne
 who.bellows: Blasebalg
+who.level: Wasserwaage
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

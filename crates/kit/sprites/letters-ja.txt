@@ -2518,6 +2518,21 @@ nnnnn.nnnnn
 nn.......nn
 ...........
 
+器 11 13
+...........
+.nnnn.nnnnn
+.nn.n.nn.nn
+.nn.n.nn.nn
+.nnnn.nnnnn
+.....n.....
+nnnnnnnnnnn
+..n.....n..
+nnnnn.nnnnn
+.nn.n.nn.n.
+.nn.n.nn.n.
+.nnnn.nnnn.
+...........
+
 回 11 13
 ...........
 nnnnnnnnnnn
@@ -4001,6 +4016,21 @@ n..n.....n.
 .n..nn.nn..
 n....n.n...
 n.nnnnnnnnn
+...........
+
+準 11 13
+...........
+.n...n.nn..
+..n.nnnnnnn
+n...n..nn..
+.n.nnnnnnnn
+....n..nn..
+..n.nnnnnnn
+.n..n..nn..
+n...nnnnnnn
+.....nn....
+nnnnnnnnnnn
+.....nn....
 ...........
 
 溶 11 13
