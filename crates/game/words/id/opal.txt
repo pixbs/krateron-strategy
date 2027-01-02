@@ -1,0 +1,101 @@
+# White shell, the white period
+galaxy.opal: Opal
+galaxy.opal.loss.1.lady: Ah. Putih lagi. Tenang sekali rasanya.
+
+planet.88: Undangan
+planet.88.card: Dia mengecat rumah orang,|lalu menanyakan pendapatmu.
+planet.88.start.1.lady: Nah, Anda datang. Tiang hitam Anda membuat saya jadi pelukis. Sekarang yang dilukis rumah. Ini rumah pertama saya.
+planet.88.start.2.ring: Itu bukan rumahnya. Penghuninya pergi setahun. Kaumnya cuma dititipi kunci.
+planet.88.start.3.lady: Tadinya hijau semua. Kami sudah mulai memperbaikinya. Bagaimana menurut Anda?
+planet.88.start.4.hood: Dia diam saja. Memang selalu begitu.
+planet.88.start.5.lady: Begitu, ya. Kurang putih. Anda benar. Sisi Anda akan kami kerjakan juga.
+planet.88.rival.1.ring: Jamur menyebar di lahan kosong dan di lahan kita. Di lahannya tak ada yang tumbuh: dia punya keahlian Tukang kebun.
+planet.88.rival.2.ring: Petak yang berjamur tak memberi makan siapa pun. Bersihkan petak kita, atau rebut petaknya.
+planet.88.midway.1.lady: Sisi Anda. Jamur sebanyak itu. Sakit mata melihatnya, jadi sudah dibersihkan.
+planet.88.midway.2.ring: Dia menyiangi lahan kita. Lahan itu memberi kita makan lagi. Jangan bilang padanya kalau kita senang.
+planet.88.win.1.lady: Hijaunya Anda biarkan. Semuanya.
+planet.88.win.2.lady: Dan tanpa sepatah kata pun. Biar karya yang bicara. Saya mengerti.
+planet.88.win.3.ring: Dia mengira kamu seniman.
+planet.88.win.4.hood: Memang. Belum pernah kamu salah bicara.
+planet.88.again.1.lady: Anda datang melihat lagi. Tidak ada yang berubah. Karya yang sudah jadi tidak disentuh lagi.
+planet.88.hardstart.1.lady: Selagi Anda pergi, sisi Anda kami bersihkan. Sisi itu tampak lelah sekali.
+planet.88.hardstart.2.ring: Sebagai upah, dia ambil separuh lahan kita. Dan kaumnya sekarang bermain rakus.
+planet.88.visit.1.lady: Masih hijau. Tamu diberi tahu|bahwa itu pernyataan seni.
+
+planet.89: Agak ke kiri
+planet.89.card: Markasmu merusak lukisannya.|Dia mau markas itu digeser.
+planet.89.start.1.lady: Rumah ini punya satu cacat. Markas Anda. Letaknya persis di tengah lukisan.
+planet.89.start.2.lady: Agak ke kiri saja sudah cukup. Tidak usah repot, biar kami yang menggesernya.
+planet.89.start.3.ring: Markas tak bisa digeser, hanya bisa direbut. Lalu berdiri markas baru yang lebih miskin, di lahan kita yang masih kosong.
+planet.89.start.4.ring: Dua unit pangkat 2 datang lewat dua pintu. Yang sepangkat tak bisa mereka rebut. Naikkan kedua unit kita di tempatnya.
+planet.89.midway.1.lady: Agak ke kiri. Lagi. Stop. Nah.
+planet.89.midway.2.hood: Memang jadi lebih bagus.
+planet.89.midway.3.ring: Tudung.
+planet.89.win.1.lady: Sekarang seluruh lukisan ini milik Anda. Judulnya nanti: Markas dalam hijau.
+planet.89.win.2.ring: Itu markas.
+planet.89.win.3.lady: Judul tidak untuk dijelaskan.
+planet.89.again.1.lady: Markas Anda masih di tempatnya. Kursinya sudah diputar.
+planet.89.hardstart.1.lady: Sudah dipikirkan lagi. Ternyata agak ke kanan.
+planet.89.hardstart.2.ring: Kali ini tiga unit pangkat 2, lewat tiga pintu. Unit kita cuma dua.
+planet.89.visit.1.lady: Markas dalam hijau. Itu karya|saya yang paling dibicarakan.
+
+planet.90: Penjaga rumah
+planet.90.card: Kaumnya banyak di sini.|Ada yang menanam diam-diam.
+planet.90.start.1.lady: Yang ini hampir selesai. Putih dari pintu sampai ke pantai seberang. Silakan melihat.
+planet.90.start.2.ring: Penghuninya tak akan mengenali rumahnya. Sisakan satu sudut hijau. Tapi kaum Nyonya banyak di sini, dan kenyang semua.
+planet.90.start.3.hood: Lalu kita harus apa?
+planet.90.start.4.ring: Rebut lahan kosong selagi bisa. Rumah ini tidak sekosong yang dia kira.
+planet.90.midway.1.lady: Ada yang menanami sudut putih saya. Dalam semalam. Berbaris-baris.
+planet.90.midway.2.ring: Masih ada mesin di rumah ini. Para tukang kebun Nyonya mencegah yang tumbuh liar, bukan yang ditanam.
+planet.90.midway.3.ring: Mesin itu menanam tiap tiga giliran. Saat itu bor Nyonya berhenti: tak ada bijih, tak ada unit baru. Serang saat itu juga.
+planet.90.midway2.1.lady: Lagi! Padahal mesin itu sudah dikirimi surat. Dengan tulisan tangan yang indah.
+planet.90.midway2.2.ring: Ia tak bisa membaca.
+planet.90.midway3.1.lady: Sekarang mesin itu menanami teras.
+planet.90.midway3.2.hood: Aku suka mesin itu. Cuma dia yang kerja di sini.
+planet.90.win.1.lady: Hijau dari pintu sampai ke pantai seberang.
+planet.90.win.2.lady: Mesin itu bekerja malam-malam, tidak bertanya pada siapa pun, dan tidak pernah membubuhkan nama. Patut dicontoh.
+planet.90.win.3.hood: Dia suka mesin itu.
+planet.90.win.4.lady: Tidak ada yang bilang begitu.
+planet.90.again.1.lady: Mesin itu menanam lagi. Sekarang sudah tidak disurati.
+planet.90.hardstart.1.lady: Sakelar mesin itu sudah ditemukan. Ia tidak akan menanam lagi.
+planet.90.hardstart.2.ring: Nyonya keliru. Tapi sekarang mesin itu menanam lebih sedikit: tiap empat giliran, dan separuhnya saja.
+planet.90.visit.1.lady: Mesin itu memberi saya jamur.|Jamurnya masih disimpan.
+
+planet.91: Awas cat basah
+planet.91.card: Dia mengecat putih sisi sana.|Kering dalam 3 giliran.
+planet.91.start.1.lady: Anda datang tepat waktu. Hari ini sisi sana dicat. Seluruhnya, sekali sapuan.
+planet.91.start.2.hood: Seluruhnya?
+planet.91.start.3.lady: Planet tidak dicat separuh. Mohon jangan sentuh apa pun. Nanti catnya basah.
+planet.91.start.4.ring: Penghuni rumah ini sedang pergi dan tak bisa bilang tidak. Jadi kita sentuh.
+planet.91.midway.1.lady: Nah. Putih sampai ke pantai seberang. Keringnya tiga giliran. Setelah itu tetap begitu.
+planet.91.midway.2.ring: Sisi sana kini miliknya. Lahan itu cukup untuk menang dalam 3 giliran. Belum ada unitnya di sana. Rebut kembali.
+planet.91.win.1.lady: Jejak kaki. Melintasi seluruh sisi sana. Selagi catnya basah.
+planet.91.win.2.hood: Itu bukan jejakku.
+planet.91.win.3.lady: Jejaknya menuju tempat Anda berdiri.
+planet.91.win.4.hood: Aku jalan mundur.
+planet.91.again.1.lady: Sudah kering. Boleh diinjak. Tapi sebaiknya jangan.
+planet.91.hardstart.1.lady: Lapisan kedua. Kali ini tidak ada yang akan menginjaknya. Sudah dipasangi penjaga.
+planet.91.hardstart.2.ring: Saat sisi sana berubah putih, empat unit Nyonya berdiri di sana. Dan keringnya cuma 2 giliran.
+planet.91.visit.1.lady: Jejak kakinya tetap di situ.|Sudah diberi bingkai.
+
+planet.92: Rumah putih
+planet.92.card: Semua putih. Besok diteken.|Satu lampu masih menyala.
+planet.92.start.1.lady: Yang terakhir. Putih dari kutub ke kutub. Besok ditandatangani.
+planet.92.start.2.ring: Satu lampu di rumah ini masih menyala. Ada yang sengaja menyalakannya, siapa tahu penghuninya pulang.
+planet.92.start.3.lady: Sekelilingnya sudah dicat. Lampunya tidak mau padam.
+planet.92.start.4.ring: Beberapa petak lagi, bertahan 3 giliran, dan Nyonya menang. Rebut lagi apa yang dia ambil. Tahun ini habis di giliran 6.
+planet.92.midway.1.ring: Lampu itu. Mereka pulang.
+planet.92.midway.2.lady: Anda sekalian pulang terlalu awal. Ini belum selesai. Mohon tunggu di luar.
+planet.92.midway.3.ring: Mereka tidak melihatnya. Yang mereka lihat ladang putih. Jadi mereka menanam.
+planet.92.win.1.lady: Hijau. Menembus putih saya. Di mana-mana.
+planet.92.win.2.lady: Hijau di atas putih. Belum pernah ada yang seperti itu.
+planet.92.win.3.lady: Ini periode hijau saya. Mulainya hari ini. Memang begitu rencananya.
+planet.92.win.4.ring: Tentu saja.
+planet.92.win.5.lady: Para tukang kebun saya menjaga lahan saya dari tanaman apa pun. Mereka tidak diperlukan lagi. Silakan ambil.
+planet.92.win.6.ring: Itu keahlian Tukang kebun: tak ada yang tumbuh liar di lahanmu, baik jamur maupun karang. Sekarang kamu bisa mempelajarinya.
+planet.92.win.7.hood: Lalu di periode hijau aku berdiri di mana?
+planet.92.win.8.lady: Di belakang jamur.
+planet.92.again.1.lady: Anda datang untuk periode hijau. Ada di mana-mana. Mustahil terlewat.
+planet.92.hardstart.1.lady: Periode putih kedua. Penghuninya pergi lagi. Memang diminta begitu.
+planet.92.hardstart.2.ring: Kali ini mereka pulang lebih lambat, di giliran 8. Dan petak yang masih Nyonya butuhkan lebih sedikit.
+planet.92.visit.1.lady: Hijau di atas putih. Semua|bertanya dari mana idenya.
