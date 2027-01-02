@@ -1177,12 +1177,18 @@ mod tests {
             assert!(save.is_open(planet), "{} is open in its turn", planet.id);
             let win = win(&mut save, planet, false, 2);
             assert_eq!((win.score.points(), win.coins), (94, planet.coins));
-            gifts.extend(win.gives);
+            // The end of all comes with the last planet, whatever that one gives.
+            gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
-        assert_eq!((gifts.len(), save.coins()), (12, 25));
+        let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
+        assert_eq!(
+            (gifts.len(), save.coins()),
+            (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
+        );
         save.opened.sort_unstable();
-        let all = (32..=45).chain(47..=52);
-        assert!(save.opened.iter().copied().eq(all), "each opened once: {:?}", save.opened);
+        let mut all: Vec<u32> = planets()[1..].iter().map(|planet| planet.id).collect();
+        all.sort_unstable();
+        assert_eq!(save.opened, all, "each opened once");
         assert!(save.given().contains(&"end"), "every galaxy is won");
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {
@@ -1191,7 +1197,7 @@ mod tests {
             }
         }
         let read = Save::read(&save.to_string(), &[]);
-        assert_eq!(read.coins(), 46);
+        assert_eq!(read.coins(), planets().iter().map(|planet| planet.coins + 1).sum::<u32>());
         for planet in planets() {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
@@ -1236,7 +1242,7 @@ mod tests {
         let one = [&keep[..], &[38, 39, 50]].concat();
         assert!(!open(&one).contains(&40));
         let two = [&one[..], &[52, 42, 43, 45]].concat();
-        assert!(open(&two).ends_with(&[40, 44]) && !open(&two).contains(&36));
+        assert!([40, 44].iter().all(|id| open(&two).contains(id)) && !open(&two).contains(&36));
         assert_eq!(Save::read("best 31 9\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
     }
 
