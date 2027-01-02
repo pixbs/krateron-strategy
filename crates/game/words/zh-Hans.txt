@@ -131,7 +131,8 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 镜头跟随
+key.follow: 跟随对手
+key.north: 北方朝上
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
@@ -404,10 +405,12 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
 gift.sharp: 聪明对手
+gift.end: 大家
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
 gift-text.sharp: 自由模式里有最聪明的对手。
+gift-text.end: 商店里有大家的小队和建筑。
 
 # The end of a match.
 end.name: {planet}|归{side}了

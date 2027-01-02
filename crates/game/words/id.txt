@@ -116,7 +116,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Ikuti
+key.follow: Ikuti lawan
+key.north: Utara di atas
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -411,10 +412,12 @@ gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match
 end.name: {planet}|direbut {side}

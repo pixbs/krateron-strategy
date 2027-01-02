@@ -1400,7 +1400,7 @@ impl Map {
 
     /// An open galaxy has the colours of its planets.
     fn tint(&self, picture: &mut Picture, space: &Space) {
-        let planet = space.opened(&self.camera(space)).and_then(|galaxy| within(galaxy).next());
+        let planet = space.opened(&self.camera(space), self.time).and_then(|galaxy| within(galaxy).next());
         if let Some(planet) = planet {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
@@ -1959,6 +1959,7 @@ impl Place for Map {
         self.renew(shared);
         self.tell(shared);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        self.near.north_up = shared.save.settings.north;
         self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
         if self.leaves.is_some() {
@@ -2316,7 +2317,7 @@ mod tests {
     fn an_open_galaxy_has_the_colours_of_its_planets() {
         let ice = kit::PALETTE;
         for screen in SCREENS {
-            let shared = Shared { screen, ..shown(planets().len(), 0) };
+            let shared = Shared { screen, ..home() };
             let zones = Zones::new(&screen);
             let mut map = Map { flight: None, ..Map::far(&shared, 0) };
             let mut flown = |to: At, over: bool| {
@@ -2347,20 +2348,28 @@ mod tests {
                 colours
             };
             for galaxy in 0..galaxies().len() {
-                let (sun, home) = (At::Sun(galaxy), own(galaxy));
+                let (sun, home, cloud) = (At::Sun(galaxy), own(galaxy), cloud_of(galaxy));
+                flown(At::Cloud(cloud), false);
                 assert_eq!(flown(sun, false), turns(vec![ice, home]), "to {galaxy} on {screen:?}");
                 for to in within(galaxy).flat_map(|planet| [At::Planet(planet), sun]) {
                     assert_eq!(flown(to, false), [home], "{to:?} on {screen:?}");
                 }
-                assert_eq!(flown(At::Cloud(0), false), turns(vec![home, ice]), "from {galaxy} on {screen:?}");
-                for other in (0..galaxies().len()).filter(|other| *other != galaxy) {
+                let out = flown(At::Cloud(cloud), false);
+                assert_eq!(out, turns(vec![home, ice]), "from {galaxy} on {screen:?}");
+                for other in clouds()[cloud].galaxies.clone().filter(|other| *other != galaxy) {
                     flown(sun, false);
                     let over = flown(At::Sun(other), true);
                     assert_eq!(over, turns(vec![home, ice, own(other)]), "{galaxy} to {other} on {screen:?}");
                 }
-                flown(At::Cloud(0), false);
+                flown(At::Cloud(cloud), false);
             }
         }
+    }
+
+    /// All is won, and the last match was on the last planet of the first cloud: there the map opens.
+    fn home() -> Shared {
+        let last = within(clouds()[0].galaxies.end - 1).last().map(|planet| planets()[planet].id);
+        Shared { last, ..shown(planets().len(), 0) }
     }
 
     fn far(shared: &Shared) -> Map {
@@ -2514,7 +2523,8 @@ mod tests {
         let mut all = begin(shown(3, 0), PHONE, far);
         let mut seen = Vec::new();
         let mut own = Vec::new();
-        for _ in 0..galaxies().len() + 2 {
+        let here = clouds()[0].galaxies.clone();
+        for _ in 0..here.len() + 2 {
             key(&mut all, Key::Right);
             match all.0.over {
                 Some(Item::Galaxy(galaxy)) => seen.push(galaxy),
@@ -2522,7 +2532,7 @@ mod tests {
             }
         }
         seen.sort_unstable();
-        assert_eq!(seen, [0, 1, 2, 3, 4, 5]);
+        assert!(seen.iter().copied().eq(here), "{seen:?}");
         assert_eq!(own, ["Free play, closed", "Weekly planet, closed"]);
         all.0.fly(At::Sun(1), &Zones::new(&PHONE));
         let mut seen: Vec<_> = (0..4)
@@ -2583,7 +2593,7 @@ mod tests {
 
     #[test]
     fn on_a_flight_no_planet_is_painted_for_the_first_time() {
-        let mut all = begin(shown(planets().len(), 0), PHONE, far);
+        let mut all = begin(home(), PHONE, far);
         let frame =
             |(map, shared, picture): &mut (Map, Shared, Picture)| _ = map.frame(shared, 0.02, picture);
         let known = |map: &Map| (0..planets().len()).filter(|planet| map.near.knows(*planet)).count();
