@@ -71,7 +71,7 @@ enum Bot {
     Good,
     /// The greedy rival, as all others are.
     Greedy,
-    /// Runs at the nearest base with one unit of rank 2, and does nothing else.
+    /// Runs at the nearest base with units of rank 2, and does nothing else.
     Rush,
 }
 
@@ -1060,8 +1060,9 @@ fn for_goal(state: &State) -> Option<Command> {
     Some(command.unwrap_or(Command::End))
 }
 
-/// What somebody new does who wants nothing but a base: rank 2 as soon as it can be paid, then one unit straight at the
-/// nearest one. Another unit only if that one is gone.
+/// What somebody new does who wants nothing but a base: each unit becomes rank 2 as soon as it can be paid, all run
+/// straight at the nearest one, and what is left buys more that run. So a newcomer won The field and The workshop in
+/// five turns each, and so does this.
 fn rush(state: &State) -> Command {
     let legal = legal(state);
     if let Some(learn) = legal.iter().find(|command| matches!(command, Command::Learn(_, Skill::Rank2))) {
@@ -1083,21 +1084,31 @@ fn rush(state: &State) -> Command {
     let straight = steps(state, &bases, |_| true);
     let far = |at: TileId| open[at].map_or((1, straight[at].unwrap_or(usize::MAX)), |steps| (0, steps));
     let own = |at: &TileId| state.tiles[*at].unit.filter(|unit| unit.side == state.side);
-    let runner = (0..state.tiles.len())
-        .filter_map(|at| Some((at, own(&at)?)))
-        .min_by_key(|&(at, unit)| (Reverse(unit.rank.min(Rank::Two)), far(at)));
-    let Some((at, unit)) = runner else {
-        let new = legal.iter().copied().filter_map(|command| match command {
-            Command::Unit(at) | Command::Beyond { at, .. } => Some((far(at), command)),
-            _ => None,
-        });
-        return new.min_by_key(|&(far, _)| far).map_or(Command::End, |(_, command)| command);
-    };
-    if unit.rank == Rank::One && legal.contains(&Command::Rank(at)) {
+    let mut units: Vec<(TileId, Rank)> =
+        (0..state.tiles.len()).filter_map(|at| Some((at, own(&at)?.rank))).collect();
+    units.sort_by_key(|&(at, rank)| (Reverse(rank), far(at)));
+    if let Some(&(at, _)) =
+        units.iter().find(|&&(at, rank)| rank == Rank::One && legal.contains(&Command::Rank(at)))
+    {
         return Command::Rank(at);
     }
-    let moves = reach(state, at).into_iter().map(|to| (far(to), to)).min();
-    moves.filter(|&(steps, _)| steps < far(at)).map_or(Command::End, |(_, to)| Command::Move { from: at, to })
+    // The strongest first. Who cannot come nearer stays.
+    for (from, _) in units {
+        let to = reach(state, from).into_iter().min_by_key(|&to| far(to));
+        if let Some(to) = to.filter(|&to| far(to) < far(from)) {
+            return Command::Move { from, to };
+        }
+    }
+    let dark = |state: &State| {
+        forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
+    };
+    let feeds =
+        |&command: &Command| dark(&apply(state, command).expect("the command is legal").0) <= dark(state);
+    let new = legal.iter().copied().filter_map(|command| match command {
+        Command::Unit(at) | Command::Beyond { at, .. } => Some((far(at), command)),
+        _ => None,
+    });
+    new.min_by_key(|&(far, _)| far).map(|(_, command)| command).filter(feeds).unwrap_or(Command::End)
 }
 
 /// Steps over land from the nearest of these tiles, through what is open.
@@ -1287,7 +1298,7 @@ mod tests {
         let faults = |more: &str| {
             let text = format!(
                 "level 1\nplanet 2\nland 0-41\nallow unit\nskills rank2\nred 0-5\nblue 36-41\nbase 0 41
-                red rank1 1\npar 12\nrival blue still hostility 0\n{more}"
+                red rank1 1\npar 15\ngoal land 100 turns 1\nrival blue still hostility 0\n{more}"
             );
             let level = read_levels(&text).unwrap().remove(0);
             let played = |bot| {
@@ -1297,7 +1308,7 @@ mod tests {
             rushed(&level, &played(Bot::Good), &played(Bot::Rush))
         };
         let quick = faults("");
-        assert!(quick.len() == 1 && quick[0].ends_with("turns, 8 at least"), "{quick:?}");
+        assert!(quick.iter().any(|fault| fault.ends_with("turns, 10 at least")), "{quick:?}");
         assert_eq!(faults("raid"), Vec::<String>::new());
         assert_eq!(faults("tower 36"), Vec::<String>::new());
     }
