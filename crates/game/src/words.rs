@@ -544,6 +544,7 @@ mod tests {
                     "long.rs",
                     "crowd.rs",
                     "scenes.rs",
+                    "speed.rs",
                     "table.rs",
                     "whole.rs",
                 ]

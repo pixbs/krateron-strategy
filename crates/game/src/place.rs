@@ -84,6 +84,8 @@ pub(crate) struct Shared {
     pub asks: Vec<String>,
     /// `Game::time`.
     pub now: f64,
+    /// `Game::took`.
+    pub took: Option<f64>,
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
     /// How often something came from outside: who keeps what the save says looks again.
@@ -114,6 +116,7 @@ impl Shared {
             service: None,
             asks: Vec::new(),
             now: 0.0,
+            took: None,
             stranger: false,
             came: 0,
             news: None,
