@@ -547,8 +547,8 @@ week.new: A wanderer, the same for everybody
 # week it is the one that counts, on the leaderboards too. `week.ends`: so long the wanderer is still near, then it
 # is gone.
 week.a-day: One try a day. The best score counts.
-week.ends days=one: It passes by for {days} more day.
-week.ends: It passes by for {days} more days.
+week.ends days=one: It passes by. Gone in {days} day.
+week.ends: It passes by. Gone in {days} days.
 week.next hours=one: Next try in {hours} hour.
 week.next: Next try in {hours} hours.
 # A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.

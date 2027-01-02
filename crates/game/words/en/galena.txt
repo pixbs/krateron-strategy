@@ -25,7 +25,7 @@ planet.38.win.3.hood: It called me a weed.
 planet.38.again.1.machine: Known thing on field 12. It is the weed. Remove weed.
 # Its reasoning, flat and wrong: the field was lost because there was too little of it. "Plant": it plants spires.
 planet.38.hardstart.1.machine: Field was lost. Reason: too little field. New order: plant twice as fast.
-planet.38.hardstart.2.ring: Its spires spread twice as fast now. And both of us start with less ore.
+planet.38.hardstart.2.ring: The spires spread twice as fast now. And both of us start with less ore.
 # The weed is Hood. The machine has no feeling, and keeps him a place all the same: the form of an order.
 planet.38.visit.1.machine: Weed was here. Weed is gone.|Keep place for weed.
 
@@ -72,7 +72,7 @@ planet.50.win.6.hood: There is something in my visor. Do not look at me.
 planet.50.again.1.machine: Somebody is at the door. It is known. Report: the light was on the whole time.
 # A chain of orders to itself. "Eats": a thing that needs energy eats it.
 planet.50.hardstart.1.machine: One light stays on. Light eats energy. Panels give energy. Order: guard panels.
-planet.50.hardstart.2.ring: It has put a tower by two of its panels. Rank 1 does not get in there now.
+planet.50.hardstart.2.ring: It has put a tower by two of its panels. Rank 1 and 2 do not get in there now.
 # At the end of the first visit he said: "There is something in my visor. Do not look at me." He is moved and hides it.
 planet.50.hardstart.3.hood: A tower, for one small light. There is something in my visor again.
 # "Nobody came": none of the people it waits for. "Reason: same": somebody may come home.

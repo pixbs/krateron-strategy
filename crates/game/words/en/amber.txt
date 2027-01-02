@@ -90,5 +90,5 @@ planet.35.again.1.officer: The last gate again. You are number 9,215 now. Please
 # The player opened the gate. Without a form he cannot close it, so two of his units stand in it.
 planet.35.hardstart.1.officer: There is no form for closing a gate. So two officers of rank 3 stand in it. That is nearly closed.
 # "Eats": what a unit of rank 3 costs each turn.
-planet.35.hardstart.2.ring: Two of rank 3, and more ore to feed them. Each still eats 2 energy and 1 ore a turn.
+planet.35.hardstart.2.ring: Two of rank 3, and he has more ore to feed them. Each still eats 2 energy and 1 ore a turn.
 planet.35.visit.1.officer: The gate stands open. There|is no form for closing it.

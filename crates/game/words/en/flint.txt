@@ -74,9 +74,10 @@ planet.43.again.1.lady: You again. For a short while one saw nothing from here. 
 # After the first win she almost said that the player's buildings are beautiful in the evening light. "One": she.
 planet.43.hardstart.1.lady: Somebody says that one sits here in the evening and looks your way. It is not true.
 planet.43.hardstart.2.lady: To prove it, Yellow and Green each send a rank 2. You will be gone by the evening.
-# "Ours": the unit of rank 2 the player had here the first time.
-planet.43.hardstart.3.ring: They each start with a rank 2. Ours is not with us. And we need half of the land this time.
-# Ring's advice was to turn the chairs around. She did, to look at the player, and blames the wind.
+# The player had a unit of rank 2 here the first time, and has none now.
+planet.43.hardstart.3.ring: They each start with a rank 2. We start without one. And we need half of the land this time.
+# Ring's advice was to turn the chairs around, away from the player. Now they face the player: she likes to look,
+# and blames the wind.
 planet.43.visit.1.lady: The chairs face your way now.|That was the wind.
 
 planet.45: The best view

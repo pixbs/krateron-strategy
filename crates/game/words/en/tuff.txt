@@ -79,5 +79,5 @@ planet.33.again.1.ring: Their leader looked up when you came, and lost count. He
 planet.33.hardstart.1.ring: Their leader gave up counting the spires. He says they grow behind his back.
 # "His old work": to lead the other half.
 planet.33.hardstart.2.ring: Now he wants his old work back. He knows Rank 2, and one of his units has rank 2 already.
-planet.33.hardstart.3.ring: This time the land has to be held for 3 turns.
+planet.33.hardstart.3.ring: This time you have to hold enough land for 3 turns.
 planet.33.visit.1.ring: Their leader counts spires.|They grow faster than he can.

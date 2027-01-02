@@ -98,7 +98,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Ring, calm | The gate is open. Lead us through, before there is another form. |
 | again | Officer, calm | The last gate again. You are number 9,215 now. Please wait for your number. |
 | hardstart | Officer, calm | There is no form for closing a gate. So two officers of rank 3 stand in it. That is nearly closed. |
-| hardstart | Ring, angry | Two of rank 3, and more ore to feed them. Each still eats 2 energy and 1 ore a turn. |
+| hardstart | Ring, angry | Two of rank 3, and he has more ore to feed them. Each still eats 2 energy and 1 ore a turn. |
 | visit | Officer | The gate stands open. There / is no form for closing it. |
 
 ### After a loss, on every planet

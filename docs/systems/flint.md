@@ -78,7 +78,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | again | Lady, low | You again. For a short while one saw nothing from here. It was lovely. |
 | hardstart | Lady, angry | Somebody says that one sits here in the evening and looks your way. It is not true. |
 | hardstart | Lady, calm | To prove it, Yellow and Green each send a rank 2. You will be gone by the evening. |
-| hardstart | Ring, calm | They each start with a rank 2. Ours is not with us. And we need half of the land this time. |
+| hardstart | Ring, calm | They each start with a rank 2. We start without one. And we need half of the land this time. |
 | visit | Lady | The chairs face your way now. / That was the wind. |
 
 ### 18. The best view, final

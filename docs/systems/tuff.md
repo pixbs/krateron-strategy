@@ -91,5 +91,5 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | again | Ring, calm | Their leader looked up when you came, and lost count. He says that is your fault. |
 | hardstart | Ring, worried | Their leader gave up counting the spires. He says they grow behind his back. |
 | hardstart | Ring, thinking | Now he wants his old work back. He knows Rank 2, and one of his units has rank 2 already. |
-| hardstart | Ring, calm | This time the land has to be held for 3 turns. |
+| hardstart | Ring, calm | This time you have to hold enough land for 3 turns. |
 | visit | Ring | Their leader counts spires. / They grow faster than he can. |

@@ -48,7 +48,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, worried | It called me a weed. |
 | again | Machine, calm | Known thing on field 12. It is the weed. Remove weed. |
 | hardstart | Machine, calm | Field was lost. Reason: too little field. New order: plant twice as fast. |
-| hardstart | Ring, thinking | Its spires spread twice as fast now. And both of us start with less ore. |
+| hardstart | Ring, thinking | The spires spread twice as fast now. And both of us start with less ore. |
 | visit | Machine | Weed was here. Weed is gone. / Keep place for weed. |
 
 ### 9. The workshop, free
@@ -83,7 +83,7 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, low | There is something in my visor. Do not look at me. |
 | again | Machine, calm | Somebody is at the door. It is known. Report: the light was on the whole time. |
 | hardstart | Machine, calm | One light stays on. Light eats energy. Panels give energy. Order: guard panels. |
-| hardstart | Ring, thinking | It has put a tower by two of its panels. Rank 1 does not get in there now. |
+| hardstart | Ring, thinking | It has put a tower by two of its panels. Rank 1 and 2 do not get in there now. |
 | hardstart | Hood, low | A tower, for one small light. There is something in my visor again. |
 | visit | Machine | One light is on. Nobody came. / Light stays on. Reason: same. |
 

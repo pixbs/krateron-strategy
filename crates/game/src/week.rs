@@ -428,7 +428,7 @@ mod tests {
         tap(&mut game, "Give up");
         assert_eq!((game.asks().as_deref(), game.asks()), (Some("week 0 1805007600"), None));
         assert!(
-            game.said().contains("A wanderer, the same for everybody\nNext try in 24 hours. It passes by for 7 more days."),
+            game.said().contains("A wanderer, the same for everybody\nNext try in 24 hours. It passes by. Gone in 7 days."),
             "{}",
             game.said()
         );
