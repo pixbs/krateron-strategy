@@ -422,7 +422,7 @@ pub(crate) const SCENES: &[Scene] = &[
             });
         };
         let words = story::line("planet.32.win.2.ring");
-        Box::new(tells(after(32, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
+        Box::new(tells(after(31, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {
