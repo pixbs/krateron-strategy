@@ -1204,12 +1204,12 @@ impl Map {
     }
 
     /// The names of all clouds that are seen, on the way from one to the next too: each goes with its own.
-    fn names_out(&self, space: &Space, camera: &Camera) -> Vec<Label> {
+    fn names_out(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<Label> {
         let mut names = Vec::new();
         for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud) && space.sees(camera, *cloud)) {
             let rest = space.stand(At::Cloud(cloud), self.time);
             let [right, down] = [0, 1].map(|i| ((rest.at[i] - camera.at[i]) * camera.zoom).round() as i32);
-            for (_, mut label) in self.galaxy_labels(space, &rest, cloud) {
+            for (_, mut label) in self.galaxy_labels((space, &rest, plate), cloud) {
                 label.place[0] += right;
                 label.place[1] += down;
                 let [x, y, ..] = label.place;
@@ -1222,7 +1222,11 @@ impl Map {
     }
 
     /// The names below the suns of a cloud, as it stands at rest, and how each one opens.
-    fn galaxy_labels(&self, space: &Space, camera: &Camera, cloud: usize) -> Vec<(Item, Label)> {
+    fn galaxy_labels(
+        &self,
+        (space, camera, plate): (&Space, &Camera, Option<[i32; 4]>),
+        cloud: usize,
+    ) -> Vec<(Item, Label)> {
         let [bright, quiet] = NIGHT;
         let suns = clouds()[cloud].galaxies.clone();
         // Behind the galaxies free play and the weekly planet.
@@ -1239,6 +1243,8 @@ impl Map {
         let own_label = |i: usize, room: i32, above: bool| {
             let galaxy = story::galaxy(&galaxies()[of(gives_free())]);
             let says = match &self.free_gate {
+                // Where there is no room at all its name stands alone: that it is bright says enough.
+                _ if room == 0 => None,
                 Some(_) => Some(word!("map.win", galaxy = galaxy)),
                 None => (i == week).then(|| self.week.short()),
             };
@@ -1248,6 +1254,7 @@ impl Map {
             };
             // What it says needs two rows: its name has two only where nothing else is left.
             let (whole, room) = match room {
+                0 => (NARROW, 0),
                 NARROW => (NARROW, LEAST),
                 _ if says.is_some() => (i32::MAX, room),
                 _ => (room, room),
@@ -1300,7 +1307,7 @@ impl Map {
                 let suns = all.clone().filter(|other| *other != galaxy).map(sun);
                 let suns = suns.map(|[x, y]| [x - 9, y - 10, 19, 21]);
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
-                let mut taken = suns.chain(names.map(|(_, other)| other.place));
+                let mut taken = suns.chain(names.map(|(_, other)| other.place)).chain(plate);
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
                 let is_seen = y >= top - 4 && y + high <= lowest && x + wide <= left + width - edge;
                 is_seen && !taken.any(|other| meets(one.place, other))
@@ -1311,7 +1318,7 @@ impl Map {
                     one.place[0] = (one.place[0] + by).max(2);
                     one
                 };
-                let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS][..] } else { &[SAYS, NARROW] };
+                let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS, 0][..] } else { &[SAYS, NARROW] };
                 let others = rooms.iter().flat_map(|&room| {
                     [0, -6, 6, -12, 12, -18, 18]
                         .map(|by| (room, false, by))
@@ -1334,7 +1341,7 @@ impl Map {
             At::Sun(galaxy) if self.flight.is_none_or(|flight| !flight.over) => {
                 self.planet_labels((space, camera, plate), galaxy)
             }
-            _ => self.galaxy_labels(space, camera, cloud_of(self.galaxy)),
+            _ => self.galaxy_labels((space, camera, plate), cloud_of(self.galaxy)),
         }
     }
 
@@ -1705,7 +1712,7 @@ impl Map {
         let far = space.stand(At::Cloud(0), 0.).zoom * 1.1;
         let is_out = matches!(self.at, At::Cloud(_)) && space.is_out(&camera);
         if is_out {
-            self.names_out(space, &camera).iter().for_each(|label| label.draw(picture));
+            self.names_out(space, &camera, self.plate(zones)).iter().for_each(|label| label.draw(picture));
         } else if self.flight.is_none_or(|flight| flight.over && camera.zoom < far) {
             if self.flight.is_none() {
                 self.draw_corners(picture, space, &camera);
