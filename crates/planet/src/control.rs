@@ -346,6 +346,12 @@ impl Control {
         View { lon: atan2(x, z).to_degrees(), lat, zoom, roll: 0. }
     }
 
+    /// The same ground in the middle, with north up.
+    pub fn level(&self, view: View, zoom: f64) -> View {
+        let middle = self.lines_at(view.zoom)[2];
+        self.upright(rough(turn::sum(middle, turn::of(view))), zoom)
+    }
+
     /// A view so many degrees further to the right and up.
     pub fn beside(&self, view: View, right: f64, up: f64) -> View {
         if [right, up] == [0.; 2] {

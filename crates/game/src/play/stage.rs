@@ -439,7 +439,7 @@ impl Stage {
             let (x, y) = zones.pixel(x, y);
             (x as f32, y as f32)
         };
-        self.tap(match input {
+        let input = match input {
             Input::Press { id, x, y } => {
                 let (x, y) = place(x, y);
                 Input::Press { id, x, y }
@@ -459,7 +459,8 @@ impl Stage {
                 Input::Wheel { x, y, notches }
             }
             other => other,
-        })
+        };
+        self.tap(input)
     }
 
     /// The same in pixels of the picture. Gives the tile that was tapped.
