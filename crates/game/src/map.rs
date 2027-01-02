@@ -134,6 +134,8 @@ pub(crate) struct Map {
     /// Where one stands, or will stand after the flights.
     at: At,
     flight: Option<Flight>,
+    /// Where the flight ends a match begins by itself: whether it is the hard one.
+    plays: Option<bool>,
     /// The galaxy that was seen last, the planet that was near last, and the one that comes next.
     galaxy: usize,
     hand: usize,
@@ -397,6 +399,7 @@ impl Map {
             free: Tabs::new(shared),
             at: At::Sun(of(next)),
             flight: None,
+            plays: None,
             galaxy: of(next),
             hand: next,
             next,
@@ -427,7 +430,7 @@ impl Map {
             if here != there {
                 new.at = At::Cloud(there);
             }
-            (new.hand, new.flight) = (last, Some(Flight { from, to, ms: 0., over: false }));
+            (new.hand, new.flight) = (last, Some(Flight { from, to, ms: 0., over: None }));
             // The match is left as it is: it was day there.
             new.dusk = save.left().is_some().then_some(0.);
         }
@@ -465,12 +468,26 @@ impl Map {
         Self { at, galaxy: of(new.next), hand: new.next, flight: None, dusk: None, ..new }
     }
 
+    /// From the planet that was won to another one, and into its match. Over its sun, or out to where both suns are seen.
+    /// Of a new cloud one sees first how it opens.
+    pub fn next(shared: &Shared, level: u32, hard: bool) -> Self {
+        let new = Self::new(shared);
+        let Some(next) = planets().iter().position(|planet| planet.id == level) else { return new };
+        let (from, galaxy) = (of(new.hand), of(next));
+        let over = if from == galaxy { At::Sun(galaxy) } else { At::Cloud(cloud_of(galaxy)) };
+        let flight = new.flight.map(|flight| match flight.to {
+            At::Cloud(_) => flight,
+            _ => Flight { to: At::Planet(next), over: Some(over), ..flight },
+        });
+        Self { at: At::Planet(next), galaxy, next, flight, plays: Some(hard), ..new }
+    }
+
     /// From the planet of free play, turned so many degrees, out to the suns of the cloud.
     pub fn far(shared: &Shared, east: i32) -> Self {
         let mut new = Self { dusk: None, ..Self::new(shared) };
         new.at = At::Cloud(cloud_of(new.galaxy));
         let from = new.space(&Zones::new(&shared.screen)).stand(At::Free, 0.);
-        new.flight = Some(Flight { from, to: new.at, ms: 0., over: false });
+        new.flight = Some(Flight { from, to: new.at, ms: 0., over: None });
         new.near.comes(Some(planets().len()), east.into());
         new
     }
@@ -504,6 +521,7 @@ impl Map {
     fn keys(&self) -> Vec<(Item, &'static str, &str, usize)> {
         let mut keys = Vec::new();
         match self.at {
+            _ if self.plays.is_some() => {}
             At::Free => {}
             At::Week => {
                 keys.push((Item::Out, "back", word!("key.back"), 0));
@@ -879,8 +897,8 @@ impl Map {
             At::Sun(galaxy) => galaxy,
             At::Planet(planet) => of(planet),
         };
-        self.flight = Some(Flight { from, to, ms: 0., over: false });
-        (self.at, self.over, self.told, self.pull) = (to, None, None, 0.);
+        self.flight = Some(Flight { from, to, ms: 0., over: None });
+        (self.at, self.over, self.told, self.pull, self.plays) = (to, None, None, 0., None);
     }
 
     fn tap(&mut self, item: Item, zones: &Zones, shared: &mut Shared) {
@@ -1037,6 +1055,16 @@ impl Map {
         }
     }
 
+    /// The planet a flight leads to is the one that is near.
+    fn arrive(&mut self) {
+        if let At::Planet(planet) = self.at
+            && self.hand != planet
+        {
+            self.hand = planet;
+            self.near.comes(Some(planet), self.spin(planet).to_degrees());
+        }
+    }
+
     /// Goes on by some milliseconds. True if everything is drawn again at once.
     fn step(&mut self, ms: f64, still: bool, space: &Space) -> bool {
         // On the way back to its sun it still goes out to the whole planet.
@@ -1044,6 +1072,7 @@ impl Map {
         if still {
             let moved = self.flight.is_some() || self.dusk.is_some() || self.shaken.is_some() || turns;
             (self.flight, self.dusk, self.shaken) = (None, None, None);
+            self.arrive();
             return moved;
         }
         self.time += ms / 1000.;
@@ -1059,8 +1088,13 @@ impl Map {
             flight.ms += ms;
             if flight.ms >= flight.long() {
                 let (from, to) = (space.stand(flight.to, self.time), self.at);
-                self.flight = (flight.to != to).then_some(Flight { from, to, ms: 0., over: true });
+                let over = Some(At::Cloud(cloud_of(self.galaxy)));
+                self.flight = (flight.to != to).then_some(Flight { from, to, ms: 0., over });
             }
+        }
+        // Until the highest point the planet one comes from is the one that is near.
+        if self.flight.is_none_or(|flight| flight.to == self.at && 2. * flight.ms >= flight.long()) {
+            self.arrive();
         }
         self.rest -= ms / 1000.;
         moves
@@ -1142,13 +1176,30 @@ impl Map {
     }
 
     /// The names of the planets of a sun.
+    /// Whose name finds no good place is the first to get one, and the others make room.
     fn planet_labels(&self, all: (&Space, &Camera, Option<[i32; 4]>), galaxy: usize) -> Vec<(Item, Label)> {
+        let mut order: Vec<usize> = within(galaxy).collect();
+        for _ in 1..order.len() {
+            let (labels, shut) = self.labels_by(all, galaxy, &order);
+            let Some(at) = shut else { return labels };
+            order[..=at].rotate_right(1);
+        }
+        self.labels_by(all, galaxy, &order).0
+    }
+
+    /// The names of the planets, each beside those before it, and the place of the first one that has no good one.
+    fn labels_by(
+        &self,
+        all: (&Space, &Camera, Option<[i32; 4]>),
+        galaxy: usize,
+        order: &[usize],
+    ) -> (Vec<(Item, Label)>, Option<usize>) {
         let (space, camera, plate) = all;
         let stands = |planet: usize| self.around(Item::Planet(planet), space, camera);
         let ([x, y], far) = (space.seen(camera, space.sun(galaxy)), space.glow(galaxy, 1.) as i32);
         let sun = [x - far, y - far * 4 / 5, 2 * far, 2 * far * 4 / 5];
-        let mut labels: Vec<(Item, Label)> = Vec::new();
-        for one in within(galaxy) {
+        let (mut labels, mut shut) = (Vec::<(Item, Label)>::new(), None);
+        for (nth, &one) in order.iter().enumerate() {
             let mut label = self.planet_label(all, one, space.name, false);
             // Two that meet on a low screen: the later one goes aside.
             for (_, other) in &labels {
@@ -1182,12 +1233,15 @@ impl Map {
                     others.iter().map(moved)
                 };
                 let all = others.iter().map(|label| Label { rows: label.rows.clone(), ..*label });
-                let mut all = all.chain([0, -8, 8, -16, 16].into_iter().flat_map(aside));
-                label = all.find(is_free).unwrap_or(label);
+                let mut all = all.chain([0, -8, 8, -16, 16, -24, 24, -32, 32].into_iter().flat_map(aside));
+                match all.find(is_free) {
+                    Some(free) => label = free,
+                    None => shut = shut.or(Some(nth)),
+                }
             }
             labels.push((Item::Planet(one), label));
         }
-        labels
+        (labels, shut)
     }
 
     /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun, but for
@@ -1340,8 +1394,11 @@ impl Map {
     /// The names beside a sun, or below all suns.
     fn labels(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<(Item, Label)> {
         match self.at {
+            At::Planet(_) if self.flight.is_some_and(|flight| flight.over.is_some()) => {
+                self.galaxy_labels(space, camera, cloud_of(self.galaxy))
+            }
             At::Planet(_) | At::Free | At::Week => Vec::new(),
-            At::Sun(galaxy) if self.flight.is_none_or(|flight| !flight.over) => {
+            At::Sun(galaxy) if self.flight.is_none_or(|flight| flight.over.is_none()) => {
                 self.planet_labels((space, camera, plate), galaxy)
             }
             _ => self.galaxy_labels(space, camera, cloud_of(self.galaxy)),
@@ -1430,10 +1487,11 @@ impl Map {
         }
     }
 
-    /// An open galaxy has the colours of its planets.
+    /// An open galaxy has the colours of its first planet, one that is near has its own.
     fn tint(&self, picture: &mut Picture, space: &Space) {
-        let planet = space.opened(&self.camera(space)).and_then(|galaxy| within(galaxy).next());
-        if let Some(planet) = planet {
+        let camera = self.camera(space);
+        let first = || space.opened(&camera, self.time).and_then(|galaxy| within(galaxy).next());
+        if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
@@ -1677,7 +1735,7 @@ impl Map {
         let is_out = matches!(self.at, At::Cloud(_)) && space.is_out(&camera);
         if is_out {
             self.names_out(zones, space, &camera).iter().for_each(|label| label.draw(picture));
-        } else if self.flight.is_none_or(|flight| flight.over && camera.zoom < far) {
+        } else if self.flight.is_none_or(|flight| flight.over.is_some() && camera.zoom < far) {
             if self.flight.is_none() {
                 self.draw_corners(picture, space, &camera);
             }
@@ -1727,10 +1785,11 @@ impl Map {
             self.near.prepare(WEEK, self.stage_week(), space.grand, zones);
             return true;
         }
-        let now = matches!(self.at, At::Planet(_)).then_some(self.hand);
+        let to = if let At::Planet(planet) = self.at { Some(planet) } else { None };
+        let now = to.map(|_| self.hand).into_iter().chain(to);
         let others = self.mark().into_iter().chain(within(self.galaxy)).filter(|_| rests);
         let new = |planet: &usize| self.is_open(*planet) && !self.near.knows(*planet);
-        let Some(planet) = now.into_iter().chain(others).find(new) else {
+        let Some(planet) = now.chain(others).find(new) else {
             return false;
         };
         self.near.prepare(planet, stage(&self.worlds[planet]), space.grand, zones);
@@ -1876,6 +1935,8 @@ impl Place for Map {
             Input::Press { id, x, y } if self.finger.is_none() => {
                 let from = zones.pixel(x, y);
                 let flies = self.flight.take().is_some();
+                self.plays = None;
+                self.arrive();
                 let held = self.under(&zones, from);
                 // A touch ends the flight. Only a key is meant already.
                 let held = held.filter(|item| !flies || !is_thing(item));
@@ -1939,6 +2000,7 @@ impl Place for Map {
         self.renew(shared);
         self.tell(shared);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        self.near.north_up = shared.save.settings.north;
         self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
         if self.leaves.is_some() {
@@ -1954,7 +2016,11 @@ impl Place for Map {
             let fresh = shared.stale || moves;
             return Frame { fresh, next: self.pause.next(still), go: self.go.take() };
         }
-        let moves = self.step(ms, still, &space);
+        let mut moves = self.step(ms, still, &space);
+        if let Some(hard) = self.plays.take_if(|_| self.flight.is_none()) {
+            self.play(hard, shared);
+            moves = true;
+        }
         let now = self.time * 1000.;
         let keys: Vec<_> = self.keys().iter().rev().map(|(item, ..)| (*item, self.meant(*item))).collect();
         let flapped = self.flaps.moves(now);
@@ -2296,11 +2362,12 @@ mod tests {
     fn an_open_galaxy_has_the_colours_of_its_planets() {
         let ice = kit::PALETTE;
         for screen in SCREENS {
-            let shared = Shared { screen, ..shown(planets().len(), 0) };
+            let shared = Shared { screen, ..home() };
             let zones = Zones::new(&screen);
             let mut map = Map { flight: None, ..Map::far(&shared, 0) };
             let mut flown = |to: At, over: bool| {
                 map.fly(to, &zones);
+                let over = over.then_some(At::Cloud(cloud_of(map.galaxy)));
                 map.flight = map.flight.map(|flight| Flight { over, ..flight });
                 let space = map.space(&zones);
                 let (mut picture, mut colours) = (Picture::new(1, 1, Tone::Night), Vec::new());
@@ -2316,31 +2383,38 @@ mod tests {
             for to in [At::Free, At::Cloud(0), At::Week, At::Cloud(0)] {
                 assert_eq!(flown(to, false), [ice], "{to:?} on {screen:?}");
             }
-            let own = |galaxy: usize| {
-                let homes: Vec<_> =
-                    within(galaxy).map(|one| scenery(&planets()[one]).home.style().palette).collect();
-                assert!(homes.iter().all(|one| *one == homes[0]), "a planet of {galaxy} has other colours");
-                homes[0]
-            };
+            let of_planet = |planet: usize| scenery(&planets()[planet]).home.style().palette;
+            let own = |galaxy: usize| of_planet(within(galaxy).next().expect("a galaxy has planets"));
             let turns = |mut colours: Vec<kit::Palette>| {
                 colours.dedup();
                 colours
             };
             for galaxy in 0..galaxies().len() {
-                let (sun, home) = (At::Sun(galaxy), own(galaxy));
+                let (sun, home, cloud) = (At::Sun(galaxy), own(galaxy), cloud_of(galaxy));
+                flown(At::Cloud(cloud), false);
                 assert_eq!(flown(sun, false), turns(vec![ice, home]), "to {galaxy} on {screen:?}");
-                for to in within(galaxy).flat_map(|planet| [At::Planet(planet), sun]) {
-                    assert_eq!(flown(to, false), [home], "{to:?} on {screen:?}");
+                for planet in within(galaxy) {
+                    let near = of_planet(planet);
+                    let there = flown(At::Planet(planet), false);
+                    assert_eq!(there, turns(vec![home, near]), "to {planet} on {screen:?}");
+                    assert_eq!(flown(sun, false), turns(vec![near, home]), "from {planet} on {screen:?}");
                 }
-                assert_eq!(flown(At::Cloud(0), false), turns(vec![home, ice]), "from {galaxy} on {screen:?}");
-                for other in (0..galaxies().len()).filter(|other| *other != galaxy) {
+                let out = flown(At::Cloud(cloud), false);
+                assert_eq!(out, turns(vec![home, ice]), "from {galaxy} on {screen:?}");
+                for other in clouds()[cloud].galaxies.clone().filter(|other| *other != galaxy) {
                     flown(sun, false);
                     let over = flown(At::Sun(other), true);
                     assert_eq!(over, turns(vec![home, ice, own(other)]), "{galaxy} to {other} on {screen:?}");
                 }
-                flown(At::Cloud(0), false);
+                flown(At::Cloud(cloud), false);
             }
         }
+    }
+
+    /// All is won, and the last match was on the last planet of the first cloud: there the map opens.
+    fn home() -> Shared {
+        let last = within(clouds()[0].galaxies.end - 1).last().map(|planet| planets()[planet].id);
+        Shared { last, ..shown(planets().len(), 0) }
     }
 
     fn far(shared: &Shared) -> Map {
@@ -2483,9 +2557,32 @@ mod tests {
             let mut flew = false;
             for _ in 0..150 {
                 map.frame(&mut shared, 0.02, &mut picture);
-                flew |= map.flight.is_some_and(|flight| flight.over);
+                flew |= map.flight.is_some_and(|flight| flight.over.is_some());
             }
             assert_eq!((flew, map.at, map.mark()), (over, At::Sun(of(won)), Some(won)));
+        }
+    }
+
+    #[test]
+    fn the_flight_to_the_next_planet_ends_in_its_match_unless_a_finger_ends_it() {
+        for (won, over) in [(1, At::Sun(0)), (3, At::Cloud(0))] {
+            for (still, touched) in [(false, false), (true, false), (false, true)] {
+                let mut shared = shown(won, 0);
+                let level = planets()[won].id;
+                (shared.last, shared.screen, shared.still) = (Some(planets()[won - 1].id), PHONE, still);
+                let (mut map, mut picture) = (Map::next(&shared, level, true), PHONE.picture());
+                assert_eq!(map.flight.and_then(|flight| flight.over), Some(over));
+                let mut go = None;
+                for i in 0..150 {
+                    if touched && i == 20 {
+                        map.input(&mut shared, Input::Press { id: 1, x: 5., y: 700. });
+                        map.input(&mut shared, Input::Release { id: 1, x: 5., y: 700. });
+                    }
+                    go = go.or(map.frame(&mut shared, 0.02, &mut picture).go);
+                }
+                assert_eq!(go, (!touched).then_some(Go::Play { level, hard: true }), "{still}");
+                assert_eq!((map.at, map.hand, map.plays), (At::Planet(won), won, None));
+            }
         }
     }
 
@@ -2494,7 +2591,8 @@ mod tests {
         let mut all = begin(shown(3, 0), PHONE, far);
         let mut seen = Vec::new();
         let mut own = Vec::new();
-        for _ in 0..galaxies().len() + 2 {
+        let here = clouds()[0].galaxies.clone();
+        for _ in 0..here.len() + 2 {
             key(&mut all, Key::Right);
             match all.0.over {
                 Some(Item::Galaxy(galaxy)) => seen.push(galaxy),
@@ -2502,7 +2600,7 @@ mod tests {
             }
         }
         seen.sort_unstable();
-        assert_eq!(seen, [0, 1, 2, 3, 4, 5]);
+        assert!(seen.iter().copied().eq(here), "{seen:?}");
         assert_eq!(own, ["Free play, closed", "Weekly planet, closed"]);
         all.0.fly(At::Sun(1), &Zones::new(&PHONE));
         let mut seen: Vec<_> = (0..4)
@@ -2563,7 +2661,7 @@ mod tests {
 
     #[test]
     fn on_a_flight_no_planet_is_painted_for_the_first_time() {
-        let mut all = begin(shown(planets().len(), 0), PHONE, far);
+        let mut all = begin(home(), PHONE, far);
         let frame =
             |(map, shared, picture): &mut (Map, Shared, Picture)| _ = map.frame(shared, 0.02, picture);
         let known = |map: &Map| (0..planets().len()).filter(|planet| map.near.knows(*planet)).count();
@@ -2636,9 +2734,15 @@ mod tests {
             let mut flew = false;
             for _ in 0..150 {
                 map.frame(&mut shared, 0.02, &mut picture);
-                flew |= map.flight.is_some_and(|flight| flight.over);
+                flew |= map.flight.is_some_and(|flight| flight.over.is_some());
             }
             assert_eq!((flew, map.at, map.galaxy), (true, At::Cloud(1), 6));
+            // The star leads the same way, and on to the first planet there.
+            let level = galaxies()[6].planets[0];
+            let mut map = Map::next(&shared, level, false);
+            assert!(map.flight.is_some_and(|flight| flight.to == At::Cloud(0)));
+            let go = (0..300).find_map(|_| map.frame(&mut shared, 0.02, &mut picture).go);
+            assert_eq!(go, Some(Go::Play { level, hard: false }));
         });
     }
 

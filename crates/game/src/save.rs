@@ -105,6 +105,8 @@ pub struct Settings {
     pub rival: u8,
     /// The camera goes to each of his moves.
     pub follow: bool,
+    /// North comes up again after the planet was turned.
+    pub north: bool,
     /// None: that of the system.
     pub language: Option<&'static str>,
     /// Each match tells all of its planet again.
@@ -121,6 +123,7 @@ impl Default for Settings {
             motion: None,
             rival: 1,
             follow: true,
+            north: false,
             language: None,
             retold: false,
             service: None,
@@ -207,6 +210,7 @@ impl Save {
                     save.settings.rival = speed.unwrap_or(Settings::default().rival);
                 }
                 ("follow", _) => save.settings.follow = value != "off",
+                ("north", _) => save.settings.north = value == "on",
                 ("language", _) => {
                     save.settings.language = languages().find(|language| *language == value);
                 }
@@ -449,11 +453,16 @@ impl Save {
     /// How this stands for the player.
     pub fn offer(&self, ware: &Ware) -> Offer {
         match ware.price.checked_sub(self.purse()) {
-            _ if self.bought.contains_key(ware.name) => Offer::Bought,
+            _ if self.owns(ware) => Offer::Bought,
             _ if !self.sells(ware) => Offer::Closed,
             Some(short) if short > 0 => Offer::Short(short),
             _ => Offer::Open,
         }
+    }
+
+    /// Bought, or come with a win.
+    pub fn owns(&self, ware: &Ware) -> bool {
+        self.bought.contains_key(ware.name) || ware.price == 0 && self.sells(ware)
     }
 
     /// Pays for it. False, and nothing changes, if it cannot be bought: this is the only way to buy.
@@ -817,6 +826,7 @@ impl fmt::Display for Save {
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
         writeln!(f, "follow {}", word(self.settings.follow))?;
+        writeln!(f, "north {}", word(self.settings.north))?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
@@ -1050,7 +1060,7 @@ mod tests {
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
             assert!(read.uses(ware.skin), "{}", ware.name);
-            let is_later = matches!(ware.skin, Skin::Colours(_));
+            let is_later = matches!(ware.skin, Skin::Colours(_)) || ware.price == 0;
             assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
         let mix =
