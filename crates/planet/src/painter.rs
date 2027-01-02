@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use kit::{Picture, Tone};
 
@@ -8,6 +8,7 @@ use crate::shadow::ShadowMap;
 use crate::sight::Sight;
 use crate::solid::Solids;
 use crate::steps::{self, Field, Sky};
+use crate::veil::Veil;
 use crate::{Scene, Style};
 
 /// What is new in a scene since the last one.
@@ -38,6 +39,8 @@ pub struct Painter {
     sky: Sky,
     /// The pixels of what stands upright and the tile of each, the nearest last.
     stood: Vec<(usize, u16)>,
+    /// What lies over tiles that nobody has seen.
+    pub(crate) veil: Veil,
 }
 
 impl Painter {
@@ -68,6 +71,8 @@ impl Painter {
         done("ink");
         steps::finish(&sight, &self.looks, &self.inked, &mut self.sky, &mut self.colours);
         done("finish");
+        self.veil.draw(&sight, &self.looks, &mut self.colours);
+        done("veil");
 
         self.stood.clear();
         let mut canvas = Canvas {
@@ -76,6 +81,7 @@ impl Painter {
             inked: &self.inked,
             out: &mut self.colours,
             stood: &mut self.stood,
+            veil: &self.veil,
         };
         if !scene.camera.near || scene.detail.changing() {
             canvas.net(&sight);
@@ -105,10 +111,16 @@ impl Painter {
         let [land, reach] = [style.land, style.reach].map(|colour| steps::tone(colour as u8));
         // behind a head lies the ground, but its line of night is no ground
         let heads: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).filter(|_| land != reach).collect();
+        // a head that is seen stays bright before a tile that is not
+        let stood: HashMap<usize, u16> =
+            self.stood.iter().copied().filter(|_| !self.veil.tiles.is_empty()).collect();
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
             for (at, (tone, look)) in (from..).zip(row.iter_mut().zip(&self.looks.cells[from..])) {
-                if look.is == 0 {
+                if look.is == 0 || self.veil.covers(at) {
+                    continue;
+                }
+                if stood.get(&at).is_some_and(|tile| lit[usize::from(*tile)] && !lit[look.tile()]) {
                     continue;
                 }
                 if lit[look.tile()] {

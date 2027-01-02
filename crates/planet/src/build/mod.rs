@@ -45,9 +45,10 @@ use storm::Storm;
 use tower::{Moments, Turning};
 use world::{Kind, Look, Looks, Stand, World, small};
 
+use crate::veil::Veil;
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter, Planet, Scene,
-    Vec3, View,
+    Blanket, Camera, Control, Detail, Frame, Fresh, Ground, Home, Joints, Known, Mesh, Only, Painter, Planet,
+    Scene, Vec3, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -193,6 +194,14 @@ impl Globe {
         self.set(stands, marks, Vec::new(), false);
     }
 
+    /// The planet lies in fog: one entry for each tile, by id. Without any it does not.
+    pub fn veil(&mut self, tiles: &[Known]) {
+        if self.painter.veil.tiles != tiles {
+            self.painter.veil = Veil::new(tiles, &self.world);
+            (self.changed, self.scale) = (true, None);
+        }
+    }
+
     /// The same on the way from one state to the next, with what moves. It leaves no trace: the net of wires goes on from
     /// what [`Globe::show`] got last.
     pub fn play(&mut self, stands: Vec<Stand>, marks: Marks, moves: Vec<Move>) {
@@ -297,6 +306,7 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
+            self.painter.veil.lay(&self.world, &mut self.top);
             let wind = (!still && camera.near).then_some(time);
             moving::top(&self.world, &mut self.top, &self.moves, wind);
             units::squads(&self.world, &mut self.top, &self.stances);
@@ -343,10 +353,14 @@ impl Globe {
     fn mark(&self, picture: &mut kit::Picture, time: f32, still: bool) {
         let (marks, Some(camera)) = (&self.marks, &self.camera) else { return };
         let style = self.world.home.style();
-        if !marks.reach.is_empty() {
-            let mut lit = vec![false; self.world.tiles.len()];
+        let fog = &self.painter.veil.tiles;
+        if !marks.reach.is_empty() || fog.contains(&Known::Before) {
+            let mut lit = vec![marks.reach.is_empty(); self.world.tiles.len()];
             marks.reach.iter().chain(&marks.chosen).for_each(|id| lit[*id] = true);
-            self.painter.darken(picture, &lit, &style);
+            lit.iter_mut().zip(fog).for_each(|(lit, known)| *lit &= *known == Known::Now);
+            // the ground keeps its tone as long as nothing is chosen
+            let reach = if marks.reach.is_empty() { style.land } else { style.reach };
+            self.painter.darken(picture, &lit, &crate::Style { reach, ..style });
         }
         let tone = Tone::side(marks.side.max(1) - 1);
         let mut colour = |id: usize, lines: &dyn Fn(f32) -> Vec<Range<f32>>| {

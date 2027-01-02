@@ -105,6 +105,16 @@ fn main() {
     let [rest, whole] = storm();
     let word = if rest > whole { "TOO SLOW" } else { "" };
     outside::say(&format!("n4 whole storm of the tether: at rest {rest:.2}, whole {whole:.2} {word}"));
+    for (name, home) in [("ice", Home::ICE), ("lava", Home::LAVA), ("moor", Home::MOOR)] {
+        for (zoom, view) in [(0., "whole"), (1., "near ")] {
+            let [without, fog] = fogged(home, zoom);
+            let word = if (0..2).any(|k| fog[k] > without[k] + CLOUDS) { "TOO SLOW" } else { "" };
+            outside::say(&format!(
+                "n4 {view} fog on {name}: turns {:.2}, without {:.2}; rests {:.2}, without {:.2} {word}",
+                fog[0], without[0], fog[1], without[1]
+            ));
+        }
+    }
     // the limit for each race: a fifth more than basalt
     let mut races = Race::ALL.map(|(name, race)| (name, squad_of(race)));
     for (zoom, view) in [(0., "whole"), (1., "near ")] {
@@ -112,6 +122,54 @@ fn main() {
         outside::say(&format!("n4 {view} {UNITS} squads {}", compare(&mut races, zoom, front)));
         outside::say(&format!("n4 {view} {UNITS} squads breathe {}", breathing(&mut races, zoom, front)));
     }
+}
+
+/// A picture with fog may take so much longer than the same without.
+const CLOUDS: f64 = 1.;
+
+/// Milliseconds without fog and with it, three tiles of four under clouds: for a picture of another view, and for one in
+/// which nothing but the clouds move.
+fn fogged(home: Home, zoom: f64) -> [[f64; 2]; 2] {
+    let state = manned();
+    let stand = |site: &build::world::Site| Stand { kind: site.kind, side: site.side, unit: site.unit };
+    let mut globes = [false, true].map(|fog| {
+        let stands: Vec<Stand> = state.sites.iter().map(stand).collect();
+        let mut globe = Globe::at_home(home, 4, stands, Looks::default());
+        let known = |id: usize| match globe.up(id).z {
+            z if z > 0.93 => Known::Now,
+            z if z > 0.85 => Known::Before,
+            _ => Known::Never,
+        };
+        let tiles: Vec<Known> = (0..state.sites.len()).map(known).collect();
+        globe.veil(if fog { &tiles } else { &[] });
+        globe
+    });
+    let mut spent = [[0.; 2]; 2];
+    for turn in 0..TURNS {
+        let view = |aside: f64| View { lon: 10. * turn as f64 - 145. + aside, lat: -5., zoom, roll: 0. };
+        let mut best = [[f64::MAX; 2]; 2];
+        for beat in 0..ROUNDS {
+            for (globe, best) in globes.iter_mut().zip(&mut best) {
+                let time = beat as f32 / 6.;
+                globe.paint(view(2.), FRAME, time, true, false);
+                for (rests, best) in best.iter_mut().enumerate() {
+                    let start = outside::now();
+                    std::hint::black_box(globe.paint(
+                        view(0.),
+                        FRAME,
+                        time + 0.08 * rests as f32,
+                        true,
+                        false,
+                    ));
+                    *best = best.min(outside::now() - start);
+                }
+            }
+        }
+        for (spent, best) in spent.iter_mut().flatten().zip(best.iter().flatten()) {
+            *spent += best / TURNS as f64;
+        }
+    }
+    spent
 }
 
 /// Six high towers side by side among the squads, panels on all other land.
