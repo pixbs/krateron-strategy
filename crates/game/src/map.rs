@@ -328,6 +328,42 @@ pub(crate) fn below(zones: &Zones) -> (i32, i32) {
     (column, name)
 }
 
+/// The rows of a card: as they are written, or where one of them has no room all as one text, as even as its words allow.
+fn rows(words: &str, room: i32) -> Vec<String> {
+    let fits = |row: &str| text::width(row, false) <= room;
+    if words.split('|').all(fits) {
+        return words.split('|').map(String::from).collect();
+    }
+    let all = words::whole(words);
+    let count = text::rows(&all, room);
+    if !all.contains(' ') {
+        // Without blanks a row ends with a part of a sentence, if that takes no more rows.
+        let mut parts = Vec::<String>::new();
+        for part in all.split_inclusive(['、', '，', '。', '！', '？']) {
+            match parts.last_mut().filter(|row| fits(&format!("{row}{part}"))) {
+                Some(row) => row.push_str(part),
+                None => parts.push(part.into()),
+            }
+        }
+        if parts.len() as i32 <= count && parts.iter().all(|row| fits(row) && !row.starts_with('」')) {
+            return parts;
+        }
+    }
+    let even = text::width(&all, false) / count;
+    let narrow = (even..room).step_by(3).find(|room| text::rows(&all, *room) <= count).unwrap_or(room);
+    let mut rows = text::split(&all, narrow, false);
+    // A word alone in the last row takes others from the row above.
+    if let [.., above, last] = rows[..]
+        && above.contains(' ')
+        && !last.contains(' ')
+        && let (first, Some(second)) = text::broken(&all[all.rfind(above).unwrap_or(0)..], narrow, false)
+    {
+        rows.truncate(rows.len() - 2);
+        rows.extend([first, second]);
+    }
+    rows.into_iter().map(String::from).collect()
+}
+
 /// How high the plate of a thing is with this line.
 fn high(line: &str, wide: i32, upright: bool) -> i32 {
     let rows = text::rows(line, wide - if upright { ASIDE } else { FREE } - FREE);
@@ -467,8 +503,11 @@ impl Map {
             new.dusk = save.left().is_some().then_some(0.);
         }
         if shared.news.is_some() {
-            // The plate of the cloud says it.
-            (new.at, new.flight, new.dusk) = (At::Cloud(cloud_of(new.galaxy)), None, None);
+            // The plate of the cloud says it, and where nothing is won yet that of the one before.
+            let cloud = cloud_of(new.galaxy);
+            let cloud = if new.count(cloud).0 > 0 { cloud } else { cloud.saturating_sub(1) };
+            new.galaxy = new.meant_in(cloud);
+            (new.at, new.flight, new.dusk) = (At::Cloud(cloud), None, None);
         }
         new
     }
@@ -636,7 +675,7 @@ impl Map {
         if near && zones.upright {
             let plan = Plan::of(zones);
             let [wide, high] = told.size((plan.room + 4).min(zones.width - 28));
-            let y = plan.name + 21 - self.risen(zones, high);
+            let y = plan.name + 21 - self.risen(zones, plan.name + 23 + high);
             return Some([plan.column - wide / 2, y, wide, high]);
         }
         Some(places(zones, Main::Outside(3), Row::None, &told).plate)
@@ -650,11 +689,22 @@ impl Map {
         Some(if zones.upright { [x + 3, y + 1] } else { [x + wide - 6, y + high + 2] })
     }
 
-    /// How far the name of a closed planet and its plate, so high, stand higher: below them is what the planet gives.
-    fn risen(&self, zones: &Zones, high: i32) -> i32 {
+    /// How far the name of a planet and what stands below it, down to `low`, stand higher: there is what the planet gives.
+    fn risen(&self, zones: &Zones, low: i32) -> i32 {
         let gift = self.worlds[self.hand].level.gives.as_deref().and_then(gift);
-        let plan = Plan::of(zones);
-        gift.map_or(0, |gift| (plan.name + 21 + high + 2 - plan.card(zones, &gift, 0)[1]).max(0))
+        let gift = gift.filter(|_| zones.upright);
+        gift.map_or(0, |gift| (low - Plan::of(zones).card(zones, &gift, 0)[1]).max(0))
+    }
+
+    /// The top of the name of the planet that is near, and the rows of its card. A closed one has a plate in their place.
+    fn card(&self, zones: &Zones) -> (i32, Vec<String>) {
+        let Plan { name, text, room, .. } = Plan::of(zones);
+        if !self.is_open(self.hand) {
+            let plate = self.plate(zones).filter(|_| zones.upright);
+            return (plate.map_or(name, |[_, y, ..]| y - 25), Vec::new());
+        }
+        let rows = rows(&self.worlds[self.hand].words, room);
+        (name - self.risen(zones, text + rows.len() as i32 * ROW + 3), rows)
     }
 
     /// What the planet that is near gives, and its plate.
@@ -781,8 +831,8 @@ impl Map {
     fn tell(&mut self, shared: &mut Shared) {
         let At::Cloud(cloud) = self.at else { return };
         let is_free = self.flight.is_none() && self.leaves.is_none();
-        if is_free && !self.pause.is_open() && shared.news.take().is_some() {
-            let (won, all) = News::count(&shared.save);
+        let (won, all) = self.count(cloud);
+        if is_free && won > 0 && !self.pause.is_open() && shared.news.take().is_some() {
             self.told =
                 Some([story::cloud(&clouds()[cloud]).into(), word!("progress.map", won = won, all = all)]);
             shared.stale = true;
@@ -1379,7 +1429,7 @@ impl Map {
             }
             let galaxy = suns.start + i;
             let one = &galaxies()[galaxy];
-            let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
+            let won = self.won(within(galaxy));
             let says = match (&self.gates[galaxy], &one.after[..]) {
                 (None, _) => word!("map.of-all", now = won, all = one.planets.len()),
                 // All of them: those that are missing.
@@ -1519,8 +1569,7 @@ impl Map {
             let radius = space.size(planet) * zoom;
             let is_near = planet == self.hand && radius > space.size(planet) + 3.;
             // Near one of them the others would lie behind its words, its keys and its star.
-            let is_covered = radius > space.grand / 2.;
-            if is_seen(at, radius as i32 + 9) && !is_near && !is_covered {
+            if is_seen(at, radius as i32 + 9) && !is_near && !space.is_gone(planet, zoom) {
                 self.draw_planet(picture, planet, at, radius);
             }
         }
@@ -1651,18 +1700,13 @@ impl Map {
         }
         let name = story::planet(world.level.id);
         let big = text::width(name, true) <= room;
-        let closed = world.stands == Stands::Closed;
-        // The plate that says how it opens lies right below.
-        let up = match self.plate(zones).filter(|_| closed && zones.upright) {
-            Some([.., high]) => 4 + self.risen(zones, high),
-            None => 0,
-        };
-        row(name, y - up + if big { 0 } else { 5 }, big, Tone::Snow);
-        if closed {
+        let (top, rows) = self.card(zones);
+        row(name, top + if big { 0 } else { 5 }, big, Tone::Snow);
+        if !self.is_open(self.hand) {
             return;
         }
-        for (i, words) in text::split(&world.words, room, false).into_iter().enumerate() {
-            row(words, text + i as i32 * ROW, false, quiet);
+        for (i, words) in rows.iter().enumerate() {
+            row(words, top + text - y + i as i32 * ROW, false, quiet);
         }
         let score = world.score.map(|score| score.to_string());
         // In the open sky a second visit gives none.
@@ -1673,7 +1717,7 @@ impl Map {
         }
         let step = coin.width + 2;
         let wide = coins * step - 2 + score.as_ref().map_or(0, |score| 5 + text::width(score, false));
-        let (left, y) = (column - wide / 2, y + 24);
+        let (left, y) = (column - wide / 2, top + 24);
         picture.fill(left - 2, y - 1, wide + 4, coin.height + 2, Tone::Night);
         for i in 0..coins {
             // The last one is that of hard.
@@ -1687,19 +1731,26 @@ impl Map {
         }
     }
 
+    /// So many of these planets are won.
+    fn won(&self, planets: impl Iterator<Item = usize>) -> usize {
+        planets.filter(|planet| self.worlds[*planet].stands >= Stands::Won).count()
+    }
+
+    /// So many planets of a cloud are won, and so many it has.
+    fn count(&self, cloud: usize) -> (usize, usize) {
+        let own = || clouds()[cloud].galaxies.clone().flat_map(within);
+        (self.won(own()), own().count())
+    }
+
     /// A name, and what there is to say of it.
     fn about(&self) -> [String; 2] {
         if let Some(told) = &self.told {
             return told.clone();
         }
-        let won = |planets: &mut dyn Iterator<Item = usize>| {
-            planets.filter(|planet| self.worlds[*planet].stands >= Stands::Won).count()
-        };
         match self.at {
             At::Cloud(_) | At::Free => {
-                let cloud = &clouds()[cloud_of(self.galaxy)];
-                let own = || cloud.galaxies.clone().flat_map(within);
-                let (won, all) = (won(&mut own()), own().count());
+                let here = cloud_of(self.galaxy);
+                let (cloud, (won, all)) = (&clouds()[here], self.count(here));
                 let says = match self.goes_on() {
                     true => word!("map.swipe", won = won, all = all),
                     false => word!("map.tap-system", won = won, all = all),
@@ -1712,7 +1763,7 @@ impl Map {
             }
             At::Sun(galaxy) => {
                 let one = &galaxies()[galaxy];
-                let (won, all) = (won(&mut within(galaxy)), one.planets.len());
+                let (won, all) = (self.won(within(galaxy)), one.planets.len());
                 [story::galaxy(one).into(), word!("map.tap-planet", won = won, all = all)]
             }
             At::Planet(planet) => {
@@ -3166,53 +3217,114 @@ mod tests {
         crate::unwritten::on_whole_map(|| crate::words::in_each(clouds_apart));
     }
 
-    fn planets_apart() {
+    /// Each planet closed, won, and open with its card.
+    fn planets_apart(screens: &[Screen], saves: &[Shared; 2]) {
         let mut faults = Vec::new();
-        for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, 0)]) {
-            let (mut map, ..) = begin(shown(won, 0), screen, far);
+        for &screen in screens {
             let zones = Zones::new(&screen);
-            for planet in 0..planets().len() {
+            let [mut closed, mut won] = saves.each_ref().map(|shared| Map { flight: None, ..far(shared) });
+            let space = won.space(&zones);
+            let all = [Stands::Closed, Stands::Won, Stands::Open];
+            for (planet, stands) in (0..planets().len()).flat_map(|planet| all.map(|stands| (planet, stands)))
+            {
+                let map = if stands == Stands::Closed { &mut closed } else { &mut won };
                 (map.at, map.hand) = (At::Planet(planet), planet);
+                if stands == Stands::Open {
+                    let world = &mut map.worlds[planet];
+                    let words = story::card(world.level, map.look.buildings);
+                    (world.stands, world.score, world.words) = (stands, None, words);
+                }
                 let Plan { middle: [x, y], radius, column, room, name, text, .. } = Plan::of(&zones);
-                let words = text::split(&map.worlds[planet].words, room, false);
-                let wide = words.iter().map(|words| text::width(words, false)).max().unwrap_or(0);
+                let (top, rows) = map.card(&zones);
+                let wide = rows.iter().map(|row| text::width(row, false)).max().unwrap_or(0);
                 let far = radius as i32;
                 // Its corners are empty: what stands beside it may be there.
                 let ball = [x - far * 3 / 4, y - far * 3 / 4, far * 3 / 2, far * 3 / 2];
-                let plate = map.plate(&zones).filter(|_| zones.upright);
-                let up = plate.map_or(0, |[.., high]| map.risen(&zones, high));
-                let mut all = vec![ball, [column - room / 2, name - up + 1, room, 16]];
-                if map.is_open(planet) {
-                    all.push([column - wide / 2, text, wide, words.len() as i32 * ROW - 5]);
+                let lower = [x - far / 4, y, far / 2, far + 2];
+                let mut words = vec![[column - room / 2, top + 1, room, 16]];
+                if !rows.is_empty() {
+                    let from = top + text - name;
+                    words.push([column - wide / 2, from, wide, rows.len() as i32 * ROW - 5]);
                 }
-                all.extend(map.plate(&zones));
-                all.extend(map.thing(&zones).map(|(_, place)| place));
-                all.extend(map.keys().iter().map(|(item, ..)| map.place(*item, &zones)));
+                words.extend(map.plate(&zones));
+                words.extend(map.thing(&zones).map(|(_, place)| place));
+                words.extend(map.keys().iter().map(|(item, ..)| map.place(*item, &zones)));
                 // What a finger hits reaches over the edge.
-                let [x, y, ..] = map.place(Item::Pause, &zones);
-                all.push([x, y.max(zones.top), zones.width - x, 30]);
-                for (i, &[a, b, w, h]) in all.iter().enumerate() {
-                    let place =
-                        format!("{:?}, {i} of {all:?}, {} x {}", (planet, won), zones.width, zones.height);
+                let [u, v, ..] = map.place(Item::Pause, &zones);
+                words.push([u, v.max(zones.top), zones.width - u, 30]);
+                let mut fault = |what: String| {
+                    let (id, size) = (planets()[planet].id, [zones.width, zones.height]);
+                    faults.push(format!("{id} {stands:?} {size:?}: {what}"));
+                };
+                for (i, &[a, b, w, h]) in words.iter().enumerate() {
                     let inside = a >= 0 && b >= zones.top && a + w <= zones.width && b + h <= zones.height;
-                    if !inside || all[..i].iter().any(|other| meets(*other, [a, b, w, h])) {
-                        faults.push(place);
+                    let mut others = [ball, lower].into_iter().chain(words[..i].iter().copied());
+                    if !inside || others.any(|other| meets(other, [a, b, w, h])) {
+                        fault(format!("{i} of {words:?}, {ball:?}, {lower:?}"));
                     }
+                }
+                let zoom = space.stand(map.at, 0.).zoom;
+                if within(of(planet)).any(|one| !space.is_gone(one, zoom)) {
+                    fault("another planet may lie behind the words".into());
                 }
             }
         }
-        assert!(faults.is_empty(), "{faults:#?}");
+        assert!(faults.is_empty(), "{} faults: {faults:#?}", faults.len());
+    }
+
+    fn all_apart(screens: &[Screen], languages: fn(&dyn Fn())) {
+        let saves = [0, planets().len()].map(|won| shown(won, 0));
+        languages(&|| planets_apart(screens, &saves));
     }
 
     #[test]
     fn all_about_a_planet_stands_apart() {
-        crate::words::in_widest(planets_apart);
+        all_apart(&SCREENS, |test| crate::words::in_widest(test));
+    }
+
+    #[test]
+    fn all_about_a_planet_stands_apart_on_phone_and_window_in_every_language() {
+        all_apart(&[PHONE, WINDOW], |test| crate::words::in_each(test));
     }
 
     #[test]
     #[ignore = "the end of a milestone"]
     fn all_about_a_planet_stands_apart_in_every_language() {
-        crate::words::in_each(planets_apart);
+        all_apart(&SCREENS, |test| crate::words::in_each(test));
+    }
+
+    #[test]
+    fn a_card_without_room_for_its_rows_runs_on_as_one_text() {
+        let narrow = Plan::of(&Zones::new(&WINDOW)).room;
+        let card = "She paints a home that is not|hers, and asks what you think.";
+        assert_eq!(rows(card, 222), ["She paints a home that is not", "hers, and asks what you think."]);
+        assert_eq!(
+            rows(card, narrow),
+            ["She paints a home", "that is not hers, and", "asks what you think."]
+        );
+        let card = "Five walls, all the way round.|He thought of everything.";
+        assert_eq!(rows(card, narrow), ["Five walls, all the way", "round. He thought", "of everything."]);
+        // In a script without blanks no word is cut.
+        words::speak("ja");
+        let card = "湿原、湖、そして細道。|霧の中。でも道は知っている。";
+        assert_eq!(rows(card, narrow), ["湿原、湖、そして細道。", "霧の中。", "でも道は知っている。"]);
+        words::speak("");
+    }
+
+    #[test]
+    fn what_came_from_another_device_is_counted_in_the_galaxy_that_says_it() {
+        let first = clouds()[0].galaxies.clone().flat_map(within).count();
+        // All of the first galaxy is won, nothing of the next one.
+        for (won, here) in [(9, 9), (first, first), (first + 2, 2)] {
+            let mut shared = shown(won, 0);
+            shared.news = Some(News::More);
+            let (map, shared, _) = begin(shared, PHONE, Map::new);
+            let At::Cloud(cloud) = map.at else { panic!("{:?}", map.at) };
+            let all = clouds()[cloud].galaxies.clone().flat_map(within).count();
+            let words = word!("progress.map", won = here, all = all);
+            assert_eq!(map.about(), [story::cloud(&clouds()[cloud]).to_owned(), words]);
+            assert!(shared.news.is_none());
+        }
     }
 
     #[test]

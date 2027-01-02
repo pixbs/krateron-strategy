@@ -442,7 +442,7 @@ impl Save {
         self.has_points(planet.id) || sky::Place::of(planet.id).is_some_and(is_done)
     }
 
-    fn has_points(&self, id: u32) -> bool {
+    pub(crate) fn has_points(&self, id: u32) -> bool {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&id))
     }
 

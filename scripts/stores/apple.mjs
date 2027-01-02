@@ -1,4 +1,4 @@
-// Speaks to App Store Connect, for games.mjs and page.mjs. The key lies in the file that ASC_KEY_FILE names,
+// Speaks to App Store Connect, for games.mjs, page.mjs and testers.mjs. The key lies in the file that ASC_KEY_FILE names,
 // ASC_KEY_ID and ASC_ISSUER_ID go with it.
 import { sign } from 'node:crypto';
 import { readFileSync } from 'node:fs';

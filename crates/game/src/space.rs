@@ -164,7 +164,7 @@ pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
 }
 
 /// How many have to be won one after the other before each of them.
-pub(crate) fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
+fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
     let mut ranks = vec![0; all.len()];
     for _ in all {
         for (i, one) in all.iter().enumerate() {
@@ -399,6 +399,11 @@ impl Space {
     /// The radius of a planet beside its sun.
     pub fn size(&self, planet: usize) -> f64 {
         self.small + planets()[planet].first.n as f64
+    }
+
+    /// Whether a planet is so near that it would lie behind the words and the keys of another one.
+    pub fn is_gone(&self, planet: usize, zoom: f64) -> bool {
+        self.size(planet) * zoom > self.grand / 2.
     }
 
     /// The same of a planet that is not on the map: of free play, of the week.

@@ -9,6 +9,7 @@ From any computer, on GitHub, where the key is. Everybody can read the log.
 ```bash
 gh workflow run stores                                         # how all versions, builds and reviews stand
 gh workflow run stores -f run="page --send" -f version=1.5.1   # or page, page --withdraw, page --review
+gh workflow run stores -f run="testers --send" -f version=1.5.1   # or testers
 ```
 
 It does step 2 by itself. Scripts and texts are those of `main`, also for a version that has its tag: `new.txt` there still has to tell of it.
@@ -39,6 +40,12 @@ Tried on 1 January 2027: step 3, against 1.5.0 in the review. The steps that wri
 | Which pictures, in which order | `PAGE` in `crates/x/src/pictures.rs` |
 | Answers on age | `AGE` in `scripts/stores/page.mjs` |
 | The contact for the review, App Privacy | App Store Connect only, by hand |
+
+## The public group of TestFlight
+
+- `testers` says how the build of the tag stands: whether the group `Testers` has it, and how its review for testers stands. It writes nothing, and nothing of it touches the App Store.
+- `testers --send` writes "What to test" from `new.txt`, has Apple tell the testers after its yes, puts the build into the group and sends it to that review. Done already: it changes nothing. Broken off: start it again.
+- "What to test" has no Polish and no Ukrainian: neither is in Apple's [list](https://developer.apple.com/documentation/appstoreconnectapi/betabuildlocalization/attributes-data.dictionary), as of 2 January 2027.
 
 ## The forms, from 1.5.0 on
 

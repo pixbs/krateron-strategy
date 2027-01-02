@@ -3,7 +3,7 @@
 
 use std::fmt::Write;
 
-use rules::{Command, Cover, Event, FREE, Free, Goal, Level, State, apply, galaxies, is_whole, planets};
+use rules::{Command, Cover, Event, FREE, Free, Goal, Level, State, apply, galaxies, is_whole, planets, sky};
 
 use crate::match_::{Match, PLAYER, Seat, played};
 use crate::save::Save;
@@ -108,7 +108,12 @@ impl Save {
         let won = |is: &dyn Fn(u32) -> bool| planets().iter().filter(|planet| is(planet.id)).count() as u32;
         let counted = |what: &str| self.counts.get(what).copied().unwrap_or(0);
         match id {
-            "first" | "planets21" | "planets50" | "planets100" => won(&|planet| self.has_won_number(planet)),
+            "first" | "planets21" | "planets50" | "planets100" => {
+                // Of a galaxy of the open sky that is complete only its number is kept.
+                let of_sky = sky::Place::all(self.sky).filter(|place| self.has_points(place.id())).count();
+                let complete = self.sky * sky::SYSTEMS * sky::PLANETS;
+                won(&|planet| self.has_won_number(planet)) + complete + of_sky as u32
+            }
             "hard1" | "hard10" | "hard21" => won(&|planet| self.hard.contains_key(&planet)),
             "full1" | "full10" => {
                 won(&|planet| self.best.get(&planet).max(self.hard.get(&planet)) == Some(&100))
@@ -247,6 +252,24 @@ mod tests {
             assert_eq!([save(&others), save(&format!("best {last} 10\n"))], [0, 1], "{}", galaxy.id);
         }
         assert_eq!(far(&read("best 31 90\nhard 31 80\nbest 32 70\n"), "score"), 240);
+    }
+
+    #[test]
+    fn the_hundredth_planet_is_one_of_the_open_sky() {
+        let by_hand = planets().len() as u32;
+        let mut save = read(&all("best", planets().len(), 90));
+        save.reach();
+        for (before, place) in (by_hand..).zip(sky::Place::all(0)) {
+            assert_eq!(far(&save, "planets100"), before.min(100), "{place:?}");
+            save = Save::read(&won(save, &place.level(), 0).to_string(), &[]);
+            save.reach();
+        }
+        assert_eq!(far(&save, "planets100"), 100);
+        assert_eq!(
+            (save.sky, save.far("planets100")),
+            (1, by_hand + 12),
+            "of a complete one only its number is kept"
+        );
     }
 
     #[test]
