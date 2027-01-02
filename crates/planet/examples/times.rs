@@ -61,6 +61,9 @@ mod outside {
 }
 
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("fog") {
+        return fog();
+    }
     let most = MOST[usize::from(cfg!(target_arch = "wasm32"))];
     for ((n, mesh), most) in PLANETS.into_iter().zip(most) {
         let world = load::world(mesh);
@@ -342,4 +345,37 @@ fn report(world: &load::World, zoom: f64, most: f64, at: impl Fn(f64) -> [f64; 2
         "{usual:5.2} ms, worst {:5.2}, most {most:4.1} {word:8} |{steps} | glow alone {glow:.2}, figures alone {figures:.2}",
         whole[TURNS - 1]
     )
+}
+
+/// Milliseconds for a picture of the planet of size 4 in each look of the fog, three tiles of four covered: while the
+/// planet turns, and while nothing but the fog moves. The first is the same planet without any.
+fn fog() {
+    for home in [Home::Lava, Home::Ice, Home::Moor] {
+        for (zoom, view) in [(0., "whole"), (1., "near ")] {
+            let stands: Vec<Stand> =
+                manned().sites.iter().map(|s| Stand { kind: s.kind, side: s.side, unit: s.unit }).collect();
+            let line = [Cloth::Off, Cloth::Dark, Cloth::Cloud, Cloth::Dust].map(|cloth| {
+                let mut globe = Globe::at_home(home, 4, stands.clone(), Looks::default());
+                let known = |id: usize| match globe.up(id).z {
+                    z if z > 0.93 => Known::Seen,
+                    z if z > 0.85 => Known::Before,
+                    _ => Known::Never,
+                };
+                let tiles = (0..stands.len()).map(known).collect();
+                globe.veil(Veil { cloth, tiles });
+                let mut best = [f64::MAX; 2];
+                for beat in 0..40_u8 {
+                    for (k, best) in best.iter_mut().enumerate() {
+                        let view = |aside: f64| View { lon: aside, lat: -5., zoom };
+                        globe.paint(view(if k == 0 { 2. } else { 0. }), FRAME, f32::from(beat) / 12., true, false);
+                        let start = outside::now();
+                        std::hint::black_box(globe.paint(view(0.), FRAME, f32::from(beat + 1) / 12., true, false));
+                        *best = best.min(outside::now() - start);
+                    }
+                }
+                format!("| {cloth:?} turns {:.2}, rests {:.2} ", best[0], best[1])
+            });
+            outside::say(&format!("n4 {view} fog on {home:?} {}", line.concat()));
+        }
+    }
 }

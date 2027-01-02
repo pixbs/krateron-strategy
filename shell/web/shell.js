@@ -5,8 +5,8 @@ import { sing } from './music.js'
 import { show } from './controls.js'
 
 const canvas = document.getElementById('picture'), brush = canvas.getContext('2d', { alpha: false })
-const options = new URLSearchParams(location.search), KEEP = 'krateron'
-const { instance } = await WebAssembly.instantiateStreaming(fetch('krateron.wasm'))
+const BAR = 44
+const { instance } = await WebAssembly.instantiate(await (await fetch('krateron.wasm')).arrayBuffer())
 const game = instance.exports
 
 const read = (at) => new TextDecoder().decode(new Uint8Array(game.memory.buffer, at, game.text_length()))
@@ -14,32 +14,40 @@ const write = (text) => {
   const bytes = new TextEncoder().encode(text), at = game.text(bytes.length)
   new Uint8Array(game.memory.buffer, at, bytes.length).set(bytes)
 }
-// Site data can be blocked: then the game runs and forgets.
-const kept = () => { try { return localStorage.getItem(KEEP) ?? '' } catch { return '' } }
-const keep = (text) => { try { localStorage.setItem(KEEP, text) } catch {} }
 
 /** In the first language of the browser that the game knows, until the player chooses another one. `?lang=uk` to look at one, whatever he has chosen. */
 function speak() {
-  write(options.get('lang') ?? navigator.languages.join())
-  game.language(options.has('lang'))
-}
-/** The page tells which language the game speaks now. */
-function tell() {
-  const [language, name, text] = read(game.about()).split('\n')
-  document.documentElement.lang = language
-  document.title = canvas.ariaLabel = name
-  document.querySelector('meta[name=description]').content = text
+  write('en')
+  game.language(true)
 }
 speak()
 
-write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
-tell()
+// ---- the switches beside the game
+const chosen = { cloth: 1, range: 0, home: 0 }
+const switches = () => [chosen.cloth, chosen.range + 2, chosen.home]
+const row = (name) => [...document.querySelectorAll(`#${name} button`)]
+function mark() {
+  for (const name in chosen) row(name).forEach((button, i) => button.setAttribute('aria-pressed', i === chosen[name]))
+}
+/** Another planet each time: on a known one nobody has to search. */
+function fresh(rivals) {
+  game.fog([4_120_000, 5_220_000][rivals - 1] + Math.floor(Math.random() * 10000), ...switches())
+  slow()
+  measure()
+}
+for (const name in chosen) row(name).forEach((button, i, all) => button.addEventListener('click', () => {
+  // on a phone only the chosen one is seen, and goes on
+  chosen[name] = i === chosen[name] ? (i + 1) % all.length : i
+  mark()
+  game.switch_fog(...switches())
+  canvas.focus()
+  wake()
+}))
+row('fresh').forEach((button, i) => button.addEventListener('click', () => { fresh(i + 1); canvas.focus() }))
+mark()
 
 function measure() {
-  const box = getComputedStyle(document.body), side = (name) => parseFloat(box.getPropertyValue(`padding-${name}`)) || 0
-  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio), devicePixelRatio, side('top'), side('right'), side('bottom'), side('left'))
+  game.screen(Math.round(innerWidth * devicePixelRatio), Math.round((innerHeight - BAR) * devicePixelRatio), devicePixelRatio, 0, 0, 0, 0)
   wake()
 }
 
@@ -62,9 +70,7 @@ function draw(now) {
     brush.putImageData(new ImageData(new Uint8ClampedArray(game.memory.buffer, game.picture(), width * height * 4), width, height), 0, 0)
     document.documentElement.dataset.ready = ''
   }
-  const saved = read(game.save())
-  if (saved && !scene) keep(saved)
-  if (saved) tell()
+  game.save()
   const sounds = read(game.sounds())
   if (sounds) play(sounds.split('\n'))
   sing(read(game.music()), context)
@@ -114,8 +120,6 @@ canvas.addEventListener('blur', free)
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), slow = () => { game.still(calm.matches); wake() }
 calm.addEventListener('change', slow)
 document.addEventListener('visibilitychange', () => { game.away(document.hidden); wake() })
-addEventListener('languagechange', () => { if (!options.has('lang')) speak(); tell(); wake() })
 addEventListener('resize', measure)
-slow()
-measure()
+fresh(1)
 canvas.focus()
