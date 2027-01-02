@@ -387,6 +387,8 @@ skill.learnt: Sudah dipelajari.
 skill.you-have: Kamu punya {ore}.
 skill.learn-first: Pelajari {skill} dulu.
 skill.win-planet: Menangkan {planet} untuk mendapatkannya.
+skill.has-it: {side} sudah punya.
+skill.have-it: Mereka sudah punya.
 
 # What a planet gives besides skills.
 gift.free: Bebas

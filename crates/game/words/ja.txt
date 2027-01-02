@@ -386,6 +386,8 @@ skill.learnt: 習得済み。
 skill.you-have: 鉱石が足りない。今は{ore}。
 skill.learn-first: 先に{skill}を習得する。
 skill.win-planet: {planet}で勝つと手に入る。
+skill.has-it: {side}は習得済み。
+skill.have-it: 相手も習得済み。
 
 gift.free: 自由対戦
 gift.size-6: サイズ6
