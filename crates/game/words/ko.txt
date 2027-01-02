@@ -131,6 +131,7 @@ key.sound: 소리
 key.music: 음악
 key.language: 언어
 key.guide: 도움말
+key.logbook: 일지
 # From the start.
 key.again: 처음부터
 key.map: 지도
@@ -419,11 +420,13 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.hold: 버티기
 gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.hold: 자유 대전에서 새 목표를 고를 수 있다.
 gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
@@ -560,6 +563,32 @@ guide.bases: 랭크 2는 기지를 빼앗을 수 있다. 기지를 잃은 땅이
 guide.towers: 탑은 제 칸과 옆의 내 칸을 지켜 랭크 1과 2를 막는다. 높은 탑은 턴마다 전기 3으로 전부 막는다. 전기가 떨어지면 아무것도 못 막는다.
 guide.win: 목표 선까지 땅을 차지해 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 먼저 그렇게 하거나 내 기지가 다 없어지면 진다. 더는 아무도 나아갈 수 없으면 진다.
 guide.hold-out: 버티면 이기는 별도 있다. 마지막 턴까지 기지를 하나라도 지키자. 별 둘레의 막대가 지난 턴을 보여 준다. 표시된 칸에는 다음 턴에 상대 유닛이 온다. 그 칸에 유닛이나 건물이 먼저 있으면 못 온다.
+
+# THE LOGBOOK
+logbook.title: 일지
+logbook.nobody: 아직 만난 적이 없다.
+logbook.nowhere: 아직 가 본 적이 없다.
+logbook.ring.1: 숫자는 내가 챙길게요. 별은 그쪽이 챙기세요.
+logbook.ring.2: 우리 현무암은 다시 하나예요. 이제 저 밖에 또 누가 있는지 보죠.
+logbook.ring.3: 이제 후드도 같이 다녀요. 나한테는 아무도 묻지 않았어요.
+logbook.ring.4: 다들 그쪽한테 바라는 게 있었어요. 목록은 내가 갖고 있어요.
+logbook.hood.1: 나 보지 마. 자연스럽게 굴어.
+logbook.hood.2: 싫다고는 안 했잖아. 그래서 나 왔어.
+logbook.hood.3: 내가 얘기하면, 거의 다 내가 한 일이 돼.
+logbook.machine.1: 심기. 물 주기. 거두기. 창고 가득 참.
+logbook.machine.2: 불 하나 켜 둠. 누가 집에 돌아올지도 모름.
+logbook.officer.1: 허가증을 보여 주십시오.
+logbook.officer.2: 양식이 거의 맞습니다. 거의 맞을 때 쓰는 양식은 따로 있습니다.
+logbook.lady.1: 여러분만 안 계시면, 더 많이 보이겠군요.
+logbook.lady.2: 조금만 왼쪽으로. 네, 거기요. 여러분도 보다 보니 익숙해지는군요.
+logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십시오.
+logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
+logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
+logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
+logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.
+logbook.tether: 담당자는 양식에 도장을 찍는다. 도장을 찍기 위한 양식도 있다.
+logbook.shell: 전망을 늘 깔끔하게 지킨다. 그런데 한가운데에 내가 서 있다.
+logbook.fortress: 백 년 동안 성벽을 쌓아 놓고, 손님을 기다린다.
 
 # WHO SPEAKS
 who.ring: 고리
