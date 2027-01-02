@@ -170,6 +170,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
             Skill::Deep => (Sheet::Figures, "skill-deep"),
             Skill::Tower => (Sheet::Figures, "tower"),
             Skill::High => (Sheet::Figures, "high-tower"),
+            _ => return None,
         };
         return thing(sheet, stands, skills::name(skill).text, skills::line(skill));
     }

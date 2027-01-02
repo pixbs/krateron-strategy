@@ -120,7 +120,7 @@ impl Table {
             Command::Tower(at) => self.build("Tower", at),
             Command::High(at) => self.build("High tower", at),
             // Their taps have tests of their own.
-            Command::Learn(..) | Command::Again(_) => {
+            Command::Learn(..) | Command::Again(_) | Command::Barter(_) => {
                 self.play.act(&mut self.shared, Some(command));
                 self.wait();
             }
@@ -179,7 +179,7 @@ fn follow(game: &Match, random: &mut Random) -> Command {
         Command::Move { from, to } => ready.units.contains(&from) && gains(to),
         Command::Rank(at) => ready.units.contains(&at),
         Command::Learn(..) => true,
-        Command::End | Command::Again(..) => false,
+        Command::End | Command::Again(..) | Command::Barter(_) => false,
         _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
     });
     if commands.is_empty() { Command::End } else { random.pick(&commands) }

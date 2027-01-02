@@ -682,6 +682,7 @@ fn command(line: &str) -> Option<Command> {
         ["high", _] => Command::High(at(1)?),
         ["learn", _, skill] => Command::Learn(at(1)?, skill.parse().ok()?),
         ["again", _] => Command::Again(at(1)?),
+        ["barter", _] => Command::Barter(at(1)?),
         ["end"] => Command::End,
         _ => return None,
     })
@@ -816,6 +817,7 @@ fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
             Command::High(at) => writeln!(f, "high {at}")?,
             Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
             Command::Again(at) => writeln!(f, "again {at}")?,
+            Command::Barter(at) => writeln!(f, "barter {at}")?,
             Command::End => writeln!(f, "{}", if game.has_passed(i) { "on" } else { "end" })?,
         }
     }
@@ -827,6 +829,7 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
+    use planet::Colours;
     use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18
@@ -923,18 +926,22 @@ mod tests {
         let [red, yellow, green, blue] =
             [Race::Basalt, Race::Tether, Race::Shell, Race::Keep].map(Look::from);
         let looks = [red, yellow, green, blue];
-        let old = Scenery { looks, home: Home::Moor };
+        let old = Scenery { looks, home: Home::MOOR };
         assert_eq!(
             kept(" races basalt tether shell keep"),
             old,
             "from before buildings and units could differ"
         );
         let red = Look { buildings: Race::Saucer, units: Dress::Keep };
-        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::Sand };
+        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::SAND };
         let text = " looks saucer/keep tether/tether shell/shell keep/keep planet sand";
-        assert_eq!(kept(text), mixed);
-        let game = Match::with(&level, Terms { scenery: mixed, ..Terms::default() });
-        assert!(Save { playing: Some(game), ..Save::default() }.to_string().contains(text));
+        let other = Scenery { home: Home { colours: Colours::Moss, ..Home::SAND }, ..mixed };
+        for (text, scenery) in [(text.into(), mixed), (format!("{text}/moss"), other)] {
+            assert_eq!(kept(&text), scenery);
+            let game = Match::with(&level, Terms { scenery, ..Terms::default() });
+            let save = Save { playing: Some(game), ..Save::default() }.to_string();
+            assert!(save.contains(&format!("{text}\n")), "{save}");
+        }
     }
 
     #[test]
@@ -944,7 +951,7 @@ mod tests {
         let read = |more: &str| Save::read(&format!("map 2\n{won}{more}"), &[]);
         let old = read("");
         assert_eq!((old.purse(), old.bought.len()), (old.coins(), 0));
-        assert_eq!((old.look, old.home), (Look::default(), Home::Ice));
+        assert_eq!((old.look, old.home), (Look::default(), Home::ICE));
         let sold: Vec<&str> = WARES.iter().filter(|ware| old.sells(ware)).map(|ware| ware.name).collect();
         assert_eq!(sold, ["keep-units", "keep-buildings", "keep-planet"], "Obsidian is won");
 
@@ -957,7 +964,7 @@ mod tests {
             assert_eq!(save.bought, paid.map(|(ware, price)| (ware.into(), price)).into());
             assert_eq!(save.purse(), save.coins() - 8, "what was paid, not what it costs now");
             let look = Look { units: Dress::Keep, buildings: Race::Basalt };
-            assert_eq!((save.look, save.home), (look, Home::Ice), "only what was bought can be chosen");
+            assert_eq!((save.look, save.home), (look, Home::ICE), "only what was bought can be chosen");
         }
         for ware in &WARES {
             let mut save = Save { bought: [(ware.name.into(), ware.price)].into(), ..Save::default() };
@@ -1036,7 +1043,7 @@ mod tests {
         };
         let game = |save: &Save| save.playing.as_ref().unwrap().scenery();
         for planet in 0..30 {
-            assert_eq!(game(&begun(&Save::default(), Free { planet, ..free }.number())).home, Home::Ice);
+            assert_eq!(game(&begun(&Save::default(), Free { planet, ..free }.number())).home, Home::ICE);
         }
         let ice = begun(&Save::default(), free.number());
         let sold = || WARES.iter().filter(|ware| matches!(ware.skin, Skin::Planet(_)));
@@ -1049,9 +1056,9 @@ mod tests {
             assert_eq!(game(&save), Scenery { home, ..game(&ice) }, "the rivals keep their races");
             let [here, there] = [&save, &ice].map(|save| save.playing.as_ref().unwrap().state());
             assert_eq!(here, there, "the same number is the same match");
-            save.choose(Skin::Planet(Home::Ice));
+            save.choose(Skin::Planet(Home::ICE));
             let left = Save::read(&save.to_string(), &[]);
-            assert_eq!((left.home, game(&left).home), (Home::Ice, home), "one that was left goes on there");
+            assert_eq!((left.home, game(&left).home), (Home::ICE, home), "one that was left goes on there");
 
             save.choose(ware.skin);
             assert_eq!(game(&begun(&save, 34)), scenery(find(planets(), 34).unwrap()));
@@ -1066,7 +1073,7 @@ mod tests {
         let Scenery { looks: [red, yellow, ..], home } = game.scenery();
         assert_eq!(red, Look { buildings: Race::Basalt, units: Dress::Keep });
         assert_eq!(yellow, Look { buildings: Race::Keep, units: Dress::Basalt });
-        assert_eq!((home, game.kept().len()), (Home::Ice, 1));
+        assert_eq!((home, game.kept().len()), (Home::ICE, 1));
     }
 
     #[test]

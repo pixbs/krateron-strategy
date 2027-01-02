@@ -75,6 +75,7 @@ pub(crate) fn drawing(skill: Skill) -> &'static str {
         Skill::Deep => "deep",
         Skill::Tower => "tower",
         Skill::High => "high-tower",
+        _ => unreachable!("no level lists it yet: {skill}"),
     }
 }
 
@@ -91,6 +92,7 @@ pub(crate) fn name(skill: Skill) -> Named {
         Skill::Deep => named!("skill.deep-drill"),
         Skill::Tower => named!("skill.tower"),
         Skill::High => named!("skill.high-tower"),
+        _ => unreachable!("no level lists it yet: {skill}"),
     }
 }
 
@@ -107,6 +109,7 @@ pub(crate) fn line(skill: Skill) -> &'static str {
         Skill::Deep => word!("skill-text.deep-drill"),
         Skill::Tower => word!("skill-text.tower"),
         Skill::High => word!("skill-text.high-tower"),
+        _ => unreachable!("no level lists it yet: {skill}"),
     }
 }
 
@@ -209,7 +212,7 @@ fn named(skill: Skill, columns: Columns) -> (&'static str, Option<&'static str>)
     let wide = |skill| text::width(name(skill).text, false);
     let (chain, tier) = skill.place();
     let beside = |other: &Skill| other.place().1 == tier && other.place().0.abs_diff(chain) == 1;
-    let mut beside = Skill::ALL.into_iter().filter(beside);
+    let mut beside = Skill::FIRST.into_iter().filter(beside);
     let near = beside.any(|other| (wide(skill) + wide(other) + 1) / 2 + 4 > apart);
     let x = middle(skill, columns);
     let near = near || wide(skill) / 2 + 2 > x.min(edge - x);
@@ -222,7 +225,7 @@ impl Plan {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
         let (back, learn) = (main[0], main[1]);
         let end = |columns: Columns| {
-            let mut low = Skill::ALL.into_iter().filter(|skill| skill.place().1 == 0);
+            let mut low = Skill::FIRST.into_iter().filter(|skill| skill.place().1 == 0);
             END + if low.any(|skill| named(skill, columns).1.is_some()) { SECOND } else { 0 }
         };
         if !upright {
@@ -268,7 +271,7 @@ impl Plan {
                 let ends = ends.map(|words| text::rows(&words, plan.room())).max().unwrap_or(0);
                 plan.tall(text::rows(line(skill), plan.room()) + ends.max(2))
             };
-            let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
+            let most = Skill::FIRST.into_iter().map(most).max().unwrap_or(0);
             // What is left on a high screen stands half above and half below.
             let first = zones.top + RADIUS + LARGER + 1;
             let free = floor - most - plan.end - 5 - first;
@@ -282,7 +285,7 @@ impl Plan {
         // Where long words leave the names too little room the scene is smaller, and then there is none.
         let fits = |plan: &Self| {
             let [below, step] = plan.rows();
-            let long = Skill::ALL.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
+            let long = Skill::FIRST.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
             plan.tier >= LETTERS + RADIUS + if long { below + step } else { NAME }
         };
         let less = [44, 0].into_iter().map(|scene| upper(scene, learn[1]));
@@ -421,7 +424,7 @@ impl Tree {
             (left..left + width).contains(&x) && (top..top + height).contains(&y)
         };
         let plan = Plan::new(zones);
-        let tile = Skill::ALL.into_iter().find(|skill| on(plan.place(*skill))).map(Spot::Tile);
+        let tile = Skill::FIRST.into_iter().find(|skill| on(plan.place(*skill))).map(Spot::Tile);
         tile.or_else(|| {
             self.keys(game, &plan).into_iter().find(|(_, place)| on(*place)).map(|(spot, _)| spot)
         })
@@ -506,7 +509,7 @@ impl Tree {
     /// The next one comes into hand, after the last the first.
     pub fn next_skill(&mut self) -> Touched {
         let place = self.hand.map_or(0, |skill| skill as usize + 1);
-        self.take(Skill::ALL[place % Skill::ALL.len()])
+        self.take(Skill::FIRST[place % Skill::FIRST.len()])
     }
 
     /// An arrow: the skill beside, above or below the one in hand.
@@ -519,10 +522,13 @@ impl Tree {
             Key::Up => (Some(chain), Some(tier + 1)),
             _ => (Some(chain), tier.checked_sub(1)),
         };
-        let chain = chain.and_then(|chain| Skill::CHAINS.get(chain));
+        let chain = chain.and_then(|chain| Skill::CHAINS.get(chain)).map(|chain| {
+            let shown = chain.iter().filter(|skill| Skill::FIRST.contains(skill)).count();
+            &chain[..shown]
+        });
         // From the side the highest one of a shorter chain is the nearest.
         let to = chain.zip(tier).and_then(|(chain, tier)| match key {
-            Key::Left | Key::Right => chain.get(tier.min(chain.len() - 1)),
+            Key::Left | Key::Right => chain.get(tier.min(chain.len().checked_sub(1)?)),
             _ => chain.get(tier),
         });
         to.map_or(Touched::Held, |skill| self.take(*skill))
@@ -530,10 +536,10 @@ impl Tree {
 
     /// Presses a part by its number among the controls.
     pub fn press(&mut self, game: &Match, control: usize) -> Touched {
-        match Skill::ALL.get(control) {
+        match Skill::FIRST.get(control) {
             Some(skill) => self.take(*skill),
-            None if control == Skill::ALL.len() => Touched::Back,
-            None if control == Skill::ALL.len() + 1 => self.learn(game),
+            None if control == Skill::FIRST.len() => Touched::Back,
+            None if control == Skill::FIRST.len() + 1 => self.learn(game),
             None => Touched::Past,
         }
     }
@@ -546,7 +552,7 @@ impl Tree {
             _ => Control { name: word!("key.back").into(), place, on: true },
         };
         let keys = self.keys(game, &plan).into_iter().map(key);
-        Skill::ALL.into_iter().map(tile).chain(keys).collect()
+        Skill::FIRST.into_iter().map(tile).chain(keys).collect()
     }
 
     /// The one in hand, in words, and what stands on the plate.
@@ -564,10 +570,10 @@ impl Tree {
         let ms = if self.still { 0.0 } else { self.ms };
         draw_stars(picture, &Camera { at: [0.0; 2], zoom: 1.0 }, ms / 1000.0);
         draw_head(picture, game, zones, &plan);
-        for skill in Skill::ALL {
+        for skill in Skill::FIRST {
             self.draw_way(picture, game, &plan, skill);
         }
-        for skill in Skill::ALL {
+        for skill in Skill::FIRST {
             self.draw_skill(picture, game, &plan, skill);
         }
         draw_plate(picture, game, &plan, hand);
@@ -945,12 +951,12 @@ mod tests {
                     let end = if zones.upright { zones.width } else { plan.plate[0] };
                     assert!(names(Skill::High)[1] < end, "{case}");
                     let [below, step] = plan.rows();
-                    let long = Skill::ALL.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
+                    let long = Skill::FIRST.into_iter().any(|skill| named(skill, plan.columns()).1.is_some());
                     let name = if long { below + step } else { NAME };
                     assert!(plan.tier >= name + LETTERS + RADIUS, "{case}");
                     assert!(plan.spot(Skill::Deep)[1] - RADIUS - LARGER >= zones.top, "{case}");
                     assert!(plan.low + plan.end <= zones.height - zones.bottom, "{case}");
-                    for skill in Skill::ALL {
+                    for skill in Skill::FIRST {
                         let [[x, y, wide, high], [.., tall]] = plan.plate(game, skill);
                         assert!(
                             y > if zones.upright { plan.low + plan.end } else { 0 } && tall > 40,

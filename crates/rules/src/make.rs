@@ -352,7 +352,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills, Skill::ALL);
+                assert_eq!(first.skills, Skill::FIRST);
             }
         }
     }
