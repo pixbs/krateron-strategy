@@ -13,6 +13,7 @@ use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
 use planet::{Blanket, Camera, Colours, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
+use super::fog;
 use super::hud::Zones;
 use crate::ball::{Ball, Spot};
 use crate::free::scenery;
@@ -173,6 +174,7 @@ impl Stage {
     }
 
     fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State, north: bool) -> Self {
+        let state = &*fog::known(state);
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles, north);
         let mut ids = vec![0; places.len()];
@@ -246,6 +248,10 @@ impl Stage {
     }
 
     fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
+        let state = &*fog::known(state);
+        let veil = fog::veil(state);
+        let veil: Vec<_> = self.ids.iter().filter_map(|id| veil.get(*id).copied()).collect();
+        self.globe.veil(&veil);
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];
@@ -914,7 +920,7 @@ impl Opening {
         let base = |tile: &rules::Tile| tile.cover == Cover::Base;
         let own = all(&|tile| base(tile) && tile.side == Some(PLAYER));
         let rivals = all(&|tile| base(tile) && tile.side != Some(PLAYER));
-        let (bases, land) = (all(&base), all(&|tile| tile.land));
+        let (bases, land) = (all(&base), all(&|tile| fog::is_home(state, tile)));
         // Between all bases. A single one lies low, and all land around the middle, as far as that goes.
         let around = |places: &[Point3]| {
             let places: Vec<Vec3> = places.iter().map(|p| small(*p)).collect();
