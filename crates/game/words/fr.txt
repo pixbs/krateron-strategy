@@ -752,7 +752,6 @@ logbook.bellows.1: Tu ne pèses pas assez. Ça peut s’arranger.
 logbook.cage.1: Moins fort, je vous prie. L’oiseau n’est sorti qu’un instant.
 logbook.plug.1: Vous êtes en ligne. On me dit que c’est pour vous.
 logbook.plug.2: Je vous garde la ligne. Il suffit de dire quelque chose.
-logbook.other.1: Je tiens le compte. C’est moi qui l’ai dit en premier.
 logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
 logbook.keep: Ils cachent tout, même ce que personne ne cherche.
 logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus personne.

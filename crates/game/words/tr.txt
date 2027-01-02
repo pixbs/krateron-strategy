@@ -665,7 +665,6 @@ logbook.bellows.1: Çok hafifsin. Bunun bir çaresi var.
 logbook.cage.1: Lütfen alçak sesle. Kuş yalnızca biraz dışarı çıktı.
 logbook.plug.1: Bağlandınız. Sizi arıyorlarmış.
 logbook.plug.2: Hattınızı açık tutuyorum. Bir şey söylemeniz yeter.
-logbook.other.1: Hesabı ben tutarım. Bunu önce ben söyledim.
 logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
 logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
 logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.

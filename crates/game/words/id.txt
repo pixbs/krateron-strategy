@@ -667,7 +667,6 @@ logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
 logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
 logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.
 logbook.plug.2: Saluran Anda tetap saya buka. Anda tinggal bicara.
-logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
 logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
 logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
 logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.

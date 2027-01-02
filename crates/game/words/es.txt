@@ -744,7 +744,6 @@ logbook.bellows.1: Pesas demasiado poco. Eso tiene arreglo.
 logbook.cage.1: Más bajo, por favor. El pájaro solo ha salido un momento.
 logbook.plug.1: Le paso la llamada. Dicen que es para usted.
 logbook.plug.2: Le dejo la línea abierta. Basta con decir algo.
-logbook.other.1: Yo llevo la cuenta. Yo lo dije primero.
 logbook.basalt: No construyen: elevan la roca y la mantienen nivelada.
 logbook.keep: Lo esconden todo, hasta lo que nadie busca.
 logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa.

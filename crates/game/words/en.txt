@@ -949,8 +949,6 @@ logbook.cage.1: Please, quietly. The bird is only out for a moment.
 logbook.plug.1: You are through. They say it is for you.
 # After Coral: its line home is free, and nobody has spoken. The player never says a word. Friendly, no reproach.
 logbook.plug.2: I keep your line open. You only have to say something.
-# The other Ring says what Ring says, logbook.ring.1, and has said it first.
-logbook.other.1: I keep the count. I said it first.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.
