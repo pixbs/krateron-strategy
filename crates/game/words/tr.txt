@@ -448,7 +448,7 @@ end.held turns=1: {side}, {land} karodan {wanted} tanesini elinde tuttu.
 end.last-base: {turn}. tur: {rank}. rütbe birim son üssünü aldı.|Yenisi için boş karo kalmadı.
 end.stuck: Artık kimse karo alamıyordu. Bu yüzden kaybettin.
 advice.starved: Birimlerin aç kaldı. Yenisini almadan önce enerjiyi say.
-advice.base: 1. rütbe birimlerini aşıp geldiler. Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
+advice.base: Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
 advice.units: Rakibin birimi daha çoktu. Her birim turda bir karo alır.
 advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.

@@ -362,7 +362,9 @@ fn again(energy: i32) -> Words {
 /// At the start of the player's turn: whose turns run, that the own land was cut, and what was lost.
 pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
-    let warns = rival::counts(state).map(|(side, left)| {
+    // The ring has just said it, but where several people play nobody speaks: units that fell come before it.
+    let told = !game.is_shared() && !game.lost().units.is_empty();
+    let warns = rival::counts(state).filter(|_| !told).map(|(side, left)| {
         let name = word!("wins.name", side = self::side(state, side), turns = left);
         Words::new(name, word!("wins.text"))
     });

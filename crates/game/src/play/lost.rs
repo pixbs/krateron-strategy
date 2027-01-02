@@ -189,6 +189,14 @@ mod tests {
     }
 
     #[test]
+    fn a_unit_that_fell_comes_before_that_a_rival_wins_soon() {
+        let mut game = rival::attack(&STATE.replace("store", "goal land 10 turns 5\nstore"));
+        while game.rival().is_some() {}
+        assert!(rival::counts(game.state()).is_some() && !game.lost().units.is_empty());
+        assert_eq!(line::news(&game).unwrap().name, "You lost");
+    }
+
+    #[test]
     fn a_unit_without_energy_was_not_taken() {
         for (store, why) in [("store 40 3 0", "It had no energy."), ("store 40 2 20", "It had no ore.")] {
             let game = starved(store);

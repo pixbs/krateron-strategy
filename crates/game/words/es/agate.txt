@@ -11,7 +11,7 @@ planet.116: La jaula abierta
 planet.116.card: El ave más rara está fuera.|Búscala. Sin ruido.
 planet.116.start.1.cage: Solo se puede buscar en terreno propio. Así que tomen terreno. Los curiosos de aquí creen que el ave duerme. Que lo sigan creyendo.
 planet.116.start.2.cage: Y por la pasarela no. Cruje. Los de detrás se despiertan enseguida.
-planet.116.start.3.ring: La pasarela es el camino corto, y despierta a un segundo rival. El camino largo, alrededor del lago, no despierta a nadie.
+planet.116.start.3.ring: La pasarela, la casilla al oeste, es el camino corto y despierta a un segundo rival. El largo, por el lago, no despierta a nadie.
 planet.116.midway.1.cage: Una pluma. Nunca pierde plumas. Así que tenía prisa. O la pluma no es suya.
 planet.116.midway2.1.cage: ¡La pasarela! Ya dije que cruje. Ahora están despiertos, y van a preguntar por el ave.
 planet.116.midway2.2.hood: Yo iba de puntillas.

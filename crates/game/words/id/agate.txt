@@ -10,7 +10,7 @@ planet.116: Sangkar terbuka
 planet.116.card: Burung langka sedang keluar.|Cari dia. Diam-diam.
 planet.116.start.1.cage: Anda hanya bisa mencari di lahan sendiri. Jadi rebutlah lahan. Para pengamat di sini mengira burungnya tidur. Biarkan saja begitu.
 planet.116.start.2.cage: Dan jangan lewat titian kayu itu. Bunyinya berderit. Yang di baliknya langsung bangun.
-planet.116.start.3.ring: Titian itu jalan pintas, tapi membangunkan lawan kedua. Jalan jauh mengitari danau tak membangunkan siapa pun.
+planet.116.start.3.ring: Titian, petak di barat, itu jalan pintas, tapi membangunkan lawan kedua. Jalan jauh mengitari danau tak membangunkan siapa pun.
 planet.116.midway.1.cage: Sehelai bulu. Padahal bulunya tidak pernah rontok. Berarti dia terburu-buru. Atau ini bukan bulunya.
 planet.116.midway2.1.cage: Titiannya! Sudah saya bilang berderit. Sekarang mereka bangun, dan pasti menanyakan burungnya.
 planet.116.midway2.2.hood: Padahal aku sudah berjingkat.

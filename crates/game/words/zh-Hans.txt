@@ -450,7 +450,7 @@ end.held turns=1: {side}占领了{wanted}/{land}格。
 end.last-base: 第{turn}回合：{rank}级小队拿下了你最后的基地。|没有空地可建新基地了。
 end.stuck: 谁也占不了新的格子了。所以你输了。
 advice.starved: 小队能量不足，熄灭了。买小队之前先算好能量。
-advice.base: 他们打穿了你的1级小队。在基地旁留一支2级小队，或者先下手。
+advice.base: 在基地旁留一支2级小队，或者先下手。
 advice.units: 他们的小队更多。每支每回合都能拿下一格。
 advice.ore: 矿石堆着没用，花出去才算数。
 advice.faster: 他们更快。先看看整颗星球，从没人的一边占起。

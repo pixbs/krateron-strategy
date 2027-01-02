@@ -611,7 +611,7 @@ end.last-base: Turn {turn}: rank {rank} took your last base.|No free tile was le
 end.stuck: Nobody could take a tile any more. So you have lost.
 # And what to do better.
 advice.starved: Your units starved. Count the energy before you buy.
-advice.base: They came past rank 1. Keep a rank 2 beside the base, or strike first.
+advice.base: Keep a rank 2 beside the base, or strike first.
 advice.units: They had more units. Each one takes a tile a turn.
 advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.

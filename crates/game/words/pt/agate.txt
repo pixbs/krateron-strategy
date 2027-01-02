@@ -10,7 +10,7 @@ planet.116: Gaiola aberta
 planet.116.card: A ave mais rara está fora.|Procure. Em silêncio.
 planet.116.start.1.cage: Só dá para procurar na própria terra. Então tomem terra. O público daqui acha que a ave está dormindo. Deixem que ache.
 planet.116.start.2.cage: E pela passarela, não. Ela range. Os do outro lado acordam na hora.
-planet.116.start.3.ring: A passarela é o caminho curto, e acorda um segundo rival. O caminho longo, em volta do lago, não acorda ninguém.
+planet.116.start.3.ring: A passarela, a casa a oeste, é o caminho curto, e acorda um segundo rival. O longo, em volta do lago, não acorda ninguém.
 planet.116.midway.1.cage: Uma pena. Ela nunca perde penas. Então estava com pressa. Ou a pena não é dela.
 planet.116.midway2.1.cage: A passarela! Eu avisei que range. Agora acordaram, e vão perguntar pela ave.
 planet.116.midway2.2.hood: Eu fui na ponta dos pés.

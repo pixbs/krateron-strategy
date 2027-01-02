@@ -11,7 +11,7 @@ planet.116: Gabbia aperta
 planet.116.card: Il volatile più raro è fuori.|Cercalo. Senza far rumore.
 planet.116.start.1.cage: Si può cercare solo sulla propria terra. Quindi prendete terra. I curiosi di qui credono che il volatile dorma. Lasciateglielo credere.
 planet.116.start.2.cage: E non dalla passerella. Scricchiola. Quelli dall'altra parte si svegliano subito.
-planet.116.start.3.ring: La passerella è la strada corta, e sveglia un secondo rivale. La strada lunga, intorno al lago, non sveglia nessuno.
+planet.116.start.3.ring: La passerella, la casella a ovest, è la strada corta, e sveglia un secondo rivale. La lunga, intorno al lago, non sveglia nessuno.
 planet.116.midway.1.cage: Una piuma. Non perde mai piume. Quindi aveva fretta. Oppure non è sua.
 planet.116.midway2.1.cage: La passerella! L'avevo detto che scricchiola. Adesso sono in piedi, e chiederanno del volatile.
 planet.116.midway2.2.hood: Io camminavo in punta di piedi.

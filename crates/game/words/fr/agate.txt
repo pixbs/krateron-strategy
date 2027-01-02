@@ -10,7 +10,7 @@ planet.116: La cage ouverte
 planet.116.card: L’oiseau rare est de sortie.|Cherche-le. Sans bruit.
 planet.116.start.1.cage: On ne peut chercher que sur son propre terrain. Alors prenez-en. Les curieux d’ici croient que l’oiseau dort. Ne les détrompez pas.
 planet.116.start.2.cage: Et pas par la passerelle. Elle grince. Ceux de derrière se réveilleraient aussitôt.
-planet.116.start.3.ring: La passerelle, c’est le chemin court, et elle réveille un deuxième rival. Le long chemin autour du lac ne réveille personne.
+planet.116.start.3.ring: La passerelle, la case à l’ouest, est courte, mais réveille un deuxième rival. Le long chemin autour du lac ne réveille personne.
 planet.116.midway.1.cage: Une plume. Il ne perd jamais de plumes. Il était donc pressé. Ou ce n’est pas la sienne.
 planet.116.midway2.1.cage: La passerelle ! J’avais dit qu’elle grince. Les voilà debout, et ils vont demander des nouvelles de l’oiseau.
 planet.116.midway2.2.hood: J’ai marché sur la pointe des pieds.

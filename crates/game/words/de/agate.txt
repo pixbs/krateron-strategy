@@ -10,7 +10,7 @@ planet.116: Der offene Käfig
 planet.116.card: Der Vogel ist außer Haus.|Such ihn. Aber leise.
 planet.116.start.1.cage: Suchen geht nur auf eigenem Land. Also nehmen Sie welches. Die Zuschauer hier glauben, der Vogel schläft. Lassen Sie ihnen den Glauben.
 planet.116.start.2.cage: Und bitte nicht über den Steg. Er knarrt. Die dahinter sind sofort wach.
-planet.116.start.3.ring: Der Steg ist der kurze Weg, und er weckt einen zweiten Gegner. Der lange Weg um den See weckt niemanden.
+planet.116.start.3.ring: Der Steg, das Feld westlich von uns, ist der kurze Weg und weckt einen zweiten Gegner. Der lange Weg um den See weckt niemanden.
 planet.116.midway.1.cage: Eine Feder. Er verliert nie Federn. Also hatte er es eilig. Oder sie ist nicht von ihm.
 planet.116.midway2.1.cage: Der Steg! Ich sagte doch, er knarrt. Jetzt sind sie wach, und gleich fragen sie nach dem Vogel.
 planet.116.midway2.2.hood: Ich bin auf Zehenspitzen gegangen.

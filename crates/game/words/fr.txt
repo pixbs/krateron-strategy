@@ -535,7 +535,7 @@ end.held turns=1: {side} ont tenu {wanted} cases sur {land}.
 end.last-base: Tour {turn} : un rang {rank} a pris ta dernière base.|Plus une case libre pour en fonder une autre.
 end.stuck: Plus personne ne pouvait prendre une case. Tu as donc perdu.
 advice.starved: Tes unités ont manqué d’énergie. Vérifie ton énergie avant d’acheter.
-advice.base: Ils ont passé tes rangs 1. Garde un rang 2 près de la base, ou frappe en premier.
+advice.base: Garde un rang 2 près de la base, ou frappe en premier.
 advice.units: Ils avaient plus d’unités. Chacune prend une case par tour.
 advice.ore: Tu as gardé ton minerai. En réserve, il ne sert à rien.
 advice.faster: Ils ont été plus rapides. Regarde toute la planète et prends d’abord le côté vide.
