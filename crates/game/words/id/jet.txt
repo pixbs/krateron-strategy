@@ -83,7 +83,7 @@ planet.56.win.5.lamp: Saya membaca tentang kapal sembilan puluh tahun. Itu jauh 
 planet.56.win.6.ring: Kru Anda sudah melihat kapal kami. Mereka melambai. Kelihatannya sudah lama berlatih.
 planet.56.win.7.lamp: Bawa saja gelapnya kalau Anda mau. Saya sudah tidak memerlukannya.
 planet.56.win.8.lamp: Dan kalau ada kapal datang, minta dia mengetuk pintu dulu.
-planet.56.again.1.lamp: Saya tahu, sudah siang. Sekarang saya membaca di dekat jendela.
+planet.56.again.1.lamp: Saya tahu, hari sudah terang. Sekarang saya membaca di dekat jendela.
 planet.56.hardstart.1.lamp: Maaf, jadi gelap lagi. Saya menemukan jilid dua.
 planet.56.hardstart.2.ring: Dia membaca lagi. Dan kru memasang menara di dekat pintunya, untuk menghalau tamu.
 planet.56.visit.1.lamp: Tadi ada kapal. Mengetuk.|Saya sedang di bagian seru.

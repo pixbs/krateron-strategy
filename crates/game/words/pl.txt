@@ -482,12 +482,14 @@ gift.size-6: Rozmiar 6
 gift.rivals-3: 3 rywali
 gift.sharp: Spryt
 gift.fog: Mgła
+gift.hold: Przetrwanie
 gift.end: Wszyscy
 gift-text.free: Planety bez nazwy.
 gift-text.size-6: Rozmiar 6 w wolnej grze.
 gift-text.rivals-3: Trzeci rywal w wolnej grze.
 gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
 gift-text.fog: Mgła w wolnej grze.
+gift-text.hold: Nowy cel w wolnej grze.
 gift-text.end: Oddziały i budynki wszystkich ludów, w sklepie.
 
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
@@ -664,6 +666,8 @@ logbook.lady.1: Bez Państwa byłoby widać więcej.
 logbook.lady.2: Trochę w lewo. Tak. Do Państwa można przywyknąć.
 logbook.commander.1: Widzieli już Państwo nasze mury? Proszę się nie spieszyć.
 logbook.commander.2: Strona druga z dziewięćdziesięciu. Która wieża była najlepsza?
+logbook.lamp.1: Proszę o ciszę. To akurat ciekawy rozdział.
+logbook.lamp.2: Czytam teraz przy oknie. Nikt jeszcze nie zapukał.
 logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
 logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
 logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.

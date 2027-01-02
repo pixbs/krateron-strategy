@@ -421,12 +421,14 @@ gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
 gift.fog: 안개
+gift.hold: 버티기
 gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
 gift-text.fog: 자유 대전에서 안개를 고를 수 있다.
+gift-text.hold: 자유 대전에서 새 목표를 고를 수 있다.
 gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
@@ -583,6 +585,8 @@ logbook.lady.1: 여러분만 안 계시면, 더 많이 보이겠군요.
 logbook.lady.2: 조금만 왼쪽으로. 네, 거기요. 여러분도 보다 보니 익숙해지는군요.
 logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십시오.
 logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
+logbook.lamp.1: 조용히 부탁합니다. 한창 재미있는 대목입니다.
+logbook.lamp.2: 요즘은 창가에서 읽습니다. 아직 아무도 노크하지 않았습니다.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
 logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.

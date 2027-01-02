@@ -169,7 +169,7 @@ fn what_planets_give_and_say_fits() {
     for skill in ["rank2", "rank3", "panels", "drill", "harvest", "deep", "tower", "high"] {
         assert_eq!(gives.iter().filter(|gift| **gift == skill).count(), 1, "{skill}");
     }
-    for part in ["free", "size6", "rivals3", "sharp3"] {
+    for part in ["free", "size6", "rivals3", "sharp3", "hold"] {
         assert_eq!(gives.iter().filter(|gift| **gift == part).count(), 1, "{part}");
     }
     gives.sort_unstable();
@@ -395,7 +395,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("gives gold"),
-        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, fog, end"
+        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, hold, fog, end"
     );
     assert_eq!(
         with("say never"),

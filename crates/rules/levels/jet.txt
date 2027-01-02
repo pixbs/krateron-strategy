@@ -5,7 +5,7 @@ star sun 13
 say loss lamp calm
 
 level 53
-coins 2
+coins 1
 par 6
 say start ring thinking
 say start lamp calm

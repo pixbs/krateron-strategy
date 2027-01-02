@@ -1858,6 +1858,21 @@ nn..n....nn
 .....nnnnnn
 ...........
 
+坐 11 13
+...........
+.....n.....
+..nn.n..nn.
+..nn.n..nn.
+..nn.n..nn.
+.n.n.n.n.n.
+n...nnn...n
+.....n.....
+.nnnnnnnnn.
+.....n.....
+.....n.....
+nnnnnnnnnnn
+...........
+
 城 11 13
 ...........
 .n......n.n
@@ -2246,6 +2261,21 @@ nnnnnnnnnnn
 ...n...nn..
 .......nn..
 .....nnnn..
+...........
+
+安 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+n.........n
+....nn.....
+....nn.....
+nnnnnnnnnnn
+...n....nn.
+..n.....nn.
+...n...n...
+....nnn....
+nnnn...nnnn
 ...........
 
 完 11 13
@@ -2846,6 +2876,21 @@ nnn.nn.n.nn
 .nn....n...
 .nn....n.n.
 nn..nnnnn.n
+...........
+
+彩 11 13
+...........
+.....nn...n
+nnnnn....n.
+..n...n.n..
+n..n..n....
+.n...n....n
+...n.....n.
+nnnnnnn.n..
+..nnn......
+.n.n.n....n
+n..n..n..n.
+...n....n..
 ...........
 
 往 11 13
@@ -3613,6 +3658,21 @@ nnnnn.n..n.
 n..nn.n...n
 ...........
 
+敲 11 13
+...........
+..n.....nn.
+nnnnnn..nn.
+.n..n...nnn
+.nnnn...nn.
+........nn.
+nnnnnn.nnnn
+n....n.nn.n
+nnnn.n.nn.n
+nn.n.n..n.n
+nnnn.n...n.
+n...nn.nn.n
+...........
+
 整 11 13
 ...........
 ...n...n...
@@ -3926,6 +3986,21 @@ nnnnnnnnnnn
 ..n..nn....
 ...nn......
 nnn..nnnnnn
+...........
+
+書 11 13
+...........
+.nnnnnnnnn.
+.....n...n.
+nnnnnnnnnnn
+.....n...n.
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+.n.......n.
+.nnnnnnnnn.
+.n.......n.
+.nnnnnnnnn.
 ...........
 
 最 11 13
@@ -5488,6 +5563,21 @@ n..n...n..n
 nn....nnn..
 ...........
 
+窗 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+n...n.n...n
+.nnn..nnnn.
+.....n.....
+nnnnnnnnnnn
+nn..n..n.nn
+nnnn..n..nn
+nn..nnn..nn
+nn.n...n.nn
+nnnnnnnnnnn
+...........
+
 立 11 13
 ...........
 ....n......
@@ -5651,6 +5741,21 @@ nnnnnnnnnnn
 .nnnn.nnnnn
 .n..n.n....
 n..nn..nnnn
+...........
+
+精 11 13
+...........
+..n....nn..
+n.nn.nnnnn.
+.nn....nn..
+..n..nnnnn.
+nnnn...nn..
+..n.nnnnnnn
+.nn..n..nn.
+.nnn.nnnnn.
+n.n..n..nn.
+..n..nnnnn.
+..n.n...nn.
 ...........
 
 系 11 13
@@ -7363,6 +7468,21 @@ nnnnnnnnnnn
 .nnn....nnn
 ...........
 
+門 11 13
+...........
+nnnnn.nnnnn
+nn..n.n..nn
+nnnnn.nnnnn
+nn..n.n..nn
+nnnnn.nnnnn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn......nnn
+...........
+
 閉 11 13
 ...........
 nnnnn.nnnnn
@@ -7541,6 +7661,21 @@ nnnnnnnnnnn
 ..n.....nn.
 ..nnnnnnnn.
 .n......nn.
+...........
+
+靜 11 13
+...........
+..nn.....nn
+nnnnn.nnn..
+..nn..n.n.n
+nnnnn..n.n.
+..nn..nnnnn
+nnnnn...n.n
+.n.nnnnnnnn
+.nnnn...n.n
+.n.nn.nnnnn
+.nnnn...n..
+n..nn..nn..
 ...........
 
 面 11 13

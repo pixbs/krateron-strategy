@@ -403,12 +403,14 @@ gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
 gift.fog: Sis
+gift.hold: Dayanmak
 gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
 gift-text.fog: Serbest oyunda sis.
+gift-text.hold: Serbest oyunda yeni bir hedef.
 gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
 # THE END of a match
@@ -574,6 +576,8 @@ logbook.lady.1: Siz olmasanız daha çok şey görünürdü.
 logbook.lady.2: Biraz sola. Evet. Size de alışılıyor.
 logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
 logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
+logbook.lamp.1: Sessiz olun lütfen. Kitabın güzel yerindeyim.
+logbook.lamp.2: Artık pencerenin yanında okuyorum. Kapıyı çalan olmadı henüz.
 logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
 logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
 logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.

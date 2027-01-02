@@ -552,6 +552,7 @@ gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
 gift.fog: Fog
+gift.hold: Hold out
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
 gift-text.free: Planets without a name.
@@ -559,6 +560,7 @@ gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
 gift-text.fog: Fog in free play.
+gift-text.hold: A new goal in free play.
 gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
@@ -794,6 +796,10 @@ logbook.lady.2: A little to the left. Yes. One gets used to you.
 logbook.commander.1: Have you seen our walls? Please, take your time.
 # He wrote down ninety pages of questions about the attack.
 logbook.commander.2: Page two of ninety. Which tower did you like best?
+# He reads, and does not look up.
+logbook.lamp.1: Softly, please. I am at a good part.
+# He looked up, and the harbour is lit. He waits for a ship and does not say so.
+logbook.lamp.2: I read by the window now. Nobody has knocked yet.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.

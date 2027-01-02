@@ -444,12 +444,14 @@ gift.size-6: Tamanho 6
 gift.rivals-3: 3 rivais
 gift.sharp: Astúcia
 gift.fog: Névoa
+gift.hold: Aguentar
 gift.end: Todo mundo
 gift-text.free: Planetas sem nome.
 gift-text.size-6: Tamanho 6 no jogo livre.
 gift-text.rivals-3: Um terceiro rival no jogo livre.
 gift-text.sharp: Os rivais mais astutos no jogo livre.
 gift-text.fog: Névoa no jogo livre.
+gift-text.hold: Um novo objetivo no jogo livre.
 gift-text.end: Unidades e edifícios de todos os povos, na loja.
 
 end.name: {planet}|ficou com o {side}
@@ -608,6 +610,8 @@ logbook.lady.1: Sem vocês se veria melhor.
 logbook.lady.2: Um pouco à esquerda. Isso. Acaba-se acostumando com vocês.
 logbook.commander.1: Já viram as nossas muralhas? Olhem sem pressa, por favor.
 logbook.commander.2: Página dois de noventa. De qual torre você mais gostou?
+logbook.lamp.1: Sem barulho, por favor. Estou numa parte boa.
+logbook.lamp.2: Agora leio perto da janela. Ninguém bateu à porta ainda.
 logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
 logbook.keep: Escondem tudo, até o que ninguém procura.
 logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.
