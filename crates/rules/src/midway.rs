@@ -244,6 +244,9 @@ fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
             _ => {}
         }
     }
+    if *then == Then::FogOff {
+        state.fog = None;
+    }
     let more = match *then {
         Then::Ore(side, ore) => (side, Store { ore: ore as i32, energy: 0 }),
         Then::Energy(side, energy) => (side, Store { ore: 0, energy: energy as i32 }),

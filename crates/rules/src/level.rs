@@ -7,6 +7,7 @@ use std::ops::Range;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
+use crate::fog::Fog;
 use crate::midway::{When, check};
 use crate::random::Random;
 use crate::skill::Skill;
@@ -77,6 +78,8 @@ pub enum Figure {
     Knight,
     Pilot,
     Kettle,
+    /// The keeper of a lighthouse.
+    Lamp,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -91,6 +94,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("knight", Figure::Knight),
     ("pilot", Figure::Pilot),
     ("kettle", Figure::Kettle),
+    ("lamp", Figure::Lamp),
 ];
 
 impl fmt::Display for Figure {
@@ -585,7 +589,9 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
     match state.sides.iter().find(|&&side| !has_base(side)) {
-        Some(side) => Err(format!("this level has no base for {side:?}")),
-        None => Ok(()),
+        Some(side) => return Err(format!("this level has no base for {side:?}")),
+        None if state.fog.is_some() => Fog::lay(state),
+        None => {}
     }
+    Ok(())
 }

@@ -614,6 +614,7 @@ who.siren: Syrena
 who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
+who.lamp: Latarnia
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
