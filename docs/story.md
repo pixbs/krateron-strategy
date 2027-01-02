@@ -32,10 +32,17 @@ For everybody who writes words, in any language. What each language decides firs
 | Tether | The arrival | Counter 1, Counter 2 | The last gate | the officers of the station |
 | White shell | The new neighbour | The garden, The terrace | The best view | the white shell |
 | Desert fortress | none | The outer wall, The back door | The heart | its defenders |
+| Marble | The unfinished wall | The ram, then Two companies and Your wall | All the way round | the companies of the Commander |
+| Clay | The fitting | A heavier one, The heaviest | The cold forge | the customers of Bellows, in armour |
+| Agate | The open cage | Tracks, Mist, White on white | Where it began | the watchers of the bird |
+| Coral | The statue | The viewing, The away team | The exchange | whoever is on the line |
+| Garnet | The count | The recount, Left and right | The odd one | the other half of basalt, and its halves |
+| Krateron | none | The line, Three lights, Moving day, The presents | Krateron | everybody |
 
 - Home opens the stealth keep. That opens saucer, tether and white shell, in any order. Any two of these three open the desert fortress.
 - The entrance opens the two free planets, both of them open the final one.
 - Hood joins after The stolen base and speaks in all later galaxies.
+- Far out: Marble first. Then Clay, Agate, Coral and Garnet in any order, and three of them open Krateron, the end of the game.
 
 ## Figures
 
@@ -47,6 +54,10 @@ For everybody who writes words, in any language. What each language decides firs
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
+| Bellows | Clay: a smith of heavy armour | `bellows` |
+| Cage | Agate: the guard of a bird that is out | `cage` |
+| Plug | Coral: the exchange | `plug` |
+| The other Ring | Garnet: the other half of basalt | as Ring, its light blue |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -62,6 +73,10 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+| Bellows, he | the bellows of a forge: folds between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
+| Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
+| Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
+| The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |
 
 ### Who says which "you"
 
@@ -76,6 +91,11 @@ For a language with two forms.
 | Officer, Lady | everybody | formal, to the whole party |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
 | Machine | | speaks to nobody |
+| Bellows | everybody | close. A smith and his customers |
+| Cage, Plug | everybody | formal |
+| Ring | Bellows, Cage, Plug | formal, cool |
+| Ring | the other Ring, and back | close: they are the same |
+| The other Ring | the player | close, as to its own leader |
 | The interface | the player | close, one person |
 
 - No form gives the player a gender. But who is meant comes first: "the one who fought for you" stays one person.

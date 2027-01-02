@@ -1,0 +1,136 @@
+# Garnet: I am Ring
+
+Far out. Planets 125 to 128, `garnet.txt`. It goes on from Tuff. The voice: `docs/story.md`.
+
+| | |
+|---|---|
+| Who lives there | The other half of basalt, their leader and their ring. They count spires: the work Ring gave their leader at the end of Tuff |
+| What they want | To finish the count. And their ring wants it known that it is the real one |
+| Why one goes there | Ring wants to see how far they are |
+| The story | The other half of basalt has a ring too. It says the same things in the same voice, and each of the two says it is the real one. Their count never ends, because they count a spire by walking into it. The two rings agree on one thing only: neither would trade its leader |
+| The joke | Two of the same, equally dry, and each has said it first |
+| The end | The odd spire is gone and the count divides. "Mine talks all day. Yours never says a word. Would you trade?" "No." "No. Neither would I" |
+| Who speaks | Ring. The other Ring (`other`): in the tables Other, over its words stands Ring, and its light is blue. Hood |
+| Sides | All of them basalt, like Red. Blue is the other half. Yellow and Green are halves of that half |
+| The look | Units basalt, buildings stealth keep, ice in garnet red |
+| From the first planet to the last | Two pairs of twins. 125 and 126 are one planet: nobody knows which of the two was counted. 127 and 128 are one planet: on 127 its north is wild, on 128 somebody lives there |
+| It gives | The colours garnet red for the store, on 128 |
+| Order | 125, then 126 and 127 in any order, both open 128 |
+| Red has for certain | Rank 2, Panels, Drill, Ram. On 126 Harvest is learnt at the start |
+
+## The planets
+
+Numbers are a first guess, the bots measure them.
+
+| Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway |
+|---|---|---|---|---|---|---|
+| 125 The count | They count a spire by walking into it, and each one pays them 2 ore: Harvest. The belt of spires between the two lands is their store, and it grows back. Clear it first and build panels on the tiles: nothing grows where something is tended | n 5, some 52 land. Red south, Blue north. Between them a belt of spires three tiles wide, from sea to sea | Red: three units, 6 ore. Blue: two units, Harvest, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Red clears the belt and walks on. It grows back behind Red and pays Blue a second time | `when round 5`: spires on the free tiles of the belt |
+| 126 The recount | The twin: the same planet from the other seat. Here Red counts: each spire it walks into is 2 ore. Blue sits where Red sat and builds on the belt. Walk into the spires before he does | The planet of 125. Red north, Blue south | Red: two units, 4 ore, Harvest. Blue: three units, Panels, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Blue paves the belt. Then there is nothing to count, and Red has two units against five | `when land 30`: 4 ore for Red |
+| 127 Left and right | Twin rivals. Their people split: Blue counts from the left, Yellow from the right, and they start alike. If one of them falls, the other takes what it had and is twice as large. Take from the one that is ahead | n 6, some 76 land. Four quarters around a small middle of spires. Red south, Blue west, Yellow east. The north is wild: spires, nobody's | Red, Blue, Yellow: a base, twelve tiles, two units and 6 ore each. Both play short, hostility 40, Harvest, can learn Rank 2 | 45 % for 3 turns | Red breaks one of them. The other takes its land and the wild north too | `when round 5`: spires on the free tiles between the wild north and each of the two |
+| 128 The odd one (final) | The twin of 127, and the north is lived in: a third half, Green, who do not count but guess. Four quarters and a middle that touches all of them. Who stands in the middle has three neighbours: it is taken last, and then it decides | The planet of 127. Green in the north | Red, Blue, Yellow, Green: as on 127. All three play short, hostility 40, Harvest, can learn Rank 2 | 40 % for 3 turns | Red takes the middle early, and all three come | `when round 6`: spires on the free tiles of the middle |
+
+## The second visit
+
+| Planet | Why there is trouble again | What is other on the map |
+|---|---|---|
+| 125 | They learnt from you: they build on what they have counted | Blue has Panels and 6 ore more. Spires spread at 30 % |
+| 126 | The count was wrong by one, and they say it was on your side | Blue's panels stand on half of the belt from the start |
+| 127 | The two halves have made up | Both have Rank 2 and hostility 70 |
+| 128 | One spire has grown, and it does not divide any more | The three have Rank 2. 45 % is asked for |
+
+## The words
+
+`card` and `visit` have two rows of 30 letters, ` / ` is the break. All other lines: 136 letters at most. Other is the other Ring: the player reads "Ring" over its words too.
+
+### The beginning, and after a loss
+
+| When | Who, mood | Words |
+|---|---|---|
+| begin | Ring, calm | After Tuff their leader asked for work. I said: count the spires. Let us see how far he is. |
+| begin | Other, calm | Good, you are awake. I am Ring. I help him lead our people. We count spires. |
+| begin | Ring, calm | I am Ring. |
+| begin | Other, calm | That is what I said. |
+| begin | Hood, worried | There are two of them. Why are there two of them? |
+| loss | Other, calm | That is one loss. I have written it down. Come back, and we count on. |
+
+### 125. The count
+
+| When | Who, mood | Words |
+|---|---|---|
+| card | | The other half counts spires. / Their ring says it is Ring. |
+| start | Other, calm | 4,212 spires so far. Each one we walk into is 2 ore. Please do not touch any. They are counted. |
+| start | Ring, thinking | They count a spire by walking into it. Then it is gone. So the number is never right. |
+| start | Other, calm | It is right each time. For a moment. |
+| start | Ring, calm | Clear the belt before they count it, and build panels on the tiles. Nothing grows where something is tended. |
+| midway | Other, calm | 4,260. The belt has grown again. We start again at the front. We do not mind. It is work. |
+| win | Other, calm | You built on our count. 31 spires are missing. I have written down who. |
+| win | Ring, calm | What is tended grows no spires. It is the oldest thing we know. |
+| win | Other, calm | I know. I taught it to you. |
+| win | Hood, thinking | Say something only our Ring would say. |
+| win | Ring, angry | Put it back. |
+| win | Other, angry | Put it back. |
+| win | Hood, low | Both pens, then. |
+| again | Other, calm | You are back. 4,212. Good. We have just started again. |
+| hardstart | Other, calm | We learnt from you. Now we build on each tile we have counted. It is tidy, and slow to take. |
+| visit | Other | 4,212. Or 4,213. Come and / see. Touch nothing. |
+
+### 126. The recount
+
+| When | Who, mood | Words |
+|---|---|---|
+| card | | The twin of The count. / This time you count. |
+| start | Other, calm | This is the same planet again. |
+| start | Ring, calm | It is its twin. Nobody can tell them apart. So nobody knows which of the two you counted. |
+| start | Other, calm | Then we count this one too. My people want to try your side. You sit on ours, and count. |
+| start | Ring, thinking | You know Harvest here: a spire you walk into is 2 ore. Walk into them before they build there. |
+| midway | Other, calm | You count well. Here is the pay, as for all of us. Do not spend it on units. |
+| midway | Ring, calm | Spend it on units. |
+| win | Other, calm | Done. 4,212, the same as the other one. So they are twins. I said so. |
+| win | Ring, calm | I said so. |
+| win | Other, thinking | You lead well, for somebody who says nothing. Mine never stops. |
+| win | Hood, low | I cannot tell them apart any more. I will do what neither of them says. |
+| again | Other, calm | This one is counted. Or the other one. Sit down. We do both again, to be sure. |
+| hardstart | Other, calm | The count was wrong by one. My people say it was on your side. They have paved half the belt already. |
+| visit | Other | Counted. Unless it was the / other one. Come and help. |
+
+### 127. Left and right
+
+| When | Who, mood | Words |
+|---|---|---|
+| card | | Their people split in two. / Twins. Keep them even. |
+| start | Other, calm | Half of our people follow another leader now. |
+| start | Ring, calm | I have said that sentence before. |
+| start | Other, calm | They could not agree where to begin. So one half counts from the left, and one from the right. |
+| start | Ring, thinking | Twins. If one of them falls, the other takes all it had. Take from the one that is ahead. |
+| midway | Other, calm | They met in the wild north, and both lost count. It has grown over again. They blame each other. |
+| win | Other, calm | Left has 2,106. Right has 2,106. Each says that the other one copied. |
+| win | Hood, glad | Twins. |
+| win | Ring, calm | You took from both alike. Nobody can say that we took sides. |
+| win | Other, calm | I was about to say that. |
+| again | Other, calm | Left and right still count against each other. They ask you to stand between them again. Evenly. |
+| hardstart | Other, calm | They have made up. Now both halves count from the left. Towards you. |
+| visit | Other | Left 2,106. Right 2,106. / They still do not speak. |
+
+### 128. The odd one
+
+| When | Who, mood | Words |
+|---|---|---|
+| card | | Three halves, one middle. / One spire too many. |
+| start | Other, calm | A third half has left. They do not count, they guess. About four thousand, they say. |
+| start | Ring, calm | There is no third half. |
+| start | Other, calm | Tell them that. All three want the middle. One spire too many stands there, and it cannot be shared. |
+| start | Ring, thinking | Who holds the middle has three neighbours. Take it last. |
+| start | Other, calm | Take it first. |
+| midway | Other, calm | The middle has grown again. 4,213. 4,219. They cannot guess that fast. |
+| win | Other, calm | Somebody walked into the odd one. 4,212. It divides by four now. They have stopped. |
+| win | Ring, calm | That was my plan. |
+| win | Other, calm | That was my plan. |
+| win | Hood, thinking | There was a plan? |
+| win | Other, calm | Take our red with you. Garnet. The store has its colours now. I have counted them: eight. |
+| win | Other, thinking | Mine talks all day. Yours never says a word. Would you trade? |
+| win | Ring, calm | No. |
+| win | Other, calm | No. Neither would I. |
+| win | Hood, worried | Now they agree. That is worse. |
+| again | Other, calm | It still divides by four. They are bored. They ask if you could bring one more spire. |
+| hardstart | Other, calm | One spire has grown. 4,213. It does not divide. Each of them says it stands on its side. |
+| visit | Other | 4,212. It divides by four. / For now. Plant nothing. |
