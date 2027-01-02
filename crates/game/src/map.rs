@@ -5,7 +5,7 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, shape, text};
 use planet::build::world::Look;
 use rules::{
-    Cover, Galaxy, Level, Skill, State, Tile, TileId, clouds, galaxies, neighbours, planets, weekly,
+    Cover, Figure, Galaxy, Level, Skill, State, Tile, TileId, clouds, galaxies, neighbours, planets, weekly,
 };
 
 use crate::ball::{self, Ball, Spot};
@@ -14,6 +14,7 @@ use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near};
 use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
+use crate::play::figure;
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
 use crate::play::stage::{Room, Stage};
@@ -2245,6 +2246,15 @@ pub(crate) const SCENES: &[Scene] = &[
     ("space-won", || rests(At::Planet(4), some())),
     ("space-close", || Box::new(Turned { place: rests(At::Planet(1), some()), begun: false })),
     ("space-hard", || rests(At::Planet(1), some())),
+    // As long as a line of who lives there gets.
+    ("space-visit", || {
+        changed(At::Planet(1), some(), |mut map| {
+            let world = &mut map.worlds[1];
+            let who = figure::name(Figure::Commander);
+            world.words = word!("said.speaks", who = who, words = world.words.as_str());
+            map
+        })
+    }),
     ("space-gate", || {
         changed(At::Cloud(0), shown(3, 1), |map| {
             let told = map.gates[5].clone().map(|gate| [story::galaxy(&galaxies()[5]).into(), gate]);

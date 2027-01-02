@@ -292,6 +292,10 @@ goal.you-make-energy: 지금은 {energy}.
 goal.take-all: {side}의 땅을 전부 차지하면 이긴다.
 goal.take-all-others: 상대의 땅을 전부 차지하면 이긴다.
 goal.left: {tiles}칸 남았다.
+goal.hold-out: 기지를 {turns}턴 동안 지키면 이긴다.
+goal.turns-left left=0: 끝까지 지켰다.
+goal.turns-left: {left}턴 남았다.
+wave.text: 다음 턴에 여기로 온다. 이미 유닛이나 건물이 있으면 못 온다.
 
 lost.name: 손실
 lost.all: {list}.
@@ -488,6 +492,26 @@ key.store: 상점
 store.units: 유닛
 store.buildings: 건물
 store.planet: 별
+store.colours: 색상
+colours.ice: 얼음
+colours.pearl: 진주
+colours.moss: 이끼
+colours.lava: 용암
+colours.sand: 모래
+colours.moor: 습지
+colours.deep: 청금석
+colours.ash: 화산재
+colours.ink: 먹물
+colours.violet: 자수정
+colours.rust: 붉은 녹
+colours.brass: 황동
+colours.copper: 구리
+colours.rose: 장미
+colours.bone: 뼈
+colours.mint: 민트
+colours.ember: 불씨
+colours.garnet: 석류빛
+store.unfit: 지금 지형과 안 어울림
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
@@ -514,6 +538,7 @@ guide-name.skills: 기술
 guide-name.bases: 기지
 guide-name.towers: 탑
 guide-name.win: 승리와 패배
+guide-name.hold-out: 버티기
 guide.land: 유닛은 턴마다 내 땅에 닿은 칸 하나를 차지한다. 가는 길에 내 땅은 4칸까지 지난다.
 guide.ore: 턴마다 기지는 광석 1, 드릴은 2를 준다. 무엇이든 많이 가질수록 값이 오른다.
 guide.units: 랭크 1은 줄무늬가 하나. 빈 땅을 차지한다. 상대의 빈 땅도 된다. 랭크 2는 줄무늬가 둘. 랭크 1, 드릴, 기지도 빼앗는다. 랭크 3은 탑과 모든 유닛까지 빼앗는다.
@@ -522,6 +547,7 @@ guide.skills: 별에서 이기면 기술을 얻어 계속 쓴다. 게임 중에�
 guide.bases: 랭크 2는 기지를 빼앗을 수 있다. 기지를 잃은 땅이나 끊긴 땅에는 유닛이 없는 칸에 새 기지가 선다. 그런 칸이 없으면 유닛까지 전부 잃는다.
 guide.towers: 탑은 제 칸과 옆의 내 칸을 지켜 랭크 1과 2를 막는다. 높은 탑은 턴마다 전기 3으로 전부 막는다. 전기가 떨어지면 아무것도 못 막는다.
 guide.win: 목표 선까지 땅을 차지해 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 먼저 그렇게 하거나 내 기지가 다 없어지면 진다. 더는 아무도 나아갈 수 없으면 진다.
+guide.hold-out: 버티면 이기는 별도 있다. 마지막 턴까지 기지를 하나라도 지키자. 별 둘레의 막대가 지난 턴을 보여 준다. 표시된 칸에는 다음 턴에 상대 유닛이 온다. 그 칸에 유닛이나 건물이 먼저 있으면 못 온다.
 
 # WHO SPEAKS
 who.ring: 고리
@@ -571,6 +597,7 @@ said.goal-land: 목표: 땅 {wanted}칸 중 {own}칸, {turns}턴 중 {held}턴 �
 said.goal-land turns=1: 목표: 땅 {wanted}칸 중 {own}칸
 said.goal-ore: 목표: 한 턴에 광석 {wanted} 더 벌기
 said.goal-energy: 목표: 한 턴에 전기 {wanted} 더 벌기
+said.goal-hold-out: 목표: 기지를 {turns}턴 동안 지키기, {left}턴 남음
 said.can-win: 이길 수 있음
 said.has-it: {side}은 이미 배움
 said.costs: 광석 {ore}

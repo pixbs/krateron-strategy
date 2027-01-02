@@ -39,8 +39,12 @@ impl Save {
                     Skin::Units(_) => Skin::Units(Dress::default()),
                     Skin::Buildings(_) => Skin::Buildings(Race::default()),
                     Skin::Planet(_) => Skin::Planet(Home::default()),
+                    Skin::Colours(_) => Skin::Colours(self.home.ground.home().colours),
                 });
             }
+        }
+        if !self.has_colours(self.home.colours) {
+            self.home = self.home.ground.home();
         }
     }
 
