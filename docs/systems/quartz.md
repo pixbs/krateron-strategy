@@ -2,7 +2,7 @@
 
 Planets 102 to 106, the last system of the third galaxy, "Swapped houses". Needle speaks. It gives Again.
 
-A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. Numbers are first guesses for the bots to measure.
+A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. The numbers are those of `quartz.txt`, measured by the bots.
 
 | | |
 |---|---|
@@ -12,31 +12,31 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The story | Needle records a day on the ice, and his record jumps: each time the day is won it begins again, the same to the hour, and only you and Ring notice. Five times you play the same planet, and each time one thing is not the same. The needle falls back where the one who leads the day should say a word in the evening: you say nothing |
 | The joke | The same morning five times, and Hood is surprised by it each time. And the scratch in the record is the silence of the player |
 | The end | Needle turns the record up, and the silence is not nothing: it is somebody thinking what to do next. The evening comes, the troop goes home, and the next take is take two |
-| The look | Units keep, houses shell, ground ice, colours violet. The same planet five times, to the tile: one map for all five. What differs is the one thing in the table below, and nothing else |
+| The look | Units keep, houses shell, ground ice, colours violet. The same planet five times, to the tile: one map for all five. What differs is the one thing in the table below, and nothing else. On 106 it is late: the planet lies in the blue of ink, and when the morning comes again it is violet again |
 | Order | 102 first, then 103, 104 and 105 in any order, 106 last |
 
-In a level: `ground ice` and `colours violet` on all five. The new sets of colours come with #898.
+In a level: `ground ice`, `colours violet`, `race blue shell keep` and `north` on all five, so each opens with the same picture. On 105 `race red shell` and `race blue basalt keep`: who wakes in a house has it. On 106 `colours ink`, then `when round 6 colours violet`.
 
 ## The one map
 
-n 4, land 34. A ring of land around one long lake, two tiles wide everywhere, so that nobody steps over it. The west shore: 6 tiles, a base. The east shore: 8 tiles, a base and three panels: the better one. Two ways round, north and south.
+n 4, land 34. A ring of land around one round lake. The lake is three tiles wide and its ends are blunt, so that stepping over water saves nobody a way. The west shore: 6 tiles, a base behind two tiles of shore. The east shore: 8 tiles, four of them in a row along the water, the base behind them and three panels around it: the better one. Two ways round: 7 tiles in the north, 13 in the south.
 
 What is the same on all five, and meant to be learnt:
 
-- Blue is the troop: short, hostility 40, can learn Rank 2, three units. It wakes on the east shore. Red wakes on the west shore with two units and 6 ore. Won by 60 % for 3 turns.
-- The troop plays from the same seed each time: who does the same as the day before sees the same answer.
-- Noon: in round 4 two units of the troop stand on two tiles of the east shore, the same two each day. Not where something stands: who stands there at noon keeps them out.
+- Blue is the troop: short, can learn Rank 2, two units, no ore. It wakes on the two tiles in the middle of the east shore. Red wakes on the west shore with three units and 3 to 9 ore. Won by 60 % for 3 turns. Its hostility is 10 on 102 and 40 on 103 and 105; on 104 it plays greedy with 0, on 106 greedy with 30. That changes nothing in the morning, only how it answers once Red is near.
+- `like 102`: the troop chooses each day as on 102. Who does the same as the day before sees the same answer.
+- Noon: in round 4 two units of the troop stand on the two ends of the east shore, the same two tiles each day. Who walks past an end before noon is cut off there, with all that stands behind it. Not where something stands: who stands there at noon keeps them out. An end is three turns away, so he who knows it can be there. On 103 and 106 noon brings 3 ore too, so that a base that was taken by a rush gets an answer.
 - Each win ends with Needle's first words, cut off before the evening: the day begins again.
 
 ## The planets
 
 | Planet | The one thing that is not the same, and the idea it makes | How it is lost | Midway | Second visit |
 |---|---|---|---|---|
-| 102 Today | Nothing yet: the day itself. Two ways round a lake, and they hold the shore with the panels | They come round the way you left open | Noon | The record is worn and runs fast: noon is in round 3, and it brings three |
-| 103 Today again | The middle of the lake froze in the night: two tiles of land, a third way, straight from base to base. Who is over the ice first stands at a base | They are over the ice first | Noon | The ice is thin: a unit of rank 2 of theirs stands at the crossing from the start, and noon brings three |
-| 104 Still today | They know the day by heart: they have Again, with Panels and Crossing before it in its chain. A unit of theirs moves, then moves once more for 3 energy. Their three panels pay for it: take them, and they move once | Each of their units takes two tiles a turn while the panels pay | Noon | More practice: two of them are rank 2, and a unit stands on each panel |
-| 105 Today, once more | You wake in their house: your base on the east shore with the panels, theirs on the west. And the noon guard belongs to the house: it comes in for you. The easy day, and the same map seen from the other side | You get used to it | Noon: the two units are Red's | They want their house back: two of them are rank 2, and they play greedy |
-| 106 Tonight, final | It is late. In round 6 the needle jumps: their three units of the morning stand again on the three tiles where they woke, and those tiles are theirs. Not where something stands: be standing in their morning when it comes back | Their morning comes back into the middle of what you took | Noon in round 4, the jump in round 6 | He dropped the record: it jumps in round 5, and once more in round 8 |
+| 102 Today | Nothing yet: the day itself. Two ways round a lake, and a guard that comes in behind you at noon | They come round the way you left open | Noon | The record is worn and runs fast: noon is in round 3, and it brings three. Greedy, 40 |
+| 103 Today again | The middle of the lake froze in the night: three tiles of land, a third way, straight from base to base. Who is over the ice first stands at a base. But the ice is one tile wide: who is cut off on it is lost | They are over the ice first, or step onto it behind you | Noon | The ice is thin: a unit of rank 2 of theirs stands on it from the start, and noon brings three. Greedy, 40 |
+| 104 Still today | They know the day by heart: they have Again, with Panels and Crossing before it in its chain. A unit of theirs moves, then moves once more for 3 energy. They play greedy with hostility 0: they fight nobody, they only take land, twice as fast. Each more in a turn is dearer, and their panels give the most: take those, and they get slow | Each of their units takes two tiles a turn while the panels pay | Noon | More practice: two of them are rank 2, and a unit stands on each panel |
+| 105 Today, once more | You wake in their house: your base on the east shore with the panels and two units, theirs on the west with three. And the noon guard belongs to the house: it comes in for you, if you leave the two ends of the shore free for it. The easy day, and the same map seen from the other side | You get used to it | Noon: the two units are Red's | They want their house back: two of them are rank 2, and they play greedy, 60 |
+| 106 Tonight, final | It is late. In round 6 the needle jumps: their two units of the morning stand again on the two tiles where they woke, and those tiles are theirs. Not where something stands: be standing in their morning when it comes back | Their morning comes back into the middle of what you took | Noon in round 4, the jump in round 6, and it is violet again | He dropped the record: it jumps in round 5, and once more in round 8. Greedy, 40 |
 
 ## The words
 
@@ -54,10 +54,11 @@ Card: His troop is late. They say / they come home tomorrow.
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Ring, thinking | He collects the sound of planets. And a troop does not go home in the middle of a day. So we end the day: take it from them. |
-| start | Ring, calm | They woke on the better shore: three panels stand there. We have land and little else. Go round the lake. |
+| start | Ring, calm | They woke on the better shore: three panels stand there. We have one unit more. Go round the lake. |
 | rival | Hood, worried | Careful with them. Those are still my best units. |
+| rival | Needle, glad | Softly. In turn 4 it is noon, and the guard changes on their shore. I wait all morning for that sound. |
 | midway | Needle, glad | Noon. The guard changes on the east shore. Hear the boots? Lovely. |
-| midway | Hood, surprised | Two more of mine. Nobody told me. |
+| midway | Hood, surprised | More of mine. Nobody told me. |
 | win | Needle, glad | A fine day. A morning, a noon, a little shouting at the end. I have it all. And now the eve... |
 | win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | win | Ring, worried | That is what he said this morning. |
@@ -65,7 +66,7 @@ Card: His troop is late. They say / they come home tomorrow.
 | again | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | again | Ring, low | I know. |
 | hardstart | Needle, worried | The record is worn from all the playing. It runs a little fast today. |
-| hardstart | Ring, low | So their noon comes in round 3 already. And it brings three. |
+| hardstart | Ring, low | So their noon comes in turn 3 already. And it brings three. |
 | visit | Needle | A day on the ice, take one. / I have a good feeling. |
 
 ### 103. Today again, free
@@ -78,8 +79,8 @@ Card: The same day. But in the / night the lake froze over.
 | start | Ring, calm | You said that yesterday. In the same words. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Ring, thinking | It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too. |
-| midway | Ring, calm | Noon. Two of them come in on the east shore now. |
-| midway | Hood, surprised | Two more of mine. Nobody told me. |
+| midway | Ring, calm | Noon. Two of them come in on the east shore now, unless somebody stands there. |
+| midway | Hood, surprised | More of mine. Nobody told me. |
 | midway | Ring, calm | I told you. Just now. |
 | win | Needle, glad | A fine day. And somebody walked over the lake. I never had that sound. And now the eve... |
 | win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
@@ -100,9 +101,9 @@ Card: The same day. They know it / by heart now, and are faster.
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Hood, thinking | Has he said that before? |
 | start | Ring, thinking | One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy. |
-| start | Ring, calm | The energy comes from their three panels. Without them they move once, like us. |
+| start | Ring, calm | The energy comes from their land, and most of all from the three panels. Take those first. |
 | midway | Ring, calm | Noon. |
-| midway | Hood, calm | Two more of mine come in on the east shore now. |
+| midway | Hood, calm | More of mine come in on the east shore now. |
 | midway | Hood, surprised | How did I know that? |
 | win | Needle, glad | A fine day. Very quick today, I nearly missed the noon. And now the eve... |
 | win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
@@ -138,16 +139,16 @@ Card: The same day. But you wake / up in their house.
 
 ### 106. Tonight, final
 
-Card: The same day, and it is late. / In round 6 the needle jumps.
+Card: The same day, and it is late. / In turn 6 the needle jumps.
 
 | When | Who | Words |
 |---|---|---|
 | start | Hood, low | I called my troop. They say... |
 | start | Ring, calm | Tomorrow. I know. This is take five. I have counted. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
-| start | Ring, thinking | One thing is not the same: it is late. In round 6 the needle jumps back, and their morning comes again. |
+| start | Ring, thinking | One thing is not the same: it is late. In turn 6 the needle jumps back, and their morning comes again. |
 | start | Ring, calm | Then their units stand where they woke, unless somebody stands there already. Be there. |
-| midway | Hood, calm | Noon. Two more of mine on the east shore. |
+| midway | Hood, calm | Noon. More of mine on the east shore. |
 | midway | Ring, surprised | You remember. |
 | midway | Hood, thinking | I do not know why I said that. |
 | midway2 | Needle, worried | Here. This is where it jumps. In the evening the one who leads the day says a word. Yours says nothing. |
@@ -164,7 +165,7 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 | win | Ring, glad | That is Again. From now on you can learn it. |
 | again | Needle, glad | Recording. Not a sound, please. A day on the ice, take two. |
 | hardstart | Needle, worried | I dropped the record. There is a new scratch. Only a small one. |
-| hardstart | Ring, low | It jumps in round 5 now. And once more in round 8. |
+| hardstart | Ring, low | It jumps in turn 5 now. And once more in turn 8. |
 | visit | Needle | The quietest record I have. / I play it loud. |
 
 ### After a loss, on every planet

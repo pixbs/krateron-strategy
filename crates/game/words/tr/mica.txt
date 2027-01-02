@@ -1,0 +1,91 @@
+# The machines again. The order is always "Işıkları kapat".
+galaxy.mica: Mika
+galaxy.mica.loss.1.machine: Işık bulundu. Renk: kırmızı. Işıkları kapat: Emir yerine getirildi. İyi geceler.
+
+planet.62: Pencere
+planet.62.card: Eve dönen olur diye tek bir|ışık açık. Uzun sürmez.
+planet.62.start.1.machine: Bir ışık açık. Sebep: Eve dönen olabilir.
+planet.62.start.2.machine: Emir bulundu: Işıkları kapat. Emir uygulanıyor. Bu ışığa kalan süre: 5 tur.
+planet.62.start.3.hood: O zaman emri iptal et.
+planet.62.start.4.machine: Emri iptal etmek için: şalter. Şalter kayıp değil. Şalterin yeri: bilinmiyor.
+planet.62.start.5.machine: Yeni ışık bulundu. Renk: kırmızı. Emir: Işıkları kapat. Ekip gönderildi.
+planet.62.start.6.ring: Bu ışık sönmesin diye geldik ama iki yüksek kuleyi o besliyor: 5 tur kimse tepeye yaklaşamaz. Ekibin gözünde biz de bir ışığız.
+planet.62.midway.1.machine: Işıkları kapat: Emir yerine getirildi. Güzel.
+planet.62.midway.2.machine: Kulelerden rapor: Işık yok. Sebep: Işıklar kapalı. Verilen emir: Işıkları kapat. Güzel.
+planet.62.midway.3.ring: Panelleri gitti, bizi durduracak kule kalmadı. Şimdi tepeyi al.
+planet.62.win.1.machine: Işık kapalı. Eve dönen olabilir. Hiçbir şey göremez.
+planet.62.win.2.ring: Sonraki gezegenlerde ışıklar hâlâ yanıyor. O da uzun sürmez. Şalteri aramasına yardım edelim.
+planet.62.win.3.machine: Karanlık panellerin altında bulundu: parlak panel. 3 enerji verir. Alınsın. Sebep: Işık gerek.
+planet.62.win.4.hood: Bize bir şey verdi. Galiba bizi sevdi.
+planet.62.win.5.machine: Bilinmeyen cisim bulundu. Şekil: pelerin. Şalter değil.
+planet.62.again.1.machine: Işık açıktı. Işık kapalı. Ziyaretçiler aynı.
+planet.62.hardstart.1.machine: Işık tamir edildi. Işık açık.
+planet.62.hardstart.2.machine: Emir uygulanıyor: Işıkları kapat. Kalan süre: 8 tur.
+planet.62.hardstart.3.ring: Işığı tamir etmiş, emri olduğu gibi bırakmış. Bu sefer tepe 8 tur kapalı.
+planet.62.visit.1.machine: Işık: kapalı. Ziyaretçi: geldi.|Not: Kapı açık kalsın.
+
+planet.63: Arama
+planet.63.card: Kulübe, kuyu ve sandık.|Makine oralara hiç bakmamış.
+planet.63.start.1.machine: Şalteri ara. Liste: kulübe, kuyu, sandık. Sıra: fark etmez.
+planet.63.start.2.machine: Arama kuralı. Gezegende bakılacak alan: %60. Süre: 3 tur. O zamana kadar çıkmayan şey yok sayılır.
+planet.63.start.3.hood: Eşya bulmakta üstüme yoktur. Eşya gelir, beni bulur.
+planet.63.start.4.machine: Pelerinin içi arandı. Bulundu: iki kalem. Şalter değil.
+planet.63.start.5.ring: Üç yer var, her biri bir yarımadanın ucunda. Hepsinde bir şey duruyor. Ne olduğunu o da bilmiyor.
+planet.63.midway.1.machine: Kulübe arandı. Bulundu: 5 cevher. Şalter değil. Bulanda kalsın.
+planet.63.midway2.1.machine: Kuyu arandı. Bulundu: 6 enerji, biraz ıslak. Şalter değil.
+planet.63.midway3.1.machine: Sandık açıldı. Bulundu: ekip, kapalı. Düzeltme: ekip, açık.
+planet.63.midway3.2.hood: Kapat. Kapat şu sandığı.
+planet.63.midway3.3.machine: Sandığın kapağı yok. Kapak kullanımda.
+planet.63.win.1.machine: Arama bitti. Sonuç: ip, biraz daha ip, bir not.
+planet.63.win.2.ring: Notta ne yazıyor?
+planet.63.win.3.machine: Notta yazan: Şalter burada değil.
+planet.63.win.4.hood: Bunu kim yazmış?
+planet.63.win.5.machine: Yazı bu makinenin. Tarih: bilinmiyor. Not yerine kondu.
+planet.63.again.1.machine: Yeniden ara. Sebep: Eşyalar yer değiştirmiş olabilir. Eşyalar yer değiştirmez.
+planet.63.hardstart.1.machine: Bütün eşyalar geri kondu. Kural: Eşyaları geri koy. Nereye, kuralda yazmıyor.
+planet.63.hardstart.2.ring: Yani sandık eski yerinde değil. Şu an hemen yanımızda olabilir, içindeki ekip de daha güçlü.
+planet.63.visit.1.machine: Kulübe: ip. Kuyu: ip.|Sandık: açık. Not: yerinde.
+
+planet.64: Üç lamba
+planet.64.card: Matkaplarını üç lamba besliyor.|Sırayla sönüyorlar.
+planet.64.start.1.machine: Üç lamba bulundu. Hepsi açık. Arama iyi ışıkta sürüyor.
+planet.64.start.2.machine: Emir uygulanıyor: Işıkları kapat. 1. lamba: 3. tur. 2. lamba: 5. tur. 3. lamba: 7. tur.
+planet.64.start.3.hood: Ya sonra?
+planet.64.start.4.machine: Sonra arama kötü ışıkta sürecek.
+planet.64.start.5.ring: Buradaki panellerimiz bu lambalar. Her biri bir matkap besler, matkap 2 cevher verir. Lamba sönünce matkabı toprağımız besler.
+planet.64.midway.1.machine: 1. lamba kapalı. Emir yerine getirildi. İki lamba bulundu.
+planet.64.midway2.1.machine: 2. lamba kapalı. Bir lamba bulundu.
+planet.64.midway2.2.hood: Bir de saymak zorunda mı?
+planet.64.midway3.1.machine: 3. lamba kapalı. Lamba bulunamadı. Arama el yordamıyla sürüyor.
+planet.64.midway3.2.ring: Artık karanlık. Matkaplarımızı toprağımız besler, bir de kuracağımız paneller.
+planet.64.win.1.machine: Arama bitti. Şalter bulunamadı. Lamba: yok.
+planet.64.win.2.hood: O emri vermesen olmaz mı?
+planet.64.win.3.machine: Emir iptal edilemez. Emri iptal etmek için: şalter.
+planet.64.win.4.hood: Bunu diyeceğini biliyordum.
+planet.64.win.5.machine: Pelerinin içi arandı. Bulundu: bir kaşık. Şalter değil. Kaşığın sahibi: bilinmiyor.
+planet.64.again.1.machine: Üç lamba bulundu. Hepsi kapalı. Sayı doğru.
+planet.64.hardstart.1.machine: Üç lamba tamir edildi. Hepsi açık.
+planet.64.hardstart.2.machine: Alıştırmadan sonra emir daha hızlı uygulanıyor. 1. lamba: 3. tur. 2. lamba: 4. tur. 3. lamba: 5. tur.
+planet.64.visit.1.machine: Lamba: 0. Kırmızı panel: var.|Emrin bunlardan haberi yok.
+
+planet.65: Karanlık ev
+planet.65.card: Son ışık da söndü.|Işık sen ol: Turda 22 enerji.
+planet.65.start.1.machine: Son ışık kapalı. Eve dönen olabilir. Hiçbir şey göremez.
+planet.65.start.2.machine: Şalteri arama sürüyor. Arama için ışık: yok.
+planet.65.start.3.hood: Kendi vizörümü bile göremiyorum.
+planet.65.start.4.ring: Işığı biz taşıyoruz. Nerede dursak toprağımız aydınlık. Burada başka ışık yok.
+planet.65.start.5.ring: Turda 22 enerjiye ulaş, bu ev aydınlansın. Ekipler ne görürse kapatıyor: Toprağımızın iç kısımlarına kur.
+planet.65.midway.1.machine: Işık bulundu. Kaynak: lamba değil. Renk: kırmızı.
+planet.65.midway.2.machine: Bu ışık için emir yok. Işık yine de açık.
+planet.65.win.1.machine: Ev aydınlık. Kaynak: ziyaretçiler. Soru: Evde kimse var mı?
+planet.65.win.2.ring: Sana soruyor.
+planet.65.win.3.machine: Cevap bulundu. Evde biri var. İptal edilen emir: Işıkları kapat. Sebep: Sebep kalmadı.
+planet.65.win.4.hood: Peki ya şalter?
+planet.65.win.5.machine: Şalter bulundu. Yer: kapağın altı. Kapağın altı aranmadı. Sebep: Arayan kapaktı.
+planet.65.win.6.hood: Baştan beri başındaymış.
+planet.65.win.7.machine: Baş: bilinmiyor. Şalter gerekmiyor. Işıklar açık kalacak.
+planet.65.win.8.machine: Kapı da açık kalacak. Sebep: Eve dönen oldu.
+planet.65.again.1.machine: Işıklar açık. Ziyaretçiler tanıdık. Buyurun.
+planet.65.hardstart.1.machine: Yıllık ışık testi. Bütün ışıklar kapalı. Ekiplere haber verilmedi. Sebep: Bu bir test.
+planet.65.hardstart.2.ring: Yani yine karanlık, ekipler de parlayan ne varsa kapatıyor. Bu sefer turda 26 enerji.
+planet.65.visit.1.machine: Işıklar: açık. Kapı: açık.|Şalter: kapak altında. Boşta.

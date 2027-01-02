@@ -1,0 +1,114 @@
+# Coral, far out. Plug is the telephone exchange of the galaxy and connects everybody with the wrong people. It says
+# "they" of whoever is at the other end of the line, and it is never in doubt: if a connection is wrong, the people
+# are. docs/systems/coral.md
+galaxy.coral: Coral
+galaxy.coral.begin.1.ring: We are far out. I would like to call home and say that all is well.
+# Plug: an old telephone exchange, a board of sockets with cords. A cheerful operator with the words of the trade.
+# "Exchange" is how it answers a call.
+galaxy.coral.begin.2.plug: Exchange. I connect everybody with everybody. Which number, please? One moment. I connect.
+# "They": whoever is at the other end of the line and has just won. It is sure of a new try, and connects at once.
+galaxy.coral.loss.1.plug: They say: thank you for coming. I said that you will try again. You are through.
+
+planet.121: The statue
+planet.121.card: They ordered a statue.|You are it. Stand still.
+# "You are through": said to a caller once the line stands. "They": the people at the other end, who wait for a statue
+# and take you for it.
+planet.121.start.1.plug: You are through. They say: at last, come down. The statue is two weeks late, and the garden is full of guests.
+planet.121.start.2.ring: We are not a statue. This is a wrong number.
+planet.121.start.3.plug: There are no wrong numbers. There are only wrong people. They say: stand in the middle and do not move.
+# To the player. The goal: after 10 rounds an own base still stands. Two crowds of guests come over two bridges,
+# admirers from the west, critics from the east.
+planet.121.start.4.ring: Plug will not try again before this call is over. So we stand. Keep a base standing for 10 rounds, and let the two crowds meet.
+# Critics of art.
+planet.121.midway.1.plug: A call for the statue. It is the critics. They are on their way. I said you look forward to it.
+# To the player, advice: a unit takes the tile of the bridge behind it, so that it has no way back to its own land.
+planet.121.midway.2.ring: One of them is rank 3 and takes every unit. Let it in, then shut the bridge behind it. What is cut off is gone.
+# The player, who never speaks.
+planet.121.win.1.plug: They say it is the best statue they ever had. So still. So silent.
+planet.121.win.2.hood: Nobody looked at me.
+# What the statue costs.
+planet.121.win.3.plug: They ask what it costs. One moment. I connect you with somebody who knows.
+planet.121.win.4.ring: No. Home. Connect us with home.
+planet.121.again.1.plug: They say the statue is back. They have kept the plinth free. I said you are delighted.
+planet.121.hardstart.1.plug: They say the exhibition is extended. Twice the guests. This time the critics come first.
+planet.121.visit.1.plug: They kept your plinth free.|Nothing else stands so still.
+
+planet.122: The viewing
+planet.122.card: A planet for sale. You are|the buyers. 12 ore a turn.
+# The tone of an advertisement for a house or a used car: one owner. A viewing: buyers are shown around.
+planet.122.start.1.plug: You are through. They say: for sale. One owner, left long ago. You are the buyers, and late for the viewing.
+planet.122.start.2.hood: We are buying a planet?
+# Others who want to buy it too.
+planet.122.start.3.plug: They say the price is 12 ore a turn. And there is a second party. There always is.
+# To the player: the goal.
+planet.122.start.4.ring: They will show us land, piece by piece. Build drills on it, and panels to feed them. 12 ore a turn.
+# Land becomes the player's, overgrown with mushrooms.
+planet.122.midway.1.plug: They say: this is the field. It is yours to look at. Mind the weeds.
+planet.122.midway.2.hood: The weeds are the field.
+planet.122.midway2.1.plug: They say: the workshop goes to the other party. The main building is not for sale. A light is on, in case the owner comes.
+planet.122.win.1.plug: 12 ore a turn. They say: sold. The planet is yours. Sign here.
+planet.122.win.2.ring: We do not want a planet. We want to call home.
+planet.122.win.3.plug: Then you should not have come to the viewing.
+planet.122.win.4.hood: Do we keep it?
+# The owners: you. A leak in the roof or a pipe.
+planet.122.again.1.plug: They say the owners are back. Something about a leak. I said you would have a look.
+planet.122.hardstart.1.plug: They say the price went up. 15 a turn. And the other party is shown around first this time.
+planet.122.visit.1.plug: Your planet. Nobody waters|it. The light is still on.
+
+planet.123: The away team
+planet.123.card: Taken for the away team.|Four sides. Hood is referee.
+# A cup match, as in football.
+planet.123.start.1.plug: You are through. They say: the away team, at last. The cup has four teams, and three have waited.
+planet.123.start.2.plug: They ask who the referee is.
+planet.123.start.3.hood: Me.
+# To the player. Only the base a side has at the start counts, once. A new one that is founded later is no goal. Our
+# own base counts for us too.
+planet.123.start.4.ring: Four sides, all alike. The base each began with is a goal. When it falls, Hood gives the goal to us, whoever shot it: 5 ore.
+# Some base has fallen, and nobody knows whose unit took it. He is the referee and cheats for his own side.
+planet.123.midway.1.hood: Goal. For us. 5 ore.
+planet.123.midway.2.ring: For what?
+planet.123.midway.3.hood: I do not know the rules.
+# On the second visit, when the base of the player has fallen: each of the three others gets 5 ore.
+planet.123.midway.1.plug: They say: goal. Their referee has read the rules. It counts for all of them.
+# Another base has fallen. This may be the first time or a later one.
+planet.123.midway2.1.hood: Goal. For us. I am very strict.
+# The base of the player has fallen: an own goal. Our goal: the goal that is ours, and so the point is ours too.
+planet.123.midway3.1.hood: That was our goal. So it counts for us. 5 ore.
+# A cup one can drink from.
+planet.123.win.1.plug: They say the cup is yours. It is a real cup. They want it back next year.
+planet.123.win.2.hood: A fair match. I saw everything.
+# A letter of complaint.
+planet.123.win.3.plug: They ask for the name of the referee. For a letter.
+planet.123.win.4.hood: Tell them it was Ring.
+planet.123.again.1.plug: They say the cup holders are back. There is a letter for the referee. It is long.
+# He can read: the rules.
+planet.123.hardstart.1.plug: They say: the return match. They bring a referee of their own this time. He can read.
+planet.123.visit.1.plug: They polish the cup. They|train. They ask after Ring.
+
+planet.124: The exchange
+planet.124.card: The exchange itself. Three|calls are stuck on its lines.
+planet.124.start.1.plug: You are the ones who repair me? They say I connect wrongly. I do not see it.
+planet.124.start.2.ring: We are not. But we will look at it. Then you connect us with home.
+# The people of the three planets before: the garden that waits for its statue, the sellers of the planet, the teams of
+# the cup.
+planet.124.start.3.plug: Three calls are stuck on my lines. The statue, the viewing and the cup. All at once.
+# To the player. The sockets are round pieces of land, the cord is one tile of land that joins two of them.
+planet.124.start.4.ring: Each call sits in two sockets, with one cord between them. A unit on that cord cuts it, and both halves are poorer. Pull them out.
+# The cord of the first call is cut.
+planet.124.midway.1.plug: The garden is off the line. They say the statue has moved. I said that happens.
+# The cord of the second call is cut.
+planet.124.midway2.1.plug: The viewing is off the line. They say the price has just gone down.
+# The cord of the third call is cut. Yes is no answer to who.
+planet.124.midway3.1.plug: The cup is off the line. They ask who won. I said yes.
+planet.124.win.1.plug: All lines are free. For the first time. It is so quiet in here.
+planet.124.win.2.plug: Now. You wanted to call home. One moment. I connect.
+planet.124.win.3.ring: At last.
+# The one who leads is the player, who has never said a word in the whole game.
+planet.124.win.4.plug: You are through. It is the right number, I looked twice. Speak, please. Not the ring. The call is for the one who leads.
+planet.124.win.5.hood: Oh no.
+planet.124.win.6.plug: Hello? Caller? I hear nothing. Nobody there.
+planet.124.win.7.plug: Wrong number.
+planet.124.win.8.ring: It was the right one.
+planet.124.again.1.plug: All lines are free. Nobody has called since. I connect myself with myself, to hear a voice.
+planet.124.hardstart.1.plug: Somebody plugged everything back in. All three are on the line again. They brought friends.
+planet.124.visit.1.plug: The line home is free.|Nobody speaks. I listen.

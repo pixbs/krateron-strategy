@@ -5,7 +5,7 @@ use kit::plate::{self, FREE};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, character, text};
 use planet::build::world::Race;
-use rules::{Cloud, Figure, Level, clouds, galaxies, planets};
+use rules::{Cloud, Figure, Level, Mood, clouds, galaxies, planets};
 
 use crate::guide::{Item, Turning, was_on};
 use crate::place::{Frame, Go, Place, Shared};
@@ -66,6 +66,7 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
             ("obsidian", word!("logbook.ring.3")),
             ("granite", word!("logbook.ring.4")),
         ],
+        Figure::Other => vec![("", word!("logbook.other.1")), ("garnet", word!("logbook.other.2"))],
         Figure::Hood => vec![
             ("", word!("logbook.hood.1")),
             ("obsidian", word!("logbook.hood.2")),
@@ -79,8 +80,16 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Commander => {
             vec![("", word!("logbook.commander.1")), ("granite", word!("logbook.commander.2"))]
         }
-        // Whoever no planet lets speak yet. Who brings his planets brings his lines.
-        _ => Vec::new(),
+        Figure::Siren => vec![("", word!("logbook.siren.1"))],
+        Figure::Lamp => vec![("", word!("logbook.lamp.1")), ("jet", word!("logbook.lamp.2"))],
+        Figure::Pilot => vec![("", word!("logbook.pilot.1"))],
+        Figure::Knight => vec![("", word!("logbook.knight.1"))],
+        Figure::Kettle => vec![("", word!("logbook.kettle.1"))],
+        Figure::Level => vec![("", word!("logbook.level.1"))],
+        Figure::Needle => vec![("", word!("logbook.needle.1")), ("quartz", word!("logbook.needle.2"))],
+        Figure::Bellows => vec![("", word!("logbook.bellows.1"))],
+        Figure::Cage => vec![("", word!("logbook.cage.1"))],
+        Figure::Plug => vec![("", word!("logbook.plug.1")), ("coral", word!("logbook.plug.2"))],
     }
 }
 
@@ -159,9 +168,11 @@ impl Plan {
         let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
-        let x = match is_figure && !upright {
-            true => character::WIDTH - 20,
-            false => 12,
+        let x = match page {
+            _ if upright || !is_figure => 12,
+            // Ring is narrower than the others, and the name of a galaxy is long.
+            Page::Planets => character::WIDTH - 32,
+            _ => character::WIDTH - 20,
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
@@ -255,7 +266,7 @@ impl Logbook {
         };
         if let Some(who) = who {
             let night = picture.clone();
-            self.who.draw(picture, plan.figure, who, name.is_none(), time);
+            self.who.draw(picture, plan.figure, who, name.map(|_| Mood::Calm), time);
             // He ends behind the plate, also where it is lower than he is.
             if zones.upright {
                 let below = (plan.plate[1] + plan.plate[3]) as usize * picture.width;
@@ -313,10 +324,14 @@ impl Logbook {
     }
 }
 
+/// So many of so many, without a word: beside the longest name there is no room for one.
+fn part([won, all]: [usize; 2]) -> String {
+    format!("{won}/{all}")
+}
+
 /// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
 fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
-    let [won, all] = count(systems);
-    let told = word!("guide.page", page = won, all = all);
+    let told = part(count(systems));
     text::line(picture, name, left, y, false, Tone::Night);
     text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
     let (step, mut x) = (step(systems, room), left);
@@ -462,9 +477,13 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
-                    for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
-                        let ([won, all], room) = (count(&systems), wide - 2 * FREE);
-                        let told = word!("guide.page", page = won, all = all);
+                    // They stand on the last page only, and its plate is wider than that beside a figure.
+                    let galaxies = match page {
+                        Page::Planets => won(&crate::map::shown(planets().len(), 0).save),
+                        _ => Vec::new(),
+                    };
+                    for (galaxy, systems) in galaxies {
+                        let (told, room) = (part(count(&systems)), wide - 2 * FREE);
                         let long = text::width(galaxy, false) + text::width(&told, false);
                         assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
                     }

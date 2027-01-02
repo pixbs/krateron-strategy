@@ -22,9 +22,9 @@ planet.32: Cancello chiuso
 planet.32.card: Trivella blu davanti al cancello.|Sotto il ghiaccio, pannelli solari.
 planet.32.start.1.ring: Una trivella dei Blu chiude la tua unica uscita. Un grado 1 non può prenderla. Un grado 2 sì.
 planet.32.start.2.ring: Paga in minerale per imparare il Grado 2, poi promuovi un'unità. Quello che impari vale per questo pianeta.
-planet.32.start.3.ring: Le unità mangiano energia, la terra la dà. Se promuovi tutte e due le tue unità, a una si spegne la luce.
+planet.32.start.3.ring: Le unità mangiano energia, la terra la dà. Se promuovi tutte e due le tue unità, manca energia: una si spegne e la perdi.
 planet.32.skill.1.ring: Hai minerale per un'abilità. Le trovi sotto il tasto Abilità.
-planet.32.energy.1.ring: Guarda il fulmine. Al prossimo turno l'energia finisce, e un'unità si spegne.
+planet.32.energy.1.ring: Il fulmine, la tua energia, finisce al prossimo turno, e un'unità si spegne. Abbatti le guglie, la roccia selvatica: è terra nuova.
 planet.32.dark.1.ring: Quella luce si è spenta. Servono meno unità, o più terra.
 planet.32.count.1.ring turns=1: I {who} vincono al prossimo turno. Prendi più terra di quella che possono riprendersi.
 planet.32.count.1.ring: I {who} vincono tra {turns} turni. Prendi più terra di quella che possono riprendersi.

@@ -696,6 +696,11 @@ impl Store {
 
     /// What the window says of the thing that is chosen.
     fn told(&self, save: &Save) -> String {
+        // A planet is seen in no match of the story: who pays for it has to know.
+        let (state, kind) = (self.chosen().state(save), self.chosen().skin.kind());
+        if state == State::Used && kind >= 2 || state == State::Open && kind == 2 {
+            return word!("store.free").into();
+        }
         match self.chosen().state(save) {
             State::Used => word!("store.in-use").into(),
             State::Own => word!("store.yours").into(),
@@ -1490,6 +1495,7 @@ mod tests {
                                 word!("store.short", coins = 10),
                                 word!("store.yours").into(),
                                 word!("store.in-use").into(),
+                                word!("store.free").into(),
                             ];
                             let told = told.iter().map(|told| text::width(told, false)).max().unwrap();
                             let of_colours = Colours::ALL.iter().map(|(_, colours)| super::name(*colours));

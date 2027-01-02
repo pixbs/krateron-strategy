@@ -1,0 +1,79 @@
+# The exchange. Plug says "voi" to the party, and always the same: "Mi dicono", "Attendere, prego. Vi metto in linea.", "Siete in linea."
+galaxy.coral: Corallo
+galaxy.coral.begin.1.ring: Siamo molto lontano. Vorrei chiamare casa e dire che va tutto bene.
+galaxy.coral.begin.2.plug: Pronto, centralino. Collego tutti con tutti. Che numero desiderate? Attendere, prego. Vi metto in linea.
+galaxy.coral.loss.1.plug: Mi dicono: grazie della visita. Ho detto che ci riproverete. Siete in linea.
+
+planet.121: Statua
+planet.121.card: Avevano ordinato una statua.|Sei tu. Non muoverti.
+planet.121.start.1.plug: Siete in linea. Mi dicono: finalmente, scendete. La statua è in ritardo di due settimane, e il giardino è pieno di ospiti.
+planet.121.start.2.ring: Non siamo una statua. Numero sbagliato.
+planet.121.start.3.plug: Non esistono numeri sbagliati. Esistono solo persone sbagliate. Mi dicono: mettetevi al centro e non muovetevi.
+planet.121.start.4.ring: Spinotto riprova solo dopo questa chiamata. Quindi in posa. Tieni in piedi una base per 10 turni, e lascia scontrare i due gruppi.
+planet.121.midway.1.plug: Una chiamata per la statua. Sono i critici d'arte. Stanno arrivando. Ho detto che non vedete l'ora.
+planet.121.midway.2.ring: Uno è di grado 3 e prende qualsiasi unità. Lascialo entrare, poi chiudi il ponte alle sue spalle. Ciò che resta isolato è perso.
+planet.121.win.1.plug: Mi dicono che è la statua migliore che abbiano mai avuto. Così ferma. Così silenziosa.
+planet.121.win.2.hood: Nessuno ha guardato me.
+planet.121.win.3.plug: Mi chiedono quanto costate. Attendere, prego. Vi passo qualcuno che lo sa.
+planet.121.win.4.ring: No. Casa. Ci passi casa.
+planet.121.again.1.plug: Mi dicono che la statua è tornata. Il piedistallo è rimasto libero. Ho detto che per voi è una gioia.
+planet.121.hardstart.1.plug: Mi dicono che la mostra è prorogata. Il doppio degli ospiti. E stavolta i critici arrivano per primi.
+planet.121.visit.1.plug: Il piedistallo vi aspetta.|Nessuno posa come voi.
+
+planet.122: Visita
+planet.122.card: Pianeta in vendita. Compri tu.|12 di minerale a turno.
+planet.122.start.1.plug: Siete in linea. Mi dicono: vendesi. Unico proprietario, partito da tempo. Voi siete gli acquirenti, in ritardo per la visita.
+planet.122.start.2.hood: Compriamo un pianeta?
+planet.122.start.3.plug: Mi dicono che il prezzo è 12 di minerale a turno. E che c'è un altro interessato. C'è sempre.
+planet.122.start.4.ring: Ci mostreranno altra terra, un pezzo alla volta. Costruisci trivelle, e pannelli per sfamarle. 12 di minerale a turno.
+planet.122.midway.1.plug: Mi dicono: questo è il campo. È tutto vostro, da guardare. Non badate alle erbacce.
+planet.122.midway.2.hood: Le erbacce sono il campo.
+planet.122.midway2.1.plug: Mi dicono: l'officina va all'altro interessato. La sede centrale non è in vendita. C'è una luce accesa, se mai tornasse il proprietario.
+planet.122.win.1.plug: 12 di minerale a turno. Mi dicono: venduto. Il pianeta è vostro. Una firma qui.
+planet.122.win.2.ring: Non vogliamo un pianeta. Vogliamo chiamare casa.
+planet.122.win.3.plug: Allora non dovevate venire alla visita.
+planet.122.win.4.hood: Ce lo teniamo?
+planet.122.again.1.plug: Mi dicono: ah, i proprietari. C'è un tubo che perde. Ho detto che date un'occhiata voi.
+planet.122.hardstart.1.plug: Mi dicono che il prezzo è salito. 15 a turno. E stavolta la visita comincia dall'altro interessato.
+planet.122.visit.1.plug: Il vostro pianeta ha sete.|La luce è ancora accesa.
+
+planet.123: Squadra ospite
+planet.123.card: Quattro squadre, tu l'ospite.|Arbitra Cappuccio.
+planet.123.start.1.plug: Siete in linea. Mi dicono: finalmente, la squadra ospite. La coppa si gioca in quattro, e tre aspettano da un pezzo.
+planet.123.start.2.plug: Mi chiedono chi è l'arbitro.
+planet.123.start.3.hood: Io.
+planet.123.start.4.ring: Quattro squadre alla pari. La base iniziale di ognuna è una porta. Se cade, Cappuccio dà il gol a noi, chiunque segni: 5 di minerale.
+planet.123.midway.1.hood: Gol. Per noi. 5 di minerale.
+planet.123.midway.2.ring: E perché?
+planet.123.midway.3.hood: Non conosco le regole.
+planet.123.midway.1.plug: Mi dicono: gol. Il loro arbitro ha letto le regole. Vale per tutti gli altri.
+planet.123.midway2.1.hood: Gol. Per noi. Sono severissimo.
+planet.123.midway3.1.hood: La porta era nostra. Quindi anche il gol. 5 di minerale.
+planet.123.win.1.plug: Mi dicono che la coppa è vostra. È una coppa da gelato. L'anno prossimo la rivogliono.
+planet.123.win.2.hood: Una partita corretta. Ho visto tutto.
+planet.123.win.3.plug: Mi chiedono il nome dell'arbitro. È per una lettera.
+planet.123.win.4.hood: Di' che era Anello.
+planet.123.again.1.plug: Mi dicono che sono tornati i campioni. C'è una lettera per l'arbitro. È lunga.
+planet.123.hardstart.1.plug: Mi dicono: partita di ritorno. Stavolta portano un arbitro loro. Sa leggere.
+planet.123.visit.1.plug: Si allenano, lucidano la coppa|e chiedono dove abita Anello.
+
+planet.124: Centralino
+planet.124.card: Tre chiamate sono incastrate|nelle linee del centralino.
+planet.124.start.1.plug: Siete qui per ripararmi? Mi dicono che collego male. A me non risulta.
+planet.124.start.2.ring: No. Ma daremo un'occhiata. Poi Lei ci passa casa.
+planet.124.start.3.plug: Ho tre chiamate incastrate nelle linee. La statua, la visita e la coppa. Tutte insieme.
+planet.124.start.4.ring: Ogni chiamata occupa due prese, unite da un cavo di una casella. Mettici un'unità, e ogni parte sarà più povera. Taglia tutti e tre.
+planet.124.midway.1.plug: Il giardino non è più in linea. Mi dicono che la statua si è mossa. Ho detto che succede.
+planet.124.midway2.1.plug: La visita non è più in linea. Mi dicono che il prezzo è appena sceso.
+planet.124.midway3.1.plug: La coppa non è più in linea. Mi chiedono chi ha vinto. Ho detto di sì.
+planet.124.win.1.plug: Tutte le linee sono libere. Per la prima volta. Che silenzio, qui dentro.
+planet.124.win.2.plug: Bene. Volevate chiamare casa. Attendere, prego. Vi metto in linea.
+planet.124.win.3.ring: Finalmente.
+planet.124.win.4.plug: Siete in linea. È il numero giusto, ho controllato due volte. Parlate pure. No, non Anello. È per chi di voi ha l'ultima parola.
+planet.124.win.5.hood: Oh no.
+planet.124.win.6.plug: Pronto? C'è qualcuno? Non sento niente. Non c'è nessuno.
+planet.124.win.7.plug: Numero sbagliato.
+planet.124.win.8.ring: Era quello giusto.
+planet.124.again.1.plug: Tutte le linee sono libere. Non ha più chiamato nessuno. Ogni tanto faccio il mio numero, per sentire una voce.
+planet.124.hardstart.1.plug: Qualcuno ha ricollegato tutto. Le tre chiamate sono di nuovo in linea. Hanno portato degli amici.
+planet.124.visit.1.plug: La linea per casa è libera.|Nessuno parla. Io ascolto.

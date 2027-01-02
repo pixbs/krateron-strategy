@@ -1,0 +1,101 @@
+# White shell, the white period
+galaxy.opal: Opal
+galaxy.opal.loss.1.lady: Ah. Yine bembeyaz. Ne huzurlu.
+
+planet.88: Davet
+planet.88.card: Başkasının evini boyuyor,|sana da fikrini soruyor.
+planet.88.start.1.lady: Hoş geldiniz. Siyah sütununuz beni ressam yaptı. Artık resim yapılıyor. Bu benim ilk evim.
+planet.88.start.2.ring: Ev onun değil. Sahipleri bir yıllığına gitti. Onun halkına sadece anahtar verildi.
+planet.88.start.3.lady: Her yer yeşildi. Düzeltmeye başladık. Siz ne dersiniz?
+planet.88.start.4.hood: Tek kelime etmiyor. Normaldir.
+planet.88.start.5.lady: Anlıyorum. Beyazı az gelmiş. Haklısınız. Sizin tarafınızı da boyarız.
+planet.88.rival.1.ring: Mantarlar boş toprağa da bizimkine de yayılıyor. Onunkinde bir şey çıkmıyor: Bahçıvan becerisi var.
+planet.88.rival.2.ring: Mantarlı karo kimseyi doyurmaz. Ya bizimkileri temizle ya da onun karolarını al.
+planet.88.midway.1.lady: Sizin tarafınız. Onca mantar. Bakınca insanın gözü acıyordu. Temizletildi.
+planet.88.midway.2.ring: Toprağımızdaki mantarları ayıkladı. Toprak bizi yine doyuruyor. Sevindiğimizi bilmesin.
+planet.88.win.1.lady: Yeşili bırakmışsınız. Hepsini.
+planet.88.win.2.lady: Üstelik tek söz etmeden. Eser kendisi konuşsun. Anlıyorum.
+planet.88.win.3.ring: Seni sanatçı sanıyor.
+planet.88.win.4.hood: Öylesin. Ağzından tek bir yanlış söz çıkmadı.
+planet.88.again.1.lady: Yine bakmaya gelmişsiniz. Hiç değişmedi. Bitmiş esere dokunulmaz.
+planet.88.hardstart.1.lady: Siz yokken tarafınızı temizledik. Öyle yorgun görünüyordu ki.
+planet.88.hardstart.2.ring: Karşılığında toprağımızın yarısını aldı. Halkı da artık açgözlü oynuyor.
+planet.88.visit.1.lady: Hâlâ yeşil. Soranlara|“bilinçli tercih” deniyor.
+
+planet.89: Biraz sola
+planet.89.card: Üssün onun tablosunu bozuyor.|Biraz kaysın istiyor.
+planet.89.start.1.lady: Bu evin tek kusuru var. Üssünüz. Tablonun tam ortasında duruyor.
+planet.89.start.2.lady: Biraz sola yeter. Siz zahmet etmeyin, biz kaydırırız.
+planet.89.start.3.ring: Üs kaydırılmaz. Ama Hanımefendi onu alabilir. O zaman yenisi, toprağımızda nerede yer varsa oraya kurulur, daha yoksul olarak.
+planet.89.start.4.ring: Onu almaya 2. rütbe iki birim geliyor, ayrı kapılardan. Denklerini alamazlar. İki birimimizi durdukları yerde yükselt.
+planet.89.midway.1.lady: Biraz sola. Biraz daha. Durun. İşte oldu.
+planet.89.midway.2.hood: Gerçekten daha güzel oldu.
+planet.89.midway.3.ring: Kukuleta.
+planet.89.win.1.lady: Artık tablonun tamamı sizin. Adı da kondu: Yeşiller içinde üs.
+planet.89.win.2.ring: Bu sadece bir üs.
+planet.89.win.3.lady: Eserin adı açıklanmaz.
+planet.89.again.1.lady: Üssünüz yerli yerinde. Sandalyeler çevrildi.
+planet.89.hardstart.1.lady: Üzerinde düşünüldü. Aslında biraz sağa.
+planet.89.hardstart.2.ring: Bu kez 2. rütbe üç birim geliyor, üç ayrı kapıdan. Bizim iki birimimiz var.
+planet.89.visit.1.lady: Yeşiller içinde üs. En çok|konuşulan eserim.
+
+planet.90: Bekçi
+planet.90.card: Burada halkı kalabalık.|Biri gizlice ekim yapıyor.
+planet.90.start.1.lady: Bu ev bitmek üzere. Kapıdan karşı kıyıya kadar bembeyaz. Bakmak serbest.
+planet.90.start.2.ring: Sahipleri evlerini tanıyamayacak. Bir köşesini yeşil tut. Ama onun halkı burada kalabalık, karınları da tok.
+planet.90.start.3.hood: Peki ne yapacağız?
+planet.90.start.4.ring: Fırsat varken boş toprağı alacağız. Bu ev onun sandığı kadar boş değil.
+planet.90.midway.1.lady: Biri beyaz köşeme mantar ekmiş. Bir gecede. Sıra sıra.
+planet.90.midway.2.ring: Evde hâlâ bir makine var. Hanımefendi'nin bahçıvanları kendiliğinden çıkanı durdurur, ekileni değil.
+planet.90.midway.3.ring: Üç turda bir ekiyor. O zaman Hanımefendi'nin matkapları duruyor: cevher yok, yeni birim yok. Tam o sırada saldır.
+planet.90.midway2.1.lady: Yine mi! Oysa o makineye mektup yazıldı. Pek güzel bir el yazısıyla.
+planet.90.midway2.2.ring: Okuması yok.
+planet.90.midway3.1.lady: Makine şimdi de terasa mantar ekmiş.
+planet.90.midway3.2.hood: Sevdim bunu. Burada çalışan bir tek o.
+planet.90.win.1.lady: Kapıdan karşı kıyıya kadar yemyeşil.
+planet.90.win.2.lady: O makine gece çalışıyor, kimseye sormuyor, imza da atmıyor. İnsan ondan bir şeyler öğrenebilir.
+planet.90.win.3.hood: Onu sevdi.
+planet.90.win.4.lady: Öyle bir şey söylenmedi.
+planet.90.again.1.lady: Makine yine ekmiş. Artık kendisine mektup yazılmıyor.
+planet.90.hardstart.1.lady: Makinenin düğmesi bulundu. Artık bir şey ekemez.
+planet.90.hardstart.2.ring: Hanımefendi yanılıyor. Ama makine artık daha az ekiyor: dört turda bir, o da yarısı kadar.
+planet.90.visit.1.lady: Makine kapıma mantar bırakmış.|Atmaya kıyılmadı.
+
+planet.91: Dikkat, boyalı
+planet.91.card: Arka tarafı beyaza boyuyor.|Boya 3 turda kuruyor.
+planet.91.start.1.lady: Tam vaktinde geldiniz. Bugün arka taraf boyanıyor. Tamamı, tek fırça darbesiyle.
+planet.91.start.2.hood: Tamamı mı?
+planet.91.start.3.lady: Gezegen yarım boyanmaz. Lütfen hiçbir şeye dokunmayın. Boya yaş olacak.
+planet.91.start.4.ring: Bu evin sahipleri uzakta, “hayır” diyemiyorlar. O yüzden dokunacağız.
+planet.91.midway.1.lady: İşte. Karşı kıyıya kadar bembeyaz. Üç turda kurur. Sonra hep öyle kalır.
+planet.91.midway.2.ring: Arka taraf onun oldu. Bu kadar toprakla 3 tur sonra kazanır. Orada henüz hiç birimi yok. Geri al.
+planet.91.win.1.lady: Ayak izleri. Arka tarafta, bir uçtan bir uca. Hem de boya yaşken.
+planet.91.win.2.hood: Onlar benim değil.
+planet.91.win.3.lady: Hepsi tam sizin durduğunuz yerde bitiyor.
+planet.91.win.4.hood: Geri geri yürüdüm.
+planet.91.again.1.lady: Artık kurudu. Üzerinde yürünebilir. Ama yürünmese daha iyi.
+planet.91.hardstart.1.lady: İkinci kat. Bu kez üstünde kimse yürümeyecek. Nöbetçi dikildi.
+planet.91.hardstart.2.ring: Arka taraf beyaza döndüğünde üstünde Hanımefendi'nin dört birimi duracak. Üstelik boya 2 turda kuruyor.
+planet.91.visit.1.lady: Ayak izleri kalıyor.|Çerçeveletildi.
+
+planet.92: Beyaz ev
+planet.92.card: Her yer beyaz. Yarın imza|atacak. Tek bir ışık yanıyor.
+planet.92.start.1.lady: Sonuncusu. Kutuptan kutba bembeyaz. Yarın imzalanacak.
+planet.92.start.2.ring: Bu evde hâlâ bir ışık yanıyor. Biri açık bırakmış, belki eve dönerler diye.
+planet.92.start.3.lady: Etrafı boyandı. Bir türlü sönmedi.
+planet.92.start.4.ring: Hanımefendi birkaç karo daha alıp 3 tur tutarsa kazanır. Ne alırsa geri al. Yıl 6. turda bitiyor.
+planet.92.midway.1.ring: O ışık. Evlerine döndüler.
+planet.92.midway.2.lady: Erken geldiniz. Daha bitmedi. Lütfen dışarıda bekleyin.
+planet.92.midway.3.ring: Onu görmüyorlar. Gördükleri, bembeyaz bir tarla. Onlar da ekiyor.
+planet.92.win.1.lady: Yeşil. Beyazımın içinden. Her yerde.
+planet.92.win.2.lady: Beyaz üstüne yeşil. Böylesi hiç görülmedi.
+planet.92.win.3.lady: Bu benim yeşil dönemim. Bugün başladı. Böyle planlanmıştı.
+planet.92.win.4.ring: Elbette.
+planet.92.win.5.lady: Bahçıvanlarım toprağıma tek bir bitki sokmadı. Artık onlara ihtiyaç yok. Sizin olsunlar.
+planet.92.win.6.ring: Bu, Bahçıvan becerisi: toprağında kendiliğinden bir şey çıkmaz, ne mantar ne sivri kaya. Artık öğrenebilirsin.
+planet.92.win.7.hood: Peki ben yeşil dönemde nerede durayım?
+planet.92.win.8.lady: Mantarın arkasında.
+planet.92.again.1.lady: Yeşil dönem için gelmişsiniz. Her yerde. Görmemek mümkün değil.
+planet.92.hardstart.1.lady: İkinci beyaz dönem. Ev sahipleri yine gitti. Kendilerinden rica edildi.
+planet.92.hardstart.2.ring: Bu kez daha geç dönüyorlar, 8. turda. Hanımefendi'nin kazanmasına da daha az karo kaldı.
+planet.92.visit.1.lady: Beyaz üstüne yeşil. Herkes|nasıl akla geldiğini soruyor.

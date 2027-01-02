@@ -1,0 +1,101 @@
+# White shell, the white period
+galaxy.opal: Opal
+galaxy.opal.loss.1.lady: Ah. Wieder weiß. Wie erholsam.
+
+planet.88: Die Vernissage
+planet.88.card: Sie streicht ein fremdes Haus|und fragt, wie du es findest.
+planet.88.start.1.lady: Da sind Sie ja. Ihre schwarze Säule hat mich zur Künstlerin gemacht. Man malt jetzt. Dieses Haus ist mein erstes Werk.
+planet.88.start.2.ring: Das Haus gehört ihr nicht. Die Bewohner sind ein Jahr lang fort, und die Leute der Dame haben nur den Schlüssel.
+planet.88.start.3.lady: Es war überall grün. Wir haben begonnen, das zu beheben. Was sagen Sie dazu?
+planet.88.start.4.hood: Kein Wort. Das ist normal.
+planet.88.start.5.lady: Ich verstehe. Zu wenig Weiß. Sie haben recht. Wir machen Ihre Seite gleich mit.
+planet.88.rival.1.ring: Pilze breiten sich auf freiem Land aus und auf unserem. Auf dem Land der Dame wächst nichts: Sie hat Jäten gelernt.
+planet.88.rival.2.ring: Ein Feld unter Pilzen macht niemanden satt. Räum unsere Felder, oder nimm dir ihre.
+planet.88.midway.1.lady: Ihre Seite. All diese Pilze. Das tat in den Augen weh. Man hat bei Ihnen reinigen lassen.
+planet.88.midway.2.ring: Sie hat unser Land gejätet. Es macht uns wieder satt. Dass wir froh sind, muss sie nicht wissen.
+planet.88.win.1.lady: Sie haben das Grün stehen lassen. Überall.
+planet.88.win.2.lady: Und kein Wort dazu. Man lässt das Werk sprechen. Ich verstehe.
+planet.88.win.3.ring: Sie hält dich für ein Genie.
+planet.88.win.4.hood: Stimmt doch. Du hast noch kein falsches Wort gesagt.
+planet.88.again.1.lady: Sie wollen es noch einmal sehen. Es ist unverändert. An ein fertiges Werk rührt man nicht.
+planet.88.hardstart.1.lady: Wir haben Ihre Seite gereinigt, während Sie fort waren. Sie wirkte so abgewohnt.
+planet.88.hardstart.2.ring: Dafür hat sie die Hälfte von unserem Land behalten. Und ihre Leute sind jetzt gierig.
+planet.88.visit.1.lady: Immer noch grün. Man sagt den|Leuten, es sei ein Statement.
+
+planet.89: Etwas weiter links
+planet.89.card: Deine Basis steht ihr im Bild.|Die soll ein Stück rüber.
+planet.89.start.1.lady: Dieses Haus hat einen einzigen Fehler. Ihre Basis. Sie steht mitten im Bild.
+planet.89.start.2.lady: Etwas weiter links würde genügen. Wir verrücken sie Ihnen gern.
+planet.89.start.3.ring: Eine Basis lässt sich nicht verrücken, nur nehmen. Dann entsteht eine neue, ärmere, wo auf unserem Land noch Platz ist.
+planet.89.start.4.ring: Zwei Einheiten mit Rang 2 kommen durch zwei Türen. Rang 2 kann Rang 2 nicht nehmen. Befördere unsere zwei, wo sie stehen.
+planet.89.midway.1.lady: Etwas weiter links. Noch ein Stück. Halt. Da.
+planet.89.midway.2.hood: Sieht wirklich besser aus.
+planet.89.midway.3.ring: Kapuze.
+planet.89.win.1.lady: Jetzt gehört das ganze Bild Ihnen. Man nennt es: Basis in Grün.
+planet.89.win.2.ring: Es ist eine Basis.
+planet.89.win.3.lady: Einen Titel erklärt man nicht.
+planet.89.again.1.lady: Ihre Basis steht, wo sie stand. Man hat die Stühle umgedreht.
+planet.89.hardstart.1.lady: Man hat nachgedacht. Doch lieber etwas weiter rechts.
+planet.89.hardstart.2.ring: Diesmal kommen drei mit Rang 2, durch drei Türen. Wir haben zwei Einheiten.
+planet.89.visit.1.lady: Basis in Grün. Über kein Werk|von mir spricht man so viel.
+
+planet.90: Der Hausmeister
+planet.90.card: Sie hat hier viele Leute.|Hinter ihr pflanzt jemand.
+planet.90.start.1.lady: Dieses Haus ist beinahe fertig. Weiß. Von der Tür bis ans andere Ufer. Sie dürfen schauen.
+planet.90.start.2.ring: Die Bewohner werden ihr Haus nicht wiedererkennen. Halte eine Ecke grün. Aber die Dame hat hier viele Leute, und alle sind satt.
+planet.90.start.3.hood: Und was machen wir jetzt?
+planet.90.start.4.ring: Wir nehmen das freie Land, solange es geht. Dieses Haus ist nicht so leer, wie sie denkt.
+planet.90.midway.1.lady: Jemand hat meine weiße Ecke bepflanzt. Über Nacht. In Reihen.
+planet.90.midway.2.ring: Eine Maschine des Hauses ist noch da. Die Gärtner der Dame jäten, was wild wächst, nicht, was jemand pflanzt.
+planet.90.midway.3.ring: Die Maschine pflanzt alle drei Züge. Dann stehen die Bohrer der Dame still: kein Erz, keine neuen Einheiten. Das ist der Moment.
+planet.90.midway2.1.lady: Schon wieder! Man hat dieser Maschine geschrieben. In Schönschrift.
+planet.90.midway2.2.ring: Sie kann nicht lesen.
+planet.90.midway3.1.lady: Jetzt hat sie die Terrasse bepflanzt.
+planet.90.midway3.2.hood: Ich mag sie. Sonst arbeitet hier ja niemand.
+planet.90.win.1.lady: Grün. Von der Tür bis ans andere Ufer.
+planet.90.win.2.lady: Diese Maschine arbeitet nachts, fragt niemanden und signiert nie. Man könnte von ihr lernen.
+planet.90.win.3.hood: Sie mag die Maschine.
+planet.90.win.4.lady: Das hat man nicht gesagt.
+planet.90.again.1.lady: Die Maschine hat wieder gepflanzt. Man schreibt ihr nicht mehr.
+planet.90.hardstart.1.lady: Man hat den Ausschalter gefunden. Hier wird nicht mehr gepflanzt.
+planet.90.hardstart.2.ring: Sie irrt sich. Aber die Maschine pflanzt jetzt weniger: nur alle vier Züge, und halb so viel.
+planet.90.visit.1.lady: Von der Maschine kam ein Pilz.|Man hat ihn behalten.
+
+planet.91: Frisch gestrichen
+planet.91.card: Sie streicht die Rückseite|weiß. Trocken in 3 Zügen.
+planet.91.start.1.lady: Sie kommen gerade recht. Heute bekommt die Rückseite ihren Anstrich. Die ganze, in einem Zug.
+planet.91.start.2.hood: Die ganze?
+planet.91.start.3.lady: Einen halben Planeten malt man nicht. Bitte fassen Sie nichts an. Es wird nass sein.
+planet.91.start.4.ring: Die Bewohner dieses Hauses sind verreist und können nicht widersprechen. Also fassen wir es an.
+planet.91.midway.1.lady: So. Weiß bis ans andere Ufer. In drei Zügen ist es trocken. Dann bleibt es.
+planet.91.midway.2.ring: Die Rückseite gehört jetzt ihr, und das reicht in 3 Zügen zum Sieg. Noch steht dort keine Einheit von ihr. Hol das Land zurück.
+planet.91.win.1.lady: Fußspuren. Über die ganze Rückseite. Im nassen Weiß.
+planet.91.win.2.hood: Die sind nicht von mir.
+planet.91.win.3.lady: Und doch enden sie genau bei Ihnen.
+planet.91.win.4.hood: Ich bin rückwärts gegangen.
+planet.91.again.1.lady: Jetzt ist es trocken. Man darf darauf gehen. Lieber wäre es mir, Sie täten es nicht.
+planet.91.hardstart.1.lady: Ein zweiter Anstrich. Diesmal läuft niemand darüber. Man hat Wachen aufgestellt.
+planet.91.hardstart.2.ring: Vier Einheiten der Dame stehen auf der Rückseite, wenn sie weiß wird. Und sie ist schon in 2 Zügen trocken.
+planet.91.visit.1.lady: Die Fußspuren bleiben. Man hat|sie rahmen lassen.
+
+planet.92: Ganz in Weiß
+planet.92.card: Alles ist weiß. Morgen wird es|signiert. Ein Licht brennt.
+planet.92.start.1.lady: Das letzte Haus. Weiß von Pol zu Pol. Morgen wird signiert.
+planet.92.start.2.ring: In diesem Haus brennt noch ein Licht. Jemand hat es angelassen, falls die Bewohner heimkommen.
+planet.92.start.3.lady: Man hat außen herum gemalt. Es wollte nicht ausgehen.
+planet.92.start.4.ring: Noch ein paar Felder, 3 Züge lang gehalten, und die Dame gewinnt. Nimm ihr wieder ab, was sie nimmt. Im 6. Zug ist das Jahr um.
+planet.92.midway.1.ring: Das Licht. Die Bewohner sind wieder zu Hause.
+planet.92.midway.2.lady: Sie sind zu früh. Es ist noch nicht fertig. Bitte warten Sie draußen.
+planet.92.midway.3.ring: Sie sehen die Dame gar nicht. Sie sehen einen weißen Acker. Also pflanzen sie.
+planet.92.win.1.lady: Grün. Durch mein Weiß. Überall.
+planet.92.win.2.lady: Grün auf Weiß. Das hat man noch nie gesehen.
+planet.92.win.3.lady: Das ist meine grüne Phase. Sie hat heute begonnen. Man hat es so geplant.
+planet.92.win.4.ring: Natürlich.
+planet.92.win.5.lady: Meine Gärtner haben jede Pflanze von meinem Land ferngehalten. Man braucht sie nicht mehr. Nehmen Sie sie mit.
+planet.92.win.6.ring: Das ist Jäten: Auf deinem Land wächst nichts Wildes mehr, kein Pilz und keine Felsnadel. Ab jetzt kannst du es lernen.
+planet.92.win.7.hood: Und wo stehe ich in der grünen Phase?
+planet.92.win.8.lady: Hinter einem Pilz.
+planet.92.again.1.lady: Sie kommen wegen der grünen Phase. Sie ist überall. Man kann sie nicht übersehen.
+planet.92.hardstart.1.lady: Eine zweite weiße Phase. Die Bewohner sind wieder verreist. Man hat sie darum gebeten.
+planet.92.hardstart.2.ring: Diesmal kommen sie später heim, erst im 8. Zug. Und der Dame fehlt noch weniger Land zum Sieg.
+planet.92.visit.1.lady: Grün auf Weiß. Alle fragen,|wie man darauf gekommen ist.

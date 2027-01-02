@@ -1,0 +1,98 @@
+# The neighbours. The Lady goes on with `man` for herself. Of her the others say `die Dame` where `sie` could be heard as
+# the formal `Sie`. "In rows" is `in Reih und Glied`, a row is `Reihe`. The short way is `der kurze Weg`.
+galaxy.jasper: Jaspis
+galaxy.jasper.loss.1.commander: Ein schöner Versuch. Kommen Sie morgen wieder. Die Dame und ich sind dann immer noch zerstritten.
+
+planet.93: Die offene Festung
+planet.93.card: Die Dame wohnt in der Festung.|Die Türme ließ sie entfernen.
+planet.93.start.1.commander: Guten Morgen. Die Schlüssel wurden vertauscht. Ich wohne jetzt in einer weißen Muschel, und die Dame in meiner Festung.
+planet.93.start.2.ring: Dann tauschen Sie zurück.
+planet.93.start.3.lady: Ganz gewiss nicht.
+planet.93.start.4.commander: Kommt nicht infrage. Aber sie hat meine Türme entfernen lassen. Sie versperrten ihr die Aussicht.
+planet.93.start.5.commander: Würden Sie die Festung bitte angreifen? Jemand muss der Dame zeigen, wozu eine Mauer da ist.
+planet.93.claim.1.ring: Kein Turm, und ein kurzer Weg hinein. Das passt nicht zu einer Festung. Sei drin, bevor es jemand in Ordnung bringt.
+planet.93.midway.1.commander: Verzeihen Sie. Ich konnte nicht zusehen. Ich habe drei Türme zurück~geschickt, auf den kurzen Weg. Ganz kleine.
+planet.93.midway.2.ring: Sie wollten doch, dass wir angreifen. Jetzt ist der kurze Weg zu.
+planet.93.midway.3.commander: Ein richtiger Angriff sollte es sein. Ohne Türme ist es nur ein Spaziergang.
+planet.93.win.1.commander: Sie sind drin. Und die Dame hat sich nicht einmal gewehrt. Kein einziger Befehl.
+planet.93.win.2.lady: Im eigenen Haus schreit man nicht.
+planet.93.win.3.commander: Es ist mein Haus.
+planet.93.win.4.lady: Es war Ihr Haus. Übrigens stehen Ihre Soldaten auf meiner Terrasse. In Reih und Glied. Jemand sollte sich darum kümmern.
+planet.93.again.1.commander: Guten Morgen. Meine drei Türme stehen noch. Die Dame hat etwas darangehängt. Sagen Sie mir nicht, was.
+planet.93.hardstart.1.commander: Ich habe schlecht geschlafen. Darum habe ich die Türme diesmal sofort geschickt.
+planet.93.hardstart.2.ring: Der kurze Weg ist ab Zug 2 zu. Und zwei Einheiten der Dame haben jetzt Rang 2.
+planet.93.visit.1.lady: Drei Türme. Mit Vorhängen.|Er darf es nicht erfahren.
+
+planet.94: Die Parade
+# "His army", and then the number: fifteen.
+planet.94.card: Sein Heer auf ihrer Terrasse.|Fünfzehn. In Reih und Glied.
+planet.94.start.1.ring: Ein Brief von ihr. „Seine Soldaten stehen auf meiner Terrasse. In Reih und Glied. Bitte entfernen Sie sie. Mit freundlichen Grüßen.“
+planet.94.start.2.commander: Ein Haus ohne eine einzige Mauer. Also habe ich alle einberufen. Jetzt sind sie die Mauer.
+planet.94.start.3.hood: Wie viele sind alle?
+planet.94.start.4.commander: Fünfzehn. Morgen mehr.
+planet.94.start.5.ring: Eine Einheit kostet ihn nie mehr als 4 Erz. Alle haben Rang 1 und nehmen keine Einheiten, aber jedes Feld, auf dem niemand steht.
+planet.94.midway.1.lady: Warten Sie. Drei Reihen. Auf eine Terrasse gehören vier. Man kann gar nicht hinsehen.
+planet.94.midway.2.lady: Man war so frei, ihn um eine vierte Reihe zu bitten.
+planet.94.midway.3.hood: Noch eine? Wir räumen sie doch gerade weg.
+planet.94.midway.4.lady: Man weiß es. Aber drei Reihen sind schlimmer als vier.
+planet.94.win.1.lady: Die Terrasse ist frei. In der Aussicht steht wieder gar nichts. Vollkommen.
+planet.94.win.2.commander: Dabei standen sie so schön. Haben Sie die Reihen gesehen?
+# Not `gerade`: that is also "just now".
+planet.94.win.3.lady: Man hat sie gesehen. Sie waren kerzengerade.
+planet.94.win.4.commander: Kerzengerade. Sie hat kerzengerade gesagt. Aufschreiben.
+planet.94.again.1.commander: Guten Morgen. Sie kommen gerade recht zur Parade. Bitte bleiben Sie am Rand. Die Reihen stehen genau richtig.
+planet.94.hardstart.1.commander: Ich habe die Reserve einberufen. Und die Reserve der Reserve.
+planet.94.hardstart.2.ring: Jetzt sind es achtzehn. Drei davon haben Rang 2, und die nehmen auch Einheiten.
+planet.94.visit.1.commander: Die Reihen sind wieder voll.|Sie hat hingesehen. Wirklich.
+
+planet.95: Heimweh
+planet.95.card: Seine Soldaten haben Heimweh.|Halte die Festung 10 Züge.
+planet.95.start.1.commander: Guten Morgen. Meine Soldaten haben Heimweh. Sie wollen zurück in die Festung. Heute Nacht.
+planet.95.start.2.commander: Ich nicht. Würden Sie die Festung gegen sie halten? Zehn Züge, dann geben sie auf.
+planet.95.start.3.hood: Letztes Mal sollten wir die Festung noch angreifen.
+planet.95.start.4.commander: Ja. Und sie fiel, weil niemand auf den Mauern stand. Jetzt möchte ich sehen, wie sie hält. Einmal in hundert Jahren.
+planet.95.start.5.ring: Halte eine Basis 10 Züge lang. Die Türme gehören uns: Zwei stoppen Rang 1 und 2, der Hochturm stoppt alle, solange er Energie hat.
+planet.95.start.6.ring: Halte auch die drei Felder vor den Lücken. Halten sie 3 Züge lang das meiste Land, gewinnen sie auch so.
+planet.95.rival.1.lady: Man ist nicht zu Hause. Falls jemand fragt: Man ist nicht zu Hause.
+planet.95.midway.1.commander: So sieht das also aus, wenn sie hält. Großartig. Hundert Jahre, und niemand ist gekommen, um das zu sehen.
+planet.95.midway.2.commander: Ihr Hochturm hat geflackert. Ich habe ihm Energie geschickt. Eine Mauer lässt man nicht im Dunkeln stehen.
+planet.95.midway.3.ring: Er hilft allen, die hinter seinen Mauern stehen.
+planet.95.win.1.commander: Meine Soldaten haben aufgegeben. Sie sitzen im Sand und singen.
+planet.95.win.2.lady: Sonntags dürfen sie kommen. Durch das Tor. Einzeln.
+planet.95.win.3.commander: Sie lassen sie herein?
+planet.95.win.4.lady: Man ist ja nicht aus Stein.
+planet.95.win.5.hood: Er schon.
+planet.95.again.1.lady: Es ist nicht Sonntag. Aber man ist zu Hause. Für Sie.
+planet.95.hardstart.1.commander: Meine Soldaten haben ihren Familien geschrieben. Jetzt ist auch die Reserve da.
+planet.95.hardstart.2.ring: Diesmal sind es 12 Züge, und jede Welle ist größer.
+planet.95.visit.1.lady: Sonntags kommen sie. Einzeln.|Sie treten sich die Füße ab.
+
+planet.96: Nebenan
+planet.96.card: Zwei Nachbarn, du dazwischen.|Beide bitten dich um Hilfe.
+planet.96.start.1.lady: Er hat eine Mauer auf meine Terrasse gebaut. Eine niedrige. Man soll glauben, es sei eine Bank.
+planet.96.start.2.commander: Sie hat ein Fenster in meine Außenmauer brechen lassen. Ein Fenster. In eine Mauer.
+# `etwas tun` is to do something, `ihr etwas tun` is to hurt her: midway.2 takes it up.
+planet.96.start.3.commander: Könnten Sie da bitte etwas tun?
+planet.96.start.4.lady: Man wollte Sie gerade um dasselbe bitten. Seinetwegen.
+planet.96.start.5.ring: Beide haben dich gebeten, und beide sehen zu. Egal, bei wem du anfängst: Vom anderen Haus bekommst du etwas zu hören.
+planet.96.midway.1.commander: Das war das Haus einer Dame. In das Haus einer Dame spaziert man nicht einfach hinein.
+planet.96.midway.2.commander: Ich bat Sie, etwas zu tun. Nicht, ihr etwas zu tun. Ich habe jetzt sechs Soldaten für sie einberufen.
+planet.96.midway2.1.lady: Ein alter Soldat wartet hundert Jahre auf Besuch. Und Sie klopfen nicht einmal an.
+planet.96.midway2.2.lady: Man hat ihm zwei Türme aufstellen lassen. Er wird es nicht zugeben, aber er schläft besser.
+planet.96.win.1.ring: Beide Häuser stehen offen. Tauschen Sie jetzt zurück?
+planet.96.win.2.lady: Nein. Hinter seinen Mauern sieht man gar nichts. Es ist vollkommen.
+planet.96.win.3.commander: Nein. Ohne Mauern bekommt man Besuch. Jeden Tag. Ich wollte es nicht sagen.
+planet.96.win.4.hood: Und warum beschwert ihr euch dann?
+planet.96.win.5.commander: Man hat ein neues Haus. Man beschwert sich. Das gehört sich so.
+planet.96.win.6.lady: Das Fenster in seiner Mauer geht auf meine Terrasse hinaus. Auf die Bank. Dort könnte man sitzen. Um vier Uhr.
+planet.96.win.7.commander: Jetzt sehe ich, wer kommt. Dafür brauche ich kein Heer. Nehmen Sie meine Rekruten: Keine Einheit kostet Sie mehr als 4 Erz.
+planet.96.win.8.ring: Das ist die Technik Rekruten. Ab jetzt kannst du sie lernen.
+planet.96.win.9.hood: Ich komme um vier.
+planet.96.win.10.lady: Sie sind nicht eingeladen.
+planet.96.again.1.commander: Guten Tag. Sie sind früh dran. Die Bank ist bis vier Uhr frei. Setzen Sie sich doch.
+planet.96.hardstart.1.lady: Wir haben uns gestritten. Es geht um die Höhe der Bank.
+# He corrects her last word: "of the wall".
+planet.96.hardstart.2.commander: Der Mauer.
+planet.96.hardstart.3.ring: Also haben beide wieder aufgerüstet, und beide beginnen mit mehr Land.
+# "You do not spoil the view": her complaint since The new neighbour, turned round.
+planet.96.visit.1.commander: Um vier sitzen wir am Fenster.|Sie stören die Aussicht nicht.

@@ -1,0 +1,67 @@
+# Clay in Italian. What a line means: en/clay.txt.
+# Safe: "sicuro", "al sicuro", "per sicurezza". Nothing happened: "non è successo niente", "gli è successo qualcosa".
+# Armour: "armatura", the heavy one is "quella pesante". The forge: "fucina". Mind the heat: "Attenzione, scotta."
+galaxy.clay: Argilla
+galaxy.clay.loss.1.bellows: Hai perso. Ma guardati: neanche un graffio. Torna dopo un po' di riposo.
+
+planet.112: Su misura
+planet.112.card: Cappuccio vuole un'armatura.|Prima, la terra che la sfama.
+planet.112.start.1.bellows: Attenzione, scotta. Faccio armature. Ognuna pesa più della precedente, e a chi la porta non può succedere niente.
+planet.112.start.2.hood: Ne voglio una. Una sicura.
+planet.112.start.3.bellows: Un'armatura mangia. Qui la terra è dei miei clienti. Fammi vedere 20 caselle che possono sfamarne una, e ti faccio la prima.
+planet.112.start.4.ring: I suoi clienti portano il grado 3. Prendono qualsiasi unità, e noi non possiamo prendere loro. Scansati, e prendi la terra che lasciano.
+planet.112.midway.1.bellows: Adesso la tua terra basta. Ecco la prima. È la più leggera che abbia mai fatto. Non ne vado fiero.
+planet.112.midway.2.hood: E la mia?
+planet.112.midway.3.bellows: Per la tua ci vuole più tempo. L'hai chiesta sicura.
+planet.112.win.1.bellows: Neanche un graffio. Un bel lavoro, modestia a parte.
+planet.112.win.2.bellows: È pronta anche la tua, Cappuccio. L'ho fatta un po' più pesante. Avevi l'aria preoccupata.
+planet.112.win.3.hood: Mi sta bene. Sono al sicuro. Qualcuno mi aiuta a salire il gradino?
+planet.112.again.1.bellows: Di nuovo qui a provarne una? Da allora non è successo niente. A noi piace così.
+planet.112.hardstart.1.bellows: Quelli con l'armatura leggera si sono lamentati. Troppo leggera, dicono. Così adesso altri due portano quella pesante.
+planet.112.visit.1.bellows: Da allora non è successo|niente. A noi piace così.
+
+planet.113: Un po' più pesante
+planet.113.card: Le tue unità hanno l'armatura.|Mangia più di quello che hai.
+planet.113.start.1.bellows: Ho lavorato tutta la notte. Adesso tutte le tue unità portano quella pesante. No, non ringraziarmi.
+planet.113.start.2.hood: Non mi sento più le gambe. Vuol dire che è sicura, vero?
+planet.113.start.3.ring: Un grado 3 mangia 2 di energia e 1 di minerale a turno. Ne abbiamo tre, e terra per uno. Prendi subito il resto alle armature leggere.
+planet.113.midway.1.bellows: Le tue unità sono pallide, lì dentro. Ecco un po' di calore dalla fucina. È l'ultimo che posso darti.
+planet.113.win.1.bellows: Hanno mangiato, e non gli è successo niente. L'avevo detto io.
+planet.113.win.2.ring: Per sfamarle è servito mezzo pianeta.
+planet.113.win.3.bellows: Sì. Quelle pesanti mangiano. E la settimana scorsa la fucina era più calda. Si prendono tutto il mio calore.
+planet.113.again.1.bellows: Ancora in quella pesante? Bene. Siediti. No. Non puoi. Allora resta in piedi, è più sicuro.
+planet.113.hardstart.1.bellows: Mentre non c'eri ho appesantito le armature. Tutte. Adesso mangiano un po' di più.
+planet.113.visit.1.bellows: Mezzo pianeta mangiato.|Ma sono tutte al sicuro.
+
+planet.114: La più pesante
+planet.114.card: Qui nessuno può muoversi.|E vincono stando fermi.
+planet.114.start.1.bellows: Il mio lavoro migliore. Lì dentro non ci si può proprio muovere. Quindi non gli può succedere niente. Niente di niente.
+planet.114.start.2.hood: Ci sono dentro anch'io. Volevo dire di no. È stato più veloce di me.
+planet.114.start.3.ring: Hanno quasi tutto il pianeta. Tra 3 turni è loro, e Cappuccio resta lì dentro. Nessuno prende un grado 3: prendi le caselle in mezzo.
+planet.114.midway.1.bellows: Senti. Niente martelli. La fucina si spegne. Io non posso lasciarla, e nessuno di loro può venire qui.
+planet.114.win.1.bellows: Hanno le luci spente. È l'armatura, risparmia energia. Lì dentro stanno bene. Credo.
+planet.114.win.2.hood: La mia è accesa. Io non la vedo. Lo dice Mantice.
+planet.114.win.3.ring: La terra è nostra. Adesso ti tiriamo fuori. Mantice, dove la apre?
+planet.114.win.4.bellows: Alla fucina, quando è calda. Ho saldato tutto. Per sicurezza.
+planet.114.again.1.bellows: Sono ancora in piedi. Nessuno si è mosso, nessuno si è lamentato. Provane una, già che ci sei.
+planet.114.hardstart.1.bellows: Altri clienti hanno voluto la più pesante. Si vende bene. Nessuno torna mai a lamentarsi.
+planet.114.visit.1.bellows: Da allora nessuno si è mosso.|Neanche un reclamo.
+
+planet.115: Fucina fredda
+planet.115.card: La fucina è fredda. Cappuccio|non esce più dall'armatura.
+planet.115.start.1.bellows: La fucina è fredda. Io soffio, ma nessuno può venire ad alimentarla. Sono tutti fin troppo al sicuro.
+planet.115.start.2.hood: Anello. Adesso vorrei uscire. Per favore.
+planet.115.start.3.ring: La sua fucina è al centro, sotto guglie di vetro. Prendila, e si accende. Il calore apre le armature.
+planet.115.start.4.ring: Poi le servono 24 di energia a turno per restare accesa. E le armature leggere vogliono la stessa terra.
+planet.115.midway.1.bellows: Si è riaccesa! La senti? Le armature si aprono. Tre sono già fuori. Vogliono aiutare. Come sono veloci.
+planet.115.midway.2.ring: Gli altri stanno davanti alle loro case. Prendi una casa con un grado 2, e si apre anche quell'armatura.
+planet.115.win.1.bellows: È accesa, e resterà accesa. Sono tutti fuori. Porta via un po' di brace, per il tuo negozio.
+planet.115.win.2.hood: Mi sento le gambe. Mi sono mancate tutte e due.
+planet.115.win.3.bellows: Uno di loro è caduto subito. Gli è successo qualcosa. Dopo tutti questi anni.
+planet.115.win.4.ring: Sta ridendo.
+planet.115.win.5.bellows: È vero. Lì dentro non gli è mai successo niente. Credevo che fosse quello il bello.
+planet.115.win.6.hood: A me non è successo niente per tre pianeti. È stato terribile.
+planet.115.win.7.bellows: La prossima la faccio più leggera. Un po'. Ma che resti tra noi.
+planet.115.again.1.bellows: È ancora accesa. Vengono con le proprie gambe a scaldarsi. Adesso faccio appendiabiti. Non pesano niente.
+planet.115.hardstart.1.bellows: Uno ha rivoluto la vecchia armatura. Poi l'hanno rivoluta tutti. La fucina è di nuovo fredda.
+planet.115.visit.1.bellows: È ancora accesa. Vieni a|scaldarti. Attenzione, scotta.

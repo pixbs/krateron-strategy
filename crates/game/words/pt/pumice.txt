@@ -1,0 +1,70 @@
+# Pumice: the Pilot, who has lost the way and never says so. He says "vocês" in whole forms, Ring "o senhor" to him.
+galaxy.pumice: Pomes
+galaxy.pumice.loss.1.pilot: Aqui quem fala é o piloto. Teremos um pequeno atraso. Agradecemos a compreensão de todos.
+
+planet.71: Rota certa
+planet.71.card: Um avião no campo, um rio no|caminho. A rota está certa.
+planet.71.start.1.pilot: Aqui quem fala é o piloto. Pousamos exatamente onde eu planejei. Por favor, mantenham a calma.
+planet.71.start.2.ring: O avião do senhor caiu bem no nosso caminho. E os donos deste campo querem que ele saia daqui.
+planet.71.start.3.pilot: Um pouso rápido. Tenho uma encomenda a bordo, e ela chega hoje. A rota está certa.
+planet.71.start.4.hood: Então decola.
+planet.71.start.5.pilot: Preciso de uma pista: 60% deste planeta, por 3 turnos. Gosto de ter três tentativas.
+planet.71.start.6.ring: Uma encomenda tem que chegar. Mas cuidado com o rio: o povo daqui pula uma casa de água. Nós não.
+planet.71.midway.1.pilot: Testei os freios. Funcionam. Paramos logo depois da estufa.
+planet.71.midway.2.ring: Eram os painéis deles. Não sobrou nenhum: o avião passou por cima.
+planet.71.midway.3.pilot: A estufa não estava no meu mapa. Logo, não estava lá.
+planet.71.win.1.pilot: Terceira tentativa. Estamos no ar. No horário, como sempre.
+planet.71.win.2.hood: E você vai para onde?
+planet.71.win.3.pilot: Para o endereço da encomenda. Sei de cor. Não preciso ler.
+planet.71.win.4.ring: O senhor deu a volta nesse rio três vezes, a pé. O povo daqui pulou por cima.
+planet.71.win.5.pilot: Piloto não se molha.
+planet.71.again.1.pilot: Aqui quem fala é o piloto. Estamos de volta para um segundo pouso, conforme o planejado.
+planet.71.hardstart.1.pilot: Um retorno planejado. Deixei o meu quepe no campo deles. Está embaixo da estufa nova.
+planet.71.hardstart.2.ring: Construíram a estufa na pista dele e puseram uma unidade de patente 2 na ponte. Não se esqueceram dele.
+planet.71.visit.1.pilot: Mandaram lembranças.|E a conta de uma estufa.
+
+planet.72: Breve escala
+planet.72.card: Tanque vazio. Ele diz: escala.|Gere 22 de energia por turno.
+planet.72.start.1.pilot: Aqui quem fala é o piloto. Faremos uma breve escala. Ela sempre esteve no plano de voo.
+planet.72.start.2.ring: Isto é areia. A encomenda do senhor vai para um planeta de areia?
+planet.72.start.3.pilot: Não. Mas o tanque está vazio. O avião precisa de 22 de energia por turno, ou fica aqui.
+planet.72.start.4.hood: Pergunta para o povo daqui onde você está.
+planet.72.start.5.pilot: Eu não pergunto. Eu sei onde estou. Estou aqui.
+planet.72.start.6.ring: Eles pulam as lagoas para tomar os nossos painéis. Mas o pulo acaba na margem: deixe uma casa entre a água e os painéis.
+planet.72.midway.1.pilot: Boas notícias. Encontrei o galão reserva. Está vazio, mas vale 5 de minério. Estava embaixo do meu assento.
+planet.72.midway.2.ring: O senhor passou dois planetas sentado nele.
+planet.72.midway.3.pilot: Um piloto mantém as reservas sempre à mão.
+planet.72.win.1.pilot: Tanque cheio. Vamos decolar no horário.
+planet.72.win.2.hood: Que horário? Você nem sabe onde está.
+planet.72.win.3.pilot: Estou adiantado. Não é a mesma coisa que perdido.
+planet.72.win.4.ring: Leia o endereço para nós, por favor. Explicamos o caminho.
+planet.72.win.5.pilot: Não é necessário. Vou reconhecer o planeta de longe. Ele tem gelo.
+planet.72.again.1.pilot: Aqui quem fala é o piloto. Mais uma breve escala. A mesma.
+planet.72.hardstart.1.pilot: Mais uma breve escala. O tanque está com um pequeno vazamento. Já estava previsto.
+planet.72.hardstart.2.ring: Então agora ele precisa de 24 de energia por turno. E o galão reserva voltou para baixo do assento.
+planet.72.visit.1.pilot: Tanque cheio. Eu conferi.|Agora confiro todo dia.
+
+planet.73: Quase lá
+planet.73.card: Gelo como em casa, e sem água.|Ele tem certeza: é aqui.
+planet.73.start.1.pilot: Aqui quem fala é o piloto. Chegamos. Gelo, colunas de rocha, frio. O endereço é este.
+planet.73.start.2.ring: Parece mesmo a nossa casa.
+planet.73.start.3.pilot: O povo daqui não quer assinar o recebimento. Diz que não encomendou nada.
+planet.73.start.4.hood: Vai ver não encomendou mesmo.
+planet.73.start.5.pilot: O planeta é o certo. Logo, o povo também é. Ajudem-me a conseguir a assinatura.
+planet.73.start.6.ring: Segure metade da terra por 3 turnos, e talvez eles assinem. Aqui não tem água nenhuma: eles podem vir de qualquer lado.
+planet.73.midway.1.pilot: Avisei o planeta inteiro que a encomenda chegou. Estão vindo todos ver.
+planet.73.midway.2.ring: Estão mesmo. Do outro lado também. Neste planeta, ninguém tem as costas protegidas.
+planet.73.win.1.pilot: Continuam sem assinar. Mas está escrito aqui, com todas as letras. Vou ler para eles.
+planet.73.win.2.pilot: Endereço: planeta Primeiros passos.
+planet.73.win.3.ring: Aqui não é Primeiros passos. Primeiros passos é o nosso planeta, longe daqui. Foi lá que começamos.
+planet.73.win.4.pilot: Então são vocês. Procurei na galáxia inteira.
+planet.73.win.5.ring: Estávamos ao lado do senhor o tempo todo.
+planet.73.win.6.pilot: Podiam ter dito alguma coisa.
+planet.73.win.7.hood: Eu assino. Minha assinatura é linda.
+planet.73.win.8.ring: Dentro tem uma técnica: Travessia. Agora as nossas unidades pulam uma casa de água.
+planet.73.win.9.hood: Ele deu a volta em cada lago com isso debaixo do braço. E aqui não tem uma gota de água.
+planet.73.win.10.pilot: Então chega sem uso. Em perfeito estado.
+planet.73.again.1.pilot: Aqui quem fala é o piloto. Agora passo sempre por aqui. Fica no caminho de todas as minhas rotas.
+planet.73.hardstart.1.pilot: Uma segunda encomenda, para o povo daqui. Desta vez é para eles mesmo. Não acreditam em mim.
+planet.73.hardstart.2.ring: Já conhecem a voz dele. Desta vez, dão a volta no planeta logo no começo.
+planet.73.visit.1.pilot: Rota certa. Passo muito aqui.|Fica em todas as minhas rotas.

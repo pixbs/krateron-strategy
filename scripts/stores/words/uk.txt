@@ -18,14 +18,54 @@ flint.name: Добрі сусіди
 flint.text: Здобудь Кремінь
 granite.name: Мури перевірено
 granite.text: Здобудь Граніт
+jet.name: Лампа для читання
+jet.text: Здобудь Гагат
+slate.name: Вас попереджали
+slate.text: Здобудь Сланець
+mica.name: Ще не все втрачено
+mica.text: Здобудь Слюду
+pyrite.name: Задоволені клієнти
+pyrite.text: Здобудь Пірит
+pumice.name: Точно за курсом
+pumice.text: Здобудь Пемзу
+onyx.name: Майже напевно
+onyx.text: Здобудь Онікс
+salt.name: Ну ще ложечку
+salt.text: Здобудь Сіль
+chalk.name: Одна клітинка зайва
+chalk.text: Здобудь Крейду
+opal.name: Без коментарів
+opal.text: Здобудь Опал
+jasper.name: Гріх скаржитися
+jasper.text: Здобудь Яшму
+gneiss.name: Папери в порядку
+gneiss.text: Здобудь Гнейс
+quartz.name: І знову доброго ранку
+quartz.text: Здобудь Кварц
+marble.name: Друга сторінка з дев’яноста
+marble.text: Здобудь Мармур
+clay.name: Нічого не станеться
+clay.text: Здобудь Глину
+agate.name: Ані пари з вуст
+agate.text: Здобудь Агат
+coral.name: Залишайтеся на лінії
+coral.text: Здобудь Корал
+garnet.name: Справжнє Кільце
+garnet.text: Здобудь Гранат
+krateron.name: Обіцяна всім
+krateron.text: Здобудь Krateron
 planets21.name: Двадцять одна
 planets21.text: Здобудь 21 планету
+planets50.name: П’ятдесят
+planets50.text: Здобудь 50 планет
+planets100.name: Сто
+planets100.text: Здобудь 100 планет
 hard1.name: Ще раз
-hard1.text: Здобудь планету на важкому рівні
+hard1.text: Здобудь планету під час другого візиту
 hard10.name: Гостріше
-hard10.text: Здобудь 10 планет на важкому рівні
+hard10.text: Здобудь 10 планет під час другого візиту
 hard21.name: Гостріше нікуди
-hard21.text: Здобудь 21 планету на важкому рівні
+hard21.text: Здобудь 21 планету під час другого візиту
 full1.name: Нічого додати
 full1.text: Набери 100 очок на планеті
 full10.name: У яблучко
@@ -50,6 +90,12 @@ learn5.name: Усе на льоту
 learn5.text: Вивчи 5 навичок за одну гру
 spires50.name: Лічи шпилі
 spires50.text: Знеси 50 шпилів
+hold.name: Ми досі тут
+hold.text: Вистій до останнього ходу і здобудь планету
+fog.name: Прояснюється
+fog.text: Здобудь планету в тумані
+favour.name: Красно дякуємо
+favour.text: Зроби комусь послугу
 free1.name: Нові краї
 free1.text: Здобудь планету у вільній грі
 free10.name: Далеко від дому
@@ -64,7 +110,7 @@ week5.name: Уже традиція
 week5.text: Здобудь 5 планет тижня
 
 board.score.name: Рахунок
-board.score.text: Найкращі результати з усіх планет, звичайні й важкі, разом
+board.score.text: Найкращі результати з усіх планет, з першого й другого візиту, разом
 board.week.name: Планета тижня
 board.week.text: Твоя найкраща спроба за тиждень. Менше ходів і втрат — більше очок
 challenge.week.name: Планета тижня

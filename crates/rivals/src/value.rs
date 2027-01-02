@@ -12,7 +12,7 @@ pub(crate) const ORE: i64 = 10;
 const RESERVE: i64 = 10;
 /// One ore more a turn: a purchase may take eight turns to pay back.
 const ORE_A_TURN: i64 = 8 * ORE;
-const ENERGY: i64 = 1;
+pub(crate) const ENERGY: i64 = 1;
 const ENERGY_A_TURN: i64 = ORE_A_TURN / 4;
 /// One energy less a turn: the store runs dry later.
 const DRAIN: i64 = ORE_A_TURN;

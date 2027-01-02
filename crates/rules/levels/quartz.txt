@@ -1,0 +1,271 @@
+# Quartz: the same day five times. The form of the lines: `map.txt`.
+checked
+star hole 17
+
+say loss needle glad
+
+level 102
+coins 1
+par 6
+say start hood worried
+say start hood low
+say start needle calm
+say start ring thinking
+say start ring calm
+say rival hood worried
+say rival needle glad
+say midway needle glad
+say midway hood surprised
+say win needle glad
+say win needle calm
+say win ring worried
+say win hood calm
+say again needle calm
+say again ring low
+say hardstart needle worried
+say hardstart ring low
+say visit needle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 9 8
+stock blue 0 6
+rival blue short hostility 10
+race blue shell keep
+ground ice
+colours violet
+north
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
+red 11 13 65-66 68-69
+blue 53-54 56-57 110 112-113 143
+base 68 54
+panels 53 112 143
+red rank1 65 66 69
+blue rank1 57 113
+when round 4 blue rank1 56 110
+hard stock red 3 8
+hard stock blue 4 6
+hard rival blue greedy hostility 40
+hard when round 3 blue rank1 56 110 109
+hard par 9
+
+level 103
+after 102
+coins 1
+par 8
+say start hood low
+say start ring calm
+say start needle calm
+say start ring thinking
+say midway ring calm
+say midway hood surprised
+say midway ring calm
+say win needle glad
+say win needle calm
+say win ring low
+say again needle calm
+say again ring low
+say hardstart needle worried
+say hardstart ring low
+say visit needle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 3 8
+stock blue 0 6
+like 102
+rival blue short hostility 40
+race blue shell keep
+ground ice
+colours violet
+north
+land 3-4 8 11 13 23-24 53-58 62 64-69 102-104 106-107 109-110 112-113 120-122 143 147 149 151-152
+red 11 13 65-66 68-69
+blue 53-54 56-57 110 112-113 143
+base 68 54
+panels 53 112 143
+red rank1 65 66 69
+blue rank1 57 113
+when round 4 blue rank1 56 110
+when round 4 ore blue 3
+hard stock red 4 8
+hard blue 53-54 56-57 110 112-113 143 149
+hard blue rank2 149
+hard rival blue greedy hostility 40
+hard when round 4 blue rank1 56 110 109
+hard par 9
+
+level 104
+after 102
+coins 1
+par 7
+say start hood low
+say start needle calm
+say start hood thinking
+say start ring thinking
+say start ring calm
+say midway ring calm
+say midway hood calm
+say midway hood surprised
+say win needle glad
+say win needle calm
+say win ring low
+say again needle calm
+say again ring low
+say hardstart needle glad
+say hardstart ring low
+say visit needle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue panels crossing again
+learnt red rank2
+learnt blue panels crossing again
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 0 6
+like 102
+rival blue greedy hostility 0
+race blue shell keep
+ground ice
+colours violet
+north
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
+red 11 13 65-66 68-69
+blue 53-54 56-57 110 112-113 143
+base 68 54
+panels 53 112 143
+red rank1 65 66 69
+blue rank1 57 113
+when round 4 blue rank1 56 110
+hard stock red 7 8
+hard blue rank2 57 113
+hard blue rank1 53 112 143
+hard rival blue greedy hostility 0
+hard par 8
+
+level 105
+after 102
+coins 1
+par 7
+say start hood low
+say start ring calm
+say start needle calm
+say start hood glad
+say midway needle glad
+say midway ring surprised
+say midway hood glad
+say win needle glad
+say win needle calm
+say win hood low
+say win ring calm
+say again needle calm
+say again ring low
+say hardstart needle worried
+say hardstart ring low
+say visit needle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 4 6
+like 102
+rival blue short hostility 40
+race red shell
+race blue basalt keep
+ground ice
+colours violet
+north
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
+red 53-54 56-57 110 112-113 143
+blue 11 13 65-66 68-69
+base 54 68
+panels 53 112 143
+red rank1 57 113
+blue rank1 65 66 69
+when round 4 red rank1 56 110
+hard stock red 6 8
+hard stock blue 6 6
+hard blue rank2 65 66
+hard blue rank1 69
+hard rival blue greedy hostility 60
+hard par 8
+
+level 106
+after 103 104 105
+gives again
+coins 2
+par 6
+say start hood low
+say start ring calm
+say start needle calm
+say start ring thinking
+say start ring calm
+say midway hood calm
+say midway ring surprised
+say midway hood thinking
+say midway2 needle worried
+say midway2 needle low
+say midway2 ring alarm
+say win hood glad
+say win needle calm
+say win needle thinking
+say win needle surprised
+say win ring calm
+say win needle glad
+say win hood glad
+say win needle calm
+say win ring glad
+say again needle glad
+say hardstart needle worried
+say hardstart ring low
+say visit needle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 5 8
+stock blue 0 6
+like 102
+rival blue greedy hostility 30
+race blue shell keep
+ground ice
+colours ink
+north
+land 3-4 8 11 13 23-24 53-58 64-69 102-104 106-107 109-110 112-113 120-122 143 151-152
+red 11 13 65-66 68-69
+blue 53-54 56-57 110 112-113 143
+base 68 54
+panels 53 112 143
+red rank1 65 66 69
+blue rank1 57 113
+when round 4 blue rank1 56 110
+when round 4 ore blue 3
+when round 6 blue rank1 57 113
+when round 6 colours violet
+hard stock red 4 8
+hard stock blue 3 6
+hard rival blue greedy hostility 40
+hard when round 4 blue rank1 56 110
+hard when round 5 blue rank1 57 113
+hard when round 5 colours violet
+hard when round 7 colours ink
+hard when round 8 blue rank1 57 113
+hard when round 8 colours violet
+hard par 6

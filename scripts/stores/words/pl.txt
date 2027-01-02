@@ -11,21 +11,61 @@ tuff.text: Zdobądź Tuf
 obsidian.name: Przysługa dla Kaptura
 obsidian.text: Zdobądź Obsydian
 galena.name: Wyłączone
-galena.text: Zdobądź Galena
+galena.text: Zdobądź Galenę
 amber.name: Kolejka się ruszyła
 amber.text: Zdobądź Bursztyn
 flint.name: Dobrzy sąsiedzi
 flint.text: Zdobądź Krzemień
 granite.name: Mury sprawdzone
 granite.text: Zdobądź Granit
+jet.name: Lampka do czytania
+jet.text: Zdobądź Gagat
+slate.name: Państwa ostrzegano
+slate.text: Zdobądź Łupek
+mica.name: Nic straconego
+mica.text: Zdobądź Mikę
+pyrite.name: Zadowoleni klienci
+pyrite.text: Zdobądź Piryt
+pumice.name: Lecimy zgodnie z planem
+pumice.text: Zdobądź Pumeks
+onyx.name: Prawie na pewno
+onyx.text: Zdobądź Onyks
+salt.name: Może dokładeczkę?
+salt.text: Zdobądź Sól
+chalk.name: O jedno pole za dużo
+chalk.text: Zdobądź Kredę
+opal.name: Bez komentarza
+opal.text: Zdobądź Opal
+jasper.name: Nie ma na co narzekać
+jasper.text: Zdobądź Jaspis
+gneiss.name: Papiery w porządku
+gneiss.text: Zdobądź Gnejs
+quartz.name: I znowu dzień dobry
+quartz.text: Zdobądź Kwarc
+marble.name: Dopiero druga strona
+marble.text: Zdobądź Marmur
+clay.name: Nic ci się nie stanie
+clay.text: Zdobądź Glinę
+agate.name: Ani mru-mru
+agate.text: Zdobądź Agat
+coral.name: Proszę nie odkładać słuchawki
+coral.text: Zdobądź Koral
+garnet.name: Ten prawdziwy
+garnet.text: Zdobądź Granat
+krateron.name: Obiecana wszystkim
+krateron.text: Zdobądź Krateron
 planets21.name: Dwadzieścia jeden
 planets21.text: Zdobądź 21 planet
+planets50.name: Pięćdziesiąt
+planets50.text: Zdobądź 50 planet
+planets100.name: Sto
+planets100.text: Zdobądź 100 planet
 hard1.name: Jeszcze raz
-hard1.text: Zdobądź planetę na trudno
+hard1.text: Zdobądź planetę przy drugiej wizycie
 hard10.name: Ostrzej
-hard10.text: Zdobądź 10 planet na trudno
+hard10.text: Zdobądź 10 planet przy drugiej wizycie
 hard21.name: Ostrzej się nie da
-hard21.text: Zdobądź 21 planet na trudno
+hard21.text: Zdobądź 21 planet przy drugiej wizycie
 full1.name: Nic dodać
 full1.text: Zdobądź 100 punktów na planecie
 full10.name: W punkt
@@ -50,6 +90,12 @@ learn5.name: Wszystko w lot
 learn5.text: Odblokuj 5 zdolności w jednej grze
 spires50.name: Licz iglice
 spires50.text: Skrusz 50 iglic
+hold.name: Ciągle tu jesteśmy
+hold.text: Przetrwaj do ostatniej tury i zdobądź planetę
+fog.name: Przejaśnia się
+fog.text: Zdobądź planetę we mgle
+favour.name: Stokrotne dzięki
+favour.text: Zrób komuś przysługę
 free1.name: Nowe tereny
 free1.text: Zdobądź planetę w wolnej grze
 free10.name: Daleko od domu
@@ -64,7 +110,7 @@ week5.name: Jak co tydzień
 week5.text: Zdobądź planetę tygodnia w 5 różnych tygodniach
 
 board.score.name: Wynik
-board.score.text: Najlepsze wyniki ze wszystkich planet, zwykłe i trudne, razem
+board.score.text: Najlepsze wyniki ze wszystkich planet, z pierwszej i drugiej wizyty, razem
 board.week.name: Planeta tygodnia
 board.week.text: Twoja najlepsza próba w tygodniu. Mniej tur i strat to więcej punktów
 challenge.week.name: Planeta tygodnia

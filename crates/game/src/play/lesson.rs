@@ -633,6 +633,19 @@ mod tests {
         assert_eq!(table.game().tally().dark, 0);
     }
 
+    #[test]
+    fn a_lesson_in_a_low_window_leaves_the_base_away_from_the_rim() {
+        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
+        for planet in [32, 48] {
+            let table = Table::on(window, None, Play::start(planet, false));
+            assert_eq!(read(&table), Some(Lesson::Unit));
+            let Some([Some(Press::Go(base)), _]) = Lesson::Unit.leads(table.game()) else { unreachable!() };
+            let stage = table.play.stage.as_ref().unwrap();
+            let ([_, y], [_, middle, radius]) = (stage.at(base, 0.0).unwrap(), stage.air().unwrap());
+            assert!(f64::from(y) > middle - radius / 4.0, "{planet}: {y} of {middle}, {radius}");
+        }
+    }
+
     /// A tablet has no room for the scene, and what nobody sees asks for no picture.
     #[test]
     fn a_lesson_without_its_scene_comes_to_rest() {

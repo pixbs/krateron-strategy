@@ -14,6 +14,7 @@ use rules::{
 };
 
 use crate::achievements::Feats;
+use crate::favours::{self, Deeds};
 use crate::free::scenery;
 use crate::place::Shared;
 use crate::play::fog;
@@ -68,14 +69,17 @@ pub struct Table {
     pub seats: [Seat; 3],
     /// What those look like who sit there, also while nobody does.
     pub looks: [Look; 3],
-    /// Percent of the land that wins.
-    pub land: u32,
+    /// What wins: a share of the land, or holding out.
+    pub goal: Goal,
 }
+
+/// What wins in free play as long as nothing else is chosen.
+pub const LAND: Goal = Goal::Land { percent: 60, turns: 3 };
 
 impl Default for Table {
     fn default() -> Self {
         let looks = [Race::Keep, Race::Saucer, Race::Tether].map(Look::from);
-        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, land: 60 }
+        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, goal: LAND }
     }
 }
 
@@ -89,7 +93,7 @@ impl Table {
     pub(crate) fn terms(&self, own: Look, home: Home) -> Terms {
         let [yellow, green, blue] = self.looks;
         let scenery = Scenery { looks: [own, yellow, green, blue], home, ..Scenery::default() };
-        Terms { seats: Some(self.seats), land: Some(self.land), scenery, ..Terms::default() }
+        Terms { seats: Some(self.seats), goal: Some(self.goal), scenery, ..Terms::default() }
     }
 }
 
@@ -98,8 +102,8 @@ impl Table {
 pub(crate) struct Terms {
     /// Who plays against red, as many as the number of the planet says. None: as the level says.
     pub seats: Option<[Seat; 3]>,
-    /// Percent of the land that wins, in place of what the level says.
-    pub land: Option<u32>,
+    /// What wins, in place of what the level says.
+    pub goal: Option<Goal>,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -122,7 +126,7 @@ pub struct Match {
     begun: usize,
     tally: Tally,
     /// What was there before each command of this turn. Empty while a rival thinks.
-    undo: Vec<(State, Tally)>,
+    undo: Vec<(State, Tally, Deeds)>,
     /// The rival whose turn it is.
     mind: Option<Mind>,
     ahead: VecDeque<Ahead>,
@@ -133,6 +137,7 @@ pub struct Match {
     /// A rival has held enough land at the end of his turn.
     late: bool,
     pub(crate) feats: Feats,
+    deeds: Deeds,
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     /// What the player knows of a planet in fog.
@@ -268,9 +273,12 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         return begin_with(shared, number, terms);
     }
     // On a planet of the map the player can learn what was found. The list in its file is the least it needs.
-    let found = level.hard.is_some().then(|| {
+    // Where nothing can be bought nothing is learnt either.
+    let first = &played(level, hard).first;
+    let closed = first.allow.is_empty() && learnable(first, PLAYER).is_empty();
+    let found = (level.hard.is_some() && !closed).then(|| {
         let mut found = shared.save.found();
-        found.extend(learnable(&played(level, hard).first, PLAYER));
+        found.extend(learnable(first, PLAYER));
         found.sort_unstable();
         found.dedup();
         found
@@ -279,7 +287,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    begin_with(shared, number, Terms { seats: None, land: None, hard, easier, found, scenery })
+    begin_with(shared, number, Terms { seats: None, goal: None, hard, easier, found, scenery })
 }
 
 /// The same, where it is known how it begins.
@@ -355,8 +363,8 @@ impl Match {
                 }
             }
         }
-        if let (Some(land), Goal::Land { percent, .. }) = (terms.land, &mut state.goal) {
-            *percent = land;
+        if let Some(goal) = terms.goal {
+            state.goal = goal;
         }
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;
@@ -372,6 +380,7 @@ impl Match {
             like: level.like.unwrap_or(level.id),
             terms,
             rivals,
+            deeds: Deeds::new(&state),
             state,
             commands: Vec::new(),
             passed: Vec::new(),
@@ -543,6 +552,7 @@ impl Match {
         }
         if met {
             self.tally.met.get_or_insert(self.tally.turns);
+            self.deeds.pass();
         }
         Ok(shown)
     }
@@ -561,8 +571,9 @@ impl Match {
     fn take(&mut self, command: Command, next: State, events: &[Event]) {
         let side = self.state.side;
         let before = std::mem::replace(&mut self.state, next);
-        let tally = self.tally;
+        let (tally, deeds) = (self.tally, self.deeds.clone());
         self.tally.add(command, events, &before);
+        self.deeds.add(command, events, (side, &self.state));
         self.changed();
         self.commands.push(command);
         if command == Command::End {
@@ -581,7 +592,7 @@ impl Match {
             self.before = None;
             self.begin();
         } else if self.mind.is_none() {
-            self.undo.push((before, tally));
+            self.undo.push((before, tally, deeds));
         }
     }
 
@@ -592,10 +603,17 @@ impl Match {
             return;
         }
         let commands = self.commands[self.begun..].iter().copied();
-        self.feats.add(self.undo.iter().map(|(before, _)| before).zip(commands));
+        self.feats.add(self.undo.iter().map(|(before, ..)| before).zip(commands));
         if self.state.learnt[PLAYER as usize].len() >= self.knew + 5 {
             self.feats.done.push("learn5");
         }
+        self.feats.favours = self.favours();
+    }
+
+    /// The favours that it has done by now, by their ids, whether they stand open or not.
+    pub(crate) fn favours(&self) -> Vec<&'static str> {
+        let done = favours::all().iter().filter(|favour| favour.is_done(&self.deeds, &self.state));
+        done.map(|favour| favour.id).collect()
     }
 
     /// The rival whose turn it is chooses one more command, after those he has chosen. False: his turn has its end.
@@ -632,11 +650,11 @@ impl Match {
 
     /// Takes the last command of this turn back, or a new start. False if there is none.
     pub fn undo(&mut self) -> bool {
-        let Some((state, tally)) = self.undo.pop() else {
+        let Some((state, tally, deeds)) = self.undo.pop() else {
             let left = self.before.take();
             return left.map(|left| *self = *left).is_some();
         };
-        (self.state, self.tally) = (state, tally);
+        (self.state, self.tally, self.deeds) = (state, tally, deeds);
         self.changed();
         self.commands.pop();
         true
@@ -645,7 +663,7 @@ impl Match {
     /// Where the last command took the base of a rival.
     pub fn fell(&self) -> Option<TileId> {
         let Some(Command::Move { to, .. }) = self.commands.last() else { return None };
-        self.undo.last().filter(|(before, _)| before.tiles[*to].cover == Cover::Base).map(|_| *to)
+        self.undo.last().filter(|(before, ..)| before.tiles[*to].cover == Cover::Base).map(|_| *to)
     }
 
     /// The commands to save. The open turn of a rival is left out: it comes again the same.
