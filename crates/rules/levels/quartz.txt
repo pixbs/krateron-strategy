@@ -5,7 +5,7 @@ star hole 17
 say loss needle glad
 
 level 102
-coins 2
+coins 1
 par 6
 say start hood worried
 say start hood low
@@ -55,7 +55,7 @@ hard par 9
 
 level 103
 after 102
-coins 2
+coins 1
 par 8
 say start hood low
 say start ring calm
@@ -105,7 +105,7 @@ hard par 9
 
 level 104
 after 102
-coins 2
+coins 1
 par 7
 say start hood low
 say start needle calm
@@ -155,7 +155,7 @@ hard par 8
 
 level 105
 after 102
-coins 2
+coins 1
 par 7
 say start hood low
 say start ring calm
@@ -207,7 +207,7 @@ hard par 8
 level 106
 after 103 104 105
 gives again
-coins 3
+coins 2
 par 6
 say start hood low
 say start ring calm
