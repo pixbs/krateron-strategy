@@ -13,27 +13,27 @@ Lost things. Planets 66 to 68, `pyrite.txt`. 66 first, then 67, then 68: each is
 | What was lost | His visitors, the way to his own door, and the ore, which is "somewhere safe" |
 | Who speaks | Hood, Ring. The buyers and the troop say nothing |
 | Sides | Blue: units of the stealth keep, buildings of the saucer. On 66 and 67 the buyers, on 68 his old troop at the presses |
-| The look | Moor in violet, and all three exactly alike: the same land tile for tile, the same spires at the start. So one empty map does for all. What differs is who sits where, and what the buyers built. 68 has `fog mist`: the one place for which one would need a map, and by then one knows it |
+| The look | Moor in violet, and all three exactly alike: the same land tile for tile, the same spires at the start. So one empty map does for all. What differs is who sits where, and what the buyers built. All three open with north up, `north`, or one would not know it again. 68 lies in `fog`: the one place for which one would need a map, and by then one knows it |
 | Gives | 66: Salvage |
 | Left out | 69 and 70. A fourth and a fifth match on the same land had no idea but two rivals, as in The garden |
 
 ## The one land
 
-All three planets are this, n 4, 38 tiles of land. Its parts have the same names in every talk, so that one knows them in the fog.
+All three planets are this, n 5, 38 tiles of land. From afar: a bag with a handle, and an ear on each side. Its parts have the same names in every talk, so that one knows them in the fog.
 
 - A lake of five tiles in the middle, land all around it.
-- **The neck**: north of the lake the land is one tile wide.
-- **The moor**: south of the lake it is four tiles wide. A hill of four spires at the shore.
-- **Two half islands**, west and east, each joined to the rest by a **door** two tiles wide.
-- **The landing**: four tiles at the south rim of the moor.
+- **The neck**: north of the lake the land is an arc of six tiles, one tile wide.
+- **The moor**: south of the lake, three to five tiles wide. A hill of two spires lies on the straight way from the landing to the lake.
+- **Two half islands**, west and east, five tiles each, joined to the rest by a **door** two tiles wide.
+- **The landing**: four tiles that run into the sea at the south rim of the moor.
 
 ## The planets
 
 | Planet | Idea of its own | Red starts with | Blue: how it plays, hostility, has, starts with | Won by | How it is lost | Midway |
 |---|---|---|---|---|---|---|
-| 66 A fair price | The buyers take their ore back in kind: each drill and each tile of panels of Red that they take is 2 ore to them. What one builds near them pays their units. One builds behind the door, or not at all | west half island: base, 5 tiles, 2 units, 8 ore. A drill and a tile of panels stand outside the door | short 60, Rank 2, Salvage; east half island: base, 6 tiles, 2 units | 60 % for 3 turns | They get rich on Red's own buildings: each is two units to them | `when round 4`: `give blue` three tiles at the landing with two units: the next boat |
-| 67 The straight line | The same land from the other door. These buyers drew the shortest way on the empty map and built it: seven buildings in a row, four tiles of panels and three drills, from their door straight to the lake, and on from the far shore to Red's door. Red has Salvage now: each building is 2 ore, and the line pays for its own end | east half island: base, 5 tiles, 2 units, one of rank 2, 5 ore. Has learnt Salvage | short 40, Rank 2; west half island: base, 6 tiles, 2 units, and the line: seven tiles of his across the moor | 60 % for 3 turns | One leaves the line alone: its panels feed his units and its drills pay for them | `when tile` the building at the shore `taken`: `ore red 4`, the toll box |
-| 68 The print shop, last | The same land a third time, in fog. One has no map and needs none: one has taken this land twice. The neck is north of the lake, the doors lie west and east. Memory is the map | the landing: base, 4 tiles, 2 units, 8 ore. Has learnt Salvage | short 40, Rank 2; a press on each half island: base, 5 tiles, a drill, a tile of panels and 2 units each. The west one is his shop | 60 % for 3 turns | One guesses the doors wrong in the fog, and they come round the lake by the neck one forgot | `when base` of the west press `falls`: `ore red 8`, the till |
+| 66 A fair price | The buyers take their ore back in kind: each drill and each tile of panels of Red that they take is 2 ore to them. What one builds near them pays their units. One builds behind the door, or not at all | west half island: base, 5 tiles, 4 units, 8 ore. A drill and a tile of panels stand outside the door | short 40, Salvage, can learn Rank 2; east half island: base, 6 tiles, 1 unit, no ore | 60 % for 3 turns, turn 6 | They get rich on Red's own buildings: each is two units to them | `when round 3`: `give blue` four tiles at the landing with two units, the next boat. It lands beside the panels, and takes them in the same round if nobody stands there |
+| 67 The straight line | The same land from the other door. These buyers drew the shortest way on the empty map and built it: six buildings in a row, three tiles of panels, two drills and the toll house, from their door straight to the lake, and on from the far shore to Red's door. Red has Salvage now: each building is 2 ore, and the line pays for its own end | east half island: base, 5 tiles, 2 units, one of rank 2, 6 ore. Has learnt Salvage | short 40, Rank 2; west half island: base, 8 tiles, 2 units beside the line, 1 ore. On the far shore the toll house, a base with a tile of panels | 60 % for 3 turns, turn 6 | One leaves the line alone: its panels feed his units and its drills pay for them | `when base` of the toll house `falls`: `ore red 4`, the toll box |
+| 68 The print shop, last | The same land a third time, in fog. Nobody steps where he has never seen, and sight goes two tiles and opens when the turn ends: so one cannot run to the door one remembers, one clears the way there. Which way is worth it, memory says: the hill, behind it the lake, the doors west and east of it. The troop sees no farther and has forgotten the land | the landing: base, 4 tiles, 2 units, 8 ore. Has learnt Salvage | short 40, Rank 2; a press on each half island: base, 5 tiles, a drill, a tile of panels, 2 units and 1 ore each. The west one is his shop | 60 % for 3 turns, turn 8 | One guesses the doors wrong in the fog, and they come round the lake by the neck one forgot | `when base` of the west press `falls`: `ore red 8`, the till |
 
 Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Panels, Drill and the Salvage that 66 gives.
 
@@ -47,9 +47,11 @@ The first row is the same on all three, as the map is.
 
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
-| 66 | They looked for the small print on the map. There is none | A boat lands in round 2 as well. Blue starts with 5 ore more |
+| 66 | They looked for the small print on the map. There is none | The boat lands in round 2, a second one in round 4. Blue has Rank 2, a unit more and 14 ore |
 | 67 | They drew the line again, and now somebody stands on it so that it stays | A unit on every second building, one of them of rank 2 |
-| 68 | The troop has moved the presses: the light is better there | The presses stand at the neck and on the moor. The land is as one knows it, they are not where they were. Two units more |
+| 68 | The troop has moved the presses: the light is better there | One press stands on the neck, the other at the shore below the west door. From the landing one sees neither. His shop is the one on the neck |
+
+Played hard each rival is one step sharper, as everywhere. Turn 6, 7 and 8. The good bot wins 68, 42 and 47 of 100, normal 100, 75 and 75.
 
 ## The words
 
@@ -61,7 +63,7 @@ The first row is the same on all three, as the map is.
 | start | Hood, glad | A map to my base. Nobody visits it. So I made it easy to find. |
 | start | Ring, low | This map is empty, Hood. They want their ore back. |
 | start | Hood, calm | It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe. |
-| start | Ring, calm | They take it back in kind: 2 ore for each drill and each panels of ours that they take. |
+| start | Ring, calm | So they help themselves: each drill and each tile of panels of ours that they take is 2 ore to them. |
 | midway | Hood, worried | More of them. That is the boat from the south. I sold a great many maps. |
 | midway | Ring, angry | How many? |
 | midway | Hood, low | Four hundred. It is always the same map. That saved a lot of drawing. |
@@ -69,7 +71,7 @@ The first row is the same on all three, as the map is.
 | win | Ring, angry | You will pay them back. |
 | win | Hood, thinking | As soon as I know where safe is. But look what they left. Drills, panels. Nobody wants those. |
 | win | Hood, glad | I call it Salvage. 2 ore a piece. You may have it. I take only a small share. |
-| win | Ring, calm | He takes no share. Salvage is yours: 2 ore for each drill, panels or tower you take. |
+| win | Ring, calm | He takes no share. Salvage is yours: 2 ore for each drill, tile of panels or tower you take. |
 | again | Hood, worried | Them again. Tell them I am another one. There are many hoods. |
 | hardstart | Hood, worried | They looked for the small print on the map. There is none. Now they are twice as cross. |
 | hardstart | Ring, low | A second boat lands early. And they have saved ore for this. |
@@ -79,10 +81,10 @@ The first row is the same on all three, as the map is.
 | When | Who | Words |
 |---|---|---|
 | start | Hood, glad | A new planet. Completely different. Look, here the lake is on the left. |
-| start | Ring, calm | It looks exactly like the last one. Moor, lake, neck. Every planet of this sun does. |
+| start | Ring, calm | It looks exactly like the last one. Moor, lake, thin neck. Every planet of this sun does. |
 | start | Hood, calm | That is why one map does for all of them. I am not wasteful. |
 | start | Hood, angry | These buyers drew a straight line on theirs and built it. They take a toll, for the way to my base. |
-| start | Ring, thinking | Seven buildings in a row across the moor, drills and panels. The line runs straight into the lake. |
+| start | Ring, thinking | Six buildings in a row across the moor, drills and panels. The line runs straight into the lake. |
 | start | Ring, calm | You know Salvage now: each building you take is 2 ore. Take the line apart. It pays for itself. |
 | midway | Ring, thinking | Here the line stops at the water. It goes on at the far shore. |
 | midway | Hood, glad | They are waiting for the lake to dry. Look, they left the toll box. 4 ore. |
