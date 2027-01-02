@@ -91,6 +91,10 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 - "So it is not a no" is said when Hood joins, and as the last line of the game. Nowhere between.
 - The light: Galena leaves one on for somebody who may come home, Mica keeps it on for somebody who came, Krateron switches all on for everybody.
 
+### The open sky, galaxies without an end
+
+Everybody stayed on Krateron, it is full, and nobody said no. At home each of the sixteen has small wishes, and for each wish there is a planet. No story goes on there: each planet stands alone, one line before, one after. They are met a second time long after, so no line says "at last" or "never again", and none says how many live there or where: the maps are not made by hand. The words: `crates/game/words/en/sky.txt`. How galaxies and planets come about: `docs/play.md`, "The open sky".
+
 ## Figures
 
 | Name | Speaks for | Drawn |

@@ -282,3 +282,73 @@ pub fn reach(count: u32) {
     }
     WHOLE.set(Some((count, Box::leak(Box::new(whole)))));
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::state::{Goal, Side};
+
+    #[test]
+    fn a_planet_is_found_by_its_number() {
+        for id in [SKY, SKY + 1, SKY + 47, SKY + 1234] {
+            assert_eq!(Place::of(id).unwrap().id(), id);
+        }
+        let last = Place { galaxy: 2, system: 3, planet: 2 };
+        assert_eq!((last.id(), Place::of(SKY - 1), Place::of(FREE)), (SKY + 35, None, None));
+        assert!(Place::all(2).map(Place::id).eq(SKY + 24..SKY + 36));
+    }
+
+    #[test]
+    fn in_four_galaxies_everybody_asks_for_all_his_wishes_once() {
+        assert_eq!((design().themes.len(), design().wishes.len(), maps().len() % 12), (8, 48, 0));
+        for round in 0..4 {
+            let places = (4 * round..4 * round + 4).flat_map(Place::all);
+            let mut wishes: Vec<&str> = places.map(|place| place.wish().id).collect();
+            wishes.sort_unstable();
+            wishes.dedup();
+            assert_eq!(wishes.len(), 48);
+        }
+    }
+
+    #[test]
+    fn the_sky_goes_on_without_an_end_and_looks_like_the_map() {
+        let by_hand = [level::map().clouds.len(), level::map().galaxies.len(), level::map().planets.len()];
+        let count = || [clouds().len(), galaxies().len(), planets().len()];
+        assert_eq!(count(), by_hand);
+        // Farther than there are maps.
+        let all = measured() + 3;
+        reach(all);
+        let [clouds, galaxies, planets] = by_hand.map(|count| count as u32);
+        assert_eq!(count().map(|count| count as u32), [clouds + all, galaxies + 4 * all, planets + 12 * all]);
+        let lands = |level: &Level| level.first.tiles.iter().map(|tile| tile.land).collect::<Vec<_>>();
+        let sky = &super::planets()[by_hand[2]..];
+        for (at, level) in sky.iter().enumerate() {
+            let place = Place::of(level.id).unwrap();
+            assert_eq!(place.id(), SKY + at as u32);
+            let is_last = place.planet == 2;
+            assert_eq!((level.after.len(), level.coins), if is_last { (2, 1) } else { (0, 0) });
+            let goal = matches!(
+                (place.wish().aim, level.first.goal),
+                (Aim::Land | Aim::Base, Goal::Land { .. })
+                    | (Aim::Ore, Goal::Ore(_))
+                    | (Aim::Energy, Goal::Energy(_))
+                    | (Aim::Hold, Goal::Hold(_))
+            );
+            assert!(goal && level.par.is_some() && level.hard.is_some() && level.races[0].0 != Side::Red);
+        }
+        // The next one of a theme is another map.
+        assert_ne!(lands(&sky[0]), lands(&sky[96]));
+        reach(1);
+        assert_eq!(super::clouds().last().map(|cloud| of_cloud(&cloud.id)), Some(Some(0)));
+        reach(0);
+        assert_eq!(count(), by_hand);
+    }
+
+    #[test]
+    fn a_solar_system_has_another_name_when_its_galaxy_comes_again() {
+        let names: Vec<u32> = (0..64).map(|system| name_of(&format!("sun-{system}")).unwrap()).collect();
+        assert!(names[..32].iter().copied().eq(0..32));
+        assert!(names[32..].iter().zip(&names).all(|(later, first)| later != first));
+        assert_eq!(name_of("flint"), None);
+    }
+}

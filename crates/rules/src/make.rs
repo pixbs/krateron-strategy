@@ -1,6 +1,7 @@
 //! Planets for free play. Every side sees the same land: the ball turned or mirrored lays one side on the next.
 
 use std::collections::{HashSet, VecDeque};
+use std::sync::OnceLock;
 
 use crate::board::neighbours;
 use crate::level::{LOGICS, Level, Logic, Rival, read_levels};
@@ -154,7 +155,7 @@ impl Map {
         let poles: Vec<Vec<usize>> =
             orbit(pole.expect("a planet has tiles")).map(|at| steps(n, at)).collect();
         let from_pole = &poles[0];
-        let base = random.pick(&seats(n, &same, &poles));
+        let base = random.pick(&seats(n, same, &poles));
         let bases: Vec<TileId> = orbit(base).collect();
         let far: Vec<Vec<usize>> = bases.iter().map(|&base| steps(n, base)).collect();
         let nearest = |at: TileId| far.iter().map(|far| far[at]).min().unwrap_or(0);
@@ -250,8 +251,14 @@ fn steps(n: usize, from: TileId) -> Vec<usize> {
     steps
 }
 
-/// Where each tile comes to lie when the first side is laid on each side. The first way changes nothing.
-fn same(n: usize, sides: usize) -> Vec<Vec<TileId>> {
+/// Where each tile comes to lie when the first side is laid on each side. The first way changes nothing. Looked for once:
+/// the map of the open sky makes many planets.
+fn same(n: usize, sides: usize) -> &'static [Vec<TileId>] {
+    static ALL: [OnceLock<Vec<Vec<TileId>>>; 9] = [const { OnceLock::new() }; 9];
+    ALL[(n - 4) * 3 + sides - 2].get_or_init(|| find_same(n, sides))
+}
+
+fn find_same(n: usize, sides: usize) -> Vec<Vec<TileId>> {
     let all = || ways(n);
     let still: Vec<TileId> = (0..10 * n * n + 2).collect();
     let then = |first: &[TileId], next: &[TileId]| first.iter().map(|&at| next[at]).collect::<Vec<_>>();

@@ -925,6 +925,57 @@ mod tests {
         base 2 16
         red rank1 1";
 
+    /// Wins a planet of the open sky: what it brought.
+    fn win_far(save: &mut Save, place: sky::Place) -> Win {
+        let mut level = place.level();
+        assert!(save.is_open(&level) && !save.has_won(&level), "{place:?}");
+        level.first.winner = Some(PLAYER);
+        save.playing = Some(Match::with(&level, Terms::default()));
+        save.win(&level).unwrap()
+    }
+
+    #[test]
+    fn the_open_sky_begins_after_the_last_planet_and_is_kept_in_numbers() {
+        let by_hand = planets().len();
+        let won = |count: usize| -> String {
+            planets()[..count].iter().map(|planet| format!("best {} 90\n", planet.id)).collect()
+        };
+        let read = |text: &str| {
+            let save = Save::read(&format!("map 2\n{text}"), &[]);
+            save.reach();
+            (save, sky::planets().len())
+        };
+        assert_eq!(read(&won(by_hand - 1)).1, by_hand);
+        let (mut save, count) = read(&won(by_hand));
+        assert_eq!((count, sky::galaxies().len()), (by_hand + 12, galaxies().len() + 4));
+        // The first system opens, then two in any order, then the last one, each for a coin.
+        let (coins, all) = (save.coins(), save.all_coins());
+        let [first, last] = [0, 9].map(|at| sky::Place::all(0).nth(at).unwrap());
+        assert!(save.is_open(&first.level()) && !save.is_open(&last.level()));
+        for (at, place) in sky::Place::all(0).enumerate() {
+            let win = win_far(&mut save, place);
+            assert_eq!((win.coins, win.gives), (u32::from(at % 3 == 2), None));
+            save = read(&save.to_string()).0;
+            assert_eq!(save.coins() as usize, coins as usize + (at + 1) / 3);
+        }
+        // Of a galaxy that is complete only its number stays, and the next one is there.
+        assert_eq!((save.sky, save.all_coins(), sky::planets().len()), (1, all, by_hand + 24));
+        let text = save.to_string();
+        assert!(text.contains("\nsky 1\n") && !text.contains(" 1000"), "{text}");
+        assert!(save.has_won(&last.level()));
+        let next = sky::Place { galaxy: 1, ..first };
+        win_far(&mut save, next);
+        // A device that is behind takes nothing away.
+        let (behind, _) = read(&format!("{}best {} 90\n", won(by_hand), last.id()));
+        let mut joined = read(&behind.to_string()).0;
+        joined.join(save);
+        assert_eq!((joined.sky, joined.coins()), (1, coins + 4));
+        assert!(joined.has_won(&next.level()) && !joined.best.contains_key(&last.id()));
+        // A match there goes on.
+        joined.playing = Some(Match::start(&sky::Place { planet: 1, ..next }.level()));
+        assert_eq!(read(&joined.to_string()).0.playing.unwrap().level(), next.id() + 1);
+    }
+
     #[test]
     fn a_skill_is_undone_and_saved() {
         let levels = read_levels(LEVEL).unwrap();
