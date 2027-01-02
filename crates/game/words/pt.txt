@@ -6,6 +6,7 @@
 #   Hood       Capuz, he. His cloak is "capa"
 #   Machine    Máquina, "ela"         Officer    Funcionário, at a counter too
 #   Lady       Senhora                Commander  Comandante
+#   Siren      Sirene, "ela"          Knight     Cavaleiro          Pilot  Piloto
 #
 # The galaxies, by the everyday name of the rock:
 #   Tufo, Obsidiana, Galena, Âmbar, Sílex (flint), Granito
@@ -266,6 +267,7 @@ dear.ore: Custa {price} de minério, você tem {ore}.
 dear.energy: Custa {price} de energia, você tem {energy}.
 
 turn.theirs: Agora é a vez dele.
+turn.name: Vez do {side}
 climbs.name: Os preços sobem
 climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
 climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
@@ -427,6 +429,7 @@ gift-text.sharp: Os rivais mais astutos no jogo livre.
 
 end.name: {planet}|ficou com o {side}
 end.name side=red: {planet}|está com você
+end.won: O {side}|venceu
 end.turns: Turnos
 end.units-lost: Unidades perdidas
 end.bases-lost: Bases perdidas
@@ -544,6 +547,9 @@ who.officer: Funcionário
 who.ticket: Funcionário
 who.lady: Senhora
 who.commander: Comandante
+who.siren: Sirene
+who.knight: Cavaleiro
+who.pilot: Piloto
 
 said.unit: unidade, patente {rank}
 said.free: livre
