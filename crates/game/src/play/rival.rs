@@ -210,7 +210,7 @@ impl Watch {
         let (first, last) = (&game.ahead()[0], &game.ahead()[count - 1]);
         let way = moved(first).filter(|_| count == 1);
         let learnt = match first.command {
-            Command::Learn(_, skill) if count == 1 && !fog => Some(skill),
+            Command::Learn(_, skill) if count == 1 => Some(skill),
             _ => None,
         };
         let events: Vec<Event> =
@@ -305,9 +305,10 @@ impl Watch {
     }
 }
 
-/// The planet shows it, or the edge. What others learn is not told in fog: R-FOG-05.
+/// The planet shows it, or the edge. In fog what he learns is told only if the player has met him: R-FOG-05.
 fn seen(ahead: &Ahead) -> bool {
-    let learns = matches!(ahead.command, Command::Learn(..)) && ahead.next.fog.is_none();
+    let knows = |skill| ahead.next.learnt[ahead.next.side as usize].contains(skill);
+    let learns = matches!(&ahead.command, Command::Learn(_, skill) if knows(skill));
     learns || !places(his(ahead)).is_empty()
 }
 

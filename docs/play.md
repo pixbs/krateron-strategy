@@ -113,7 +113,7 @@ Only where a level says `fog`: a few planets, for one story each. The rules: `do
 | A unit goes out | No cloud moves before the turn ends. Then all that is new opens at once |
 | A tap on clouds | The plate: you have not been here yet, no unit goes in before it clears. What can be reached is bright only where one sees |
 | A tile seen before | A step darker, as it was seen last, no units. The plate says so |
-| The rival's turn | Only what happens in sight is shown, and the planet turns only there. A unit comes out of the clouds on its last steps. What he learns is not told. Is there nothing to see, his turn takes one second |
+| The rival's turn | Only what happens in sight is shown, and the planet turns only there. A unit comes out of the clouds on its last steps. What he learns is told only once one has met him. Is there nothing to see, his turn takes one second |
 | A base is taken | If its new place is not seen, the plate says that it is in the fog |
 | The end | The clouds are gone |
 
