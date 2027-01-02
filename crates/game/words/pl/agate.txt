@@ -1,13 +1,13 @@
-# Agate in Polish. What a line means: en/agate.txt. Klatka is a he: «szukałem», «pan», and says «Państwo». The bird: «ptak», out is «nie ma go», in is «jest». Turned away: «plecami».
+# Agate in Polish. What a line means: en/agate.txt. Klatka is a he: «szukałem», «pan», and says «Państwo». The bird: «ptak», out is «wyszedł», «nie wrócił», in is «jest». Turned away: «plecami».
 galaxy.agate: Agat
 galaxy.agate.begin.1.cage: Psst. Ciszej, proszę. Pilnuję najrzadszego ptaka na świecie. Nikt nie widział go dwa razy.
 galaxy.agate.begin.2.ring: Pana klatka jest otwarta. I pusta.
-galaxy.agate.begin.3.cage: Chwilowo go nie ma. Pomogą mi Państwo szukać? Po cichu. Nikt nie może się dowiedzieć.
+galaxy.agate.begin.3.cage: Chwilowo wyszedł. Pomogą mi Państwo szukać? Po cichu. Nikt nie może się dowiedzieć.
 galaxy.agate.begin.4.hood: Szepcze. Lubię go.
-galaxy.agate.loss.1.cage: Nie tak głośno. Proszę przegrywać po cichu. A potem wrócić. Wciąż go nie ma.
+galaxy.agate.loss.1.cage: Nie tak głośno. Proszę przegrywać po cichu. A potem wrócić. Ptak wciąż nie wrócił.
 
 planet.116: Otwarta klatka
-planet.116.card: Najrzadszego ptaka nie ma.|Szukaj go. Po cichu.
+planet.116.card: Najrzadszy ptak wyszedł.|Szukaj go. Po cichu.
 planet.116.start.1.cage: Szukać można tylko na swojej ziemi. Proszę więc zajmować ziemię. Tutejsi widzowie myślą, że ptak śpi. Niech tak zostanie.
 planet.116.start.2.cage: Tylko nie przez kładkę. Skrzypi. Ci za nią od razu się obudzą.
 planet.116.start.3.ring: Kładka to krótsza droga, ale budzi drugiego rywala. Dłuższa, wokół jeziora, nie budzi nikogo.
@@ -18,22 +18,22 @@ planet.116.win.1.cage: Na tej planecie go nie ma. Ale szukają Państwo dobrze. 
 planet.116.win.2.cage: Proszę to wziąć. Jak wylądować na obcej ziemi i od razu iść dalej. Spisałem to dla ptaka. Nigdy nie przeczytał.
 planet.116.win.3.ring: To jest Desant. Nowy oddział może się ruszyć od razu także na obcej ziemi. Masz tę zdolność od następnej planety.
 planet.116.win.4.cage: Może jest na następnej planecie. Albo na jeszcze następnej. Podobno lubi podróże.
-planet.116.again.1.cage: Psst. To znowu Państwo. Ciszej. Wciąż go nie ma, a oni wciąż myślą, że śpi.
+planet.116.again.1.cage: Psst. To znowu Państwo. Ciszej. Ptak wciąż nie wrócił, a oni wciąż myślą, że śpi.
 planet.116.hardstart.1.cage: Ktoś się wygadał. Ci za kładką śpią teraz z jednym okiem otwartym.
-planet.116.visit.1.cage: Wciąż go nie ma. Ani słowa.|I proszę stąpać cicho.
+planet.116.visit.1.cage: Wciąż nie wrócił. Ani słowa.|I proszę stąpać cicho.
 
 planet.117: Ślady
 planet.117.card: Drobne ślady na piasku.|Zdąż tam, gdzie się schodzą.
 planet.117.start.1.cage: Ślady na piasku. Drobne. Obejrzałem każdy z osobna, z bardzo bliska.
 planet.117.start.2.cage: Tutejsi czytają ślady. Mówią, że stoją Państwo na jednym z nich, i proszą, żeby z niego zejść.
-planet.117.start.3.ring: Znasz już Desant: nowy oddział rusza się od razu i na obcej ziemi. Kupuj, biegnij i zajmij przed nimi środek, tam schodzą się ramiona.
+planet.117.start.3.ring: Masz Desant: nowy oddział rusza się od razu, nawet na obcej ziemi. Kupuj, biegnij i zajmij przed nimi środek, gdzie schodzą się ramiona.
 planet.117.midway.1.ring: Trzy długie palce z przodu, jeden krótki z tyłu. Ta ziemia to ślad. Cała.
 planet.117.midway.2.cage: To nie może być mój. Mój wyszedł przez te drzwiczki. Ale ja się znam na klatkach, nie na łapach.
 planet.117.win.1.cage: Jeden ślad i żadnego drugiego. Czyli stąd odleciał. Umie latać. Tyle wiedziałem.
 planet.117.win.2.hood: A duży on jest, ten twój ptak?
 planet.117.win.3.cage: Nikt nie widział go dwa razy. A za pierwszym razem każdy jest zbyt zaskoczony, żeby patrzeć.
 planet.117.again.1.cage: Drobne ślady zabrał wiatr. Ten duży wciąż tu jest. Patrzę obok.
-planet.117.hardstart.1.cage: Ci od śladów są źli. Podeptali im Państwo ten najlepszy. Tym razem już stoją w środku.
+planet.117.hardstart.1.cage: Ci od śladów są źli. Podeptali Państwo ich najlepszy ślad. Tym razem już stoją w środku.
 planet.117.visit.1.cage: Co rano są nowe ślady.|Na razie tylko Państwa.
 
 planet.118: Mgła
@@ -62,7 +62,7 @@ planet.119.midway.2.hood: Stałem bez ruchu. W tym świetle jestem prawie biały
 planet.119.win.1.cage: Tu go nie ma. Albo jest, tylko biały. Nigdy się nie dowiemy.
 planet.119.win.2.ring: Przyszły za nami trzy ekipy. To już nie jest tajemnica.
 planet.119.win.3.cage: Jest. Nikomu nie mówiłem. Tylko prosiłem wszystkich, żeby szukali gdzie indziej.
-planet.119.again.1.cage: Wszędzie biało, wszędzie cicho. Szukałem tu bez Państwa. Możliwe, że patrzyłem prosto na niego.
+planet.119.again.1.cage: Wszędzie biało, wszędzie cicho. Pod Państwa nieobecność szukałem jeszcze raz. Możliwe, że patrzyłem prosto na niego.
 planet.119.hardstart.1.cage: Teraz tu obozują, wszystkie trzy ekipy. Mówią, że ptak zawsze wraca do bieli. Gdzieś to wyczytały.
 planet.119.visit.1.cage: Znowu biało i cicho.|Może on jest właśnie tu.
 
@@ -71,14 +71,14 @@ planet.120.card: Wszyscy przyszli się gapić.|Ptak wróci, gdy sobie pójdą.
 planet.120.start.1.cage: Znowu jesteśmy tam, gdzie wszystko się zaczęło. Wszyscy inni też. Postawili trybuny, żeby lepiej widzieć klatkę.
 planet.120.start.2.cage: Nie wróci do domu, póki się gapią. Nie znosi, kiedy się na niego patrzy. Teraz już to wiem.
 planet.120.start.3.ring: Trzy tłumy, z każdej strony. Oczyść ziemię wokół klatki. Trybuna to wieża, a z Taranem oddział rangi 2 bierze wieże.
-planet.120.midway.1.cage: Pierwsze rzędy poszły do domu. Słyszą Państwo? Skrzydła. Krąży. Nikt nie patrzy w górę.
+planet.120.midway.1.cage: Pierwsze rzędy poszły do domu. Słyszą Państwo? Skrzydła. Krąży. Proszę nie patrzeć w górę.
 planet.120.midway.2.hood: Zostawili lornetki. Mam już jedenaście.
 planet.120.win.1.cage: Poszli. Teraz proszę się odwrócić. Wszyscy. Plecami do klatki. Bardzo proszę.
 planet.120.win.2.ring: Stoimy plecami.
 planet.120.win.3.cage: Jest. Jest w domu. Słyszę go na żerdzi.
 planet.120.win.4.cage: Patrzyłem na niego całymi dniami, dzień w dzień. Dlatego wyszedł. Najlepiej go pilnuję, kiedy stoję do niego plecami.
 planet.120.win.5.hood: Ja tylko zerknę. Troszeczkę.
-planet.120.win.6.ring: Znowu go nie ma.
+planet.120.win.6.ring: Znowu wyszedł.
 planet.120.win.7.cage: Wraca, kiedy nikt nie patrzy. Zawsze wracał. Panie Kapturze. Jaki on jest?
 planet.120.win.8.hood: Byłem zbyt zaskoczony, żeby patrzeć.
 planet.120.again.1.cage: Jest. Plecami do klatki, proszę. Pan Kaptur też. Pan Kaptur przede wszystkim.

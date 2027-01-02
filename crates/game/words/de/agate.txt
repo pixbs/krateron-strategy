@@ -71,7 +71,7 @@ planet.120.card: Alle kamen, um zu gaffen.|Er kommt, wenn sie weg sind.
 planet.120.start.1.cage: Wir sind wieder am Anfang. Alle anderen auch. Sie haben Tribünen gebaut, um den Käfig besser zu sehen.
 planet.120.start.2.cage: Solange sie starren, kommt er nicht heim. Er erträgt es nicht, angesehen zu werden. Das weiß ich jetzt.
 planet.120.start.3.ring: Drei Gegner, rings um uns. Nimm das Land um den Käfig. Eine Tribüne ist ein Turm, und mit der Ramme nimmt Rang 2 auch Türme.
-planet.120.midway.1.cage: Die ersten Reihen sind nach Hause gegangen. Hören Sie. Flügel. Er kreist. Keiner sieht nach oben.
+planet.120.midway.1.cage: Die ersten Reihen sind nach Hause gegangen. Hören Sie. Flügel. Er kreist. Bitte nicht nach oben sehen.
 planet.120.midway.2.hood: Sie haben ihre Ferngläser liegen lassen. Ich habe jetzt elf.
 planet.120.win.1.cage: Sie sind weg. Nun drehen Sie sich um, alle. Rücken zum Käfig. Bitte.
 planet.120.win.2.ring: Wir sehen weg.

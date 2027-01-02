@@ -71,7 +71,7 @@ planet.120: Donde todo empezó
 planet.120.card: Vinieron todos a mirar.|Ella vuelve cuando se van.
 planet.120.start.1.cage: Estamos otra vez donde empezamos. Todos los demás también. Han montado gradas, para ver mejor la jaula.
 planet.120.start.2.cage: Mientras sigan ahí mirando, no vuelve a casa. No soporta que la miren. Ahora lo sé.
-planet.120.start.3.ring: Tres rivales, todo alrededor. Toma el terreno junto a la jaula. Una grada es una torre, y con el Ariete un rango 2 entra en ella.
+planet.120.start.3.ring: Tres rivales a nuestro alrededor. Toma el terreno junto a la jaula. Una grada es una torre, y con el Ariete un rango 2 entra en ella.
 planet.120.midway.1.cage: Las primeras filas se han ido a casa. Escuchen. Alas. Está dando vueltas. Que nadie mire hacia arriba.
 planet.120.midway.2.hood: Se dejaron los binoculares. Ya tengo once.
 planet.120.win.1.cage: Se han ido. Ahora dense la vuelta, todos. De espaldas a la jaula. Por favor.

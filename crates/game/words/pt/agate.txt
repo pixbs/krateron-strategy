@@ -62,7 +62,7 @@ planet.119.midway.2.hood: Eu fiquei paradinho. Com esta luz, sou quase branco.
 planet.119.win.1.cage: Aqui ela não está. Ou está, e é branca. Nunca vamos saber.
 planet.119.win.2.ring: Três grupos vieram atrás de nós. Isso já não é segredo.
 planet.119.win.3.cage: É, sim. Não contei a ninguém. Só pedi a todos que procurassem em outro lugar.
-planet.119.again.1.cage: Tudo branco, tudo quieto. Sem vocês, procurei de novo. Talvez eu tenha olhado bem para ela.
+planet.119.again.1.cage: Tudo branco, tudo quieto. Enquanto vocês não estavam, procurei de novo. Talvez eu tenha olhado bem para ela.
 planet.119.hardstart.1.cage: Agora eles acampam aqui, os três grupos. Dizem que a ave sempre volta ao branco. Leram em algum lugar.
 planet.119.visit.1.cage: Branco, e quieto de novo.|Ela pode estar bem aqui.
 
@@ -83,4 +83,4 @@ planet.120.win.7.cage: Ela volta quando ninguém olha. Sempre voltou. Capuz. Com
 planet.120.win.8.hood: A surpresa foi tanta que eu não olhei.
 planet.120.again.1.cage: Ela está em casa. De costas para a gaiola, por favor. O Capuz também. Principalmente o Capuz.
 planet.120.hardstart.1.cage: Ela cantou, uma vez. O sistema inteiro ouviu. Eles voltaram, com mais arquibancadas.
-planet.120.visit.1.cage: Ela está em casa. Eu acho.|Não olho. Não olhem também.
+planet.120.visit.1.cage: Ela está em casa. Eu acho.|Não olho. E vocês também não.

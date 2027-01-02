@@ -32,8 +32,8 @@ planet.117.midway.2.cage: Ce ne peut pas être le mien. Le mien est sorti par ce
 planet.117.win.1.cage: Une trace, et pas de deuxième. Il s’est donc envolé d’ici. Il sait voler. Cela, au moins, je le savais.
 planet.117.win.2.hood: Il est grand comment, ton oiseau ?
 planet.117.win.3.cage: Personne ne l’a jamais vu deux fois. Et la première fois, on est trop surpris pour regarder.
-planet.117.again.1.cage: Le vent a emporté les petites traces. La grande est toujours là. Je regarde à côté.
-planet.117.hardstart.1.cage: Les lecteurs de traces sont fâchés. Vous avez piétiné leur plus belle. Cette fois, ils sont au milieu avant vous.
+planet.117.again.1.cage: Le vent a emporté les petites traces. La grande est toujours là. Je regarde ailleurs.
+planet.117.hardstart.1.cage: Les lecteurs de traces sont fâchés. Vous avez piétiné la plus belle. Cette fois, ils sont au milieu avant vous.
 planet.117.visit.1.cage: Chaque matin, d’autres traces.|Ce ne sont que les vôtres.
 
 planet.118: La brume
@@ -52,7 +52,7 @@ planet.118.hardstart.1.cage: Trois équipes, à présent. Toutes l’ont entendu
 planet.118.visit.1.cage: Il a rechanté, cette nuit.|J’ai failli regarder. Failli.
 
 planet.119: Blanc sur blanc
-planet.119.card: Quatre équipes tournent en|rond. Chacune suit l’autre.
+planet.119.card: Quatre équipes en rond.|Chacune suit la précédente.
 planet.119.start.1.cage: Une petite planète, toute blanche. Aucune cachette. Quatre équipes vont bientôt s’en apercevoir aussi.
 planet.119.start.2.hood: Il est de quelle couleur, l’oiseau ?
 planet.119.start.3.cage: Blanc. Paraît-il.
@@ -63,13 +63,13 @@ planet.119.win.1.cage: Il n’est pas ici. Ou il est ici, et blanc. Nous ne le s
 planet.119.win.2.ring: Trois équipes nous ont suivis. Ce n’est plus un secret.
 planet.119.win.3.cage: Si. Je n’ai rien dit à personne. Je leur ai seulement demandé, à tous, de chercher ailleurs.
 planet.119.again.1.cage: Tout est blanc, tout est calme. J’ai encore cherché en votre absence. Je l’ai peut-être regardé droit dans les yeux.
-planet.119.hardstart.1.cage: Ils campent ici, maintenant, tous les trois. L’oiseau revient toujours au blanc, disent-ils. Ils ont lu cela quelque part.
+planet.119.hardstart.1.cage: Elles campent ici, maintenant, toutes les trois. L’oiseau revient toujours au blanc, disent-elles. Elles ont lu cela quelque part.
 planet.119.visit.1.cage: Blanc, et calme à nouveau.|Il est peut-être juste là.
 
 planet.120: Le point de départ
-planet.120.card: Tout le monde vient regarder.|Il rentre quand ils partent.
+planet.120.card: Tout le monde vient regarder.|L’oiseau attend leur départ.
 planet.120.start.1.cage: Nous revoilà au point de départ. Tous les autres aussi. Ils ont monté des tribunes, pour mieux voir la cage.
-planet.120.start.2.cage: Il ne rentrera pas tant qu’ils sont là à regarder. Il ne supporte pas qu’on le regarde. Cela, je le sais maintenant.
+planet.120.start.2.cage: Il ne rentrera pas tant qu’ils seront là à regarder. Il ne supporte pas qu’on le regarde. Cela, je le sais maintenant.
 planet.120.start.3.ring: Trois rivaux, tout autour. Prends le terrain près de la cage. Une tribune est un bastion, et avec le Bélier, un rang 2 y entre.
 planet.120.midway.1.cage: Les premiers curieux sont rentrés chez eux. Écoutez. Des ailes. Il tourne. Que personne ne lève les yeux.
 planet.120.midway.2.hood: Ils ont oublié leurs jumelles. J’en ai onze, maintenant.
