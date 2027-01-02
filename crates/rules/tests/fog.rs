@@ -2,16 +2,23 @@
 
 use rules::*;
 
-/// A planet of size 4, all land but these tiles, in fog. Red has its base on 40 with the tiles around it, blue on 0.
+/// Red has its base here, on the other side of the planet.
+fn red() -> TileId {
+    let far = steps(&[0]);
+    (0..162).max_by_key(|at| far[*at]).unwrap()
+}
+
+/// A planet of size 4, all land but these tiles, in fog. Red has its base and the tiles around it, blue the same on 0.
 fn level(water: &[TileId], lines: &str) -> State {
     let list = |tiles: Vec<TileId>| tiles.iter().map(|at| format!(" {at}")).collect::<String>();
     let home = |base| list(neighbours(4, base).iter().copied().chain([base]).collect());
     let text = format!(
         "level 1\nplanet 4\nfog dust\nland{}\nspread 0\nrival blue still hostility 0\nskills panels crossing tower high
-        red{}\nblue{}\nbase 0 40\n{lines}",
+        red{}\nblue{}\nbase 0 {}\n{lines}",
         list((0..162).filter(|at| !water.contains(at)).collect()),
-        home(40),
+        home(red()),
         home(0),
+        red(),
     );
     let level = read_levels(&text).unwrap().remove(0);
     assert_eq!(level.fog.as_deref(), Some("dust"));
@@ -48,14 +55,14 @@ fn send(state: &State, commands: &[Command]) -> State {
 #[test]
 fn land_sees_two_tiles_and_a_tower_three() {
     let state = level(&[], "");
-    let far = steps(&[40]);
+    let far = steps(&[red()]);
     let sees = seen(&state, Side::Red);
     for at in 0..162 {
         let now = if far[at] <= 3 { Seen::Now } else { Seen::Never };
         assert_eq!(sees[at], now, "{at}, {} steps away", far[at]);
     }
-    let edge = neighbours(4, 40)[0];
-    let (far, tower) = (steps(&[40]), steps(&[edge]));
+    let edge = neighbours(4, red())[0];
+    let (far, tower) = (steps(&[red()]), steps(&[edge]));
     for what in ["tower", "high"] {
         let sees = seen(&level(&[], &format!("{what} {edge}")), Side::Red);
         let now = |at: TileId| far[at] <= 3 || tower[at] <= 3;
@@ -69,7 +76,7 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     let far = steps(&[0]);
     let out = (0..162).find(|&at| far[at] == 2).unwrap();
     let drill = neighbours(4, 0)[0];
-    let mut state = level(&[], &format!("drill {drill}\nred {out}\nred rank1 {out}\nbase {out}"));
+    let mut state = level(&[], &format!("drill {drill}\nred {out}\nred rank1 {out}"));
     let sees = |state: &State, at| seen(state, Side::Red)[at];
     assert_eq!((sees(&state, 0), sees(&state, drill)), (Seen::Now, Seen::Now));
     assert!(known(&state, Side::Red).tiles[0].cover == Cover::Base);
@@ -79,7 +86,7 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
     state.tiles[door].unit = Some(blue);
     let state = send(&state, &[Command::End, Command::Move { from: door, to: out }]);
     assert_eq!((sees(&state, 0), sees(&state, out)), (Seen::Before, Seen::Before));
-    assert_eq!(sees(&state, 40), Seen::Now);
+    assert_eq!(sees(&state, red()), Seen::Now);
     let knows = known(&state, Side::Red);
     assert_eq!(
         (knows.tiles[out].side, knows.tiles[out].unit),
@@ -99,14 +106,13 @@ fn seen_before_keeps_what_was_built_and_no_unit() {
 /// Red has Crossing and a unit at the water. Over it, 2 tiles away, a tile of blue is in sight, the tower behind it is not.
 #[test]
 fn a_unit_stops_before_what_nobody_saw() {
-    let far = steps(&[40]);
+    let far = steps(&[red()]);
     let water: Vec<TileId> = (0..162).filter(|&at| far[at] == 2).collect();
     let (shore, tower) = (1..162)
         .flat_map(|at| neighbours(4, at).iter().map(move |&near| (at, near)))
-        .find(|&(at, near)| far[at] == 3 && far[near] == 4 && near > 20)
+        .find(|&(at, near)| far[at] == 3 && far[near] == 4)
         .unwrap();
-    let red = neighbours(4, 40).iter().copied();
-    let unit = red.clone().find(|&at| steps(&[at])[shore] == 2).unwrap();
+    let unit = neighbours(4, red()).iter().copied().find(|&at| steps(&[at])[shore] == 2).unwrap();
     let blue =
         format!("blue {shore} {tower}\nbase {tower}\nlearnt red panels crossing tower\nstock red 20 20");
     let open = level(&water, &format!("{blue}\nred rank2 {unit}"));
@@ -133,7 +139,7 @@ fn a_unit_stops_before_what_nobody_saw() {
     assert_eq!(apply(&rested(next), go).unwrap_err(), Refusal::Forbidden);
 
     // A new unit is not paid for.
-    let buy = Command::Beyond { base: 40, at: shore };
+    let buy = Command::Beyond { base: red(), at: shore };
     let (next, events) = apply(&shut, buy).unwrap();
     assert_eq!((events, &next.stores), (vec![Event::Stopped { at: shore }], &shut.stores));
     assert_eq!(apply(&next, buy).unwrap_err(), Refusal::Forbidden);
@@ -143,7 +149,7 @@ fn a_unit_stops_before_what_nobody_saw() {
 fn the_bar_shows_what_is_known_and_the_win_the_truth() {
     let mut state = level(&[], "goal land 60 turns 1");
     let all = Share { land: 162, sides: [7, 0, 0, 0], open: 162 - 1 - 5 - 10 - 15 };
-    let far = steps(&[40]);
+    let far = steps(&[red()]);
     let open = far.iter().filter(|steps| **steps > 3).count();
     assert_eq!(share(&state, Side::Red), Share { open, ..all });
     // Blue takes nearly all of it, out of sight.

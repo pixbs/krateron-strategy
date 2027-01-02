@@ -38,7 +38,7 @@ const WEEK: u32 = 40;
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
 /// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
 const CLEAR: i64 = 1000;
-/// Units it keeps where it saves for ore or energy, or looks for a base in the fog.
+/// Units it keeps where it saves for ore or energy.
 const UNITS: usize = 3;
 /// Who looks for a base finds it in so many turns, or not at all.
 const SEARCH: u32 = 20;
@@ -352,7 +352,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         let (line, faults) = first_picture(level);
         lines.push((line, faults, false));
         if level.first.fog.is_some() {
-            let found = shared(FREE, None, |game| finds(level, seed(level.id, game)));
+            let found = shared(FREE, None, |game| finds(level, seed(level.id, game), false));
             lines.push((
                 format!("fog: who looks for a base finds one in turn {}", between(found)),
                 Vec::new(),
@@ -464,7 +464,7 @@ fn play_free(planets: u32) -> Outcome {
 /// So many free planets of each kind, in fog and without: when a base is found, and how often the good bot wins against
 /// the sharpest rivals.
 fn play_fog(planets: u32) {
-    println!("size sides  a base is found in turn  good bot wins in fog, without");
+    println!("size sides  a base is found in turn, walking  with all ore     good bot wins in fog, without");
     for (size, rivals) in [(4, 1), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2)] {
         let level = |planet| Free { size, rivals, sharp: 3, planet }.level();
         let in_fog = |planet| {
@@ -472,13 +472,20 @@ fn play_fog(planets: u32) {
             Fog::lay(&mut level.first);
             level
         };
-        let found = between(shared(planets, None, |planet| finds(&in_fog(planet), planet)));
+        let [walks, buys] = [false, true].map(|buys| {
+            between(shared(planets, None, |planet| finds(&in_fog(planet), planet, buys)))
+        });
         let wins = |level: &(dyn Fn(u32) -> Level + Sync)| {
             let all =
                 Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
             format!("{} % in {} turns", all.percent(&all.won), middle(&all.won).unwrap_or(0))
         };
-        println!("{size:>4} {:>5}  {found:<23}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
+        println!(
+            "{size:>4} {:>5}  {walks:<32}  {buys:<15}  {}, {}",
+            rivals + 1,
+            wins(&in_fog),
+            wins(&level)
+        );
     }
 }
 
@@ -492,8 +499,9 @@ fn between(mut found: Vec<Option<u32>>) -> String {
     format!("{} ({} to {})", at(5), at(1), at(9))
 }
 
-/// The own turn in which red has the base of a rival in sight, if it does nothing but look for it.
-fn finds(level: &Level, seed: u32) -> Option<u32> {
+/// The own turn in which red has the base of a rival in sight, if it does nothing but look for it: its units walk, and if
+/// it `buys` all ore goes into a chain of new ones.
+fn finds(level: &Level, seed: u32, buys: bool) -> Option<u32> {
     let mut state = start(level, seed as i32);
     for turn in 1..=SEARCH {
         loop {
@@ -505,7 +513,7 @@ fn finds(level: &Level, seed: u32) -> Option<u32> {
             if (0..sees.len()).any(|at| rival(&at)) {
                 return Some(turn);
             }
-            let command = look_for(&known(&state, Side::Red), &sees);
+            let command = look_for(&known(&state, Side::Red), &sees, buys);
             state = apply(&state, command).expect("the command is legal").0;
             if command == Command::End {
                 break;
@@ -527,7 +535,7 @@ fn finds(level: &Level, seed: u32) -> Option<u32> {
 }
 
 /// A step or a new unit towards what was never seen.
-fn look_for(state: &State, sees: &[Seen]) -> Command {
+fn look_for(state: &State, sees: &[Seen], buys: bool) -> Command {
     let mut steps = vec![usize::MAX; sees.len()];
     let mut met: Vec<TileId> = (0..sees.len()).filter(|&at| sees[at] == Seen::Never).collect();
     met.iter().for_each(|&at| steps[at] = 0);
@@ -541,13 +549,12 @@ fn look_for(state: &State, sees: &[Seen]) -> Command {
             }
         }
     }
-    let own = state.tiles.iter().filter_map(|tile| tile.unit).filter(|unit| unit.side == state.side).count();
     let goes = legal(state).into_iter().filter_map(|command| match command {
         Command::Move { to, .. } => Some((steps[to], 0, command)),
-        Command::Beyond { at, .. } if own < UNITS => Some((steps[at], 1, command)),
+        Command::Beyond { at, .. } if buys => Some((steps[at], 1, command)),
         _ => None,
     });
-    goes.min_by_key(|&(steps, buys, _)| (buys, steps)).map_or(Command::End, |(.., command)| command)
+    goes.min_by_key(|&(steps, last, _)| (last, steps)).map_or(Command::End, |(.., command)| command)
 }
 
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.

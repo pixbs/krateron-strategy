@@ -114,8 +114,7 @@ fn a_match_that_stands_still_ends() {
     assert_eq!((state.winner, state.turn), (Some(Side::Blue), 30));
 }
 
-/// Blue and green as they stand after some turns of fog, and the same with other land, buildings, units and ore
-/// wherever blue has never looked or does not look now.
+/// A match in fog, and at each turn the same with other land, units and ore wherever the side to move does not look now.
 #[test]
 fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
     let mut level = Free { size: 5, rivals: 2, sharp: 3, planet: 3 }.level();
@@ -126,13 +125,14 @@ fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
         let side = state.side;
         for logic in [Logic::Random, Logic::Short, Logic::Greedy] {
             let sees = seen(&state, side);
+            let foe = if side == Side::Red { Side::Green } else { Side::Red };
             let mut other = state.clone();
             other.random = Random(99);
             for (at, tile) in other.tiles.iter_mut().enumerate().filter(|(at, _)| sees[*at] != Seen::Now) {
-                let unit = Unit { side: Side::Red, rank: Rank::Three, born: 0, acted: false, ember: false };
+                let unit = Unit { side: foe, rank: Rank::Three, born: 0, acted: false, ember: false };
                 let (land, unit) = (at % 3 > 0, (at % 7 == 1).then_some(unit));
                 *tile =
-                    Tile { land, side: unit.map(|_| Side::Red), cover: Cover::Empty, base_born: None, unit };
+                    Tile { land, side: unit.map(|_| foe), cover: Cover::Empty, base_born: None, unit };
             }
             other.stores.retain(|at, _| other.tiles[*at].cover == Cover::Base);
             let think = |state: &State| {
