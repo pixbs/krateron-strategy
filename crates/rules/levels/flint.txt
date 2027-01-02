@@ -1,5 +1,6 @@
 # Flint, the white shell. The form of the lines: `map.txt`.
 checked
+star hole 15
 
 say loss lady glad
 
@@ -41,6 +42,7 @@ hard rival blue greedy hostility 40
 hard par 8
 
 level 42
+after 52
 gives size6
 coins 2
 par 8
@@ -92,6 +94,7 @@ hard stock green 0 8
 hard par 15
 
 level 43
+after 52
 gives rivals3
 coins 2
 par 7
@@ -143,6 +146,7 @@ hard red rank2
 hard par 19
 
 level 45
+after 42 43
 gives sharp3
 coins 2
 par 20

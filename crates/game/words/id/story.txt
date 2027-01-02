@@ -1,0 +1,31 @@
+# The story in Indonesian: the names of planets, the cards and all that is said.
+# The moments and their order: the top of en/story.txt. Who the figures are: docs/story.md.
+#
+# Ring and Hood say "aku" and "kamu", "kita" with the player, "kami" to strangers. Hood is close with everybody,
+# but speaks no slang of one town: no "nggak", "dong", "sih", "kok", "lho".
+# The officers, the lady and the commander say "saya" or "kami" and "Anda". The machine speaks in bare commands.
+
+# Real places with columns of rock. Seen only in a match that was left in version 1.1.
+planet.1: Stolpen
+planet.2: Garni
+planet.3: Fingal
+planet.4: Hirtstein
+planet.5: Hofsos
+planet.6: Detunata
+planet.7: Penghu
+planet.8: Genbudo
+planet.9: Causeway
+planet.10: Boyabat
+planet.11: Huasca
+planet.12: Svartifoss
+planet.13: Postpile
+planet.14: Aldeyjar
+planet.15: Sheepeater
+planet.16: Postpile
+planet.17: Jusangjeolli
+planet.18: Panska
+planet.19: Tojinbo
+planet.20: Studlagil
+planet.21: Takachiho
+planet.22: Alcantara
+planet.23: Reynisfjara

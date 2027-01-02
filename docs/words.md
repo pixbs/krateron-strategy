@@ -1,6 +1,6 @@
 # The words
 
-All words of the game stand in `crates/game/words`, two files for each language: `uk.txt` holds what the game says, `uk-story.txt` the names of galaxies and planets, the cards and the talks. English is the source. A line that a language does not have yet is shown in English.
+All words of the game stand in `crates/game/words`, for each language a file and a folder: `uk.txt` holds what the game says, `uk/flint.txt` the names of the galaxy Flint and its planets, their cards and talks. Each galaxy has such a file, the build finds it. `uk/story.txt` holds what the language has decided for all stories, and the names of the planets of 1.1. English is the source. A line that a language does not have yet is shown in English.
 
 ## A line
 
@@ -25,7 +25,7 @@ lost.units: {units} units
 | `units=one`, `units=few` | the form of a counted word, by the rules of the language |
 | `count=1`, `rank=3` | exactly this number |
 | `side=blue` | this word: the end of its name, `side.blue` |
-| `bought=1` | the player's buildings were bought, of any race. Only in the galaxy Flint: `docs/story.md` |
+| `bought=1` | the player's buildings were bought, of any race. Only in the galaxy Flint: `docs/systems/flint.md` |
 
 - Forms: `one` and `few` in Polish, Ukrainian, Russian (1; 2 to 4; the rest). `one` in English, German, French, Spanish, Italian, Portuguese, Turkish. None in Indonesian, Japanese, Korean. French and Portuguese count 0 like 1. Ukrainian and Russian count 21 like 1: write `{units}`, not `1`.
 - Two cases in one line: both have to hold. The line with the most cases wins, of two alike the upper one.
@@ -50,7 +50,7 @@ planet.47.start.1.hood: Psst. Over here. No, do not look at me. Look normal.
 planet.47.start.2.ring: Everybody can see you, Hood. You are the only one who whispers.
 ```
 
-- The name tells the planet, the moment, the place in the talk and who speaks. The top of `en-story.txt` lists the moments.
+- The name tells the planet, the moment, the place in the talk and who speaks. The top of `en/story.txt` lists the moments.
 - Read a talk from its first line to its last, then write it. How each figure talks: `docs/story.md`.
 - 136 letters at most in a line, 30 in a row of a card.
 - A level says who speaks and in which mood: `say start hood calm` in `crates/rules/levels`. A new `say` there needs its line here, a test asks for it.
@@ -81,19 +81,25 @@ All fifteen languages, in the pull request that brings the English line.
 
 1. Read the `#` above the English line, and what the language has decided: below.
 2. Write it in each from its meaning, not word for word.
-3. Japanese, Korean, Chinese: a character that is new comes from `art/source/letters/characters.py`, `docs/letters.md`.
+3. Japanese, Korean, Chinese: a character that is new comes from `art/source/letters/characters.py`, `docs/letters.md`. It writes one file of characters for each file of words.
 4. Somebody who did not write it reads each language once, without the English beside it. Does it say what the `#` says?
 5. `cargo x words` says `whole` for each.
 
+### Side by side
+
+- Two galaxies never meet: each has its own files of words and of characters.
+- Two pull requests with lines in `<language>.txt` may run side by side too. Who merges second merges `main` into his branch. Lines of both stay. Conflict in `letters-ja.txt` or its like: take the file of `main`, run `characters.py`, never mend it by hand.
+- `cargo x check` after that: it names a character that is still missing.
+
 ### What a language decides first
 
-As comments at the head of `<k>.txt`, before another word is written. Who writes later keeps to it. The world they come from: `docs/story.md`.
+As comments at the head of `<k>.txt`, and for the figures of `<k>/story.txt`, before another word is written. Who writes later keeps to it. The world they come from: `docs/story.md`.
 
 | What | Rule |
 |---|---|
 | Ring, Hood | the everyday word for what the figure looks like: a ring, a hood. Not one that first means something else |
 | Machine, Officer, Lady, Commander | the everyday word for the role |
-| The six galaxies | kinds of rock: the everyday name of that rock, all six the same way |
+| The galaxies | kinds of rock: the everyday name of that rock, all the same way |
 | base, panels, drill, tower, spires, unit, rank, ore, energy, skill | one word each, in the game and in the stores |
 | spires | pointed wild rock that grows. Not plain rocks, not a word from a cave |
 | eat, feed, go dark | the picture, where an adult can say it. Else the plain verb. One choice for the language |
@@ -142,13 +148,15 @@ How one finds out that a language sounds right. For a whole language, or after m
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
 
+The apps have all languages inside. The web game has only English inside and loads the one it speaks, `words/uk.txt`: `cargo x web` makes it of all files of that language and its characters, `words::pack`. If it does not come, the game speaks English at the start, and in the list it says so and the language before stays. `shell/web/sw.js` keeps what was spoken, for a start without a net.
+
 The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else.
 
 When it changes, by the player or by the system, every place stays as it is and takes new words: `Place::reword`. A match keeps its state, its planet and its open pause. **A talk is never lost by it**: one that stands there begins again at its first page. One that was heard or skipped is said once more, as long as no command was given after it: the line `said` of the save holds its language and its words in `Save::heard`. A lost end begins again too, a won one leads to the map.
 
 ## A new language
 
-1. Copy `en.txt` to its letters, `de.txt` or `zh-Hans.txt`, and `en-story.txt` to `de-story.txt`. Translate the texts, add or take away lines with cases.
+1. Copy `en.txt` to its letters, `de.txt` or `zh-Hans.txt`, and the folder `en` to `de`. Translate the texts, add or take away lines with cases.
 2. Counts it in another way than English? One line in `form`, `crates/game/src/words/read.rs`.
 3. `language.name` is what it calls itself, in its own letters: so it stands in the list. `language.system` and `key.language` are what a player reads who looks for the list.
 4. Name it on both phones, sorted: in the two files above. Portuguese is `pt-BR` there.

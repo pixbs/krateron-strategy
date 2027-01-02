@@ -1,6 +1,6 @@
 The Japanese, Korean and Chinese characters of Krateron are under the SIL Open Font License 1.1, not under the licences of the rest.
 
-They stand in crates/kit/sprites/letters-ja.txt, letters-ko.txt, letters-zh-Hans.txt and letters-zh-Hant.txt. They are a Modified Version of Fusion Pixel Font, release 2026.11.10: only the characters that the game uses, in another format, with heavier upright strokes, and twice as large by a rule. They have no name of their own.
+They stand in crates/kit/sprites/letters-ja.txt, letters-ko.txt, letters-zh-Hans.txt and letters-zh-Hant.txt, and in the folders of the same names. They are a Modified Version of Fusion Pixel Font, release 2026.11.10: only the characters that the game uses, in another format, with heavier upright strokes, and twice as large by a rule. They have no name of their own.
 
 
 Fusion Pixel Font

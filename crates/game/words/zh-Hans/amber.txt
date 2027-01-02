@@ -1,0 +1,49 @@
+galaxy.amber: 琥珀
+galaxy.amber.loss.1.officer: 您的业务已办理完毕。请对本次服务作出评价。
+
+planet.51: 抵达
+planet.51.card: 往前走，必须经过这里。|光能板排成一线，拦住了路。
+planet.51.start.1.officer: 欢迎来到空间站。请出示通行证。
+planet.51.start.2.ring: 我们只是路过。
+planet.51.start.3.officer: 那么，请出示路过许可证。
+planet.51.start.4.hood: 我有借书证。
+planet.51.start.5.ring: 那条线上的光能板养着办事员的钻机。拿下它们，钻机就停了。
+planet.51.claim.1.officer: 请在一米线外等候。线外！
+planet.51.win.1.officer: 您不能就这么走进来。
+planet.51.win.2.ring: 我们已经走进来了。
+planet.51.win.3.officer: 那么，请到窗口办理。哪个窗口都行。
+
+planet.36: 1号窗口
+planet.36.card: 得去1号窗口盖个章。|一个办事员，两张桌子。
+planet.36.start.1.ticket: 这里是1号窗口。2号窗口盖过章的，本窗口才盖章。
+planet.36.start.2.ring: 那2号窗口给什么盖章？
+planet.36.start.3.ticket: 本窗口盖过章的。
+planet.36.start.4.ring: 他有两座基地，矿石各算各的。先关停一座，再关停另一座。
+planet.36.win.1.ticket: 您的章盖好了。请不要告诉2号窗口。
+planet.36.win.2.hood: 我拿了支笔。
+planet.36.win.3.ring: 放回去。
+planet.36.win.4.hood: 两支都放？
+
+planet.37: 2号窗口
+planet.37.card: 还得去2号窗口盖个章。|你得排两次队。
+planet.37.start.1.ticket: 这里是2号窗口。是1号窗口让您来的吗？
+planet.37.start.2.hood: 是啊。
+planet.37.start.3.ticket: 1号窗口从来不叫人过来。
+planet.37.start.4.ring: 我们有两座基地，矿石就有两份。两块地别连起来，一连就只剩一座了。
+planet.37.win.1.ticket: 您把整个窗口都拿下了。这种情况，没有对应的表格。
+planet.37.win.2.hood: 那就做一张呗。
+planet.37.win.3.ticket: 一张新表格。我等这一天，等了很多年。
+
+planet.35: 最后一道门
+planet.35.card: 门后是别的星球。|一支3级小队拦在路上。
+planet.35.start.1.officer: 两个章，很好。四十年后，大门将为您打开。
+planet.35.start.2.hood: 我有的是时间。
+planet.35.start.3.ring: 我们没有。大门由这里的主基地控制。拿下它，自己开门。
+planet.35.start.4.ring: 别跟3级小队硬拼。它每回合吃2点能量和1块矿石。切断它身后那条细长的地。
+planet.35.claim.1.officer: 您是9214号。请等候叫号。
+planet.35.win.1.officer: 您自己把门打开了。那就只差核对表格了。
+planet.35.win.2.officer: 哎呀。这张表不对。
+planet.35.win.3.hood: 小环，深呼吸。
+planet.35.win.4.ring: 我不呼吸。
+planet.35.win.5.officer: 正确的表格，请到1号窗口领取。
+planet.35.win.6.ring: 门开了。快带我们过去，免得又冒出一张表。

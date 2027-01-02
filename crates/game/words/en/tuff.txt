@@ -1,0 +1,54 @@
+# Home. You fight the other half of your people.
+# A galaxy is named after a kind of rock, in each language by the everyday name of that rock.
+galaxy.tuff: Tuff
+
+planet.31: First steps
+planet.31.card: Half your people left.|Win the first planet back.
+# Ring to the player: the first words of the game. "Our people" is basalt.
+planet.31.start.1.ring: Good, you are awake. I am Ring. I help you lead our people.
+# "Them": our people. The other half shows a blue light, the player's is red.
+planet.31.start.2.ring: Half of them follow another leader now. Look for the blue light.
+# The planet has turned to the unit. Bright tiles are those it can reach.
+planet.31.start.3.ring: This is your unit. Tap it. It can go to every bright tile.
+planet.31.claim.1.ring: That land is yours now. A unit moves once a turn.
+planet.31.claim.2.ring: Drag the planet to turn it. There is land on the far side too.
+planet.31.ore.1.ring: This base is yours. It gives 1 ore a turn, and ore buys units.
+planet.31.rival.1.ring: Blue takes land too. Hold 9 of 14 tiles before they do.
+planet.31.warn.1.ring: They have almost enough. Take land from them, now.
+planet.31.win.1.ring: The first planet is back. From now on you can learn Rank 2.
+planet.31.win.2.ring: Two to go. Now they know that we are coming.
+
+planet.32: The closed gate
+planet.32.card: Their drill shuts the gate.|Panels sleep under the ice.
+planet.32.start.1.ring: Their drill shuts your only way out. Rank 1 cannot take it. Rank 2 can.
+# "Raise": make a unit one rank higher, the key Rank up.
+planet.32.start.2.ring: Pay ore to learn Rank 2, then raise a unit. What you learn lasts for this planet.
+# "Both": the player's two units. A rank 2 eats 2 energy, so one of them goes dark.
+planet.32.start.3.ring: Units eat energy, land gives it. Raise both, and one goes dark.
+planet.32.skill.1.ring: You have ore for a skill. The key Skills opens them.
+# "The lightning": the sign of energy in the store.
+planet.32.energy.1.ring: Look at the lightning. Next turn it runs out, and a unit goes dark.
+# "That light": the unit that just went dark. The planet shows its place.
+planet.32.dark.1.ring: That light is gone. Fewer units, or more land.
+planet.32.count.1.ring turns=1: {who} wins next turn. Take more land than they can take back.
+planet.32.count.1.ring: {who} wins in {turns} turns. Take more land than they can take back.
+planet.32.hold.1.ring: That is enough land. Now hold it until you can win.
+planet.32.hold.2.ring turns=one: Hold it for {turns} more turn, then you win.
+planet.32.hold.2.ring: Hold it for {turns} more turns, then you win.
+planet.32.founds.1.ring: Nobody built that base. Land without one founds it by itself, yours too.
+# "Feed two": panels give 2 energy, a rank 1 eats 1. "Take them with you": the skill stays with the player.
+planet.32.win.1.ring: Panels slept under this ice. They feed two. Take them with you.
+planet.32.win.2.ring: Some of their units came over to us. They are tired of this.
+
+planet.33: The other leader
+planet.33.card: Their leader has a base here.|Take it, or lose yours.
+planet.33.start.1.ring: Their leader has the main base here. Rank 2 walks into bases. Theirs into yours too.
+planet.33.start.2.ring: Learn it here too, raise a unit, and take their base first.
+planet.33.start.3.ring: Your drill turns 3 energy into 2 ore. You know Panels here: each feeds two.
+planet.33.base.1.ring: Your base fell. A new one stands, poorer. Guard it.
+planet.33.poor.1.ring: You have energy to spare, and little ore. A drill turns 3 energy into 2 ore each turn.
+planet.33.win.1.ring: Basalt is one people again. The drill is yours.
+# Dry, not cruel: spires grow back, so the count never ends.
+planet.33.win.2.ring: Their leader asked for work. I said: count the spires.
+# "Urgent, and very sad" are Hood's own words, told flat.
+planet.33.win.3.ring: A message. Somebody called Hood. He says it is urgent, and very sad.

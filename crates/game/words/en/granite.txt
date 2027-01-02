@@ -1,0 +1,46 @@
+# Desert fortress. It has waited for visitors for a hundred years.
+galaxy.granite: Granite
+galaxy.granite.begin.1.commander: Good morning. We have built walls for a hundred years.
+galaxy.granite.begin.2.commander: Nobody has ever come.
+galaxy.granite.begin.3.commander: Would you attack us, please? A real attack, with everything you have.
+galaxy.granite.begin.4.hood: I like him.
+galaxy.granite.loss.1.commander: Already? Please come back tomorrow.
+
+planet.40: The outer wall
+planet.40.card: Walls all along, one gap.|Find it, and you are inside.
+# "The one with the notepad": a soldier of his who writes the attack down.
+planet.40.start.1.commander: The outer wall. Do not mind the one with the notepad.
+planet.40.start.2.ring: A tower guards its tile and those beside it. Look for a gap.
+# To that soldier, an order.
+planet.40.claim.1.commander: Wonderful. Write that down.
+planet.40.win.1.commander: Page one is full. Could you do it again, but slower?
+planet.40.win.2.ring: No.
+
+planet.44: The back door
+planet.44.card: Walls guard the wide way in.|Nobody guards the thin one.
+planet.44.start.1.commander: Wait. The walls are on the other side. There is nothing here to attack.
+# Ring to the player. "He": the Commander.
+planet.44.start.2.ring: That is why we came. He wants a real attack, and this side is open.
+planet.44.start.3.hood: I always take the back door.
+planet.44.falls.1.commander: Is that allowed?
+planet.44.win.1.commander: A hundred years of walls. And all of them at the front.
+planet.44.win.2.ring: Now you know where the next one has to go.
+planet.44.win.3.commander: Work for another hundred years. Thank you.
+
+planet.41: The heart
+planet.41.card: High towers eat energy.|Panels and land feed them.
+planet.41.start.1.commander: The heart of the fortress. Nobody has ever stood in there.
+planet.41.start.2.commander: Are you rested? Did you sleep well? I want this to be fair.
+# Ring to the player.
+planet.41.start.3.ring: He means you. I think you are ready.
+planet.41.start.4.ring: A high tower stops all ranks while it has energy. Panels and land give it. Take both.
+planet.41.win.1.commander: You are in. This is the best day in a hundred years.
+planet.41.win.2.commander: I have a few questions. This is page one of ninety.
+planet.41.win.3.hood: Run.
+# Ring to the Commander: one question only, and it goes to the player.
+planet.41.win.4.ring: One question. Ask the one who took your walls.
+planet.41.win.5.commander: Which wall did you like best?
+# Hood to the Commander, about the player.
+planet.41.win.6.hood: Not a word. That is normal.
+# To the soldier with the notepad.
+planet.41.win.7.commander: Speechless. Write that down.
