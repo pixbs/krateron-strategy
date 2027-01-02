@@ -133,7 +133,8 @@ key.motion: Animação
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Seguir
+key.follow: Seguir rivais
+key.north: Norte no topo
 key.talks-once: Diálogos uma vez
 key.talks-every: Diálogos toda vez
 key.unhear: Ouvir de novo
