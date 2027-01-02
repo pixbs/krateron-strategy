@@ -20,6 +20,7 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 | `raster`, `solid` | Triangles; which face each pixel shows; needles, figures of a squad |
 | `shadow`, `look` | The view of the sun; the tone of each face that is seen |
 | `steps`, `lines` | Tones, ink, finish, air, night; the thin grid of tiles, lines, windows, the heads of figures |
+| `veil` | The clouds of a planet in fog. They are found on a net of 2 or 4 pixels from noise that is made once, and lie over the ground but under all that is higher than 3 units |
 | `home` | What a planet is like: its ground with its sky, and its colours, chosen apart. `Home::of` finds both by the races of the rivals, `Home::told` by the words of a level |
 | `maths` | Own `sin`, `cos`, `power`, `hash`: those of the system differ from machine to machine |
 
