@@ -244,7 +244,8 @@ fn draw(scene: &str, screen: Screen, enlarge: usize) -> Result<Vec<u8>, String> 
         Game::scene(scene).ok_or(format!("no such scene: {scene}. Known: {}", scenes().join(", ")))?;
     game.input(Input::Still(true));
     game.input(Input::Screen(screen));
-    game.frame(0.0);
+    // The far planet stands in the second picture.
+    (0..4).for_each(|_| drop(game.frame(0.05)));
     let picture = game.picture();
     Ok(if enlarge == screen.scale() as usize {
         png::cut(picture, enlarge, screen.width as usize, screen.height as usize)
