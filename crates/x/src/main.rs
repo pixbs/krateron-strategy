@@ -23,6 +23,7 @@ cargo x look <scene> [size] [language] [scale]
                                       a picture of a scene in .look; size: phone, lying, tablet, window, desktop, play, play-wide, banner
 cargo x look all [size] [language]    every scene
                                       language: its two letters, or long, a made-up one a third wider
+                                      whole behind it: the map with the solar systems that nobody has written yet
 cargo x words <language>              what is missing or wrong in a language, each with its line
 cargo x words                         one line for each language
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
@@ -161,6 +162,7 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
     for word in rest {
         match word.parse() {
             Ok(scale) => enlarge = scale,
+            Err(_) if *word == "whole" => game::take_whole_map(),
             Err(_) if *word == "long" => {
                 game::speak_long();
                 spoken = word;

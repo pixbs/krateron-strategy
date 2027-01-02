@@ -7,7 +7,7 @@
 #   Machine    Macchina, "lei"        Officer    Impiegato, at a counter too
 #   Lady       Signora                Commander  Comandante
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -80,7 +80,9 @@ key.guide: Guida
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
+key.week: Pianeta settimana
 key.galaxies: Galassie
+key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
 key.find: Cerca
@@ -428,15 +430,29 @@ advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il
 
 map.galaxies: Galassie
 map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
+map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
 map.win-some: Vinci {needs} di questi sistemi: {names}.|Finora: {won}.
+map.win-systems: {galaxy}: prima vinci {needs} sistemi solari.|Finora: {won}.
+map.win-all-first: Prima vinci tutti i {all} pianeti.|Finora: {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
+map.win-all: Vinci tutti e {all}
 map.you-have: Hai
 map.you-get: Premio
+cloud.home: Casa
+cloud.lost: Oggetti smarriti
+cloud.swapped: Case scambiate
+cloud.far: Lontano lontano
+cloud.sky: Cielo aperto
+light.time: Prossima luce: vinci in {par} turni.
+light.units: Prossima luce: non perdere nessuna unità.
+light.hard: Prossima luce: una seconda visita.
+light.all: Tutte e quattro le luci sono accese.
+said.lights: Luci accese: {lit} su 4
 
 # THE WEEKLY PLANET
 week.name: Pianeta settimanale

@@ -10,7 +10,7 @@
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The solar systems are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -64,7 +64,9 @@ key.guide: Panduan
 key.title: Krateron
 key.play: Main
 key.free: Bebas
+key.week: Planet pekan ini
 key.galaxies: Galaksi
+key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
@@ -403,15 +405,29 @@ advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang koso
 # THE MAP
 map.galaxies: Galaksi
 map.tap-galaxy: {won} dari {all} planet milikmu. Ketuk satu galaksi.
+map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.
 map.win-some: Menangkan {needs} dari {names}.|Baru {won}.
+map.win-systems: Raih {needs} tata surya di {galaxy} dulu.|Baru {won}.
+map.win-all-first: Menangkan semua {all} planet dulu.|Baru {won}.
 map.of-all: {now}/{all}
 map.win: {galaxy} dulu
 map.win-of: Raih {needs}/{all}
+map.win-all: Menangkan semua {all}
 map.you-have: Punyamu
 map.you-get: Hadiah
+cloud.home: Kampung halaman
+cloud.lost: Barang hilang
+cloud.swapped: Tukar rumah
+cloud.far: Antah berantah
+cloud.sky: Langit lepas
+light.time: Lampu berikutnya: menang dalam {par} giliran.
+light.units: Lampu berikutnya: jangan sampai kehilangan unit.
+light.hard: Lampu berikutnya: mampir sekali lagi.
+light.all: Keempat lampu menyala.
+said.lights: {lit} dari 4 lampu
 
 # THE WEEKLY PLANET
 week.name: Planet pekan ini

@@ -42,6 +42,7 @@ const COMES: f64 = -40.;
 enum Item {
     Guide,
     Free,
+    Week,
     Play,
 }
 
@@ -53,7 +54,7 @@ pub(crate) struct Title {
     map: Map,
     /// The campaign is done: twice as many trails.
     done: bool,
-    /// Free play was given.
+    /// Free play was given, and the weekly planet with it.
     free: bool,
     /// Where the star leads.
     to: Go,
@@ -126,10 +127,11 @@ impl Title {
             return Vec::new();
         }
         let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
-        let mut keys = vec![(Item::Guide, key("guide", word!("key.guide")))];
-        if self.free {
-            keys.push((Item::Free, key("free", word!("key.free"))));
-        }
+        // There is room for two. The guide stands in every pause too.
+        let mut keys = match self.free {
+            true => vec![(Item::Free, key("free", word!("key.free"))), (Item::Week, key("week", word!("key.week")))],
+            false => vec![(Item::Guide, key("guide", word!("key.guide")))],
+        };
         keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));
         let main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
         keys.into_iter().zip(main).map(|((item, key), place)| (item, key, place)).collect()
@@ -146,6 +148,7 @@ impl Title {
         match item {
             Item::Guide => self.go = Some(Go::Guide(None)),
             Item::Free => self.go = Some(Go::Free),
+            Item::Week => self.go = Some(Go::Week),
             Item::Play => self.leaves = Some(0.),
         }
     }
@@ -403,11 +406,11 @@ mod tests {
     }
 
     #[test]
-    fn its_keys_lead_to_the_guide_and_to_free_play_once_it_was_given() {
+    fn its_keys_lead_to_the_guide_then_to_free_play_and_the_weekly_planet() {
         let (mut shared, mut title, mut picture) = begin(&won());
-        assert_eq!(title.controls(&shared).len(), 2);
-        title.free = true;
-        for (control, go) in [(0, Go::Guide(None)), (1, Go::Free)] {
+        for (free, control, go) in [(false, 0, Go::Guide(None)), (true, 0, Go::Free), (true, 1, Go::Week)] {
+            title.free = free;
+            assert_eq!(title.controls(&shared).len(), 2 + usize::from(free));
             title.press(&mut shared, control);
             assert_eq!(title.frame(&mut shared, FRAME, &mut picture).go, Some(go));
         }

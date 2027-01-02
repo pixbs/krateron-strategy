@@ -6,7 +6,7 @@
 #   Ring 고리            a ring, as of a planet. Not 링: that is a boxing ring first
 #   Hood 후드            the hood of a coat. Not 두건: that is a kerchief, or worn at a funeral
 #   Machine 기계          Officer 담당자, at a counter too      Lady 귀부인        Commander 사령관
-# Galaxies: the six rocks by their Korean names.
+# Solar systems: the six rocks by their Korean names.
 #   Tuff 응회암          Obsidian 흑요석            Galena 방연석
 #   Amber 호박석          Flint 부싯돌                Granite 화강암
 # Things: one word each.
@@ -18,7 +18,7 @@
 #   ore 광석              energy 전기                 store 창고            skill 기술, learn 배우다
 #   tile 칸               land 땅, empty 빈 땅        turn 턴               rival 상대
 #   leader 대장: only the one of the other half. Nobody calls the player so
-#   planet 별             galaxy 은하                 free play 자유 대전
+#   planet 별             galaxy 은하, solar system 행성계                 free play 자유 대전
 #   people 우리, once 겨레       the people who left the machines 주민
 #   troop 부대: only Hood's      counter 창구          stamp 도장            form 양식
 #   the line of panels and of the waiting room (51) 선         the two gates: 문 at home, 관문 at the station
@@ -77,7 +77,9 @@ key.hard: 어려움
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
-key.galaxies: 은하
+key.week: 이번 주의 별
+key.galaxies: 모든 은하
+key.galaxy: 은하
 key.page-before: 이전
 key.next-page: 다음
 key.find: 찾기
@@ -409,15 +411,29 @@ advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 
 # THE MAP
 map.galaxies: 은하
 map.tap-galaxy: 내 별 {won}/{all}. 은하를 누르자.
+map.tap-system: 내 별 {won}/{all}. 행성계를 누르자.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
 map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.
 map.win-some: {names} 중 {needs}곳에서 이기면 열린다.|지금 {won}곳.
+map.win-systems: "{galaxy}"의 행성계 {needs}곳에서 이기면 열린다.|지금 {won}곳.
+map.win-all-first: 별 {all}곳에서 모두 이기면 열린다.|지금 {won}곳.
 map.of-all: {now}/{all}
 map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
+map.win-all: {all}곳 모두 승리
 map.you-have: 받은 보상
 map.you-get: 보상
+cloud.home: 고향
+cloud.lost: 잃어버린 것들
+cloud.swapped: 뒤바뀐 집
+cloud.far: 유난히 먼 곳
+cloud.sky: 끝없는 하늘
+light.time: 다음 불빛: {par}턴 안에 이기기.
+light.units: 다음 불빛: 유닛을 하나도 잃지 않기.
+light.hard: 다음 불빛: 한 번 더 찾아가기.
+light.all: 불빛 네 개가 모두 켜졌다.
+said.lights: 불빛 4개 중 {lit}개
 
 # THE WEEKLY PLANET
 week.name: 이번 주의 별

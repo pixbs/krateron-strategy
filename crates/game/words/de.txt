@@ -6,7 +6,7 @@
 #   Machine    Maschine, `sie`       Officer    Beamter, at a counter too
 #   Lady       Dame                  Commander  Kommandant
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
@@ -77,7 +77,9 @@ key.guide: Hilfe
 key.title: Krateron
 key.play: Spielen
 key.free: Freies Spiel
+key.week: Planet der Woche
 key.galaxies: Galaxien
+key.galaxy: Galaxie
 # A page: Vorige, Nächste.
 key.page-before: Vorige
 key.next-page: Nächste
@@ -426,16 +428,30 @@ advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nim
 map.galaxies: Galaxien
 map.tap-galaxy won=1: {won} von {all} Planeten gehört dir. Tipp auf eine Galaxie.
 map.tap-galaxy: {won} von {all} Planeten gehören dir. Tipp auf eine Galaxie.
+map.tap-system: Du hast {won} von {all} Planeten. Tipp auf ein Sonnensystem.
 map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt
 map.win-first: Gewinne erst: {planets}.
 map.win-some: Gewinne {needs} von diesen: {names}.|Bisher: {won}.
+map.win-systems: {galaxy}: Gewinne erst {needs} Sonnensysteme.|Bisher: {won}.
+map.win-all-first: Gewinne erst alle {all} Planeten.|Bisher: {won}.
 map.of-all: {now} von {all}
 map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}
+map.win-all: Gewinne alle {all}
 map.you-have: Du hast
 map.you-get: Belohnung
+cloud.home: Heimat
+cloud.lost: Verlorene Dinge
+cloud.swapped: Häusertausch
+cloud.far: Weit draußen
+cloud.sky: Offener Himmel
+light.time: Nächstes Licht: Gewinne in {par} Zügen.
+light.units: Nächstes Licht: Verliere keine Einheit.
+light.hard: Nächstes Licht: ein zweiter Besuch.
+light.all: Alle vier Lichter brennen.
+said.lights: {lit} von 4 Lichtern
 
 # THE WEEKLY PLANET
 week.name: Wochenplanet

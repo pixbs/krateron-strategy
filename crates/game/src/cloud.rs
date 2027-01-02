@@ -28,10 +28,10 @@ pub(crate) enum Form {
 impl Form {
     pub fn of(cloud: usize) -> Self {
         match &*clouds()[cloud].id {
-            "lost" => Self::Ring,
+            "home" => Self::Heap,
             "swapped" => Self::Arms,
             "far" => Self::Spiral,
-            _ => Self::Heap,
+            _ => Self::Ring,
         }
     }
 

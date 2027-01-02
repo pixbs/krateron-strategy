@@ -90,3 +90,13 @@ pub fn take_whole_map() {
     }
     rules::take_map(map);
 }
+
+/// On a thread of its own: no other test gets this map.
+#[cfg(test)]
+pub(crate) fn on_whole_map(test: fn()) {
+    let run = move || {
+        take_whole_map();
+        test();
+    };
+    std::thread::spawn(run).join().expect("the test holds");
+}

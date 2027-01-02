@@ -7,7 +7,7 @@
 #   Hood       Каптур, he. Called: Каптуре
 #   Machine    Машина, she in grammar       Officer    Чиновник, he, the same at both counters
 #   Lady       Пані, she                    Commander  Комендант, he
-#   Galaxies   the everyday names of the rocks: Туф, Обсидіан, Галеніт, Бурштин, Кремінь, Граніт
+#   Solar systems   the everyday names of the rocks: Туф, Обсидіан, Галеніт, Бурштин, Кремінь, Граніт
 #   leader     ватажок                      the owners who left the machines: господарі
 #   you        Кільце and Каптур say ти to the player and to each other. Каптур says ти to everybody.
 #              Кільце says ви to Чиновник, Пані and Комендант. These three say ви to all.

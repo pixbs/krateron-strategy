@@ -299,7 +299,7 @@ impl Space {
         self.sky = far([0., 11. - height / 2.]);
         for (i, cloud) in clouds().iter().enumerate().skip(1) {
             let hub = far(spot(i));
-            for (_, &[x, y]) in cloud.galaxies.clone().zip(Form::of(i).places()) {
+            for (_, &[x, y]) in cloud.galaxies.clone().zip(Form::of(i).places().into_iter().flatten()) {
                 let [x, y] = if self.upright { [x, y] } else { [-y, x] };
                 self.suns.push([hub[0] + x * half[0] / near, hub[1] + y * half[1] / near]);
             }
@@ -776,7 +776,7 @@ mod tests {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
             let space = Space::new(&zones, [zones.width - 126, zones.height - 100], [100; 2], 80.);
-            let all = space.stand(At::Galaxies, 0.);
+            let all = space.stand(At::Cloud(0), 0.);
             let suns = space.suns.iter().chain([&space.free, &space.week]);
             let seen: Vec<_> = suns.map(|sun| space.seen(&all, *sun)).collect();
             for (i, [x, y]) in seen.iter().enumerate() {
@@ -795,7 +795,7 @@ mod tests {
                 assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
             }
             for (to, over) in
-                [(At::Galaxies, false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
+                [(At::All, false), (At::Cloud(0), false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
             {
                 let from = space.stand(At::Sun(1), 9.);
                 let flight = |ms| space.flies(&Flight { from, to, ms, over }, 9.);
@@ -806,5 +806,39 @@ mod tests {
                 }
             }
         }
+    }
+    #[test]
+    fn clouds_and_their_suns_stand_apart() {
+        crate::unwritten::on_whole_map(|| {
+            for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (585, 745), (1440, 900), (2796, 1290)]
+            {
+                let density = if width == 1440 || width == 585 { 1. } else { 2.5 };
+                let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
+                let low = if zones.upright { 155 } else { 100 };
+                let space = Space::new(&zones, [zones.width - 126, zones.height - low], [100; 2], 80.);
+                let [left, top, wide, high] = space.window;
+                for cloud in 0..clouds().len() {
+                    let ([x, y], [aside, up]) = space.hub(&space.top, cloud);
+                    let name = format!("{cloud} at {width} x {height}: {x}, {y}, {aside}, {up}");
+                    assert!(x - aside >= left && x + aside <= left + wide, "{name}");
+                    assert!(y - up > top + 8 && y + up + 24 <= top + high, "{name}");
+                    for other in 0..cloud {
+                        let ([a, b], _) = space.hub(&space.top, other);
+                        assert!((a - x).abs() >= 2 * aside || (b - y).abs() >= 2 * up + 24, "{name}, {other}");
+                    }
+                    let out = space.stand(At::Cloud(cloud), 0.);
+                    let suns = clouds()[cloud].galaxies.clone().map(|sun| space.seen(&out, space.sun(sun)));
+                    let suns: Vec<_> = suns.collect();
+                    for (i, [x, y]) in suns.iter().enumerate() {
+                        let is_seen = (left + 14..left + wide - 14).contains(x) && (top..top + high).contains(y);
+                        assert!(is_seen, "{i} of {name}");
+                        let apart = |[a, b]: &[i32; 2]| (a - x).abs() > 50 || (b - y).abs() > 40;
+                        assert!(suns[..i].iter().all(apart), "{suns:?} of {name}");
+                    }
+                    assert_eq!(space.alone(&out), Some(cloud));
+                }
+                assert_eq!(space.alone(&space.top), None);
+            }
+        });
     }
 }

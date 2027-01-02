@@ -5,6 +5,7 @@
 mod achievements;
 mod anew;
 mod ball;
+mod cloud;
 mod controls;
 #[cfg(test)]
 mod crowd;
@@ -30,7 +31,6 @@ mod store;
 mod story;
 mod title;
 mod trails;
-#[cfg(test)]
 mod unwritten;
 pub mod week;
 mod words;
@@ -44,6 +44,7 @@ pub use score::Score;
 pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
+pub use unwritten::take_whole_map;
 pub use words::proof::{Proof, prove};
 pub use words::{about, languages, speak, speak_long, speak_only};
 

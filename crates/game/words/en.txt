@@ -62,8 +62,13 @@ key.title: Krateron
 key.play: Play
 # To free play. Room: 66 pixels, 2 rows.
 key.free: Free play
-# To all galaxies, beside the long name of a planet. Room: 60 pixels, 2 rows.
+# To the weekly planet, as `week.name` says it. Room: 66 pixels, 2 rows.
+key.week: Weekly planet
+# From one galaxy out to all of them, beside the name of a solar system. A galaxy has six solar systems, each of them
+# three to five planets around a sun. Room: 60 pixels, 2 rows.
 key.galaxies: Galaxies
+# From one sun out to its galaxy, beside the long name of a planet. Room: 60 pixels, 2 rows.
+key.galaxy: Galaxy
 # In the guide. Room: 72 pixels, 2 rows.
 key.page-before: Before
 key.next-page: Next
@@ -510,19 +515,45 @@ advice.faster: They were faster. Look at the whole planet and take the empty sid
 map.galaxies: Galaxies
 # On a plate, small on a desktop. Room: 118 pixels, 3 rows.
 map.tap-galaxy: {won} of {all} planets are yours. Tap a galaxy.
+map.tap-system: {won} of {all} planets are yours. Tap a solar system.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
 # How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# Small, under the name of a solar system. Room: 74 pixels.
+# A galaxy: {galaxy} is the name of the one before, `cloud.home`. {won}: of its solar systems.
+map.win-systems: Win {needs} solar systems in {galaxy} first.|You have {won}.
+# The open sky.
+map.win-all-first: Win all {all} planets first.|You have {won}.
+# Small, under the name of a solar system or of a galaxy. Room: 74 pixels.
 map.of-all: {now} of {all}
 # How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
 map.win-of: Win {needs} of {all}
+# Below the open sky: all planets.
+map.win-all: Win all {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
 map.you-get: You get
+
+# The galaxies. Home: where one's own people live, not the home screen. Lost things: everybody there has lost something
+# and does not admit it. Swapped houses: once a year all peoples change houses, and somebody has mixed up the keys. Far
+# out: the farthest away, and a little odd. Room: 92 pixels.
+cloud.home: Home
+cloud.lost: Lost things
+cloud.swapped: Swapped houses
+cloud.far: Far out
+# Behind them all: nobody has a map of it, there is always one more sun. Room: 92 pixels.
+cloud.sky: Open sky
+
+# THE LIGHTS: four small ones at each planet: won, won in good time, no unit lost, won a second time, harder. What the
+# next one asks for, below the words of a planet that is won. Room: 200 pixels, 2 rows.
+light.time: Next light: win in {par} turns.
+light.units: Next light: lose no unit.
+light.hard: Next light: a second visit.
+light.all: All four lights burn.
+# Only heard.
+said.lights: {lit} of 4 lights
 
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
 # counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.

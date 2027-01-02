@@ -1169,7 +1169,10 @@ mod tests {
 
     #[test]
     fn four_of_six_open_the_next_cloud_and_three_of_four_its_last() {
-        crate::unwritten::take_whole_map();
+        crate::unwritten::on_whole_map(opens_in_turn);
+    }
+
+    fn opens_in_turn() {
         let open = |won: &[&str]| {
             let won = galaxies().iter().filter(|galaxy| won.contains(&&*galaxy.id));
             let won: String = won.flat_map(|one| &one.planets).map(|id| format!("best {id} 90\n")).collect();

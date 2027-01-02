@@ -17,7 +17,7 @@
 #   again        ще раз (the planet), ще хід (the skill)
 #   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
 #
-# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The galaxies are the rocks: uk-story.txt.
+# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The solar systems are the rocks: uk-story.txt.
 #
 # The player is ти and has no gender: no verb in the past, no `сам`. The sides are teams: Сині, Жовті, Зелені.
 # The apostrophe is ’, quotes are « ». Between "рангом" and its number stands a blank that never breaks.
@@ -66,7 +66,9 @@ key.guide: Довідка
 key.title: Krateron
 key.play: Грати
 key.free: Вільна гра
+key.week: Планета тижня
 key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
@@ -501,15 +503,35 @@ advice.faster: Вони були швидші. Оглянь усю планет�
 # THE MAP
 map.galaxies: Галактики
 map.tap-galaxy: Твої планети: {won} з {all}. Торкнись галактики.
+map.tap-system: Твої планети: {won} з {all}. Торкнись сонячної системи.
 map.tap-planet: Твої планети: {won} з {all}. Торкнись планети.
 map.closed: Закрито
 map.win-first: Спершу здобудь: {planets}.
 map.win-some: Здобудь будь-які {needs}: {names}.|Маєш {won}.
+map.win-systems needs=one: {galaxy}: здобудь {needs} сонячну систему.|Маєш {won}.
+map.win-systems needs=few: {galaxy}: здобудь {needs} сонячні системи.|Маєш {won}.
+map.win-systems: {galaxy}: здобудь {needs} сонячних систем.|Маєш {won}.
+map.win-all-first all=one: Спершу здобудь {all} планету.|Маєш {won}.
+map.win-all-first all=few: Спершу здобудь усі {all} планети.|Маєш {won}.
+map.win-all-first: Спершу здобудь усі {all} планет.|Маєш {won}.
 map.of-all: {now} з {all}
 map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
+map.win-all: Здобудь усі {all}
 map.you-have: Маєш
 map.you-get: Приз
+cloud.home: Домівка
+cloud.lost: Загублені речі
+cloud.swapped: Обмін домами
+cloud.far: На відшибі
+cloud.sky: Безкрає небо
+light.time par=one: Наступний вогник: виграй за {par} хід.
+light.time par=few: Наступний вогник: виграй за {par} ходи.
+light.time: Наступний вогник: виграй за {par} ходів.
+light.units: Наступний вогник: не втрать жодного загону.
+light.hard: Наступний вогник: завітай сюди ще раз.
+light.all: Горять усі чотири вогники.
+said.lights: {lit} з 4 вогників
 
 # THE WEEKLY PLANET
 week.name: Планета тижня

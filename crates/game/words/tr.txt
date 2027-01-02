@@ -8,7 +8,7 @@
 #   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
-# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan. The galaxies are the rocks: tr-story.txt.
+# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan. The solar systems are the rocks: tr-story.txt.
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
@@ -64,7 +64,9 @@ key.guide: Rehber
 key.title: Krateron
 key.play: Oyna
 key.free: Serbest
+key.week: Haftalık gezegen
 key.galaxies: Galaksiler
+key.galaxy: Galaksi
 key.page-before: Önceki
 key.next-page: Sonraki
 key.find: Bul
@@ -393,17 +395,35 @@ advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 map.galaxies: Galaksiler
 map.tap-galaxy: {all} gezegenden {won} tanesi senin. Bir galaksiye dokun.
 map.tap-galaxy won=0: {all} gezegenden hiçbiri senin değil. Bir galaksi seç.
+map.tap-system: {all} gezegenden {won} tanesi senin. Bir güneş sistemi seç.
+map.tap-system won=0: {all} gezegen seni bekliyor. Bir güneş sistemi seç.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
 map.tap-planet: {all} gezegenden {won} tanesi senin. Bir gezegene dokun.
 map.closed: Kilitli
 map.win-first: Önce şunu kazan: {planets}.
 map.win-some: Şunlardan {needs} tanesini kazan: {names}.|Sende {won} var.
 map.win-some won=0: Şunlardan {needs} tanesini kazan: {names}.|Henüz hiçbiri senin değil.
+map.win-systems: Önce {galaxy}: {needs} güneş sistemi kazan.|Sende {won} var.
+map.win-systems won=0: Önce {galaxy}: {needs} güneş sistemi kazan.|Henüz hiçbiri senin değil.
+map.win-all-first: Önce {all} gezegenin hepsini kazan.|Sende {won} var.
+map.win-all-first won=0: Önce {all} gezegenin hepsini kazan.|Henüz hiçbiri senin değil.
 map.of-all: {now}/{all}
 map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
+map.win-all: Hepsini kazan: {all}
 map.you-have: Sende
 map.you-get: Ödül
+cloud.home: Memleket
+cloud.lost: Kayıp eşyalar
+cloud.swapped: Ev takası
+cloud.far: Uzak diyarlar
+cloud.sky: Sonsuz gökyüzü
+light.time: Sıradaki ışık: {par} turda kazan.
+light.units: Sıradaki ışık: hiç birim kaybetme.
+light.hard: Sıradaki ışık: buraya bir kez daha uğra.
+light.all: Dört ışık da yanıyor.
+said.lights: 4 ışıktan {lit} tanesi yanıyor
+said.lights lit=0: 4 ışıktan hiçbiri yanmıyor
 
 # THE WEEKLY PLANET
 week.name: Haftalık gezegen

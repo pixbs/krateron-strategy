@@ -17,7 +17,7 @@
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
 #
-# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant. The galaxies are the rocks: pl-story.txt.
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant. The solar systems are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -65,7 +65,9 @@ key.guide: Poradnik
 key.title: Krateron
 key.play: Graj
 key.free: Wolna gra
+key.week: Planeta tygodnia
 key.galaxies: Galaktyki
+key.galaxy: Galaktyka
 key.page-before: Wstecz
 key.next-page: Dalej
 key.find: Znajdź
@@ -471,15 +473,35 @@ advice.faster: Byli szybsi. Obejrzyj całą planetę i zacznij od pustej strony.
 # THE MAP
 map.galaxies: Galaktyki
 map.tap-galaxy: Twoje planety: {won} z {all}. Dotknij galaktyki.
+map.tap-system: Twoje planety: {won} z {all}. Dotknij układu słonecznego.
 map.tap-planet: Twoje planety: {won} z {all}. Dotknij planety.
 map.closed: Zamknięte
 map.win-first: Najpierw zdobądź: {planets}.
 map.win-some: Zdobądź dowolne {needs}: {names}.|Masz: {won}.
+map.win-systems: {galaxy}: zdobądź {needs} układów słonecznych.|Masz: {won}.
+map.win-systems needs=one: {galaxy}: zdobądź {needs} układ słoneczny.|Masz: {won}.
+map.win-systems needs=few: {galaxy}: zdobądź {needs} układy słoneczne.|Masz: {won}.
+map.win-all-first: Najpierw zdobądź wszystkie {all} planet.|Masz: {won}.
+map.win-all-first all=one: Najpierw zdobądź {all} planetę.|Masz: {won}.
+map.win-all-first all=few: Najpierw zdobądź wszystkie {all} planety.|Masz: {won}.
 map.of-all: {now} z {all}
 map.win: Zdobądź {galaxy}
 map.win-of: Zdobądź {needs} z {all}
+map.win-all: Zdobądź komplet: {all}
 map.you-have: Masz
 map.you-get: Nagroda
+cloud.home: Rodzinne strony
+cloud.lost: Zguby
+cloud.swapped: Zamiana domów
+cloud.far: Hen daleko
+cloud.sky: Bezkres
+light.time: Następne światełko: wygraj w {par} tur.
+light.time par=one: Następne światełko: wygraj w {par} turę.
+light.time par=few: Następne światełko: wygraj w {par} tury.
+light.units: Następne światełko: nie strać żadnego oddziału.
+light.hard: Następne światełko: wpadnij tu jeszcze raz.
+light.all: Palą się wszystkie cztery światełka.
+said.lights: {lit} z 4 światełek
 
 # THE WEEKLY PLANET
 week.name: Planeta tygodnia

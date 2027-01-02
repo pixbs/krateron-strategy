@@ -1,4 +1,4 @@
-# The story in English: the names of galaxies and planets, the cards and all that is said.
+# The story in English: the names of solar systems and planets, the cards and all that is said.
 # The form of a line: docs/words.md. Who the figures are and how each of them talks: docs/story.md.
 #
 #   galaxy.tuff                  the name of a galaxy, one word
