@@ -7,6 +7,7 @@ stands out of it as in `looks_out` of crates/game/src/map.rs. The characters are
 figure.mjs. planet-1 to 3 are planets of the scene `map`, phone, cut from its look picture at a third of its size.
 clouds is cut from that of the scene `fog-before`, phone."""
 import json, math, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -24,7 +25,7 @@ CORNER = Y - R / 2
 
 def sprites(file):
     found, name = {}, None
-    for line in (SPRITES / file).read_text().split("\n"):
+    for line in (SPRITES / file).read_text("utf8").split("\n"):
         if re.fullmatch(r"[a-z0-9-]+ \d+ \d+", line):
             name = line.rsplit(" ", 2)[0]
             found[name] = []
@@ -35,7 +36,7 @@ def sprites(file):
 
 def letters(file):
     found = {}
-    for block in (SPRITES / file).read_text().split("\n\n"):
+    for block in (SPRITES / file).read_text("utf8").split("\n\n"):
         head, *rows = block.strip("\n").split("\n")
         found[head.rsplit(" ", 2)[0]] = rows
     return found
@@ -80,12 +81,9 @@ def tile(rows, paint=None):
     return sprite(rows, X - len(rows[0]) // 2, max(1, Y + round(R * 2 / 3) - len(rows)), paint or {"o": "r"}), set()
 
 
-def in_clouds(rows):
-    """The same under the clouds of a planet in fog: the largest piece of them in clouds.png goes over it."""
-    im = Image.open(HERE / "clouds.png").convert("RGB")
-    left = {(x, y): NAME[im.getpixel((x, y))] for x in range(N) for y in range(N)}
-    left = {q: tone for q, tone in left.items() if tone in "fp"}
-    pieces = []
+def pieces(layer):
+    """What hangs together in a layer, each piece by itself, the largest first."""
+    left, found = dict(layer), []
     while left:
         piece, ends = {}, [next(iter(left))]
         while ends:
@@ -93,9 +91,16 @@ def in_clouds(rows):
             if (x, y) in left:
                 piece[x, y] = left.pop((x, y))
                 ends += (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)
-        pieces.append(piece)
+        found.append(piece)
+    return sorted(found, key=len, reverse=True)
+
+
+def in_clouds(rows):
+    """The same under the clouds of a planet in fog: the largest piece of them in clouds.png goes over it."""
+    im = Image.open(HERE / "clouds.png").convert("RGB")
+    sky = {(x, y): NAME[im.getpixel((x, y))] for x in range(N) for y in range(N)}
     layer, ends = tile(rows)
-    return {**layer, **max(pieces, key=len)}, ends
+    return {**layer, **pieces({q: tone for q, tone in sky.items() if tone in "fp"})[0]}, ends
 
 
 def over_land(*signs, land="plain"):
@@ -175,6 +180,21 @@ def person(name, mood="calm", yaw=None):
     sys.exit(f"{name} {mood}: no place without a cut\n" + "\n".join(tried[-24:]))
 
 
+def below(row, thing):
+    """A thing without what stands above this row: the light of an aerial whose stem is night over night."""
+    layer, *more = thing
+    return {q: tone for q, tone in layer.items() if q[1] >= row}, *more
+
+
+def other(mood):
+    """The ring of the other half of basalt: Ring, and its wave, all that is snow inside the ring, in the blue of its side."""
+    layer, *more = person("ring", mood)
+    ring = pieces({q: tone for q, tone in layer.items() if tone == "w"})[0]
+    (left, *_, right), (top, *_, low) = (sorted(q[i] for q in ring) for i in (0, 1))
+    x, y, inside = (left + right) / 2, (top + low) / 2, (right - left) / 2 - 7
+    return {q: B if tone == "w" and math.hypot(q[0] - x, q[1] - y) < inside else tone for q, tone in layer.items()}, *more
+
+
 # ---- A picture: the white hexagon, the thing, what is wrong with it.
 
 def compose(layer, ends, face, mark=None, how="out", chin=None):
@@ -201,16 +221,6 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
         faults.append("stands out and is cut right below")
     if ends & shown:
         faults.append("its own picture ends inside")
-    # The stem of an aerial is night over night: a light that hangs there alone would look like a fault.
-    light = {q for q in shown if q not in window and q[1] < CORNER and layer[q] != "n" and p[q[1]][q[0]] == "n"}
-    while light:
-        piece, near = set(), {next(iter(light))}
-        while near:
-            piece |= near
-            light -= near
-            near = {q for q in light if any(abs(q[0] - x) < 2 and abs(q[1] - y) < 2 for x, y in near)}
-        if len(piece) < 5 and not any(abs(x - i) < 2 and abs(y - j) < 2 for x, y in piece for i, j in hexagon(X, Y, R)):
-            shown -= piece
     for q in shown:
         p[q[1]][q[0]] = layer[q]
     if mark:
@@ -239,7 +249,7 @@ ALL = [
     ("flint", "Good neighbours", "g", lambda: person("harp", "glad"), None, True),
     ("granite", "Walls tested", "g", lambda: person("hat", "glad"), None, True),
     ("jet", "Light reading", "g", lambda: person("lamp", "calm"), None, True),
-    ("slate", "You were warned", "g", lambda: person("siren", "alarm", 0), None, True),
+    ("slate", "You were warned", "g", lambda: below(5, person("siren", "alarm", 0)), None, True),
     ("mica", "It is not lost", "g", lambda: person("lid", "think"), None, True),
     ("pyrite", "Satisfied customers", "g", lambda: person("hood", "worry", 1), None, True),
     ("pumice", "On course", "g", lambda: person("pilot", "calm", 0), None, True),
@@ -248,13 +258,13 @@ ALL = [
     ("chalk", "One too many", "g", lambda: person("level", "calm"), None, True),
     ("opal", "No comment", "g", lambda: person("harp", "surprise"), None, True),
     ("jasper", "Nothing to complain about", "g", lambda: person("hat", "calm", 0), None, True),
-    ("gneiss", "All in order", "g", lambda: person("ticket", "glad", 1), None, True),
+    ("gneiss", "All in order", "g", lambda: person("ticket", "calm", -0.5), None, True),
     ("quartz", "Good morning again", "g", lambda: person("needle", "surprise"), None, True),
     ("marble", "Page two of ninety", "g", lambda: person("hat", "think", 1), None, True),
     ("clay", "Nothing can happen", "g", lambda: person("bellows", "calm"), None, True),
     ("agate", "Not a sound", "g", lambda: person("cage", "worry"), None, True),
     ("coral", "Please hold the line", "g", lambda: person("plug", "calm"), None, True),
-    ("garnet", "The real one", "g", lambda: person("other", "angry"), None, True),
+    ("garnet", "The real one", "g", lambda: other("angry"), None, True),
     ("krateron", "Promised to everybody", "n", lambda: planets((2, 0, 0)), "base", False),
     ("planets21", "Twenty-one", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), None, False),
     ("planets50", "Fifty", "n", lambda: planets((1, -6, -5), (2, 6, 5)), "galaxy", False),
@@ -329,8 +339,11 @@ if __name__ == "__main__":
     sheet = Image.new("RGB", (GAP + ACROSS * (BIG + GAP), GAP + math.ceil(len(ALL + BOARDS) / ACROSS) * row + 30), GROUND)
     (HERE / "look/badges").mkdir(parents=True, exist_ok=True)
     text = []
-    for k, (key, name, face, thing, mark, over) in enumerate(ALL + BOARDS):
-        layer, ends, *how = thing()
+    # Carving is slow: four at once.
+    with ThreadPoolExecutor(4) as pool:
+        things = list(pool.map(lambda one: one[3](), ALL + BOARDS))
+    for k, (key, name, face, _, mark, over) in enumerate(ALL + BOARDS):
+        layer, ends, *how = things[k]
         p, faults = compose(layer, ends, face, mark, *(how or ["out" if over else "whole"]))
         wrong += [f"{name}: {fault}" for fault in faults]
         text.append(f"{key} {N} {N}\n" + "\n".join("".join(row) for row in p) + "\n")
@@ -345,6 +358,6 @@ if __name__ == "__main__":
     word(sheet, small, "Below each: in a circle at 60 points, and grey, as before it is achieved.", GAP, sheet.height - 36, 2, "g")
     sheet.save(HERE / "look/sheet.png", optimize=True)
     # For `cargo x pictures`, which enlarges them for the stores: it reads no PNG.
-    (HERE / "look/badges.txt").write_text("\n".join(text))
+    (HERE / "look/badges.txt").write_text("\n".join(text), "utf8", newline="\n")
     if wrong:
         sys.exit("Cut where it should not be:\n" + "\n".join(wrong))

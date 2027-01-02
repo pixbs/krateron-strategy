@@ -126,7 +126,7 @@ As of 2026-12-31. Not changed without the owner.
 | `chalk` | One too many | Level, calm |
 | `opal` | No comment | the Lady, surprised |
 | `jasper` | Nothing to complain about | the Commander from the front |
-| `gneiss` | All in order | the Officer at his counter, from the side, glad |
+| `gneiss` | All in order | the Officer at his counter, from the other side |
 | `quartz` | Good morning again | Needle, surprised |
 | `marble` | Page two of ninety | the Commander from the side, thinking |
 | `clay` | Nothing can happen | Bellows, calm |
