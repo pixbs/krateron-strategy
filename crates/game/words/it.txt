@@ -607,6 +607,8 @@ logbook.lady.1: Senza di voi si vedrebbe meglio.
 logbook.lady.2: Un po' più a sinistra. Ecco. Ci si abitua a voi.
 logbook.commander.1: Avete visto le nostre mura? Fate pure con calma, prego.
 logbook.commander.2: Pagina due di novanta. Quale torre vi è piaciuta di più?
+logbook.needle.1: Girate ancora questa pagina, per favore. Che suono.
+logbook.needle.2: Secondo ciak. Vi sento pensare. Che meraviglia.
 logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.
 logbook.keep: Nascondono tutto, anche quello che nessuno cerca.
 logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nessuno.

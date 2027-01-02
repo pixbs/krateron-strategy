@@ -10,7 +10,7 @@ planet.102.card: La truppa di Cappuccio tarda.|Dice che torna domani.
 planet.102.start.1.hood: Quest'anno alla mia truppa sono toccate le case bianche sul ghiaccio. Doveva tornare a casa una settimana fa.
 planet.102.start.2.hood: Ho chiamato la mia truppa. Dice che torna a casa domani.
 planet.102.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
-planet.102.start.4.ring: Puntina colleziona i suoni dei pianeti. E una truppa non torna a casa a metà giornata. Allora la finiamo noi: toglila alla truppa.
+planet.102.start.4.ring: Puntina colleziona i suoni dei pianeti. Una truppa non torna a casa a metà giornata. Quindi finiamo noi il giorno: toglilo alla truppa.
 planet.102.start.5.ring: La truppa si è svegliata sulla riva migliore: lì ci sono tre pannelli. Noi abbiamo un'unità in più. Fai il giro del lago.
 planet.102.rival.1.hood: Piano con loro. Quelle sono ancora le mie unità migliori.
 planet.102.midway.1.needle: Mezzogiorno. Cambio della guardia sulla riva est. Sentite gli stivali? Che meraviglia.
@@ -22,7 +22,7 @@ planet.102.win.4.hood: Chi?
 planet.102.again.1.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.102.again.2.ring: Lo so.
 planet.102.hardstart.1.needle: Il disco è consumato, a forza di suonare. Oggi gira un po' troppo in fretta.
-planet.102.hardstart.2.ring: Quindi il loro mezzogiorno arriva già al turno 3. E porta tre unità.
+planet.102.hardstart.2.ring: Quindi mezzogiorno arriva già al turno 3. E porta tre unità alla truppa.
 planet.102.visit.1.needle: Primo ciak sul ghiaccio.|Buona la prima, me lo sento.
 
 planet.103: Di nuovo oggi
@@ -34,13 +34,13 @@ planet.103.start.4.ring: È lo stesso giorno. È cambiata una cosa sola: stanott
 planet.103.midway.1.ring: Mezzogiorno. Adesso due di loro arrivano sulla riva est, a meno che lì non ci sia già qualcuno.
 planet.103.midway.2.hood: Altri due dei miei. Nessuno mi dice mai niente.
 planet.103.midway.3.ring: Te l'ho detto io. Un attimo fa.
-planet.103.win.1.needle: Una bella giornata. E qualcuno ha camminato sul lago. Quel suono mi mancava. E adesso la ser...
+planet.103.win.1.needle: Una bella giornata. E qualcuno ha camminato sul lago. Quel suono non ce l'avevo. E adesso la ser...
 planet.103.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.103.win.3.ring: Primo ciak. Di nuovo.
 planet.103.again.1.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.103.again.2.ring: Lo so. Il lago è gelato.
 planet.103.hardstart.1.needle: Oggi il ghiaccio è sottile. Lo sento.
-planet.103.hardstart.2.ring: Un loro grado 2 sta sul passaggio fin dall'inizio. E il loro mezzogiorno porta tre unità.
+planet.103.hardstart.2.ring: Una loro unità di grado 2 sta sul passaggio fin dall'inizio. E mezzogiorno porta altre tre unità.
 planet.103.visit.1.needle: Qualcuno camminava sul lago.|Lo riascolto ogni notte.
 
 planet.104: Ancora oggi
@@ -58,7 +58,7 @@ planet.104.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghi
 planet.104.win.3.ring: Conterò i ciak. Qualcuno deve pur farlo.
 planet.104.again.1.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.104.again.2.ring: Lo so. Sono veloci.
-planet.104.hardstart.1.needle: Oggi sono così sicuri. Non sbagliano un passo.
+planet.104.hardstart.1.needle: Come sono sicuri, oggi. Non sbagliano un passo.
 planet.104.hardstart.2.ring: Si sono allenati ancora: due di loro sono di grado 2. E su ogni loro pannello c'è un'unità.
 planet.104.visit.1.needle: Un giorno molto veloce. Quasi|mi perdevo il mezzogiorno.
 
@@ -73,7 +73,7 @@ planet.105.midway.2.ring: Stavolta la guardia sta con noi. Fa parte della casa, 
 planet.105.midway.3.hood: Questo giorno mi piace.
 planet.105.win.1.needle: Una bella giornata. Suonava al contrario, ma era bella. E adesso la ser...
 planet.105.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
-planet.105.win.3.hood: È stata una giornata così bella. Possiamo tenere questa?
+planet.105.win.3.hood: È stata proprio una bella giornata. Non possiamo tenercela?
 planet.105.win.4.ring: La riavremo. È proprio questo il guaio.
 planet.105.again.1.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.105.again.2.ring: Lo so. Siamo a casa loro.

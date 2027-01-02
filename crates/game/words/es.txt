@@ -653,6 +653,8 @@ logbook.lady.1: Se vería mejor sin ustedes.
 logbook.lady.2: Un poco a la izquierda. Ahí. Una se acostumbra a ustedes.
 logbook.commander.1: ¿Han visto nuestras murallas? Tómense su tiempo, por favor.
 logbook.commander.2: Página dos de noventa. ¿Qué torre le gustó más?
+logbook.needle.1: Pase otra vez esta página, por favor. Qué sonido.
+logbook.needle.2: Toma dos. Oigo cómo piensa usted. Precioso.
 logbook.basalt: No construyen: elevan la roca y la mantienen nivelada.
 logbook.keep: Lo esconden todo, hasta lo que nadie busca.
 logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa.

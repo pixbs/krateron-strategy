@@ -5,8 +5,8 @@ galaxy.quartz: Kwarc
 galaxy.quartz.loss.1.needle: Pięknie. Mam wszystko nagrane. Jeszcze raz, od rana?
 
 planet.102: Dziś
-planet.102.card: Kaptur czeka na swoich.|Mówią, że wrócą jutro.
-planet.102.start.1.hood: Moim przypadły w tym roku białe domy na lodzie. Mieli wrócić tydzień temu.
+planet.102.card: Oddziały Kaptura są spóźnione.|Mówią, że wrócą jutro.
+planet.102.start.1.hood: Moje oddziały dostały w tym roku białe domy na lodzie. Miały wrócić tydzień temu.
 planet.102.start.2.hood: Dzwoniłem do swoich. Mówią, że wrócą jutro.
 planet.102.start.3.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
 planet.102.start.4.ring: Igła zbiera dźwięki planet. A w środku dnia nikt nie wraca do domu. Skończmy więc ten dzień: odbierz im go.
@@ -21,7 +21,7 @@ planet.102.win.4.hood: Kto?
 planet.102.again.1.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
 planet.102.again.2.ring: Wiem.
 planet.102.hardstart.1.needle: Płyta jest już zgrana od ciągłego grania. Dziś kręci się trochę za szybko.
-planet.102.hardstart.2.ring: Dlatego ich południe wypada już w turze 3. I przyjdą trzy oddziały.
+planet.102.hardstart.2.ring: Dlatego południe wypada już w turze 3. I przyjdą trzy oddziały.
 planet.102.visit.1.needle: Dzień na lodzie, ujęcie|pierwsze. Czuję, że się uda.
 
 planet.103: Znowu dziś
@@ -75,7 +75,7 @@ planet.105.win.2.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie p
 planet.105.win.3.hood: To był taki dobry dzień. Możemy go sobie zostawić?
 planet.105.win.4.ring: Jeszcze go będziemy mieli. W tym cały kłopot.
 planet.105.again.1.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
-planet.105.again.2.ring: Wiem. Ich dom.
+planet.105.again.2.ring: Wiem. Jesteśmy u nich w domu.
 planet.105.hardstart.1.needle: Ktoś wstał dziś lewą nogą. Słyszę to po butach.
 planet.105.hardstart.2.ring: Chcą odzyskać swój dom: dwa ich oddziały mają rangę 2 i grają zachłannie.
 planet.105.visit.1.needle: Ten dzień brzmiał na odwrót.|Ale pięknie.
@@ -90,9 +90,9 @@ planet.106.start.5.ring: Wtedy ich oddziały staną tam, gdzie się obudziły, c
 planet.106.midway.1.hood: Samo południe. Jeszcze dwa moje oddziały na wschodnim brzegu.
 planet.106.midway.2.ring: Ty to pamiętasz.
 planet.106.midway.3.hood: Nie wiem, czemu to powiedziałem.
-planet.106.midway2.1.needle: O, tutaj przeskakuje. Kto prowadzi dzień, ten wieczorem mówi słowo. A ten, kto prowadzi Państwa, nie mówi nic.
+planet.106.midway2.1.needle: O, tutaj przeskakuje. Wieczorem ten, kto prowadzi innych, mówi parę słów. A ten, kto prowadzi Państwa, milczy.
 planet.106.midway2.2.needle: Igła nie znajduje tam żadnego dźwięku. I cofa się aż do rana.
-planet.106.midway2.3.ring: U nich znowu jest rano. Trzymaj to, na czym stoisz.
+planet.106.midway2.3.ring: U nich znowu jest rano. Nie oddawaj pól, na których stoisz.
 planet.106.win.1.hood: To ja coś powiem za nas. Znam dużo słów.
 planet.106.win.2.needle: To musi powiedzieć ten, kto prowadzi.
 planet.106.win.3.needle: Chwileczkę. Może miałam za cicho. Zrobię głośniej.

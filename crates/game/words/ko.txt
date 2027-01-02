@@ -583,6 +583,8 @@ logbook.lady.1: 여러분만 안 계시면, 더 많이 보이겠군요.
 logbook.lady.2: 조금만 왼쪽으로. 네, 거기요. 여러분도 보다 보니 익숙해지는군요.
 logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십시오.
 logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
+logbook.needle.1: 책장을 한 번 더 넘겨 주세요. 좋은 소리네요.
+logbook.needle.2: 테이크 2. 생각하시는 소리가 들립니다. 좋네요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
 logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.

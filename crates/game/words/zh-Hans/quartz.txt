@@ -13,7 +13,7 @@ planet.102.start.4.ring: 他在收集星球的声音。一天没过完，队伍�
 planet.102.start.5.ring: 他们醒来的那一岸更好，有三块光能板。我们多一支小队。绕着湖过去。
 planet.102.rival.1.hood: 小心点啊。那可还是我最好的小队。
 planet.102.midway.1.needle: 中午了。东岸换岗。您听见靴子声了吗？真好听。
-planet.102.midway.2.hood: 又来了两支我的小队。没人跟我说啊。
+planet.102.midway.2.hood: 我的小队又来了两支。没人跟我说啊。
 planet.102.win.1.needle: 美好的一天。有早晨，有中午，最后还有几声叫喊。全录下来了。接下来，就是傍……
 planet.102.win.2.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.102.win.3.ring: 今天早上也是这么说的。
@@ -21,7 +21,7 @@ planet.102.win.4.hood: 谁？
 planet.102.again.1.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.102.again.2.ring: 我知道。
 planet.102.hardstart.1.needle: 唱片放得太多，磨旧了。今天转得有点快。
-planet.102.hardstart.2.ring: 所以第3回合就到中午了。而且一来就是三支。
+planet.102.hardstart.2.ring: 所以第3回合就到中午了。而且一来就是三支小队。
 planet.102.visit.1.needle: 冰上的一天，第一条。|我感觉会很顺利。
 
 planet.103: 又是今天
@@ -31,7 +31,7 @@ planet.103.start.2.ring: 你昨天就说过，一个字都不差。
 planet.103.start.3.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.103.start.4.ring: 还是同一天。只有一处不同：夜里，湖中间结了冰。那条路很近。对他们也一样。
 planet.103.midway.1.ring: 中午了。他们有两支小队要从东岸进来，除非有小队站在那里。
-planet.103.midway.2.hood: 又来了两支我的小队。没人跟我说啊。
+planet.103.midway.2.hood: 我的小队又来了两支。没人跟我说啊。
 planet.103.midway.3.ring: 我说了。就刚才。
 planet.103.win.1.needle: 美好的一天。还有人从湖上走过。这声音我从没录到过。接下来，就是傍……
 planet.103.win.2.needle: 开始录音。请别出声。冰上的一天，第一条。
@@ -50,7 +50,7 @@ planet.104.start.3.hood: 这话他以前是不是说过？
 planet.104.start.4.ring: 只有一处不同：这一天，他们背熟了。小队动过以后，花3点能量，又能再动一次。
 planet.104.start.5.ring: 能量来自他们的土地，给得最多的是那三块光能板。先拿下它们。
 planet.104.midway.1.ring: 中午了。
-planet.104.midway.2.hood: 这会儿，东岸又要来两支我的小队。
+planet.104.midway.2.hood: 这会儿，我的小队又要来两支，在东岸。
 planet.104.midway.3.hood: 我是怎么知道的？
 planet.104.win.1.needle: 美好的一天。今天真快，中午差点没录到。接下来，就是傍……
 planet.104.win.2.needle: 开始录音。请别出声。冰上的一天，第一条。
@@ -87,14 +87,14 @@ planet.106.start.2.ring: 明天。我知道。这是第五条。我数着呢。
 planet.106.start.3.needle: 开始录音。请别出声。冰上的一天，第一条。
 planet.106.start.4.ring: 只有一处不同：时间不早了。第6回合会跳针，他们的早晨又会重来。
 planet.106.start.5.ring: 到时候，他们的小队又会站在醒来的地方，除非那里已经有小队。你先去占住。
-planet.106.midway.1.hood: 中午了。东岸又要来两支我的小队。
+planet.106.midway.1.hood: 中午了。我的小队又要来两支，在东岸。
 planet.106.midway.2.ring: 你记得。
 planet.106.midway.3.hood: 我也不知道，我怎么会说这个。
-planet.106.midway2.1.needle: 这里。就是在这里跳针的。傍晚，领头的该说句话。可带领二位的那位，什么也没说。
+planet.106.midway2.1.needle: 就是在这里跳针的。傍晚，带领大家的人该说句话。可带领二位的那位，什么也没说。
 planet.106.midway2.2.needle: 唱针在那里找不到声音，就落回了早晨。
 planet.106.midway2.3.ring: 他们的早晨又来了。守住你脚下的地。
 planet.106.win.1.hood: 我可以替大家说句话啊。我会的可多了。
-planet.106.win.2.needle: 得由领头的那位来说。
+planet.106.win.2.needle: 得由带领二位的那位来说。
 planet.106.win.3.needle: 请等一下。也许是我音量开得太小了。我调大一点。
 planet.106.win.4.needle: 您听。这不是什么也没有。这是有人在想，下一步该怎么走。
 planet.106.win.5.ring: 一直都是。
@@ -103,6 +103,6 @@ planet.106.win.7.hood: 我的队伍到家了。他们说，这一天可真长。
 planet.106.win.8.needle: 这个请您带上。走得好的一步，可以再走一次：花3点能量，小队就能再动一次。
 planet.106.win.9.ring: 这就是“再行动”。从现在起，你可以学了。
 planet.106.again.1.needle: 开始录音。请别出声。冰上的一天，第二条。
-planet.106.hardstart.1.needle: 我把唱片摔了。多了一道划痕。很小的一道。
+planet.106.hardstart.1.needle: 我把唱片掉在地上了。多了一道划痕。很小的一道。
 planet.106.hardstart.2.ring: 现在第5回合就跳针。第8回合还要再跳一次。
 planet.106.visit.1.needle: 我最安静的一张唱片。|我放得很大声。

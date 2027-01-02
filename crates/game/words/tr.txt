@@ -574,6 +574,8 @@ logbook.lady.1: Siz olmasanız daha çok şey görünürdü.
 logbook.lady.2: Biraz sola. Evet. Size de alışılıyor.
 logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
 logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
+logbook.needle.1: Bu sayfayı bir daha çevirin, lütfen. Ne güzel bir ses.
+logbook.needle.2: Kayıt iki. Düşündüğünüzü duyuyorum. Ne güzel.
 logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
 logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
 logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.

@@ -10,7 +10,7 @@ planet.102.card: La troupe de Capuche tarde.|Elle promet de rentrer demain.
 planet.102.start.1.hood: Cette année, ma troupe a eu les maisons blanches sur la glace. Elle devait rentrer il y a une semaine.
 planet.102.start.2.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
 planet.102.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
-planet.102.start.4.ring: Aiguille collectionne le son des planètes. Une troupe ne rentre pas en pleine journée. Alors on la termine : à toi de la leur prendre.
+planet.102.start.4.ring: Aiguille collectionne le son des planètes. Une troupe ne rentre pas en pleine journée. Alors finissons-en : prends-leur la journée.
 planet.102.start.5.ring: La troupe s’est réveillée sur la meilleure rive, avec trois panneaux. Nous, on a une unité de plus. Fais le tour du lac.
 planet.102.rival.1.hood: Doucement avec elles. Ce sont toujours mes meilleures unités.
 planet.102.midway.1.needle: Midi. Relève de la garde sur la rive est. Vous entendez les bottes ? Merveilleux.
@@ -22,7 +22,7 @@ planet.102.win.4.hood: Qui ça ?
 planet.102.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.102.again.2.ring: Je sais.
 planet.102.hardstart.1.needle: Le disque est usé à force de tourner. Il va un peu vite aujourd’hui.
-planet.102.hardstart.2.ring: Alors leur midi arrive dès le tour 3. Et il amène trois unités.
+planet.102.hardstart.2.ring: Alors midi arrive dès le tour 3. Et il amène trois unités à la troupe.
 planet.102.visit.1.needle: Première prise sur la glace.|J’ai un bon pressentiment.
 
 planet.103: Encore aujourd’hui
@@ -40,7 +40,7 @@ planet.103.win.3.ring: Première prise. Encore.
 planet.103.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.103.again.2.ring: Je sais. Le lac est gelé.
 planet.103.hardstart.1.needle: La glace est mince aujourd’hui. Je l’entends.
-planet.103.hardstart.2.ring: Un de leurs rangs 2 tient le passage dès le départ. Et leur midi amène trois unités.
+planet.103.hardstart.2.ring: Une de leurs unités de rang 2 tient le passage dès le départ. Et midi leur amène trois unités.
 planet.103.visit.1.needle: Quelqu’un a marché sur le lac.|J’écoute ça toutes les nuits.
 
 planet.104: Toujours aujourd’hui
@@ -59,7 +59,7 @@ planet.104.win.3.ring: Je vais compter les prises. Il faut bien que quelqu’un 
 planet.104.again.1.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.104.again.2.ring: Je sais. Ils vont vite.
 planet.104.hardstart.1.needle: Ils sont si sûrs d’eux aujourd’hui. Pas un faux pas.
-planet.104.hardstart.2.ring: Encore de l’entraînement : deux de leurs unités sont au rang 2. Et il y a une unité sur chacun de leurs panneaux.
+planet.104.hardstart.2.ring: Ils se sont encore entraînés : deux unités sont au rang 2. Et il y en a une sur chacun de leurs panneaux.
 planet.104.visit.1.needle: Très rapide, cette journée.|J’ai failli manquer midi.
 
 planet.105: Aujourd’hui, bis
@@ -91,13 +91,13 @@ planet.106.start.5.ring: Alors leurs unités reviennent là où elles se sont r�
 planet.106.midway.1.hood: Midi. Encore deux des miens sur la rive est.
 planet.106.midway.2.ring: Tu t’en souviens.
 planet.106.midway.3.hood: Je ne sais pas pourquoi j’ai dit ça.
-planet.106.midway2.1.needle: Là. C’est là que ça saute. Le soir, la personne qui mène la journée dit un mot. La vôtre ne dit rien.
+planet.106.midway2.1.needle: Là. C’est là que ça saute. Le soir, la personne qui mène les autres dit un mot. Celle qui vous mène ne dit rien.
 planet.106.midway2.2.needle: L’aiguille ne trouve aucun son à cet endroit. Elle retombe sur le matin.
 planet.106.midway2.3.ring: Leur matin est revenu. Garde ce que tu tiens.
 planet.106.win.1.hood: Je peux dire un mot pour nous. J’en connais beaucoup.
 planet.106.win.2.needle: Il faut que ce soit la personne qui vous mène.
 planet.106.win.3.needle: Un instant. C’était peut-être trop bas. Je monte le son.
-planet.106.win.4.needle: Voilà. Ce n’est pas rien. C’est quelqu’un qui réfléchit à la suite.
+planet.106.win.4.needle: Voilà. Ce n’est pas un blanc. C’est quelqu’un qui réfléchit à la suite.
 planet.106.win.5.ring: Ça l’a toujours été.
 planet.106.win.6.needle: Mon disque le plus silencieux. Et maintenant, la soirée.
 planet.106.win.7.hood: Ma troupe est rentrée. Elle dit que la journée a été longue.

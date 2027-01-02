@@ -40,14 +40,14 @@ planet.103.win.3.ring: Toma uno. Otra vez.
 planet.103.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
 planet.103.again.2.ring: Ya lo sé. El lago está congelado.
 planet.103.hardstart.1.needle: Hoy el hielo está fino. Lo oigo.
-planet.103.hardstart.2.ring: Un rango 2 de la tropa está en el paso desde el principio. Y el mediodía trae tres unidades.
+planet.103.hardstart.2.ring: Una unidad de rango 2 de la tropa está en el paso desde el principio. Y el mediodía trae tres unidades.
 planet.103.visit.1.needle: Alguien cruzó el lago a pie.|Pongo esa parte cada noche.
 
 planet.104: Todavía hoy
 planet.104.card: El mismo día. La tropa se lo|sabe de memoria y va rápido.
 planet.104.start.1.hood: Llamé a mi tropa. Dice que vuelve a casa mañana.
 planet.104.start.2.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
-planet.104.start.3.hood: ¿Aguja no dijo eso antes?
+planet.104.start.3.hood: ¿Eso no lo había dicho ya Aguja?
 planet.104.start.4.ring: Solo cambia una cosa. La tropa se sabe este día de memoria: una unidad se mueve y, por 3 de energía, se mueve otra vez.
 planet.104.start.5.ring: La energía viene del territorio de la tropa, y sobre todo de los tres paneles. Tómalos primero.
 planet.104.midway.1.ring: Mediodía.
@@ -58,8 +58,8 @@ planet.104.win.2.needle: Grabando. Silencio, por favor. Un día en el hielo, tom
 planet.104.win.3.ring: Voy a contar las tomas. Alguien tiene que hacerlo.
 planet.104.again.1.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
 planet.104.again.2.ring: Ya lo sé. Van rápido.
-planet.104.hardstart.1.needle: Hoy se mueven con tanta seguridad. Ni un paso en falso.
-planet.104.hardstart.2.ring: Más práctica: dos de ellos ya son de rango 2. Y hay una unidad en cada panel de la tropa.
+planet.104.hardstart.1.needle: Con qué seguridad se mueven hoy. Ni un paso en falso.
+planet.104.hardstart.2.ring: Han practicado más: dos de ellos ya son de rango 2. Y hay una unidad en cada panel de la tropa.
 planet.104.visit.1.needle: Ese día fue muy rápido. Casi|me pierdo el mediodía.
 
 planet.105: Hoy, una vez más
@@ -86,13 +86,13 @@ planet.106.card: El mismo día, pero es tarde.|En el turno 6 salta la aguja.
 planet.106.start.1.hood: Llamé a mi tropa. Dice que...
 planet.106.start.2.ring: Mañana. Ya lo sé. Esta es la toma cinco. Llevo la cuenta.
 planet.106.start.3.needle: Grabando. Silencio, por favor. Un día en el hielo, toma uno.
-planet.106.start.4.ring: Solo cambia una cosa: es tarde. En el turno 6 la aguja salta hacia atrás, y vuelve la mañana de la tropa.
+planet.106.start.4.ring: Solo cambia una cosa: es tarde. En el turno 6 la aguja salta hacia atrás, y para la tropa vuelve a ser de mañana.
 planet.106.start.5.ring: Entonces las unidades de la tropa vuelven a donde despertaron, a menos que ya haya alguien ahí. Que ese alguien seas tú.
 planet.106.midway.1.hood: Mediodía. Dos más de los míos en la orilla este.
 planet.106.midway.2.ring: Te acuerdas.
 planet.106.midway.3.hood: No sé por qué dije eso.
 planet.106.midway2.1.needle: Aquí. Aquí es donde salta. Por la noche, quien guía el día dice unas palabras. Quien los guía a ustedes no dice nada.
-planet.106.midway2.2.needle: La aguja no encuentra ningún sonido ahí. Y vuelve a caer en la mañana.
+planet.106.midway2.2.needle: La aguja no encuentra ningún sonido ahí. Y salta de vuelta a la mañana.
 planet.106.midway2.3.ring: Volvió la mañana de la tropa. No sueltes el terreno que pisas.
 planet.106.win.1.hood: Yo puedo decir unas palabras por todos. Me sé muchas.
 planet.106.win.2.needle: Tiene que decirlas quien los guía.

@@ -7,7 +7,7 @@ galaxy.quartz.loss.1.needle: Herrlich. Ich habe alles. Noch einmal, vom Morgen a
 
 planet.102: Heute
 planet.102.card: Kapuzes Truppe ist spät dran.|Sie sagt, sie kommt morgen.
-planet.102.start.1.hood: Meine Truppe hat dieses Jahr die weißen Häuser auf dem Eis bekommen. Vor einer Woche wollte sie wieder zu Hause sein.
+planet.102.start.1.hood: Meine Truppe hat dieses Jahr die weißen Häuser auf dem Eis bekommen. Sie sollte schon seit einer Woche wieder zu Hause sein.
 planet.102.start.2.hood: Ich habe meine Truppe angerufen. Sie sagt, sie kommt morgen nach Hause.
 planet.102.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.102.start.4.ring: Nadel sammelt den Klang von Planeten. Und mitten am Tag geht keine Truppe nach Hause. Also beenden wir den Tag: Nimm ihn der Truppe ab.
@@ -31,7 +31,7 @@ planet.103.start.1.hood: Ich habe meine Truppe angerufen. Sie sagt, sie kommt mo
 planet.103.start.2.ring: Das hast du gestern schon gesagt. Mit denselben Worten.
 planet.103.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.103.start.4.ring: Es ist derselbe Tag. Nur eines ist anders: Der See ist über Nacht in der Mitte zugefroren. Der Weg dort ist kurz. Auch für die Truppe.
-planet.103.midway.1.ring: Mittag. Jetzt kommen am Ostufer zwei von ihnen dazu, es sei denn, dort steht schon jemand.
+planet.103.midway.1.ring: Mittag. Jetzt kommen am Ostufer zwei von der Truppe dazu, es sei denn, dort steht schon jemand.
 planet.103.midway.2.hood: Noch zwei von meinen. Mir sagt ja keiner was.
 planet.103.midway.3.ring: Doch. Ich. Gerade eben.
 planet.103.win.1.needle: Ein schöner Tag. Und jemand ist über den See gegangen. Diesen Klang hatte ich noch nie. Und jetzt der Abe...
@@ -40,7 +40,7 @@ planet.103.win.3.ring: Die Erste. Schon wieder.
 planet.103.again.1.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.103.again.2.ring: Ich weiß. Der See ist zugefroren.
 planet.103.hardstart.1.needle: Das Eis ist heute dünn. Ich kann es hören.
-planet.103.hardstart.2.ring: Am Übergang steht von Anfang an ein Rang 2 von ihnen. Und der Mittag bringt drei Einheiten mit.
+planet.103.hardstart.2.ring: Am Übergang steht von Anfang an eine Einheit der Truppe mit Rang 2. Und der Mittag bringt drei Einheiten mit.
 planet.103.visit.1.needle: Jemand ging über den See.|Die Stelle läuft jede Nacht.
 
 planet.104: Immer noch heute
@@ -58,7 +58,7 @@ planet.104.win.2.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis
 planet.104.win.3.ring: Ab jetzt zähle ich die Aufnahmen. Irgendjemand muss es ja tun.
 planet.104.again.1.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.104.again.2.ring: Ich weiß. Sie sind schnell.
-planet.104.hardstart.1.needle: Heute sind sie sich so sicher. Jeder Schritt sitzt.
+planet.104.hardstart.1.needle: Wie sicher sie heute auftreten. Jeder Schritt sitzt.
 planet.104.hardstart.2.ring: Noch mehr Übung: Zwei von ihnen haben Rang 2. Und auf jeder ihrer Solarzellen steht eine Einheit.
 planet.104.visit.1.needle: Sehr schnell, dieser Tag. Fast|hätte ich den Mittag verpasst.
 
@@ -91,18 +91,18 @@ planet.106.start.5.ring: Dann stehen ihre Einheiten wieder da, wo sie aufgewacht
 planet.106.midway.1.hood: Mittag. Noch zwei von meinen am Ostufer.
 planet.106.midway.2.ring: Du erinnerst dich.
 planet.106.midway.3.hood: Ich weiß nicht, warum ich das gesagt habe.
-planet.106.midway2.1.needle: Hier. An dieser Stelle springt es. Wer den Tag anführt, sagt am Abend ein Wort. Bei Ihnen kommt da nichts.
+planet.106.midway2.1.needle: Hier. Hier springt die Platte. Wer die anderen führt, sagt am Abend ein Wort. Bei Ihnen kommt da nichts.
 planet.106.midway2.2.needle: Die Nadel findet dort keinen Ton. Sie fällt zurück auf den Morgen.
 planet.106.midway2.3.ring: Für die Truppe ist wieder Morgen. Halte, worauf du stehst.
 planet.106.win.1.hood: Ich kann ein Wort für uns sagen. Ich kenne viele.
-planet.106.win.2.needle: Sagen muss es, wer Sie anführt.
+planet.106.win.2.needle: Das muss schon die Person sagen, die Sie führt.
 planet.106.win.3.needle: Einen Moment. Vielleicht hatte ich es zu leise. Ich drehe den Ton auf.
 planet.106.win.4.needle: Da. Das ist nicht nichts. Das ist jemand, tief in Gedanken über den nächsten Zug.
 planet.106.win.5.ring: Das war es schon immer.
 planet.106.win.6.needle: Die leiseste Aufnahme, die ich habe. Und jetzt der Abend.
 planet.106.win.7.hood: Meine Truppe ist zu Hause. Sie sagt, es war ein langer Tag.
 planet.106.win.8.needle: Nehmen Sie das mit. Ein guter Zug darf wiederkommen: Für 3 Energie zieht eine Einheit noch einmal.
-planet.106.win.9.ring: Das ist die Technik Zwei Züge. Ab jetzt kannst du sie lernen.
+planet.106.win.9.ring: Das ist die Technik „Zwei Züge“. Ab jetzt kannst du sie lernen.
 planet.106.again.1.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Zweite.
 planet.106.hardstart.1.needle: Mir ist die Platte heruntergefallen. Sie hat einen neuen Kratzer. Nur einen kleinen.
 planet.106.hardstart.2.ring: Jetzt springt sie schon in Zug 5. Und in Zug 8 noch einmal.

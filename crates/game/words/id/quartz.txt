@@ -6,11 +6,11 @@ galaxy.quartz: Kuarsa
 galaxy.quartz.loss.1.needle: Merdu. Semuanya terekam. Sekali lagi, dari pagi?
 
 planet.102: Hari ini
-planet.102.card: Pasukannya terlambat. Katanya|mereka pulang besok.
+planet.102.card: Ada pasukan yang terlambat.|Katanya mereka pulang besok.
 planet.102.start.1.hood: Tahun ini pasukanku dapat rumah-rumah putih di atas es. Seharusnya mereka sudah pulang seminggu yang lalu.
 planet.102.start.2.hood: Aku menelepon pasukanku. Katanya mereka pulang besok.
 planet.102.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
-planet.102.start.4.ring: Dia mengumpulkan suara planet. Pasukan tak akan pulang sebelum harinya selesai. Jadi kita akhiri harinya: rebut hari ini dari mereka.
+planet.102.start.4.ring: Jarum mengumpulkan suara planet. Pasukan tak akan pulang sebelum harinya selesai. Jadi kita akhiri harinya: rebut hari ini dari mereka.
 planet.102.start.5.ring: Mereka bangun di tepi danau yang lebih bagus: ada tiga panel di sana. Unit kita lebih banyak satu. Kitari danaunya.
 planet.102.rival.1.hood: Hati-hati, ya. Itu masih unit terbaikku.
 planet.102.midway.1.needle: Tengah hari. Pergantian jaga di tepi timur. Anda dengar sepatu botnya? Merdu.
@@ -22,7 +22,7 @@ planet.102.win.4.hood: Siapa?
 planet.102.again.1.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.102.again.2.ring: Aku tahu.
 planet.102.hardstart.1.needle: Piringan hitamnya aus karena terlalu sering diputar. Hari ini putarannya agak cepat.
-planet.102.hardstart.2.ring: Jadi tengah hari mereka sudah tiba di giliran 3. Dan yang datang tiga unit.
+planet.102.hardstart.2.ring: Jadi tengah harinya sudah tiba di giliran 3. Dan yang datang tiga unit.
 planet.102.visit.1.needle: Sehari di atas es, take satu.|Firasat saya bagus.
 
 planet.103: Hari ini lagi
@@ -55,7 +55,7 @@ planet.104.midway.2.hood: Sekarang dua unitku lagi masuk dari tepi timur.
 planet.104.midway.3.hood: Dari mana aku tahu itu?
 planet.104.win.1.needle: Hari yang indah. Cepat sekali hari ini, tengah harinya nyaris terlewat. Dan sekarang mala...
 planet.104.win.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
-planet.104.win.3.ring: Mulai sekarang kuhitung sudah take berapa. Harus ada yang menghitung.
+planet.104.win.3.ring: Mulai sekarang kuhitung take-nya. Harus ada yang menghitung.
 planet.104.again.1.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.104.again.2.ring: Aku tahu. Mereka cepat.
 planet.104.hardstart.1.needle: Mereka yakin sekali hari ini. Tiap langkahnya pas.
@@ -69,7 +69,7 @@ planet.105.start.2.ring: Ada satu hal yang berbeda. Hari ini kita bangun di tepi
 planet.105.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.105.start.4.hood: Tiga panel. Pemandangan danau. Enak juga hidup pasukanku. Aku harus lebih sering mampir.
 planet.105.midway.1.needle: Tengah hari. Pergantian jaga di tepi timur.
-planet.105.midway.2.ring: Mereka datang untuk kita. Penjaganya ikut rumah, bukan ikut pasukan.
+planet.105.midway.2.ring: Kali ini mereka di pihak kita. Penjaganya ikut rumah, bukan ikut pasukan.
 planet.105.midway.3.hood: Aku suka hari ini.
 planet.105.win.1.needle: Hari yang indah. Bunyinya terbalik, tapi indah. Dan sekarang mala...
 planet.105.win.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
@@ -101,9 +101,9 @@ planet.106.win.4.needle: Nah. Ternyata tidak kosong. Itu seseorang yang sedang m
 planet.106.win.5.ring: Memang dari dulu.
 planet.106.win.6.needle: Ini rekaman saya yang paling sunyi. Dan sekarang malam.
 planet.106.win.7.hood: Pasukanku sudah di rumah. Katanya harinya panjang sekali.
-planet.106.win.8.needle: Silakan bawa ini. Langkah yang bagus boleh terjadi sekali lagi: dengan 3 energi, satu unit jalan lagi.
-planet.106.win.9.ring: Namanya Jalan lagi. Sekarang kamu bisa mempelajarinya.
+planet.106.win.8.needle: Silakan bawa ini. Langkah yang bagus boleh diulang: dengan 3 energi, satu unit jalan lagi.
+planet.106.win.9.ring: Namanya “Jalan lagi”. Sekarang kamu bisa mempelajarinya.
 planet.106.again.1.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take dua.
-planet.106.hardstart.1.needle: Piringannya saya jatuhkan. Ada goresan baru. Kecil saja.
+planet.106.hardstart.1.needle: Piringannya tidak sengaja saya jatuhkan. Ada goresan baru. Kecil saja.
 planet.106.hardstart.2.ring: Sekarang jarumnya meloncat di giliran 5. Lalu sekali lagi di giliran 8.
 planet.106.visit.1.needle: Ini rekaman paling sunyi.|Saya putar keras-keras.
