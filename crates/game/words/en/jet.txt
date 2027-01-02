@@ -50,7 +50,7 @@ planet.54.start.2.hood: Asleep? Since when?
 planet.54.start.3.lamp: They start work when it is day. They have waited ninety years. Very loyal.
 # "Two fifths": 40 % of the land. "They were cross": in a bad mood, like somebody woken too early.
 planet.54.start.4.lamp: Take two fifths of the planet, and they wake. It happened once. They were cross.
-planet.54.start.5.ring: Then choose the first two fifths well. After that they come for us, from the north.
+planet.54.start.5.ring: Then choose the first two fifths well. After that they come for us, from three places at once.
 # A quiet reproach.
 planet.54.midway.1.lamp: Now you have done it. They are up.
 planet.54.midway.2.hood: They ask if it is morning. Somebody tell them.

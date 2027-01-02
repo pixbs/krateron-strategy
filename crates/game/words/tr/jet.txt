@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Sessizce lütfen. Merdivenime giden yol gündüz vardiya
 planet.54.start.2.hood: Uyuyorlar mı? Ne zamandan beri?
 planet.54.start.3.lamp: İşe gün doğunca başlıyorlar. Doksan yıldır bekliyorlar. Çok sadıklar.
 planet.54.start.4.lamp: Gezegenin beşte ikisini alırsanız uyanırlar. Bir kere oldu. Ters taraflarından kalktılar.
-planet.54.start.5.ring: O zaman ilk beşte ikiyi iyi seç. Sonrasında kuzeyden üstümüze gelecekler.
+planet.54.start.5.ring: O zaman ilk beşte ikiyi iyi seç. Sonrasında aynı anda üç yerden üstümüze gelecekler.
 planet.54.midway.1.lamp: İşte uyandırdınız. Hepsi ayakta.
 planet.54.midway.2.hood: Sabah oldu mu diye soruyorlar. Biri söylesin.
 planet.54.midway.3.ring: Olmadı, üstelik yine ters taraflarından kalktılar. Aldığımızı elde tut.

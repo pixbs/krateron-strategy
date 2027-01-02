@@ -493,6 +493,21 @@ n..n...n.nn
 .......n.nn
 ...........
 
+꺼 11 13
+...........
+nnnnnnnn.nn
+..nn..nn.nn
+..nn..nn.nn
+..nn..nn.nn
+..nn..nnnnn
+..nn..nn.nn
+.nn..nn..nn
+.nn..nn..nn
+.nn..nn..nn
+n...n....nn
+.........nn
+...........
+
 께 11 13
 ...........
 nnnnnn.n.nn
@@ -2021,21 +2036,6 @@ nnnnnnnnnnn
 .....nn....
 .....nn....
 .....nn....
-...........
-
-북 11 13
-...........
-.nn......nn
-.nnnnnnnnnn
-.nn......nn
-.nnnnnnnnnn
-...........
-nnnnnnnnnnn
-.....n.....
-.nnnnnnnnnn
-.........nn
-.........nn
-.........nn
 ...........
 
 분 11 13

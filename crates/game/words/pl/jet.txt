@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Ciszej, proszę. Droga do moich schodów prowadzi obok d
 planet.54.start.2.hood: Śpi? Od kiedy?
 planet.54.start.3.lamp: Zaczynają pracę, kiedy wstaje dzień. Czekają już dziewięćdziesiąt lat. Bardzo sumienni.
 planet.54.start.4.lamp: Gdy zajmą Państwo dwie piąte planety, zmiana się obudzi. Raz tak było. Wstali lewą nogą.
-planet.54.start.5.ring: To wybierz te pierwsze dwie piąte z głową. Potem ruszą na nas, od północy.
+planet.54.start.5.ring: To wybierz te pierwsze dwie piąte z głową. Potem ruszą na nas, z trzech miejsc naraz.
 planet.54.midway.1.lamp: No i proszę. Obudzili ich Państwo.
 planet.54.midway.2.hood: Pytają, czy już rano. Niech im ktoś powie.
 planet.54.midway.3.ring: Jeszcze nie, i znowu wstali lewą nogą. Trzymaj to, co mamy.

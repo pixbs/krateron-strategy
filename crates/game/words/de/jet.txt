@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Leise, bitte. Der Weg zu meiner Treppe führt an der Tag
 planet.54.start.2.hood: Schläft? Seit wann?
 planet.54.start.3.lamp: Die Arbeit beginnt, wenn es Tag wird. Darauf wartet sie seit neunzig Jahren. Sehr treu.
 planet.54.start.4.lamp: Wenn Sie zwei Fünftel des Planeten nehmen, wacht sie auf. Das kam einmal vor. Da war sie sehr schlecht gelaunt.
-planet.54.start.5.ring: Dann such dir die ersten zwei Fünftel gut aus. Danach greift sie uns an, und zwar von Norden.
+planet.54.start.5.ring: Dann such dir die ersten zwei Fünftel gut aus. Danach greift sie uns an, und zwar von drei Orten zugleich.
 planet.54.midway.1.lamp: Jetzt ist es passiert. Die Tagschicht ist wach.
 planet.54.midway.2.hood: Die fragen, ob schon Morgen ist. Sagt ihnen das mal jemand?
 planet.54.midway.3.ring: Ist es nicht, und sie sind schlecht gelaunt. Halte, was wir haben.

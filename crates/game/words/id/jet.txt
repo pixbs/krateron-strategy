@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Tolong pelan-pelan. Jalan ke tangga saya melewati sif si
 planet.54.start.2.hood: Tidur? Sejak kapan?
 planet.54.start.3.lamp: Mereka mulai bekerja kalau hari sudah terang. Sudah sembilan puluh tahun mereka menunggu. Setia sekali.
 planet.54.start.4.lamp: Kalau dua perlima planet ini Anda rebut, mereka bangun. Dulu pernah sekali. Waktu itu mereka jengkel.
-planet.54.start.5.ring: Kalau begitu, pilih dua perlima pertama baik-baik. Setelah itu mereka menyerang kita dari utara.
+planet.54.start.5.ring: Kalau begitu, pilih dua perlima pertama baik-baik. Setelah itu mereka menyerang kita dari tiga tempat sekaligus.
 planet.54.midway.1.lamp: Nah, mereka jadi bangun gara-gara Anda.
 planet.54.midway.2.hood: Mereka bertanya apa ini sudah pagi. Ada yang mau menjawab?
 planet.54.midway.3.ring: Belum, dan mereka jengkel. Pertahankan yang sudah kita rebut.

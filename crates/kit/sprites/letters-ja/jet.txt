@@ -1708,21 +1708,6 @@ nnnnnn.n..n
 nnn...n..nn
 ...........
 
-北 11 13
-...........
-...nn.nn...
-...nn.nn...
-...nn.nn..n
-nnnnn.nn.n.
-...nn.nnn..
-...nn.nn...
-...nn.nn...
-..nnn.nn...
-nn.nn.nn.nn
-...nn.nn.nn
-...nn..nnnn
-...........
-
 十 11 13
 ...........
 .....nn....
@@ -1766,6 +1751,21 @@ nnnnnnnnn.n
 .nn......nn
 .nn......nn
 .nnnnnnnnnn
+...........
+
+同 11 13
+...........
+nnnnnnnnnnn
+n.........n
+n.nnnnnnn.n
+n.........n
+n..nnnnnn.n
+n..nn..nn.n
+n..nn..nn.n
+n..nn..nn.n
+n..nnnnnn.n
+n.........n
+n.......nnn
 ...........
 
 向 11 13
@@ -2576,6 +2576,21 @@ n....n.....
 .nnnnnnnnn.
 .....n.....
 nnnnnnnnnnn
+...........
+
+時 11 13
+...........
+.......nn..
+nnn..nnnnn.
+n.n....nn..
+n.n....nn..
+n.n.nnnnnnn
+nnn.....nn.
+n.n.nnnnnnn
+n.n..n..nn.
+n.n...n.nn.
+nnn.....nn.
+.......nnn.
 ...........
 
 晴 11 13

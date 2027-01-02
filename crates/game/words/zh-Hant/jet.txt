@@ -32,7 +32,7 @@ planet.54.start.1.lamp: 請輕一點。去樓梯要從日班的旁邊經過，�
 planet.54.start.2.hood: 在睡？睡多久了？
 planet.54.start.3.lamp: 天一亮，他們就上工。他們等了九十年。非常敬業。
 planet.54.start.4.lamp: 您佔到這顆星球的五分之二，他們就會醒。以前醒過一次。起床氣很重。
-planet.54.start.5.ring: 那最先佔哪五分之二，要選好。佔夠了，他們會從北邊朝我們過來。
+planet.54.start.5.ring: 那最先佔哪五分之二，要選好。佔夠了，他們會從三個地方同時朝我們過來。
 planet.54.midway.1.lamp: 這下好了。他們起來了。
 planet.54.midway.2.hood: 他們在問是不是天亮了。誰去跟他們說一下啦。
 planet.54.midway.3.ring: 天沒亮，起床氣倒是有。守住我們拿下的地。

@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Piano, per cortesia. Per arrivare alla mia scala si pass
 planet.54.start.2.hood: Dorme? Da quando?
 planet.54.start.3.lamp: Comincia a lavorare quando fa giorno. Aspetta da novant'anni. Molto fedele.
 planet.54.start.4.lamp: Se prendete due quinti del pianeta, si sveglia. È successo una volta. Era di pessimo umore.
-planet.54.start.5.ring: Allora scegli bene i primi due quinti. Dopo ci attaccherà, da nord.
+planet.54.start.5.ring: Allora scegli bene i primi due quinti. Dopo ci attaccherà, da tre punti insieme.
 planet.54.midway.1.lamp: Ecco. L'avete svegliata.
 planet.54.midway.2.hood: Chiedono se è mattina. Qualcuno glielo dica.
 planet.54.midway.3.ring: Non lo è, e sono di pessimo umore. Tieni quello che abbiamo preso.

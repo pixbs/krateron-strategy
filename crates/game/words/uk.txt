@@ -319,6 +319,12 @@ goal.take-all side=green: Забери в зелених усі клітинки
 goal.take-all side=blue: Забери в синіх усі клітинки.
 goal.take-all-others: Забери в суперників усі клітинки.
 goal.left: Лишилося {tiles}.
+goal.hold-out turns=one: Утримуй базу {turns} хід.
+goal.hold-out turns=few: Утримуй базу {turns} ходи.
+goal.hold-out: Утримуй базу {turns} ходів.
+goal.turns-left left=0: База вистояла.
+goal.turns-left: Лишилося ходів: {left}.
+wave.text: Прийде сюди наступного ходу, якщо тут нічого не стоятиме.
 
 # What was lost: "1 загін та 2 клітинки. Напав синій загін рангу 2." Not "Забрав синій ранг 2": that also means somebody took it.
 lost.name: Втрати
@@ -590,6 +596,26 @@ key.store: Крамниця
 store.units: Загони
 store.buildings: Будівлі
 store.planet: Планета
+store.colours: Кольори
+colours.ice: Лід
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Пісок
+colours.moor: Болото
+colours.deep: Сапфір
+colours.ash: Попіл
+colours.ink: Чорнило
+colours.violet: Фіалка
+colours.rust: Іржа
+colours.brass: Латунь
+colours.copper: Мідь
+colours.rose: Троянда
+colours.bone: Кістка
+colours.mint: М’ята
+colours.ember: Жарина
+colours.garnet: Гранатовий
+store.unfit: Не для цієї поверхні
 store.buy: Купити
 store.use: Вибрати
 store.in-use: Вибрано
@@ -620,6 +646,7 @@ guide-name.skills: Навички
 guide-name.bases: Бази
 guide-name.towers: Вежі
 guide-name.win: Перемога й поразка
+guide-name.hold-out: Вистояти
 guide.land: Загін бере одну клітинку за хід, поруч із твоєю землею. Дорогою він проходить до 4 твоїх клітинок.
 guide.ore: База дає 1 руду за хід, бур дає 2. Що більше маєш однакового, то дорожче наступне.
 guide.units: Загін рангу 1, одна смужка, бере порожню землю, чужу теж. Рангу 2, дві смужки, бере загони рангу 1, бури та бази. Рангу 3 бере ще й вежі та будь-який загін.
@@ -628,6 +655,7 @@ guide.skills: Здобута планета дає навичку назавжд
 guide.bases: Загін рангу 2 бере бази. Земля, що втратила базу або відрізана, засновує нову там, де нема загону. Якщо місця нема, ця земля гине разом із загонами.
 guide.towers: Вежа стереже свою клітинку й твої поруч: загони рангів 1 і 2 не зайдуть. Висока спиняє всіх за 3 енергії на хід. Без енергії не спинить нікого.
 guide.win: Набери землі до позначки й утримай її, зазвичай 3 ходи, або забери в суперників усі бази. Тоді вигравай або грай далі. Суперник виграє так само. Якщо далі нікому не пройти, ти програєш.
+guide.hold-out: Інколи треба вистояти: утримуй базу до кінця останнього ходу. Шкала навколо планети показує, скільки минуло. На мітку наступного ходу прийде загін суперника, якщо там буде порожньо.
 
 # WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце
@@ -642,6 +670,7 @@ who.knight: Лицар
 who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
+who.bellows: Міх
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -677,6 +706,7 @@ said.goal-land: Мета: земля {own} з {wanted}, ходи {held} з {turn
 said.goal-land turns=1: Мета: земля {own} з {wanted}
 said.goal-ore: Мета: ще {wanted} руди за один хід
 said.goal-energy: Мета: ще {wanted} енергії за один хід
+said.goal-hold-out: Мета: утримати базу, лишилося ходів {left} з {turns}
 said.can-win: Можна виграти
 said.has-it: {side} її мають
 said.costs: {ore} руди

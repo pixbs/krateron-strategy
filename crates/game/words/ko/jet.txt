@@ -32,7 +32,7 @@ planet.54.start.1.lamp: 살살 부탁합니다. 계단으로 가려면 낮 근�
 planet.54.start.2.hood: 잔다고? 언제부터?
 planet.54.start.3.lamp: 일은 날이 밝으면 시작합니다. 90년째 기다리고 있지요. 아주 성실합니다.
 planet.54.start.4.lamp: 이 별의 5분의 2를 차지하면 깨어납니다. 전에 한 번 그랬지요. 심기가 불편하더군요.
-planet.54.start.5.ring: 그럼 처음 5분의 2를 잘 골라야 해요. 그다음엔 북쪽에서 쳐들어와요.
+planet.54.start.5.ring: 그럼 처음 5분의 2를 잘 골라야 해요. 그다음엔 세 곳에서 한꺼번에 쳐들어와요.
 planet.54.midway.1.lamp: 기어이 깨우셨군요. 다들 일어났습니다.
 planet.54.midway.2.hood: 아침이냐고 묻는데. 누가 말 좀 해 줘.
 planet.54.midway.3.ring: 아침은 아니고, 심기는 불편하네요. 차지한 땅을 지키세요.

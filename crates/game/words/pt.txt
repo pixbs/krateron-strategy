@@ -310,6 +310,11 @@ goal.take-all: Tome todas as casas do {side}.
 goal.take-all-others: Tome todas as casas dos outros.
 goal.left: Faltam {tiles}.
 goal.left tiles=1: Falta {tiles}.
+goal.hold-out: Mantenha uma base de pé por {turns} turnos.
+goal.turns-left left=0: Você aguentou até o fim.
+goal.turns-left left=one: Falta {left}.
+goal.turns-left: Faltam {left}.
+wave.text: Chega aqui no próximo turno. Se já houver algo na casa, não vem.
 
 lost.name: Suas perdas
 lost.all: {list}.
@@ -510,6 +515,26 @@ key.store: Loja
 store.units: Unidades
 store.buildings: Edifícios
 store.planet: Planeta
+store.colours: Cores
+colours.ice: Gelo
+colours.pearl: Madrepérola
+colours.moss: Musgo
+colours.lava: Lava
+colours.sand: Areia
+colours.moor: Brejo
+colours.deep: Azul intenso
+colours.ash: Cinzas
+colours.ink: Tinta
+colours.violet: Violeta
+colours.rust: Ferrugem
+colours.brass: Latão
+colours.copper: Cobre
+colours.rose: Rosa
+colours.bone: Osso
+colours.mint: Menta
+colours.ember: Brasa
+colours.garnet: Grená
+store.unfit: Não combina com este solo
 store.buy: Comprar
 store.use: Usar
 store.in-use: Em uso
@@ -536,6 +561,7 @@ guide-name.skills: Técnicas
 guide-name.bases: Bases
 guide-name.towers: Torres
 guide-name.win: Vencer e perder
+guide-name.hold-out: Aguentar firme
 guide.land: Uma unidade toma uma casa por turno, ao lado da sua terra. No caminho, ela anda até 4 casas pela sua terra.
 guide.ore: Sua base dá 1 de minério por turno, uma broca dá 2. Quanto mais você tem de uma coisa, mais cara fica a próxima.
 guide.units: A patente 1, um traço, toma terra vazia, também a dos rivais. A patente 2, dois traços, toma patente 1, brocas e bases. A patente 3 toma também torres e qualquer unidade.
@@ -544,6 +570,7 @@ guide.skills: Um planeta vencido dá uma técnica para sempre. Na partida, você
 guide.bases: A patente 2 toma bases. Terra que perdeu a base ou ficou isolada funda outra onde não há unidade. Se não der, perde-se tudo, unidades também.
 guide.towers: Uma torre protege a própria casa e as suas casas ao lado: patentes 1 e 2 não entram. Um torreão barra todas as patentes, por 3 de energia por turno. Sem energia, não barra ninguém.
 guide.win: Segure terra até a marca, quase sempre por 3 turnos, ou deixe os rivais sem base: então vença ou siga jogando. Você perde se um rival fizer isso, ou se você ficar sem base. Se ninguém avançar mais, você perde.
+guide.hold-out: Às vezes basta manter uma base de pé até o fim do último turno. A barra em volta do planeta mostra quantos já passaram. Se uma casa marcada estiver vazia, uma unidade rival chega ali no próximo turno.
 
 who.ring: Anel
 who.hood: Capuz
@@ -557,6 +584,7 @@ who.knight: Cavaleiro
 who.pilot: Piloto
 who.kettle: Chaleira
 who.lamp: Farol
+who.bellows: Fole
 
 said.unit: unidade, patente {rank}
 said.free: livre
@@ -593,6 +621,8 @@ said.goal-land: Objetivo: {own} de {wanted} de terra, por {held} de {turns} turn
 said.goal-land turns=1: Objetivo: {own} de {wanted} de terra
 said.goal-ore: Objetivo: mais {wanted} de minério em um turno
 said.goal-energy: Objetivo: mais {wanted} de energia em um turno
+said.goal-hold-out left=one: Objetivo: mantenha uma base de pé por {turns} turnos, falta {left}
+said.goal-hold-out: Objetivo: mantenha uma base de pé por {turns} turnos, faltam {left}
 said.can-win: Você pode vencer
 said.has-it: o {side} tem
 said.costs: {ore} de minério

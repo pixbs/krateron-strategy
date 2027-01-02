@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Sin ruido, por favor. El camino a mi escalera pasa junto
 planet.54.start.2.hood: ¿Durmiendo? ¿Desde cuándo?
 planet.54.start.3.lamp: Empiezan a trabajar cuando se hace de día. Llevan noventa años esperando. Muy leales.
 planet.54.start.4.lamp: Si ustedes toman dos quintos del planeta, ellos se despiertan. Ya pasó una vez. Estaban de muy mal humor.
-planet.54.start.5.ring: Entonces elige bien los dos primeros quintos. Después vendrán por nosotros, desde el norte.
+planet.54.start.5.ring: Entonces elige bien los dos primeros quintos. Después vendrán por nosotros, desde tres sitios a la vez.
 planet.54.midway.1.lamp: Ya está. Ustedes los han despertado.
 planet.54.midway.2.hood: Preguntan si ya es de mañana. Que alguien les conteste.
 planet.54.midway.3.ring: No lo es, y están de mal humor. Mantén lo que hemos tomado.

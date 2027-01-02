@@ -74,7 +74,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Hood, thinking | Asleep? Since when? |
 | start | Lamp, calm | They start work when it is day. They have waited ninety years. Very loyal. |
 | start | Lamp, thinking | Take two fifths of the planet, and they wake. It happened once. They were cross. |
-| start | Ring, calm | Then choose the first two fifths well. After that they come for us, from the north. |
+| start | Ring, calm | Then choose the first two fifths well. After that they come for us, from three places at once. |
 | midway | Lamp, low | Now you have done it. They are up. |
 | midway | Hood, worried | They ask if it is morning. Somebody tell them. |
 | midway | Ring, calm | It is not, and they are cross. Hold what we took. |

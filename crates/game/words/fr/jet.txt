@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Doucement, je vous prie. Pour aller à mon escalier, on 
 planet.54.start.2.hood: Elle dort ? Depuis quand ?
 planet.54.start.3.lamp: Elle commence quand il fait jour. Elle attend depuis quatre-vingt-dix ans. Très fidèle.
 planet.54.start.4.lamp: Prenez deux cinquièmes de la planète, et elle se réveille. C’est arrivé une fois. Elle était de mauvaise humeur.
-planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle nous attaquera, par le nord.
+planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle nous attaquera, de trois endroits à la fois.
 planet.54.midway.1.lamp: Et voilà. Vous l’avez réveillée.
 planet.54.midway.2.hood: Ils demandent si c’est le matin. Que quelqu’un leur réponde.
 planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Défends ce qu’on a pris.

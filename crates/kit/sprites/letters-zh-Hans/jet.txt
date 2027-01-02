@@ -823,21 +823,6 @@ nnn.n.n...n
 .....n..nn.
 ...........
 
-北 11 13
-...........
-...nn.nn...
-...nn.nn...
-...nn.nn..n
-nnnnn.nn.n.
-...nn.nnn..
-...nn.nn...
-...nn.nn...
-..nnn.nn...
-nn.nn.nn.nn
-...nn.nn.nn
-...nn..nnnn
-...........
-
 十 11 13
 ...........
 .....nn....
@@ -1001,6 +986,21 @@ nn.......nn
 .nn......nn
 .nn......nn
 .nnnnnnnnnn
+...........
+
+同 11 13
+...........
+nnnnnnnnnnn
+n.........n
+n.nnnnnnn.n
+n.........n
+n..nnnnnn.n
+n..nn..nn.n
+n..nn..nn.n
+n..nn..nn.n
+n..nnnnnn.n
+n.........n
+n.......nnn
 ...........
 
 后 11 13
