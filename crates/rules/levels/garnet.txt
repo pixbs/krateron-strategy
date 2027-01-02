@@ -1,4 +1,5 @@
 # Garnet, the other half of basalt. The form of the lines: `map.txt`.
+checked
 star two 10
 say begin ring calm
 say begin other calm
@@ -9,7 +10,7 @@ say loss other calm
 
 level 125
 coins 2
-par 10
+par 8
 say start other calm
 say start ring thinking
 say start other calm
@@ -33,7 +34,7 @@ learnt red rank2
 learnt blue drill harvest
 spread 20
 goal land 60 turns 3
-stock red 6 8
+stock red 7 8
 stock blue 5 8
 rival blue short hostility 30
 race blue keep basalt
@@ -49,16 +50,17 @@ red rank1 95 99 160
 blue rank1 10 90
 when round 5 spires 14 16 17 19 83 84 87 89 91-94 96-98 100-105 164 166 167 169 222-227 230
 hard skills blue rank2 drill harvest panels
-hard learnt blue drill harvest panels
+hard learnt blue rank2 drill harvest panels
 hard rival blue short hostility 50
+hard stock red 6 8
 hard stock blue 11 8
 hard spread 30
-hard par 12
+hard par 7
 
 level 126
 after 125
 coins 2
-par 10
+par 7
 say start other calm
 say start ring calm
 say start other calm
@@ -75,14 +77,14 @@ say visit other calm
 planet 5
 allow unit
 skills red rank2 panels drill harvest
-skills blue rank2 panels
+skills blue rank2 panels drill
 learnt red rank2 drill harvest
-learnt blue panels
+learnt blue rank2 panels drill
 spread 20
 goal land 60 turns 3
-stock red 4 8
-stock blue 8 8
-rival blue short hostility 30
+stock red 2 8
+stock blue 10 8
+rival blue greedy hostility 50
 race blue keep basalt
 ground ice
 colours garnet
@@ -98,12 +100,13 @@ when land 45 ore red 4
 hard panels 94 98 102 104 164 167 222
 hard blue 94 95 98 99 102 104 154 155 159 160 164 167 181-183 222 233
 hard spires 14 16 17 19 83 84 87 89 91-93 96 97 100 101 103 105 166 169 223-227 230
-hard par 12
+hard stock blue 14 8
+hard par 9
 
 level 127
 after 125
 coins 2
-par 12
+par 8
 say start other calm
 say start ring calm
 say start other calm
@@ -119,16 +122,16 @@ say visit other calm
 planet 6
 allow unit
 skills red rank2 panels drill
-skills blue drill harvest
-skills yellow drill harvest
+skills blue rank2 drill harvest
+skills yellow rank2 drill harvest
 learnt red rank2
 learnt blue drill harvest
 learnt yellow drill harvest
 spread 10
-goal land 45 turns 3
-stock red 6 8
-stock yellow 6 8
-stock blue 6 8
+goal land 50 turns 3
+stock red 10 8
+stock yellow 4 8
+stock blue 4 8
 rival yellow short hostility 40
 rival blue short hostility 40
 race yellow keep basalt
@@ -142,22 +145,21 @@ yellow 110 111 115 116 120 233-236 319-321
 blue 23-27 142 143 145-148 325
 base 145 254 321
 spires 4-6 11 12 43 44 46-48 124 126 128-130 134 135 313 314
-red rank1 137 222
+red rank1 137
+red rank2 222
 blue rank1 142 143
 yellow rank1 320 319
 when round 5 spires 127 133 138 315 318
-hard skills blue rank2 drill harvest
-hard skills yellow rank2 drill harvest
 hard learnt blue rank2 drill harvest
 hard learnt yellow rank2 drill harvest
-hard rival yellow short hostility 70
-hard rival blue short hostility 70
-hard par 14
+hard rival yellow short hostility 60
+hard rival blue short hostility 60
+hard par 11
 
 level 128
 after 126 127
 coins 2
-par 15
+par 9
 say start other calm
 say start ring calm
 say start other calm
@@ -187,11 +189,11 @@ learnt blue drill harvest
 learnt yellow drill harvest
 learnt green drill harvest
 spread 0
-goal land 50 turns 3
-stock red 4 8
-stock yellow 4 8
-stock green 4 8
-stock blue 4 8
+goal land 55 turns 3
+stock red 5 8
+stock yellow 5 8
+stock green 5 8
+stock blue 5 8
 rival yellow short hostility 40
 rival green random hostility 40
 rival blue short hostility 40
@@ -216,4 +218,4 @@ when tile 129 taken spires 127 128 130 131 133-136 138-140 312-318
 hard learnt blue rank2 drill harvest
 hard learnt yellow rank2 drill harvest
 hard learnt green rank2 drill harvest
-hard par 17
+hard par 14
