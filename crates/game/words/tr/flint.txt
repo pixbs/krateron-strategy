@@ -1,0 +1,58 @@
+# White shell
+galaxy.flint: Sileks
+galaxy.flint.loss.1.lady: Ah. Manzara.
+
+planet.52: Yeni komşu
+planet.52.card: Önce o buradaydı.|Burası senin de hoşuna gitti.
+planet.52.start.1.ring: Yeni bir galaksi. Boş görünüyor, üssümüz için de güzel bir yer.
+planet.52.start.2.lady: Affedersiniz. O nedir?
+planet.52.start.3.ring: Üssümüz. Daha yeni geldik.
+planet.52.start.4.lady bought=1: Onu satın almışsınız. Belli oluyor. Üstelik manzaramın önünde duruyor.
+planet.52.start.4.lady: Kapkara. Köşeleri var. Üstelik manzaramın önünde duruyor.
+planet.52.start.5.lady: Lütfen kaldırın onu. Yoksa biz kaldırırız.
+planet.52.start.6.ring: Onun toprağı çevrende tek bir uzun hat. Böl onu, her parça yoksullaşır.
+planet.52.win.1.lady: Hâlâ orada.
+planet.52.win.2.hood: Büyüdü bile.
+planet.52.win.3.lady: Bizden haber alacaksınız. Pek güzel bir el yazısıyla.
+
+planet.42: Bahçe
+planet.42.card bought=1: Üssün onun bahçesini gölgeliyor.|Hanımefendi iki yandan geliyor.
+planet.42.card: Gölgen onun bahçesine düşüyor.|O da iki yandan birden geliyor.
+planet.42.start.1.lady bought=1: Satın aldığınız üs bahçeme gölge yapıyor. Her gün saat dörtten sonra.
+planet.42.start.1.lady: Sütunlarınız bahçeme gölge yapıyor. Her gün saat dörtten sonra.
+planet.42.start.2.hood: Orada ne yetişiyor?
+planet.42.start.3.lady: Hiçbir şey. Bitkiler çizgileri bozardı.
+planet.42.start.4.ring: İki rakip. Bırak birbirleriyle uğraşsınlar, sen açıkta kalanı al.
+planet.42.rival.1.lady: Sarı ile Yeşil, bankın yeri konusunda anlaşamıyor. Siz bakmayın.
+planet.42.win.1.lady: Bahçemin içinden geçtiniz.
+planet.42.win.2.hood: Yoldan hiç çıkmadım.
+planet.42.win.3.lady: Orada yol yok.
+planet.42.win.4.hood: Artık var.
+
+planet.43: Teras
+planet.43.card: Burada hiçliği seyrederdi.|Şimdi seni görüyor.
+planet.43.start.1.lady: Bu terastan bakınca hiçbir şey görünmezdi. Kusursuzdu.
+planet.43.start.2.lady: Şimdi siz görünüyorsunuz.
+planet.43.start.3.ring: Sandalyeleri öbür yana çevirebilirsiniz.
+planet.43.start.4.ring: Onlar senden çok toprakla başlıyor. Ortadaki sivri kayalar kimseyi durdurmaz.
+planet.43.win.1.lady bought=1: Akşam ışığında üssünüz neredeyse...
+planet.43.win.1.lady: Akşam ışığında sütunlarınız neredeyse...
+planet.43.win.2.ring: Neredeyse ne?
+planet.43.win.3.lady: Hiç. Gidin buradan.
+
+planet.45: En güzel manzara
+planet.45.card: En güzel manzara. Onu al,|seninle konuşmak zorunda.
+planet.45.start.1.ring: Ondan bir mektup. “Sayın komşular. Gidin. Saygılarımla.”
+planet.45.start.2.hood: El yazısı gerçekten güzelmiş.
+planet.45.start.3.ring: Manzara için burada yaşıyor. Burayı al, bizimle konuşmak zorunda kalır.
+planet.45.start.4.ring: Ortayı tutan üç kolu da tutar.
+planet.45.claim.1.lady: Tablonun tam ortasında duruyorsunuz!
+planet.45.win.1.lady: Artık en güzel manzara sizde. Bende hiç kalmadı.
+planet.45.win.2.ring: Geri alabilirsiniz. Biz sadece kalacak bir yer istiyoruz.
+planet.45.win.3.lady: Bu kadar mı?
+planet.45.win.4.lady: O hâlde kalın. Ama biraz sola. Biraz daha. Durun.
+planet.45.win.5.lady bought=1: Bakın. Üssünüz artık manzarayı bozmuyor. Manzaranın ta kendisi.
+planet.45.win.5.lady: Bakın. Sütununuz artık manzarayı bozmuyor. Manzaranın ta kendisi.
+planet.45.win.6.hood: Peki ben nerede durayım?
+planet.45.win.7.lady bought=1: Üssün arkasında.
+planet.45.win.7.lady: Sütunun arkasında.

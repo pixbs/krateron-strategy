@@ -1,4 +1,4 @@
-//! What the galaxies and planets are called and what is said on them: `words/en-story.txt`. The levels say who speaks,
+//! What the galaxies and planets are called and what is said on them: `words/en`, one file for each galaxy. The levels say who speaks,
 //! and when.
 
 use planet::build::world::Race;

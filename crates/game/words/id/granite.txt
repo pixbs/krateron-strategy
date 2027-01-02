@@ -1,0 +1,39 @@
+# Desert fortress
+galaxy.granite: Granit
+galaxy.granite.begin.1.commander: Selamat pagi. Sudah seratus tahun kami membangun tembok.
+galaxy.granite.begin.2.commander: Belum pernah ada yang datang.
+galaxy.granite.begin.3.commander: Sudikah Anda menyerang kami? Serangan sungguhan, dengan segala daya.
+galaxy.granite.begin.4.hood: Aku suka dia.
+galaxy.granite.loss.1.commander: Sudah selesai? Besok datang lagi, ya.
+
+planet.40: Tembok luar
+planet.40.card: Tembok di mana-mana, satu celah.|Temukan, dan kamu di dalam.
+planet.40.start.1.commander: Tembok luar. Yang membawa buku catatan itu abaikan saja.
+planet.40.start.2.ring: Menara menjaga petaknya dan petak di sebelahnya. Cari celahnya.
+planet.40.claim.1.commander: Luar biasa. Catat itu.
+planet.40.win.1.commander: Halaman satu sudah penuh. Bisa diulang, tapi lebih pelan?
+planet.40.win.2.ring: Tidak.
+
+planet.44: Pintu belakang
+planet.44.card: Jalan lebar dijaga tembok.|Jalan sempit tak ada penjaganya.
+planet.44.start.1.commander: Tunggu. Temboknya di sisi lain. Di sini tidak ada yang bisa diserang.
+planet.44.start.2.ring: Justru itu kami ke sini. Dia mau serangan sungguhan, dan sisi ini terbuka.
+planet.44.start.3.hood: Aku memang selalu lewat pintu belakang.
+planet.44.falls.1.commander: Memangnya itu boleh?
+planet.44.win.1.commander: Seratus tahun membangun tembok. Dan semuanya di depan.
+planet.44.win.2.ring: Sekarang Anda tahu tembok berikutnya harus di mana.
+planet.44.win.3.commander: Pekerjaan untuk seratus tahun lagi. Terima kasih.
+
+planet.41: Jantung benteng
+planet.41.card: Menara tinggi makan energi.|Panel dan lahan memberinya makan.
+planet.41.start.1.commander: Jantung benteng. Belum pernah ada yang berdiri di dalamnya.
+planet.41.start.2.commander: Sudah cukup istirahat? Tidurnya nyenyak? Saya ingin pertarungan yang adil.
+planet.41.start.3.ring: Maksudnya kamu. Kurasa kamu sudah siap.
+planet.41.start.4.ring: Selama punya energi, menara tinggi menahan unit semua pangkat. Energinya dari panel dan lahan. Rebut keduanya.
+planet.41.win.1.commander: Anda sudah di dalam. Ini hari terbaik dalam seratus tahun.
+planet.41.win.2.commander: Saya punya beberapa pertanyaan. Ini halaman satu dari sembilan puluh.
+planet.41.win.3.hood: Lari.
+planet.41.win.4.ring: Satu pertanyaan saja. Tanyakan pada yang merebut tembok Anda.
+planet.41.win.5.commander: Tembok mana yang paling Anda suka?
+planet.41.win.6.hood: Dia diam saja. Memang selalu begitu.
+planet.41.win.7.commander: Sampai kehabisan kata-kata. Catat itu.

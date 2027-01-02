@@ -1,0 +1,38 @@
+# The story in simplified Chinese: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of zh-Hans.txt.
+#
+# How each figure talks, and which "you" it says:
+#   小环      我. Calm, short, plain. 你 to the player and to Hood, to Hood by his name and curt.
+#             您 to the officer, the lady and the commander, cool
+#   兜帽      我, 你 to everybody, at a counter too. Chats, with 啊, 吧, 呗
+#   机器      no 我, no 你. Orders of two or four characters. Names nobody but 主人, those who left
+#   办事员    never 我, 本窗口 for "we". Speaks like a sign at a counter: 请, 您
+#   夫人      我, 我们 for "we". Polite as a knife: 您
+#   指挥官    我们. An old gentleman who is happy at last: 您. To his soldier a short order: 记下来。
+#
+# 36 characters at most in what is said, so that three rows of large letters do on a desktop. 17 in a row of a card.
+
+# Real places with columns of rock.
+planet.1: 施托尔彭
+planet.2: 加尼
+planet.3: 芬戈尔
+planet.4: 希尔特施泰因
+planet.5: 霍夫索斯
+planet.6: 德图纳塔
+planet.7: 澎湖
+planet.8: 玄武洞
+planet.9: 巨人之路
+planet.10: 博亚巴特
+planet.11: 瓦斯卡
+planet.12: 黑瀑布
+planet.13: 魔鬼柱
+planet.14: 阿尔德亚
+planet.15: 食羊人崖
+planet.16: 魔鬼柱
+planet.17: 柱状节理带
+planet.18: 潘斯卡岩
+planet.19: 东寻坊
+planet.20: 斯图拉吉尔
+planet.21: 高千穗
+planet.22: 阿尔坎塔拉
+planet.23: 黑沙滩

@@ -141,7 +141,8 @@ fn every_planet_is_whole_normal_and_hard() {
     let mut numbers: Vec<u32> = galaxies().iter().flat_map(|galaxy| galaxy.planets.clone()).collect();
     assert!(planets().iter().map(|planet| planet.id).eq(numbers.iter().copied()));
     numbers.sort_unstable();
-    assert!(numbers.iter().copied().eq((31..=45).chain(47..=52)));
+    assert!(numbers.windows(2).all(|two| two[0] != two[1]), "two planets have one number");
+    assert!((31..=45).chain(47..=52).all(|old| numbers.contains(&old)), "a save knows them by these");
     // It waits for a later galaxy.
     let kept = read_levels(include_str!("../levels/krateron.txt")).unwrap();
     for planet in planets().iter().chain(&kept) {
@@ -164,23 +165,23 @@ fn every_planet_is_whole_normal_and_hard() {
 
 #[test]
 fn what_planets_give_and_say_fits() {
-    let gives: Vec<&str> = planets().iter().filter_map(|planet| planet.gives.as_deref()).collect();
-    for skill in Skill::FIRST {
-        // These two are met in free play only.
-        let count = usize::from(!matches!(skill, Skill::Crossing | Skill::Again));
-        assert_eq!(gives.iter().filter(|gift| **gift == skill.to_string()).count(), count, "{skill}");
+    let mut gives: Vec<&str> = planets().iter().filter_map(|planet| planet.gives.as_deref()).collect();
+    for skill in ["rank2", "rank3", "panels", "drill", "harvest", "deep", "tower", "high"] {
+        assert_eq!(gives.iter().filter(|gift| **gift == skill).count(), 1, "{skill}");
     }
     for part in ["free", "size6", "rivals3", "sharp3"] {
         assert_eq!(gives.iter().filter(|gift| **gift == part).count(), 1, "{part}");
     }
+    gives.sort_unstable();
+    assert!(gives.windows(2).all(|two| two[0] != two[1]), "two planets give the same");
     let mut was: Vec<u32> = planets().iter().filter_map(|planet| planet.was).collect();
     let count = was.len();
     was.sort_unstable();
     was.dedup();
     assert_eq!(was.len(), count, "two planets were the same level");
     assert!(was.iter().all(|was| campaign().iter().any(|level| level.id == *was)));
-    // All there are, with one more for each planet won hard.
-    assert_eq!(planets().iter().map(|planet| planet.coins + 1).sum::<u32>(), 46);
+    // All that the first six galaxies have, with one more for each planet won hard.
+    assert_eq!(planets()[..21].iter().map(|planet| planet.coins + 1).sum::<u32>(), 46);
     for planet in planets() {
         assert!(planet.par.is_some(), "{}", planet.id);
         for moment in ["start", "win"] {
@@ -190,9 +191,8 @@ fn what_planets_give_and_say_fits() {
 }
 
 #[test]
-fn every_rival_has_the_race_of_his_galaxy() {
+fn every_rival_of_the_first_galaxies_has_the_race_of_his_own() {
     let homes = [None, Some("keep"), Some("saucer"), Some("tether"), Some("shell"), Some("fortress")];
-    assert_eq!(galaxies().len(), homes.len());
     for (galaxy, home) in galaxies().iter().zip(homes) {
         for planet in planets().iter().filter(|planet| galaxy.planets.contains(&planet.id)) {
             for level in [Some(planet), planet.hard.as_deref()].into_iter().flatten() {
@@ -211,7 +211,7 @@ fn a_galaxy_names_what_opens_it() {
     let all: Vec<_> = galaxies().iter().map(|one| (one.id.as_str(), one.needs, one.after.concat())).collect();
     let all: Vec<_> = all.iter().map(|(id, needs, after)| (*id, *needs, after.as_str())).collect();
     assert_eq!(
-        all,
+        all[..6],
         [
             ("tuff", 0, ""),
             ("obsidian", 1, "tuff"),
@@ -277,24 +277,23 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
 
 #[test]
 fn a_mistake_on_the_map_names_file_and_line() {
-    let map = "galaxy tuff\nplanet 1\n";
+    let map = "galaxy tuff\n";
     let read = |map: &str, tuff: &str| read_map(&[("map", map), ("tuff", tuff)]).map(|(_, planets)| planets);
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
-    assert_eq!(
-        of("planet 1", SMALL),
-        "map.txt, line 1: a galaxy is `galaxy flint after obsidian`, then `planet 45 after 42 43`"
-    );
+    assert_eq!(of("planet 1", SMALL), "map.txt, line 1: a galaxy is `galaxy flint after obsidian`");
     assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 1: there is no file `ruff.txt`");
+    assert_eq!(of(map, "checked"), "map.txt, line 1: `tuff.txt` holds no planet");
+    assert_eq!(of(map, "star hole"), "tuff.txt, line 1: a star is `star hole 16`");
     assert_eq!(
-        of(&format!("{map}planet 2 after 1"), SMALL),
-        "map.txt, line 1: `tuff.txt` holds other planets"
+        of(map, &format!("{SMALL}after 2")),
+        "tuff.txt, line 16: no planet 2 of this galaxy stands before this one"
     );
-    assert_eq!(
-        of(&map.replace('1', "1 after 2"), SMALL),
-        "map.txt, line 2: no planet 2 of this galaxy stands before this one"
-    );
+    let two = format!("star hole 9\n{SMALL}{}after 1\n", SMALL.replace("level 1", "level 2"));
+    let (galaxies, planets) = read_map(&[("map", map), ("tuff", &two)]).unwrap();
+    assert_eq!((galaxies[0].star, &galaxies[0].planets), ((Star::Hole, 9), &vec![1, 2]));
+    assert_eq!((&planets[0].after, &planets[1].after), (&vec![], &vec![1]));
     assert_eq!(
         of(&map.replace("tuff", "tuff after ruff"), SMALL),
         "map.txt, line 1: no galaxy `ruff` stands before this one"

@@ -1,0 +1,45 @@
+# Saucer.
+galaxy.galena: Galène
+galaxy.galena.begin.1.ring: Il y avait des habitants ici. Puis ils sont partis, et personne n’a prévenu les machines.
+galaxy.galena.begin.2.hood: Il n’y a personne ? Je n’aime pas ça. C’est trop bien rangé.
+galaxy.galena.begin.3.ring: Elles prennent plus de terrain chaque jour. Il faut bien que quelqu’un les éteigne.
+galaxy.galena.loss.1.machine: Prière de revenir. La place reste réservée.
+
+planet.38: Le champ
+planet.38.card: Les machines plantent sans fin.|Chaque jour, un peu plus loin.
+planet.38.start.1.machine: Planter. Arroser. Récolter. Réserve pleine. Jeter. Planter.
+planet.38.start.2.hood: Il y a quelqu’un ?
+planet.38.start.3.machine: Objet inconnu dans le champ 12. Mauvaise herbe. Arracher mauvaise herbe.
+planet.38.start.4.ring: Elle ne te voit pas, Capuche. Elle fait une chose, puis la suivante, puis elle recommence tout.
+planet.38.start.5.ring: Chaque case d’aiguilles dégagée lui rapporte 2 de minerai. Dégage-les avant elle.
+planet.38.claim.1.machine: Planter. Arroser. Mauvaise herbe trouvée. Beaucoup de mauvaises herbes trouvées.
+planet.38.win.1.machine: Champ disparu. Aller au champ. Champ disparu. Aller au champ.
+planet.38.win.2.ring: Elle dira ça jusqu’à ce que quelqu’un l’arrête.
+planet.38.win.3.hood: Elle m’a traité de mauvaise herbe.
+
+planet.39: L’atelier
+planet.39.card: La machine casse ce qu’elle répare.|Produis 12 de minerai par tour.
+planet.39.start.1.machine: Pièce cassée trouvée. Réparer. Aucune pièce cassée trouvée. Casser pièce.
+planet.39.start.2.hood: Elle ne vient pas de la casser elle-même, là ?
+planet.39.start.3.ring: Elle doit réparer. Alors il lui faut du cassé. Ça fait des années que ça dure.
+planet.39.start.4.ring: Ici, on gagne avec 12 de minerai par tour. Une foreuse mange 3 d’énergie, alors prends d’abord du terrain.
+planet.39.claim.1.machine: Pièce cassée trouvée. Pièce cassée trouvée. Pièce cassée trouvée.
+planet.39.win.1.machine: Aucune pièce trouvée. Chercher. Aucune pièce trouvée. Chercher.
+planet.39.win.2.hood: Ma cape a un trou.
+planet.39.win.3.machine: Pièce cassée trouvée.
+
+planet.50: Le bâtiment principal
+planet.50.card: Tous les ordres partent d’ici.|Prends-le, et les machines t’écoutent.
+planet.50.start.1.machine: Question aux habitants : est-ce que cela suffit ? Pas de réponse. Continuer.
+planet.50.start.2.ring: Voilà pourquoi. On leur a dit de continuer jusqu’à ce que quelqu’un dise stop.
+planet.50.start.3.hood: Stop !
+planet.50.start.4.machine: Cette voix ne vient pas du bâtiment principal. Continuer.
+planet.50.start.5.ring: Elle n’écoute que le bâtiment principal. Il faut donc qu’il soit à toi.
+planet.50.start.6.ring: Les panneaux nourrissent ses foreuses. Prends-les, et les foreuses s’arrêtent.
+planet.50.claim.1.machine: Objet inconnu à la porte. Un habitant ? Pas de réponse. Continuer.
+planet.50.win.1.machine: Question aux habitants : est-ce que cela suffit ?
+planet.50.win.2.ring: Tu tiens le bâtiment. C’est à toi qu’elle le demande.
+planet.50.win.3.machine: Réponse trouvée. Cela suffit.
+planet.50.win.4.machine: Champ éteint. Atelier éteint. Lumières éteintes.
+planet.50.win.5.machine: Une lumière reste allumée. Motif : quelqu’un pourrait rentrer.
+planet.50.win.6.hood: J’ai une poussière dans la visière. Ne me regarde pas.

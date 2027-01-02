@@ -1,5 +1,5 @@
 //! The characters of Japanese, Korean and Chinese. One character can have another form in each language, so each has a
-//! file of its own, made by `art/source/letters/characters.py`. What is not in it is one of our letters.
+//! list of its own, `build.rs`. What is not in it is one of our letters.
 
 use std::cell::Cell;
 use std::fmt::Write;
@@ -9,10 +9,10 @@ use crate::sprite::{Paint, Sprite, parse};
 
 /// The small size, sorted by name. Read when the first of them is drawn.
 static OWN: [(&str, LazyLock<Vec<Sprite>>); 4] = [
-    ("ja", LazyLock::new(|| read(include_str!("../sprites/letters-ja.txt")))),
-    ("ko", LazyLock::new(|| read(include_str!("../sprites/letters-ko.txt")))),
-    ("zh-Hans", LazyLock::new(|| read(include_str!("../sprites/letters-zh-Hans.txt")))),
-    ("zh-Hant", LazyLock::new(|| read(include_str!("../sprites/letters-zh-Hant.txt")))),
+    ("ja", LazyLock::new(|| read(include_str!(concat!(env!("OUT_DIR"), "/letters-ja.txt"))))),
+    ("ko", LazyLock::new(|| read(include_str!(concat!(env!("OUT_DIR"), "/letters-ko.txt"))))),
+    ("zh-Hans", LazyLock::new(|| read(include_str!(concat!(env!("OUT_DIR"), "/letters-zh-Hans.txt"))))),
+    ("zh-Hant", LazyLock::new(|| read(include_str!(concat!(env!("OUT_DIR"), "/letters-zh-Hant.txt"))))),
 ];
 
 /// The big size, by itself: the list of languages has the small one of all, and making this takes a moment.

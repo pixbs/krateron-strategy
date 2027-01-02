@@ -1,0 +1,42 @@
+galaxy.tuff: Toba
+
+planet.31: Primeros pasos
+planet.31.card: La mitad de tu gente se fue.|Recupera el primer planeta.
+planet.31.start.1.ring: Bien, ya despertaste. Soy Anillo. Te ayudo a guiar a nuestro pueblo.
+planet.31.start.2.ring: La mitad del pueblo sigue ahora a otro líder. Busca la luz azul.
+planet.31.start.3.ring: Esta es tu unidad. Tócala. Puede ir a cualquier casilla clara.
+planet.31.claim.1.ring: Ese terreno ya es tuyo. Una unidad se mueve una vez por turno.
+planet.31.claim.2.ring: Arrastra el planeta para girarlo. Del otro lado también hay terreno.
+planet.31.ore.1.ring: Esta base es tuya. Da 1 de mineral por turno, y con mineral se compran unidades.
+planet.31.rival.1.ring: Los azules también toman terreno. Llega a 9 de 14 casillas antes que ellos.
+planet.31.warn.1.ring: Ya casi tienen suficiente. Quítales terreno, ahora.
+planet.31.win.1.ring: Recuperamos el primer planeta. Desde ahora puedes aprender el Rango 2.
+planet.31.win.2.ring: Quedan dos. Y ahora saben que vamos.
+
+planet.32: La puerta cerrada
+planet.32.card: Un taladro azul bloquea la puerta.|Bajo el hielo, paneles solares.
+planet.32.start.1.ring: Un taladro azul bloquea tu única salida. Un rango 1 no puede tomarlo. Un rango 2, sí.
+planet.32.start.2.ring: Paga con mineral para aprender el Rango 2 y asciende una unidad. Lo que aprendes solo vale en este planeta.
+planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes tus dos unidades, a una se le apaga la luz.
+planet.32.skill.1.ring: Tienes mineral para una habilidad. El botón Habilidades las abre.
+planet.32.energy.1.ring: Mira el rayo. El próximo turno se acaba la energía, y una unidad se apaga.
+planet.32.dark.1.ring: Esa luz se apagó. Menos unidades, o más terreno.
+planet.32.count.1.ring turns=1: {who} ganan el próximo turno. Toma más terreno del que puedan recuperar.
+planet.32.count.1.ring: {who} ganan en {turns} turnos. Toma más terreno del que puedan recuperar.
+planet.32.hold.1.ring: Ya tienes terreno suficiente. Ahora aguanta hasta que puedas ganar.
+planet.32.hold.2.ring turns=one: Mantenlo {turns} turno más y ganas.
+planet.32.hold.2.ring: Mantenlo {turns} turnos más y ganas.
+planet.32.founds.1.ring: Esa base no la construyó nadie. Un territorio sin base funda una por su cuenta. El tuyo también.
+planet.32.win.1.ring: Bajo este hielo dormían paneles solares. Alimentan a dos unidades. Llévalos contigo.
+planet.32.win.2.ring: Algunas unidades azules se pasaron a nuestro lado. Están hartas de todo esto.
+
+planet.33: El otro líder
+planet.33.card: Aquí está el líder azul.|Cae su base, o cae la tuya.
+planet.33.start.1.ring: El líder azul tiene aquí su base principal. Un rango 2 entra en las bases. Un rango 2 azul entra también en la tuya.
+planet.33.start.2.ring: Aprende el Rango 2 también aquí, asciende una unidad y toma la base azul antes de que tomen la tuya.
+planet.33.start.3.ring: Tu taladro convierte 3 de energía en 2 de mineral. Aquí ya tienes los Paneles: cada uno alimenta a dos unidades.
+planet.33.base.1.ring: Tu base cayó. Se levanta otra, más pobre. Protégela.
+planet.33.poor.1.ring: Te sobra energía y te falta mineral. Un taladro convierte 3 de energía en 2 de mineral cada turno.
+planet.33.win.1.ring: El basalto vuelve a ser un solo pueblo. El taladro es tuyo.
+planet.33.win.2.ring: El líder azul pidió trabajo. Le dije: «Cuenta las agujas de roca».
+planet.33.win.3.ring: Un mensaje. De un tal Capucha. Dice que es urgente, y muy triste.

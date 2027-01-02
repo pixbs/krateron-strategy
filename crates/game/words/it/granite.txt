@@ -1,0 +1,39 @@
+# Desert fortress. It has waited for visitors for a hundred years.
+galaxy.granite: Granito
+galaxy.granite.begin.1.commander: Buongiorno. Costruiamo mura da cent'anni.
+galaxy.granite.begin.2.commander: Non è mai venuto nessuno.
+galaxy.granite.begin.3.commander: Ci attacchereste, per favore? Un attacco vero, con tutto quello che avete.
+galaxy.granite.begin.4.hood: Mi sta simpatico.
+galaxy.granite.loss.1.commander: Di già? Tornate domani, per favore.
+
+planet.40: Cinta esterna
+planet.40.card: Mura ovunque, un solo varco.|Trovalo, e sei dentro.
+planet.40.start.1.commander: La cinta esterna. Non badate a quello col taccuino.
+planet.40.start.2.ring: Una torre protegge la sua casella e quelle accanto. Cerca un varco.
+planet.40.claim.1.commander: Magnifico. Prendi nota, soldato.
+planet.40.win.1.commander: La pagina uno è piena. Potreste rifarlo, ma più piano?
+planet.40.win.2.ring: No.
+
+planet.44: Porta sul retro
+planet.44.card: L'ingresso largo ha le mura.|Quello stretto non ha nessuno.
+planet.44.start.1.commander: Aspettate. Le mura sono dall'altra parte. Qui non c'è niente da attaccare.
+planet.44.start.2.ring: Per questo siamo qui. Vuole un attacco vero, e questo lato è aperto.
+planet.44.start.3.hood: Io passo sempre dal retro.
+planet.44.falls.1.commander: Ma si può?
+planet.44.win.1.commander: Cent'anni di mura. E tutte davanti.
+planet.44.win.2.ring: Adesso sa dove va il prossimo muro, Comandante.
+planet.44.win.3.commander: Lavoro per altri cent'anni. Grazie.
+
+planet.41: Cuore
+planet.41.card: I torrioni mangiano energia.|Pannelli e terra li sfamano.
+planet.41.start.1.commander: Il cuore della fortezza. Là dentro non è mai entrato nessuno.
+planet.41.start.2.commander: Avete riposato? Dormito bene? Ci tengo che sia uno scontro leale.
+planet.41.start.3.ring: Dice a te. Secondo me ce la fai.
+planet.41.start.4.ring: Finché ha energia, un torrione ferma tutti i gradi. Gliela danno i pannelli e la terra. Prendi entrambi.
+planet.41.win.1.commander: Siete dentro. È il giorno più bello da cent'anni.
+planet.41.win.2.commander: Avrei qualche domanda. Questa è pagina uno di novanta.
+planet.41.win.3.hood: Scappa.
+planet.41.win.4.ring: Una domanda sola. La rivolga a chi ha preso le sue mura.
+planet.41.win.5.commander: Quale muro vi è piaciuto di più?
+planet.41.win.6.hood: Non dice niente. È normale.
+planet.41.win.7.commander: Senza parole. Soldato, prendi nota.

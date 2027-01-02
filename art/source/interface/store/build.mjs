@@ -28,7 +28,7 @@ for (const [name, from, under, view] of want) {
   pics[name] = [r.w, r.h, r.sky, ...f, at]; parts.push(Buffer.from(t)); at += t.length
 }
 const pal = HOMES.flatMap(home => raws[`g-${home}-planet`].pal), text = n => fs.readFileSync(`${root}/crates/kit/sprites/${n}.txt`, 'utf8')
-const SPRITES = {letters: text('letters') + '\n' + text('letters-ja'), 'letters-big': text('letters-big'), signs: text('signs'), 'signs-big': text('signs-big')}
+const SPRITES = {letters: text('letters') + '\n' + ['letters-ja', ...fs.readdirSync(root + '/crates/kit/sprites/letters-ja').map(n => 'letters-ja/' + n.slice(0, -4))].map(text).join('\n'), 'letters-big': text('letters-big'), signs: text('signs'), 'signs-big': text('signs-big')}
 const z = zlib.deflateRawSync(Buffer.concat(parts), {level: 9}).toString('base64')
 fs.writeFileSync(here + '/data.js', `// Made by build.mjs.\nconst SPRITES = ${JSON.stringify(SPRITES)}\nconst DATA = ${JSON.stringify({pal, pics, z})}\n`)
 console.log('data.js', Math.round(fs.statSync(here + '/data.js').size / 1024), 'KB,', want.length, 'pictures,', jobs.length, 'asked of the game')
