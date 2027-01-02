@@ -252,6 +252,7 @@ dear.ore: 鉱石が{price}必要。今は{ore}。
 dear.energy: 電力が{price}必要。今は{energy}。
 
 turn.theirs: 相手のターン。
+turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
@@ -398,6 +399,7 @@ gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
 # THE END
 end.name: {planet}は|{side}の手に
 end.name side=red: {planet}を|手に入れた
+end.won: {side}の|勝ち
 end.turns: ターン
 end.units-lost: ユニット損失
 end.bases-lost: 基地損失

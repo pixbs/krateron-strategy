@@ -252,6 +252,7 @@ dear.energy: Harganya {price} energi, kamu punya {energy}.
 
 # News of the match.
 turn.theirs: Sekarang giliran mereka.
+turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
@@ -400,6 +401,7 @@ gift-text.sharp: Lawan paling tangguh di main bebas.
 # THE END of a match
 end.name: {planet}|direbut {side}
 end.name side=red: {planet}|kini milikmu
+end.won: {side}|menang
 end.turns: Giliran
 end.units-lost: Unit hilang
 end.bases-lost: Markas hilang
