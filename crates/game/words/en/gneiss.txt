@@ -117,24 +117,3 @@ planet.100.hardstart.1.officer: A key is missing again. Not the first one. The s
 planet.100.hardstart.2.hood: It was not me. I was with you the whole time.
 planet.100.hardstart.3.ring: So the wall is shut again. And this time the lock lies deeper in his land.
 planet.100.visit.1.officer: The key is on its hook.|We look every hour.
-
-planet.971: Try 971
-planet.971.card: Try
-
-planet.972: Try 972
-planet.972.card: Try
-
-planet.981: Try 981
-planet.981.card: Try
-
-planet.982: Try 982
-planet.982.card: Try
-
-planet.991: Try 991
-planet.991.card: Try
-
-planet.992: Try 992
-planet.992.card: Try
-
-planet.1001: Try 1001
-planet.1001.card: Try

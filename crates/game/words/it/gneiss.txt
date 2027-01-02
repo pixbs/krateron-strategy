@@ -1,0 +1,92 @@
+# Tether, a key office with officers and counters.
+galaxy.gneiss: Gneiss
+galaxy.gneiss.loss.1.officer: La casa va all'altro modulo. Potete fare ricorso entro quarant'anni.
+
+planet.97: Ufficio chiavi
+planet.97.card: Qui il modulo sbagliato è|quello giusto. E la chiave?
+planet.97.start.1.officer: Benvenuti all'ufficio chiavi. Il modulo, prego.
+planet.97.start.2.ring: Abbiamo solo questo. All'ultimo cancello ci avete detto che è quello sbagliato.
+planet.97.start.3.officer: Per il cancello, sì. Qui è quello giusto. La vostra chiave: una fortezza tra le dune, per l'anno dello scambio.
+planet.97.start.4.hood: Questa è una fortezza nel muschio. E dentro c'è qualcuno.
+planet.97.start.5.officer: Con un modulo valido. Si applica il modulo 60-3: chi ha il 60 per cento per 3 turni è l'inquilino. Solo l'inquilino può restituire la casa.
+planet.97.claim.1.ring: Una chiave che non apre nessuna porta apre qualcos'altro. Qui una casella ha una serratura: i funghi che stanno da soli.
+planet.97.rival.1.ring: Le sue torri sono varchi. Una sua unità passa da una torre all'altra in una sola mossa. Tienile d'occhio tutte e due.
+planet.97.midway.1.officer: La chiave funziona. Non con la casa. Con la cassa dello sportello 2.
+planet.97.midway.2.hood: Otto di minerale.
+planet.97.midway.3.officer: Per favore, non ditelo allo sportello 2.
+planet.97.midway.1.hood: La cassa è vuota. Dentro c'è una ricevuta.
+planet.97.win.1.officer: Ora siete gli inquilini. Potete quindi segnalare che la casa è sbagliata.
+planet.97.win.2.ring: La casa è sbagliata.
+planet.97.win.3.officer: Ne prendiamo nota. Vi preghiamo di provare la chiave sui prossimi pianeti. Quest'anno le chiavi sono un po' in disordine.
+planet.97.again.1.officer: Buongiorno. Avete segnalato che questa casa è sbagliata. La pratica è in lavorazione. Si prega di attendere in casa.
+planet.97.hardstart.1.officer: Per questa casa è emerso un terzo modulo. È il nostro, ed è più vecchio.
+planet.97.hardstart.2.ring: Parte con più terra e con un terzo varco. E lo sportello 2 ha svuotato la cassa.
+planet.97.visit.1.officer: Non è casa vostra, ma siete|inquilini. Tutto in regola.
+
+planet.98: Orario di sportello
+planet.98.card: Una porta, e la sua serranda.|Aperta dal turno 4 al 6.
+planet.98.start.1.ticket: Sportello 3, chiavi e case. Siamo chiusi. L'orario di apertura va dal turno 4 al turno 6.
+planet.98.start.2.hood: Ma se sei lì.
+planet.98.start.3.ticket: Siamo chiusi. Il personale può attraversare la serranda. Il pubblico attende davanti.
+planet.98.start.4.ring: La sua torre chiude l'unica porta. Le sue unità ci passano, le nostre no. Difendi la nostra metà fino al turno 4.
+planet.98.midway.1.ticket: Lo sportello 3 è aperto. Numero 1, prego.
+planet.98.midway.2.ring: La serranda è alzata. Al turno 7 si riabbassa, se la casella è libera.
+planet.98.midway.3.hood: Io un piede nella porta lo metto sempre.
+planet.98.midway.2.hood: Un turno. Il mio piede è già nella porta.
+planet.98.midway2.1.ticket: Si chiude. La serranda scende, a meno che non ci sia qualcosa nella porta. Sarebbe contro il regolamento.
+planet.98.midway2.2.ring: Nel regolamento non c'è. L'ho letto tutto.
+planet.98.midway3.1.ticket: La serranda è bloccata. Resta alzata. Per le riparazioni c'è un modulo. Abbiamo richiesto il modulo.
+planet.98.win.1.ticket: Lo sportello è vostro. Siete quindi inquilini di una fortezza sul ghiaccio. Desiderate segnalare una casa sbagliata?
+planet.98.win.2.ring: Sì.
+planet.98.win.3.ticket: Allora prendete un numero, prego. Siamo al 12.
+planet.98.win.4.hood: Io ce l'ho già. Dal vostro ultimo cancello. È un po' più alto.
+planet.98.again.1.ticket: Sportello 3. Siamo chiusi. L'orario lo conoscete.
+planet.98.hardstart.1.ticket: Nuovo orario: turno 5. Solo il turno 5. Siamo a corto di personale.
+planet.98.hardstart.2.ring: Un turno solo. E il personale rimasto ha imparato il grado 2.
+planet.98.visit.1.ticket: La serranda è ancora bloccata.|Il modulo è in arrivo.
+
+planet.99: Provate la chiave
+planet.99.card: La porta è aperta. La chiave|va provata lo stesso.
+planet.99.start.1.officer: Una fortezza nella palude. Forse è questa. La prova della chiave è obbligatoria.
+planet.99.start.2.ring: La porta d'ingresso è aperta. A che ci serve una chiave?
+planet.99.start.3.officer: Una porta aperta senza chiave non è in regola. La serratura è quell'albero storto. Prego.
+planet.99.start.4.ring: Ho letto il modulo. La chiave chiude la porta d'ingresso e apre quella sul retro, una volta sola. Le sue unità sono davanti. Scegli il momento.
+planet.99.midway.1.officer: Funziona. L'ingresso è chiuso, il retro è aperto. Una chiave, due serrature. Sulle chiavi si risparmia.
+planet.99.midway.2.hood: Noi eravamo davanti.
+planet.99.midway.3.officer: Allora fate il giro, prego.
+planet.99.win.1.officer: Ora siete gli inquilini. È la casa giusta?
+planet.99.win.2.ring: È in una palude. Sulla chiave c'è scritto dune.
+planet.99.win.3.officer: La palude è una duna su cui ha piovuto. C'è un modulo che lo attesta.
+planet.99.win.4.ring: E chi l'ha scritto, quel modulo?
+planet.99.win.5.officer: Lo sportello 2. Tenete pure la chiave. Forse apre la prossima casa.
+planet.99.again.1.officer: Buongiorno. Si prega di passare dal retro. L'ingresso è chiuso, come ben sapete.
+planet.99.hardstart.1.officer: Abbiamo spostato la serratura. Ora è all'interno, dietro la porta d'ingresso. Per sicurezza.
+planet.99.hardstart.2.ring: Quindi, per aprire il retro, bisogna prima entrare dall'ingresso. E le sue unità sono a tutte e due le porte.
+planet.99.visit.1.officer: Ingresso chiuso, retro aperto.|Ormai è agli atti.
+
+planet.100: La chiave giusta
+planet.100.card: Una fortezza tra le dune, e|l'ultima chiave in bacheca.
+planet.100.start.1.officer: L'ultima chiave in bacheca. Se non è questa, le chiavi sono finite. C'è un modulo apposito.
+planet.100.start.2.ring: Una fortezza tra le dune. Per una volta il terreno è quello giusto per la casa.
+planet.100.start.3.officer: È anche lo sportello 1. Questa casa è stata assegnata a noi. Ci siamo già mandati lo sfratto.
+planet.100.start.4.hood: E quindi?
+planet.100.start.5.officer: Non abbiamo ancora risposto.
+planet.100.claim.1.ring: Tre torri chiudono il suo muro, senza una breccia. La serratura è la roccia che sta da sola. Prendi quella casella.
+planet.100.midway.1.officer: La serratura principale. Si apre solo con la prima chiave, e quella manca dalla vostra prima visita alla stazione.
+planet.100.midway.2.hood: È questa? Luccicava. L'avrei rimessa a posto.
+planet.100.midway.3.ring: Cappuccio.
+planet.100.win.1.officer: Mancava una chiave. Un gancio vuoto non è ammesso. Perciò abbiamo spostato ogni chiave di un gancio a sinistra.
+planet.100.win.2.ring: Quindi ogni chiave apriva la casa sbagliata. Per un anno intero.
+planet.100.win.3.officer: La bacheca era completa. L'importante era quello.
+planet.100.win.4.officer: Ora la chiave giusta è al gancio giusto. Questa casa è vostra, con tutti i suoi varchi, fino alla fine dell'anno dello scambio.
+planet.100.win.5.ring: E quando finisce?
+planet.100.win.6.officer: Domani a mezzogiorno.
+planet.100.win.7.hood: Anello. Conta fino a dieci.
+planet.100.win.8.ring: Ho iniziato al primo sportello. Sono a 9.214.
+planet.100.win.9.officer: I varchi restano a vostra disposizione: un'unità passa da una vostra torre a un'altra. Questo è Varco. Nessun modulo ve lo toglie.
+planet.100.again.1.officer: Buongiorno. Le mani bene in vista, prego. Lei no. Il signore col mantello.
+planet.100.hardstart.1.officer: Manca di nuovo una chiave. Non la prima. La seconda.
+planet.100.hardstart.2.hood: Io non c'entro. Ero con voi tutto il tempo.
+planet.100.hardstart.3.ring: Quindi il muro è di nuovo chiuso. E stavolta la serratura è più in fondo alla sua terra.
+planet.100.visit.1.officer: La chiave è al suo gancio.|Controlliamo ogni ora.
+

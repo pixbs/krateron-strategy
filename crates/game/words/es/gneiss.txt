@@ -1,0 +1,92 @@
+# Tether, a key office.
+galaxy.gneiss: Gneis
+galaxy.gneiss.loss.1.officer: La casa pasa al otro formulario. Tienen cuarenta años para presentar un recurso.
+
+planet.97: La oficina de llaves
+planet.97.card: El formulario incorrecto aquí|es el correcto. ¿Y la llave?
+planet.97.start.1.officer: Bienvenidos a la oficina de llaves. Su formulario, por favor.
+planet.97.start.2.ring: Solo tenemos este. En la última puerta nos dijeron que no era el correcto.
+planet.97.start.3.officer: Para la puerta, no. Aquí, sí. Su llave: una fortaleza en las dunas, para el año del intercambio.
+planet.97.start.4.hood: Esto es una fortaleza en el musgo. Y hay alguien dentro.
+planet.97.start.5.officer: Con un formulario válido. Rige entonces el formulario 60-3: con el 60 por ciento durante 3 turnos se es inquilino, y solo así se devuelve.
+planet.97.claim.1.ring: Una llave que no abre ninguna puerta abre otra cosa. Aquí hay una casilla con cerradura: los hongos que crecen solos.
+planet.97.rival.1.ring: Las torres azules son portales. Una unidad azul pasa de una torre a la otra en una sola jugada. Vigila las dos.
+planet.97.midway.1.officer: Su llave funciona. No en la casa. En la caja de la ventanilla 2.
+planet.97.midway.2.hood: Ocho de mineral.
+planet.97.midway.3.officer: Por favor, no se lo digan a la ventanilla 2.
+planet.97.midway.1.hood: La caja está vacía. Hay un recibo dentro.
+planet.97.win.1.officer: Ya son inquilinos. Ahora pueden comunicarnos que esta no es la casa correcta.
+planet.97.win.2.ring: Esta no es la casa correcta.
+planet.97.win.3.officer: Queda anotado. Por favor, prueben su llave en los próximos planetas. Este año las llaves están un poco revueltas.
+planet.97.again.1.officer: Buenos días. Nos comunicaron que esta no es la casa correcta. El aviso está en trámite. Esperen en la casa, por favor.
+planet.97.hardstart.1.officer: Ha aparecido un tercer formulario para esta casa. Es el nuestro, y es más antiguo.
+planet.97.hardstart.2.ring: Los azules empiezan con más terreno y con un tercer portal. Y la ventanilla 2 vació la caja.
+planet.97.visit.1.officer: No es su casa, pero son los|inquilinos. Todo en regla.
+
+planet.98: Horario de atención
+planet.98.card: Una puerta con la persiana|bajada. Abre del turno 4 al 6.
+planet.98.start.1.ticket: Ventanilla 3, llaves y casas. Está cerrado. El horario de atención es del turno 4 al turno 6.
+planet.98.start.2.hood: Pero si estás ahí.
+planet.98.start.3.ticket: Está cerrado. El personal puede cruzar la persiana. El público espera delante.
+planet.98.start.4.ring: La torre azul cierra la única puerta. Las unidades azules pasan, las nuestras no. Defiende nuestra mitad hasta el turno 4.
+planet.98.midway.1.ticket: La ventanilla 3 está abierta. Número 1, por favor.
+planet.98.midway.2.ring: La persiana está subida. En el turno 7 vuelve a bajar, si la casilla está libre.
+planet.98.midway.3.hood: Yo siempre meto un pie en la puerta.
+planet.98.midway.2.hood: Un turno. Ya tengo un pie en la puerta.
+planet.98.midway2.1.ticket: Vamos a cerrar. La persiana bajará, salvo que haya algo en la puerta. Eso iría contra el reglamento.
+planet.98.midway2.2.ring: Eso no está en el reglamento. Lo he leído entero.
+planet.98.midway3.1.ticket: La persiana se ha atascado. Se queda subida. Para reparaciones hay un formulario. Ya hemos pedido el formulario.
+planet.98.win.1.ticket: La ventanilla es suya. Por tanto, son inquilinos de una fortaleza en el hielo. ¿Desean comunicar que no es la casa correcta?
+planet.98.win.2.ring: Sí.
+planet.98.win.3.ticket: Entonces tomen un número, por favor. Vamos por el 12.
+planet.98.win.4.hood: Yo ya tengo uno. De la última puerta. Es un poco más alto.
+planet.98.again.1.ticket: Ventanilla 3. Está cerrado. Ya conocen el horario.
+planet.98.hardstart.1.ticket: Nuevo horario: turno 5. Solo el turno 5. Nos falta personal.
+planet.98.hardstart.2.ring: Un solo turno. Y el personal que queda ha aprendido el rango 2.
+planet.98.visit.1.ticket: La persiana sigue atascada.|El formulario está en camino.
+
+planet.99: Prueben su llave
+planet.99.card: La puerta está abierta, y aun|así hay que probar la llave.
+planet.99.start.1.officer: Una fortaleza en el pantano. Quizá sea esta. Es obligatorio probar la llave.
+planet.99.start.2.ring: La puerta principal está abierta. ¿Para qué queremos una llave?
+planet.99.start.3.officer: Una puerta abierta sin llave no está en regla. La cerradura es aquel árbol torcido. Adelante, por favor.
+planet.99.start.4.ring: Según el formulario, la llave cierra la puerta principal y abre la trasera, una sola vez. Los azules están delante. Elige el momento.
+planet.99.midway.1.officer: Funciona. La puerta principal está cerrada y la trasera, abierta. Una llave, dos cerraduras. Ahorramos en llaves.
+planet.99.midway.2.hood: Nosotros estábamos delante.
+planet.99.midway.3.officer: Entonces den la vuelta, por favor.
+planet.99.win.1.officer: Ya son inquilinos. ¿Es la casa correcta?
+planet.99.win.2.ring: Está en un pantano. La llave dice dunas.
+planet.99.win.3.officer: Un pantano son dunas en las que ha llovido. Hay un formulario que lo acredita.
+planet.99.win.4.ring: ¿Y quién escribió ese formulario?
+planet.99.win.5.officer: La ventanilla 2. Quédense con la llave, por favor. Quizá abra la próxima casa.
+planet.99.again.1.officer: Buenos días. Usen la puerta trasera, por favor. La principal está cerrada, como ustedes bien saben.
+planet.99.hardstart.1.officer: Hemos cambiado la cerradura de lugar. Ahora está dentro, detrás de la puerta principal. Por seguridad.
+planet.99.hardstart.2.ring: Así que, para abrir la trasera, primero hay que entrar por la principal. Y hay unidades azules en las dos.
+planet.99.visit.1.officer: Cerrado delante, abierto|detrás. Ya consta en acta.
+
+planet.100: La llave correcta
+planet.100.card: Una fortaleza en las dunas y|la última llave del tablero.
+planet.100.start.1.officer: La última llave del tablero. Si no es esta, no nos quedan más. Para eso hay un formulario.
+planet.100.start.2.ring: Una fortaleza en las dunas. Por una vez, el suelo va con la casa.
+planet.100.start.3.officer: También es la ventanilla 1. Esta casa nos la asignaron a nosotros. Ya nos hemos enviado el aviso de desalojo.
+planet.100.start.4.hood: ¿Y?
+planet.100.start.5.officer: Aún no hemos contestado.
+planet.100.claim.1.ring: Tres torres cierran el muro azul, sin un solo hueco. La cerradura es la roca que está sola. Toma esa casilla.
+planet.100.midway.1.officer: La cerradura maestra. Solo la abre la primera llave, y esa falta desde su primera visita a nuestra estación.
+planet.100.midway.2.hood: ¿Es esta? Brillaba mucho. Pensaba devolverla.
+planet.100.midway.3.ring: Capucha.
+planet.100.win.1.officer: Faltaba una llave. No se permiten ganchos vacíos. Así que corrimos todas las llaves un gancho a la izquierda.
+planet.100.win.2.ring: O sea que cada llave abría la casa equivocada. Un año entero.
+planet.100.win.3.officer: El tablero estaba completo. Eso era lo principal.
+planet.100.win.4.officer: Ahora la llave correcta está en el gancho correcto. La casa es suya, con todos los portales, hasta que acabe el año del intercambio.
+planet.100.win.5.ring: ¿Y cuándo acaba?
+planet.100.win.6.officer: Mañana a mediodía.
+planet.100.win.7.hood: Anillo. Cuenta hasta diez.
+planet.100.win.8.ring: Empecé en la primera ventanilla. Voy por el 9214.
+planet.100.win.9.officer: Los portales quedan a su disposición: una unidad pasa de una de sus torres a otra. Eso es Portal. Ningún formulario se lo quita.
+planet.100.again.1.officer: Buenos días. Las manos donde podamos verlas, por favor. Usted no. El señor de la capa.
+planet.100.hardstart.1.officer: Vuelve a faltar una llave. No es la primera. Es la segunda.
+planet.100.hardstart.2.hood: Yo no fui. Estuve con ustedes todo el tiempo.
+planet.100.hardstart.3.ring: Así que el muro está cerrado otra vez. Y ahora la cerradura está más adentro del territorio azul.
+planet.100.visit.1.officer: La llave está en el gancho.|Lo miramos cada hora.
+

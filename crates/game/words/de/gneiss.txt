@@ -1,0 +1,92 @@
+# Tether, a key office
+galaxy.gneiss: Gneis
+galaxy.gneiss.loss.1.officer: Das Haus geht an das andere Formular. Widerspruch ist innerhalb von vierzig Jahren möglich.
+
+planet.97: Die Schlüsselausgabe
+planet.97.card: Das falsche Formular ist hier|richtig. Und der Schlüssel?
+planet.97.start.1.officer: Willkommen bei der Schlüssel~ausgabe. Ihr Formular, bitte.
+planet.97.start.2.ring: Wir haben nur dieses. An Ihrem letzten Tor hieß es, das sei das falsche.
+planet.97.start.3.officer: Für das Tor, ja. Hier ist es das richtige. Ihr Schlüssel: eine Festung in den Dünen, für das Tauschjahr.
+planet.97.start.4.hood: Das hier ist eine Festung im Moos. Und da ist jemand drin.
+planet.97.start.5.officer: Mit gültigem Formular. Dann gilt Formular 60-3: Wer 3 Züge lang 60 Prozent hält, ist Mieter. Nur Mieter dürfen ein Haus zurückgeben.
+planet.97.claim.1.ring: Ein Schlüssel, der in keine Tür passt, passt woanders. Ein Feld hier hat ein Schloss: die Pilze, die allein stehen.
+planet.97.rival.1.ring: Seine Türme sind Tore. Eine Einheit von ihm kommt in einem Zug von einem Turm zum anderen. Behalte beide im Auge.
+planet.97.midway.1.officer: Ihr Schlüssel passt. Nicht zum Haus. Zur Kasse von Schalter 2.
+planet.97.midway.2.hood: Acht Erz.
+planet.97.midway.3.officer: Bitte sagen Sie Schalter 2 nichts davon.
+planet.97.midway.1.hood: Die Kasse ist leer. Es liegt eine Quittung drin.
+planet.97.win.1.officer: Sie sind jetzt Mieter. Damit dürfen Sie melden, dass es das falsche Haus ist.
+planet.97.win.2.ring: Es ist das falsche Haus.
+planet.97.win.3.officer: Ist notiert. Bitte probieren Sie Ihren Schlüssel auf den nächsten Planeten. Dieses Jahr sind alle etwas durcheinander.
+planet.97.again.1.officer: Guten Tag. Sie haben dieses Haus als falsch gemeldet. Die Meldung ist in Bearbeitung. Bitte warten Sie im Haus.
+planet.97.hardstart.1.officer: Für dieses Haus ist ein drittes Formular aufgetaucht. Es ist unseres, und es ist älter.
+planet.97.hardstart.2.ring: Er fängt mit mehr Land an und mit einem dritten Tor. Und Schalter 2 hat die Kasse geleert.
+planet.97.visit.1.officer: Nicht Ihr Haus. Aber Sie sind|Mieter. Beides ist in Ordnung.
+
+planet.98: Öffnungszeiten
+planet.98.card: Eine Tür mit seinem Rollladen.|Offen von Runde 4 bis 6.
+planet.98.start.1.ticket: Schalter 3, Schlüssel und Häuser. Wir haben geschlossen. Geöffnet ist von Runde 4 bis Runde 6.
+planet.98.start.2.hood: Du stehst doch da.
+planet.98.start.3.ticket: Wir haben geschlossen. Das Personal darf durch den Rollladen. Besucher warten bitte davor.
+planet.98.start.4.ring: Sein Turm versperrt die einzige Tür. Seine Einheiten kommen durch, unsere nicht. Halte unsere Hälfte bis Runde 4.
+planet.98.midway.1.ticket: Schalter 3 hat geöffnet. Nummer 1, bitte.
+planet.98.midway.2.ring: Der Rollladen ist oben. In Runde 7 kommt er wieder herunter, wenn das Feld dann frei ist.
+planet.98.midway.3.hood: Ich habe immer gern einen Fuß in der Tür.
+planet.98.midway.2.hood: Eine Runde. Mein Fuß ist schon in der Tür.
+planet.98.midway2.1.ticket: Wir schließen. Der Rollladen kommt herunter, außer es steht etwas in der Tür. Das wäre gegen die Vorschrift.
+planet.98.midway2.2.ring: So eine Vorschrift gibt es nicht. Ich habe alle gelesen.
+planet.98.midway3.1.ticket: Der Rollladen klemmt. Er bleibt oben. Für Reparaturen gibt es ein Formular. Das Formular ist angefordert.
+planet.98.win.1.ticket: Sie halten den Schalter. Damit sind Sie Mieter einer Festung auf dem Eis. Möchten Sie ein falsches Haus melden?
+planet.98.win.2.ring: Ja.
+planet.98.win.3.ticket: Dann ziehen Sie bitte eine Nummer. Wir sind bei Nummer 12.
+planet.98.win.4.hood: Ich habe schon eine. Von eurem letzten Tor. Sie ist ein bisschen höher.
+planet.98.again.1.ticket: Schalter 3. Wir haben geschlossen. Die Öffnungs~zeiten kennen Sie ja.
+planet.98.hardstart.1.ticket: Neue Öffnungs~zeiten: Runde 5. Nur Runde 5. Wir sind unterbesetzt.
+planet.98.hardstart.2.ring: Eine einzige Runde. Und das Personal, das noch da ist, hat Rang 2 gelernt.
+planet.98.visit.1.ticket: Der Rollladen klemmt noch.|Das Formular ist unterwegs.
+
+planet.99: Schlüsselprobe
+planet.99.card: Die Tür steht offen. Du sollst|sie trotzdem aufschließen.
+planet.99.start.1.officer: Eine Festung im Moor. Vielleicht ist es ja diese. Die Schlüssel~probe ist Pflicht.
+planet.99.start.2.ring: Die Vordertür steht offen. Wozu brauchen wir einen Schlüssel?
+planet.99.start.3.officer: Eine Tür, die ohne Schlüssel offen steht, ist nicht in Ordnung. Das Schloss ist der krumme Baum dort. Bitte.
+planet.99.start.4.ring: Laut Formular schließt der Schlüssel die Vordertür ab und die Hintertür auf, nur einmal. Seine Einheiten stehen vorn. Wähl den Moment.
+planet.99.midway.1.officer: Er passt. Die Vordertür ist zu, die Hintertür ist offen. Ein Schlüssel, zwei Schlösser. Wir sparen an Schlüsseln.
+planet.99.midway.2.hood: Wir standen vorn.
+planet.99.midway.3.officer: Dann gehen Sie bitte außen herum.
+planet.99.win.1.officer: Sie sind jetzt Mieter. Ist es das richtige Haus?
+planet.99.win.2.ring: Es steht im Moor. Auf dem Schlüssel steht: Dünen.
+planet.99.win.3.officer: Ein Moor ist eine Düne, auf die es geregnet hat. So steht es in einem Formular.
+planet.99.win.4.ring: Wer hat das Formular geschrieben?
+planet.99.win.5.officer: Schalter 2. Bitte behalten Sie den Schlüssel. Vielleicht passt er beim nächsten Haus.
+planet.99.again.1.officer: Guten Tag. Bitte benutzen Sie die Hintertür. Vorn ist abgeschlossen, wie Sie selbst am besten wissen.
+planet.99.hardstart.1.officer: Wir haben das Schloss versetzt. Es ist jetzt drinnen, hinter der Vordertür. Aus Sicherheits~gründen.
+planet.99.hardstart.2.ring: Hinten öffnet also nur, wer vorn schon drin ist. Und seine Einheiten stehen an beiden Türen.
+planet.99.visit.1.officer: Vorn zu, hinten offen.|Das steht jetzt in den Akten.
+
+planet.100: Der richtige Schlüssel
+planet.100.card: Eine Festung in den Dünen und|der letzte Schlüssel am Brett.
+planet.100.start.1.officer: Der letzte Schlüssel am Brett. Wenn der nicht passt, haben wir keinen mehr. Dafür gibt es ein Formular.
+planet.100.start.2.ring: Eine Festung in den Dünen. Ausnahmsweise passt der Boden zum Haus.
+planet.100.start.3.officer: Hier ist auch Schalter 1. Dieses Haus wurde uns selbst zugeteilt. Wir haben uns bereits die Kündigung geschickt.
+planet.100.start.4.hood: Und?
+planet.100.start.5.officer: Wir haben noch nicht geantwortet.
+planet.100.claim.1.ring: Drei Türme schließen seine Mauer, ohne Lücke. Das Schloss ist der Fels, der allein steht. Nimm dieses Feld.
+planet.100.midway.1.officer: Das Hauptschloss. Es geht nur mit dem ersten Schlüssel auf. Und der fehlt seit Ihrem ersten Besuch auf unserer Station.
+planet.100.midway.2.hood: Ist es der hier? Er hat so geglänzt. Ich wollte ihn noch zurückhängen.
+planet.100.midway.3.ring: Kapuze.
+planet.100.win.1.officer: Ein Schlüssel hat gefehlt. Ein leerer Haken ist nicht zulässig. Also haben wir alle Schlüssel einen Haken nach links gehängt.
+planet.100.win.2.ring: Also passte jeder Schlüssel zum falschen Haus. Ein ganzes Jahr lang.
+planet.100.win.3.officer: Das Brett war vollständig. Das war die Hauptsache.
+planet.100.win.4.officer: Jetzt hängt der richtige Schlüssel am richtigen Haken. Das Haus gehört Ihnen, samt allen Toren, bis das Tauschjahr endet.
+planet.100.win.5.ring: Wann endet es?
+planet.100.win.6.officer: Morgen Mittag.
+planet.100.win.7.hood: Ring. Zähl bis zehn.
+planet.100.win.8.ring: Ich habe am ersten Schalter angefangen. Ich bin bei 9.214.
+planet.100.win.9.officer: Die Tore dürfen Sie behalten: Eine Einheit geht von einem Ihrer Türme zu einem anderen. Das heißt Tor. Kein Formular nimmt es Ihnen.
+planet.100.again.1.officer: Guten Tag. Bitte halten Sie Ihre Hände so, dass wir sie sehen. Nicht Sie. Der Herr im Umhang.
+planet.100.hardstart.1.officer: Es fehlt schon wieder ein Schlüssel. Nicht der erste. Der zweite.
+planet.100.hardstart.2.hood: Ich war es nicht. Ich war die ganze Zeit bei euch.
+planet.100.hardstart.3.ring: Also ist die Mauer wieder zu. Und diesmal liegt das Schloss tiefer in seinem Land.
+planet.100.visit.1.officer: Der Schlüssel hängt am Haken.|Wir sehen stündlich nach.
+
