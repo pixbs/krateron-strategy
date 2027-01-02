@@ -39,7 +39,7 @@ The land behind the wall of 100 is more than 40 % of the planet, so nobody wins 
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. When: the moment of `say` in the level, `docs/play.md`, "A level as text". `midway hard`: on the second visit, in place of `midway`. Behind a name stands the mood.
 
 ### 97. The key office, entrance
 
@@ -57,6 +57,7 @@ Card: The wrong form is right here. / It gets you a key. To what?
 | midway | Officer, surprised | Your key fits. Not the house. The cash box of counter 2. |
 | midway | Hood, glad | Eight ore. |
 | midway | Officer, low | Please do not tell counter 2. |
+| midway hard | Hood, surprised | The cash box is empty. There is a receipt in it. |
 | win | Officer, calm | You are the tenant. Now you may report that it is the wrong house. |
 | win | Ring, angry | It is the wrong house. |
 | win | Officer, calm | Noted. Please try your key on the next planets. All keys are a little mixed up this year. |
@@ -78,6 +79,8 @@ Card: One door, and his shutter in / it. Open from round 4 to 6.
 | midway | Ticket, calm | Counter 3 is open. Number 1, please. |
 | midway | Ring, calm | The shutter is up. In round 7 it comes down again, if that tile is free. |
 | midway | Hood, glad | I always put a foot in the door. |
+| midway hard | Ticket, calm | Counter 3 is open. Number 1, please. |
+| midway hard | Hood, glad | One round. My foot is in the door already. |
 | midway2 | Ticket, calm | Closing time. The shutter comes down, unless something stands in the door. That would be against the rules. |
 | midway2 | Ring, calm | There is no such rule. I have read them all. |
 | midway3 | Ticket, low | The shutter is stuck. It stays up. There is a form for repairs. We have sent for the form. |
@@ -98,7 +101,7 @@ Card: The door is open. He asks / you to try your key anyway.
 |---|---|---|
 | start | Officer, calm | A fortress in the moor. Perhaps this is the one. You are required to try your key. |
 | start | Ring, thinking | The front door stands open. Why would we need a key? |
-| start | Officer, calm | A door that is open without a key is not in order. The lock is that tile. Please. |
+| start | Officer, calm | A door that is open without a key is not in order. The lock is that bent tree. Please. |
 | start | Ring, calm | I have read the form. Here the key shuts the front door and opens the back, once. His units stand at the front. Choose the moment. |
 | midway | Officer, glad | It fits. The front door is locked, the back door is open. One key, two locks. We save on keys. |
 | midway | Hood, thinking | We were standing at the front. |
@@ -124,7 +127,7 @@ Card: A fortress in the dunes, and / the last key on the board.
 | start | Officer, calm | It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave. |
 | start | Hood, calm | And? |
 | start | Officer, low | We have not answered yet. |
-| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the red rock that stands alone. Take that tile. |
+| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile. |
 | midway | Officer, surprised | The master lock. It opens only with the first key, and that one has been missing since your first visit to our station. |
 | midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
 | midway | Ring, angry | Hood. |
