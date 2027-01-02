@@ -3172,8 +3172,10 @@ mod tests {
         let card = "Five walls, all the way round.|He thought of everything.";
         assert_eq!(rows(card, narrow), ["Five walls, all the way", "round. He thought", "of everything."]);
         // In a script without blanks no word is cut.
+        words::speak("ja");
         let card = "湿原、湖、そして細道。|霧の中。でも道は知っている。";
         assert_eq!(rows(card, narrow), ["湿原、湖、そして細道。", "霧の中。", "でも道は知っている。"]);
+        words::speak("");
     }
 
     #[test]
