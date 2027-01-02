@@ -1,0 +1,79 @@
+# Garnet in Polish. What a line means: en/garnet.txt.
+# Belt: pas iglic. Tended: zadbana ziemia. On 127 «lewa» and «prawa» are the halves: połowa.
+galaxy.garnet: Granat
+galaxy.garnet.begin.1.ring: Połowa naszego ludu szła kiedyś za innym przywódcą. Potem poprosił mnie o pracę. Powiedziałem: licz iglice. Zobaczmy, jak mu idzie.
+galaxy.garnet.begin.2.other: O, już nie śpisz. Dobrze. Jestem Pierścień. Pomagam mu prowadzić nasz lud. Liczymy iglice.
+galaxy.garnet.begin.3.ring: Jestem Pierścień.
+galaxy.garnet.begin.4.other: Właśnie to powiedziałem.
+galaxy.garnet.begin.5.hood: Ich jest dwóch. Dlaczego jest ich dwóch?
+galaxy.garnet.loss.1.other: To jedna przegrana. Zapisałem. Wróć, a policzymy dalej.
+
+planet.125: Liczenie
+planet.125.card: Druga połowa liczy iglice.|U nich też jest Pierścień.
+planet.125.start.1.other: Na razie 4212 iglic. Za każdą, w którą wejdziemy, są 2 rudy. Proszę, żadnej nie dotykaj. Są policzone.
+planet.125.start.2.ring: Liczą iglicę, wchodząc w nią. I już jej nie ma. Więc liczba nigdy się nie zgadza.
+planet.125.start.3.other: Zgadza się za każdym razem. Przez chwilę.
+planet.125.start.4.ring: Tę pracę mają ode mnie, więc my ją skończymy. Skrusz pas iglic, zanim go policzą, i zbuduj panele. Na zadbanej ziemi iglice nie rosną.
+planet.125.midway.1.other: 4260. Pas iglic odrósł. Zaczynamy od początku. Nam to nie przeszkadza. Praca to praca.
+planet.125.win.1.other: Twoje panele stoją na naszych iglicach. Brakuje 31. Zapisałem, czyja to robota.
+planet.125.win.2.ring: Na zadbanej ziemi iglice nie rosną. To najstarsza prawda, jaką znamy.
+planet.125.win.3.other: Wiem. To ja cię jej nauczyłem.
+planet.125.win.4.hood: Powiedzcie coś, co powiedziałby tylko nasz Pierścień.
+planet.125.win.5.ring: Kapturze. Cokolwiek wziąłeś, odłóż to.
+planet.125.win.6.other: Kapturze. Cokolwiek wziąłeś, odłóż to.
+planet.125.win.7.hood: No dobrze. Oba długopisy.
+planet.125.again.1.other: Znowu tu jesteś. 4212. Dobrze. Właśnie zaczęliśmy od nowa.
+planet.125.hardstart.1.other: Nauczyliśmy się od ciebie. Teraz budujemy na każdym policzonym polu. Jest porządek, a takie pole niełatwo zająć.
+planet.125.visit.1.other: 4212. Albo 4213. Przyleć|i zobacz. Niczego nie dotykaj.
+
+planet.126: Ponowne liczenie
+planet.126.card: Bliźniaczka planety Liczenie.|Tym razem liczysz ty.
+planet.126.start.1.other: To znowu ta sama planeta.
+planet.126.start.2.ring: To jej bliźniaczka. Nikt ich nie odróżnia. Więc nikt nie wie, którą z nich policzyliście.
+planet.126.start.3.other: To policzymy i tę. Moi mówią, że po waszej stronie było łatwiej. Więc teraz oni tam siedzą i budują, a liczycie wy.
+planet.126.start.4.ring: Niech będzie. „Urobek” już tu masz: za iglicę, w którą wejdziesz, są 2 rudy. Wchodź w nie, zanim staną tam ich panele.
+planet.126.midway.1.other: Dobrze liczysz. Oto zapłata, taka jak dla nas wszystkich. Nie wydawaj jej na oddziały.
+planet.126.midway.2.ring: Wydaj ją na oddziały.
+planet.126.win.1.other: Gotowe. 4212, tyle samo co na tamtej. Więc to bliźniaczki. A nie mówiłem?
+planet.126.win.2.ring: A nie mówiłem?
+planet.126.win.3.other: Umiesz prowadzić lud. Mój przywódca wciąż by tłumaczył, jak to się robi.
+planet.126.win.4.hood: Już ich nie odróżniam. Będę robił to, czego nie każe żaden z nich.
+planet.126.again.1.other: Ta jest policzona. Albo tamta. Siadaj. Dla pewności policzymy obie jeszcze raz.
+planet.126.hardstart.1.other: Pomyłka o jedną iglicę. Moi mówią, że to po twojej stronie. Pół pasa już zabudowali.
+planet.126.visit.1.other: Policzona. Chyba że to była|tamta. Przyleć i pomóż.
+
+planet.127: Lewa i prawa
+planet.127.card: Ich lud podzielił się na pół.|Bliźniacy. Pilnuj równowagi.
+planet.127.start.1.other: Połowa naszych idzie teraz za innym przywódcą.
+planet.127.start.2.ring: To zdanie już kiedyś powiedziałem.
+planet.127.start.3.other: Nie mogli się zgodzić, gdzie zacząć. Więc jedna połowa liczy od lewej, a druga od prawej.
+planet.127.start.4.ring: Bliźniacy. Gdy jeden padnie, drugi weźmie po nim wszystko i urośnie dwukrotnie. Pilnuj równowagi: bierz od tego, kto prowadzi.
+planet.127.midway.1.other: Spotkali się na dzikiej północy i obie połowy straciły rachubę. Wszystko tam znów zarosło. Obwiniają się nawzajem.
+planet.127.win.1.other: Lewa ma 2106. Prawa ma 2106. Każda mówi, że to ta druga ściągała.
+planet.127.win.2.hood: Bliźniacy.
+planet.127.win.3.ring: Bierzesz od obu po równo. Nikt nie powie, że trzymamy czyjąś stronę.
+planet.127.win.4.other: Właśnie miałem to powiedzieć.
+planet.127.again.1.other: Lewa i prawa wciąż liczą przeciwko sobie. Mają prośbę: stań znowu między nimi. Równo pośrodku.
+planet.127.hardstart.1.other: Pogodzili się. Teraz obie połowy liczą od lewej. W twoją stronę.
+planet.127.visit.1.other: Lewa 2106. Prawa 2106.|Dalej ze sobą nie rozmawiają.
+
+planet.128: Nie do pary
+planet.128.card: Trzy połowy, jeden środek.|Trzecia tylko zgaduje.
+planet.128.start.1.other: Odeszła trzecia połowa. Nie liczą, tylko zgadują. Mówią, że około czterech tysięcy.
+planet.128.start.2.ring: Nie ma trzeciej połowy.
+planet.128.start.3.other: Powiedz to im. Wszystkie trzy chcą środka. Stoją tam ostatnie iglice, a kto je policzy, ten podaje liczbę.
+planet.128.start.4.ring: „Urobek” masz i tutaj. Wejdź w sam środek, a wszystkie iglice odrosną, i to dla wszystkich. Dlatego weź go na końcu.
+planet.128.start.5.other: Weź go na początku.
+planet.128.midway.1.other: Środek odrósł. Czyli znowu 4213. A właśnie zgodzili się co do liczby.
+planet.128.win.1.other: Środek policzony: 4212. Trzecia połowa mówi: około czterech tysięcy, jak mówiliśmy. Więc wszyscy mają rację i przestali liczyć.
+planet.128.win.2.other: Weź ze sobą kolory naszego lodu, do swojego sklepu. Czerwień granatu. Osiem odcieni. Policzyłem.
+planet.128.win.3.ring: Taki miałem plan.
+planet.128.win.4.other: Taki miałem plan.
+planet.128.win.5.hood: To był jakiś plan?
+planet.128.win.6.other: U mnie przywódca mówi cały dzień. U ciebie zawsze milczy. Zamieniłbyś się?
+planet.128.win.7.ring: Nie.
+planet.128.win.8.other: Nie. Ja też nie.
+planet.128.win.9.hood: Teraz są zgodni. To jeszcze gorzej.
+planet.128.again.1.other: Wciąż 4212 i wszyscy mają rację. Nudzą się. Pytają, czy możesz przywieźć jeszcze jedną iglicę.
+planet.128.hardstart.1.other: Wyrosła jedna iglica. 4213. Trzecia połowa mówi, że to wciąż około czterech tysięcy. Tamte dwie są innego zdania.
+planet.128.visit.1.other: Około czterech tysięcy. Każdy|ma rację. Niczego nie sadź.

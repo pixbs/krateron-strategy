@@ -1,0 +1,102 @@
+# White shell, the white period
+galaxy.opal: Opale
+galaxy.opal.loss.1.lady: Ah. De nouveau du blanc. Quel repos.
+
+planet.88: Le vernissage
+planet.88.card: Elle repeint chez les autres|et te demande ton avis.
+planet.88.start.1.lady: Vous voilà. Votre colonne noire a fait de moi une artiste. Désormais, on peint. Cette maison est ma première œuvre.
+planet.88.start.2.ring: Ce n’est pas sa maison. Les habitants sont partis pour l’année, et les gens de Madame n’ont que la clé.
+planet.88.start.3.lady: Tout était vert. Nous avons commencé à y remédier. Qu’en dites-vous ?
+planet.88.start.4.hood: Jamais un mot. C’est normal.
+planet.88.start.5.lady: Je vois. Pas assez de blanc. Vous avez raison. Nous ferons aussi votre côté.
+planet.88.rival.1.ring: Les champignons envahissent le terrain libre, et le nôtre. Chez Madame, rien ne pousse : elle connaît la technique Jardinier.
+planet.88.rival.2.ring: Une case sous les champignons ne nourrit personne. Dégage les nôtres, ou prends les siennes.
+planet.88.midway.1.lady: Votre côté. Tous ces champignons. Cela faisait mal aux yeux, alors on a fait nettoyer.
+planet.88.midway.2.ring: Elle a désherbé notre terrain. Il nous nourrit de nouveau. Ça nous arrange, mais elle n’a pas besoin de le savoir.
+planet.88.win.1.lady: Vous avez laissé le vert. Partout.
+planet.88.win.2.lady: Et pas un mot d’explication. On laisse parler l’œuvre. Je comprends.
+planet.88.win.3.ring: Elle te prend pour un génie.
+planet.88.win.4.hood: Elle a raison. Tu n’as jamais dit un mot de travers.
+planet.88.again.1.lady: Vous revenez voir. Rien n’a changé. On ne touche pas à une œuvre achevée.
+planet.88.hardstart.1.lady: Nous avons nettoyé votre côté en votre absence. Il avait l’air si fatigué.
+planet.88.hardstart.2.ring: Pour sa peine, elle a gardé la moitié de notre terrain. Et ses gens sont devenus avides.
+planet.88.visit.1.lady: Toujours vert. On dit aux gens|que c’est un manifeste.
+
+planet.89: Un peu plus à gauche
+planet.89.card: Ta base est dans son tableau.|Elle voudrait la déplacer.
+planet.89.start.1.lady: Cette maison n’a qu’un défaut. Votre base. Elle est en plein milieu du tableau.
+planet.89.start.2.lady: Un peu plus à gauche suffirait. Nous nous chargeons du déménagement.
+planet.89.start.3.ring: Une base ne se déplace pas. Mais Madame peut la prendre. Une autre, plus pauvre, se dressera là où il nous reste de la place.
+planet.89.start.4.ring: Deux unités de rang 2 arrivent par deux portes. Un rang 2 ne prend pas un rang 2. Fais passer nos deux unités au rang 2, sur place.
+planet.89.midway.1.lady: Un peu plus à gauche. Encore. Stop. Là.
+planet.89.midway.2.hood: C’est vrai que c’est mieux.
+planet.89.midway.3.ring: Capuche.
+planet.89.win.1.lady: Tout le tableau est à vous, à présent. On l’intitulera : Base en vert.
+planet.89.win.2.ring: C’est une base.
+planet.89.win.3.lady: On n’explique pas un titre.
+planet.89.again.1.lady: Votre base n’a pas bougé. On a tourné les chaises.
+planet.89.hardstart.1.lady: On a réfléchi. Un peu plus à droite, finalement.
+planet.89.hardstart.2.ring: Trois unités de rang 2 cette fois, par trois portes. Nous en avons deux.
+planet.89.visit.1.lady: Base en vert. C’est de cette|œuvre que l’on parle le plus.
+
+planet.90: Le concierge
+planet.90.card: Ses gens sont nombreux ici.|Quelqu’un sème dans son dos.
+planet.90.start.1.lady: Celle-ci est presque finie. Du blanc, de la porte jusqu’à l’autre rive. Vous pouvez regarder.
+planet.90.start.2.ring: Les habitants ne reconnaîtront pas leur maison. Garde un coin de vert. Mais les gens de Madame sont nombreux, et bien nourris.
+planet.90.start.3.hood: Alors, on fait quoi ?
+planet.90.start.4.ring: On prend le terrain libre tant qu’on peut. Cette maison est moins vide que Madame ne le croit.
+planet.90.midway.1.lady: Quelqu’un a planté des champignons dans mon coin blanc. En une nuit. Bien alignés.
+planet.90.midway.2.ring: Une machine de la maison est restée. Les jardiniers de Madame arrachent ce qui pousse tout seul, pas ce qu’on sème.
+planet.90.midway.3.ring: La machine sème tous les trois tours. Alors les foreuses de Madame s’arrêtent : ni minerai, ni nouvelles unités. C’est le moment.
+planet.90.midway2.1.lady: Encore ! On a envoyé une lettre à cette machine. D’une très belle écriture.
+planet.90.midway2.2.ring: Elle ne sait pas lire.
+planet.90.midway3.1.lady: Elle a mis des champignons jusque sur la terrasse.
+planet.90.midway3.2.hood: Moi, je l’aime bien. Il n’y a qu’elle qui travaille, ici.
+planet.90.win.1.lady: Du vert, de la porte jusqu’à l’autre rive.
+# `En prendre de la graine`: to learn from it, in the words to take a seed of it.
+planet.90.win.2.lady: Cette machine travaille la nuit, ne demande rien à personne et ne signe jamais. On pourrait en prendre de la graine.
+planet.90.win.3.hood: Elle l’aime bien.
+planet.90.win.4.lady: On n’a pas dit cela.
+planet.90.again.1.lady: Encore des champignons. On n’envoie plus de lettres à cette machine.
+planet.90.hardstart.1.lady: On a trouvé l’interrupteur. Finis, les champignons.
+planet.90.hardstart.2.ring: Madame se trompe. Mais la machine sème moins, maintenant : tous les quatre tours, et deux fois moins.
+planet.90.visit.1.lady: La machine m’a offert un|champignon. On l’a gardé.
+
+planet.91: Peinture fraîche
+planet.91.card: Elle peint la face cachée en|blanc. C’est sec dans 3 tours.
+planet.91.start.1.lady: Vous arrivez à temps. Aujourd’hui, la face cachée reçoit sa couche. Tout entière, d’un seul trait.
+planet.91.start.2.hood: Tout entière ?
+planet.91.start.3.lady: On ne peint pas une planète à moitié. Veuillez ne toucher à rien. Ce sera mouillé.
+planet.91.start.4.ring: Les habitants de cette maison sont partis et ne peuvent pas dire non. Alors on y touche.
+planet.91.midway.1.lady: Voilà. Du blanc jusqu’à l’autre rive. C’est sec dans trois tours. Ensuite, cela reste.
+planet.91.midway.2.ring: La face cachée est à elle, et cela lui suffit pour gagner dans 3 tours. Aucune de ses unités n’y est encore. Reprends-la.
+planet.91.win.1.lady: Des traces de pas. Sur toute la face cachée. Dans la peinture fraîche.
+planet.91.win.2.hood: Ce ne sont pas les miennes.
+planet.91.win.3.lady: Elles s’arrêtent à vos pieds.
+planet.91.win.4.hood: J’ai marché à reculons.
+planet.91.again.1.lady: C’est sec. On peut marcher dessus. On préférerait tout de même que vous n’en fassiez rien.
+planet.91.hardstart.1.lady: Une seconde couche. Cette fois, personne ne marchera dessus. On a posté des gardes.
+planet.91.hardstart.2.ring: Quatre de ses unités seront sur la face cachée quand elle deviendra blanche. Et ça sèche en 2 tours.
+planet.91.visit.1.lady: Les traces de pas restent.|On les a fait encadrer.
+
+planet.92: Tout en blanc
+planet.92.card: Tout est blanc. Demain, elle|signe. Il reste une lumière.
+planet.92.start.1.lady: La dernière. Blanche d’un pôle à l’autre. Demain, on signe.
+planet.92.start.2.ring: Une lumière est encore allumée dans cette maison. Quelqu’un l’a laissée, au cas où les habitants rentreraient.
+planet.92.start.3.lady: On a peint autour. Elle refusait de s’éteindre.
+planet.92.start.4.ring: Encore quelques cases, tenues 3 tours, et Madame gagne. Reprends ce qu’elle prend. L’année finit au tour 6.
+planet.92.midway.1.ring: La lumière. Ils sont rentrés chez eux.
+planet.92.midway.2.lady: Vous êtes en avance. Ce n’est pas fini. Veuillez attendre dehors.
+planet.92.midway.3.ring: Ils ne voient pas Madame. Ils voient un champ tout blanc. Alors ils plantent.
+planet.92.win.1.lady: Du vert. À travers mon blanc. Partout.
+planet.92.win.2.lady: Du vert sur du blanc. On n’a jamais vu cela.
+planet.92.win.3.lady: C’est ma période verte. Elle commence aujourd’hui. On l’avait prévu ainsi.
+planet.92.win.4.ring: Bien sûr.
+planet.92.win.5.lady: Mes jardiniers arrachaient la moindre plante de mon terrain. On n’a plus besoin d’eux. Prenez-les.
+planet.92.win.6.ring: C’est la technique Jardinier : chez toi, plus rien de sauvage ne pousse, ni champignon ni aiguille. Désormais, tu peux l’apprendre.
+planet.92.win.7.hood: Et moi, je me mets où, dans la période verte ?
+planet.92.win.8.lady: Derrière un champignon.
+planet.92.again.1.lady: Vous venez pour la période verte. Elle est partout. On ne peut pas la manquer.
+planet.92.hardstart.1.lady: Une seconde période blanche. Les habitants sont repartis. On les en a priés.
+planet.92.hardstart.2.ring: Cette fois, ils rentrent plus tard, au tour 8. Et il manque encore moins de terrain à Madame.
+planet.92.visit.1.lady: Vert sur blanc. On me demande|d’où m’est venue l’idée.

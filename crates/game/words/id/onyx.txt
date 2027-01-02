@@ -1,0 +1,88 @@
+# Onyx, the last system of Lost things. The Knight says "saya" and "Anda" to everybody, full forms, never "tak"; to his
+# guards a bare order. "I have sworn it": "Saya sudah bersumpah". "Almost sure": "Saya hampir yakin", in 75 and 78.
+galaxy.onyx: Oniks
+galaxy.onyx.loss.1.knight: Bertahan juga. Sedikit. Silakan coba lagi.
+
+planet.75: Sumpah ksatria
+planet.75.card: Empat pos kecil, empat menara.|Semuanya dijaga sedikit.
+planet.75.start.1.knight: Berhenti. Planet ini dalam penjagaan saya. Saya bersumpah menjaga satu planet dengan sepenuh hati.
+planet.75.start.2.ring: Planet yang ini?
+planet.75.start.3.knight: Saya hampir yakin. Bentuknya bulat. Jadi semuanya saya jaga. Sedikit-sedikit.
+planet.75.start.4.hood: Kamu lupa yang mana.
+planet.75.start.5.knight: Saya tidak lupa. Saya hanya teliti.
+planet.75.start.6.ring: Kalau planet dalam sumpahnya jatuh, seorang ksatria merasakannya di dada. Izinkan kami merebut yang ini. Nanti Anda akan tahu.
+planet.75.start.7.ring: Empat pos kecil, masing-masing punya markas. Dan dia menukar 4 energi jadi 1 bijih. Rebut satu per satu.
+planet.75.claim.1.knight: Sungguh tidak sopan. Silakan diteruskan.
+planet.75.midway.1.knight: Saya kekurangan bijih. Jadi panas dapur saya tukar dengan bijih. Malam ini makanannya dingin.
+planet.75.midway.2.ring: Dia mengubah energi jadi bijih. Sebentar lagi ada unit baru di pos-posnya.
+planet.75.win.1.ring: Planet ini milik kami. Apakah Anda merasakannya?
+planet.75.win.2.knight: Sebentar. Tidak. Tidak ada apa-apa. Hanya sedikit lapar.
+planet.75.win.3.hood: Berarti bukan yang ini.
+planet.75.win.4.knight: Bukan yang ini. Lega rasanya. Penjagaan saya di sini buruk sekali.
+planet.75.win.5.knight: Tinggal dua. Akan saya jaga dengan semua yang tersisa. Setiap kali makin sedikit.
+planet.75.again.1.knight: Berhenti. Oh. Anda. Yang ini dulu tidak terasa sakit. Silakan lewat. Sedikit.
+planet.75.hardstart.1.knight: Supaya aman, saya ucapkan sumpah kedua, khusus untuk planet ini. Sekarang saya harus menepatinya.
+planet.75.hardstart.2.ring: Kali ini di tiap pos ada lebih banyak bijih, dan dia lebih pandai memakainya.
+planet.75.visit.1.knight: Di sini tidak terasa sakit.|Tetap saya tengok dan jaga.
+
+planet.76: Adu tombak
+planet.76.card: Empat lawan empat. Aturannya:|tak ada yang boleh beli unit.
+planet.76.start.1.knight: Planet ini saya pertahankan dengan aturan lama. Adu tombak. Empat dari saya, empat dari Anda.
+planet.76.start.2.hood: Kalau kami bawa lima?
+planet.76.start.3.knight: Tidak ada yang membawa lima. Itu tidak adil. Saya juga sudah bersumpah soal itu, kalau tidak salah.
+planet.76.start.4.ring: Di sini tak ada yang bisa beli unit atau naikkan pangkat, baik dia maupun kita. Jaga semua unitmu. Tiga menaranya di antara dua jalur.
+# "Turun minum", to go down for a drink, is half time in football.
+planet.76.midway.1.knight: Berhenti. Turun minum. Menurut adat, kedua pihak diberi makan. Masing-masing 4 energi.
+planet.76.midway.2.hood: Aku suka adat ini. Masih ada yang lain?
+planet.76.midway.3.knight: Ada satu tentang tudung. Bunyinya sedang tidak saya ingat. Anda beruntung.
+planet.76.win.1.ring: Lapangan ini milik kami. Apakah Anda merasakannya?
+planet.76.win.2.knight: Ada yang nyeri. Bukan. Itu hanya karat. Tidak ada apa-apa.
+planet.76.win.3.knight: Pertandingan yang adil, dan ternyata bukan planet saya. Yang begitu paling menyenangkan.
+planet.76.win.4.hood: Lalu ini planet siapa?
+planet.76.win.5.knight: Akan saya jaga sampai ada yang menanyakannya.
+planet.76.again.1.knight: Tanding ulang? Aturannya tidak berubah. Sudah saya periksa.
+planet.76.hardstart.1.knight: Aturannya sudah saya baca lagi. Tuan rumah mendapat lima. Saya minta maaf. Memang tertulis begitu.
+planet.76.hardstart.2.ring: Jadi, lima lawan empat. Tapi dua unit kita pangkat 2.
+planet.76.visit.1.knight: Belum ada yang menanyakannya.|Rumputnya rajin saya pangkas.
+
+# A watch through the whole night.
+planet.77: Jaga semalaman
+planet.77.card: Dua menara menutup arah utara.|Dia pelupa. Tunggu saja.
+planet.77.start.1.knight: Di sini Anda tidak bisa lewat. Dua menara, tanpa celah. Semuanya sudah saya pikirkan.
+planet.77.start.2.hood: Dua menara? Berarti pasti yang ini.
+planet.77.start.3.knight: Baru saja saya berpikir begitu. Tidak mungkin yang lain.
+planet.77.start.4.ring: Unit pangkat 1 dan 2 tak bisa melewati menara. Kita bertahan di selatan dan menunggu. Planetnya banyak, ingatannya satu.
+planet.77.midway.1.knight: Menara itu untuk apa? Saya tidak mengenalnya. Penjaga, singkirkan.
+planet.77.midway.2.ring: Dia menyuruh menaranya sendiri disingkirkan. Jalan ke utara terbuka.
+planet.77.midway.3.hood: Tiap ganti planet, aku makin suka dia.
+planet.77.win.1.ring: Planet ini milik kami. Apakah Anda merasakannya?
+planet.77.win.2.knight: Tidak ada apa-apa. Padahal sudah saya jaga baik-baik. Menaranya saja dua.
+planet.77.win.3.hood: Satu. Yang satu lagi kamu suruh singkirkan.
+planet.77.win.4.knight: Begitukah? Kalau begitu, pasti itu yang benar. Saya tidak pernah salah. Saya sudah bersumpah.
+planet.77.again.1.knight: Menaranya sudah dua lagi. Saya hitung sendiri. Sesekali tolong Anda hitung juga untuk saya.
+planet.77.hardstart.1.knight: Di setiap menara sudah saya tulis gunanya. Sekarang tidak ada yang bisa terlewat.
+planet.77.hardstart.2.ring: Dia menulisnya dengan kapur. Lebih awet daripada ingatannya, tapi tidak selamanya.
+planet.77.visit.1.knight: Masih ada satu menara di sini.|Gunanya tertulis di situ.
+
+planet.78: Bulan
+planet.78.card: Cuma bulan tanpa menara, sepi.|Rebut saja sambil lewat.
+planet.78.start.1.knight: Itu tadi yang terakhir, dan tidak satu pun terasa sakit. Mungkin dulu saya bersumpah menjaga jembatan.
+planet.78.start.2.hood: Jembatan yang mana, kamu pasti juga tak tahu.
+planet.78.start.3.ring: Yang tersisa di sini tinggal bulan ini. Kita rebut sambil lewat, lalu kita cari jembatannya.
+planet.78.start.4.knight: Itu? Silakan saja. Tidak ada menara saya di sana. Hanya dua penjaga yang suka ketenangan.
+planet.78.midway.1.knight: Oh. Ini dia. Di dada. Sakit. Tapi ini hanya bulan.
+planet.78.midway.2.ring: Debunya rontok, dan di bawahnya kuningan, seperti semua planetnya. Ternyata ini salah satunya. Yang kecil.
+planet.78.midway.3.knight: Planet saya. Sudah ketemu. Penjaga! Semua menara saya, ke sini, dengan sepenuh hati!
+planet.78.midway.4.ring: Dia tak melihat di lahan siapa menaranya ditaruh. Menara menjaga siapa pun pemilik petaknya.
+planet.78.win.1.knight: Sudah jatuh. Planet yang satu itu. Saat saya sendiri yang berjaga.
+planet.78.win.2.ring: Tidak jatuh. Hanya dapat tetangga baru. Lahannya untuk kami. Penjagaannya tetap tugas Anda.
+planet.78.win.3.knight: Satu planet? Dijaga sepenuhnya? Bukan sedikit-sedikit?
+planet.78.win.4.ring: Sepenuhnya.
+planet.78.win.5.knight: Lega rasanya. Yang lain itu merepotkan sekali.
+planet.78.win.6.knight: Ksatria membayar utangnya, tapi saya tidak punya bijih. Terimalah Barter: 4 energi menjadi 1 bijih.
+planet.78.win.7.hood: Jadi, planet yang mana tadi?
+planet.78.win.8.knight: Yang ini. Saya hampir yakin.
+planet.78.again.1.knight: Berhenti. Planet ini dalam penjagaan saya. Yang ini. Sudah saya catat.
+planet.78.hardstart.1.knight: Sekarang saya menjaganya sepenuhnya, sesuai janji. Mungkin agak berlebihan. Sudikah Anda mengujinya?
+planet.78.hardstart.2.ring: Sejak awal ada menara, dan unit terbaiknya di sebelahnya. Belum pernah dia menjaga sesuatu sampai begini.
+planet.78.visit.1.knight: Satu planet kecil, sepenuhnya.|Tiap hari saya kelilingi.

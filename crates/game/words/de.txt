@@ -673,6 +673,8 @@ logbook.ring.1: Ich führe Buch. Du führst uns.
 logbook.ring.2: Basalt ist wieder ein einziges Volk. Mal sehen, wer noch da draußen ist.
 logbook.ring.3: Kapuze reist jetzt mit. Mich hat niemand gefragt.
 logbook.ring.4: Alle wollten etwas von dir. Ich habe eine Liste geführt.
+logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
+logbook.other.2: Keiner von uns würde tauschen. Auch das habe ich zuerst gesagt.
 logbook.hood.1: Sieh mich nicht an. Tu ganz normal.
 logbook.hood.2: Du hast nie Nein gesagt. Da bin ich.
 logbook.hood.3: In meiner Version mache ich das meiste.
@@ -696,7 +698,6 @@ logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
 logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
 logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
 logbook.plug.2: Ich halte Ihre Leitung frei. Sie müssen nur etwas sagen.
-logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
 logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.

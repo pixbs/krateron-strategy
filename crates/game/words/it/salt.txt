@@ -1,0 +1,97 @@
+# Salt, the inn of the station. Kettle is Bollitore and a woman, "lei". Ring calls her "l'ostessa".
+# She says "tu" to one, "voi" to all. Ring would say "Lei" to her, and says "tu" to Hood and the player.
+# Her sentences: short, warm, bossy, as at her own table. Thin is "pelle e ossa", which tells no gender of the player.
+# Our people with her are "ospiti", one of them is "lui", "quello". A round is a "turno". The soup is "minestra",
+# a jar a "vasetto", a store room a "dispensa", a course a "portata", the back garden "orto".
+galaxy.salt: Sale
+galaxy.salt.loss.1.kettle: Resti? Bene. Aggiungo un posto a tavola.
+
+planet.80: Cucina
+planet.80.card: I nostri sono andati a cena.|Sono ancora a tavola.
+planet.80.start.1.ring: Una volta l'anno i popoli si scambiano le case. Ad alcuni dei nostri è toccata una locanda. Sono entrati per un pasto, nove giorni fa.
+planet.80.start.2.kettle: Ospiti! Sedetevi, sedetevi. Siete pelle e ossa. Tutti e tre.
+planet.80.start.3.ring: Io sono un anello.
+planet.80.start.4.kettle: Un anello pelle e ossa. Arriva la minestra.
+planet.80.start.5.ring: I Blu sono i suoi ospiti, tutti dei nostri. Quei due pannelli li sfamano. Il grado 1 può prenderli: per ognuno, un ospite si alza.
+planet.80.claim.1.ring: Dopo nove giorni di minestra sono di grado 2. Non puoi prenderli, e sono troppo sazi per battersi. Ma ogni ospite mangia 2 di energia.
+planet.80.rival.1.ring: Arrivano altri ospiti. Se riempiono la casa, vince lei. Un segno mostra dove si siede il prossimo. Mettiti lì prima, e lui resta fuori.
+planet.80.midway.1.kettle: Le tue unità sono così magre. Ho mandato un po' di minestra. Non ringraziarmi.
+planet.80.midway.2.ring: Ci ha dato 10 di energia. Noi non abbiamo ordinato niente.
+planet.80.midway.3.hood: Io sì.
+planet.80.midway2.1.kettle: Quello no! Poverino, non ha ancora finito di mangiare.
+planet.80.midway2.2.ring: Adesso la cucina dà 2 di energia in meno. Guarda la tavola: alla fine del turno dell'ostessa qualcuno si alza.
+planet.80.midway3.1.kettle: Quello era per il bis!
+planet.80.midway3.2.hood: C'era il bis?
+planet.80.win.1.kettle: Si alzano. La minestra non era buona?
+planet.80.win.2.ring: Era buona. Ma devono tornare a casa.
+planet.80.win.3.kettle: A stomaco vuoto? Gli altri sono in cantina e nell'orto. Vi preparo qualcosa da portare via.
+planet.80.again.1.kettle: Di nuovo tu. Che bello. Sei ancora pelle e ossa. I fornelli sono già accesi.
+planet.80.hardstart.1.kettle: Ho cucinato di nuovo. Il profumo è arrivato ovunque, e non c'è più una sedia libera.
+planet.80.hardstart.2.ring: Sono tornati da soli. E sono riposati, quindi stavolta si difendono.
+planet.80.visit.1.kettle: Occhio alle piastre. Scottano.|Sono anche il pavimento.
+
+planet.81: Cantina
+planet.81.card: Gli altri cercano un vasetto.|La cantina ha tre dispense.
+planet.81.start.1.ring: Gli altri sono scesi in cantina a prendere un vasetto. Laggiù fa freddo, è buio ed è tutto ghiaccio. Dicono che sembra casa.
+planet.81.start.2.kettle: Non aprite i vasetti, là sotto. Sono per gli ospiti.
+planet.81.start.3.ring: Gli ospiti siamo noi.
+planet.81.start.4.kettle: Allora apriteli.
+planet.81.start.5.ring: I nostri sono in tre dispense, ognuna con una base. Il grado 2 prende le basi. Ogni base che cade ci dà 6 di minerale dai suoi vasetti.
+planet.81.midway.1.kettle: Quelle erano le prugne. Hanno quarant'anni. Sono ancora buone?
+planet.81.midway.2.hood: Buonissime.
+planet.81.midway2.1.kettle: I cetriolini. Nessuno trova mai i cetriolini.
+planet.81.midway3.1.kettle: L'ultimo scaffale. Me l'ero proprio scordato. Che cosa c'è?
+planet.81.midway3.2.hood: Altre prugne.
+planet.81.win.1.kettle: Tre dispense, e non c'è più un vasetto chiuso. Quarant'anni di prugne.
+planet.81.win.2.hood: Trentanove. Un anno erano cetriolini.
+planet.81.win.3.kettle: Li hai contati. Nessuno li conta mai. Adesso venite su, tutti quanti. Avrete fame.
+planet.81.again.1.kettle: Gli scaffali sono di nuovo pieni. Vuoti mi facevano tristezza.
+planet.81.hardstart.1.kettle: Ho riempito di nuovo gli scaffali. Stavolta gli ospiti si sono seduti proprio sui vasetti.
+planet.81.hardstart.2.ring: Adesso ci sono due unità in ogni dispensa, e una è di grado 2. E i vasetti nuovi sono piccoli: 4 di minerale.
+planet.81.visit.1.kettle: Un vasetto l'ho tenuto per te.|C'è scritto il tuo nome.
+
+planet.82: Orto
+planet.82.card: Sono usciti a prendere aria.|Ora sono coperti di funghi.
+planet.82.start.1.kettle: Chi riusciva ancora a camminare è uscito nell'orto. Solo a prendere un po' d'aria. Una settimana fa.
+planet.82.start.2.hood: Uno di loro ha un fungo in testa.
+planet.82.start.3.kettle: Quello è di quelli buoni. Non coglierlo. Non è ancora pronto.
+planet.82.start.4.ring: Quelle sono guglie di roccia.
+planet.82.start.5.kettle: Nel mio orto sono funghi.
+planet.82.start.6.ring: I nostri sono là sotto, in tre punti. Finisci una mossa su uno di quelli: chi c'è sotto si alza e viene con te.
+planet.82.start.7.ring: Poi prendi l'orto. Gli ospiti ancora in piedi lo vogliono anche loro, e sono più di noi. Quindi libera prima i nostri.
+planet.82.midway.1.kettle: L'hai colto. E non era ancora pronto.
+planet.82.midway.2.hood: Quello sotto sì.
+planet.82.midway2.1.kettle: Lui mangiava due piatti al giorno. Si vede.
+planet.82.midway2.2.ring: È di grado 2.
+planet.82.midway3.1.hood: Questo dormiva.
+planet.82.midway3.2.kettle: È quello che ha finito le prugne.
+planet.82.win.1.kettle: Hai raccolto tutto l'orto. Nessuno lo faceva più, da quando si sono seduti loro.
+planet.82.win.2.kettle: E tutto quello che hai raccolto è già in pentola. Quindi restate a cena.
+planet.82.win.3.ring: Prendiamo i nostri e andiamo.
+planet.82.win.4.hood: Dopo cena.
+planet.82.again.1.kettle: È ricresciuto tutto. La gente esce a prendere aria, e poi si siede.
+planet.82.hardstart.1.kettle: Non mi hai lasciato neanche un fungo. Così ne ho piantati altri, e i tuoi sono usciti a vederli.
+planet.82.hardstart.2.ring: I nostri sono di nuovo là sotto. E stavolta gli altri ospiti sono svegli, e conoscono il Grado 2.
+planet.82.visit.1.kettle: Adesso i funghi sono pronti.|Puoi coglierne uno.
+
+planet.83: Sala da pranzo
+planet.83.card: La sua cena d'addio per tutti.|Nove portate. Nessuno si alza.
+planet.83.start.1.kettle: Finalmente tutti allo stesso tavolo. Nessuno torna a casa senza la cena d'addio. Nove portate.
+planet.83.start.2.hood: Qualcuno è mai arrivato all'ultima?
+planet.83.start.3.kettle: Questa è la locanda di una stazione. I miei ospiti aspettano il loro cancello per quarant'anni. I pasti leggeri non li so fare.
+planet.83.start.4.ring: Qui la terra non conta. Tieni in piedi una base per 9 turni, e tutti i nostri potranno alzarsi.
+planet.83.start.5.ring: Ogni portata entra dalle due porte, e ognuna è più grande di quella prima.
+planet.83.rival.1.ring: Anche i suoi camerieri hanno mangiato. Senza energia resistono un turno in più prima di spegnersi.
+planet.83.midway.1.kettle: Quella era la minestra.
+planet.83.midway.2.hood: Tutto quello era la minestra?
+planet.83.win.1.kettle: L'ultima portata. Nessuno era mai arrivato all'ultima portata.
+planet.83.win.2.kettle: Allora siete sazi. Allora adesso ve ne andate tutti.
+planet.83.win.3.ring: I nostri hanno prenotato lo stesso tavolo per l'anno prossimo. Tutti.
+planet.83.win.4.kettle: Tutti! Allora prendi questo per il viaggio. Tiene accesa un'unità senza energia per un turno in più.
+planet.83.win.5.ring: È l'abilità Brace. Da ora in poi puoi impararla.
+planet.83.win.6.hood: La brace la porto io.
+planet.83.win.7.ring: No.
+planet.83.again.1.kettle: Il tuo tavolo è libero. È sempre libero. Non lo do a nessun altro.
+planet.83.hardstart.1.kettle: Un menù nuovo. Dodici portate. L'ho scritto per te.
+planet.83.hardstart.2.ring: Allora sono 12 turni. E la prima portata è già in arrivo.
+planet.83.visit.1.kettle: La tua sedia è ancora calda.|Ci ho pensato io.

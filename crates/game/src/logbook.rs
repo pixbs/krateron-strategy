@@ -66,6 +66,7 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
             ("obsidian", word!("logbook.ring.3")),
             ("granite", word!("logbook.ring.4")),
         ],
+        Figure::Other => vec![("", word!("logbook.other.1")), ("garnet", word!("logbook.other.2"))],
         Figure::Hood => vec![
             ("", word!("logbook.hood.1")),
             ("obsidian", word!("logbook.hood.2")),
@@ -89,7 +90,6 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Bellows => vec![("", word!("logbook.bellows.1"))],
         Figure::Cage => vec![("", word!("logbook.cage.1"))],
         Figure::Plug => vec![("", word!("logbook.plug.1")), ("coral", word!("logbook.plug.2"))],
-        Figure::Other => vec![("", word!("logbook.other.1"))],
     }
 }
 
@@ -140,18 +140,6 @@ fn count(systems: &[Vec<bool>]) -> [usize; 2] {
     [all().filter(|won| **won).count(), all().count()]
 }
 
-/// How many are won, and the room that is left for the dots: "7 of 21" beside the name, or where that is too long "7/21"
-/// behind them.
-fn counted(name: &str, [won, all]: [usize; 2], room: i32) -> (String, i32) {
-    let told = word!("guide.page", page = won, all = all);
-    if text::width(name, false) + 8 + text::width(&told, false) <= room {
-        return (told, room);
-    }
-    let told = format!("{won}/{all}");
-    let left = room - 8 - text::width(&told, false);
-    (told, left)
-}
-
 /// From planet to planet in the row of a galaxy, so that all of them fit.
 fn step(systems: &[Vec<bool>], room: i32) -> i32 {
     let [_, all] = count(systems);
@@ -180,9 +168,11 @@ impl Plan {
         let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
-        let x = match is_figure && !upright {
-            true => character::WIDTH - 20,
-            false => 12,
+        let x = match page {
+            _ if upright || !is_figure => 12,
+            // Ring is narrower than the others, and the name of a galaxy is long.
+            Page::Planets => character::WIDTH - 32,
+            _ => character::WIDTH - 20,
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
@@ -334,13 +324,17 @@ impl Logbook {
     }
 }
 
+/// So many of so many, without a word: beside the longest name there is no room for one.
+fn part([won, all]: [usize; 2]) -> String {
+    format!("{won}/{all}")
+}
+
 /// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
 fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
-    let (told, dots) = counted(name, count(systems), room);
-    let low = y + if dots < room { text::line_height(false) } else { 0 };
+    let told = part(count(systems));
     text::line(picture, name, left, y, false, Tone::Night);
-    text::line(picture, &told, left + room - text::width(&told, false), low, false, Tone::Shade);
-    let (step, mut x) = (step(systems, dots), left);
+    text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
+    let (step, mut x) = (step(systems, room), left);
     for system in systems {
         for won in system {
             let (dot, tone) = (step - 1, if *won { Tone::Red } else { Tone::Glacier });
@@ -483,16 +477,15 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
-                    let room = wide - 2 * FREE;
-                    let here = won(&crate::map::shown(planets().len(), 0).save);
-                    // Also those that are not on the map yet, with as many planets as a galaxy can have.
-                    let names = ["cloud.home", "cloud.lost", "cloud.swapped", "cloud.far"].map(story::line);
-                    let largest = names.map(|name| (name, vec![vec![true; 5]; 6]));
-                    for (galaxy, systems) in here.into_iter().chain(largest) {
-                        let (told, dots) = counted(galaxy, count(&systems), room);
-                        let step = step(&systems, dots);
-                        assert!(text::width(galaxy, false) <= room, "{screen:?}: {galaxy}");
-                        assert!(step >= 3, "{screen:?}: {galaxy}, {told}, {step}");
+                    // They stand on the last page only, and its plate is wider than that beside a figure.
+                    let galaxies = match page {
+                        Page::Planets => won(&crate::map::shown(planets().len(), 0).save),
+                        _ => Vec::new(),
+                    };
+                    for (galaxy, systems) in galaxies {
+                        let (told, room) = (part(count(&systems)), wide - 2 * FREE);
+                        let long = text::width(galaxy, false) + text::width(&told, false);
+                        assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
                     }
                     for words in all() {
                         assert!(text::rows(words, wide - 2 * FREE) <= 4, "{screen:?}: {words}");

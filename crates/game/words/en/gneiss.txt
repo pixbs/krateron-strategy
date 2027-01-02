@@ -1,0 +1,120 @@
+# Tether, a key office. The officers of the station live in desert fortresses this year, each on the wrong ground.
+# All houses were swapped, and every key hangs one hook off. Why, the Officer tells at the end of 100.
+galaxy.gneiss: Gneiss
+galaxy.gneiss.loss.1.officer: The house goes to the other form. You may object within forty years.
+
+planet.97: The key office
+# "It": the form.
+planet.97.card: The wrong form is right here.|It gets you a key. To what?
+planet.97.start.1.officer: Welcome to the key office. Your form, please.
+# They got this form at The last gate (planet 35), from the same officers, who then said that it is the wrong one.
+planet.97.start.2.ring: We have only this one. At your last gate you told us it is the wrong form.
+# "The swap year": once a year all peoples change houses.
+planet.97.start.3.officer: For the gate, yes. Here it is the right one. Your key: a fortress in the dunes, for the swap year.
+planet.97.start.4.hood: This is a fortress in the moss. And somebody is in it.
+# "Form 60-3" is the rule by which one wins, as a number of a form: 60 per cent of the land for 3 turns.
+planet.97.start.5.officer: With a valid form. Then form 60-3 holds: who has 60 per cent for 3 turns is the tenant. Only a tenant may hand a house back.
+# To the player. "The mushrooms": the one tile of wild spires, which are mushrooms on this planet.
+planet.97.start.6.ring: A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone.
+# To the player. "His": Blue, the officers.
+planet.97.rival.1.ring: His towers are gates. A unit of his steps from one of his towers to the other in one move. Watch both.
+planet.97.midway.1.officer: Your key fits. Not the house. The cash box of counter 2.
+planet.97.midway.2.hood: Eight ore.
+# He said the same at Counter 1 (planet 36): "Please do not tell counter 2."
+planet.97.midway.3.officer: Please do not tell counter 2.
+# On the second visit, in place of the three lines above: counter 2 was quicker.
+planet.97.midway.1.hood: The cash box is empty. There is a receipt in it.
+# "You": the player, now the tenant.
+planet.97.win.1.officer: You are the tenant. Now you may report that it is the wrong house.
+planet.97.win.2.ring: It is the wrong house.
+planet.97.win.3.officer: Noted. Please try your key on the next planets. All keys are a little mixed up this year.
+planet.97.again.1.officer: Good day. You have reported this house as wrong. The report is being read. Please wait in the house.
+planet.97.hardstart.1.officer: A third form has turned up for this house. It is ours, and it is older.
+planet.97.hardstart.2.ring: He starts with more of it, and with a third gate. And counter 2 has emptied the cash box.
+planet.97.visit.1.officer: Not your house. But you are|the tenant. Both are in order.
+
+planet.98: Opening hours
+# "His shutter": a tower of Blue in the one door between both halves.
+planet.98.card: One door, and his shutter in|it. Open from turn 4 to 6.
+# Opening hours, as on the door of an office, but in turns. The word for a turn as in `said.turn`.
+planet.98.start.1.ticket: Counter 3, keys and houses. We are closed. Opening hours are turn 4 to turn 6.
+planet.98.start.2.hood: You are standing right there.
+planet.98.start.3.ticket: We are closed. Staff may pass the shutter. Visitors wait before it.
+# To the player. "Hold": defend it.
+planet.98.start.4.ring: His tower shuts the only door. His units walk through it, ours do not. Hold our half until turn 4.
+# He calls a number, as in an office. Number 1 is the player.
+planet.98.midway.1.ticket: Counter 3 is open. Number 1, please.
+planet.98.midway.2.ring: The shutter is up. In turn 7 it comes down again, if that tile is free.
+# "Put a foot in the door": meant as it is said, and as the saying where the language has it.
+planet.98.midway.3.hood: I always put a foot in the door.
+# On the second visit, in place of the two lines above: it is open for one turn only.
+planet.98.midway.2.hood: One turn. My foot is in the door already.
+planet.98.midway2.1.ticket: Closing time. The shutter comes down, unless something stands in the door. That would be against the rules.
+planet.98.midway2.2.ring: There is no such rule. I have read them all.
+planet.98.midway3.1.ticket: The shutter is stuck. It stays up. There is a form for repairs. We have sent for the form.
+planet.98.win.1.ticket: You hold the counter. So you are the tenant, of a fortress on the ice. Do you wish to report a wrong house?
+planet.98.win.2.ring: Yes.
+planet.98.win.3.ticket: Then please take a number. We are at number 12.
+# The number that the officer gave them at The last gate was 9,214.
+planet.98.win.4.hood: I have one. From your last gate. It is a little higher.
+planet.98.again.1.ticket: Counter 3. We are closed. You know the hours.
+planet.98.hardstart.1.ticket: New opening hours: turn 5. Only turn 5. We are short of staff.
+# "The staff": the units of Blue.
+planet.98.hardstart.2.ring: One turn. And the staff that is left has learnt Rank 2.
+planet.98.visit.1.ticket: The shutter is still stuck.|The form is on its way.
+
+planet.99: Please try your key
+planet.99.card: The door is open. He asks|you to try your key anyway.
+planet.99.start.1.officer: A fortress in the moor. Perhaps this is the one. You are required to try your key.
+planet.99.start.2.ring: The front door stands open. Why would we need a key?
+# The planet turns to the panels, a tile of his before the front door.
+planet.99.start.3.officer: A door that is open without a key is not in order. The lock is there, at the panels. Please.
+# "The form": that of this house. "Once": only one time. The planet turns to the tower in the back door. "Round": the long way to the back.
+planet.99.start.4.ring: I have read the form. The key shuts the front for us and opens the back, once. His units stand in front. Send one of ours round first.
+planet.99.midway.1.officer: It fits. The front door is locked, the back door is open. One key, two locks. We save on keys.
+planet.99.midway.2.hood: We were standing at the front.
+# "Staff": his own units walk through the locked door, ours do not.
+planet.99.midway.3.officer: Then please walk around. Staff may still use the front.
+planet.99.win.1.officer: You are the tenant. Is it the right house?
+planet.99.win.2.ring: It stands in a moor. The key says dunes.
+planet.99.win.3.officer: A moor is dunes that were rained on. There is a form that says so.
+planet.99.win.4.ring: Who wrote that form?
+# "Counter 2": the one that nobody may tell anything.
+planet.99.win.5.officer: Counter 2. Please keep the key. It may fit the next house.
+planet.99.again.1.officer: Good day. Please use the back door. The front is locked, as you know best.
+planet.99.hardstart.1.officer: We have moved the lock. It is inside now, behind the front door. For safety.
+planet.99.hardstart.2.ring: So nobody opens the back before he is in at the front. And his units stand at both doors.
+planet.99.visit.1.officer: Front locked, back open.|It is in the files now.
+
+planet.100: The right key
+planet.100.card: A fortress in the dunes, and|the last key on the board.
+planet.100.start.1.officer: The last key on the board. If this one does not fit, we are out of keys. There is a form for that.
+planet.100.start.2.ring: A fortress in the dunes. For once the ground fits the house.
+# "Assigned to us": they live here. A notice to leave, as a landlord sends it.
+planet.100.start.3.officer: It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave.
+planet.100.start.4.hood: And?
+planet.100.start.5.officer: We have not answered yet.
+# To the player. The planet turns to the panels. "The lock": a keyhole, not a castle.
+planet.100.start.6.ring: Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens.
+planet.100.midway.1.officer: The master lock. It opens only with the first key, and that one has been missing since your first visit to our station.
+# He took the key at the first visit, in the second solar system, and confesses. "It": the key in his hand.
+planet.100.midway.2.hood: Is it this one? It was shiny. I was going to put it back.
+planet.100.midway.3.ring: Hood.
+# "Hook": on the board of the keys.
+planet.100.win.1.officer: One key was missing. An empty hook is not allowed. So we moved every key one hook to the left.
+planet.100.win.2.ring: So every key opened the wrong house. For a whole year.
+planet.100.win.3.officer: The board was complete. That was the main thing.
+planet.100.win.4.officer: Now the right key is on the right hook. This house is yours, with all its gates, until the swap year ends.
+planet.100.win.5.ring: When does it end?
+planet.100.win.6.officer: Tomorrow at noon.
+planet.100.win.7.hood: Ring. Count to ten.
+# "The first counter": Counter 1, long ago. It has counted ever since, to calm down.
+planet.100.win.8.ring: I began at the first counter. I am at 9,214.
+# "Gate" is the name of the skill, as `skill.gate` has it.
+planet.100.win.9.officer: You keep the use of the gates: a unit steps from one of your towers to another. That is Gate. No form takes it back.
+# "The one in the cloth": Hood. "Not you": the player.
+planet.100.again.1.officer: Good day. Please keep your hands where we can see them. Not you. The one in the cloth.
+planet.100.hardstart.1.officer: A key is missing again. Not the first one. The second.
+planet.100.hardstart.2.hood: It was not me. I was with you the whole time.
+planet.100.hardstart.3.ring: So the wall is shut again. And this time the lock lies deeper in his land.
+planet.100.visit.1.officer: The key is on its hook.|We look every hour.

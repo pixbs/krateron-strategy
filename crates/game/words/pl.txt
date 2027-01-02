@@ -730,6 +730,8 @@ logbook.ring.1: Ja prowadzę rachubę planet. Ty prowadzisz nas.
 logbook.ring.2: Lud bazaltu znów jest jeden. Teraz zobaczymy, kto jeszcze jest w okolicy.
 logbook.ring.3: Kaptur leci teraz z nami. Nikt mnie nie pytał.
 logbook.ring.4: Wszyscy czegoś od ciebie chcieli. Prowadzę listę.
+logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
+logbook.other.2: Żaden z nas by się nie zamienił. To też powiedziałem pierwszy.
 logbook.hood.1: Nie patrz na mnie. Zachowuj się normalnie.
 logbook.hood.2: Nie usłyszałem „nie”. No to jestem.
 logbook.hood.3: W mojej wersji większość zrobiłem ja.
@@ -753,7 +755,6 @@ logbook.bellows.1: Za mało ważysz. Coś na to poradzimy.
 logbook.cage.1: Proszę ciszej. Ptak wyleciał tylko na chwilę.
 logbook.plug.1: Połączenie gotowe. Mówią, że to do Państwa.
 logbook.plug.2: Trzymam dla Państwa linię. Wystarczy coś powiedzieć.
-logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
 logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
 logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
 logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.
