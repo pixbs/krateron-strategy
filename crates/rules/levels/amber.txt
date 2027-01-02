@@ -21,6 +21,11 @@ say claim officer alarm
 say win officer surprised
 say win ring calm
 say win officer calm
+say again officer calm
+say hardstart officer calm
+say hardstart ring calm
+say hardstart officer calm
+say visit officer calm
 planet 3
 allow unit
 skills red rank2 panels drill
@@ -59,6 +64,11 @@ say win ticket low
 say win hood glad
 say win ring angry
 say win hood low
+say again ticket calm
+say hardstart ticket calm
+say hardstart ticket calm
+say hardstart hood low
+say visit ticket calm
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -94,6 +104,11 @@ say start ring calm
 say win ticket surprised
 say win hood glad
 say win ticket glad
+say again ticket thinking
+say hardstart ticket calm
+say hardstart hood thinking
+say hardstart ticket glad
+say visit ticket glad
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -134,6 +149,10 @@ say win hood worried
 say win ring angry
 say win officer calm
 say win ring calm
+say again officer calm
+say hardstart officer calm
+say hardstart ring angry
+say visit officer calm
 planet 4
 allow unit
 skills red rank2 panels drill

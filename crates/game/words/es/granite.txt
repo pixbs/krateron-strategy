@@ -13,6 +13,10 @@ planet.40.start.2.ring: Una torre protege su casilla y las de al lado. Busca un 
 planet.40.claim.1.commander: Maravilloso. Apunte eso, soldado.
 planet.40.win.1.commander: La primera página está llena. ¿Podrían repetirlo, pero más despacio?
 planet.40.win.2.ring: No.
+planet.40.again.1.commander: ¿Otra vez? Maravilloso. Ahora más despacio, por favor. El soldado tiene página nueva.
+planet.40.hardstart.1.commander: Han vuelto. Igual que antes, por favor. El que toma notas ha entrenado. Ya escribe el doble de rápido.
+planet.40.hardstart.2.ring: No solo practicaron la letra. El comandante es más astuto y puede aprender el Rango 2. Pero gastó el mineral en libretas.
+planet.40.visit.1.commander: Cada noche leemos la primera|página. Adoro lo del hueco.
 
 planet.44: La puerta de atrás
 planet.44.card: Hay murallas en la entrada ancha.|La estrecha no la vigila nadie.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: ¿Eso se puede?
 planet.44.win.1.commander: Cien años de murallas. Y todas delante.
 planet.44.win.2.ring: Ahora ya sabe dónde va la próxima.
 planet.44.win.3.commander: Trabajo para otros cien años. Gracias.
+planet.44.again.1.commander: Otra vez la puerta de atrás. Entretanto he preguntado. Sí se puede. Qué lástima.
+planet.44.hardstart.1.commander: Otra vez la puerta de atrás, no. La muralla nueva tiene una piedra de alto. Nos faltan noventa y nueve años.
+planet.44.hardstart.2.commander: Hasta entonces, nuestros mejores soldados hacen de muralla. Tienen el Rango 2. No empujen, por favor.
+planet.44.hardstart.3.ring: Una muralla que camina, con el Rango 2. Y aquí hay menos mineral para los dos lados.
+planet.44.visit.1.commander: Empezó la muralla de atrás.|Una piedra. No hay prisa.
 
 planet.41: El corazón
 planet.41.card: Las torres altas comen energía.|Se la dan paneles y terreno.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Una sola pregunta. Y hágasela a quien tomó sus murallas.
 planet.41.win.5.commander: ¿Qué muralla le gustó más?
 planet.41.win.6.hood: No dice nada. Es normal.
 planet.41.win.7.commander: Sin palabras. Apúntelo, soldado.
+planet.41.again.1.commander: El corazón, otra vez. ¿Ha dormido bien? Yo no, de la emoción.
+planet.41.hardstart.1.commander: Han vuelto. Quedan ochenta y nueve páginas de preguntas. ¿O prefieren atacar otra vez?
+planet.41.hardstart.2.hood: No dice nada. Eso es que ataca.
+planet.41.hardstart.3.commander: Espléndido. Ya sabemos el Rango 2, así que les dejé algo de mineral en la puerta. Quiero una pelea justa.
+planet.41.visit.1.commander: Enmarcamos su respuesta.|Es una página muy limpia.

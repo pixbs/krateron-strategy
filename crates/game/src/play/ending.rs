@@ -1373,7 +1373,8 @@ mod tests {
             (things(&ending), ending.items)
         };
         let items = |coin| vec![Item::Again, Item::Hard { coin }, Item::Map];
-        let coin = |count: u32| format!("Coin {count} of 46");
+        let all: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
+        let coin = |count: u32| format!("Coin {count} of {all}");
         assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(true)));
         assert_eq!(end(false), (vec![], items(true)));
         assert_eq!(end(true), (vec![coin(2)], vec![Item::Again, Item::Map]));

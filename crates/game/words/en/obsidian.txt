@@ -16,6 +16,14 @@ planet.47.win.1.hood: You are good. You are hired.
 planet.47.win.2.hood: Thieves stole my base. My beautiful base. I have not slept since.
 planet.47.win.3.ring: When was that?
 planet.47.win.4.hood: This morning.
+# Hood to the player, whispering, as at their first meeting. He plays the stranger and fools nobody.
+planet.47.again.1.hood: Psst. You again. Do not wave. We have never met.
+# His own troop, which the player fought here as a test.
+planet.47.hardstart.1.hood: Psst. My troop wants a second fight. They have trained every day since the first.
+# Proud of them, then he remembers whose side he is on.
+planet.47.hardstart.2.hood: One of them made rank 2. I am so proud. I mean: be careful.
+# "Who that was": who beat them. He takes the credit.
+planet.47.visit.1.hood: My troop asks who that was.|I said: a pupil of mine.
 
 planet.34: The lookout
 planet.34.card: Who holds the middle|sees every way. Blue holds it.
@@ -26,6 +34,16 @@ planet.34.start.3.ring: All ways meet in the middle. Rank 2 drives his units out
 planet.34.claim.1.hood: You have done this before, I see.
 planet.34.win.1.ring: Well done. On this side the way to his base is open.
 planet.34.win.2.hood: Remind me never to steal from you.
+# At the first visit he said: "You have done this before, I see." Now it is true.
+planet.34.again.1.hood: Now you really have done this before. I know. I watched.
+# "The thieves": he still calls them so. Nothing here says whose troop they are.
+planet.34.hardstart.1.hood: The thieves are back on the lookout. And they know how you took it.
+# He boasted of the player's win until they heard it. Sorry and vain in one breath.
+planet.34.hardstart.2.hood: I may have told the story a few times. Loudly. It is a good story.
+# "Feeds": land gives the energy a unit eats.
+planet.34.hardstart.3.ring: A rank 2 stands in the middle this time. Rank 2 does not take rank 2. Take the land that feeds it.
+# He thinks he hides well. "Them": whoever is below. To wave is how he made sure that nobody sees him.
+planet.34.visit.1.hood: Nobody sees me up here.|I waved at them to make sure.
 
 planet.48: The quiet planet
 planet.48.card: Here energy wins. 13 a turn,|before Blue has the land.
@@ -37,6 +55,14 @@ planet.48.claim.1.hood: Not so loud. It is the quiet planet.
 planet.48.win.1.hood: Listen. All quiet again.
 planet.48.win.2.hood: I had forgotten how boring that is.
 planet.48.win.3.ring: You are one step closer to his base.
+# The quiet planet: after the first win he found the quiet boring and did not want to say so.
+planet.48.again.1.hood: You are back. Good. The quiet was getting loud.
+# Spires grow on empty land. He says it is the quiet that makes them grow.
+planet.48.hardstart.1.hood: It got so quiet here that you can hear the spires grow. They grow twice as fast now.
+# "The thieves": as above. "My quiet": as one says my garden.
+planet.48.hardstart.2.hood: And the thieves are back, with more ore. They say they came for the quiet. It is my quiet.
+# He came here to think. He has had no thought yet, and is proud of how quietly.
+planet.48.visit.1.hood: All quiet. I think here now.|So far: nothing. But quietly.
 
 planet.49: The stolen base
 planet.49.card: Get his base back. One tower|guards it, but not the door.
@@ -59,3 +85,14 @@ planet.49.win.8.ring: That is not for me to say. You lead us.
 # Hood sees that the player says nothing. It is no order to be quiet.
 planet.49.win.9.hood: Not a word.
 planet.49.win.10.hood: So it is not a no. I will get my cloak.
+# Said once it is known that nobody ever stole his base: he made that up to get visitors. A second visit by the same
+# one still counts as a visitor to him.
+planet.49.again.1.hood: A visitor! The same one as last time. That still counts. Please mind the door.
+# He is pleased with the idea. "My troop": it is his own, and it does him the favour.
+planet.49.hardstart.1.hood: Good news. My base is stolen again. I asked my troop, and they were glad to help.
+# Ring to Hood, close.
+planet.49.hardstart.2.ring: You asked them to steal your base.
+# His words from the first win: "Nobody visits a base. A stolen one gets visitors."
+planet.49.hardstart.3.hood: A stolen base gets visitors. But they took it seriously. They learnt Rank 3.
+# He wishes somebody would. "Nothing": nobody came in.
+planet.49.visit.1.hood: Nobody stole it today either.|I left the door open. Nothing.
