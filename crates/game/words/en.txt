@@ -79,7 +79,7 @@ key.middle: Middle
 key.large: Large
 # So much of the land wins the match: 40, 60 or 80 percent. `Goal` is as good. Each tap is the next one. Room: 59 pixels.
 key.land: Land {percent}%
-# The goal to hold out: one has won once a base still stands after 15 turns. A prize of a planet. Room: 59 pixels.
+# The goal to hold out: one has won once a base still stands after 20 turns. A prize of a planet. Room: 59 pixels.
 key.hold-out: Hold out
 # What the planet is made of: ice, moss, sand. Each tap is the next one, the planet above shows it. Room: 60 pixels.
 key.ground: Ground

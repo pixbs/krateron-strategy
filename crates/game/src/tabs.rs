@@ -32,7 +32,8 @@ const SIDES: [Side; 3] = [Side::Yellow, Side::Green, Side::Blue];
 /// side can hold out.
 const GOALS: [Goal; 4] =
     [LAND, Goal::Land { percent: 80, turns: 3 }, Goal::Land { percent: 40, turns: 3 }, Goal::Hold(ROUNDS)];
-const ROUNDS: u32 = 15;
+/// Who does nothing loses by then to all but Sharp 1, and the good bot wins 72 % or more.
+const ROUNDS: u32 = 20;
 /// Milliseconds from one planet to the next.
 const COMES: f64 = 650.;
 /// Milliseconds a figure is stirred by a tap, and a key shakes that does nothing.
