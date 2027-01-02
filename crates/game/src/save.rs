@@ -914,10 +914,11 @@ mod tests {
             "from before buildings and units could differ"
         );
         let red = Look { buildings: Race::Saucer, units: Dress::Keep };
-        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::SAND, north: true };
+        let mixed = Scenery { looks: [red, yellow, green, blue], home: Home::SAND, north: false };
         let text = " looks saucer/keep tether/tether shell/shell keep/keep planet sand";
-        let other = Scenery { home: Home { colours: Colours::Moss, ..Home::SAND }, ..mixed };
-        for (text, scenery) in [(text.into(), mixed), (format!("{text}/moss"), other)] {
+        let moss = Home { colours: Colours::Moss, ..Home::SAND };
+        let other = Scenery { home: moss, north: true, ..mixed };
+        for (text, scenery) in [(text.into(), mixed), (format!("{text}/moss north"), other)] {
             assert_eq!(kept(&text), scenery);
             let game = Match::with(&level, Terms { scenery, ..Terms::default() });
             let save = Save { playing: Some(game), ..Save::default() }.to_string();
