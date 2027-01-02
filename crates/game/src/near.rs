@@ -254,6 +254,8 @@ mod tests {
             let mut shared = Shared::new(None);
             shared.screen = PHONE;
             let mut new = Self { place: scenes::open(scene).unwrap(), shared, picture: PHONE.picture() };
+            // With the first input a scene gets its save.
+            new.place.input(&mut new.shared, Input::Cancel { id: 9 });
             new.wait(3.);
             new
         }
