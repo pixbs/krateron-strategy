@@ -480,6 +480,7 @@ who.officer: 辦事員
 who.ticket: 辦事員
 who.lady: 夫人
 who.commander: 指揮官
+who.level: 水平尺
 
 # Screen reader.
 said.unit: {rank}級小隊

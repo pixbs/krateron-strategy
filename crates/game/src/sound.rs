@@ -12,7 +12,7 @@ const EVENTS: usize = 2;
 /// How much higher or lower in percent the sounds of a touch come, one after the other.
 const PITCHES: [i8; 9] = [0, 3, -4, 5, -2, 2, -5, 4, -3];
 /// Who has a voice, its name in the files, and how many notes it has, from low to high.
-const VOICES: [(Who, &str, u8); 10] = [
+const VOICES: [(Who, &str, u8); 11] = [
     (Who::Ring, "ring", HEIGHTS),
     (Who::Hood, "hood", HEIGHTS),
     (Who::Pilot, "pilot", HEIGHTS + 1),
@@ -23,8 +23,9 @@ const VOICES: [(Who, &str, u8); 10] = [
     (Who::Cap, "cap", HEIGHTS + 1),
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
+    (Who::Level, "level", 2 * HEIGHTS),
 ];
-/// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
+/// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine.
@@ -192,8 +193,12 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     };
     let note = first + i32::from(own) + run.round() as i32 + moved;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
-    let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
-    Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
+    let second = match who {
+        Who::Siren => !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry),
+        Who::Level => "aeiouy".contains(letter),
+        _ => false,
+    };
+    Some(Sound::Voice(who, if second { note + HEIGHTS } else { note }))
 }
 
 /// A machine knows two tones in each mood, one for vowels and one for the rest: no rise and no fall.
@@ -356,6 +361,13 @@ mod tests {
         let run = |mood| [0, 28].map(|at| super::note(Who::Harp, mood, &"a".repeat(29), at));
         let notes = |from, to| [from, to].map(|note| Some(Sound::Voice(Who::Harp, note)));
         assert_eq!((run(Mood::Glad), run(Mood::Low)), (notes(3, 6), notes(3, 0)));
+    }
+
+    #[test]
+    fn the_level_taps_glass_for_a_vowel_and_wood_for_the_rest() {
+        let note = |letter| super::note(Who::Level, Mood::Calm, letter, 0);
+        assert_eq!(note("a"), Some(Sound::Voice(Who::Level, 16)));
+        assert_eq!(note("b"), Some(Sound::Voice(Who::Level, 4)));
     }
 
     #[test]

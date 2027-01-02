@@ -494,6 +494,7 @@ who.officer: 담당자
 who.ticket: 담당자
 who.lady: 귀부인
 who.commander: 사령관
+who.level: 수평계
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

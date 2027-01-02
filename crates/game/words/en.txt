@@ -634,6 +634,8 @@ who.officer: Officer
 who.ticket: Officer
 who.lady: Lady
 who.commander: Commander
+# The tool of a builder: a bar with a bubble in a glass. Not a level of a game, not a pair of scales.
+who.level: Level
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".

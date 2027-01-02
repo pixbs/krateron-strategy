@@ -485,6 +485,7 @@ who.officer: 係員
 who.ticket: 係員
 who.lady: 貴婦人
 who.commander: 司令官
+who.level: 水準器
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

@@ -593,6 +593,7 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Дама
 who.commander: Комендант
+who.level: Ватерпас
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

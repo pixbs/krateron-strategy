@@ -570,6 +570,7 @@ who.officer: Urzędnik
 who.ticket: Urzędnik
 who.lady: Dama
 who.commander: Komendant
+who.level: Poziomica
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

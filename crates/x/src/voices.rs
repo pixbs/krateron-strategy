@@ -18,6 +18,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Cap => cap(note),
         Who::Ticket => ticket(note),
         Who::Harp => harp(note),
+        Who::Level => level(note),
     }
 }
 
@@ -253,5 +254,20 @@ fn harp(note: u8) -> Vec<f64> {
     }
     hiss(&mut tape, 0.0, 0.01, 0.0, |t| 0.2 * fade(t / 0.008 * 6.0));
     echo(&mut tape, 0.21, 0.4, 0.36);
+    tape
+}
+
+/// A surveyor taps what he measures: the first twelve notes are wood, the others glass, an octave higher. 294 to 1323
+/// Hz in the one scale, dry, and over at once.
+fn level(note: u8) -> Vec<f64> {
+    let (step, glass) = (usize::from(note % 12), note >= 12);
+    let pitch = 294.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    let mut tape = tape(if glass { 0.1 } else { 0.06 });
+    // A stick that is struck in its middle, and the rim of a small glass.
+    let parts = if glass { [(2.0, 1.0, 0.016), (4.64, 0.4, 0.009), (8.5, 0.12, 0.005)] } else { [(1.0, 1.0, 0.008), (2.76, 0.5, 0.004), (5.4, 0.2, 0.002)] };
+    for (ratio, share, length) in parts.into_iter().filter(|(ratio, ..)| pitch * ratio < HIGHEST) {
+        tone(&mut tape, 0.0, length * 7.0, |_| pitch * ratio, |t| share * (t / 0.001).min(1.0) * fade(t / length));
+    }
+    hiss(&mut tape, 0.0, 0.006, if glass { -1.0 } else { 0.0 }, |t| 0.3 * fade(t / 0.0015));
     tape
 }

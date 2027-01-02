@@ -25,6 +25,7 @@ pub enum Who {
     Cap,
     Ticket,
     Harp,
+    Level,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -135,7 +136,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 10] = [
+static FIGURES: [Figure; 11] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -275,6 +276,20 @@ static FIGURES: [Figure; 10] = [
         ink: Tone::Snow,
         wave: harp_wave,
         moves: harp_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
+        rest: 2,
+        half: 44,
+        high: 16.0,
+        bend: 6.0,
+        seed: 0,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: level_wave,
+        moves: level_moves,
     },
 ];
 
@@ -481,6 +496,22 @@ fn harp_moves(play: &mut Play, now: &Now) -> usize {
             five_turns(play, now, 1.2, (now.seconds * 0.5).sin() * 1.4) + if leans { 5 } else { 0 }
         }
     }
+}
+
+/// A measure: it runs from the middle to both ends alike, and each height is a mark on a rule of four.
+fn level_wave(q: f64, t: f64) -> f64 {
+    let runs = (q.abs() * 0.5 - t * 6.0).sin().abs() * (0.65 + 0.35 * (q.abs() * 0.19 + t * 2.3).sin().abs());
+    (runs * 4.0).ceil() / 4.0
+}
+
+/// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
+fn level_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
+    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.
