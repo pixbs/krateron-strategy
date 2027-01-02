@@ -56,8 +56,12 @@ jobs:
       - name: Lint
         run: cargo clippy --quiet --workspace --all-targets -- -D warnings
 
-      - name: Tests of all but the game
-        run: cargo test --quiet --workspace --exclude game
+      # The game is built here anyway: the crate x needs it.
+      - name: Tests of all but the game's own
+        run: |
+          cargo test --quiet --workspace --exclude game
+          cargo test --quiet -p game --test '*'
+          cargo test --quiet -p game --doc
 
       - name: Keep what was built
         if: github.event_name == 'push'
@@ -66,7 +70,8 @@ jobs:
           path: target
           key: ${{ steps.target.outputs.key }}
 
-  # Three machines. What belongs to neither of the first two runs in "rest", so nothing can be left out.
+  # Two machines with as much to do. GitHub gives 20 to all runs together, so more of them only wait.
+  # What does not belong to "play" runs in "rest", so nothing can be left out.
   game:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -75,7 +80,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [play, scenes, rest]
+        part: [play, rest]
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -95,16 +100,10 @@ jobs:
         env:
           PART: ${{ matrix.part }}
         run: |
-          play=(play:: map::)
-          scenes=(scenes:: speed:: place:: controls::)
+          play=(play:: map:: join:: week::)
           case "$PART" in
             play) cargo test --quiet -p game --lib -- "${play[@]}" ;;
-            scenes) cargo test --quiet -p game --lib -- "${scenes[@]}" "${play[@]/#/--skip=}" ;;
-            rest)
-              cargo test --quiet -p game --lib -- "${play[@]/#/--skip=}" "${scenes[@]/#/--skip=}"
-              cargo test --quiet -p game --test '*'
-              cargo test --quiet -p game --doc
-              ;;
+            rest) cargo test --quiet -p game --lib -- "${play[@]/#/--skip=}" ;;
           esac
 
       - name: Keep what was built

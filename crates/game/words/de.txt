@@ -552,6 +552,7 @@ who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
+who.lamp: Laterne
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

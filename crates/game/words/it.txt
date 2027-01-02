@@ -551,6 +551,7 @@ who.siren: Sirena
 who.knight: Cavaliere
 who.pilot: Pilota
 who.kettle: Bollitore
+who.lamp: Lanterna
 
 said.unit: unità, grado {rank}
 said.free: libera
