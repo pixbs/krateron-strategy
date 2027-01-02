@@ -56,7 +56,8 @@ impl Hand {
         let free = || rules::Free::of(number?).map(rules::Free::level);
         let sky = || rules::sky::Place::of(number?).map(rules::sky::Place::level);
         let week = number.and_then(|number: u32| number.checked_sub(rules::WEEK));
-        let level = planet(word).cloned().or_else(old).or_else(free).or_else(sky).or_else(|| week.map(rules::weekly));
+        let level =
+            planet(word).cloned().or_else(old).or_else(free).or_else(sky).or_else(|| week.map(rules::weekly));
         let mut level = level.ok_or(format!("no such planet: {word}"))?;
         if hard {
             level = *level.hard.ok_or(format!("{word} is not played hard"))?;

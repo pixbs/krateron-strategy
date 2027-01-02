@@ -1288,9 +1288,14 @@ impl Map {
             let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
             let says = match (&self.gates[galaxy], &one.after[..]) {
                 (None, _) => word!("map.of-all", now = won, all = one.planets.len()),
-                (_, [before]) => {
-                    let title = galaxies().iter().find(|one| one.id == *before).map_or("", story::galaxy);
-                    word!("map.win", galaxy = title)
+                // All of them: those that are missing.
+                (_, before) if one.needs == before.len() => {
+                    let won = |planet: usize| self.worlds[planet].stands >= Stands::Won;
+                    let is_won = |one: usize| within(one).last().is_some_and(won);
+                    let missing = (0..galaxies().len())
+                        .filter(|other| before.contains(&galaxies()[*other].id) && !is_won(*other));
+                    let missing: Vec<_> = missing.map(|other| story::galaxy(&galaxies()[other])).collect();
+                    word!("map.win", galaxy = words::commas(&missing))
                 }
                 (_, before) => word!("map.win-of", needs = one.needs, all = before.len()),
             };

@@ -172,9 +172,16 @@ mod tests {
             let level = place.level();
             wanted.insert(format!("sky.{}.name.{}", place.wish().id, place.name()));
             wanted.insert(format!("{}.card", of(&level)));
-            wanted.extend(["begin", "start", "win"].iter().flat_map(|at| says(&level, at)).map(|(name, _)| name));
+            wanted.extend(
+                ["begin", "start", "win"].iter().flat_map(|at| says(&level, at)).map(|(name, _)| name),
+            );
+            // No ground, colours or people that nobody knows, and no pair that is hard to see.
+            free::scenery(&level);
             let rows = card(&level, Race::Basalt);
-            assert!(rows.split('|').count() == 2 && rows.split('|').all(|row| row.chars().count() <= 30), "{rows}");
+            assert!(
+                rows.split('|').count() == 2 && rows.split('|').all(|row| row.chars().count() <= 30),
+                "{rows}"
+            );
             assert!(all(&level, Race::Basalt).iter().all(|page| page.words.chars().count() <= 136));
         }
         let there = words::names().filter(|name| name.starts_with("sky."));

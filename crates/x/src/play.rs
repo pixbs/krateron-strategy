@@ -636,7 +636,8 @@ fn on_sky(level: &Level, games: u32) -> (Played, Vec<String>) {
 /// The clock: a rival wins if nobody plays. Where all has to be taken none of them can.
 fn has_clock(level: &Level, games: u32) -> bool {
     let idle = |game| one_game(level, Bot::Nobody, seed(level.id, game), IDLE + 10).lost.len() == 1;
-    matches!(level.first.goal, Goal::Land { percent: 100, .. }) || shared(games, None, idle).iter().all(|lost| *lost)
+    matches!(level.first.goal, Goal::Land { percent: 100, .. })
+        || shared(games, None, idle).iter().all(|lost| *lost)
 }
 
 /// How much is asked for where ore, energy or time wins: what is tried first fits most maps.
