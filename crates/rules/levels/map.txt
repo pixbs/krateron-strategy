@@ -95,3 +95,7 @@ galaxy granite after 2 of galena amber flint
 cloud lost after home
 
 galaxy slate
+
+cloud far after lost
+
+galaxy marble
