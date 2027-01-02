@@ -46,8 +46,8 @@ red rank1 5 15
 blue rank1 4 11 23
 when tile 2 taken ore red 8
 
-hard blue 4 8 11 13 21 23-24 55 58 60-61 65 68 148
-hard tower 4 13 21
+hard blue 3-4 8 11 13 21 23-24 58 60-61 65 68 148
+hard tower 3 13 21
 hard when tile 2 taken
 hard par 12
 
