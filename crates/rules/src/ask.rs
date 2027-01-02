@@ -4,6 +4,7 @@ use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
 use crate::skill::{Skill, energy, exists, knows, lessons};
 use crate::state::{Cover, Purchase, Rank, Realm, STEPS, Side, State, Tile, TileId, Unit, realm, realms};
+use crate::turn::end;
 
 /// Every command the side to move may give, in the order the golden logs use.
 pub fn legal(state: &State) -> Vec<Command> {

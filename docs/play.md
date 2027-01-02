@@ -131,7 +131,7 @@ Each galaxy has a page, `docs/systems/flint.md`, with all that belongs to its pl
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
 - All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
-- **Hard** opens for a planet when it is won. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
+- **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46 is not on the map. It waits for a later galaxy in `krateron.txt`. Who has won it keeps its coins.
 
@@ -143,7 +143,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 
 - It is dry and short. Two sentences at a time, no exclamation mark, no praise for nothing.
 - They speak at a moment, about what is on the screen just then. Each moment once, never twice in a row, never while something moves.
-- What was heard is kept. On a planet that was won he is silent at the start. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
+- What was heard is kept. On a planet that was won he is silent at the start, or says `again` once, and `hardstart` before the first second visit. A win of 1.1 does not count for that: who comes from there has not met what it teaches now, and the map puts the first such planet in hand.
 - The key Talks in the settings: once, as above and at first, or at every visit. Then each new match on a planet of the campaign tells what stands in its own file again, start, middle, win, on planets that are won too, played hard too. What it takes from another planet is said once. A galaxy begins again only on a planet that is open from its start. A match that is gone on with repeats nothing: the line `told` of the save. It holds from the next match on, Again is one too. The lessons below come once either way. Back to once: what was heard stays heard.
 - The key Talks anew: after one question everything counts as not heard, the talks of all planets, what the ring explains, the lessons, the end of each galaxy, on planets that are won too. Nothing else changes, the guide keeps its pages, and a match that runs goes on: its next moment speaks. Again tells from the first talk. The line `unheard` of the save.
 - What the player did unasked, a skill learnt, a unit bought, he does not explain any more.
@@ -168,6 +168,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
 | `hold` | the own land is enough and has to be held. `{more}` is filled in |
 | `founds` | land of a rival without a base has founded one by itself for the first time |
+| `midway`, `midway2`, `midway3` | something happens on this planet: "A level as text". All that moves comes to rest, the planet turns to the place, then one sees it happen, then he speaks, in the middle of a turn too. Then it turns back, also where nobody speaks. Nothing but `holds` and `count` is said after it in the same turn |
 | `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
 | `warn` | a rival lacks two tiles or less, where the goal has not to be held, and a unit can take one of his now |
 | `win` | on the screen of the end, at the first win |

@@ -162,7 +162,9 @@ impl Watch {
 
     /// His next command is carried out.
     fn obey(&mut self, game: &mut Match) {
-        if let Some(Ahead { events, next, .. }) = game.ahead().front().filter(|first| first.next.side == PLAYER) {
+        if let Some(Ahead { events, next, .. }) =
+            game.ahead().front().filter(|first| first.next.side == PLAYER)
+        {
             self.comes = Comes::cut(game.state(), next, &mut events.clone());
         }
         game.rival();

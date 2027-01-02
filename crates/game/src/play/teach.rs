@@ -427,7 +427,7 @@ impl Teach {
     pub fn heard(&mut self, shared: &mut Shared, speech: Speech) {
         let Some(game) = &shared.save.playing else { return };
         let turn = Spoke::Turn(game.state().turn);
-        let midway = speech.keys.iter().all(|key| key.starts_with(MIDWAY[0]));
+        let midway = speech.keys.first().is_some_and(|key| key.starts_with(MIDWAY[0]));
         self.spoke = Some(match turn {
             _ if game.kept().is_empty() => Spoke::Start,
             _ if midway => Spoke::Midway(game.state().turn),
@@ -884,6 +884,65 @@ mod tests {
         let turns = [("start", 0), ("claim", 0), ("ore", 1), ("rival", 2)];
         let told = turns.iter().flat_map(|(at, turn)| words(at).into_iter().map(|page| (*turn, page)));
         assert_eq!(seat.told, told.collect::<Vec<_>>());
+    }
+
+    /// A place where something happens on the way, twice without the player.
+    const PLACE: &str = "level 900\nplanet 2\nland 0-15\nspread 0\nallow unit\nred 0-1 3\nblue 10-11\nbase 0 10\n\
+        spires 4\nred rank2 3\nrival blue still hostility 0\ngoal land 100 turns 9\n\
+        when tile 5 taken clear 4\nwhen tile 5 taken ore red 5\nwhen round 2 blue rank1 9\n\
+        wave 2 blue rank2 12\nwhen round 3\n\
+        say start\nsay again\nsay hardstart\nsay midway\nsay midway2\nsay midway3\nhard stock red 9 9\n";
+
+    fn said(moment: &str) -> Option<String> {
+        Some(format!("planet.900.{moment}.1.ring"))
+    }
+
+    #[test]
+    fn what_happens_midway_is_seen_then_told_and_undone_with_its_turn() {
+        let level = read_levels(PLACE).unwrap().remove(0);
+        let mut seat = Seat::new(Play::start(900, false), None, Some(level.clone()));
+        assert_eq!(seat.words(), said("start"));
+        seat.go_on();
+        let view = |seat: &Seat| seat.play.stage.as_ref().unwrap().heads();
+        let before = (view(&seat), seat.game().state().clone());
+        let take = |seat: &mut Seat| [3, 5].into_iter().for_each(|at| seat.play.choose(&mut seat.shared, at));
+        take(&mut seat);
+        seat.pass(0.3);
+        assert!(seat.play.comes.is_some() && seat.words().is_none(), "first the unit walks");
+        seat.rest();
+        assert_eq!((seat.words(), seat.play.talk.is_about(4)), (said("midway"), true));
+        seat.go_on();
+        assert_eq!((view(&seat), seat.game().state().tiles[4].cover), (before.0, Cover::Empty));
+        seat.press("Undo");
+        assert_eq!(*seat.game().state(), before.1);
+        take(&mut seat);
+        seat.rest();
+        assert_eq!(seat.words(), None, "it was heard");
+
+        seat.press("End turn");
+        assert_eq!((seat.words(), seat.play.talk.is_about(9)), (said("midway2"), true));
+        let units = [9, 12].map(|at| seat.game().state().tiles[at].unit.map(|unit| unit.rank));
+        assert_eq!(units, [Some(rules::Rank::One), Some(rules::Rank::Two)]);
+        seat.go_on();
+        seat.press("End turn");
+        assert_eq!(seat.words(), said("midway3"));
+        // The same commands bring the same again.
+        let mut again = Match::start(&level);
+        seat.game().kept().iter().for_each(|command| drop(again.send(*command).unwrap()));
+        assert_eq!(again.state(), seat.game().state());
+    }
+
+    #[test]
+    fn who_comes_back_hears_something_else() {
+        let level = || Some(read_levels(PLACE).unwrap().remove(0));
+        for (save, hard, moment) in
+            [("best 900 90\n", false, "again"), ("best 900 90\n", true, "hardstart"), ("", false, "start")]
+        {
+            let seat = Seat::new(Play::start(900, hard), Some(save), level());
+            assert_eq!(seat.words(), said(moment));
+        }
+        let known = Seat::new(Play::start(900, true), Some("best 900 90\nheard hardstart900\n"), level());
+        assert_eq!(known.words(), None);
     }
 
     #[test]
