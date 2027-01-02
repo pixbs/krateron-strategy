@@ -159,6 +159,7 @@ anew.then: Tutto torna come al primo avvio. Non si può annullare.
 anew.sure: Davvero?
 language.name: Italiano
 language.system: Lingua di sistema
+language.no-net: Niente rete. La lingua resta.
 
 name.unit: Unità
 name.rank: Grado {rank}
@@ -435,8 +436,8 @@ end.score: Punti
 end.coins: {coins} monete
 end.coins coins=1: Moneta
 end.of-all: {now} di {all}
-end.opens: {galaxy} è aperta.
-end.open-more: {galaxies} galassie aperte
+end.opens: Si apre {galaxy}.
+end.open-more: {galaxies} sistemi solari aperti
 end.open-names: {names}.
 end.more-turns: In {turns} turni fai più punti.
 end.more-bases: Senza perdere basi fai più punti.
@@ -456,7 +457,7 @@ map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
-map.win-some: Vinci {needs} di queste galassie: {names}.|Finora: {won}.
+map.win-some: Vinci {needs} di questi sistemi: {names}.|Finora: {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
