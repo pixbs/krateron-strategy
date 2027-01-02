@@ -7,9 +7,13 @@ How to test:
 4. Tap End turn. The rival moves.
 5. Hold enough land for the number of turns the game asks for, and you win the planet. The other planets open one after another.
 
+Several people: free play on the map is for one to four people on one device, who take turns on the same screen. It opens once the planet "The stolen base" is won, the last one of the second solar system. A place is set to Person, AI or None, then Play. There is no play over the net, no chat, and no names are asked for. Such a match counts for no score and no achievement.
+
+Fog: some planets lie under clouds. What the player does not see there is hidden on purpose, it is not a fault of the picture.
+
 Game Center is optional. How to reach it: tap the pause sign at the top right. On a planet tap Map, then the pause sign of the map. There are the keys Achievements and Leaderboards, and the plate above them says what goes to Apple. The game does not sign in at its start. It connects when the player taps one of these two keys. From everywhere else, such as the switch in the settings or the Games app, it asks first and connects on Connect. From then on it connects at each start. The switch in the settings turns it off.
 
-The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens once the planet "The stolen base" is won, the last one of the second galaxy. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
+The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens with "The stolen base" too. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
 
 Test menu: a copy of the app that runs in the sandbox of the App Store, as all copies from TestFlight do, has one key more in both pauses, Test. So you may see it during the review. It is for the testers of TestFlight: it wins or closes planets, ends a match, gives ore, energy, skills and coins, and plays the dialogues. It works on a copy of the progress. While that is open nothing is saved, sent to Game Center or written to iCloud, and My own save ends it. It unlocks nothing that has to be paid for. The same build from the App Store does not have the key.
 

@@ -1,16 +1,17 @@
-promotion: Stratégie au tour par tour sur une petite planète : terrain, minerai et bases.
+promotion: Stratégie au tour par tour sur de petites planètes : terrain, minerai et bases. En solo, ou jusqu’à quatre sur le même appareil.
 
-Chaque partie est une petite planète, et tout son terrain est à prendre.
+Chaque partie est une petite planète. Quelqu’un y habite, et tout le terrain est à prendre.
 
-Tes unités avancent sur de nouvelles cases, et ces cases sont à toi. Le terrain et les panneaux donnent de l’énergie, les bases et les foreuses donnent du minerai. Le minerai achète des unités, l’énergie les garde allumées. Si tu dépenses trop, une unité s’éteint.
+Tes unités avancent sur de nouvelles cases, et ces cases sont à toi. Le terrain et les panneaux donnent de l’énergie, les bases et les foreuses donnent du minerai. Le minerai sert à acheter des unités, l’énergie les garde allumées. Si tu dépenses trop, une unité s’éteint.
 
-- Six galaxies et 21 planètes. Les premières sont petites et ne t’apprennent qu’une chose à la fois.
-- Six peuples, chacun avec ses bâtiments, ses unités et sa planète.
-- Sept personnages qui ont quelque chose à dire, de Ring, ton guide, à une machine coincée dans une boucle.
-- Dix talents. Une planète gagnée peut t’en donner un pour de bon.
-- Jeu libre : une nouvelle planète à chaque fois. Avec son numéro, un ami joue la même.
+- {galaxies} galaxies, {systems} systèmes solaires, {planets} planètes. Les premières sont petites et ne t’apprennent qu’une chose à la fois.
+- Une histoire sur chaque planète. Tu y croises un gardien de phare dont la lampe est tournée vers l’intérieur, une aubergiste dont les clients ont trop bien mangé pour se lever et une machine coincée dans une boucle.
+- Six peuples, chacun avec ses bâtiments et ses unités. Certains ont échangé leurs maisons.
+- Certaines planètes sont dans le brouillard. Sur d’autres, il faut tenir bon jusqu’à la fin du dernier tour.
+- Techniques : une planète gagnée peut t’en donner une pour de bon.
+- Jeu libre : une nouvelle planète à chaque fois, pour une à quatre personnes sur un seul appareil. Avec son numéro, un ami joue sur la même planète. Le jeu prend la place de ceux qui manquent.
 - La planète hebdo : la même pour tout le monde, un essai par jour, une nouvelle chaque dimanche.
-- 32 succès, deux classements et une seule progression sur tous tes appareils, avec Game Center et iCloud.
+- Des succès, deux classements et une seule progression sur tous tes appareils, avec Game Center et iCloud.
 - « Annuler » efface tout ce que tu as fait pendant ton tour.
 - Un score pour chaque planète, et un mode difficile pour celles que tu connais.
 

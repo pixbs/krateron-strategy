@@ -20,7 +20,7 @@ export ASC_KEY_FILE=AuthKey_....p8 ASC_KEY_ID=... ASC_ISSUER_ID=...
 ```
 
 1. Its tag is set, and its build stands in App Store Connect.
-2. `cargo x pictures page` on the commit of the tag draws the pictures: 28 in each language, 9 for iPhone, 9 for iPad, 10 for iPhone Duo.
+2. `cargo x pictures page` on the commit of the tag draws the pictures: 28 in each language, 9 for iPhone, 9 for iPad, 10 for iPhone Duo, and those of Google Play. `page.mjs 1.5.1 --check` says whether all languages are whole, without a key.
 3. `node scripts/stores/page.mjs 1.5.1` says what differs. It writes nothing. Without a version it says how all versions, builds and reviews stand.
 4. The version before is still with the review? `page.mjs 1.5.1 --withdraw` takes it out, and its place in the line is gone. Apple has one open version at a time.
 5. `page.mjs 1.5.1 --send` writes what differs, then reads all of it again. Broken off? Start it again. All pictures anew take some 10 to 30 minutes.
@@ -33,7 +33,7 @@ Tried on 1 January 2027: step 3, against 1.5.0 in the review. The steps that wri
 
 | What | Where |
 |---|---|
-| Texts, one file for each language. Without keywords it takes the English ones, without a subtitle it has none | `docs/app-store` |
+| Texts, one file for each language. `{galaxies}`, `{systems}` and `{planets}` are counted from `crates/rules/levels/map.txt` when they are sent, so a sentence has to be right for any number. Without keywords it takes the English ones, without a subtitle it has none | `docs/app-store` |
 | Notes for the review, in English | `docs/app-store/review.txt` |
 | What is new. The first version of all has none, Apple refuses it | `scripts/stores/new.txt` |
 | Which pictures, in which order | `PAGE` in `crates/x/src/pictures.rs` |

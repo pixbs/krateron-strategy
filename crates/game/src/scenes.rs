@@ -23,8 +23,8 @@ use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::{
-    Control, Input, anew, ball, controls, free, guide, languages, logbook, map, play, score, settings, shown,
-    speed, test, title,
+    Control, Input, anew, ball, controls, favours, free, guide, languages, logbook, map, play, score,
+    settings, shown, speed, test, title,
 };
 
 /// A name, and what stands there.
@@ -90,6 +90,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         title::SCENES,
         map::SCENES,
         crate::store::SCENES,
+        favours::SCENES,
         crate::tabs::SCENES,
         guide::SCENES,
         logbook::SCENES,

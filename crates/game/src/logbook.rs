@@ -5,7 +5,7 @@ use kit::plate::{self, FREE};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, character, text};
 use planet::build::world::Race;
-use rules::{Cloud, Figure, Level, clouds, galaxies, planets};
+use rules::{Cloud, Figure, Level, Mood, clouds, galaxies, planets};
 
 use crate::guide::{Item, Turning, was_on};
 use crate::place::{Frame, Go, Place, Shared};
@@ -264,7 +264,7 @@ impl Logbook {
         };
         if let Some(who) = who {
             let night = picture.clone();
-            self.who.draw(picture, plan.figure, who, name.is_none(), time);
+            self.who.draw(picture, plan.figure, who, name.map(|_| Mood::Calm), time);
             // He ends behind the plate, also where it is lower than he is.
             if zones.upright {
                 let below = (plan.plate[1] + plan.plate[3]) as usize * picture.width;

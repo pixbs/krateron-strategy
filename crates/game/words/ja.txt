@@ -91,6 +91,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 土地{percent}%
+key.hold-out: 守りきる
 key.ground: 地表
 key.colours: 星の色
 seat.sharp: 賢さ{sharp}
@@ -236,7 +237,7 @@ base.gives-both: 毎ターン鉱石1と電力1を生む。
 base.gives-ore: 毎ターン鉱石1を生む。
 base.seat: この土地の中心。
 base.units: ユニットはここから出てくる。
-base.new-unit: 新しいユニットは、自分の土地に置けばすぐ動ける。外に置くと、このターンは動けない。
+base.new-unit: 新しいユニットは、自分の土地に置けばすぐ動ける。外の土地に置くと、このターンは動けない。
 base.lands: 新しいユニットは、自分の土地に置いても外に置いても、すぐ動ける。
 panels.text: 毎ターン電力{energy}を生む。
 drill.text: 毎ターン電力3を鉱石{ore}に変える。
@@ -269,28 +270,32 @@ turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
-starves.text: このターンの終わりに、ユニット{units}体の明かりが消える。
+starves.text: このターンの終わりに明かりが消え、ユニットを{units}体失う。
 wins.name: あと{turns}ターンで{side}の勝ち
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
 can-win.name: 勝利できる
-can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。
+can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。続けてもスコアは下がらない。
 hold.name: 土地は十分
 hold.text: あと{turns}ターン維持すれば勝ち。
 cut.name: 土地が分断された
 cut.text: 分かれた土地ごとに、基地も鉱石も電力も別になる。つなぎ直そう。
+joins.name: 土地がまたつながった
+joins.text: ふたつの基地はひとつだけ残り、倉庫もひとつになった。
+wakes.name: ドリルがまた動きだした
+wakes.text: 毎ターン電力{energy}を鉱石{ore}に変える。
 stuck.name: もう誰も進めない
 stuck.text: このターンが終わると負け。
 stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
-rival.lost-base-text ore=0: 相手には新しい基地ができた。
-rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
+rival.lost-base-text ore=0: 相手は、ユニットのいない空きマスがあるかぎり、また基地を作る。
+rival.lost-base-text: 鉱石の一部が手に入った。相手は、ユニットのいない空きマスがあるかぎり、また基地を作る。
 rival.lost-base-fog: 相手の新しい基地は、あるとしても霧の中。
 rival.cut: {side}の土地が分断された
-rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。
+rival.cut-energy: 分かれた土地ごとに、基地も電力も別になる。電力が足りないほうは、ユニットを失う。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
 rival.lost-units: {side}がユニットを{units}体失った
-rival.lost-units-text: 分断されて、基地を置けるマスがなかった。
+rival.lost-units-text: 分断されて、基地を作れる空きマスがなかった。
 
 goal.name: 目標
 goal.hold: {land}マス中{wanted}マスを{turns}ターン維持すれば勝ち。
@@ -317,10 +322,10 @@ lost.bases: 基地{bases}か所
 lost.took: {side}のランク{rank}に取られた。
 lost.took-two: {side}のランク{rank}と、{other}のランク{other_rank}に取られた。
 lost.took-many: ユニット{units}体に取られた。
-lost.cut: {side}のランク{rank}に分断された。基地を置けるマスがなかった。
-lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に分断された。基地を置けるマスがなかった。
-lost.cut-many: ユニット{units}体に分断された。基地を置けるマスがなかった。
-lost.cut-some: {units}体は分断された。基地を置けるマスがなかった。
+lost.cut: {side}のランク{rank}に分断された。基地を作れる空きマスがなかった。
+lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に分断された。基地を作れる空きマスがなかった。
+lost.cut-many: ユニット{units}体に分断された。基地を作れる空きマスがなかった。
+lost.cut-some: {units}体は分断された。基地を作れる空きマスがなかった。
 lost.dark: 電力が足りず、明かりが消えた。
 lost.dark-some: {units}体は電力が足りず、明かりが消えた。
 
@@ -333,7 +338,7 @@ since.it-took-unit: このユニットが、ここのランク{lost}を取った
 since.it-took-both: このユニットが、ここのランク{lost}と{thing}を取った。
 since.base: 基地が落ちた。ここに新しい基地ができた。
 since.dark: 電力が足りず、ユニットの明かりが消えた。
-since.cut-off: ユニットが分断された。基地を置けるマスがなかった。
+since.cut-off: ユニットが分断された。基地を作れる空きマスがなかった。
 since.land: 1ターン前までは、自分の土地だった。
 
 # LESSONS
@@ -344,7 +349,7 @@ lesson-name.skills: スキル
 lesson-name.bases: 基地
 lesson.land: ユニットは毎ターン1マス取れる。タップして、光るマスを選ぼう。
 lesson.unit: 鉱石があれば、基地でユニットを買える。1体が毎ターン1マス取る。
-lesson.energy: ユニットが食い、土地が生む。土地を取らないと、ユニットの明かりが消える。
+lesson.energy: ユニットが食い、土地が生む。土地を取らないと、明かりが消えてユニットを失う。
 lesson.skills: 鉱石を払って習得する。この星のあいだ使える。
 lesson.bases: ランク2は基地に入れる。その鉱石の4分の1が手に入る。
 lesson.rank-2: ユニットのランクを上げよう。ランク1、ドリル、基地を取れる。
@@ -461,7 +466,7 @@ map.of-all: {now}/{all}
 map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得済み
-map.you-get: 報酬
+map.you-get: 勝利報酬
 cloud.home: ふるさと
 cloud.lost: なくし物
 cloud.swapped: 入れ替わった家
@@ -523,6 +528,7 @@ store.unfit: 今の地面には~合わない
 store.buy: 買う
 store.use: 使う
 store.in-use: 使用中
+store.free: 自由対戦用
 store.yours: 入手済み
 store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
@@ -554,6 +560,75 @@ guide.bases: ランク2は基地を取れる。基地を失った土地や分断
 guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、何も止められなくなる。
 guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。もう誰も進めないときは負け。
 guide.hold-out: 守りきれば勝ちの星もある。最後のターンが終わるまで、基地をひとつでも残そう。何ターン終わったかは、星のまわりのバーでわかる。印のあるマスには、次のターンに相手のユニットが来る。先に何か置けば来られない。
+
+# FAVOURS
+# A favour is a 頼みごと. Kettle and Bellows are close: ないで, だよ, お食べ and てくれ, だ. No word for "you".
+# Lamp, Siren, Pilot, Knight, Level, Needle, Cage and Plug say です and ます. Pilot calls himself 機長, as on every flight.
+key.favours: 頼みごと
+key.other-favour: 別の頼み
+said.favour-done: ひとつ達成
+end.favour: {who}の頼みごと
+end.favours: 頼みごと{favours}件
+favour.cut-off: 1回の動きで相手の土地を分断し、ユニット2体を基地から切り離そう。戦いが2回減る。
+favour.cut-off.thanks: 1マスで片づいた。誰も戦わずにすんだ。
+favour.base-first: 相手のユニットを取る前に、基地を取ってよ。誰にも気づかれずにね。
+favour.base-first.thanks: 入って、出て、おしまい。ぼくでさえ見逃しかけたよ。
+favour.six-drills: 命令：ドリルを建てる。6つになるまで、繰り返す。
+favour.six-drills.thanks: ドリル、6つあり。倉庫、満杯。捨てる。
+favour.lose-base: 基地をひとつ失って、それでも勝ってよ。盗まれた基地には、お客さんが来るんだ。
+favour.lose-base.thanks: 「盗まれた」は言いすぎかな。ちょっと目を離してた、ってことにして。
+favour.build-nothing: 質問12。何も建てずに、お勝ちになれますか。ずっと、やってみたかったのです。
+favour.build-nothing.thanks: 本当に、何も建てずに。我々は百年、建ててばかりでした。
+favour.three-bases: 1試合で基地を3つお取りください。ハンコが3つ必要です。
+favour.three-bases.thanks: ハンコが3つ、確かに。用紙は四十年後に拝見します。
+favour.one-hunter: 命令：ユニット1体で、相手のユニットを3体取る。理由：雑草。
+favour.one-hunter.thanks: 雑草、3本抜いた。担当、1体。よし。
+favour.sweep-land: お宅の土地にとがった岩を残さず、勝ってくださいな。眺めはすっきりが一番ですわ。
+favour.sweep-land.thanks: とがった岩が、ひとつもない。これなら見られなくもありませんわ。
+favour.two-units: ユニットを2体より増やさずに勝とう。どれも電力を食う。
+favour.two-units.thanks: 2体で足りた。ほかのユニットには内緒だ。
+favour.three-taken: 質問30。1ターンで、相手のユニットや建物を3つお取りになれますか。
+favour.three-taken.thanks: 1ターンで3つ。手帳は、もうほぼいっぱいです。
+favour.play-on: 目標を達成する。勝利しない。あと2ターン続ける。理由：返事なし。
+favour.play-on.thanks: 返事あり。2ターン前から、もう十分。よし。
+favour.no-tower: 塔をひとつも建てずに勝ってよ。できるのか、見てみたいんだ。
+favour.no-tower.thanks: ほら、できた。ぼくは最初からそう言ってたよ。誰にも聞かないでね。
+favour.rank-three: ユニットを1体、ランク3に上げてください。本には、とても大きいとあります。
+favour.rank-three.thanks: もう通りましたか。顔を上げるのが遅すぎました。まあ、いいでしょう。
+favour.spare-one: 相手はふたり。片方の土地には一度も入らず、勝ってください。和平を誓いました。
+favour.spare-one.thanks: 和平は守られました。どちらとの和平か、ほぼ確信しています。
+favour.ten-fed: ユニットを10体そろえて、明かりはひとつも消さないで。誰も腹ぺこじゃ帰さないよ。
+favour.ten-fed.thanks: 10体、みんな満腹。まだやせてるねえ。さあ、座った座った。
+favour.stay-put: ご注意ください。1体のユニットを最初から一度も動かさずに、勝ってください。
+favour.stay-put.thanks: 離れるよう、二度お伝えしました。離れませんでした。たいへん結構です。
+favour.second-base: 機長です。次の目的地は水の向こう。そこに、ふたつ目の基地を置いてください。
+favour.second-base.thanks: ふたつ目の基地です。ただ今、両方に向けて、予定どおり飛行中です。
+favour.equal-build: パネルとドリルを同じ数、各2つ以上で勝ってください。それで水平です。
+favour.equal-build.thanks: パネル1枚に、ドリル1台。ようやく水平です。
+favour.take-none: 相手のユニットを1体も取らずに勝ってくれ。あいつらに何かあったら困る。
+favour.take-none.thanks: かすり傷ひとつない。安全な、いい仕事だ。
+favour.again-twice: 1ターンに2回「再行動」をお願いします。いいところは、もう一度聞きたいものです。
+favour.again-twice.thanks: 1ターンに2回。すてきです。2回目のテイクを残しました。
+favour.late-attack: しっ。8ターン目になるまで相手の土地に入らず、勝ってください。鳥が寝ています。
+favour.late-attack.thanks: 誰も起きず、誰にも聞かれず。ありがとうございます。小声で失礼します。
+favour.two-lines: 同じターンに、ふたりの相手からユニットを1体ずつお取りください。両方におつなぎします。
+favour.two-lines.thanks: 両方に、同時につながりました。どちらも「番号違いです」とのことです。
+favour.high-tower: 高い塔を建ててください。私の本では、灯台と呼んでいます。
+favour.high-tower.thanks: これが、そうですか。本の中のほうが大きいですね。
+favour.spare-spires: ご注意ください。とがった岩をひとつも壊さずに勝ってください。どなたも、とても勇敢です。
+favour.spare-spires.thanks: とがった岩の皆さま、ご注意ください。全員ご無事です。数えました。二度。
+favour.three-quarters: 土地の4分の3を押さえて勝ってください。滑走路は長いほうが好きです。
+favour.three-quarters.thanks: 広さは十分でした。すべて使い切りました。計画どおりです。
+favour.spare-buildings: 相手のパネルとドリルには一切入らず、勝ってください。騎士は台所を荒らしません。
+favour.spare-buildings.thanks: 相手の夕食は温かいままです。勝つとはこういうことです。たぶん。
+favour.three-rivals: 相手3人の試合で勝っておいで。席は4人分、用意してあるよ。
+favour.three-rivals.thanks: 4人でひとつの食卓。3人は先に帰ったね。残りは全部お食べ。
+favour.exact-tiles: 目標のマス数ちょうどで勝ってください。1マスも超えずに。
+favour.exact-tiles.thanks: 少々お待ちください。数え直します。1マスも超えていません。ありがとうございます。
+favour.idle-turn: どこかで1ターン、何もせずに終えて、勝ってください。静けさを録音しています。
+favour.idle-turn.thanks: すてきです。まるまる1ターン、無音。最高のテイクです。
+favour.all-raised: 勝つときはユニット2体以上、ランク1はなしだ。ランク1は軽すぎる。
+favour.all-raised.thanks: どれも重い。1体ずつ量った。安全だ。
 
 # THE LOGBOOK
 logbook.title: 日誌
