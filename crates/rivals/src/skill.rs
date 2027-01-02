@@ -174,7 +174,10 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
         Skill::Crossing | Skill::Ram | Skill::Walk | Skill::Gate => {
             let new = |from: TileId| {
                 let walks = reach(&before, from);
-                let over = reach(&free, from).into_iter().filter(move |to| !walks.contains(to));
+                // How much nearer the front is through own land, the value of the position says already.
+                let inside = move |to: TileId| skill == Skill::Walk && state.tiles[to].side == Some(side);
+                let over =
+                    reach(&free, from).into_iter().filter(move |&to| !walks.contains(&to) && !inside(to));
                 over.map(move |to| Command::Move { from, to })
             };
             best(&free, rival, units(true).flat_map(new), now)
