@@ -30,7 +30,7 @@ pub enum Race {
     Keep,
     Fortress,
     Tether,
-    /// The last look: each kind of building is that of another people.
+    /// The last look: each kind of building is that of another people. A [`Site`] has the race of that people.
     Every,
 }
 
