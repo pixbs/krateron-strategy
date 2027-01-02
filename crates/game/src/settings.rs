@@ -79,17 +79,17 @@ type Seat = (Item, Group, [Cell; 2]);
 
 /// All keys but the star as Tab goes through them.
 const KEYS: [Seat; 11] = [
-    (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
-    (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
-    (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
-    (Item::Language, Group::Words, [[1, 1], [0, 8]]),
-    (Item::Talks, Group::Words, [[1, 3], [0, 10]]),
-    (Item::Unhear, Group::Words, [[1, 5], [0, 12]]),
-    (Item::Rival, Group::Game, [[2, 0], [1, 1]]),
-    (Item::Follow, Group::Game, [[2, 2], [1, 3]]),
-    (Item::North, Group::Game, [[2, 4], [1, 5]]),
-    (Item::Anew, Group::Game, [[2, 6], [1, 7]]),
-    (Item::Privacy, Group::About, [[0, 6], [1, 11]]),
+    (Item::Sound, Group::Picture, [[0, 0], [0, 1]]),
+    (Item::Music, Group::Picture, [[0, 2], [0, 3]]),
+    (Item::Motion, Group::Picture, [[0, 4], [0, 5]]),
+    (Item::Language, Group::Words, [[1, 1], [0, 9]]),
+    (Item::Talks, Group::Words, [[1, 3], [0, 11]]),
+    (Item::Unhear, Group::Words, [[1, 5], [0, 13]]),
+    (Item::Rival, Group::Game, [[2, 0], [1, 0]]),
+    (Item::Follow, Group::Game, [[2, 2], [1, 2]]),
+    (Item::North, Group::Game, [[2, 4], [1, 4]]),
+    (Item::Anew, Group::Game, [[2, 6], [1, 6]]),
+    (Item::Privacy, Group::About, [[0, 6], [1, 10]]),
 ];
 
 /// The same on a device with a [`Service`].
@@ -101,7 +101,7 @@ fn keys(service: Option<Service>) -> Vec<Seat> {
         .iter_mut()
         .filter(|(_, group, _)| *group == Group::Words)
         .for_each(|(.., [[_, half], _])| *half -= 1);
-    let more = [(Item::Service(service), Group::About, [[1, 6], [1, 9]]), privacy];
+    let more = [(Item::Service(service), Group::About, [[1, 6], [1, 8]]), privacy];
     before.into_iter().chain(more).collect()
 }
 
@@ -220,7 +220,8 @@ impl Plan {
         let cells: Vec<Cell> = seats.iter().map(|(.., cells)| cells[lying]).collect();
         let nearer = |[row, half]: Cell| {
             let before = cells.iter().filter(|[one, at]| *one == row && *at < half).count() as i32;
-            if close { [row, 2 * before + row] } else { [row, half] }
+            // The star has the end of the lower row, so the upper one stands to the right.
+            if close { [row, 2 * before + 1 - row] } else { [row, half] }
         };
         let keys: Vec<_> =
             seats.into_iter().map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
@@ -241,8 +242,9 @@ impl Plan {
             let (first, second) = text::whole(item.widest(), 0);
             text::width(first, false).max(second.map_or(0, |row| text::width(row, false)))
         };
-        // The name of a service takes no room from the others.
-        let of_end = |item: Item| if matches!(item, Item::Service(_)) { least_row(item) } else { wide(item) };
+        // The name of a service takes no room from the others, nor do the words of Start anew.
+        let breaks = |item: Item| matches!(item, Item::Service(_) | Item::Anew);
+        let of_end = |item: Item| if breaks(item) { least_row(item) } else { wide(item) };
         let end =
             |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| of_end(*item)).max();
         // Lying the last word has room above the star.
@@ -251,8 +253,9 @@ impl Plan {
         let most = (width - 2 * edge - ends) * 2 / span;
         // Even, or half a step loses a pixel.
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
-        // At the edge of the screen the name of a service breaks in any case.
-        let at_edge = || keys.iter().filter(|(.., [_, half])| *half == 0).map(|(item, ..)| *item);
+        // At the edge of the screen they break in any case.
+        let is_edge = |half: i32| half == 0 || zones.upright && half == span;
+        let at_edge = || keys.iter().filter(|(.., [_, half])| is_edge(*half)).map(|(item, ..)| *item);
         let names = at_edge().filter(|item| of_end(*item) < wide(*item));
         let apart = names.map(|item| (wide(item) + LEAST - 1) / 2 * 2).fold(apart, i32::min);
         let place = apart - LEAST;
