@@ -154,6 +154,7 @@ fn first(game: &Value) -> State {
         shut: false,
         winner: None,
         random: Random(0),
+        fog: None,
     };
     patch(&mut state, &game["start"]);
     state

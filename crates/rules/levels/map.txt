@@ -59,6 +59,7 @@
 #   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
+#   fog                               it lies in fog, for the player and for the rivals
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
 #   race yellow saucer keep           the buildings of the first race, the units of the second
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
