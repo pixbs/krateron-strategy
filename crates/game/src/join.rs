@@ -567,7 +567,8 @@ mod tests {
         tap(&mut game, "Galaxy");
         game.join(&format!("{THERE}best 33 80\n"));
         settle(&mut game);
-        assert!(game.said().contains(&format!("{NEWS}. {} are yours.", planets_are(3))), "{}", game.said());
+        // The plate names the first galaxy and counts its planets.
+        assert!(game.said().contains(&format!("{NEWS}. 3 of 21 planets are yours.")), "{}", game.said());
         tap(&mut game, "Tuff");
         assert!(!game.said().contains(NEWS));
     }
