@@ -23,7 +23,7 @@ Lost things, the first system. Planets 53 to 56, `jet.txt`. 53 first, then 54 an
 |---|---|---|---|---|---|---|---|
 | 53 The dark pier | Fog for the first time: one sees two tiles around own land and units. Midway the crew lights a lantern: a tower, which sees three and bars the short way | 3, 24 | base, 3 tiles, 1 unit, 6 ore | random 20; can learn Rank 2; base, 5 tiles, 1 unit | 60 % for 2 turns | Blue grows unseen behind the pond and has 60 % first | `when land 40`: `tower` on Blue's tile at the pond, if it is still his |
 | 54 The day shift | Nobody is there until Red holds two fifths. Then the day shift wakes in the north, at three places at once. One chooses in peace which 40 % one holds when they come | 4, 34 | base, 4 tiles, 2 units, 8 ore | no land at the start, so no turn. From midway short 60, Rank 2 | 60 % for 3 turns | They wake while Red's land is long and thin, and cut it | `when land 40`: `give blue` three places of 3 tiles, each with a unit, one of rank 2. A tile that is not free is left out. Blue founds its base by itself |
-| 55 The stairs | One way, two tiles wide, and one tile of water between its turns: one sees across the gap, nobody steps across. So one sees them a whole turn before they are there. Halfway stands his tea | 4, 36 | base at the foot, 4 tiles, 2 units, 6 ore | short 40, Rank 2; base at the top, 5 tiles, 2 units | 60 % for 3 turns | His rank 2 comes down on rank 1. On two tiles nothing gets past it | `when tile` the landing `taken`: `energy red 6` |
+| 55 The stairs | One way, two tiles wide, and one tile of water between its loops: one sees across the gap, nobody steps across. So one sees them a whole loop before they are there. Halfway stands his tea | 4, 36 | base at the foot, 4 tiles, 2 units, 6 ore | short 40, Rank 2; base at the top, 5 tiles, 2 units | 60 % for 3 turns | His rank 2 comes down on rank 1. On two tiles nothing gets past it | `when tile` the landing `taken`: `energy red 6` |
 | 56 The lamp room, last | Midway the fog goes for good. One sees the whole harbour, and the crew sees Red: it groped until then, now it plays sharp | 5, 48 | base in the south, 5 tiles, 2 units, 8 ore | greedy 40, Rank 2, Panels, Drill; base in the north, 14 tiles, 3 units, and one drill in the middle: the lamp room | 60 % for 3 turns | In daylight the crew finds the thin places and cuts them | `when tile` the lamp room `taken`: `fog off` |
 
 Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panels and Drill.
@@ -57,12 +57,12 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Hood, thinking | And the ships? |
 | start | Lamp, calm | No ship ever comes. So nobody needs the light. So I read. |
 | start | Lamp, calm | Mind the crew on the pier. They keep it free for the ship, and clear away all else. |
-| start | Ring, calm | The way up to his lamp begins at that pier. We see two tiles around our land. The rest is dark. |
+| start | Ring, calm | We need that lamp turned round. The way up begins at the pier. We see two tiles around our land. |
 | claim | Hood, glad | At last. A place where whispering is normal. |
 | midway | Lamp, calm | The crew has lit the harbour lantern. They do that when driftwood moves. |
 | midway | Ring, thinking | Their lantern is a tower. It sees three tiles, and rank 1 and 2 do not pass it. Go around. |
 | win | Lamp, surprised | Did something land? I heard the pier. |
-| win | Ring, calm | We did. Some turns ago. |
+| win | Ring, calm | We did. A while ago. |
 | win | Lamp, low | Then I have missed my first ship. Never mind. The book says they are very large. |
 | win | Hood, glad | He reads about ships. Ours is tied to his pier. |
 | win | Lamp, calm | The lamp room is upstairs. Come up if you must. Softly. |
@@ -86,9 +86,9 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Hood, glad | It was the only one. |
 | win | Lamp, calm | That is what I told them. It did not help. |
 | again | Lamp, calm | Softly. They have only just gone back to sleep. |
-| hardstart | Lamp, calm | They sleep lightly now. One of them keeps watch, in turns. |
+| hardstart | Lamp, calm | They sleep lightly now. One of them always keeps watch. |
 | hardstart | Ring, thinking | Then a quarter of the planet will wake them, not two fifths. |
-| visit | Lamp | They still talk of that morning. / In their sleep. |
+| visit | Lamp | They still talk of that / morning. In their sleep. |
 
 ### 55. The stairs
 | When | Who | Words |
@@ -97,7 +97,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Hood, worried | Is there a lift? |
 | start | Lamp, calm | There is a book about lifts. It is at the top. |
 | start | Lamp, thinking | The crew lives up here and does not like feet on the stairs. They will come down and say so. |
-| start | Ring, calm | One way up, two tiles wide. We see across the gap to the next turn, so we see them come. |
+| start | Ring, calm | One way up, two tiles wide. We see across the gap to the steps above, so we see them come. |
 | midway | Lamp, glad | You are at step two hundred. My tea is there. I put it down in chapter three. |
 | midway | Hood, thinking | It is cold. It is very cold. |
 | midway | Ring, calm | It is 6 energy. Take it. |
@@ -108,7 +108,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | again | Lamp, calm | The stairs again? There are still four hundred. I did not add any. |
 | hardstart | Lamp, calm | Mind the stairs today. The crew is carrying my new books up. There are many. |
 | hardstart | Ring, thinking | More of them, then. And the tea is drunk: nothing waits halfway. |
-| visit | Lamp | Step two hundred has a new cup. / Do not touch it. |
+| visit | Lamp | A new cup at step two hundred. / Do not touch it. |
 
 ### 56. The lamp room
 | When | Who | Words |
@@ -116,11 +116,11 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Lamp, calm | Come in. Mind the books. I sit in the middle, where the light is. |
 | start | Ring, calm | Your lamp lights one page. Turn it round, and it lights a galaxy. |
 | start | Lamp, thinking | Then I lose my place. Ask me again after this chapter. |
-| start | Hood, low | He said that two planets ago. |
+| start | Hood, low | This chapter has lasted three planets. |
 | start | Ring, calm `drill` | Then we go to him. His room is the one drill in the middle of their land. Rank 2 walks in. |
 | midway | Lamp, thinking | You again. Four hundred steps, and not one word. |
 | midway | Lamp, surprised | Everybody who comes here talks. You do not. What are you reading? |
-| midway | Ring, glad | He looked up. It is day. |
+| midway | Ring, glad | He looked up, and his light with him. It is day. |
 | midway | Hood, glad | Look at my cloak. I had forgotten how good it is. |
 | midway | Ring, calm | Now we see all of the crew. And all of the crew sees us. |
 | win | Lamp, thinking | So that is the harbour. In the book it is bigger. |
