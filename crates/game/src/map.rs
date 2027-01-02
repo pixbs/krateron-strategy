@@ -681,15 +681,15 @@ impl Map {
         let wide = [true, false].map(|big| text::width(title, big)).into_iter().find(|wide| *wide <= room);
         let wide = rows.iter().map(|row| text::width(row, false)).chain(wide).max().unwrap_or(room);
         let words = [column - wide / 2, top, wide, text - name + rows.len() as i32 * ROW];
-        let keys = self.keys();
-        let keys = keys.iter().map(|(.., seat)| self.seats(zones)[*seat]).chain(corners(zones, self.coins));
+        let seats = self.seats(zones);
+        let keys = self.keys().into_iter().map(|(.., seat)| seats[seat]).chain(corners(zones, self.coins));
         let plates = self.plate(zones).into_iter().chain(self.thing(zones).map(|(_, place)| place));
         keys.chain(plates).chain([words]).collect()
     }
 
-    /// Those that stand behind it.
-    fn hidden(&self, zones: &Zones, space: &Space) -> Vec<usize> {
-        let (taken, camera) = (self.taken(zones), space.stand(At::Planet(self.hand), self.time));
+    /// Those that stand behind what is [`Map::taken`].
+    fn hidden(&self, taken: &[[i32; 4]], space: &Space) -> Vec<usize> {
+        let camera = space.stand(At::Planet(self.hand), self.time);
         let is_hidden = |planet: &usize| {
             let [x, y] = space.seen(&camera, space.planet(*planet, self.time));
             // With its rings and a little air.
@@ -1527,7 +1527,7 @@ impl Map {
         };
         // They go with the names beside the sun and come back with them: on a flight nobody is suddenly there.
         match self.at {
-            At::Planet(planet) if planet == self.hand => self.behind = self.hidden(zones, space),
+            At::Planet(planet) if planet == self.hand => self.behind = self.hidden(&self.taken(zones), space),
             _ if self.flight.is_none() => self.behind.clear(),
             _ => {}
         }
@@ -3156,9 +3156,10 @@ mod tests {
                 // The name is as wide as its letters, not as its room.
                 let title = text::width(story::planet(planets()[planet].id), true).min(room);
                 words[0] = [column - title / 2, top + 1, title, 16];
-                for turn in (0..150).step_by(30) {
+                let taken = map.taken(&zones);
+                for turn in (0..150).step_by(15) {
                     map.time = turn.into();
-                    let (behind, camera) = (map.hidden(&zones, &space), space.stand(map.at, map.time));
+                    let (behind, camera) = (map.hidden(&taken, &space), space.stand(map.at, map.time));
                     let others = within(of(planet)).filter(|one| *one != planet && !behind.contains(one));
                     for one in others {
                         let [x, y] = space.seen(&camera, space.planet(one, map.time));
