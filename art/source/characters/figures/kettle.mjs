@@ -9,10 +9,14 @@ export const soft=(p,n)=>{const out=[];for(let i=0;i+1<p.length;i++){const[a,b,c
 // a round body from its outline, points [radius, height] from top to foot
 export const lathe=pts=>{const P=[[0,pts[0][1]],...pts,[0,pts[pts.length-1][1]]],n=P.length,top=max(...P.map(p=>p[1])),low=min(...P.map(p=>p[1])),far=max(...P.map(p=>p[0]));
   return(r,y)=>{const q=max(r-far,y-top,low-y);if(q>.5)return q;let d=1e9,s=1;for(let i=0,j=n-1;i<n;j=i,i++){const[ax,ay]=P[i],[bx,by]=P[j],ex=bx-ax,ey=by-ay,wx=r-ax,wy=y-ay,l=ex*ex+ey*ey,t=l?max(0,min(1,(wx*ex+wy*ey)/l)):0;d=min(d,(wx-ex*t)**2+(wy-ey*t)**2);const c=[y>=ay,y<by,ex*wy>ey*wx];if(c.every(v=>v)||c.every(v=>!v))s=-s}return s*sqrt(d)}};
-const BELLY=lathe(soft([[.60,.62],[.78,.58],[1.02,.40],[1.17,.10],[1.18,-.16],[1.06,-.46],[.92,-.60]],5));
-// [forward, height, width]
-const SPOUT=soft([[.90,-.24,.25],[1.24,-.26,.20],[1.49,-.05,.160],[1.52,.38,.125],[1.57,.72,.105],[1.79,.88,.092]],8);
-const LEG=soft([[.84,.52,.055],[1.05,.90,.055],[1.05,1.36,.055],[.84,1.72,.055],[.52,1.92,.055]],4);
+// a flat field that is asked many times: kept in steps of a hundredth, .5 around its frame. Farther out only how far the frame is
+const kept=(f,[a0,a1,b0,b1],out=(a,b)=>hypot(max(a0-a,a-a1,0),max(b0-b,b-b1,0)))=>{const N=100,A=a0-.5,B=b0-.5,w=Math.ceil((a1-a0+1)*N)+2,h=Math.ceil((b1-b0+1)*N)+2,T=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++)T[j*w+i]=f(A+i/N,B+j/N);
+  return(a,b)=>{const u=(a-A)*N,v=(b-B)*N;if(!(u>=0&&v>=0&&u<w-1&&v<h-1))return out(a,b);const i=u|0,j=v|0,p=u-i,q=v-j,k=j*w+i;return(T[k]*(1-p)+T[k+1]*p)*(1-q)+(T[k+w]*(1-p)+T[k+w+1]*p)*q}};
+// a round tube along points [forward, height, width]
+const tube=R=>{const near=(z,y)=>{let d=9,w=0;for(let i=0;i+1<R.length;i++){const[a,b,r]=R[i],[c,e,q]=R[i+1],u=c-a,v=e-b,t=max(0,min(1,((z-a)*u+(y-b)*v)/(u*u+v*v))),k=hypot(z-a-u*t,y-b-v*t);if(k<d){d=k;w=r+(q-r)*t}}return[d,w]},frame=[0,1].flatMap(k=>[min(...R.map(p=>p[k])),max(...R.map(p=>p[k]))]),D=kept((z,y)=>near(z,y)[0],frame),W=kept((z,y)=>near(z,y)[1],frame,()=>.3);return(x,y,z)=>hypot(x,D(z,y))-W(z,y)};
+const BELLY=kept(lathe(soft([[.60,.62],[.78,.58],[1.02,.40],[1.17,.10],[1.18,-.16],[1.06,-.46],[.92,-.60]],5)),[0,1.18,-.60,.62]);
+const SPOUT=tube(soft([[.90,-.24,.25],[1.24,-.26,.20],[1.49,-.05,.160],[1.52,.38,.125],[1.57,.72,.105],[1.79,.88,.092]],8));
+const LEG=tube(soft([[.84,.52,.055],[1.05,.90,.055],[1.05,1.36,.055],[.84,1.72,.055],[.52,1.92,.055]],4));
 const MOUTH=[0,.92,1.80],FOOT=[0,-.62,0],DOWN=.70,TOP=1.92;
 // five turns, the lid closed and hopping
 const SHUT={tip:0},HOPS={lid:.055,tip:-.05,swing:.06};
@@ -29,9 +33,6 @@ export const moods={
  alarm:m({lid:.08},[[-2,.06,.05],[-1,.19,-.10],[0,.08,.10],[1,.21,.08],[2,.06,-.06]].map(([k,lid,tip])=>({yaw:k*.10,nod:-.03,lid,tip,swing:-k*.06})))};
 export const air='everywhere';
 export const solid=({sm,cap,box,cylY,rot,add,el})=>{
-// a tube along points [forward, height, width]. Far from it only how far its frame is
-const FRAME=new Map([SPOUT,LEG].map(R=>[R,[0,1].flatMap(k=>[min(...R.map(p=>p[k])),max(...R.map(p=>p[k]))])]));
-const tube=(x,y,z,R)=>{const[z0,z1,y0,y1]=FRAME.get(R),far=hypot(x,max(z0-z,z-z1,0),max(y0-y,y-y1,0));if(far>.7)return far-.3;let d=9,w=0;for(let i=0;i+1<R.length;i++){const[a,b,r]=R[i],[c,e,q]=R[i+1],u=c-a,v=e-b,t=max(0,min(1,((z-a)*u+(y-b)*v)/(u*u+v*v))),k=hypot(x,z-a-u*t,y-b-v*t);if(k<d){d=k;w=r+(q-r)*t}}return d-w};
 // 0 is the middle of the belly
 const kettle=(s,x,y,z,st)=>{const X=abs(x),Z=abs(z),r=hypot(x,z),lid=st?.lid||0;
   add(s,BELLY(r,y),12);
@@ -44,10 +45,10 @@ const kettle=(s,x,y,z,st)=>{const X=abs(x),Z=abs(z),r=hypot(x,z),lid=st?.lid||0;
   add(s,cylY(a,b-1.01,c,.07,.05,.01),7);add(s,el(a,b-1.13,c,.125,.10,.125),1);add(s,el(a,b-1.25,c,.045,.05,.045),7);
   // the spout, its collar, and the lip at the mouth
   const[q,w]=rot(y-MOUTH[1]+.03,z-MOUTH[2],.62),o=hypot(x,q);
-  add(s,max(tube(x,y,z,SPOUT)*.9,w-.05,-max(o-.055,-w-.16)),12);add(s,max(abs(o-.095)-.03,abs(w-.03)-.03),1);add(s,max(o-.06,abs(w+.06)-.03),10);
+  add(s,max(SPOUT(x,y,z)*.9,w-.05,-max(o-.055,-w-.16)),12);add(s,max(abs(o-.095)-.03,abs(w-.03)-.03),1);add(s,max(o-.06,abs(w+.06)-.03),10);
   add(s,max(abs(hypot(x,y+.24)-.25)-.05,abs(z-1.12)-.045),1);
   // the handle: two ears with rivets, a strap with a scroll on each leg, a turned grip between two rings
-  add(s,tube(x,y,Z,LEG),1);
+  add(s,LEG(x,y,Z),1);
   {const[u,v]=rot(y-.47,Z-.84,-.62);add(s,box(x,u,v,.17,.15,.05,.03),1);add(s,max(hypot(X-.10,u+.04)-.032,abs(v-.05)-.03),7)}
   add(s,max(abs(hypot(y-1.06,Z-1.19)-.115)-.042,X-.05,-(Z-1.19)*.5-(y-1.06)-.10),1);add(s,hypot(x,y-1.13,Z-1.15)-.055,1);
   const g=hypot(x,y-TOP);add(s,max(g-.105-.03*cos(z*3)+.012*max(0,cos(z*22)-.6),Z-.48),13);add(s,max(g-.155,abs(Z-.51)-.028),1);add(s,max(g-.10,abs(Z-.57)-.03),7);
