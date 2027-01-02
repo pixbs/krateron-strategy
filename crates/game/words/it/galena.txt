@@ -1,0 +1,45 @@
+# Saucer. The machines are half mindless and stuck in a loop.
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Qui abitava della gente. Poi è partita, e nessuno ha avvisato le macchine.
+galaxy.galena.begin.2.hood: Non c'è nessuno in casa? Non mi piace. È troppo in ordine.
+galaxy.galena.begin.3.ring: Ogni giorno prendono altra terra. Qualcuno deve spegnerle.
+galaxy.galena.loss.1.machine: Si prega di tornare. Posto riservato.
+
+planet.38: Campo
+planet.38.card: Le macchine piantano e piantano.|Ogni giorno prendono più terra.
+planet.38.start.1.machine: Piantare. Annaffiare. Raccogliere. Scorte piene. Buttare. Piantare.
+planet.38.start.2.hood: C'è qualcuno?
+planet.38.start.3.machine: Oggetto sconosciuto in campo 12. Erbaccia. Togliere erbaccia.
+planet.38.start.4.ring: La macchina non ti vede, Cappuccio. Fa un passo, poi quello dopo, poi tutto da capo.
+planet.38.start.5.ring: La macchina guadagna 2 di minerale per ogni guglia che abbatte. Abbattile prima tu.
+planet.38.claim.1.machine: Piantare. Annaffiare. Erbaccia trovata. Molte erbacce trovate.
+planet.38.win.1.machine: Campo sparito. Andare al campo. Campo sparito. Andare al campo.
+planet.38.win.2.ring: Lo ripeterà finché qualcuno non la ferma.
+planet.38.win.3.hood: Mi ha dato dell'erbaccia.
+
+planet.39: Officina
+planet.39.card: La macchina rompe ciò che ripara.|Vinci con 12 di minerale a turno.
+planet.39.start.1.machine: Pezzo rotto trovato. Riparare. Nessun pezzo rotto. Rompere pezzo.
+planet.39.start.2.hood: Ma l'ha appena rotto da sola?
+planet.39.start.3.ring: Deve riparare. Quindi le serve qualcosa di rotto. Va avanti così da anni.
+planet.39.start.4.ring: Qui vince il minerale: 12 a turno. Ogni trivella mangia 3 di energia, quindi prendi prima la terra.
+planet.39.claim.1.machine: Pezzo rotto trovato. Pezzo rotto trovato. Pezzo rotto trovato.
+planet.39.win.1.machine: Nessun pezzo trovato. Cercare. Nessun pezzo trovato. Cercare.
+planet.39.win.2.hood: Il mio mantello ha un buco.
+planet.39.win.3.machine: Pezzo rotto trovato.
+
+planet.50: Sede centrale
+planet.50.card: Gli ordini partono da qui.|Prendila, e le macchine ti ascoltano.
+planet.50.start.1.machine: Domanda agli abitanti: basta così? Nessuna risposta. Continuare.
+planet.50.start.2.ring: Ecco perché. Devono andare avanti finché qualcuno non dice basta.
+planet.50.start.3.hood: Basta!
+planet.50.start.4.machine: Voce non proviene da sede centrale. Continuare.
+planet.50.start.5.ring: Ascolta solo chi tiene la sede. Devi essere tu.
+planet.50.start.6.ring: I pannelli sfamano le trivelle della macchina. Prendili, e le trivelle si fermano.
+planet.50.claim.1.machine: Oggetto sconosciuto alla porta. È un abitante? Nessuna risposta. Continuare.
+planet.50.win.1.machine: Domanda agli abitanti: basta così?
+planet.50.win.2.ring: La sede è tua. Lo chiede a te.
+planet.50.win.3.machine: Risposta trovata. Basta così.
+planet.50.win.4.machine: Campo spento. Officina spenta. Luci spente.
+planet.50.win.5.machine: Una luce resta accesa. Motivo: qualcuno potrebbe tornare a casa.
+planet.50.win.6.hood: Mi è entrato qualcosa nella visiera. Non guardarmi.

@@ -1,0 +1,41 @@
+galaxy.tuff: 凝灰岩
+
+planet.31: 第一步
+planet.31.card: 一半的族人跟別人走了。|奪回第一顆星球。
+planet.31.start.1.ring: 你醒啦，太好了。我是小環。族人由你帶，我來幫忙。
+planet.31.start.2.ring: 現在有一半族人跟了另一個首領。找找藍色的光。
+planet.31.start.3.ring: 這是你的小隊。點一下。發亮的格子，它都能去。
+planet.31.claim.1.ring: 那塊地是你的了。小隊每回合可以行動一次。
+planet.31.claim.2.ring: 拖一下，星球就會轉。背面也有土地。
+planet.31.ore.1.ring: 這座基地是你的。它每回合給1塊礦石，礦石可以買小隊。
+planet.31.rival.1.ring: 藍方也在佔地。搶在他們前面，14格裡佔住9格。
+planet.31.warn.1.ring: 他們快佔夠了。快，把他們的地搶過來。
+planet.31.win.1.ring: 第一顆星球回來了。從現在起，你可以學「2級小隊」了。
+planet.31.win.2.ring: 還有兩顆。這下他們知道我們要來了。
+
+planet.32: 緊閉的大門
+planet.32.card: 他們的鑽機擋住了大門。|光能板在冰層下沉睡。
+planet.32.start.1.ring: 他們的鑽機擋住你唯一的出路。1級小隊拿不下它，2級可以。
+planet.32.start.2.ring: 花礦石學「2級小隊」，再升級一支。技能只在這顆星球有效，下一顆要重學。
+planet.32.start.3.ring: 小隊吃能量，土地給能量。兩支都升級，就會有一支熄滅。
+planet.32.skill.1.ring: 你的礦石夠學一個技能了。點「技能」看看。
+planet.32.energy.1.ring: 看那個閃電。下回合能量就用完了，會有一支小隊熄滅。
+planet.32.dark.1.ring: 那盞燈熄了，那支小隊沒了。要嘛少幾支小隊，要嘛多佔幾塊地。
+planet.32.count.1.ring turns=1: {who}下回合就贏了。快去搶地，別讓他們佔夠。
+planet.32.count.1.ring: {who}再過{turns}回合就贏了。快去搶地，別讓他們佔夠。
+planet.32.hold.1.ring: 土地夠了。現在守住就好。
+planet.32.hold.2.ring: 再守{turns}回合，你就贏了。
+planet.32.founds.1.ring: 那座基地不是誰蓋的。一塊地沒了基地，會自己冒出一座。你的地也一樣。
+planet.32.win.1.ring: 光能板在這冰層下沉睡。一片能養兩支小隊。帶它們走。
+planet.32.win.2.ring: 他們有幾支小隊來投靠我們。他們也累了。
+
+planet.33: 另一個首領
+planet.33.card: 他們首領的基地在這裡。|拿下它，不然就換你的被拿下。
+planet.33.start.1.ring: 他們首領的主基地就在這裡。2級小隊可以走進基地。你進得去，他們也進得來。
+planet.33.start.2.ring: 這裡也要先學「2級小隊」，再升級一支，搶先拿下他們的基地。
+planet.33.start.3.ring: 鑽機把3點能量變成2塊礦石。光能板你已經贏到了，不用再學：一片養兩支小隊。
+planet.33.base.1.ring: 你的基地沒了。新的冒出來了，不過比較窮。守好它。
+planet.33.poor.1.ring: 你能量很多，礦石很少。鑽機每回合把3點能量變成2塊礦石。
+planet.33.win.1.ring: 玄武岩的族人又是一家人了。鑽機是你的了。
+planet.33.win.2.ring: 他們的首領來找工作。我說：去數石林吧，一根一根數。
+planet.33.win.3.ring: 有人傳訊息來，自稱兜帽。說事情很急，而且非常傷心。

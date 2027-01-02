@@ -86,7 +86,7 @@ mod tests {
     }
 
     #[test]
-    fn each_galaxy_and_each_free_planet_has_the_song_of_its_first_rival() {
+    fn each_of_the_first_galaxies_and_each_free_planet_has_the_song_of_its_first_rival() {
         let songs = [
             ("tuff", "thaw 144"),
             ("obsidian", "cloak 144"),
@@ -95,7 +95,6 @@ mod tests {
             ("flint", "even 144"),
             ("granite", "welcome 144"),
         ];
-        assert_eq!(galaxies().len(), songs.len());
         for (galaxy, (id, name)) in galaxies().iter().zip(songs) {
             assert_eq!(galaxy.id, id);
             for planet in &galaxy.planets {

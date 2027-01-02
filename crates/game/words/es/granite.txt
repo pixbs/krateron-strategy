@@ -1,0 +1,39 @@
+# Desert fortress.
+galaxy.granite: Granito
+galaxy.granite.begin.1.commander: Buenos días. Llevamos cien años levantando murallas.
+galaxy.granite.begin.2.commander: Nunca ha venido nadie.
+galaxy.granite.begin.3.commander: ¿Serían tan amables de atacarnos? Un ataque de verdad, con todo lo que tengan.
+galaxy.granite.begin.4.hood: Este me cae bien.
+galaxy.granite.loss.1.commander: ¿Ya está? Vuelvan mañana, por favor.
+
+planet.40: La muralla exterior
+planet.40.card: Murallas por todas partes y un|hueco. Encuéntralo, y entras.
+planet.40.start.1.commander: La muralla exterior. No hagan caso del que toma notas.
+planet.40.start.2.ring: Una torre protege su casilla y las de al lado. Busca un hueco.
+planet.40.claim.1.commander: Maravilloso. Apunte eso, soldado.
+planet.40.win.1.commander: La primera página está llena. ¿Podrían repetirlo, pero más despacio?
+planet.40.win.2.ring: No.
+
+planet.44: La puerta de atrás
+planet.44.card: Hay murallas en la entrada ancha.|La estrecha no la vigila nadie.
+planet.44.start.1.commander: Esperen. Las murallas están al otro lado. Aquí no hay nada que atacar.
+planet.44.start.2.ring: Por eso venimos. Quiere un ataque de verdad, y este lado está abierto.
+planet.44.start.3.hood: Yo siempre entro por la puerta de atrás.
+planet.44.falls.1.commander: ¿Eso se puede?
+planet.44.win.1.commander: Cien años de murallas. Y todas delante.
+planet.44.win.2.ring: Ahora ya sabe dónde va la próxima.
+planet.44.win.3.commander: Trabajo para otros cien años. Gracias.
+
+planet.41: El corazón
+planet.41.card: Las torres altas comen energía.|Se la dan paneles y terreno.
+planet.41.start.1.commander: El corazón de la fortaleza. Nadie ha puesto nunca un pie ahí dentro.
+planet.41.start.2.commander: ¿Ha descansado? ¿Ha dormido bien? Quiero una pelea justa.
+planet.41.start.3.ring: Te habla a ti. Yo creo que ha llegado tu momento.
+planet.41.start.4.ring: Con energía, una torre alta detiene a todos los rangos. Se la dan los paneles y el terreno. Toma ambos.
+planet.41.win.1.commander: Están dentro. Es el mejor día en cien años.
+planet.41.win.2.commander: Tengo unas preguntas. Esta es la página uno de noventa.
+planet.41.win.3.hood: Corre.
+planet.41.win.4.ring: Una sola pregunta. Y hágasela a quien tomó sus murallas.
+planet.41.win.5.commander: ¿Qué muralla le gustó más?
+planet.41.win.6.hood: No dice nada. Es normal.
+planet.41.win.7.commander: Sin palabras. Apúntelo, soldado.
