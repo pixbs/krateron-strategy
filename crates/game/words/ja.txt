@@ -130,7 +130,7 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
-key.follow: 追いかける
+key.follow: カメラ 追従
 key.talks-once: 会話 1回だけ
 key.talks-every: 会話 毎回
 key.unhear: 聞き直す
