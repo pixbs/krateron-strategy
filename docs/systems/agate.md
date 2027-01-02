@@ -62,9 +62,9 @@ Numbers are a first guess, the bots measure them.
 | start | Cage, low | You can look only where your land is. So take land. The watchers here believe the bird sleeps. Leave them that. |
 | start | Cage, worried | And not over the boardwalk. It creaks. The ones behind it wake at once. |
 | start | Ring, thinking | The boardwalk is the short way, and it wakes a second rival. The long way round the lake wakes nobody. |
-| midway | Cage, alarm | The boardwalk! I said it creaks. Now they are up, and they will ask after the bird. |
-| midway | Hood, low | I walked on my toes. |
-| midway2 | Cage, thinking | A feather. It never loses feathers. So it was in a hurry. Or it is not its feather. |
+| midway | Cage, thinking | A feather. It never loses feathers. So it was in a hurry. Or it is not its feather. |
+| midway2 | Cage, alarm | The boardwalk! I said it creaks. Now they are up, and they will ask after the bird. |
+| midway2 | Hood, low | I walked on my toes. |
 | win | Cage, low | It is not on this planet. But you look well. And quietly. Mostly. |
 | win | Cage, calm | Take this. How to land on strange ground and go on at once. I wrote it down for the bird. It never read it. |
 | win | Ring, glad | Landing. A unit bought onto strange land still moves. You have it from the next planet on. |
@@ -77,16 +77,17 @@ Numbers are a first guess, the bots measure them.
 
 | When | Who, mood | Words |
 |---|---|---|
-| card | | Small tracks in the sand. / Five lands. Be there first. |
-| start | Cage, low | Tracks in the sand. Small ones. They lead from rock to rock, over five small lands in a row. |
-| start | Cage, worried | The people here read tracks. They say you are standing on them, and they want you off the sand. |
-| start | Ring, calm | You know Landing here. A unit bought onto strange land still moves. Be first on the land in the middle. |
-| midway | Cage, thinking | The rock. Tracks all round it. They go north. Or they come from there. I know cages, not feet. |
-| win | Cage, low | The tracks end at the sea. So it flew. It can fly. That much I knew. |
-| win | Hood, thinking | What does it look like, your bird? |
+| card | | Small tracks in the sand. / Be first where they all meet. |
+| start | Cage, low | Tracks in the sand. Small ones. I have looked at each of them, from very close. |
+| start | Cage, worried | The people here read tracks. They say you are standing on one, and they want you off it. |
+| start | Ring, calm | You know Landing here: a unit bought onto strange land still moves. Buy, run, and be first in the middle, where all arms meet. |
+| midway | Ring, thinking | Three long ones in front, a short one behind. This land is a track. All of it. |
+| midway | Cage, worried | That cannot be mine. Mine went out by this small door. But I know cages, not feet. |
+| win | Cage, low | One track, and no second one. So it flew from here. It can fly. That much I knew. |
+| win | Hood, thinking | How big is it, your bird? |
 | win | Cage, calm | Nobody has seen it twice. And the first time one is too surprised to look. |
-| again | Cage, low | The wind took the tracks. There are new ones now. Yours, I think. |
-| hardstart | Cage, worried | The track readers are cross. You walked over their best ones. This time they stand in the middle first. |
+| again | Cage, low | The wind took the small tracks. The large one is still there. I look past it. |
+| hardstart | Cage, worried | The track readers are cross. You walked all over their best one. This time they stand in the middle first. |
 | visit | Cage | New tracks every morning. / Still only yours. |
 
 ### 118. Mist
@@ -96,7 +97,7 @@ Numbers are a first guess, the bots measure them.
 | card | | Mist. A rare bird would hide / here. Somebody else looks too. |
 | start | Cage, low | Mist. If I were a rare bird, I would be here. Nobody can see a thing. |
 | start | Hood, worried | Something rustled. Over there. No. There. |
-| start | Ring, calm | Fog. You see two tiles around your land and your units. A long thin line sees more than a round one. |
+| start | Ring, calm | Fog. When your turn ends, you see two tiles around your land. A long thin line sees more than a round one. |
 | midway | Cage, worried | There is a second search party in here. They follow our rustle. We follow theirs. |
 | midway2 | Cage, low | Listen. It sings. That is it. Only here, where nobody sees it. Do not look. |
 | midway2 | Hood, low | I have not seen a thing since we landed. |
@@ -111,11 +112,11 @@ Numbers are a first guess, the bots measure them.
 
 | When | Who, mood | Words |
 |---|---|---|
-| card | | A small white planet. Four / parties look. No room to hide. |
+| card | | Four parties walk in a ring. / Each follows the one ahead. |
 | start | Cage, low | A small planet, all white. Nothing to hide behind. Four search parties will find that out too. |
 | start | Hood, thinking | What colour is the bird? |
 | start | Cage, low | White. They say. |
-| start | Ring, thinking | Four sides on very little land. Every tile is a border. Who strikes first has two others at its back. |
+| start | Ring, thinking | No land is free here. Each party follows the one ahead, and one of them follows us. Strike, but look behind you. |
 | midway | Cage, alarm | There! No. That is Hood. |
 | midway | Hood, glad | I stood still. In this light I am almost white. |
 | win | Cage, low | Not here. Or here, and white. We will never know. |
@@ -132,7 +133,7 @@ Numbers are a first guess, the bots measure them.
 | card | | Everybody came to stare. / It lands when they are gone. |
 | start | Cage, low | We are back where we began. So is everybody else. They have built stands, to see the cage better. |
 | start | Cage, worried | It will not come home while they stare. It cannot bear to be looked at. I know that now. |
-| start | Ring, calm | Three crowds, all round us. Clear the land around the cage. A stand is a tower: take the ram. |
+| start | Ring, calm | Three crowds, all round us. Clear the land around the cage. A stand is a tower, and with Ram rank 2 walks in. |
 | midway | Cage, low | The first rows have gone home. Listen. Wings. It is circling. Nobody look up. |
 | midway | Hood, glad | They left their field glasses behind. I have eleven now. |
 | win | Cage, low | They are gone. Now turn round, all of you. Backs to the cage. Please. |

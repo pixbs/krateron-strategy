@@ -110,10 +110,11 @@ galaxy jasper after salt
 galaxy gneiss after salt
 galaxy quartz after 3 of chalk opal jasper gneiss
 
-# Still to come: agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
+# Still to come: krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
 cloud far after swapped
 
 galaxy marble
 galaxy clay after marble
+galaxy agate after marble
 galaxy coral after marble
 galaxy garnet after marble
