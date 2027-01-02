@@ -1,10 +1,11 @@
 //! Several people at one device. The turn of the next one begins at once: the planet turns to the new land, and the plate
 //! says whose turn it is.
 
-use rules::{Command, Free, Side, State};
+use kit::plate::Told;
+use rules::{Command, Free, Level, Side, State};
 
-use super::Play;
-use super::stage::Stage;
+use super::hud::Zones;
+use super::{Play, line};
 use crate::free::scenery;
 use crate::match_::{Match, PLAYER, Seat, Terms, called};
 use crate::place::Place;
@@ -14,28 +15,31 @@ use crate::settings::once;
 /// Seconds in which a tap on End turn is still one of the person before.
 const LATE: f64 = 0.6;
 
-/// The largest part of the land of whoever has the turn.
-fn home(game: &Match) -> &[rules::TileId] {
-    let realms = game.answers().realms.iter().map(|holding| &holding.realm.tiles[..]);
-    realms.max_by_key(|tiles| tiles.len()).unwrap_or_default()
-}
-
-/// A match that was left opens at the land of whose turn it is. Red has the lower side of each planet already.
-pub(super) fn opens(stage: &mut Stage, game: &Match) {
-    if called(game.state(), PLAYER) != PLAYER {
-        stage.home(home(game));
-    }
-}
-
 impl Play {
     /// The turn of another person has begun: nothing of the one before is left in hand.
     pub(super) fn pass(&mut self, game: &Match) {
         self.stop();
         (self.tapped, self.passed) = (false, self.time);
         self.fled.clear();
-        if let Some(stage) = &mut self.stage {
-            stage.home(home(game));
-        }
+        self.opens(game);
+    }
+
+    /// The planet goes to the land of whose turn it is. In the first turn of all it lies so that one sees everybody.
+    pub(super) fn opens(&mut self, game: &Match) {
+        self.lands = game.is_shared() && !game.kept().is_empty();
+    }
+
+    /// The largest part of that land comes into the middle of what the plate leaves of the planet.
+    pub(super) fn land(&mut self, game: &Match, zones: &Zones) {
+        let words = line::turn(game);
+        let told = Told { name: &words.name, words: &words.text, ..Told::default() };
+        let [_, plate, ..] = self.view(game).plate(zones, &told);
+        let realms = game.answers().realms.iter().map(|holding| &holding.realm);
+        let base = realms.max_by_key(|realm| realm.tiles.len()).and_then(|realm| realm.base);
+        let Some((stage, base)) = self.stage.as_mut().zip(base) else { return };
+        let Some([x, y, radius]) = stage.circle() else { return };
+        let low = if zones.upright { (y + radius).min(plate.into()) } else { y + radius };
+        stage.land(base, [x, (y - radius + low) / 2.].map(|at| at as i32));
     }
 
     /// Whether a tap can still be one of the person before. A turn cannot be had back.
@@ -55,10 +59,23 @@ fn three(change: impl FnOnce(&mut State)) -> Match {
     Match::with(&level, Terms { seats, scenery: scenery(&level), ..Terms::default() })
 }
 
+/// Green has won, for the receipt.
+pub(super) fn won() -> (Level, Match) {
+    let game = three(|state| {
+        let is_free = |at: &usize| state.tiles[*at].land && state.tiles[*at].side.is_none();
+        let free: Vec<_> = (0..state.tiles.len()).filter(is_free).collect();
+        for (i, at) in free.into_iter().enumerate() {
+            state.tiles[at].side = Some(if i % 5 == 0 { Side::Red } else { Side::Green });
+        }
+        (state.lost, state.winner) = ([7, 4, 3, 0], Some(Side::Green));
+    });
+    (PLANET.level(), game)
+}
+
 /// On the planet that free play has chosen.
-fn scene(rounds: usize, change: fn(&mut State)) -> Box<dyn Place> {
+fn scene(rounds: usize) -> Box<dyn Place> {
     once(Box::new(Play::left()), move |shared| {
-        let mut game = three(change);
+        let mut game = three(|_| {});
         for _ in 0..rounds {
             game.send(Command::End).expect("the turn can always end");
             while game.rival().is_some() {}
@@ -69,19 +86,9 @@ fn scene(rounds: usize, change: fn(&mut State)) -> Box<dyn Place> {
 }
 
 pub(crate) const SCENES: &[Scene] = &[
-    ("people", || scene(0, |_| {})),
+    ("people", || scene(0)),
     // Green, for the first time.
-    ("people-next", || scene(1, |_| {})),
-    ("people-won", || {
-        scene(0, |state| {
-            let is_free = |at: &usize| state.tiles[*at].land && state.tiles[*at].side.is_none();
-            let free: Vec<_> = (0..state.tiles.len()).filter(is_free).collect();
-            for (i, at) in free.into_iter().enumerate() {
-                state.tiles[at].side = Some(if i % 5 == 0 { Side::Red } else { Side::Green });
-            }
-            (state.lost, state.winner) = ([7, 4, 3, 0], Some(Side::Green));
-        })
-    }),
+    ("people-next", || scene(1)),
 ];
 
 #[cfg(test)]

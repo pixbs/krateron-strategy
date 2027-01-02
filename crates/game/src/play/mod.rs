@@ -95,6 +95,8 @@ pub(crate) struct Play {
     time: f64,
     /// When the turn of the last person began, by that clock.
     passed: f64,
+    /// The planet has still to go to the land of this person.
+    lands: bool,
     /// Which of the things for the keys has the focus.
     focus: Option<usize>,
     go: Option<Go>,
@@ -164,6 +166,7 @@ impl Play {
             moved: false,
             time: 0.0,
             passed: f64::NEG_INFINITY,
+            lands: false,
             focus: None,
             go: None,
         }
@@ -207,9 +210,9 @@ impl Play {
     fn again(&mut self, shared: &Shared) {
         let Some(game) = &shared.save.playing else { return };
         if let Some(level) = find(&shared.levels, game.level()) {
-            let stage = self.stage.insert(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
-            people::opens(stage, game);
+            self.stage = Some(Stage::of(&played(level, game.is_hard()).first, game.scenery()));
         }
+        self.opens(game);
         self.teach = Teach::of(shared);
         self.lessons = Lessons::of(shared);
         self.talk = Default::default();
@@ -1029,6 +1032,10 @@ impl Place for Play {
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
         let low = view.low(&zones);
+        if !paused && std::mem::take(&mut self.lands) {
+            self.land(game, &zones);
+            fresh = true;
+        }
         let taught = self.lesson(game, &zones);
         if taught.is_some() {
             fresh |= self.lessons.step(seconds, &zones, low, still);

@@ -17,7 +17,7 @@ use rules::{
 use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
-use super::{line, lost, sheet, skills};
+use super::{line, lost, people, sheet, skills};
 use crate::ball;
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
@@ -1304,6 +1304,13 @@ pub(crate) const SCENES: &[Scene] = &[
             level.first = State { winner: Some(Side::Blue), shut: true, ..lost::stuck() };
             Ending { says: Vec::new(), ..Ending::lost(&level, &Match::start(&level), Side::Blue) }
         })
+    }),
+    ("people-won", || {
+        let make = || {
+            let (level, game) = people::won();
+            Ending { ms: f64::MAX, ..Ending::shared(&level, &game, Side::Green) }
+        };
+        Box::new(Shown { make, scenery: people::won().1.scenery(), end: None })
     }),
     ("loss", || Shown::scene(|| Ending { says: Vec::new(), ..lost(40) })),
     ("loss-base", || Shown::scene(|| Ending { says: Vec::new(), ..lost(33) })),

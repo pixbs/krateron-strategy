@@ -665,19 +665,6 @@ impl Stage {
         self.stale = true;
     }
 
-    /// It is the turn of whoever has this land: the planet turns there, as near as it is, or opens there.
-    pub fn home(&mut self, land: &[TileId]) {
-        let land: Vec<usize> = land.iter().map(|id| self.places[*id]).collect();
-        let Some(middle) = between(&self.ups(&land)) else { return };
-        if self.room.is_none() {
-            self.middle = middle;
-            return;
-        }
-        let near = self.left.unwrap_or(self.rests()).zoom;
-        self.taken();
-        self.fly(self.control.facing(middle, near));
-    }
-
     /// The planet turns by the least that brings the middle of this tile into a part of the picture, or as near to it as
     /// it gets: left, top, right and lower edge.
     pub fn bring(&mut self, id: TileId, [left, top, right, low]: [i32; 4]) {
@@ -705,6 +692,15 @@ impl Stage {
         let to = to.map_or_else(|| self.control.facing(up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
+    }
+
+    /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
+    /// was before the rivals moved.
+    pub fn land(&mut self, id: TileId, [x, y]: [i32; 2]) {
+        let zoom = self.left.unwrap_or(self.rests()).zoom;
+        self.taken();
+        self.control.fly(View { zoom, ..self.heads() });
+        self.bring(id, [x, y, x + 1, y + 1]);
     }
 
     /// The view it comes to rest at.
