@@ -58,7 +58,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 | Nobody can go on: R-VIC-07, or nothing has changed for ten rounds: R-VIC-08 | | The plate says it at the start of the last turn: `Nobody can go on`, and that he has lost after it, however much land he holds. It comes before all other news. If a step back from the border lets a rival in, it says that too: then the match goes on. The receipt says why it is lost |
 | All land is his | | The match is won with the last tile, no button is needed |
 | A rival's thing tapped | Its lines and the tiles it can reach in his colour, all else dark. Own units it can take show a target | Its name, and which rank takes it. If a unit of the player has that rank but cannot do it now: that it is too far away or done |
-| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
+| The rival's turn | The camera goes to each move. A line from start to end. Changed tiles flash once. Through a gate the line runs from tower to tower: the unit sinks beside the first one, which lights up, and comes up beside the other | The rival's colour owns the edge of the screen. The only key is Faster. 8 seconds at most |
 | The match begins | | After the ring has spoken the line says the goal and how far one is, until the first tap. Where a lesson waits it takes the place after 5 s |
 | Something was lost | It breaks apart. A mark stays until the player acts. The tiles a rival took have a wide border in his colour until the first tap | No key. The plate says at once what is gone, who took it and with which rank, which units were cut off with no room for a base, and which had no energy. If a rival wins soon or the land is cut, but no unit fell with it, that comes first, the losses with the next tap. They stay until the first own action. A tap on a marked tile says what stood there and who took it |
 | A rival holds enough land | | A line in his colour lies across the bar, counted from his end, for as long as he holds it. The ring says each turn how many are left. In free play the line does |
@@ -102,6 +102,22 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
+
+## A planet in fog
+
+Only where a level says `fog`: a few planets, for one story each. The rules: `docs/rules.md`, "Fog".
+
+| Moment | The player sees |
+|---|---|
+| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither |
+| A unit goes out | No cloud moves before the turn ends. Then all that is new opens at once |
+| A tap on clouds | The plate: you have not been here yet, no unit goes in before it clears. What can be reached is bright only where one sees |
+| A tile seen before | A step darker, as it was seen last, no units. The plate says so |
+| The rival's turn | Only what happens in sight is shown, and the planet turns only there. A unit comes out of the clouds on its last steps. What he learns is told only once one has met him. Is there nothing to see, his turn takes one second |
+| A base is taken | If its new place is not seen, the plate says that it is in the fog |
+| The end | The clouds are gone |
+
+A base is found after 4 turns on size 4, 3 in the best tenth, by units that only walk towards the clouds: `cargo x play fog` (as of 2027-01-02, 60 free planets).
 
 ## The map
 

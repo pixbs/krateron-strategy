@@ -5,13 +5,13 @@ use std::collections::BTreeSet;
 use kit::column::signed;
 use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
-use rules::{Cover, Purchase, Rank, Side, State, TileId, coming, income, lit, neighbours};
+use rules::{Cover, Purchase, Rank, Side, State, TileId, income, lit, neighbours};
 
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
 use super::lost::{self, Loss};
-use super::rival;
 use super::stage::Stage;
+use super::{fog, rival};
 use crate::match_::{Match, PLAYER, colour, knows};
 
 /// So far above what stands on the tile.
@@ -167,7 +167,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         }
     }
     // What comes with the next round, wherever nothing else calls.
-    let waves = coming(state).into_iter().filter(|(at, ..)| !signs.iter().any(|sign| sign.at == *at));
+    let waves = fog::coming(state).into_iter().filter(|(at, ..)| !signs.iter().any(|sign| sign.at == *at));
     let wave =
         |(at, side, rank)| Sign { side: colour(state, side), ..own(self::rank(rank), Moves::Falls)(&at) };
     signs.extend(waves.map(wave).collect::<Vec<_>>());

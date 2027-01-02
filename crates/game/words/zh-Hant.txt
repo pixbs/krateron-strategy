@@ -240,6 +240,9 @@ guarded.tower: 旁邊有哨塔。
 guarded.high-tower: 旁邊有高塔。
 guarded.needs: 需要{rank}級小隊。
 guarded.never: 它有能量的時候，誰都進不去。
+fog.name: 迷霧
+fog.text: 你還沒到過這裡。迷霧散去前，小隊進不去。
+fog.before: 這是你上次看到的樣子。再次看到這裡之前，小隊進不去。
 guarded.nobody: 進不去
 missed.name: 不能放這裡
 missed.text: 什麼都沒買。
@@ -271,6 +274,7 @@ stuck.open: 讓一支小隊遠離對手，就能繼續。
 rival.lost-base: {side}失去基地
 rival.lost-base-text ore=0: 他們有了一座新基地。
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
+rival.lost-base-fog: 就算他們有了新基地，也藏在迷霧裡。
 rival.cut: {side}被切成兩塊
 rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是能量不足，對你就是好事。
 rival.cut-ore: 對你不利：新基地會多給他們1塊礦石。

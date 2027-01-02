@@ -79,9 +79,10 @@ impl Solids {
     /// The faces of a layer that move, or the others.
     fn faces(&mut self, sight: &Sight, layer: usize, moves: bool) {
         let mesh = sight.scene.layers[layer];
+        let last = layer + 1 == sight.scene.layers.len();
         let there = |run: &&Run| {
             let tile = &sight.tiles[run.tile];
-            run.moves == moves && tile.seen && !run.only.hides(tile.near)
+            run.moves == moves && tile.seen && (last || !tile.under) && !run.only.hides(tile.near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
         for run in runs {

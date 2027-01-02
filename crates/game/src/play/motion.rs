@@ -32,7 +32,7 @@ const LOST: Pose = Pose::Breaking { done: false, picture: 0 };
 const GONE: Pose = Pose::Out { done: false, picture: 0 };
 /// Less motion: the end is there at once and flashes for so many pictures.
 const FLASH: u32 = 2;
-/// Through a gate a unit sinks, its light flies to the other tower, and it comes up there.
+/// Through a gate a unit sinks beside a tower that lights up, its light flies to the other one, and it comes up there.
 const SINKS: u32 = 4;
 const FLIES: u32 = 3;
 const GATE: u32 = 2 * SINKS + FLIES;
@@ -334,16 +334,20 @@ impl Motion {
                 state.tiles[from].unit = None;
                 let all = pictures(Pose::Rising(0));
                 let rises = |left: u32| Pose::Rising((left * all / SINKS).saturating_sub(1) as u8);
-                moves.push(match i {
-                    ..SINKS => stand(from, unit.rank, rises(SINKS - i)),
-                    _ if i < SINKS + FLIES => Move::Fly {
+                let lit = |at, i: u32| Move::Claim { at, share: f64::from(i + 1) / f64::from(SINKS) };
+                match i {
+                    ..SINKS => moves.extend([stand(from, unit.rank, rises(SINKS - i)), lit(towers[0], i)]),
+                    _ if i < SINKS + FLIES => moves.push(Move::Fly {
                         from: towers[0],
                         to: towers[1],
                         side: colour(&self.before, unit.side) + 1,
                         share: 1.3 * f64::from(i - SINKS + 1) / f64::from(FLIES) - 0.1,
-                    },
-                    _ => stand(to, unit.rank, rises(i - SINKS - FLIES + 1)),
-                });
+                    }),
+                    _ => {
+                        let i = i - SINKS - FLIES;
+                        moves.extend([stand(to, unit.rank, rises(i + 1)), lit(towers[1], i)]);
+                    }
+                }
             }
             Event::Moved { from, to, unit } => {
                 state.tiles[from].unit = None;
@@ -666,9 +670,9 @@ mod tests {
         assert!(motion.long <= LONGEST);
         let kinds: Vec<&str> = (0..motion.long)
             .map(|i| match motion.moment(i).1[..] {
-                [Move::Stand { at: 3, .. }] => "sinks",
+                [Move::Stand { at: 3, .. }, Move::Claim { at: 4, .. }] => "sinks",
                 [Move::Fly { from: 4, to: 38, .. }] => "flies",
-                [Move::Stand { at, .. }] if at == to => "rises",
+                [Move::Stand { at, .. }, Move::Claim { at: 38, .. }] if at == to => "rises",
                 _ => "something else",
             })
             .collect();
