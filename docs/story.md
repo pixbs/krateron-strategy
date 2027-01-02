@@ -75,6 +75,19 @@ How to read a page of `docs/systems`:
 - Ring explains only what is new on that planet. A word in code marks behind his mood: the planet shows that thing of the rival.
 - A number that is left out: that planet had no idea of its own.
 
+### Far out, the fourth galaxy
+
+Larger planets, three and four sides. Marble is first, Krateron last and the end of the game, the four between in any order: three of them open Krateron. The pages read as those of Lost things.
+
+| System | First | Then | Last | Who receives you | Rival | Its joke |
+|---|---|---|---|---|---|---|
+| [Marble](systems/marble.md) | The unfinished wall | The ram, then Two companies and Your wall in any order | All the way round | Commander | his companies | a list of questions that is filled in by attack |
+| [Clay](systems/clay.md) | The fitting | A heavier one, The heaviest, in any order | The cold forge | Bellows | his customers, in armour | so safe that nothing happens at all |
+| [Agate](systems/agate.md) | The open cage | Tracks, Mist, White on white, in any order | Where it began | Cage | the watchers of the bird | a quiet search for a bird that cannot be found by looking |
+| [Coral](systems/coral.md) | The statue | The viewing, The away team, in any order | The exchange | Plug | whoever is on the line | each connection is wrong, and Plug is sure that the people are |
+| [Garnet](systems/garnet.md) | The count | The recount, Left and right, in any order | The odd one | the other Ring | the other half of basalt, and its halves | two of the same, and each has said it first |
+| [Krateron](systems/krateron.md) | none | The line, Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
+
 ## Figures
 
 | Name | Speaks for | Drawn |
@@ -92,6 +105,10 @@ How to read a page of `docs/systems`:
 | Kettle | Salt | `kettle`, #901 |
 | Level | Chalk | `level`, #900 |
 | Needle | Quartz | `needle`, #902 |
+| Bellows | Clay: a smith of heavy armour | `bellows` |
+| Cage | Agate: the guard of a bird that is out | `cage` |
+| Plug | Coral: the exchange | `plug` |
+| The other Ring | Garnet: the other half of basalt | as Ring, its light blue |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -114,6 +131,10 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
 | Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
 | Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
+| Bellows, he | the bellows of a forge: folds between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
+| Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
+| Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
+| The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |
 
 ### Who says which "you"
 
@@ -136,6 +157,11 @@ For a language with two forms.
 | Kettle | everybody | close, as to guests at her own table |
 | Level, Needle | everybody | formal |
 | Ring | Kettle, Level, Needle | formal. To Level with respect: he counts too |
+| Bellows | everybody | close. A smith and his customers |
+| Cage, Plug | everybody | formal |
+| Ring | Bellows, Cage, Plug | formal, cool |
+| Ring | the other Ring, and back | close: they are the same |
+| The other Ring | the player | close, as to its own leader |
 | The interface | the player | close, one person |
 
 - No form gives the player a gender. But who is meant comes first: "the one who fought for you" stays one person.
