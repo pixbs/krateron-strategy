@@ -492,12 +492,13 @@ impl Globe {
         heads.into_iter().filter_map(figure).collect()
     }
 
-    /// The lowest pixel of these tiles and of the units there, in a view that is not drawn yet. None if one is turned away.
+    /// The lowest pixel of these tiles, with a cliff down to the sea, and of the units there, in a view that is not drawn
+    /// yet. None if one is turned away.
     pub fn lowest(&self, view: View, frame: Frame, tiles: &[usize]) -> Option<i32> {
         let camera = Camera::new(view, self.planet.radius, frame, None);
         let low = |id: &usize| {
             let corners = self.world.tiles[*id].outline.iter();
-            let ground = corners.map(|[x, y]| Some(self.pixel_in(&camera, *id, [*x, *y, 0.])?[1]));
+            let ground = corners.map(|[x, y]| Some(self.pixel_in(&camera, *id, [*x, *y, SEA])?[1]));
             let low = ground.collect::<Option<Vec<i32>>>()?;
             let unit = self.world.sites[*id].unit.map(|unit| self.squad(&camera, *id, unit.rank));
             low.into_iter().chain(unit.into_iter().flatten().map(|[.., foot]| foot)).max()

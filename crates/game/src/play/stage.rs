@@ -1611,12 +1611,11 @@ mod tests {
                 let low = stage.globe.lowest(stage.opens(0.), room.frame, &stage.own);
                 let case = format!("planet {}: {low:?}, and the plate at {plate}", level.id);
                 assert!(!stage.own.is_empty() && low.is_some_and(|low| low < plate), "{case}");
-                // Those turn farthest. In the picture the cliff of a tile may end behind the plate.
+                // Those turn farthest, and the picture says the same.
                 for id in stage.own.clone().into_iter().filter(|_| level.north) {
                     stage.step(0., room, true);
                     let spots = stage.spots(stage.ids[id]);
-                    let free = spots.iter().filter(|[_, y]| *y < plate).count();
-                    assert!(free > 9 && free * 10 >= spots.len() * 9, "{case}: {free} of {}", spots.len());
+                    assert!(!spots.is_empty() && spots.iter().all(|[_, y]| *y < plate), "{case}, drawn");
                 }
             });
         }
