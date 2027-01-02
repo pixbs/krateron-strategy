@@ -346,7 +346,12 @@ impl Tabs {
 
     /// The grounds, or the colours, that can be had beside what stands there now.
     fn grounds(&self) -> Vec<Home> {
-        self.mixed(|one, now| Home { ground: one.ground, ..now })
+        // Where the colours do not go with a ground, it comes in its own.
+        self.mixed(|one, now| {
+            Some(Home { ground: one.ground, ..now })
+                .filter(|home| !home.is_refused())
+                .unwrap_or(one.ground.home())
+        })
     }
 
     fn colours(&self) -> Vec<Home> {

@@ -326,6 +326,12 @@ goal.take-all-others: Возьми все чужие клетки.
 goal.left: Осталось {tiles} клеток.
 goal.left tiles=one: Осталась {tiles} клетка.
 goal.left tiles=few: Осталось {tiles} клетки.
+goal.hold-out turns=one: Удержи базу {turns} ход.
+goal.hold-out turns=few: Удержи базу {turns} хода.
+goal.hold-out: Удержи базу {turns} ходов.
+goal.turns-left left=0: База выстояла.
+goal.turns-left: Осталось ходов: {left}.
+wave.text: Придёт сюда на следующем ходу, если здесь будет пусто.
 
 # The plate at the start of a turn: «1 отряд и 2 клетки. Напал отряд синих ранга 2.»
 # The sides always come in this order: blue, green, yellow.
@@ -588,6 +594,26 @@ key.store: Магазин
 store.units: Отряды
 store.buildings: Здания
 store.planet: Планета
+store.colours: Цвета
+colours.ice: Лёд
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Песок
+colours.moor: Болото
+colours.deep: Сапфир
+colours.ash: Пепел
+colours.ink: Чернила
+colours.violet: Фиалка
+colours.rust: Ржавчина
+colours.brass: Латунь
+colours.copper: Медь
+colours.rose: Роза
+colours.bone: Кость
+colours.mint: Мята
+colours.ember: Уголёк
+colours.garnet: Гранатовый
+store.unfit: Не для этого грунта
 store.buy: Купить
 store.use: Выбрать
 store.in-use: Выбрано
@@ -616,6 +642,7 @@ guide-name.skills: Навыки
 guide-name.bases: Базы
 guide-name.towers: Башни
 guide-name.win: Победа
+guide-name.hold-out: Выстоять
 guide.land: Отряд берёт одну клетку за ход, рядом с твоей землёй. По дороге он проходит до 4 своих клеток.
 guide.ore: База даёт 1 руду за ход, бур — 2. Чем больше у тебя чего-то, тем дороже следующее.
 guide.units: Отряд ранга 1, одна полоска, берёт пустую землю, чужую тоже. Ранга 2, две полоски, берёт отряды ранга 1, буры и базы. Ранга 3 берёт и башни, и любой отряд.
@@ -624,6 +651,7 @@ guide.skills: Пройденная планета даёт навык навсе
 guide.bases: Отряд ранга 2 может взять базу. Земля, которая потеряла базу или отрезана, ставит новую там, где нет отряда. Негде — пропадёт вся, и отряды тоже.
 guide.towers: Башня охраняет себя и твои клетки рядом: отряды рангов 1 и 2 не войдут. Высокая не пускает никого, но ест 3 энергии за ход. Без энергии она не остановит никого.
 guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Соперник побеждает так же. Если дальше никому не пройти, ты проиграешь.
+guide.hold-out: Иногда надо выстоять: удержи базу до конца последнего хода. Шкала вокруг планеты покажет, сколько прошло. На метку следующим ходом придёт отряд соперника, если там пусто.
 
 # WHO SPEAKS
 who.ring: Кольцо
@@ -676,6 +704,7 @@ said.goal-ore wanted=1: Цель: ещё {wanted} руда за один ход
 said.goal-ore: Цель: ещё {wanted} руды за один ход
 said.goal-energy wanted=1: Цель: ещё {wanted} энергия за один ход
 said.goal-energy: Цель: ещё {wanted} энергии за один ход
+said.goal-hold-out: Цель: удержать базу, осталось ходов {left} из {turns}
 said.can-win: Можно победить
 said.has-it: {side} его изучили
 said.costs ore=1: {ore} руда

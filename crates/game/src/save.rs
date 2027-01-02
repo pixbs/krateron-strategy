@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 
-use planet::Home;
 use planet::build::world::{Dress, Look, Race};
+use planet::{Colours, Home};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
@@ -246,11 +246,10 @@ impl Save {
                 save.choose(ware.skin);
             }
         }
-        if let Some((set, home)) = read_table(table) {
-            save.table = set;
-            // The store knows whole planets only, here ground and colours of two can be mixed.
-            save.home = home.filter(|home| save.has_home(*home)).unwrap_or(save.home);
-        }
+        save.table = read_table(table).unwrap_or(save.table);
+        let mixed =
+            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
+        save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         let is_known =
@@ -478,22 +477,30 @@ impl Save {
             Skin::Units(units) => self.look.units = units,
             Skin::Buildings(buildings) => self.look.buildings = buildings,
             Skin::Planet(home) => self.home = home,
+            Skin::Colours(colours) => self.home.colours = colours,
         }
     }
 
-    /// The planets that free play can stand on: that of ice, and those that were bought.
+    /// The planets that free play can stand on: that of ice, and what was bought. Colours bought alone come on ice.
     pub(crate) fn homes(&self) -> impl Iterator<Item = Home> {
         let home = |ware: &Ware| match ware.skin {
-            Skin::Planet(home) if self.bought.contains_key(ware.name) => Some(home),
+            _ if !self.bought.contains_key(ware.name) => None,
+            Skin::Planet(home) => Some(home),
+            Skin::Colours(colours) => Some(Home { colours, ..Home::default() }),
             _ => None,
         };
         [Home::default()].into_iter().chain(WARES.iter().filter_map(home))
     }
 
-    /// Whether the player has this ground and these colours, be it of two planets.
-    fn has_home(&self, home: Home) -> bool {
-        self.homes().any(|one| one.ground == home.ground)
-            && self.homes().any(|one| one.colours == home.colours)
+    /// Those of ice are there for nothing, those of a race come with its planet.
+    pub fn has_colours(&self, colours: Colours) -> bool {
+        let gives = |ware: &&Ware| match ware.skin {
+            Skin::Planet(home) => home.colours == colours,
+            Skin::Colours(one) => one == colours,
+            _ => false,
+        };
+        colours == Colours::default()
+            || WARES.iter().filter(gives).any(|ware| self.bought.contains_key(ware.name))
     }
 
     /// Whether it is the one that is chosen.
@@ -501,7 +508,8 @@ impl Save {
         match skin {
             Skin::Units(units) => self.look.units == units,
             Skin::Buildings(buildings) => self.look.buildings == buildings,
-            Skin::Planet(home) => self.home == home,
+            Skin::Planet(home) => self.home.ground == home.ground,
+            Skin::Colours(colours) => self.home.colours == colours,
         }
     }
 
@@ -706,13 +714,13 @@ fn look(Look { buildings, units }: Look) -> String {
     format!(" {}/{}", buildings.name(), units.name())
 }
 
-/// What stands behind `table`: who sits there, the land that wins, three looks, and the planet.
-fn read_table(line: &str) -> Option<(Table, Option<Home>)> {
+/// What stands behind `table`: who sits there, the land that wins, and three looks.
+fn read_table(line: &str) -> Option<Table> {
     let mut words = line.split(' ');
     let seats = read_seats(words.next()?).filter(|seats| seats.iter().any(|seat| *seat != Seat::Nobody))?;
     let land = words.next()?.parse().ok().filter(|land| (1..=100).contains(land))?;
-    let looks: Vec<Look> = words.by_ref().take(3).filter_map(read_look).collect();
-    Some((Table { seats, looks: looks.try_into().ok()?, land }, words.next().and_then(Home::named)))
+    let looks: Vec<Look> = words.take(3).filter_map(read_look).collect();
+    Some(Table { seats, looks: looks.try_into().ok()?, land })
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -821,7 +829,7 @@ impl fmt::Display for Save {
         writeln!(f, "free {}", self.free.number())?;
         let Table { seats, looks, land } = self.table;
         let looks = looks.map(look).concat();
-        writeln!(f, "table {} {land}{looks} {}", self::seats(seats), self.home.name())?;
+        writeln!(f, "table {} {land}{looks}", self::seats(seats))?;
         if self.outside {
             writeln!(f, "outside")?;
         }
@@ -834,8 +842,11 @@ impl fmt::Display for Save {
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;
         }
-        let chosen = WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| ware.name);
-        write_list(f, "chosen", chosen)?;
+        let is_colours = |ware: &&Ware| matches!(ware.skin, Skin::Colours(_));
+        let chosen = WARES.iter().filter(|ware| !is_colours(ware) && self.uses(ware.skin));
+        let mixed =
+            (self.home != self.home.ground.home()).then(|| format!("colours-{}", self.home.colours.name()));
+        write_list(f, "chosen", chosen.map(|ware| ware.name.to_owned()).chain(mixed))?;
         f.write_str(&self.progress())?;
         for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
             game.iter().try_for_each(|game| write_match(f, key, game))?;
@@ -902,7 +913,6 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use planet::Colours;
     use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18
@@ -1045,8 +1055,16 @@ mod tests {
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
-            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+            assert!(read.uses(ware.skin), "{}", ware.name);
+            let is_later = matches!(ware.skin, Skin::Colours(_));
+            assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
+        let mix =
+            |more: &str| read(&format!("chosen saucer-planet colours-lava\nbought saucer-planet 4\n{more}"));
+        let mixed = mix("bought keep-planet 4\n");
+        assert_eq!(mixed.home, Home { colours: Colours::Lava, ..Home::MOSS });
+        assert_eq!(Save::read(&mixed.to_string(), &[]).home, mixed.home);
+        assert_eq!(mix("").home, Home::MOSS, "the colours of a planet that was not bought");
     }
 
     #[test]

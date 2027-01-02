@@ -694,7 +694,7 @@ fn stores(picture: &mut Picture) {
         (&[(0.6, Some(0))], &[(1.0, None)], Tone::Night),
     ];
     for (parts, goals, border) in bars {
-        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, border };
+        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, steps: 0, border };
         cells.put(220, 90, |cell| bar.draw(cell, |_, _| true));
     }
 }
