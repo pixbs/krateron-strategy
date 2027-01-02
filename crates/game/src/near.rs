@@ -288,7 +288,8 @@ mod tests {
                 let [far, angle] = [0, 1].map(|i| from[i] + (to[i] - from[i]) * part);
                 [x + far * angle.cos() * side, y - far * angle.sin() * side]
             };
-            (self.press(1, at(0., 1.)), self.press(2, at(0., -1.)));
+            self.press(1, at(0., 1.));
+            self.press(2, at(0., -1.));
             for i in 1..=15 {
                 for (id, side) in [(1, 1.), (2, -1.)] {
                     let [x, y] = at(i as f32 / 15., side);
@@ -296,7 +297,8 @@ mod tests {
                 }
                 self.wait(0.04);
             }
-            (self.lift(1, at(1., 1.)), self.lift(2, at(1., -1.)));
+            self.lift(1, at(1., 1.));
+            self.lift(2, at(1., -1.));
         }
 
         fn view(&mut self) -> View {
@@ -332,13 +334,20 @@ mod tests {
     #[test]
     fn a_match_and_a_planet_of_the_map_know_every_gesture() {
         for scene in ["goal", "space-won"] {
-            let tap = |hand: &mut Hand| (hand.press(1, AT), hand.lift(1, AT));
+            let tap = |hand: &mut Hand| {
+                hand.press(1, AT);
+                hand.lift(1, AT);
+            };
             let mut twice = Hand::of(scene);
-            (tap(&mut twice), tap(&mut twice));
+            tap(&mut twice);
+            tap(&mut twice);
             let near = twice.view().zoom;
             assert!(near > 0.4, "{scene}, a double tap: {near}");
-            (twice.press(1, AT), twice.press(2, [AT[0] + 120., AT[1]]));
-            (twice.lift(1, AT), twice.lift(2, [AT[0] + 120., AT[1]]));
+            let aside = [AT[0] + 120., AT[1]];
+            twice.press(1, AT);
+            twice.press(2, aside);
+            twice.lift(1, AT);
+            twice.lift(2, aside);
             let out = twice.view().zoom;
             assert!(out < near - 0.3, "{scene}, a tap of two fingers: {near} to {out}");
 
