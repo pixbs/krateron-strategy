@@ -531,12 +531,14 @@ fn kettle_moves(play: &mut Play, now: &Now) -> usize {
     five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + if hops { 5 } else { 0 }
 }
 
-/// Thin wires, each touched for itself: a line, then air, and every one rings out.
+/// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
 fn cage_wave(q: f64, t: f64) -> f64 {
-    let wire = (q / 2.0).floor();
-    let rings = t * 2.2 + chance(wire * 5.1);
-    let column = if (q * 2.0).rem_euclid(4.0) == 0.0 { 1.0 } else { 0.12 };
-    column * (1.0 - rings.fract()).powf(1.3) * (0.4 + 0.6 * chance(wire + rings.floor() * 2.9))
+    let chime = (q / 4.0).floor();
+    let rings = t * 2.2 + chance(chime * 5.1);
+    let line = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    let round = ((q / 4.0).fract().abs() * std::f64::consts::PI).sin().sqrt();
+    let loud = 0.25 + 0.75 * (1.0 - rings.fract()).powf(1.3);
+    line * (0.15 + 0.85 * round) * loud * (0.55 + 0.45 * chance(chime + rings.floor() * 2.9))
 }
 
 /// The empty swing goes to and fro, faster while it speaks: three turns × three places of the swing.

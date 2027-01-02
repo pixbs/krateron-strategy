@@ -87,7 +87,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
 | Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | puffs that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))`, its last 12 lines at both ends thinner |
-| Cage | 19 | 14 | 4 | 5 | on the perch of the swing, behind the bars in front and before those at the back. It leans with the swing | thin wires that ring out, every second line: `k = floor(q/2)`, `u = 2.2t + hash(5.1k)`, `(1 - part of u after the point)^1.3 · (.4 + .6 hash(k + 2.9 floor(u)))`, .12 of it between them |
+| Cage | 19 | 14 | 4 | 5 | on the perch of the swing, behind the bars in front and before those at the back. It leans with the swing | chimes 8 lines wide, every second line .4, each rings out for itself: `k = floor(q/4)`, `u = 2.2t + hash(5.1k)`, `(.25 + .75 (1 - part of u after the point)^1.3) · (.55 + .45 hash(k + 2.9 floor(u)))`, round from one chime to the next |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
