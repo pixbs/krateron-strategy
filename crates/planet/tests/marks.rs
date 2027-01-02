@@ -162,7 +162,7 @@ fn on_lava_a_head_that_is_done_is_seen_on_a_bright_tile() {
     let marks = Marks { chosen: Some(id), reach: reach.clone(), side: 1, ..Marks::default() };
     let mut night = |unit: Option<Unit>| {
         stands[reach[0]] = Stand { kind: Kind::Empty, side: 1, unit };
-        let mut globe = Globe::at_home(Home::Lava, 3, stands.clone(), [Race::Basalt; 4]);
+        let mut globe = Globe::at_home(Home::LAVA, 3, stands.clone(), [Race::Basalt; 4]);
         let (tones, tiles) = seen(&mut globe, &stands, view, marks.clone());
         tones
             .iter()
