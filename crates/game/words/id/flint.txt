@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Nah, ini baru pemandangan.
 
 planet.52: Tetangga baru
 planet.52.card: Dia lebih dulu di sini.|Kamu juga suka tempat ini.
-planet.52.start.1.ring: Galaksi baru. Kelihatannya kosong, dan tempat ini bagus untuk markas kita.
+planet.52.start.1.ring: Tata surya baru. Kelihatannya kosong, dan tempat ini bagus untuk markas kita.
 planet.52.start.2.lady: Permisi. Itu apa, ya?
 planet.52.start.3.ring: Markas kami. Kami baru saja tiba.
 planet.52.start.4.lady bought=1: Anda membelinya. Kelihatan sekali. Dan berdirinya di pemandangan saya.

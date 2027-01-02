@@ -2,6 +2,8 @@
 
 All words of the game stand in `crates/game/words`, for each language a file and a folder: `uk.txt` holds what the game says, `uk/flint.txt` the names of the galaxy Flint and its planets, their cards and talks. Each galaxy has such a file, the build finds it. `uk/story.txt` holds what the language has decided for all stories, and the names of the planets of 1.1. English is the source. A line that a language does not have yet is shown in English.
 
+One exception: the test menu and the scene `speed` are English only, and their words stand in the code, `crates/game/src/test.rs` and `speed.rs`. They are for testers, no player is led there.
+
 ## A line
 
 ```
@@ -147,6 +149,8 @@ How one finds out that a language sounds right. For a whole language, or after m
 | Web | the languages of the browser |
 | iPhone | Settings, the app, Language: among those of `CFBundleLocalizations` in `shell/ios/project.yml` |
 | Android | from 13 on Settings, the app, Language: among those of `shell/android/src/main/res/xml/languages.xml`. Before that the language of the phone |
+
+The apps have all languages inside. The web game has only English inside and loads the one it speaks, `words/uk.txt`: `cargo x web` makes it of all files of that language and its characters, `words::pack`. If it does not come, the game speaks English at the start, and in the list it says so and the language before stays. `shell/web/sw.js` keeps what was spoken, for a start without a net.
 
 The region does not count: `es-MX` is `es`, `pt-PT` is `pt`. But Chinese has two files: `zh-Hant` for Taiwan, Hong Kong and Macau, `zh-Hans` for all else.
 

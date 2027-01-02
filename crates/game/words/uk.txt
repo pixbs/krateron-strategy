@@ -85,6 +85,7 @@ key.rank: Ранг {rank}
 key.base: База
 key.build: Будувати
 key.move-again: Ще хід
+key.barter: Обмін
 key.skills: Навички
 key.learn: Вивчити
 key.achievements: Досягнення
@@ -149,6 +150,7 @@ anew.then: Усе стане як під час першого запуску. �
 anew.sure: Точно?
 language.name: Українська
 language.system: Мова системи
+language.no-net: Немає мережі. Мова лишається.
 
 # PLATE
 name.unit: Загін
@@ -179,6 +181,7 @@ takes.spires: шпилі
 takes.panels: панелі
 takes.rank-1: загони рангу 1
 takes.drills: бури
+takes.towers: вежі
 takes.bases: бази
 takes.all: усе
 takes.all-but-high: усе, крім високої вежі
@@ -192,7 +195,7 @@ unit.done: На цей хід усе.
 
 buy.rank-2: Братиме {what}.
 buy.rank-3: Братиме {what}, але їстиме 1 руду за хід.
-buy.panels: Постав панелі. Вони дають 2 енергії за хід.
+buy.panels: Постав панелі. Вони дають {energy} енергії за хід.
 buy.drill: Постав бур. Він робить із 3 енергії {ore} руди.
 buy.tower: Спиняє загони рангів 1 і 2 на своїй клітинці й поруч.
 buy.high-tower: Надбудуй вежу. Вона спиняє всіх, поки є енергія.
@@ -225,12 +228,15 @@ base.gives-ore: Дає 1 руду за хід.
 base.seat: Серце твоєї землі.
 base.units: Звідси виходять загони.
 base.new-unit: На своїй землі новий загін ходить одразу, на чужій — з наступного ходу.
-panels.text: Дають 2 енергії за хід.
+base.lands: І на своїй землі, і на чужій новий загін ходить одразу.
+panels.text: Дають {energy} енергії за хід.
 drill.text: Робить із 3 енергії {ore} руди за хід.
 tower.text: Спиняє загони рангів 1 і 2 тут і поруч.
 high-tower.text: Спиняє всіх тут і поруч. Їсть {energy} енергії за хід.
 again.name: Ще хід
 again.text: Загін піде ще раз за {energy} енергії.
+barter.name: Обмін
+barter.text: Дає 1 руду за {energy} енергії.
 
 far.name: Задалеко
 far.text: Загін іде твоєю землею, а тоді ще крок за її межу.
@@ -430,6 +436,16 @@ skill.harvest: Здобич
 skill.deep-drill: Глибокий бур
 skill.tower: Вежа
 skill.high-tower: Висока вежа
+skill.gate: Брама
+skill.long-walk: Далекий похід
+skill.ram: Таран
+skill.landing: Десант
+skill.bright-panels: Яскраві панелі
+skill.ember: Жарина
+skill.gardener: Садівник
+skill.salvage: Трофеї
+skill.barter: Обмін
+skill.call-up: Рекрути
 skill-text.rank-2: Підвищ загін. Він братиме загони рангу 1, бури та бази.
 skill-text.rank-3: Бере все, але їсть 1 руду за хід.
 skill-text.panels: Став панелі. Вони дають 2 енергії за хід.
@@ -440,6 +456,16 @@ skill-text.harvest: За кожен знесений шпиль 2 руди.
 skill-text.deep-drill: Кожен бур дає 3 руди замість 2.
 skill-text.tower: Спиняє загони рангів 1 і 2 на своїй клітинці й поруч.
 skill-text.high-tower: Надбудуй вежу. Вона спиняє всіх, поки є енергія.
+skill-text.gate: Загін біля твоєї вежі дійде до будь-якої іншої твоєї вежі.
+skill-text.long-walk: На своїй землі загони ходять на 6 клітинок замість 4.
+skill-text.ram: Загін рангу 2 бере й вежі.
+skill-text.landing: Новий загін ходить одразу й на чужій землі.
+skill-text.bright-panels: Панелі дають 3 енергії замість 2.
+skill-text.ember: Загін без енергії гасне на хід пізніше.
+skill-text.gardener: На твоїй землі не ростуть шпилі.
+skill-text.salvage: За взятий бур, вежу чи панелі 2 руди.
+skill-text.barter: На базі можна обміняти 4 енергії на 1 руду.
+skill-text.call-up: Новий загін коштує щонайбільше 4 руди.
 skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
@@ -470,9 +496,9 @@ end.coins coins=few: {coins} монети
 end.coins: {coins} монет
 end.of-all: {now} з {all}
 end.opens: Відкрито: {galaxy}.
-end.open-more galaxies=one: Відкрито {galaxies} галактику
-end.open-more galaxies=few: Відкрито {galaxies} галактики
-end.open-more: Відкрито {galaxies} галактик
+end.open-more galaxies=one: {galaxies} нова система
+end.open-more galaxies=few: {galaxies} нові системи
+end.open-more: {galaxies} нових систем
 end.open-names: {names}.
 end.more-turns turns=one: Вкладися в {turns} хід, і рахунок буде більший.
 end.more-turns turns=few: Вкладися в {turns} ходи, і рахунок буде більший.

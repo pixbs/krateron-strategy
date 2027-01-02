@@ -108,6 +108,11 @@ jobs:
           rustup toolchain install
           rustup target add aarch64-apple-ios-sim aarch64-apple-ios
 
+      - name: Only a copy from TestFlight has a tester
+        run: |
+          xcrun swiftc -swift-version 6 -o "$RUNNER_TEMP/tester" shell/ios/Krateron/Tester.swift shell/ios/tester/main.swift
+          "$RUNNER_TEMP/tester"
+
       - name: Write the project
         working-directory: shell/ios
         run: |

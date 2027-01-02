@@ -492,6 +492,10 @@ impl Place for Shown {
         self.place.reword(shared, again);
     }
 
+    fn brought(&mut self, shared: &mut Shared, came: bool) {
+        self.place.brought(shared, came);
+    }
+
     fn goes_back(&self) -> bool {
         self.place.goes_back()
     }
@@ -626,7 +630,8 @@ mod tests {
         shared.save.settings = Settings { sound: false, rival: 3, retold: true, ..Settings::default() };
         shared.save.heard = ["start31", "claim", "did-land", "did-drag", "dear"].map(String::from).into();
         crate::match_::begin(&mut shared, 31, false, false);
-        let before = shared.save.to_string();
+        // As it is once it was read.
+        let before = Game::new(Some(&shared.save.to_string())).shared.save.to_string();
         let mut game = Game::new(Some(&before));
         game.input(Input::Still(true));
         game.input(Input::Screen(PHONE));

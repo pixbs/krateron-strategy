@@ -34,11 +34,11 @@ const PAGES: [&[u32]; 8] = [
 ];
 
 /// So many pages there are at most: behind [`PAGES`] one for each skill.
-const ALL: usize = PAGES.len() + Skill::ALL.len();
+const ALL: usize = PAGES.len() + Skill::FIRST.len();
 
 /// The skill a page is about.
 fn skill(page: usize) -> Option<Skill> {
-    page.checked_sub(PAGES.len()).map(|skill| Skill::ALL[skill])
+    page.checked_sub(PAGES.len()).map(|skill| Skill::FIRST[skill])
 }
 
 /// The name of a page and its words.
@@ -247,7 +247,7 @@ pub(crate) struct Guide {
 impl Guide {
     /// At the page of this skill, else at the newest one.
     pub fn at(thing: Option<Skill>) -> Self {
-        let page = thing.and_then(|thing| Skill::ALL.iter().position(|skill| *skill == thing));
+        let page = thing.and_then(|thing| Skill::FIRST.iter().position(|skill| *skill == thing));
         Self { page: page.map(|page| PAGES.len() + page), ..Self::default() }
     }
 

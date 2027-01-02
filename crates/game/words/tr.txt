@@ -83,6 +83,7 @@ key.rank: {rank}. rütbe
 key.base: Üs
 key.build: Kur
 key.move-again: Ek hamle
+key.barter: Takas
 key.skills: Beceriler
 key.learn: Öğren
 key.achievements: Başarılar
@@ -140,6 +141,7 @@ anew.then: Sonra her şey ilk açılıştaki gibi olur. Bu geri alınamaz.
 anew.sure: Emin misin?
 language.name: Türkçe
 language.system: Sistem dili
+language.no-net: Ağ yok. Dil değişmedi.
 
 # PLATE above the keys
 name.unit: Birim
@@ -160,6 +162,7 @@ takes.spires: sivri kaya
 takes.panels: panel
 takes.rank-1: 1. rütbe birim
 takes.drills: matkap
+takes.towers: kule
 takes.bases: üs
 takes.all: her şeyi
 takes.all-but-high: yüksek kule dışında her şeyi
@@ -175,7 +178,7 @@ unit.done: Bu turluk işi bitti.
 # The finger is on a key that buys something.
 buy.rank-2: Yükselince {what} ele geçirir.
 buy.rank-3: Yükselince {what} ele geçirir, turda 1 cevher yer.
-buy.panels: Panel kur. Turda 2 enerji verir.
+buy.panels: Panel kur. Turda {energy} enerji verir.
 buy.drill: Matkap kur. 3 enerjiyi {ore} cevhere çevirir.
 buy.tower: Karosunu ve çevresini 1. ve 2. rütbe birimlerden korur.
 buy.high-tower: Kuleyi yükselt. Enerjin varken herkesi durdurur.
@@ -211,12 +214,15 @@ base.gives-ore: Her tur 1 cevher verir.
 base.seat: Toprağının merkezi.
 base.units: Birimler buradan çıkar.
 base.new-unit: Yeni birim kendi toprağında hemen yürür. Dışarı çıkarsa hamlesi biter.
-panels.text: Her tur 2 enerji verir.
+base.lands: Yeni birim kendi toprağında da dışarıda da hemen yürür.
+panels.text: Her tur {energy} enerji verir.
 drill.text: Her tur 3 enerjiyi {ore} cevhere çevirir.
 tower.text: Bu karoyu ve çevresini 1. ve 2. rütbe birimlerden korur.
 high-tower.text: Burada ve yanında herkesi durdurur. Turda {energy} enerji ister.
 again.name: Ek hamle
 again.text: Bir birim {energy} enerjiyle bir kez daha yürür.
+barter.name: Takas
+barter.text: {energy} enerji 1 cevher olur.
 
 # Why a tap did nothing.
 far.name: Çok uzak
@@ -336,6 +342,16 @@ skill.harvest: Taş kırma
 skill.deep-drill: Derin matkap
 skill.tower: Kule
 skill.high-tower: Yüksek kule
+skill.gate: Kapı
+skill.long-walk: Uzun yürüyüş
+skill.ram: Koçbaşı
+skill.landing: Çıkarma
+skill.bright-panels: Parlak panel
+skill.ember: Kor
+skill.gardener: Bahçıvan
+skill.salvage: Ganimet
+skill.barter: Takas
+skill.call-up: Gönüllü
 skill-text.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbe birimi, matkabı ve üssü alır.
 skill-text.rank-3: Her şeyi alır, turda 1 cevher yer.
 skill-text.panels: Panel kur. Turda 2 enerji verir.
@@ -346,6 +362,16 @@ skill-text.harvest: Temizlenen sivri kayalar 2 cevher verir.
 skill-text.deep-drill: Her matkap 2 yerine 3 cevher verir.
 skill-text.tower: Karosunu ve çevresini 1. ve 2. rütbe birimlerden korur.
 skill-text.high-tower: Bir kuleyi yükselt. Enerjin varken herkesi durdurur.
+skill-text.gate: Kulenin yanındaki birim, diğer kulelerinden herhangi birinin yanına yürür.
+skill-text.long-walk: Birimler kendi toprağında 4 yerine 6 karo yürür.
+skill-text.ram: 2. rütbe birim kuleyi de alır.
+skill-text.landing: Toprağının dışına koyduğun yeni birim de hemen yürür.
+skill-text.bright-panels: Her panel 2 yerine 3 enerji verir.
+skill-text.ember: Enerjisiz kalan birim bir tur daha dayanır.
+skill-text.gardener: Toprağında sivri kaya çıkmaz.
+skill-text.salvage: Rakipten aldığın her matkap, kule ve panel 2 cevher kazandırır.
+skill-text.barter: Üssünde 4 enerjiyi 1 cevhere çevir.
+skill-text.call-up: Yeni birimin fiyatı 4 cevheri geçmez.
 skill.learnt: Öğrenildi.
 skill.you-have: Sende {ore} var.
 skill.learn-first: Önce {skill} becerisini öğren.
@@ -375,7 +401,7 @@ end.coins: {coins} jeton
 end.coins coins=1: Jeton
 end.of-all: {now}/{all}
 end.opens: {galaxy} açıldı.
-end.open-more: {galaxies} galaksi açıldı
+end.open-more: {galaxies} güneş sistemi açıldı
 end.open-names: {names}.
 end.more-turns: {turns} turda bitirirsen puan artar.
 end.more-bases: Üs kaybetmezsen puan artar.

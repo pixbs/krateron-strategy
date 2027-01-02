@@ -84,6 +84,8 @@ key.high-tower: High tower
 key.rank: Rank {rank}
 # A unit that is done moves once more. Room: 53 pixels, 2 rows.
 key.move-again: Move again
+# Under a hexagon, for a base: 4 energy of its store become 1 ore. Room: 53 pixels, 2 rows.
+key.barter: Barter
 # Only heard.
 key.rank-up: Rank up
 key.base: Base
@@ -135,7 +137,7 @@ key.connect: Connect
 service.other: Somebody else is signed in
 # Room: 172 pixels, 4 rows.
 service.other-text: This progress is not theirs.
-# Ring says it once, after the first galaxy is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
+# Ring says it once, after the first solar system is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
@@ -212,6 +214,9 @@ anew.sure: Are you sure?
 language.name: English
 # The first of the list: the one of the phone or the browser. Room: 112 pixels.
 language.system: System language
+# In the same list, in the place of its title: another language was chosen on the web and its words could not be loaded.
+# Room: 212 pixels.
+language.no-net: No net. The language stays.
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
 # Names of things and units. Room: 104 pixels, 2 rows.
@@ -233,6 +238,8 @@ takes.spires: spires
 takes.panels: panels
 takes.rank-1: rank 1
 takes.drills: drills
+# In the list "Takes rank 1, drills, towers and bases."
+takes.towers: towers
 takes.bases: bases
 takes.all: everything
 takes.all-but-high: all but a high tower
@@ -249,7 +256,7 @@ unit.done: Done for this turn.
 # The finger is on a key that buys something. "It" is the unit after it was raised.
 buy.rank-2: It takes {what}.
 buy.rank-3: Takes {what}, and eats 1 ore a turn.
-buy.panels: Build panels. They give 2 energy a turn.
+buy.panels: Build panels. They give {energy} energy a turn.
 buy.drill: Build drills. They turn 3 energy into {ore} ore.
 buy.tower: Stops rank 1 and 2, on its tile and beside it.
 buy.high-tower: Raise a tower. It stops all, while you have energy.
@@ -292,12 +299,17 @@ base.gives-ore: Gives 1 ore a turn.
 base.seat: The seat of your land.
 base.units: Units come from here.
 base.new-unit: On your land it can still move. On new land it has moved.
-panels.text: Give 2 energy a turn.
+# In place of base.new-unit, for who has the skill Landing. "It": the new unit.
+base.lands: On your land and on new land it can still move.
+panels.text: Give {energy} energy a turn.
 drill.text: Turns 3 energy into {ore} ore a turn.
 tower.text: Stops rank 1 and 2, here and beside it.
 high-tower.text: Stops all, here and beside it. Needs {energy} energy a turn.
 again.name: Move again
 again.text: A unit moves once more for {energy} energy.
+# The finger is on the key Barter. The name is that of the skill.
+barter.name: Barter
+barter.text: {energy} energy become 1 ore.
 
 # Why a tap did nothing.
 # Not there: a tap to build fell where nothing can stand. Too dear: it costs more than there is.
@@ -445,6 +457,21 @@ skill.harvest: Harvest
 skill.deep-drill: Deep drill
 skill.tower: Tower
 skill.high-tower: High tower
+# Names of skills, in one row or two. Room: 55 pixels, 2 rows. No ~ in them.
+# Gate: a way through, from one own tower to another. Long walk: units walk farther in a turn. Ram: what breaks a gate or a wall,
+# not the animal. Landing: a unit comes down on new land. Bright panels: the panels give more. Ember: what still glows when
+# the fire is out. Gardener: keeps the own land free of wild rock. Salvage: useful parts out of what was taken.
+# Barter: one thing for another, without money. Call-up: units are called to come, as soldiers are.
+skill.gate: Gate
+skill.long-walk: Long walk
+skill.ram: Ram
+skill.landing: Landing
+skill.bright-panels: Bright panels
+skill.ember: Ember
+skill.gardener: Gardener
+skill.salvage: Salvage
+skill.barter: Barter
+skill.call-up: Call-up
 # What each one does.
 skill-text.rank-2: Raise a unit. It takes rank 1, drills and bases.
 skill-text.rank-3: It takes everything, and eats 1 ore a turn.
@@ -456,6 +483,20 @@ skill-text.harvest: Clearing spires pays 2 ore.
 skill-text.deep-drill: Each drill gives 3 ore instead of 2.
 skill-text.tower: Stops rank 1 and 2, on its tile and beside it.
 skill-text.high-tower: Raise a tower. It stops all, while you have energy.
+# What each one does. One short sentence, as those of the other skills.
+# gate: the unit has to stand beside one of your towers, and walks to a tile beside any other tower of yours, however far.
+skill-text.gate: A unit beside a tower walks to any other tower of yours.
+skill-text.long-walk: Units walk 6 tiles through your land, not 4.
+skill-text.ram: Rank 2 walks into towers.
+skill-text.landing: A unit you buy on new land can still move.
+skill-text.bright-panels: Panels give 3 energy instead of 2.
+# ember: a unit that has no energy is not gone at once, but one turn later.
+skill-text.ember: A unit without energy lasts one turn more.
+skill-text.gardener: No spires grow on your land.
+# salvage: what a unit of yours walks into and takes from a rival.
+skill-text.salvage: Each drill, tower or panels you take pay 2 ore.
+skill-text.barter: At your base 4 energy become 1 ore.
+skill-text.call-up: A new unit never costs more than 4 ore.
 # Under them: why it cannot be learnt now.
 skill.learnt: Learnt.
 skill.you-have: You have {ore}.
@@ -488,7 +529,7 @@ end.coins: {coins} coins
 end.coins coins=1: Coin
 end.of-all: {now} of {all}
 end.opens: {galaxy} is open.
-end.open-more: {galaxies} galaxies are open
+end.open-more: {galaxies} new solar systems
 end.open-names: {names}.
 # What would have given a better score.
 end.more-turns: In {turns} turns it is worth more.
@@ -516,7 +557,7 @@ map.tap-planet: {won} of {all} planets are yours. Tap a planet.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# Small, under the name of a galaxy. Room: 74 pixels.
+# Small, under the name of a solar system. Room: 74 pixels.
 map.of-all: {now} of {all}
 # How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
@@ -587,7 +628,7 @@ store.planet: Planet
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
-# On the plate, beside the name of a galaxy: his side looks so now, it is his, so many coins are missing.
+# On the plate, beside the name of a solar system: his side looks so now, it is his, so many coins are missing.
 # Room: 136 pixels.
 store.in-use: In use
 store.yours: Yours

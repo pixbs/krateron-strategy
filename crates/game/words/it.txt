@@ -99,6 +99,7 @@ key.rank: Grado {rank}
 key.base: Base
 key.build: Costruisci
 key.move-again: Muovi ancora
+key.barter: Baratto
 key.skills: Abilità
 key.learn: Impara
 key.achievements: Obiettivi
@@ -159,6 +160,7 @@ anew.then: Tutto torna come al primo avvio. Non si può annullare.
 anew.sure: Davvero?
 language.name: Italiano
 language.system: Lingua di sistema
+language.no-net: Niente rete. La lingua resta.
 
 name.unit: Unità
 name.rank: Grado {rank}
@@ -192,6 +194,7 @@ takes.spires: guglie
 takes.panels: pannelli
 takes.rank-1: grado 1
 takes.drills: trivelle
+takes.towers: torri
 takes.bases: basi
 takes.all: tutto
 takes.all-but-high: tutto, tranne i torrioni
@@ -205,7 +208,7 @@ unit.done: Ha già mosso in questo turno.
 
 buy.rank-2: Prenderà {what}.
 buy.rank-3: Prende {what} e mangia 1 di minerale a turno.
-buy.panels: Costruisci pannelli. Danno 2 di energia a turno.
+buy.panels: Costruisci pannelli. Danno {energy} di energia a turno.
 buy.drill: Costruisci trivelle. Trasformano 3 di energia in {ore} di minerale.
 buy.tower: Ferma i gradi 1 e 2 sulla sua casella e su quelle vicine.
 buy.high-tower: Alza una torre. Ferma tutti, finché hai energia.
@@ -238,12 +241,15 @@ base.gives-ore: Produce 1 di minerale a turno.
 base.seat: Il cuore della tua terra.
 base.units: Le tue unità escono da qui.
 base.new-unit: Sulla tua terra una nuova unità può muoversi subito. Su terra appena presa, dal prossimo turno.
-panels.text: Danno 2 di energia a turno.
+base.lands: Una nuova unità può muoversi subito, sulla tua terra e fuori.
+panels.text: Danno {energy} di energia a turno.
 drill.text: Trasforma 3 di energia in {ore} di minerale a turno.
 tower.text: Ferma i gradi 1 e 2, qui e sulle caselle vicine.
 high-tower.text: Ferma tutti, qui e accanto. Mangia {energy} di energia a turno.
 again.name: Muovi ancora
 again.text: Un'unità si muove un'altra volta per {energy} di energia.
+barter.name: Baratto
+barter.text: Scambia {energy} di energia con 1 di minerale.
 
 far.name: Troppo lontano
 far.text: Un'unità attraversa la tua terra, poi fa un passo fuori.
@@ -375,6 +381,16 @@ skill.harvest: Cava
 skill.deep-drill: Trivella profonda
 skill.tower: Torre
 skill.high-tower: Torrione
+skill.gate: Varco
+skill.long-walk: Passo lungo
+skill.ram: Ariete
+skill.landing: Sbarco
+skill.bright-panels: Pieno sole
+skill.ember: Brace
+skill.gardener: Diserbo
+skill.salvage: Recupero
+skill.barter: Baratto
+skill.call-up: Rinforzi
 skill-text.rank-2: Promuovi un'unità. Prende grado 1, trivelle e basi.
 skill-text.rank-3: Prende tutto e mangia 1 di minerale a turno.
 skill-text.panels: Costruisci pannelli. Danno 2 di energia a turno.
@@ -385,6 +401,16 @@ skill-text.harvest: Abbattere guglie rende 2 di minerale.
 skill-text.deep-drill: Ogni trivella dà 3 di minerale invece di 2.
 skill-text.tower: Ferma i gradi 1 e 2 sulla sua casella e su quelle vicine.
 skill-text.high-tower: Alza una torre. Ferma tutti, finché hai energia.
+skill-text.gate: Un'unità accanto a una tua torre può raggiungere qualsiasi altra.
+skill-text.long-walk: Le unità fanno 6 caselle sulla tua terra invece di 4.
+skill-text.ram: Il grado 2 prende anche le torri.
+skill-text.landing: Un'unità comprata fuori dalla tua terra può muoversi subito.
+skill-text.bright-panels: I pannelli danno 3 di energia invece di 2.
+skill-text.ember: Un'unità senza energia resiste un turno in più.
+skill-text.gardener: Sulla tua terra non crescono più guglie.
+skill-text.salvage: Ogni trivella, torre o pannello che prendi rende 2 di minerale.
+skill-text.barter: Nella tua base puoi scambiare 4 di energia con 1 di minerale.
+skill-text.call-up: Una nuova unità non costa mai più di 4 di minerale.
 skill.learnt: Già imparata.
 skill.you-have: Hai {ore}.
 skill.learn-first: Prima impara {skill}.
@@ -411,8 +437,8 @@ end.score: Punti
 end.coins: {coins} monete
 end.coins coins=1: Moneta
 end.of-all: {now} di {all}
-end.opens: {galaxy} è aperta.
-end.open-more: {galaxies} galassie aperte
+end.opens: Si apre {galaxy}.
+end.open-more: {galaxies} sistemi solari aperti
 end.open-names: {names}.
 end.more-turns: In {turns} turni fai più punti.
 end.more-bases: Senza perdere basi fai più punti.
@@ -432,7 +458,7 @@ map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
-map.win-some: Vinci {needs} di queste galassie: {names}.|Finora: {won}.
+map.win-some: Vinci {needs} di questi sistemi: {names}.|Finora: {won}.
 map.of-all: {now} di {all}
 map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}

@@ -12,11 +12,12 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
+use crate::story::Page;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, logbook, map, play, settings,
-    store, title,
+    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, logbook, map, play,
+    settings, speed, store, test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -31,6 +32,9 @@ pub(crate) trait Place {
     /// The game speaks another language now: words that are kept are made anew. `again`: what was said last is said once
     /// more.
     fn reword(&mut self, _shared: &Shared, _again: bool) {}
+
+    /// The words of another language have come, or not: `Game::bring`.
+    fn brought(&mut self, _shared: &mut Shared, _came: bool) {}
 
     /// One of the controls is pressed by its name.
     fn press(&mut self, shared: &mut Shared, control: usize) {
@@ -81,8 +85,18 @@ pub(crate) struct Shared {
     pub asks: Vec<String>,
     /// `Game::time`.
     pub now: f64,
+    /// `Game::took`.
+    pub took: Option<f64>,
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
+    /// `Game::tester`.
+    pub tester: bool,
+    /// The player's own save, while that of the test menu is open.
+    pub own: Option<test::Own>,
+    /// A save from outside that waits for `Game::join`.
+    pub comes: Option<String>,
+    /// The test menu wants this said first in the next match.
+    pub tale: Vec<Page>,
     /// How often something came from outside: who keeps what the save says looks again.
     pub came: u32,
     /// It brought planets that nobody was told of yet.
@@ -111,7 +125,12 @@ impl Shared {
             service: None,
             asks: Vec::new(),
             now: 0.0,
+            took: None,
             stranger: false,
+            tester: false,
+            own: None,
+            comes: None,
+            tale: Vec::new(),
             came: 0,
             news: None,
             levels,
@@ -347,6 +366,9 @@ pub(crate) enum Go {
     Store,
     /// The settings. The pause they were opened from waits as it is.
     Settings,
+    /// The test menu, and how fast the device draws. What they were opened from waits as it is.
+    Test,
+    Speed,
     /// The list of languages. The settings wait as they are.
     Languages,
     /// The questions before the game starts anew. The settings wait as they are.
@@ -378,6 +400,8 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Logbook => Box::new(logbook::Logbook::default()),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
+        Go::Test => Box::new(test::Test::default()),
+        Go::Speed => Box::new(speed::Speed::new()),
         Go::Languages => Box::new(languages::Languages::default()),
         Go::Anew => Box::new(anew::Page::new(shared)),
         Go::Unhear => Box::new(anew::Page::talks()),

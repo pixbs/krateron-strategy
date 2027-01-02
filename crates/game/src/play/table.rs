@@ -214,8 +214,8 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
             Command::End if dark => now.push("dark".into()),
             Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
             Command::End => {}
-            Command::Again(_) if side == PLAYER => now.push("choose".into()),
-            Command::Again(_) => {}
+            Command::Again(_) | Command::Barter(_) if side == PLAYER => now.push("choose".into()),
+            Command::Again(_) | Command::Barter(_) => {}
             // What a rival learns is only seen, on his edge.
             Command::Learn(..) if side != PLAYER => learnt = true,
             _ => now.push("build".into()),
