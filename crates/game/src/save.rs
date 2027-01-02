@@ -635,6 +635,7 @@ fn command(line: &str) -> Option<Command> {
         ["high", _] => Command::High(at(1)?),
         ["learn", _, skill] => Command::Learn(at(1)?, skill.parse().ok()?),
         ["again", _] => Command::Again(at(1)?),
+        ["barter", _] => Command::Barter(at(1)?),
         ["end"] => Command::End,
         _ => return None,
     })
@@ -759,6 +760,7 @@ fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
             Command::High(at) => writeln!(f, "high {at}")?,
             Command::Learn(at, skill) => writeln!(f, "learn {at} {skill}")?,
             Command::Again(at) => writeln!(f, "again {at}")?,
+            Command::Barter(at) => writeln!(f, "barter {at}")?,
             Command::End => writeln!(f, "{}", if game.has_passed(i) { "on" } else { "end" })?,
         }
     }

@@ -13,7 +13,7 @@ use planet::build::sphere::radius;
 use planet::{Camera, Frame, View};
 use rules::{
     Command, Cover, DRILL_EATS, Event, Rank, Refusal, Side, Skill, State, Store, TileId, apply, drill_gives,
-    guard, income, needs, neighbours, realms,
+    guard, income, needs, neighbours, realms, yields,
 };
 
 use crate::place::{self, Place, Shared};
@@ -401,7 +401,8 @@ fn gives(state: &State, at: TileId) -> Store {
     }
     match (tile.cover, tile.side) {
         (Cover::Drill, Some(side)) => Store { ore: drill_gives(state, side), energy: -DRILL_EATS },
-        (cover, _) => income(cover),
+        (cover, Some(side)) => yields(state, side, cover),
+        (cover, None) => income(cover),
     }
 }
 

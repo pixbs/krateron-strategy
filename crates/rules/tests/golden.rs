@@ -75,6 +75,7 @@ fn tile(code: &str) -> Tile {
         side: side(unit.chars().nth(1).unwrap()),
         born: unit[2..].parse().unwrap(),
         acted,
+        ember: false,
     });
     tile
 }
@@ -178,7 +179,7 @@ fn old(command: &Command) -> String {
         Command::Panels(at) => format!("f {at}"),
         Command::Drill(at) => format!("t {at}"),
         Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
-        Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
+        Command::Learn(..) | Command::Again(_) | Command::Barter(_) => unreachable!("the old game has no skills"),
         Command::End => "e".into(),
     }
 }
@@ -224,7 +225,7 @@ fn stars(state: &State) -> Value {
             }
             Command::Beyond { base, .. } => bases.push(base),
             Command::Tower(_) | Command::High(_) => unreachable!("the old game has no towers"),
-            Command::Learn(..) | Command::Again(_) => unreachable!("the old game has no skills"),
+            Command::Learn(..) | Command::Again(_) | Command::Barter(_) => unreachable!("the old game has no skills"),
             Command::End => {}
         }
     }

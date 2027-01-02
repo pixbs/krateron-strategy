@@ -1,5 +1,6 @@
 //! A state as text, for saved matches and for the levels: a word at the start of each line, then values.
-//! Tiles are ids and spans, `0-12 15`. `@3` is the turn of birth, `!` a unit that has acted.
+//! Tiles are ids and spans, `0-12 15`. `@3` is the turn of birth, `~` a unit that glows on without energy, `!` one
+//! that has acted.
 
 use std::fmt;
 use std::ops::RangeInclusive;
@@ -159,11 +160,13 @@ pub(crate) fn blank() -> State {
 struct Entry {
     tiles: RangeInclusive<TileId>,
     born: u32,
+    ember: bool,
     acted: bool,
 }
 
 fn entry(state: &State, word: &str) -> Result<Entry, String> {
     let (rest, acted) = word.strip_suffix('!').map_or((word, false), |rest| (rest, true));
+    let (rest, ember) = rest.strip_suffix('~').map_or((rest, false), |rest| (rest, true));
     let (ids, born) = rest.split_once('@').unwrap_or((rest, "0"));
     let (first, last) = ids.split_once('-').unwrap_or((ids, ids));
     let (first, last): (TileId, TileId) = (number(first)?, number(last)?);
@@ -173,7 +176,7 @@ fn entry(state: &State, word: &str) -> Result<Entry, String> {
     if first > last || last >= state.tiles.len() {
         return Err(format!("`{ids}`: the tiles of this planet are 0 to {}", state.tiles.len() - 1));
     }
-    Ok(Entry { tiles: first..=last, born: number(born)?, acted })
+    Ok(Entry { tiles: first..=last, born: number(born)?, ember, acted })
 }
 
 /// Changes every tile of a list. `put` says what is wrong with a tile.
@@ -273,11 +276,11 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
             }
             let side = side(key).map_err(|_| format!("no line starts with `{key}`"))?;
             if let Some(rank) = rest.first().and_then(|word| named(&RANKS, word).ok()) {
-                return each(state, &rest[1..], |tile, &Entry { born, acted, .. }| match tile {
+                return each(state, &rest[1..], |tile, &Entry { born, ember, acted, .. }| match tile {
                     Tile { land: false, .. } => Err("is not land"),
                     Tile { unit: Some(_), .. } => Err("holds a unit already"),
                     _ => {
-                        tile.unit = Some(Unit { side, rank, born, acted });
+                        tile.unit = Some(Unit { side, rank, born, acted, ember });
                         Ok(())
                     }
                 });
@@ -398,7 +401,9 @@ impl fmt::Display for State {
             for (rank_word, rank) in RANKS {
                 let units = tiles().filter_map(|(at, t)| {
                     let unit = t.unit.filter(|u| u.side == side && u.rank == rank)?;
-                    Some(format!("{at}@{}{}", unit.born, if unit.acted { "!" } else { "" }))
+                    let (ember, acted) =
+                        (if unit.ember { "~" } else { "" }, if unit.acted { "!" } else { "" });
+                    Some(format!("{at}@{}{ember}{acted}", unit.born))
                 });
                 write_list(f, &format!("{side_word} {rank_word}"), units)?;
             }

@@ -1,10 +1,18 @@
-//! What a side can learn: R-SKL-01 to R-SKL-10. Those after the first ten have a name, and do nothing yet.
+//! What a side can learn: R-SKL-01 to R-SKL-20.
 
 use crate::act::{Event, Refusal, check_land};
-use crate::state::{Cover, Purchase, Side, State, TileId, realm};
+use crate::state::{Cover, Purchase, STEPS, Side, State, Store, TileId, realm};
 
 /// Ore for spires that are cleared: R-SKL-09.
 pub const HARVEST: i32 = 2;
+/// Ore for panels, a drill or a tower that is taken: R-SKL-18.
+pub const SALVAGE: i32 = 2;
+/// Energy for one ore: R-SKL-19.
+pub const BARTER: i32 = 4;
+/// What a new unit costs at most: R-SKL-20.
+pub(crate) const CALLUP: i32 = 4;
+/// Steps through own land for who has learnt the long walk: R-SKL-12.
+const FAR: u32 = 6;
 /// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
 const AGAIN: i32 = 3;
 
@@ -116,6 +124,11 @@ pub(crate) fn knows(state: &State, side: Side, skill: Skill) -> bool {
     state.learnt[side as usize].contains(&skill)
 }
 
+/// How far a unit of this side walks through own land before its last step: R-UNIT-04, R-SKL-12.
+pub fn steps(state: &State, side: Side) -> u32 {
+    if knows(state, side, Skill::Walk) { FAR } else { STEPS }
+}
+
 /// Whether the side to move can use this skill.
 fn taught(state: &State, skill: Skill) -> Result<(), Refusal> {
     match () {
@@ -148,15 +161,19 @@ pub(crate) fn lessons(state: &State, base: TileId) -> impl Iterator<Item = Skill
     learnable(state, state.side).iter().copied().filter(move |&skill| lesson(state, base, skill).is_ok())
 }
 
+/// Whether the side to move has a base on this tile.
+fn seat(state: &State, base: TileId) -> Result<(), Refusal> {
+    check_land(state, base)?;
+    match state.tiles[base] {
+        tile if tile.side != Some(state.side) => Err(Refusal::NotOwned),
+        tile if tile.cover != Cover::Base => Err(Refusal::NoBase),
+        _ => Ok(()),
+    }
+}
+
 /// The price, if the side to move can learn this from its base on this tile: R-SKL-03.
 fn lesson(state: &State, base: TileId, skill: Skill) -> Result<i32, Refusal> {
-    check_land(state, base)?;
-    if state.tiles[base].side != Some(state.side) {
-        return Err(Refusal::NotOwned);
-    }
-    if state.tiles[base].cover != Cover::Base {
-        return Err(Refusal::NoBase);
-    }
+    seat(state, base)?;
     if !learnable(state, state.side).contains(&skill) {
         return Err(Refusal::NotAllowed);
     }
@@ -207,10 +224,28 @@ pub(crate) fn again(state: &State, at: TileId) -> Result<(State, Vec<Event>), Re
     Ok((state, Vec::new()))
 }
 
+/// Whether the base on this tile has the energy for an ore: R-SKL-19.
+pub(crate) fn barters(state: &State, base: TileId) -> Result<(), Refusal> {
+    seat(state, base)?;
+    taught(state, Skill::Barter)?;
+    let energy = state.stores.get(&base).map_or(0, |store| store.energy);
+    if energy < BARTER { Err(Refusal::LacksEnergy { price: BARTER, energy }) } else { Ok(()) }
+}
+
+/// Nothing on the planet changes, so there is no event.
+pub(crate) fn barter(state: &State, base: TileId) -> Result<(State, Vec<Event>), Refusal> {
+    barters(state, base)?;
+    let mut state = state.clone();
+    *state.stores.entry(base).or_default() += Store { ore: 1, energy: -BARTER };
+    state.earned[state.side as usize] += 1;
+    Ok((state, Vec::new()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{Command, State, Store, apply, campaign, forecast, legal, reach, read_levels};
+    use crate::base::steps as far;
+    use crate::{Command, State, apply, campaign, forecast, legal, neighbours, price, reach, read_levels};
 
     const LEVEL: &str = "level 1
         planet 2
@@ -451,6 +486,135 @@ mod tests {
             let next = forecast(&state).state;
             assert_eq!(next.stores[&0], Store { ore: 1 + ore, energy: 1 });
             assert_eq!(next.earned[0], 1 + ore);
+        }
+    }
+
+    /// A level of size 3 that lists all skills. Red has learnt the one before this one in its chain, and this one where
+    /// `has` says so.
+    fn with(skill: Skill, has: bool, lines: &str) -> State {
+        let all = Skill::ALL.map(|skill| skill.to_string()).join(" ");
+        let chain = Skill::CHAINS[skill.place().0].iter().take(skill.place().1 + usize::from(has));
+        let learnt: String = chain.map(|skill| format!(" {skill}")).collect();
+        let text = format!("level 1\nplanet 3\nskills {all}\nlearnt red{learnt}\n{lines}");
+        read_levels(&text).unwrap().remove(0).first
+    }
+
+    #[test]
+    fn r_skl_11_a_gate_leads_to_all_towers_of_the_realm() {
+        let map = |red: &str| format!("land 0-91\nred {red}\nbase 50\ntower 0 91\nred rank1 1 40");
+        let near = |at: TileId| neighbours(3, at).iter().copied();
+        let own = map("0-91");
+        let (state, without) = (with(Skill::Gate, true, &own), with(Skill::Gate, false, &own));
+        assert!(near(91).all(|to| reach(&state, 1).contains(&to) && !reach(&without, 1).contains(&to)));
+        assert_eq!(reach(&state, 1).len(), reach(&without, 1).len() + 5);
+        assert_eq!(reach(&state, 40), reach(&without, 40), "no tower stands beside it");
+        let to = near(91).next().unwrap();
+        assert_eq!(after(&state, &[Command::Move { from: 1, to }]).tiles[to].unit.unwrap().side, Side::Red);
+        // Land that is not joined is another realm.
+        let cut = with(Skill::Gate, true, &map(&format!("0-60 91 {to}")));
+        assert!(!reach(&cut, 1).contains(&to));
+    }
+
+    #[test]
+    fn r_skl_12_the_long_walk_is_six_steps() {
+        for (has, most) in [(true, 6), (false, 4)] {
+            let state = with(Skill::Walk, has, "land 0-91\nred 0-91\nbase 50\nred rank1 0");
+            let far = far(3, 0, |_| true);
+            let walked = reach(&state, 0).into_iter().map(|to| far[to].unwrap()).max();
+            assert_eq!(walked, Some(most));
+        }
+    }
+
+    #[test]
+    fn r_skl_13_rank_2_walks_past_a_tower_and_into_it() {
+        let state = |has, tower: &str, energy: u32| {
+            let map = format!("land 0-9\nred 0-1 4\nblue 2 5 7-8\nbase 0 8\nstock blue 0 {energy}");
+            with(Skill::Ram, has, &format!("rival blue still hostility 0\n{map}\n{tower} 2\nred rank2 1"))
+        };
+        assert_eq!(reach(&state(true, "tower", 9), 1), [2, 4, 5, 7]);
+        assert_eq!(reach(&state(false, "tower", 9), 1), [4]);
+        assert_eq!(reach(&state(true, "high", 9), 1), [4], "a high tower lets nobody in");
+        assert_eq!(reach(&state(false, "high", 0), 1), [2, 4, 5, 7], "but for one without energy");
+    }
+
+    #[test]
+    fn r_skl_14_a_unit_that_lands_can_still_move() {
+        for has in [true, false] {
+            let state = with(Skill::Landing, has, "land 0-9\nred 0-1 4\nbase 0");
+            let state = after(&state, &[Command::Beyond { base: 0, at: 2 }]);
+            assert_eq!(apply(&state, Command::Move { from: 2, to: 3 }).is_ok(), has);
+        }
+    }
+
+    #[test]
+    fn r_skl_15_bright_panels_give_three() {
+        for (has, energy) in [(true, 7), (false, 5)] {
+            let state = with(Skill::Bright, has, "land 0-9\nred 0-2\nbase 0\nstock red 0 0\npanels 1-2");
+            assert_eq!(forecast(&state).state.stores[&0], Store { ore: 1, energy });
+        }
+    }
+
+    #[test]
+    fn r_skl_16_a_unit_without_energy_glows_for_one_turn() {
+        let map = "land 0-9\nred 0-2\nbase 0\nstock red 0 0\ndrill 2\nred rank2 1 2";
+        let end = |state: &State| forecast(state).state;
+        let units = |state: &State| [1, 2].map(|at| state.tiles[at].unit.map(|unit| unit.ember));
+        let first = end(&with(Skill::Ember, true, map));
+        assert_eq!(units(&first), [Some(true), Some(false)], "two energy feed one of them");
+        assert_eq!(first.to_string().parse(), Ok(first.clone()));
+        assert_eq!(units(&end(&first)), [None, Some(false)]);
+        // Panels in between, and it is fed again.
+        let fed = State { stores: [(0, Store { ore: 0, energy: 2 })].into(), ..first };
+        assert_eq!(units(&end(&fed)), [Some(false); 2]);
+        assert_eq!(units(&end(&with(Skill::Ember, false, map))), [None, Some(false)]);
+    }
+
+    #[test]
+    fn r_skl_17_no_spires_grow_on_land_that_is_tended() {
+        for has in [true, false] {
+            let state = with(Skill::Gardener, has, "spread 100\nland 0-9\nred 0-1 4\nbase 0\nspires 2 5");
+            let grown = (0..8).fold(state, |state, _| forecast(&state).state);
+            let on = |at: TileId| grown.tiles[at].cover == Cover::Spires;
+            assert!([3, 6, 7, 8, 9].into_iter().all(on), "wild land");
+            assert_eq!([1, 4].map(on), [!has; 2], "own land");
+        }
+    }
+
+    #[test]
+    fn r_skl_18_what_is_taken_brings_ore() {
+        let map = "rival blue still hostility 0\nland 0-9\nred 0-1\nblue 2 4-5 7-9\nbase 0 9\nred rank3 1";
+        for (cover, gains) in [("panels 4", 2), ("drill 4", 2), ("tower 4", 2), ("spires 4", 0)] {
+            for has in [true, false] {
+                let state = with(Skill::Salvage, has, &format!("{map}\n{cover}"));
+                let next = after(&state, &[Command::Move { from: 1, to: 4 }]);
+                let gains = if has { gains } else { 0 };
+                assert_eq!((next.stores[&0].ore, next.earned[0]), (5 + gains, gains), "{cover}");
+            }
+        }
+    }
+
+    #[test]
+    fn r_skl_19_four_energy_become_one_ore() {
+        let map = "land 0-9\nred 0-2\nbase 0\nstock red 1 9";
+        let mut state = with(Skill::Barter, true, map);
+        for store in [Store { ore: 2, energy: 5 }, Store { ore: 3, energy: 1 }] {
+            assert!(legal(&state).contains(&Command::Barter(0)));
+            state = after(&state, &[Command::Barter(0)]);
+            assert_eq!(state.stores[&0], store);
+        }
+        assert_eq!(state.earned[0], 2);
+        let refused = |state: &State, at| apply(state, Command::Barter(at)).unwrap_err();
+        assert_eq!(refused(&state, 0), Refusal::LacksEnergy { price: 4, energy: 1 });
+        assert_eq!(refused(&state, 1), Refusal::NoBase);
+        assert_eq!(refused(&with(Skill::Barter, false, map), 0), Refusal::NotLearnt(Skill::Barter));
+    }
+
+    #[test]
+    fn r_skl_20_a_new_unit_costs_four_at_most() {
+        let units = |last: u32| format!("land 0-9\nred 0-9\nbase 0\nred rank1 1-{last}");
+        for (has, last, costs) in [(true, 2, 3), (true, 3, 4), (true, 7, 4), (false, 7, 8)] {
+            let state = with(Skill::Callup, has, &units(last));
+            assert_eq!(price(&state, Purchase::Unit, 0), Some(costs), "{last} units");
         }
     }
 }
