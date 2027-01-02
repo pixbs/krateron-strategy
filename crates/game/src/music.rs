@@ -44,7 +44,7 @@ impl Song {
         }
     }
 
-    /// From its start to where it starts again, without the second more at both ends of the file.
+    /// From its start to where it starts again.
     pub fn seconds(self) -> u32 {
         if self == Self::Orbit { 126 } else { 144 }
     }

@@ -3,13 +3,13 @@
 use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
-use planet::Home;
-use planet::build::world::{Dress, Look, Looks};
+use planet::build::world::{Dress, Look, Looks, Race};
+use planet::{Colours, Home};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price,
-    range, reach, realms, useful,
+    Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, learnable, living, needs, planets,
+    price, range, reach, realms, useful,
 };
 
 use crate::achievements::Feats;
@@ -33,9 +33,19 @@ pub(crate) struct Scenery {
 }
 
 impl Scenery {
-    /// With the look that the player has chosen.
+    /// With the look that the player has chosen. In a house that the planet gives him he keeps his units.
     pub fn with(mut self, own: Look) -> Self {
-        self.looks[PLAYER as usize] = own;
+        let red = &mut self.looks[PLAYER as usize];
+        let buildings = if red.buildings == Race::Basalt { own.buildings } else { red.buildings };
+        *red = Look { buildings, ..own };
+        self
+    }
+
+    /// In this state: a planet can take on other colours midway.
+    pub fn at(mut self, state: &State) -> Self {
+        if let Some(colours) = colours(state).and_then(Colours::named) {
+            self.home.colours = colours;
+        }
         self
     }
 }
@@ -347,9 +357,9 @@ impl Match {
         &self.state
     }
 
-    /// By the names of the sides, whoever holds the device.
+    /// How it looks now, by the names of the sides, whoever holds the device.
     pub(crate) fn scenery(&self) -> Scenery {
-        self.terms.scenery
+        self.terms.scenery.at(&self.state)
     }
 
     /// The units of the first rival, or of the second person. Without one the planet is all basalt.

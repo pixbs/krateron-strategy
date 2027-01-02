@@ -70,7 +70,7 @@ key.go-on: 继续
 key.next-line: 下一句
 key.next-planet: 下一颗
 key.easier: 简单 +{ore}
-key.hard: 困难
+key.hard: 再次造访
 key.title: Krateron
 key.play: 开始
 key.free: 自由模式
@@ -124,6 +124,7 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 镜头跟随
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
@@ -381,6 +382,8 @@ skill.learnt: 已学会。
 skill.you-have: 你有{ore}块。
 skill.learn-first: 先学会{skill}。
 skill.win-planet: 赢下“{planet}”就能得到。
+skill.has-it: {side}已学会。
+skill.have-it: 他们已学会。
 
 gift.free: 自由模式
 gift.size-6: 大小6
@@ -510,6 +513,9 @@ who.commander: 指挥官
 who.siren: 警笛
 who.knight: 骑士
 who.pilot: 飞行员
+who.kettle: 水壶
+who.lamp: 提灯
+who.bellows: 风箱
 
 # Screen reader.
 said.unit: {rank}级小队
@@ -561,7 +567,7 @@ said.off: {what}，关
 said.go-on: 继续
 said.skip: 跳过
 said.easier: 简单些，矿石+{ore}
-said.hard-coin: 困难，金币+1
+said.hard-coin: 再次造访，金币+1
 said.another-planet: 换一颗星球
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -570,7 +576,7 @@ said.points: 得分{score}
 said.closed: 未开放
 said.open: 已开放
 said.won: 已赢下
-said.won-hard: 困难已赢下
+said.won-hard: 再次造访已赢下
 said.final: 最后一关
 said.gives: 给{gift}
 said.coins: 金币，{now}枚

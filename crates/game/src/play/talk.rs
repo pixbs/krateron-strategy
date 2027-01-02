@@ -1,10 +1,13 @@
 //! Who speaks in a match. While somebody does, no sign hops and only he can be pressed.
 
+use std::sync::Arc;
+
 use kit::Picture;
 use planet::View;
 use planet::build::world::Race;
 use rules::{
-    Command, Cover, Figure, Level, Mood, Rank, Side, Store, Tile, TileId, Unit, neighbours, planets,
+    Command, Cover, Figure, Level, MIDWAY, Midway, Mood, Rank, Say, Side, Store, Then, Tile, TileId, Unit,
+    When, neighbours, planets,
 };
 
 use super::figure::{self, Turns};
@@ -90,6 +93,11 @@ impl Talk {
         self.turns_to = true;
         self.ended = false;
         self.look(stage, zones);
+    }
+
+    /// The planet turns away before he comes: afterwards it goes back to here.
+    pub fn leaves(&mut self, from: View) {
+        self.from.get_or_insert(from);
     }
 
     /// The planet turns if what he speaks of now would lie under him or out of sight.
@@ -250,6 +258,10 @@ pub(super) fn above(zones: &Zones, plate: i32) -> [i32; 4] {
 
 /// A planet of the map after its first turn, in which blue does this.
 fn told(planet: u32, change: fn(&mut Level), blue: Option<Command>) -> Box<dyn Place> {
+    Box::new(Play::new(after(planet, change, blue), Hand::default()))
+}
+
+fn after(planet: u32, change: fn(&mut Level), blue: Option<Command>) -> Begin {
     let mut level = find(&[], planet).expect("a planet of the map").clone();
     change(&mut level);
     let mut game = Match::start(&level);
@@ -257,7 +269,7 @@ fn told(planet: u32, change: fn(&mut Level), blue: Option<Command>) -> Box<dyn P
         game.send(command).expect("a scene does what its level allows");
     }
     while game.rival().is_some() {}
-    Box::new(Play::new(Begin::Told(Box::new(game)), Hand::default()))
+    Begin::Told(Box::new(game))
 }
 
 /// The player's base on Fingal, and a tile of blue beside it.
@@ -280,6 +292,10 @@ fn astray(level: &Level) -> [TileId; 2] {
 
 /// The first planet, but these begin.
 fn tale(says: &[(Figure, Mood, &str)]) -> Play {
+    tells(Begin::Level { level: planets()[0].id, hard: false }, says)
+}
+
+fn tells(begin: Begin, says: &[(Figure, Mood, &str)]) -> Play {
     let say = |&(who, mood, words): &_| Page {
         moment: "start".into(),
         who,
@@ -287,7 +303,7 @@ fn tale(says: &[(Figure, Mood, &str)]) -> Play {
         about: None,
         words: str::to_owned(words),
     };
-    Play::new(Begin::Tale(says.iter().map(say).collect()), Hand::default())
+    Play::new(Begin::Tale(Box::new(begin), says.iter().map(say).collect()), Hand::default())
 }
 
 /// A talk from this message on.
@@ -336,6 +352,11 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("talk-two", || Box::new(tale(&two()))),
     ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
+    ("talk-other", || {
+        let words = story::line("planet.31.start.1.ring");
+        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
+        Box::new(Answered(tale(&says), 1))
+    }),
     ("talk-bought", || {
         let level = find(&[], 52).expect("a planet of the map");
         let scenery = scenery(level).with(Race::Keep.into());
@@ -348,6 +369,8 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-siren", || new(Figure::Siren)),
     ("talk-knight", || new(Figure::Knight)),
     ("talk-pilot", || new(Figure::Pilot)),
+    ("talk-lamp", || new(Figure::Lamp)),
+    ("talk-bellows", || new(Figure::Bellows)),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
@@ -388,6 +411,25 @@ pub(crate) const SCENES: &[Scene] = &[
                 Some(Unit { side: Side::Blue, rank: Rank::One, born: 0, acted: false, ember: false });
         };
         told(47, alone, Some(Command::Move { from, to }))
+    }),
+    ("midway", || {
+        let joins = |level: &mut Level| {
+            let state = &level.first;
+            let free = |at: &TileId| state.tiles[*at].land && state.tiles[*at].side.is_none();
+            let near =
+                |at: &TileId| neighbours(state.n, *at).iter().any(|at| state.tiles[*at].side == Some(PLAYER));
+            let at = (0..state.tiles.len()).find(|at| free(at) && near(at)).expect("free land beside his");
+            let then = vec![Then::Units(PLAYER, Rank::One, vec![at])];
+            level.first.midway = Arc::new(vec![Midway { when: When::Round(2), or: None, then }]);
+            level.says.push(Say {
+                moment: MIDWAY[0].into(),
+                who: Figure::GUIDE,
+                mood: Mood::Glad,
+                about: None,
+            });
+        };
+        let words = story::line("planet.32.win.2.ring");
+        Box::new(tells(after(31, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {

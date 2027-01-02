@@ -74,7 +74,7 @@ key.go-on: 계속
 key.next-line: 다음
 key.next-planet: 다음 별
 key.easier: 쉬움 +{ore}
-key.hard: 어려움
+key.hard: 두 번째 방문
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
@@ -132,6 +132,7 @@ key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
+key.follow: 따라가기
 key.talks-once: 대화 한 번만
 key.talks-every: 대화 매번
 key.unhear: 다시 듣기
@@ -395,6 +396,8 @@ skill.learnt: 배웠다.
 skill.you-have: 보유 광석 {ore}
 skill.learn-first: {skill}부터 배워야 한다.
 skill.win-planet: {planet}에서 이기면 얻는다.
+skill.has-it: {side}은 이미 배웠다.
+skill.have-it: 상대도 이미 배웠다.
 
 gift.free: 자유 대전
 gift.size-6: 크기 6
@@ -526,6 +529,9 @@ who.commander: 사령관
 who.siren: 사이렌
 who.knight: 기사
 who.pilot: 조종사
+who.kettle: 주전자
+who.lamp: 랜턴
+who.bellows: 풀무
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}
@@ -577,7 +583,7 @@ said.off: {what} 꺼짐
 said.go-on: 계속
 said.skip: 건너뛰기
 said.easier: 쉬움, 광석 +{ore}
-said.hard-coin: 어려움, 코인 +1
+said.hard-coin: 두 번째 방문, 코인 +1
 said.another-planet: 다른 별
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -586,7 +592,7 @@ said.points: 점수 {score}
 said.closed: 잠김
 said.open: 열림
 said.won: 이김
-said.won-hard: 어려움으로 이김
+said.won-hard: 두 번째 방문도 이김
 said.final: 마지막 별
 said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개

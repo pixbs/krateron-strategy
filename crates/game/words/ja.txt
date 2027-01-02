@@ -75,7 +75,7 @@ key.go-on: つづける
 key.next-line: 次へ
 key.next-planet: 次の星
 key.easier: 簡単 +{ore}
-key.hard: 難しい
+key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
@@ -132,6 +132,7 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
+key.follow: カメラ 追従
 key.talks-once: 会話 1回だけ
 key.talks-every: 会話 毎回
 key.unhear: 聞き直す
@@ -386,6 +387,8 @@ skill.learnt: 習得済み。
 skill.you-have: 鉱石が足りない。今は{ore}。
 skill.learn-first: 先に{skill}を習得する。
 skill.win-planet: {planet}で勝つと手に入る。
+skill.has-it: {side}は習得済み。
+skill.have-it: 相手も習得済み。
 
 gift.free: 自由対戦
 gift.size-6: サイズ6
@@ -517,6 +520,9 @@ who.commander: 司令官
 who.siren: サイレン
 who.knight: 騎士
 who.pilot: パイロット
+who.kettle: やかん
+who.lamp: ランタン
+who.bellows: ふいご
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
@@ -568,7 +574,7 @@ said.off: {what}オフ
 said.go-on: 続ける
 said.skip: スキップ
 said.easier: 簡単、鉱石+{ore}
-said.hard-coin: 難しい、コイン+1
+said.hard-coin: 再訪、コイン+1
 said.another-planet: 別の星
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -577,7 +583,7 @@ said.points: スコア{score}
 said.closed: まだ行けない
 said.open: 行ける
 said.won: 勝った
-said.won-hard: 難しいほうで勝った
+said.won-hard: 再訪でも勝った
 said.final: 最後の星
 said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚

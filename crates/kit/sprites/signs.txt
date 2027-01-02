@@ -360,6 +360,23 @@ nnnn.nnnn.nnnn.
 nnn..nnn..nnn..
 nn...nn...nn...
 
+follow 11 7
+...nnnnn...
+.nnn...nnn.
+nn..nnn..nn
+nn..nnn..nn
+nn..nnn..nn
+.nnn...nnn.
+...nnnnn...
+
+follow-off 11 6
+n.........n
+nnn.....nnn
+.nnnnnnnnn.
+..nnnnnnn..
+.n..n.n..n.
+n...n.n...n
+
 dark 13 15
 nnnnnnnnnnnnn
 nwwwwwwwwwwwn
@@ -377,17 +394,16 @@ nwwnnnwwwwwwn
 nwwwwwwwwwwwn
 nnnnnnnnnnnnn
 
-skills 11 10
-........nnn
-........nnn
-....nnn.nnn
-....nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
+skills 13 9
+........nnn..
+......nnnnn..
+......n.nnn..
+nnn...n......
+nnnnnnn......
+nnn...n......
+......n.nnn..
+......nnnnn..
+........nnn..
 
 crossing 10 7
 ..nnnnnn..
@@ -477,6 +493,18 @@ nnnnnnnnnn
 ..nn..nn..
 ..nn..nn..
 ..nnnnnn..
+nnnnnnnnnn
+nnnnnnnnnn
+
+visit 10 10
+....nnnn..
+....nnnnnn
+....nnnnnn
+....nnnn..
+....nn....
+....nn....
+..nnnnnn..
+.nnnnnnnn.
 nnnnnnnnnn
 nnnnnnnnnn
 

@@ -60,7 +60,7 @@ key.next-line: Далі
 key.next-planet: Наступна
 key.again: Ще раз
 key.easier: Легше +{ore}
-key.hard: Важко
+key.hard: Другий візит
 key.language: Мова
 key.guide: Довідка
 key.title: Krateron
@@ -111,6 +111,7 @@ key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Стежити
 key.talks-once: Діалоги один раз
 key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги
@@ -474,6 +475,8 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
@@ -635,6 +638,9 @@ who.commander: Комендант
 who.siren: Сирена
 who.knight: Лицар
 who.pilot: Пілот
+who.kettle: Чайник
+who.lamp: Ліхтар
+who.bellows: Міх
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -687,7 +693,7 @@ said.off: {what}: вимкнено
 said.go-on: Грати далі
 said.skip: Пропустити
 said.easier: Легше, руда +{ore}
-said.hard-coin: Важко, монета +1
+said.hard-coin: Другий візит, монета +1
 said.another-planet: Інша планета
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -696,7 +702,7 @@ said.points: Рахунок {score}
 said.closed: закрито
 said.open: відкрито
 said.won: здобуто
-said.won-hard: здобуто на важкому рівні
+said.won-hard: здобуто під час другого візиту
 said.final: остання
 said.gives: дає: {gift}
 said.coins: Монети, {now}

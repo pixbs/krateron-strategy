@@ -283,6 +283,69 @@ fn a_line_names_who_speaks_and_a_file_says_what_all_its_planets_say() {
 }
 
 #[test]
+fn a_level_says_what_happens_midway() {
+    let lines = "when round 5 give blue 14 12-13\nwhen land 40 clear 9\nwhen base 4 falls spires 8 9\nland 12-14\n\
+                 wave 4 blue rank1 7\nwhen round 5 blue rank1 14\nwhen land 40 tower 8\nwhen tile 9 taken\n\
+                 when land 40 ore red 5\nwhen land 40 energy blue 3\nwhen land 40 fog off\n\
+                 when land 40 colours ash\nsay midway machine calm\nsay midway3 ring alarm\n\
+                 say again hood calm\nsay hardstart hood worried\nsay visit hood glad\n";
+    let level = read_levels(&format!("{SMALL}{lines}hard when round 3 spires 7\n")).unwrap().remove(0);
+    let one = |when, then: &[Then]| Midway { when, or: None, then: then.to_vec() };
+    let land = [
+        Then::Clear(vec![9]),
+        Then::Tower(vec![8]),
+        Then::Ore(Side::Red, 5),
+        Then::Energy(Side::Blue, 3),
+        Then::FogOff,
+        Then::Colours("ash".into()),
+    ];
+    let round = [Then::Give(Side::Blue, vec![14, 12, 13]), Then::Units(Side::Blue, Rank::One, vec![14])];
+    let wave = one(When::Wave(4), &[Then::Units(Side::Blue, Rank::One, vec![7])]);
+    assert_eq!(
+        *level.first.midway,
+        [
+            one(When::Round(5), &round),
+            one(When::Land(40), &land),
+            one(When::Falls(4), &[Then::Spires(vec![8, 9])]),
+            wave.clone(),
+            one(When::Taken(9), &[]),
+        ]
+    );
+    assert_eq!(level.first.to_string().parse().as_ref(), Ok(&level.first));
+    // One line of hard takes the place of them all, but not of the waves.
+    let hard = level.hard.unwrap().first.midway;
+    assert_eq!(*hard, [wave, one(When::Round(3), &[Then::Spires(vec![7])])]);
+    let level = read_levels(&format!("{SMALL}when tile 9 taken or round 4 ore red 5\nhard when never\n"))
+        .unwrap()
+        .remove(0);
+    let either = Midway { or: Some(When::Round(4)), ..one(When::Taken(9), &[Then::Ore(Side::Red, 5)]) };
+    assert_eq!(*level.first.midway, [either]);
+    assert_eq!(level.first.to_string().parse().as_ref(), Ok(&level.first));
+    assert!(level.hard.unwrap().first.midway.is_empty());
+
+    let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().to_string();
+    assert_eq!(
+        wrong("when turn 5"),
+        "line 16: it happens when `round 5`, `land 40`, `base 31 falls` or `tile 12 taken`"
+    );
+    assert!(wrong("when round 5 rain 3").starts_with("line 16: then comes `spires 12`, `clear 12`"));
+    assert_eq!(wrong("when round 5 spires"), "line 16: here belong tiles");
+    assert_eq!(wrong("wave 4 spires 7"), "line 16: a wave is `wave 4 blue rank1 12 14`");
+    assert_eq!(wrong("when round 5 tower 20"), "line 1: `when round 5`: tile 20 is not land");
+    assert_eq!(wrong("when round 5 ore green 2"), "line 1: `when round 5`: green does not play here");
+    assert_eq!(wrong("when base 7 falls"), "line 1: `when base 7 falls`: no base stands there at the start");
+    assert_eq!(wrong("when tile 1 taken"), "line 1: `when tile 1 taken`: red cannot take it");
+    assert_eq!(
+        wrong("wave 1 blue rank1 7"),
+        "line 1: the first round is the start: what happens midway begins with round 2"
+    );
+    assert_eq!(
+        wrong("wave 4 blue rank1 7\nsay midway"),
+        "line 1: `say midway` has no line `when` of its own"
+    );
+}
+
+#[test]
 fn what_opens_a_cloud_opens_the_galaxies_that_name_none() {
     let map = "cloud home\ngalaxy a\ngalaxy b after a\ngalaxy c after a\n\
                cloud lost after 2 of home\ngalaxy d\ngalaxy e after d";
@@ -337,6 +400,6 @@ fn a_mistake_on_the_map_names_file_and_line() {
     assert_eq!(
         with("say never"),
         "tuff.txt, line 16: somebody speaks at one of: begin, start, claim, ore, skill, energy, dark, rival, base, \
-         falls, warn, holds, count, hold, founds, poor, win, loss"
+         falls, warn, holds, count, hold, founds, poor, win, loss, midway, midway2, midway3, again, hardstart, visit"
     );
 }

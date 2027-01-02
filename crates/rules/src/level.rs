@@ -7,6 +7,8 @@ use std::ops::Range;
 use std::sync::OnceLock;
 
 use crate::ask::needs;
+use crate::fog::Fog;
+use crate::midway::{When, check, comes};
 use crate::random::Random;
 use crate::skill::Skill;
 use crate::state::{Cover, Side, State, Store, TileId};
@@ -31,15 +33,42 @@ pub(crate) const LOGICS: [(&str, Logic); 4] =
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
 /// When somebody speaks.
-const MOMENTS: [&str; 18] = [
-    "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
-    "count", "hold", "founds", "poor", "win", "loss",
+const MOMENTS: [&str; 24] = [
+    "begin",
+    "start",
+    "claim",
+    "ore",
+    "skill",
+    "energy",
+    "dark",
+    "rival",
+    "base",
+    "falls",
+    "warn",
+    "holds",
+    "count",
+    "hold",
+    "founds",
+    "poor",
+    "win",
+    "loss",
+    "midway",
+    "midway2",
+    "midway3",
+    "again",
+    "hardstart",
+    "visit",
 ];
+
+/// What is said when the first, the second and the third thing happens midway.
+pub const MIDWAY: [&str; 3] = ["midway", "midway2", "midway3"];
 
 /// Who speaks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Figure {
     Ring,
+    /// The ring of the other half of basalt. It calls itself Ring too.
+    Other,
     Hood,
     Machine,
     Officer,
@@ -50,10 +79,16 @@ pub enum Figure {
     Siren,
     Knight,
     Pilot,
+    Kettle,
+    /// The keeper of a lighthouse.
+    Lamp,
+    /// The smith.
+    Bellows,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
+    ("other", Figure::Other),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
     ("officer", Figure::Officer),
@@ -63,6 +98,9 @@ const FIGURES: &[(&str, Figure)] = &[
     ("siren", Figure::Siren),
     ("knight", Figure::Knight),
     ("pilot", Figure::Pilot),
+    ("kettle", Figure::Kettle),
+    ("lamp", Figure::Lamp),
+    ("bellows", Figure::Bellows),
 ];
 
 impl fmt::Display for Figure {
@@ -379,6 +417,8 @@ fn read_galaxy(text: &str) -> Result<((Star, u32), Vec<Level>), Mistake> {
             let what = format!("no planet {id} of this galaxy stands before this one");
             return Err(Mistake { line: after.map_or(head.0, |(line, _)| *line), what });
         }
+        // Played hard less may happen: what is said of it is not said then.
+        speaks(&level).map_err(|what| Mistake { line: head.0, what })?;
         if !hard.is_empty() {
             let mut harder = read_level(&head, &replace(plain, &hard), checked)?;
             let told = |rival: &Rival| {
@@ -442,7 +482,18 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         read_level_line(&mut level, &mut stock, words).map_err(mistake(*line))?;
     }
     fill(&mut level.first, stock).map_err(mistake(*head))?;
+    check(&level.first).map_err(mistake(*head))?;
     Ok(level)
+}
+
+/// What is said midway belongs to something that happens.
+fn speaks(level: &Level) -> Result<(), String> {
+    let count = level.first.midway.iter().filter(|midway| !matches!(midway.when, When::Wave(_))).count();
+    let told = |moment: &&&str| level.says.iter().any(|say| say.moment == ***moment);
+    match MIDWAY.iter().skip(count).find(told) {
+        Some(moment) => Err(format!("`say {moment}` has no line `when` of its own")),
+        None => Ok(()),
+    }
 }
 
 fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) -> Result<(), String> {
@@ -537,8 +588,10 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
         }
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
-    match state.sides.iter().find(|&&side| !has_base(side)) {
-        Some(side) => Err(format!("this level has no base for {side:?}")),
-        None => Ok(()),
+    match state.sides.iter().find(|&&side| !has_base(side) && !comes(state, side)) {
+        Some(side) => return Err(format!("this level has no base for {side:?}")),
+        None if state.fog.is_some() => Fog::lay(state),
+        None => {}
     }
+    Ok(())
 }

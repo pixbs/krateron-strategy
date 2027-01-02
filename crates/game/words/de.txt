@@ -72,7 +72,7 @@ key.next-line: Weiter
 key.next-planet: Weiter
 key.again: Von vorn
 key.easier: Leichter +{ore}
-key.hard: Schwer
+key.hard: Zweiter Besuch
 key.language: Sprache
 key.guide: Hilfe
 key.title: Krateron
@@ -124,6 +124,7 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Folgen
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
@@ -411,6 +412,8 @@ skill.learnt: Gelernt.
 skill.you-have: Du hast {ore}.
 skill.learn-first: Lerne erst {skill}.
 skill.win-planet: Gewinne dafür: {planet}.
+skill.has-it: {side} kann es.
+skill.have-it: Sie können es.
 
 gift.free: Frei
 gift.size-6: Größe 6
@@ -550,6 +553,9 @@ who.commander: Kommandant
 who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
+who.kettle: Teekessel
+who.lamp: Laterne
+who.bellows: Blasebalg
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -608,7 +614,7 @@ said.off: {what} aus
 said.go-on: Weiter
 said.skip: Überspringen
 said.easier: Leichter, Erz +{ore}
-said.hard-coin: Schwer, Münze +1
+said.hard-coin: Zweiter Besuch, Münze +1
 said.another-planet: Anderer Planet
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -617,7 +623,7 @@ said.points: {score} Punkte
 said.closed: geschlossen
 said.open: offen
 said.won: gewonnen
-said.won-hard: schwer gewonnen
+said.won-hard: beim zweiten Besuch gewonnen
 said.final: Finale
 said.gives: gibt {gift}
 said.coins: Münzen, {now}

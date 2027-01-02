@@ -53,9 +53,10 @@ key.go-on: Play
 key.next-line: Next
 # Another planet of free play, after a win. Room: 60 pixels, 2 rows.
 key.next-planet: Next
-# The same planet with {ore} more ore, or with sharper rivals. Room: 60 pixels, 2 rows.
+# The same planet with {ore} more ore, after a loss. Room: 60 pixels, 2 rows.
 key.easier: Easier +{ore}
-key.hard: Hard
+# The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
+key.hard: Second visit
 # After the last win of all: the name of the game, to its title. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
@@ -155,6 +156,8 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
+key.follow: Follow
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -504,6 +507,9 @@ skill.learnt: Learnt.
 skill.you-have: You have {ore}.
 skill.learn-first: Learn {skill} first.
 skill.win-planet: Win {planet} to get it.
+# Which rivals have learnt it: one by the name of its side, before several stand their stones.
+skill.has-it: {side} has it.
+skill.have-it: They have it.
 
 # What a planet gives besides skills: more choice in free play.
 gift.free: Free
@@ -684,6 +690,12 @@ who.commander: Commander
 who.siren: Siren
 who.knight: Knight
 who.pilot: Pilot
+# The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
+who.kettle: Kettle
+# The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
+who.lamp: Lamp
+# The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
+who.bellows: Bellows
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
@@ -745,7 +757,7 @@ said.off: {what} off
 said.go-on: Go on
 said.skip: Skip
 said.easier: Easier, ore +{ore}
-said.hard-coin: Hard, coin +1
+said.hard-coin: Second visit, coin +1
 said.another-planet: Another planet
 # A talk and the receipt.
 said.speaks: {who}: {words}
@@ -756,7 +768,7 @@ said.points: Score {score}
 said.closed: closed
 said.open: open
 said.won: won
-said.won-hard: won hard
+said.won-hard: won on the second visit
 said.final: final
 said.gives: gives {gift}
 said.coins: Coins, {now}

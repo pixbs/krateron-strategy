@@ -6,6 +6,10 @@ use std::cell::RefCell;
 
 use game::{Game, Input, Key, Output, Screen};
 
+use wheel::{Event, Meant, Wheel};
+
+mod wheel;
+
 struct Shell {
     game: Game,
     output: Output,
@@ -15,7 +19,8 @@ struct Shell {
 thread_local! {
     static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) };
     static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
-    static SONG: RefCell<Vec<i16>> = const { RefCell::new(Vec::new()) };
+    static WHEEL: RefCell<Wheel> = RefCell::default();
+    static SONG: RefCell<(Option<music::Parts>, Vec<i16>)> = const { RefCell::new((None, Vec::new())) };
 }
 
 fn with<T: Default>(work: impl FnOnce(&mut Shell) -> T) -> T {
@@ -48,22 +53,27 @@ pub extern "C" fn text_length() -> usize {
     TEXT.with_borrow(Vec::len)
 }
 
-/// Makes the song named in the buffer: 16 bit, 32,000 samples a second, left and right in turn, one round long. It takes
-/// a moment and touches nothing of the game, so a worker with a program of its own may call it. An unknown name makes
-/// none, and gives the room of the last one back.
+/// Begins the song named in the buffer. Its parts take a moment and touch nothing of the game, so a worker with a program
+/// of its own may ask for them. An unknown name has none.
 #[unsafe(no_mangle)]
-pub extern "C" fn song() -> *const i16 {
+pub extern "C" fn song() {
     let name = TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned());
-    SONG.with_borrow_mut(|song| {
-        *song = music::named(&name).unwrap_or_default();
-        song.as_ptr()
+    SONG.set((music::parts(&name), Vec::new()));
+}
+
+/// Makes the next part of the song: 16 bit, 32,000 samples a second, left and right in turn.
+#[unsafe(no_mangle)]
+pub extern "C" fn song_part() -> *const i16 {
+    SONG.with_borrow_mut(|(parts, part)| {
+        *part = parts.as_mut().and_then(Iterator::next).unwrap_or_default();
+        part.as_ptr()
     })
 }
 
-/// Samples of the song, those of both sides counted.
+/// Samples of that part, those of both sides counted. 0: the song is over.
 #[unsafe(no_mangle)]
 pub extern "C" fn song_length() -> usize {
-    SONG.with_borrow(Vec::len)
+    SONG.with_borrow(|(_, part)| part.len())
 }
 
 /// The languages of the system: the game speaks the first in the buffer that it knows, `uk-UA,en`, until the player
@@ -138,9 +148,24 @@ pub extern "C" fn pointer(kind: u32, id: u32, x: f32, y: f32) {
     });
 }
 
+/// A wheel event, or two fingers on a trackpad: [`Event`]. `kind`: 1 counts in lines, 2 is a pinch.
 #[unsafe(no_mangle)]
-pub extern "C" fn wheel(x: f32, y: f32, notches: f32) {
-    input(Input::Wheel { x, y, notches });
+pub extern "C" fn wheel(
+    x: f32,
+    y: f32,
+    right: f64,
+    down: f64,
+    old_right: f64,
+    old_down: f64,
+    kind: u32,
+    time: f64,
+) {
+    let (delta, old) = ([right, down], [old_right, old_down]);
+    let event = Event { delta, old, lines: kind == 1, pinch: kind == 2, time };
+    input(match WHEEL.with_borrow_mut(|wheel| wheel.means(event)) {
+        Meant::Notches(notches) => Input::Wheel { x, y, notches: notches as f32 },
+        Meant::Slide([right, down]) => Input::Slide { right: right as f32, down: down as f32 },
+    });
 }
 
 #[unsafe(no_mangle)]

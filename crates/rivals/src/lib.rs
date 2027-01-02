@@ -1,9 +1,12 @@
-//! The rivals. A choice depends only on the state, the rival and the seed, never on the match's own random.
+//! The rivals. A choice depends only on what the side knows of the state, the rival and the seed, never on the match's
+//! own random.
 
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, guard, legal, steps};
+use rules::{
+    Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, guard, known, legal, steps,
+};
 
 use crate::value::{EVEN, closes, value};
 
@@ -36,6 +39,8 @@ impl Mind {
 
     /// The next command, `End` when the turn is over. Each is applied before the next is asked for.
     pub fn choose(&mut self, state: &State) -> Command {
+        // In fog it thinks about no more than it has seen: R-FOG-03.
+        let state = &*known(state, state.side);
         match self.rival.logic {
             Logic::Still => Command::End,
             Logic::Random => self.any(state),

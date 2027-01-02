@@ -25,6 +25,7 @@ const REACH: i32 = 176;
 fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
         Figure::Ring => (word!("who.ring"), Some(Who::Ring)),
+        Figure::Other => (word!("who.ring"), Some(Who::Other)),
         Figure::Hood => (word!("who.hood"), Some(Who::Hood)),
         Figure::Machine => (word!("who.machine"), Some(Who::Lid)),
         Figure::Officer => (word!("who.officer"), Some(Who::Cap)),
@@ -34,10 +35,13 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Siren => (word!("who.siren"), Some(Who::Siren)),
         Figure::Knight => (word!("who.knight"), Some(Who::Knight)),
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
+        Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
+        Figure::Lamp => (word!("who.lamp"), Some(Who::Lamp)),
+        Figure::Bellows => (word!("who.bellows"), Some(Who::Bellows)),
     }
 }
 
-pub(super) fn name(who: Figure) -> &'static str {
+pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
