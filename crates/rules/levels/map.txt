@@ -93,10 +93,13 @@ galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
 # As it will be: jet; slate, mica, pyrite, pumice each after jet; onyx after 3 of these four.
+
+# As it will be: jet; slate, mica, pyrite, pumice each after jet; onyx after 3 of these four.
 cloud lost after home
 
 galaxy jet
 galaxy slate after jet
+galaxy mica after jet
 
 # As it will be: marble; clay, agate, coral, garnet each after marble; krateron after 3 of these four.
 cloud far after lost
