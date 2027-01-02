@@ -140,11 +140,16 @@ fn count(systems: &[Vec<bool>]) -> [usize; 2] {
     [all().filter(|won| **won).count(), all().count()]
 }
 
-/// "7 of 21", or where the name of the galaxy leaves no room for it "7/21".
-fn counted(name: &str, [won, all]: [usize; 2], room: i32) -> String {
+/// How many are won, and the room that is left for the dots: "7 of 21" beside the name, or where that is too long "7/21"
+/// behind them.
+fn counted(name: &str, [won, all]: [usize; 2], room: i32) -> (String, i32) {
     let told = word!("guide.page", page = won, all = all);
-    let fits = text::width(name, false) + 8 + text::width(&told, false) <= room;
-    if fits { told } else { format!("{won}/{all}") }
+    if text::width(name, false) + 8 + text::width(&told, false) <= room {
+        return (told, room);
+    }
+    let told = format!("{won}/{all}");
+    let left = room - 8 - text::width(&told, false);
+    (told, left)
 }
 
 /// From planet to planet in the row of a galaxy, so that all of them fit.
@@ -331,10 +336,11 @@ impl Logbook {
 
 /// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
 fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
-    let told = counted(name, count(systems), room);
+    let (told, dots) = counted(name, count(systems), room);
+    let low = y + if dots < room { text::line_height(false) } else { 0 };
     text::line(picture, name, left, y, false, Tone::Night);
-    text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
-    let (step, mut x) = (step(systems, room), left);
+    text::line(picture, &told, left + room - text::width(&told, false), low, false, Tone::Shade);
+    let (step, mut x) = (step(systems, dots), left);
     for system in systems {
         for won in system {
             let (dot, tone) = (step - 1, if *won { Tone::Red } else { Tone::Glacier });
@@ -478,15 +484,15 @@ mod tests {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
                     let room = wide - 2 * FREE;
-                    for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
-                        assert!(step(&systems, room) >= 4, "{screen:?}: {galaxy}");
-                    }
-                    // Also those that are not on the map yet, with all their planets.
-                    for galaxy in ["cloud.home", "cloud.lost", "cloud.swapped", "cloud.far"].map(story::line)
-                    {
-                        let told = counted(galaxy, [30, 30], room);
-                        let long = text::width(galaxy, false) + text::width(&told, false);
-                        assert!(long + 8 <= room, "{screen:?}: {galaxy} {told}");
+                    let here = won(&crate::map::shown(planets().len(), 0).save);
+                    // Also those that are not on the map yet, with as many planets as a galaxy can have.
+                    let names = ["cloud.home", "cloud.lost", "cloud.swapped", "cloud.far"].map(story::line);
+                    let largest = names.map(|name| (name, vec![vec![true; 5]; 6]));
+                    for (galaxy, systems) in here.into_iter().chain(largest) {
+                        let (told, dots) = counted(galaxy, count(&systems), room);
+                        let step = step(&systems, dots);
+                        assert!(text::width(galaxy, false) <= room, "{screen:?}: {galaxy}");
+                        assert!(step >= 3, "{screen:?}: {galaxy}, {told}, {step}");
                     }
                     for words in all() {
                         assert!(text::rows(words, wide - 2 * FREE) <= 4, "{screen:?}: {words}");
