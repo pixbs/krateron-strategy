@@ -694,8 +694,8 @@ impl Tree {
         if let Some(moment) = &self.moment {
             star::draw_ring(picture, falls, moment.ms - HITS);
         }
-        let others = Skill::ALL.into_iter().filter(|skill| Some(*skill) != self.hand);
-        for skill in others.chain(self.hand) {
+        let rest = Skill::ALL.into_iter().filter(|skill| Some(*skill) != self.hand);
+        for skill in rest.chain(self.hand) {
             self.draw_skill(picture, game, &sky, skill);
         }
         // A stone where the trail of a rival ends: its cuts tell the sides apart without their colours.
