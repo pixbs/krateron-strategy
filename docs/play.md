@@ -110,7 +110,7 @@ Where a level says `fog`: a few planets, for one story each. In free play where 
 
 | Moment | The player sees |
 |---|---|
-| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither. With the line `north` it lies as the other planets with its land |
+| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither. One with the line `north` lies as a planet of the map that has the same land without clouds |
 | A unit goes out | No cloud moves before the turn ends. Then all that is new opens at once |
 | A tap on clouds | The plate: you have not been here yet, no unit goes in before it clears. What can be reached is bright only where one sees |
 | A tile seen before | A step darker, as it was seen last, no units. The plate says so |

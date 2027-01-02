@@ -98,6 +98,12 @@ pub(crate) fn is_home(state: &State, tile: &Tile) -> bool {
     tile.land && (state.fog.is_none() || tile.side == Some(PLAYER))
 }
 
+/// Whether a planet of the map without fog has the same land: then the land is no secret.
+pub(crate) fn is_told(state: &State) -> bool {
+    let land = |state: &State| state.tiles.iter().map(|tile| tile.land).collect::<Vec<_>>();
+    rules::planets().iter().any(|level| level.first.fog.is_none() && land(&level.first) == land(state))
+}
+
 /// What a scene shows of a planet in fog.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Shows {

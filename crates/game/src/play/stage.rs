@@ -984,8 +984,7 @@ impl Opening {
             between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
         };
         if north {
-            // In fog too: the land is known from the other planets that have it, and who sits where does not count.
-            let land = all(&|tile| tile.land);
+            let land = if fog::is_told(state) { all(&|tile| tile.land) } else { land };
             return Self { places: (0..tiles.len()).collect(), middle: small(around(&land)) };
         }
         let mut middle = around(if bases.len() > 1 { &bases } else { &land });
@@ -1321,7 +1320,7 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
-    use std::cell::RefCell;
+    use std::cell::{Cell, RefCell};
 
     use rules::{Free, Random, Side, Tile as Ground, start};
 
@@ -1602,25 +1601,28 @@ mod tests {
         for level in rules::planets() {
             let game = Match::start(level);
             let stage = RefCell::new(Stage::of(&level.first, game.scenery()));
+            let long = Cell::new(0);
             crate::words::in_widest(|| {
                 let (stage, plate) = (&mut *stage.borrow_mut(), covers(&game, &zones).unwrap());
                 (stage.south, stage.room) = (None, None);
                 stage.clears(room, || Some(plate));
                 stage.control.fit(room.frame);
-                let case = format!("planet {}, the plate at {plate}, {:?}", level.id, stage.south);
                 let opens = std::iter::once(stage.opens(0.));
                 let above = stage.globe.above(opens, room.frame, &stage.own, plate);
+                let case = format!("planet {}, the plate at {plate}, {:?}", level.id, stage.south);
                 assert!(!stage.own.is_empty() && above.is_some(), "{case}");
-                if stage.south.unwrap().1 > 0. {
-                    println!("SOUTH {} {} {plate} {}", level.id, level.north, stage.south.unwrap().1);
-                }
-                // Those turn farthest, and the picture says the same.
-                for id in stage.own.clone().into_iter().filter(|_| level.north) {
-                    stage.step(0., room, true);
-                    let spots = stage.spots(stage.ids[id]);
-                    assert!(!spots.is_empty() && spots.iter().all(|[_, y]| *y < plate), "{case}, drawn");
-                }
+                long.set(plate);
             });
+            // Those turn farthest, and the picture says the same.
+            let mut stage = stage.into_inner();
+            if level.north {
+                stage.step(0., room, true);
+                for id in stage.own.iter().map(|place| stage.ids[*place]) {
+                    let spots = stage.spots(id);
+                    let above = spots.iter().all(|[_, y]| *y < long.get());
+                    assert!(!spots.is_empty() && above, "{id} on planet {}", level.id);
+                }
+            }
         }
     }
 
@@ -1635,8 +1637,10 @@ mod tests {
         assert!(first == second && second == last);
         for level in rules::planets().iter().filter(|level| level.first.fog.is_some()) {
             let mut alone = level.first.clone();
-            for tile in alone.tiles.iter_mut().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)) {
-                (tile.side, tile.cover, tile.unit) = (None, Cover::Empty, None);
+            for tile in alone.tiles.iter_mut().filter(|tile| tile.side != Some(PLAYER)) {
+                // The land of this one is known from the two before it.
+                let land = tile.land && level.id == 68;
+                *tile = Ground { land, side: None, cover: Cover::Empty, base_born: None, unit: None };
             }
             assert_eq!(opens(&alone, level.north), opens(&level.first, level.north), "planet {}", level.id);
         }
