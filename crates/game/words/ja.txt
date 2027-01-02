@@ -270,12 +270,13 @@ turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
+starves.ore: 鉱石不足
 starves.text: このターンの終わりに明かりが消え、ユニットを{units}体失う。
 wins.name: あと{turns}ターンで{side}の勝ち
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
 can-win.name: 勝利できる
-can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。続けてもスコアは下がらない。
+can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。この先は何ターン続けてもスコアは下がらない。
 hold.name: 土地は十分
 hold.text: あと{turns}ターン維持すれば勝ち。
 cut.name: 土地が分断された
@@ -327,7 +328,9 @@ lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に�
 lost.cut-many: ユニット{units}体に分断された。基地を作れる空きマスがなかった。
 lost.cut-some: {units}体は分断された。基地を作れる空きマスがなかった。
 lost.dark: 電力が足りず、明かりが消えた。
+lost.no-ore: 鉱石が足りず、明かりが消えた。
 lost.dark-some: {units}体は電力が足りず、明かりが消えた。
+lost.no-ore-some: {units}体は鉱石が足りず、明かりが消えた。
 
 since.took: {side}のランク{rank}に、{thing}を取られた。
 since.took-unit: {side}のランク{rank}に、ランク{lost}を取られた。
@@ -338,6 +341,7 @@ since.it-took-unit: このユニットが、ここのランク{lost}を取った
 since.it-took-both: このユニットが、ここのランク{lost}と{thing}を取った。
 since.base: 基地が落ちた。ここに新しい基地ができた。
 since.dark: 電力が足りず、ユニットの明かりが消えた。
+since.no-ore: 鉱石が足りず、ユニットの明かりが消えた。
 since.cut-off: ユニットが分断された。基地を作れる空きマスがなかった。
 since.land: 1ターン前までは、自分の土地だった。
 
@@ -640,6 +644,8 @@ logbook.ring.1: 数えるのは私の仕事。星を取るのは、あなただ�
 logbook.ring.2: 玄武岩の民は、またひとつになった。次は、外に誰がいるのか見に行こう。
 logbook.ring.3: 今は、ずきんもついて来る。私には、誰も聞かなかった。
 logbook.ring.4: 誰もが、あなたに何かを望んでいた。全部、リストにしてある。
+logbook.other.1: 数えるのは私の仕事。先にそう言ったのは、私だ。
+logbook.other.2: リーダーの取り替えは、どちらも断った。これも、先に言ったのは私だ。
 logbook.hood.1: こっち見ないで。自然にしてて。
 logbook.hood.2: だめとは言わなかったよね。だから、来ちゃった。
 logbook.hood.3: ぼくの話だと、ほとんどぼくがやったことになってるよ。
@@ -659,11 +665,11 @@ logbook.knight.1: これを守ると誓いました。何なのかは、ほぼ�
 logbook.kettle.1: まず座って。いらないって言う人は、小皿ね。
 logbook.level.1: お客様、一名。少々お待ちを。数え直します。
 logbook.needle.1: お静かに。まばたきの音が聞こえます。
+logbook.needle.2: テイク2。考えている音が聞こえます。いい音です。
 logbook.bellows.1: 軽すぎるな。まあ、なんとかしてやれる。
 logbook.cage.1: どうか、お静かに。鳥は少し出ているだけです。
 logbook.plug.1: おつなぎしました。あなた宛てだそうです。
 logbook.plug.2: お客さまの回線は、空けております。何かひと言、どうぞ。
-logbook.other.1: 数えるのは私の仕事。先に言ったのも、私だ。
 logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
 logbook.keep: 何でも隠す民。誰も探していない物まで隠す。
 logbook.saucer: もう誰もいないのに、機械は仕事を続けている。

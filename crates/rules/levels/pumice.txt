@@ -107,6 +107,7 @@ hard goal energy 24
 hard stock blue 8 8
 hard blue 8 10-11 13 61 65 68
 hard blue rank1 61 65
+hard tower 10
 hard par 9
 
 level 73

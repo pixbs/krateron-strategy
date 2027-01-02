@@ -96,6 +96,8 @@ pub struct Win {
     pub coins: u32,
     /// The word of what was found, if it is new: `Level::gives`.
     pub gives: Option<&'static str>,
+    /// The skills before it in its chain that came with it: their own galaxy was left out.
+    pub with: Vec<Skill>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -542,16 +544,6 @@ impl Save {
         given
     }
 
-    /// The coins of a planet that is not on the map now.
-    pub fn coins_kept(&self) -> u32 {
-        let (id, coins) = AWAY;
-        let [best, hard] = [&self.best, &self.hard].map(|list| list.contains_key(&id));
-        if find(planets(), id).is_some() {
-            return 0;
-        }
-        u32::from(best || hard) * coins + u32::from(hard)
-    }
-
     /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
     /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
@@ -574,7 +566,7 @@ impl Save {
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {
-            return Some(Win { score, coins: 0, gives: None });
+            return Some(Win { score, coins: 0, gives: None, with: Vec::new() });
         }
         let open = |save: &Save| -> Vec<u32> {
             planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
@@ -606,7 +598,9 @@ impl Save {
         let gives = self.given().into_iter().find(|word| {
             !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))
         });
-        Some(Win { score, coins: self.coins() - coins, gives })
+        let mut with = self.found();
+        with.retain(|skill| !found.contains(skill) && gives != Some(skill.to_string().as_str()));
+        Some(Win { score, coins: self.coins() - coins, gives, with })
     }
 }
 
@@ -635,9 +629,6 @@ fn favour(value: &str) -> Option<(String, Stand)> {
     let (id, stand) = value.split_once(' ')?;
     Some((id.into(), stand.parse().ok()?))
 }
-
-/// The planet that waits for a later galaxy, and its coins.
-const AWAY: (u32, u32) = (46, 2);
 
 /// The map before the line `map`: how many planets had to be won for a system, its planets in the order they
 /// opened, and what each gave.
@@ -680,6 +671,7 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
                 terms.seats = Some(seats);
             }
             "land" => terms.goal = Some(read_goal(words.next()?)?),
+            "fog" => terms.fog = true,
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -750,13 +742,13 @@ fn goal(goal: Goal) -> String {
     }
 }
 
-/// What stands behind `table`: who sits there, what wins, and three looks.
+/// What stands behind `table`: who sits there, what wins, three looks, and `fog` if it is on.
 fn read_table(line: &str) -> Option<Table> {
     let mut words = line.split(' ');
     let seats = read_seats(words.next()?).filter(|seats| seats.iter().any(|seat| *seat != Seat::Nobody))?;
     let goal = read_goal(words.next()?)?;
-    let looks: Vec<Look> = words.take(3).filter_map(read_look).collect();
-    Some(Table { seats, looks: looks.try_into().ok()?, goal })
+    let looks: Vec<Look> = words.by_ref().take(3).filter_map(read_look).collect();
+    Some(Table { seats, looks: looks.try_into().ok()?, goal, fog: words.next() == Some("fog") })
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -865,9 +857,9 @@ impl fmt::Display for Save {
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
-        let Table { seats, looks, goal } = self.table;
-        let looks = looks.map(look).concat();
-        writeln!(f, "table {} {}{looks}", self::seats(seats), self::goal(goal))?;
+        let Table { seats, looks, goal, fog } = self.table;
+        let (looks, fog) = (looks.map(look).concat(), if fog { " fog" } else { "" });
+        writeln!(f, "table {} {}{looks}{fog}", self::seats(seats), self::goal(goal))?;
         if self.outside {
             writeln!(f, "outside")?;
         }
@@ -909,7 +901,7 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { seats, goal, hard, easier, found, scenery } = game.terms();
+    let Terms { seats, goal, fog, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
     if let Some(seats) = seats {
@@ -918,6 +910,7 @@ fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
     if let Some(goal) = goal {
         write!(f, " land {}", self::goal(*goal))?;
     }
+    write!(f, "{}", if *fog { " fog" } else { "" })?;
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {
         write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;
@@ -1266,7 +1259,11 @@ mod tests {
             // The end of all comes with the last planet, whatever that one gives.
             gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
-        let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
+        let all = planets()
+            .iter()
+            .filter_map(|planet| planet.gives.as_deref())
+            .filter(|gift| *gift != "end")
+            .count();
         assert_eq!(
             (gifts.len(), save.coins()),
             (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
@@ -1288,6 +1285,15 @@ mod tests {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
         }
+    }
+
+    #[test]
+    fn a_win_names_the_skills_that_come_along() {
+        let mut moon = find(planets(), 78).unwrap().clone();
+        moon.first.winner = Some(PLAYER);
+        let mut save = Save { playing: Some(Match::start(&moon)), ..Save::default() };
+        let win = save.win(&moon).unwrap();
+        assert_eq!((win.gives, win.with), (Some("barter"), vec![Skill::Salvage]));
     }
 
     #[test]
@@ -1404,7 +1410,7 @@ mod tests {
         assert_eq!(skills, all);
         assert!(save.given().contains(&"free") && save.given().contains(&"size6"));
         assert_eq!(save.coins(), 10);
-        // The planet that is not on the map any more.
+        // The last planet of all was on that map too.
         let save = twice(&format!("{}hard 46 70\n", old(&[46])));
         assert_eq!((save.coins(), save.given()), (3, vec!["end"]));
     }

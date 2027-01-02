@@ -286,13 +286,14 @@ climbs.name: Os preços sobem
 climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
 climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
 starves.name: Falta energia
+starves.ore: Falta minério
 starves.text units=one: {units} unidade se apaga no fim deste turno e some do planeta.
 starves.text: {units} unidades se apagam no fim deste turno e somem do planeta.
 wins.name: O {side} vence em {turns} turnos
 wins.name turns=1: O {side} vence no próximo turno
 wins.text: Tome mais terra do que ele consegue retomar.
 can-win.name: Você pode vencer
-can-win.text: Vença agora ou jogue até o planeta ser todo seu. Mais turnos não custam pontos.
+can-win.text: Vença agora ou jogue até o planeta ser todo seu. Daqui em diante, turnos não custam pontos.
 hold.name: Terra suficiente
 hold.text turns=one: Segure por mais {turns} turno e você vence.
 hold.text: Segure por mais {turns} turnos e você vence.
@@ -353,8 +354,12 @@ lost.cut-some units=one: {units} unidade ficou isolada, sem casa livre para uma 
 lost.cut-some: {units} unidades ficaram isoladas, sem casa livre para uma base.
 lost.dark: Elas ficaram sem energia.
 lost.dark count=1: Ela ficou sem energia.
+lost.no-ore: Elas ficaram sem minério.
+lost.no-ore count=1: Ela ficou sem minério.
 lost.dark-some units=one: Faltou energia para {units} delas.
 lost.dark-some: Faltou energia para {units} delas.
+lost.no-ore-some units=one: Faltou minério para {units} delas.
+lost.no-ore-some: Faltou minério para {units} delas.
 
 since.took thing=panels: Uma patente {rank} do {side} tomou seus {thing}.
 since.took thing=high-tower: Uma patente {rank} do {side} tomou seu {thing}.
@@ -372,6 +377,7 @@ since.it-took-both thing=high-tower: Tomou sua patente {lost} e seu {thing}.
 since.it-took-both: Tomou sua patente {lost} e sua {thing}.
 since.base: Sua base caiu. Há uma nova aqui.
 since.dark: Faltou energia para sua unidade.
+since.no-ore: Faltou minério para sua unidade.
 since.cut-off: Sua unidade ficou isolada, sem casa livre para uma base.
 since.land: Era sua um turno atrás.
 
@@ -673,6 +679,8 @@ logbook.ring.1: Eu fico com a contagem. Você, com os planetas.
 logbook.ring.2: O basalto voltou a ser um povo só. Agora vamos ver quem mais há lá fora.
 logbook.ring.3: Agora Capuz viaja conosco. Ninguém me perguntou.
 logbook.ring.4: Todos queriam algo de você. Fiz uma lista.
+logbook.other.1: Eu fico com a contagem. Eu disse primeiro.
+logbook.other.2: Nenhum de nós dois trocaria. Isso eu também disse primeiro.
 logbook.hood.1: Não olha para mim. Disfarça.
 logbook.hood.2: Você nunca disse não. Então aqui estou.
 logbook.hood.3: Na minha versão, eu fiz quase tudo.
@@ -692,11 +700,11 @@ logbook.knight.1: Jurei guardar isto. Tenho quase certeza do que é.
 logbook.kettle.1: Primeiro, à mesa. Quem recusar ganha um prato pequeno.
 logbook.level.1: Um visitante. Um momento, vou contar de novo.
 logbook.needle.1: Silêncio, por favor. Dá para ouvir você piscar.
+logbook.needle.2: Take dois. Dá para ouvir você pensar. Que lindo.
 logbook.bellows.1: Você pesa muito pouco. Isso tem jeito.
 logbook.cage.1: Mais baixo, por favor. O pássaro só saiu um instante.
 logbook.plug.1: Ligação completada. Dizem que é para você.
 logbook.plug.2: Deixo a sua linha aberta. É só dizer alguma coisa.
-logbook.other.1: Eu fico com a contagem. Eu disse isso primeiro.
 logbook.basalt: Não constroem: erguem a rocha e a mantêm nivelada.
 logbook.keep: Escondem tudo, até o que ninguém procura.
 logbook.saucer: As máquinas seguem trabalhando, mesmo sem ninguém em casa.

@@ -62,8 +62,8 @@ planets21.name: Twenty-one
 planets21.text: Win 21 planets
 planets50.name: Fifty
 planets50.text: Win 50 planets
-planets75.name: Seventy-five
-planets75.text: Win 75 planets
+planets100.name: One hundred
+planets100.text: Win 100 planets
 hard1.name: Once more
 hard1.text: Win a planet on a second visit
 hard10.name: Sharper

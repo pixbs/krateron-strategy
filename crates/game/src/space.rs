@@ -41,8 +41,8 @@ const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
 const DAYS: u32 = 7;
 
 /// The form of a cloud behind the first one, and whether it is mirrored: so six in a row differ.
-fn form(cloud: usize) -> (Option<usize>, f64) {
-    (Some((cloud - 1) % FORMS.len()), if cloud >= MADE && cloud / FORMS.len() % 2 == 1 { -1. } else { 1. })
+fn form(cloud: usize) -> (usize, f64) {
+    ((cloud - 1) % FORMS.len(), if cloud >= MADE && cloud / FORMS.len() % 2 == 1 { -1. } else { 1. })
 }
 
 /// The lines that make the form of a cloud of so many suns, by their places: both sides of the ring, or from one to the
@@ -50,7 +50,7 @@ fn form(cloud: usize) -> (Option<usize>, f64) {
 fn lines(cloud: usize, count: usize) -> Vec<[usize; 2]> {
     let steps = |far: usize| (far..count).map(move |to| [to - far, to]);
     match form(cloud).0 {
-        Some(0) if count > 2 => [[0, 1], [count - 2, count - 1]].into_iter().chain(steps(2)).collect(),
+        0 if count > 2 => [[0, 1], [count - 2, count - 1]].into_iter().chain(steps(2)).collect(),
         _ => steps(1).collect(),
     }
 }
@@ -310,7 +310,7 @@ impl Space {
             let far = cloud as f64 * self.page / zoom;
             let hub = if upright { [0., -far] } else { [far, 0.] };
             self.hubs.push(hub);
-            let (form, side) = if cloud == 0 { (None, 1.) } else { form(cloud) };
+            let (form, side) = if cloud == 0 { (None, 1.) } else { (Some(form(cloud).0), form(cloud).1) };
             // So many pixels from the middle of what one sees, where there is room as far as this to the right.
             let pixels = |[x, y]: [f64; 2], right: f64| {
                 let x = x * side;

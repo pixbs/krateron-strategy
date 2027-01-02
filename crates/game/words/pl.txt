@@ -273,6 +273,7 @@ climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, któ
 climbs.text thing=tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
 climbs.text thing=high-tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
 starves.name: Za mało energii
+starves.ore: Za mało rudy
 starves.text units=one: {units} oddział zgaśnie po tej turze i przepadnie.
 starves.text units=few: {units} oddziały zgasną po tej turze i przepadną.
 starves.text: {units} oddziałów zgaśnie po tej turze i przepadnie.
@@ -281,7 +282,7 @@ wins.name turns=few: {side} wygrają za {turns} tury
 wins.name: {side} wygrają za {turns} tur
 wins.text: Zajmij więcej ziemi, niż zdołają odbić.
 can-win.name: Możesz wygrać
-can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja. Więcej tur nie obniży wyniku.
+can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja. Od teraz kolejne tury nie obniżą wyniku.
 hold.name: Ziemi wystarczy
 hold.text turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
 hold.text turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
@@ -377,7 +378,9 @@ lost.cut-some units=one: {units} oddział odcięto, a na bazę nie było wolnego
 lost.cut-some units=few: {units} oddziały odcięto, a na bazę nie było wolnego pola.
 lost.cut-some: {units} oddziałów odcięto, a na bazę nie było wolnego pola.
 lost.dark: Zabrakło energii.
+lost.no-ore: Zabrakło rudy.
 lost.dark-some: Bez energii: {units}.
+lost.no-ore-some: Bez rudy: {units}.
 
 # „Niebiescy rangą 2 wzięli twoją bazę.”
 since.took thing=land: {side}: oddział rangi {rank} wziął twoją ziemię.
@@ -408,6 +411,7 @@ since.it-took-both thing=tower: Wziął twój oddział rangi {lost} i wieżę.
 since.it-took-both thing=high-tower: Wziął twój oddział rangi {lost} i wysoką wieżę.
 since.base: Twoja baza padła. Nowa stoi tutaj.
 since.dark: Twojemu oddziałowi zabrakło energii.
+since.no-ore: Twojemu oddziałowi zabrakło rudy.
 since.cut-off: Twój oddział odcięto, a na bazę nie było wolnego pola.
 since.land: Turę temu było twoje.
 
@@ -730,6 +734,8 @@ logbook.ring.1: Ja prowadzę rachubę planet. Ty prowadzisz nas.
 logbook.ring.2: Lud bazaltu znów jest jeden. Teraz zobaczymy, kto jeszcze jest w okolicy.
 logbook.ring.3: Kaptur leci teraz z nami. Nikt mnie nie pytał.
 logbook.ring.4: Wszyscy czegoś od ciebie chcieli. Prowadzę listę.
+logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
+logbook.other.2: Żaden z nas by się nie zamienił. To też powiedziałem pierwszy.
 logbook.hood.1: Nie patrz na mnie. Zachowuj się normalnie.
 logbook.hood.2: Nie usłyszałem „nie”. No to jestem.
 logbook.hood.3: W mojej wersji większość zrobiłem ja.
@@ -749,11 +755,11 @@ logbook.knight.1: Przysiągłem tego strzec. Jestem prawie pewien, co to jest.
 logbook.kettle.1: Najpierw siadać. Kto odmawia, dostaje mały talerz.
 logbook.level.1: Jeden gość. Chwileczkę, przeliczę jeszcze raz.
 logbook.needle.1: Ciszej, proszę. Słychać, jak Państwo mrugają.
+logbook.needle.2: Ujęcie drugie. Słychać, jak Państwo myślą. Pięknie.
 logbook.bellows.1: Za mało ważysz. Coś na to poradzimy.
 logbook.cage.1: Proszę ciszej. Ptak wyleciał tylko na chwilę.
 logbook.plug.1: Połączenie gotowe. Mówią, że to do Państwa.
 logbook.plug.2: Trzymam dla Państwa linię. Wystarczy coś powiedzieć.
-logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
 logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
 logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
 logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.

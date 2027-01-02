@@ -1,0 +1,69 @@
+# Pyrite in Turkish. What a line means: en/pyrite.txt.
+galaxy.pyrite: Pirit
+galaxy.pyrite.loss.1.hood: Bu dövüş için de cevherlerini geri istiyorlar.
+
+planet.66: Makul fiyat
+planet.66.card: Bataklık, göl, dar bir geçit.|Müşteri cevheri geri istiyor.
+planet.66.start.1.hood: Yolumuzun üstünde ufak bir iş var. Burada birkaç müşterim yaşıyor. Arkana bakma. Beni gördüler.
+planet.66.start.2.ring: Müşteri mi? Onlara ne sattın?
+planet.66.start.3.hood: Üssüme giden yolun haritasını. Kimse uğramıyor. Ben de kolay bulunsun istedim.
+planet.66.start.4.ring: Bu harita bomboş, Kukuleta. Cevherlerini geri istiyorlar.
+planet.66.start.5.hood: Herkes kendi çizsin diye boş. Cevheri de kaldırdım. Güvenli bir yere.
+planet.66.start.6.ring: Onlar da alacaklarını kendileri topluyor: bizden aldıkları her matkap ve her panel onlara 2 cevher kazandırıyor.
+planet.66.midway.1.hood: Devamı da geliyor. Bu, güneyden gelen tekne. Epey harita satmıştım.
+planet.66.midway.2.ring: Kaç tane?
+planet.66.midway.3.hood: Dört yüz. Hepsi aynı harita. Çizmesi hiç uzun sürmedi.
+planet.66.win.1.hood: Sakinleştiler. Onlara ikinci bir harita sözü verdim. Çizecek yeri daha bol.
+planet.66.win.2.ring: Cevherlerini geri vereceksin.
+planet.66.win.3.hood: O güvenli yerin neresi olduğunu hatırlar hatırlamaz. Ama bak, neler bırakmışlar. Matkap, panel. Bunları kimse istemez.
+planet.66.win.4.hood: Ben buna Ganimet diyorum. Tanesi 2 cevher. Senin olsun. Ben yalnızca küçük bir pay alırım.
+planet.66.win.5.ring: Ona pay yok. Ganimet senin: aldığın her matkap, panel ve kule 2 cevher kazandırır.
+planet.66.again.1.hood: Yine onlar. Söyle onlara, ben o değilim. Etrafta bir sürü kukuleta var.
+planet.66.hardstart.1.hood: Haritada küçük yazıları aramışlar. Yokmuş. Şimdi iki kat kızgınlar.
+planet.66.hardstart.2.ring: İkinci bir tekne erkenden yanaşacak. Bu dövüş için cevher de biriktirmişler.
+planet.66.visit.1.hood: En iyi müşterilerim. İkinci|haritayı da satın aldılar.
+
+planet.67: Düz çizgi
+planet.67.card: Bataklık, göl, dar bir geçit.|Dümdüz bir çizgi çektiler.
+planet.67.start.1.hood: Yeni bir gezegen. Bambaşka. Bak, burada göl solda.
+planet.67.start.2.ring: Bir öncekinin tıpatıp aynısı. Bataklık, göl, dar geçit. Bu güneşin bütün gezegenleri böyle.
+planet.67.start.3.hood: İşte bu yüzden hepsine tek harita yetiyor. Ben israfı sevmem.
+planet.67.start.4.hood: Buradaki müşteriler haritaya dümdüz bir çizgi çekip onu inşa etmiş. Üssüme giden yol diye geçiş ücreti alıyorlar.
+planet.67.start.5.ring: Bataklığın bir ucundan öbür ucuna altı bina, matkaplar ve paneller. Çizgi dosdoğru göle giriyor.
+planet.67.start.6.ring: Ganimet becerisi artık sende: aldığın her bina 2 cevher. Çizgiyi parça parça al. Masrafını kendi çıkarır.
+planet.67.midway.1.ring: Çizgi burada, suyun kıyısında kesiliyor. Karşı kıyıda devam ediyor.
+planet.67.midway.2.hood: Gölün kurumasını bekliyorlar. Bak, ücret kutusunu bırakmışlar. 4 cevher.
+planet.67.win.1.hood: Çizgi gitti. Artık kimse üssümü gölün dibinde sanmaz.
+planet.67.win.2.ring: O çizgiyi kendileri çekti, sonuna kadar da yürüdüler. Onunla gurur duyuyorlardı.
+planet.67.win.3.hood: Güzel çizgiydi. Dümdüzdü. Ben olsam çizemezdim.
+planet.67.win.4.ring: Sen zaten hiçbir şey çizmemişsin, Kukuleta. Bunların kopyalandığı ilk harita nerede?
+planet.67.win.5.hood: Matbaamda. Duvarda asılı. Gerçeğiyle birebir aynı.
+planet.67.again.1.hood: Çizgi geri mi gelmiş? Hayır. Ben artık her yerde çizgi görüyorum.
+planet.67.hardstart.1.hood: Çizgiyi yeniden çekmişler. Silinmesin diye de üstüne birilerini dikmişler.
+planet.67.hardstart.2.ring: Her iki binadan birinde bir birim duruyor. Önce bir birimini 2. rütbeye yükselt, sonra çizgiye geç.
+planet.67.visit.1.hood: Çizgi gitti. Yürürken daire|çiziyorlar. Bu bir başlangıç.
+
+planet.68: Matbaa
+planet.68.card: Bataklık, göl, dar bir geçit.|Hepsi siste. Yolu biliyorsun.
+planet.68.start.1.hood: Üssüm artık burada. Taşındım. Matbaa bodrumda, ilk harita da duvarında asılı.
+planet.68.start.2.ring: O haritayı görmek istiyorum. Ama hiçbir şey göremiyorum. Yerden göğe kadar sis.
+planet.68.start.3.hood: Burası hep böyledir. Eski tayfam bu sisin içinde harita basıyor. Şikâyete geldik sanacaklar.
+planet.68.start.4.ring: Aynı bataklık, aynı göl, aynı geçit. Bu toprağı iki kez aldık. Yolu haritasız da biliyorsun.
+planet.68.start.5.hood: Tek kelime etmiyor. Evet demek bu.
+planet.68.midway.1.hood: Matbaam. İşte orada, duvarda: ilk harita. Bütün kopyalar ondan çıktı.
+planet.68.midway.2.ring: Bu da boş.
+planet.68.midway.3.hood: Boş değil. Gerçeğiyle birebir aynı. Burada, bu pencerenin önünde çizdim. Ne gördüysem o.
+planet.68.midway.4.ring: Sisi çizmişsin. Peki pencerenin altındaki bu kutu ne?
+planet.68.midway.5.hood: Kasa. Demek o güvenli yer burasıymış. 8 cevher. Bir yere koyduğumu biliyordum.
+planet.68.win.1.ring: Gezegene bak. Sisin içinde tek bir kırmızı çizgi, karaya çıktığımız yerden senin kapına kadar.
+planet.68.win.2.hood: Bu bir harita. Sen harita çizdin. Benim gezegenimde.
+planet.68.win.3.ring: Sen onlara kâğıt sattın. Yolu, senin için dövüşen çizdi.
+planet.68.win.4.hood: O zaman artık beni bulabilirler. Dört yüzü birden. Benim tek sandalyem var.
+planet.68.win.5.ring: Cevherleri de yine sende. Geri ver.
+planet.68.win.6.hood: Hepsini mi?
+planet.68.win.7.ring: Hepsini.
+planet.68.win.8.hood: O zaman gezmek bedava. Oturmak 1 cevher.
+planet.68.again.1.hood: Yolu biliyorsun. Ben arkandan gelirim. Her zamanki gibi.
+planet.68.hardstart.1.hood: Baskı makinelerinin yerini değiştirmişler. Orada ışık daha iyiymiş. Orası da sis.
+planet.68.hardstart.2.ring: Toprak bildiğin gibi. Ama onlar şimdi nerede, kimse bilmiyor.
+planet.68.visit.1.hood: Her gün ziyaretçi. Sandalye|dolu. Ben ayaktayım.

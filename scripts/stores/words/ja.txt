@@ -58,8 +58,8 @@ planets21.name: 二十一
 planets21.text: 21の星で勝つ
 planets50.name: 五十
 planets50.text: 50の星で勝つ
-planets75.name: 七十五
-planets75.text: 75の星で勝つ
+planets100.name: 百
+planets100.text: 100の星で勝つ
 hard1.name: もう一度
 hard1.text: 再訪した星で勝つ
 hard10.name: もっと鋭く

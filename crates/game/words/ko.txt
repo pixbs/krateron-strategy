@@ -272,12 +272,13 @@ turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
+starves.ore: 광석 부족
 starves.text: 이번 턴이 끝나면 불이 꺼져 유닛 {units}개를 잃는다.
 wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
 wins.text: 상대가 다 되찾지 못할 만큼 땅을 빼앗자.
 can-win.name: 이길 수 있다
-can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 더 해도 점수는 줄지 않는다.
+can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 이제부터는 더 해도 점수가 줄지 않는다.
 hold.name: 땅은 충분하다
 hold.text: {turns}턴만 더 지키면 이긴다.
 cut.name: 땅이 끊겼다
@@ -329,7 +330,9 @@ lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 
 lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
 lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 lost.dark: 전기가 없어서 불이 꺼졌다.
+lost.no-ore: 광석이 없어서 불이 꺼졌다.
 lost.dark-some: 유닛 {units}개는 전기가 없어서 불이 꺼졌다.
+lost.no-ore-some: 유닛 {units}개는 광석이 없어서 불이 꺼졌다.
 
 since.took: {side} 랭크 {rank} 유닛에게 {thing}을 빼앗겼다.
 since.took thing=base: {side} 랭크 {rank} 유닛에게 {thing}를 빼앗겼다.
@@ -348,6 +351,7 @@ since.it-took-both thing=base: 이 유닛이 여기 있던 랭크 {lost} 유닛�
 since.it-took-both thing=spires: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
 since.base: 내 기지가 무너졌다. 여기 새 기지가 섰다.
 since.dark: 전기가 없어서 내 유닛의 불이 꺼졌다.
+since.no-ore: 광석이 없어서 내 유닛의 불이 꺼졌다.
 since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 since.land: 한 턴 전에는 내 땅이었다.
 
@@ -651,6 +655,8 @@ logbook.ring.1: 숫자는 내가 챙길게요. 별은 그쪽이 챙기세요.
 logbook.ring.2: 우리 현무암은 다시 하나예요. 이제 저 밖에 또 누가 있는지 보죠.
 logbook.ring.3: 이제 후드도 같이 다녀요. 나한테는 아무도 묻지 않았어요.
 logbook.ring.4: 다들 그쪽한테 바라는 게 있었어요. 목록은 내가 갖고 있어요.
+logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
+logbook.other.2: 우리는 둘 다 안 바꿔요. 그 말도 내가 먼저 했어요.
 logbook.hood.1: 나 보지 마. 자연스럽게 굴어.
 logbook.hood.2: 싫다고는 안 했잖아. 그래서 나 왔어.
 logbook.hood.3: 내가 얘기하면, 거의 다 내가 한 일이 돼.
@@ -670,11 +676,11 @@ logbook.knight.1: 이것을 지키기로 맹세했습니다. 이것이 무엇인
 logbook.kettle.1: 일단 앉아. 싫다는 사람은 작은 접시야.
 logbook.level.1: 손님 한 분. 잠시만요, 다시 세겠습니다.
 logbook.needle.1: 조용히 해 주십시오. 눈 깜박이는 소리가 들립니다.
+logbook.needle.2: 테이크 2. 생각하시는 소리가 들립니다. 좋네요.
 logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
 logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
 logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
 logbook.plug.2: 선은 늘 비워 둡니다. 말씀만 하시면 됩니다.
-logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
 logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.

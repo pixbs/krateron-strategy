@@ -259,7 +259,10 @@ fn bare(state: &State, at: TileId) -> Words {
         return Words::new(word!("spires.name"), word!("spires.text"));
     }
     if tile.side == Some(PLAYER) {
-        return own(state, tile.cover);
+        let words = own(state, tile.cover);
+        // Under a unit it is not empty.
+        let under = tile.unit.is_some() && tile.cover == Cover::Empty;
+        return if under { Words::new(word!("lesson-name.land"), words.text) } else { words };
     }
     let thing = thing_of(tile.cover);
     let name = match tile.side {
@@ -529,7 +532,9 @@ fn told(state: &State, lost: &Lost) -> Option<Words> {
     let fell = if fell { word!("lost.cut-some", units = cut_off) } else { String::new() };
     let starved = match dark {
         0 => String::new(),
+        _ if dark == count && lost.no_ore => word!("lost.no-ore", count = count),
         _ if dark == count => word!("lost.dark", count = count),
+        _ if lost.no_ore => word!("lost.no-ore-some", units = dark),
         _ => word!("lost.dark-some", units = dark),
     };
     let gone = word!("lost.all", list = words::list(&gone));
@@ -566,7 +571,8 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
     } else if lost.bases.iter().any(|(_, to)| *to == at) {
         word!("since.base").into()
     } else if lost.dark.contains(&at) {
-        word!("since.dark").into()
+        let words: &str = if lost.no_ore { word!("since.no-ore") } else { word!("since.dark") };
+        words.into()
     } else if lost.cut_off.contains(&at) {
         word!("since.cut-off").into()
     } else if lost.land.contains(&at) {
@@ -585,8 +591,9 @@ fn wave(state: &State, side: Side, rank: Rank) -> Words {
     Words::new(name, word!("wave.text"))
 }
 
-fn starves(units: usize) -> Words {
-    Words::new(word!("starves.name"), word!("starves.text", units = units))
+fn starves(units: usize, no_ore: bool) -> Words {
+    let name = if no_ore { word!("starves.ore") } else { word!("starves.name") };
+    Words::new(name, word!("starves.text", units = units))
 }
 
 /// What the player has in hand.
@@ -605,7 +612,13 @@ pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
 /// Nothing is chosen, and units will starve.
 pub(crate) fn dark(game: &Match) -> Option<Words> {
     let count = game.answers().dark.len();
-    (count > 0 && knows_energy(game.state())).then(|| starves(count))
+    (count > 0 && knows_energy(game.state())).then(|| starves(count, lacks_ore(game)))
+}
+
+/// Units will starve, and energy is not what they lack.
+pub(crate) fn lacks_ore(game: &Match) -> bool {
+    let dark = &game.answers().dark;
+    !dark.is_empty() && dark.iter().all(|at| rules::lacks_ore(game.state(), *at))
 }
 
 /// While a rival moves.
@@ -633,7 +646,11 @@ pub(crate) fn pressed(game: &Match, hand: &Hand, press: Option<Press>) -> Option
         _ => return None,
     };
     let [dark, _] = hand.starved(game, press);
-    Some(if dark.len() > game.answers().dark.len() { starves(dark.len()) } else { words })
+    if dark.len() <= game.answers().dark.len() {
+        return Some(words);
+    }
+    let next = hand.done(game, press)?;
+    Some(starves(dark.len(), dark.iter().all(|at| rules::lacks_ore(&next, *at))))
 }
 
 /// Of all realms together.
@@ -827,7 +844,7 @@ fn all() -> Vec<Words> {
         state.tiles[HERE].cover = Cover::Empty;
     }
     all.extend(things.map(|what| thing(&state, what)));
-    all.extend([again(3), starves(1), starves(12)]);
+    all.extend([again(3), starves(1, false), starves(12, false), starves(12, true)]);
     all.push(Words::new(word!("dear.name"), word!("dear.ore", price = 14, ore = 12)));
     all.push(Words::new(word!("dear.name"), word!("dear.energy", price = 3, energy = 1)));
     let yellow = side(&state, Side::Yellow);
@@ -1024,6 +1041,18 @@ mod tests {
             // The sky ends it.
             play.hand(&mut shared, None);
             assert_eq!(play.says(shared.save.playing.as_ref().unwrap()), None);
+        }
+    }
+
+    #[test]
+    fn who_lacks_ore_does_not_read_of_energy() {
+        for (store, name) in [("store 40 3 0", "Too little energy"), ("store 40 2 20", "Too little ore")] {
+            let first = super::super::hand::land(&format!("red 6 38-42\nred rank3 38 39 41 42\n{store}"));
+            let game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+            assert_eq!(dark(&game).unwrap().name, name);
+            assert_eq!(super::super::lesson::hungry(&game).is_some(), !lacks_ore(&game));
+            // And the land under a unit is not called empty.
+            assert_eq!(chosen(&game, Chosen::Tile(38)).name, "Land");
         }
     }
 

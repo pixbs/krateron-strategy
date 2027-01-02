@@ -45,7 +45,7 @@ planet.33.start.1.ring: O líder azul tem a base principal aqui. Uma patente 2 e
 planet.33.start.2.ring: Aprenda a Patente 2 aqui também, promova uma unidade e tome a base do Azul antes que ele tome a sua.
 planet.33.start.3.ring: Sua broca troca 3 de energia por 2 de minério. Painéis você já tem aqui: cada um alimenta duas unidades.
 planet.33.base.1.ring: Sua base caiu. No lugar dela há uma nova, mais pobre. Cuide bem dela.
-planet.33.poor.1.ring: Sobra energia, falta minério. Uma broca troca 3 de energia por 2 de minério a cada turno.
+planet.33.poor.1.ring: Sobra energia, falta minério. Uma broca troca 3 de energia por 2 de minério a cada turno. É uma das técnicas.
 planet.33.win.1.ring: O basalto voltou a ser um povo só. A broca é sua.
 planet.33.win.2.ring: O líder azul pediu emprego. Eu disse: "Conte as agulhas de rocha."
 planet.33.win.3.ring: Uma mensagem. De um tal de Capuz. Diz que é urgente, e muito triste.

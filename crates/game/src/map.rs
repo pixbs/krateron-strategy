@@ -1553,7 +1553,13 @@ impl Map {
         }
         let camera = self.camera(space);
         let first = || space.opened(&camera, self.time).and_then(|galaxy| within(galaxy).next());
-        if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
+        // From one planet to the next the nearer one counts. Between a sun and a planet the way may lead close by
+        // another one: there it is the one in hand.
+        let goes_on = self.flight.as_ref().is_some_and(|flight| {
+            matches!(flight.to, At::Planet(_)) && space.approached(&flight.from, self.time).is_some()
+        });
+        let near = space.approached(&camera, self.time).map(|near| if goes_on { near } else { self.hand });
+        if let Some(planet) = near.or_else(first) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
@@ -1791,7 +1797,15 @@ impl Map {
         let [x, y, wide, _] = place;
         let has = self.worlds[self.hand].stands >= Stands::Won;
         plate::bare(picture, place);
-        looks_out(picture, [x + 38, y + 38], gift.stands, if has { Tone::Glacier } else { Tone::Shade });
+        let (middle, face) = ([x + 38, y + 38], if has { Tone::Glacier } else { Tone::Shade });
+        if gift.is_sign {
+            let (sign, ink) = (gift.stands, if has { Tone::Night } else { Tone::Snow });
+            shape::hexagon(picture, middle, LOOKS, [face, Tone::Night]);
+            let corner = [middle[0] - sign.width / 2, middle[1] - sign.height / 2];
+            sign.draw(picture, corner[0], corner[1], Paint { ink: Some(ink), ..Paint::default() });
+        } else {
+            looks_out(picture, middle, gift.stands, face);
+        }
         let left = x + if zones.upright { ASIDE } else { ASIDE - 4 };
         let whose = if has { word!("map.you-have") } else { word!("map.you-get") };
         // Lying the page sign stands beside the first row.
@@ -2155,10 +2169,12 @@ impl Place for Map {
             let fresh = shared.stale || moves;
             return Frame { fresh, next: self.pause.next(still), go: self.go.take() };
         }
-        let mut moves = self.step(ms, still, &space);
+        let moves = self.step(ms, still, &space);
         if let Some(hard) = self.plays.take_if(|_| self.flight.is_none()) {
+            // Without a picture of the map in between: its name and its keys would flash up.
             self.play(hard, shared);
-            moves = true;
+            let go = self.leave(0., picture, &zones, &space);
+            return Frame { fresh: true, next: Some(0.), go };
         }
         let now = self.time * 1000.;
         let keys: Vec<_> = self.keys().iter().rev().map(|(item, ..)| (*item, self.meant(*item))).collect();
@@ -2438,6 +2454,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("map-galena", || rests(At::Sun(2), some())),
     ("map-tower", || gives("tower", false)),
     ("map-high-tower", || gives("high", true)),
+    ("map-ram", || gives("ram", false)),
     ("map-flint", || rests(At::Sun(4), some())),
     ("space-sun", || rests(At::Sun(3), some())),
     ("space-planet", || rests(At::Planet(8), some())),

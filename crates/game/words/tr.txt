@@ -258,12 +258,13 @@ turn.name: Sıra: {side}
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor
+starves.ore: Cevher yetmiyor
 starves.text: {units} birim bu turdan sonra söner ve yok olur.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} tur kaldı
 wins.text: Sonra kazanırlar. Öyle çok toprak al ki hepsini geri alamasınlar.
 can-win.name: Kazanabilirsin
-can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Fazla turlar puanını düşürmez.
+can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Bundan sonraki turlar puanını düşürmez.
 hold.name: Toprak yeter
 hold.text: {turns} tur daha tut, sonra kazanırsın.
 cut.name: Toprağın bölündü
@@ -317,7 +318,10 @@ lost.cut-many: {units} birim bağlantını kesti. Üs için boş karo kalmadı.
 lost.cut-some: {units} birimin bağlantısı kesildi. Üs için boş karo kalmadı.
 lost.dark: Enerjileri yoktu.
 lost.dark count=1: Enerjisi yoktu.
+lost.no-ore: Cevherleri yoktu.
+lost.no-ore count=1: Cevheri yoktu.
 lost.dark-some: {units} birimin enerjisi yoktu.
+lost.no-ore-some: {units} birimin cevheri yoktu.
 
 # A tile that a rival took since your last turn. The thing stands last, so it needs no ending.
 since.took: {side}, {rank}. rütbeyle senden aldı: {thing}.
@@ -328,6 +332,7 @@ since.it-took-unit: Senin {lost}. rütbeden bir birimini aldı.
 since.it-took-both: Senden aldı: {lost}. rütbeden bir birim ve {thing}.
 since.base: Üssün düştü. Burada yenisi duruyor.
 since.dark: Biriminin enerjisi yoktu.
+since.no-ore: Biriminin cevheri yoktu.
 since.cut-off: Biriminin bağlantısı kesildi, üs için boş karo kalmadı.
 since.land: Bir tur önce senindi.
 
@@ -640,6 +645,8 @@ logbook.ring.1: Hesabı ben tutarım, gezegenleri sen.
 logbook.ring.2: Bazalt halkı yeniden bir. Bakalım dışarıda başka kimler var.
 logbook.ring.3: Kukuleta artık bizimle geliyor. Bana soran olmadı.
 logbook.ring.4: Hepsi senden bir şey istedi. Listesini tuttum.
+logbook.other.1: Hesabı ben tutarım. Bunu ilk ben söyledim.
+logbook.other.2: İkimiz de takas etmezdik. Bunu da ilk ben söyledim.
 logbook.hood.1: Bana bakma. Normal davran.
 logbook.hood.2: Hiç hayır demedin. Ben de geldim işte.
 logbook.hood.3: Benim hikâyemde işin çoğunu ben yaptım.
@@ -659,11 +666,11 @@ logbook.knight.1: Bunu korumaya yemin ettim. Ne olduğundan neredeyse eminim.
 logbook.kettle.1: Önce bir otur. Hayır diyene küçük tabak.
 logbook.level.1: Bir ziyaretçi. Bir dakika, yeniden sayıyorum.
 logbook.needle.1: Sessiz olun lütfen. Gözünüzü kırptığınızı duyuyorum.
+logbook.needle.2: Kayıt iki. Düşündüğünüzü duyuyorum. Ne güzel.
 logbook.bellows.1: Çok hafifsin. Bunun bir çaresi var.
 logbook.cage.1: Lütfen alçak sesle. Kuş yalnızca biraz dışarı çıktı.
 logbook.plug.1: Bağlandınız. Sizi arıyorlarmış.
 logbook.plug.2: Hattınızı açık tutuyorum. Bir şey söylemeniz yeter.
-logbook.other.1: Hesabı ben tutarım. Bunu önce ben söyledim.
 logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
 logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
 logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.

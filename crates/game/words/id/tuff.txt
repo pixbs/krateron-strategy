@@ -53,7 +53,7 @@ planet.33.start.1.ring: Ini markas besar mereka. Unit pangkat 2 bisa masuk marka
 planet.33.start.2.ring: Pelajari lagi di sini, naikkan satu unit, dan rebut markas mereka duluan.
 planet.33.start.3.ring: Bormu: 3 energi jadi 2 bijih. Kamu punya Panel: satu untuk dua unit.
 planet.33.base.1.ring: Markasmu jatuh. Yang baru sudah berdiri, tapi lebih miskin. Jaga baik-baik.
-planet.33.poor.1.ring: Energimu banyak, bijihmu sedikit. Satu bor mengubah 3 energi jadi 2 bijih.
+planet.33.poor.1.ring: Energimu banyak, bijihmu sedikit. Satu bor mengubah 3 energi jadi 2 bijih. Bor itu salah satu keahlian.
 planet.33.win.1.ring: Kaum basal bersatu lagi. Bornya sekarang milikmu.
 planet.33.win.2.ring: Pemimpin mereka minta pekerjaan. Kubilang: hitung karang saja sana.
 planet.33.win.3.ring: Ada pesan. Dari yang namanya Tudung. Katanya mendesak, dan sedih sekali.

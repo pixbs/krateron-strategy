@@ -1,0 +1,67 @@
+# Clay in Japanese. What a line means: en/clay.txt.
+# Safe: 安全. Nothing happened: 何も起きない, 何も起きなかった, and at the end 何か起きた. Armour: 鎧. The forge: 炉. Not a scratch: 傷ひとつない.
+# Bellows: a kind craftsman, だ, よ, して. What is his is うちの, no word for "I" or "you". Ring to him です and ます.
+galaxy.clay: 粘土
+galaxy.clay.loss.1.bellows: 負けたね。でもほら、傷ひとつない。ゆっくり休んで、またおいで。
+
+planet.112: 試着
+planet.112.card: ずきんが鎧をほしがっている。|まず、鎧を養う土地がいる。
+planet.112.start.1.bellows: やけどに気をつけて。うちの鎧は、作るたびに重くなる。着た人には何も起きない。
+planet.112.start.2.hood: ひとつ、ちょうだい。安全なのを。
+planet.112.start.3.bellows: 鎧はよく食う。ここはお客の土地だ。養える土地を20マス取ったら、作るよ。
+planet.112.start.4.ring: 客の鎧はランク3だ。何でも取るが、取られない。よけて、空いた土地を取ろう。
+planet.112.midway.1.bellows: この土地なら養える。ほら、最初のだ。今まででいちばん軽い。自慢にはならない。
+planet.112.midway.2.hood: ぼくのは？
+planet.112.midway.3.bellows: そっちは時間がかかる。安全なのを、って注文だからね。
+planet.112.win.1.bellows: 傷ひとつない。自分で言うのもなんだが、いい仕事だ。
+planet.112.win.2.bellows: ずきん、そっちもできたよ。少し重くしておいた。不安そうだったから。
+planet.112.win.3.hood: ぴったりだ。これで安全。ねえ、誰か、この段を上るの手伝ってくれない？
+planet.112.again.1.bellows: また試着かい？あれから何も起きてないよ。それがいちばんだ。
+planet.112.hardstart.1.bellows: 軽い鎧のお客から苦情が来た。軽すぎるって。で、もうふたり重いのにしたよ。
+planet.112.visit.1.bellows: あれから何も起きてない。|それがいちばんだ。
+
+planet.113: もっと重い鎧
+planet.113.card: ユニットは全部、鎧を着た。|土地が生むより、多く食う。
+planet.113.start.1.bellows: 徹夜したよ。ユニットはみんな、もう重いのを着てる。いや、お礼はいらない。
+planet.113.start.2.hood: 足の感覚がないんだ。つまり、安全ってことだよね？
+planet.113.start.3.ring: ランク3は毎ターン電力2と鉱石1を食う。3体に土地は1体分。軽い鎧の客から取ろう。
+planet.113.midway.1.bellows: 中のみんな、顔色が悪いね。炉の熱を分けよう。分けられるのは、これで最後だ。
+planet.113.win.1.bellows: みんな腹いっぱいで、何も起きなかった。言ったとおりだろう。
+planet.113.win.2.ring: 3体を養うのに、星を半分取りました。
+planet.113.win.3.bellows: うん。重いのはよく食う。先週の炉は、もっと熱かった。熱を全部食われるんだ。
+planet.113.again.1.bellows: まだ着てるね。まあ座って。ああ、座れないか。なら立ってて。そのほうが安全だ。
+planet.113.hardstart.1.bellows: 留守の間に、もっと重くしておいたよ。ひとつ残らず。前より少しよく食う。
+planet.113.visit.1.bellows: うちの星を半分食われたよ。|でも、みんな安全だ。
+
+planet.114: いちばん重い鎧
+planet.114.card: ここでは誰も動けない。|立っているだけで、向こうが勝つ。
+planet.114.start.1.bellows: 最高傑作だ。着たら、まったく動けない。だから何も、本当に何も起きない。
+planet.114.start.2.hood: ぼく、もう中にいるんだ。断ろうとしたのに、ふいごのほうが早かった。
+planet.114.start.3.ring: 星の大半は客の土地だ。3ターンで負ける。ずきんも出られない。間のマスを取ろう。
+planet.114.midway.1.bellows: 聞いて。槌の音がしない。炉が消えそうだ。離れられないし、誰も来られない。
+planet.114.win.1.bellows: みんな明かりが消えたね。鎧が節電してるんだ。中は大丈夫だよ。たぶん。
+planet.114.win.2.hood: ぼくのは、ついてるって。自分じゃ見えないけど、ふいごがそう言うんだ。
+planet.114.win.3.ring: 土地は取った。ずきん、今出してやる。これは、どこから開けるんです？
+planet.114.win.4.bellows: 炉のそばで、熱いときに。溶接しておいたんだ。安全のために。
+planet.114.again.1.bellows: みんな、まだ立ってるよ。誰も動かず、苦情もない。せっかくだ、試着していきな。
+planet.114.hardstart.1.bellows: いちばん重い鎧に、また注文だ。よく売れるよ。苦情を言いに戻ったお客はいない。
+planet.114.visit.1.bellows: あれから誰も動いてない。|苦情は一件もなし。
+
+planet.115: 冷えた炉
+planet.115.card: 炉は冷えてしまった。|ずきんは鎧から出られない。
+planet.115.start.1.bellows: 炉が冷えた。いくら吹いても、燃料を運べる者がいない。みんな安全すぎるんだ。
+planet.115.start.2.hood: リング。ぼく、もう出たい。お願いします。
+planet.115.start.3.ring: 炉は真ん中、ガラスのとがった岩の下だ。取れば火がつく。熱で鎧は開く。
+planet.115.start.4.ring: 火を保つには、毎ターン電力24が要る。軽い鎧の客も、同じ土地をねらっている。
+planet.115.midway.1.bellows: 燃えてる！聞こえる？鎧が開く音だ。もう3人出てきた。手伝うって。速いなあ。
+planet.115.midway.2.ring: 残りは自分の家の前に立っている。ランク2で家を取れば、その鎧も開く。
+planet.115.win.1.bellows: みんな出てきた。炉はもう消えないよ。残り火を少し、きみの店に持っていって。
+planet.115.win.2.hood: 足の感覚がある。会いたかったよ、2本とも。
+planet.115.win.3.bellows: ひとり、出たとたんに転んだ。何か起きたんだ。何年も、何も起きなかったのに。
+planet.115.win.4.ring: 笑っています。
+planet.115.win.5.bellows: ほんとだ。あの中では、何も起きなかった。そこがいいところだと思ってたよ。
+planet.115.win.6.hood: ぼくは星三つぶん、何も起きなかった。最悪だったよ。
+planet.115.win.7.bellows: 次のは、軽くするよ。少しだけ。誰にも言わないで。
+planet.115.again.1.bellows: みんな、自分の足で火にあたりに来るよ。今はコート掛けを作ってる。軽いもんだ。
+planet.115.hardstart.1.bellows: ひとりが、前の鎧がいいって。そしたら、みんなも。炉はまた冷えたよ。
+planet.115.visit.1.bellows: まだ燃えてるよ。あたりにおいで。|やけどに気をつけて。

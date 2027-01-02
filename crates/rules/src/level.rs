@@ -253,6 +253,8 @@ pub struct Level {
     pub colours: Option<String>,
     /// It opens with north up and its land in the middle. Else the base of the player lies low.
     pub north: bool,
+    /// Taking a base is what it is about: who runs straight at one may win.
+    pub raid: bool,
     /// Its rivals choose as they do on the planet with this number. None: on its own.
     pub like: Option<u32>,
     /// The first moment, all but the random generator.
@@ -483,6 +485,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         ground: None,
         colours: None,
         north: false,
+        raid: false,
         like: None,
         first: blank(),
         gives: None,
@@ -552,6 +555,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
         ["north"] => level.north = true,
+        ["raid"] => level.raid = true,
         ["like", id] => level.like = Some(number(id)?),
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,

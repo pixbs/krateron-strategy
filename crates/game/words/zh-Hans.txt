@@ -266,12 +266,13 @@ climbs.text thing=unit: 下一支{thing}要{price}块矿石。每多一支，就
 climbs.text thing=panels: 下一块{thing}要{price}块矿石。每多一块，就贵1块。
 climbs.text thing=drill: 下一台{thing}要{price}块矿石。每多一台，就贵1块。
 starves.name: 能量不够
+starves.ore: 矿石不够
 starves.text: 这回合结束时，会有{units}支小队熄灭并消失。
 wins.name: {side}{turns}回合后获胜
 wins.name turns=1: {side}下回合获胜
 wins.text: 快去抢地，别让他们占够。
 can-win.name: 你可以获胜了
-can-win.text: 可以现在获胜，也可以继续，直到占领整颗星球。多打几回合，得分也不会少。
+can-win.text: 可以现在获胜，也可以继续，直到占领整颗星球。从现在起多打几回合，得分也不会少。
 hold.name: 土地够了
 hold.text: 再守{turns}回合，你就赢了。
 cut.name: 土地被切断
@@ -323,7 +324,9 @@ lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断退�
 lost.cut-many: 被{units}支小队切断退路，又没有一格空着，建不了基地。
 lost.cut-some: 有{units}支小队被切断退路，又没有一格空着，建不了基地。
 lost.dark: 因能量不足而熄灭。
+lost.no-ore: 因矿石不足而熄灭。
 lost.dark-some: 有{units}支因能量不足而熄灭。
+lost.no-ore-some: 有{units}支因矿石不足而熄灭。
 
 since.took: {side}{rank}级小队拿下了你的{thing}。
 since.took-unit: {side}{rank}级小队拿下了你的{lost}级小队。
@@ -333,6 +336,7 @@ since.it-took-unit: 它拿下了你的{lost}级小队。
 since.it-took-both: 它拿下了你的{lost}级小队和{thing}。
 since.base: 你的基地丢了。这里出现了一座新的。
 since.dark: 你的小队没有能量，熄灭了。
+since.no-ore: 你的小队没有矿石，熄灭了。
 since.cut-off: 你的小队被切断退路，又没有一格空着，建不了基地。
 since.land: 上回合还是你的。
 
@@ -635,6 +639,8 @@ logbook.ring.1: 数数归我，星球归你。
 logbook.ring.2: 玄武岩的族人又是一家了。现在去看看，外面还有谁。
 logbook.ring.3: 兜帽现在跟着我们了。没人问过我。
 logbook.ring.4: 他们个个都有事求你。我列了张单子。
+logbook.other.1: 数数归我。这话是我先说的。
+logbook.other.2: 我们两个都不换。这话也是我先说的。
 logbook.hood.1: 别看我。装得自然点。
 logbook.hood.2: 你又没说不行。所以我就来了。
 logbook.hood.3: 按我的说法，这些事大半是我干的。
@@ -654,11 +660,11 @@ logbook.knight.1: 我发过誓要守护它。它是什么，我几乎可以肯�
 logbook.kettle.1: 先坐下。谁说不要，就给小碟子。
 logbook.level.1: 访客一位。请稍等，我再数一遍。
 logbook.needle.1: 请轻声。我听得见您眨眼。
+logbook.needle.2: 录音，第二条。我听得见您思考。真好听。
 logbook.bellows.1: 你太轻了。这个有办法。
 logbook.cage.1: 请小声。鸟只是出去一会儿。
 logbook.plug.1: 已为您接通。对方说是找您的。
 logbook.plug.2: 您的线，我一直留着。您只要说句话就行。
-logbook.other.1: 数数归我。这话是我先说的。
 logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
 logbook.keep: 他们什么都藏，连没人找的东西也藏。
 logbook.saucer: 主人早就不在了，机器还在接着干活。

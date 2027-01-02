@@ -86,6 +86,8 @@ pub(crate) struct Play {
     sky: Sky,
     /// The player has tapped since the turn began: the goal and what was lost no longer show themselves.
     tapped: bool,
+    /// He has turned the planet in a low window, to see what lies under the plate. Until the next tap or turn.
+    looks: bool,
     /// The goal of this match was on the plate.
     aimed: bool,
     /// For what the player does.
@@ -165,6 +167,7 @@ impl Play {
             watch: None,
             sky: Sky::default(),
             tapped,
+            looks: false,
             aimed: false,
             ear: Ear::default(),
             ending: None,
@@ -226,7 +229,7 @@ impl Play {
         self.talk = Default::default();
         self.ending = None;
         self.watch = None;
-        (self.tapped, self.aimed) = (false, false);
+        (self.tapped, self.looks, self.aimed) = (false, false, false);
         self.fled.clear();
         self.stop();
     }
@@ -294,7 +297,7 @@ impl Play {
         }
         let Some(game) = &mut shared.save.playing else { return };
         self.hand.focus = None;
-        self.tapped = true;
+        (self.tapped, self.looks) = (true, false);
         self.line.answer(None);
         let mut back = None;
         let command = match press {
@@ -459,9 +462,14 @@ impl Play {
         }
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
         let offer = || self.teach.offer(game).filter(|_| self.hand.chosen.is_none());
+        if self.looks && self.hand.chosen.is_none() {
+            return self.line.note().or_else(pressed).or_else(offer);
+        }
         // Lying, Win has its corner.
         let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
         let lesson = || self.lessons.words().filter(|_| !waits);
+        // No lesson speaks of it: that of energy would name the wrong thing.
+        let ore = || line::dark(game).filter(|_| !waits && line::lacks_ore(game));
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let first = || !self.tapped && game.kept().is_empty();
         let goal = || first().then(|| line::goal(game));
@@ -475,6 +483,7 @@ impl Play {
             .or_else(pressed)
             .or_else(turn)
             .or_else(offer)
+            .or_else(ore)
             .or_else(lesson)
             .or_else(help)
             .or_else(goal)
@@ -519,12 +528,18 @@ impl Play {
 
     /// What the keys leave is for the planet.
     fn turn(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
-        self.stage.as_mut()?.touch(zones, input)
+        let stage = self.stage.as_mut()?;
+        let tap = stage.touch(zones, input);
+        if zones.low() && stage.is_dragged() {
+            self.looks = true;
+            self.line.answer(None);
+        }
+        tap
     }
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
         self.changed |= self.moving.take().is_some() || !self.tapped;
-        self.tapped = true;
+        (self.tapped, self.looks) = (true, false);
         let (Some(game), Some(stage)) = (&shared.save.playing, &mut self.stage) else { return };
         if game.state().side != PLAYER || game.state().winner.is_some() {
             return;
@@ -533,8 +548,8 @@ impl Play {
         // What is in hand goes where it can go: that tap is no look at the planet.
         let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
         let sees = |at| fog::has(game.state(), at) == Seen::Now;
-        if tile.is_some_and(|at| !goes(at) && sees(at) && stage.nearer(at)) {
-            return;
+        if let Some(at) = tile.filter(|at| !goes(*at) && sees(*at)) {
+            stage.nearer(at);
         }
         self.hand.focus = None;
         self.hand(shared, tile);
@@ -647,7 +662,7 @@ impl Play {
 
     /// A tile is pressed by its name or by a key, wherever it lies.
     fn choose(&mut self, shared: &mut Shared, at: TileId) {
-        self.tapped = true;
+        (self.tapped, self.looks) = (true, false);
         if let Some(stage) = &mut self.stage {
             stage.turn_to(at);
         }
@@ -735,12 +750,14 @@ impl Play {
             return true;
         }
         self.comes = self.watch.take().and_then(|watch| watch.comes);
-        self.tapped = false;
+        (self.tapped, self.looks) = (false, false);
         self.changed = true;
         if game.winner().is_none() {
             shared.output.sounds.push(Sound::Turn);
         }
-        self.line.answer(line::news(game).map(|words| (words, true)));
+        // That it can be won now is more than what was lost.
+        let news = line::news(game).filter(|_| self.teach.offer(game).is_none());
+        self.line.answer(news.map(|words| (words, true)));
         if game.is_shared() && game.winner().is_none() {
             self.pass(game);
         }
@@ -762,14 +779,17 @@ fn fled(command: Command, events: &[Event]) -> Vec<(Side, [TileId; 2])> {
 }
 
 /// Hands the text to keep to the shell.
-/// The tile a tap means: that of the ready unit seen there, else the ground.
+/// The tile a tap means: that of the ready unit or the sign seen there, else the ground.
 fn means(game: &Match, stage: &Stage, hand: &Hand, teach: &Teach, tap: Tap) -> Option<TileId> {
     let mut signs = signs::signs(game, hand, None);
     teach.first(game, &mut signs);
     // Behind the body of the chosen unit may lie where it is to go.
     let goes = tap.tile.is_some_and(|at| hand.stops(game).contains(&at));
     let hides = |at: &TileId| goes && hand.chosen == Some(Chosen::Unit(*at));
-    signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at)).or(tap.tile)
+    let ready = signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at));
+    let hangs = || signs::hangs(stage, &signs, teach.high(), tap.spot).filter(|_| !goes);
+    let missed = || signs::missed(stage, game, tap.spot).filter(|_| !goes);
+    ready.or_else(hangs).or_else(missed).or(tap.tile)
 }
 
 fn keep(shared: &mut Shared) {

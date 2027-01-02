@@ -1,6 +1,6 @@
 # Flint, the white shell: the view
 
-You are new in their galaxy and stand in their view. You fight for your right to stay.
+You are new in their solar system and stand in their view. You fight for your right to stay.
 
 ## The planets
 

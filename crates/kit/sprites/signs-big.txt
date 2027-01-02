@@ -870,16 +870,16 @@ coin-none 22 24
 ..ssss..........ssss..
 ..ss..............ss..
 ..ss..............ss..
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
-ss..................ss
+ss........ss........ss
+ss........ss........ss
+ss........ss........ss
+ss........ss........ss
+ss....ss..ss..ss....ss
+ss....ss..ss..ss....ss
+ss....ss..ss..ss....ss
+ss....ss..ss..ss....ss
+ss....ss..ss..ss....ss
+ss....ss..ss..ss....ss
 ..ss..............ss..
 ..ss..............ss..
 ..ssss..........ssss..
@@ -1587,6 +1587,26 @@ colours 20 20
 ....nnnnnnnnnnnn....
 .....nnnnnnnnnn.....
 .......nnnnnn.......
+
+fog 20 18
+.......nnnnn........
+.....nnnnnnnnn......
+....nnnnnnnnnnn.....
+....nnnnnnnnnnnnnn..
+..nnnnnnnnnnnnnnnnn.
+.nnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnnnnn
+.nnnnnnnnnnnnnnnnnn.
+....................
+....................
+..nnnnnnnnnnnnnn....
+..nnnnnnnnnnnnnn....
+....................
+....................
+.....nnnnnnnnnnnnn..
+.....nnnnnnnnnnnnn..
 
 person 20 20
 ......nnnnnnnn......

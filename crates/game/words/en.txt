@@ -367,13 +367,14 @@ climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
 starves.name: Too little energy
+starves.ore: Too little ore
 starves.text units=one: {units} unit goes dark after this turn, and is gone.
 starves.text: {units} units go dark after this turn, and are gone.
 wins.name: {side} wins in {turns} turns
 wins.name turns=1: {side} wins next turn
 wins.text: Take more land than they can take back.
 can-win.name: You can win
-can-win.text: Win now, or play on for the whole planet. More turns cost no points.
+can-win.text: Win now, or play on for the whole planet. Turns from here on cost no points.
 hold.name: Enough land
 hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.
@@ -454,7 +455,10 @@ lost.cut-some: {units} units were cut off, with no free tile for a base.
 # Your units that had no energy: all that is gone, or some of it.
 lost.dark count=1: It had no energy.
 lost.dark: They had no energy.
+lost.no-ore count=1: It had no ore.
+lost.no-ore: They had no ore.
 lost.dark-some: {units} had no energy.
+lost.no-ore-some: {units} had no ore.
 
 # A tile that a rival took since your last turn is chosen: what stood there. {rank}: of his unit, {lost}: of yours.
 since.took: {side}'s rank {rank} took your {thing}.
@@ -466,6 +470,7 @@ since.it-took-unit: It took your rank {lost}.
 since.it-took-both: It took your rank {lost} and {thing}.
 since.base: Your base fell. A new one stands here.
 since.dark: Your unit had no energy.
+since.no-ore: Your unit had no ore.
 since.cut-off: Your unit was cut off, with no free tile for a base.
 since.land: It was yours a turn ago.
 
@@ -561,8 +566,9 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
-gift.fog: Fog
 gift.hold: Hold out
+# On a key of free play too, where it is on or off. Room: 60 pixels.
+gift.fog: Fog
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
 gift-text.free: Planets without a name.
@@ -900,6 +906,10 @@ logbook.ring.2: Basalt is one people again. Now we see who else is out there.
 logbook.ring.3: Hood travels with us now. Nobody asked me.
 # All six peoples were met, and each of them wanted something: a base, a form, a view, an attack.
 logbook.ring.4: All of them wanted something from you. I kept a list.
+# The other Ring, on Garnet, just as dry. The first words are those of logbook.ring.1, and it says it has said them first.
+logbook.other.1: I keep the count. I said so first.
+# After Garnet: the one thing the two agree on is that neither would trade its leader.
+logbook.other.2: Neither of us would trade. I said that first too.
 # His first words on The meeting: he wants to be a secret.
 logbook.hood.1: Do not look at me. Look normal.
 # The player never speaks, so never said that he cannot come.
@@ -937,6 +947,8 @@ logbook.kettle.1: Sit down first. Whoever says no gets a small plate.
 logbook.level.1: One visitor. One moment, I count again.
 # He listens to everything, and wants quiet for his recording.
 logbook.needle.1: Softly, please. I can hear you blink.
+# After Quartz: the silence of the player was somebody who thinks. "Take two": his second recording.
+logbook.needle.2: Take two. I can hear you think. Lovely.
 # A smith of heavy armour: what is light is not safe.
 logbook.bellows.1: You weigh too little. Something can be done about that.
 # He whispers. His cage is empty, and he does not admit that the bird is gone.
@@ -945,8 +957,6 @@ logbook.cage.1: Please, quietly. The bird is only out for a moment.
 logbook.plug.1: You are through. They say it is for you.
 # After Coral: its line home is free, and nobody has spoken. The player never says a word. Friendly, no reproach.
 logbook.plug.2: I keep your line open. You only have to say something.
-# The other Ring says what Ring says, logbook.ring.1, and has said it first.
-logbook.other.1: I keep the count. I said it first.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.

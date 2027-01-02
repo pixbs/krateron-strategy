@@ -1,0 +1,160 @@
+# Quartz, the last of Swapped houses. The same planet and the same day, five times. Needle, the arm of a record player,
+# records the sound of a day on the ice. His record jumps: each time the player wins the day it begins again, and only Ring
+# and the player notice. docs/systems/quartz.md
+# The lines that come back every day are the same to the letter in all five planets. That is the joke: never vary them.
+#   "I called my troop. They say they come home tomorrow."  "Recording. Not a sound, please. A day on the ice, take one."
+#   "More of mine. Nobody told me."  "One thing is not the same."
+# "Take one": what one says before a recording, the first try. To Needle every day is the first. "Noon": the middle of the day.
+# "The guard": two units that come at noon to relieve those of the morning. "My troop": the stealth keep, which Hood once led.
+galaxy.quartz: Quartz
+# After a loss. "All of it": the sound of the whole day. He would like to record it once more, and does not see that it hurts.
+galaxy.quartz.loss.1.needle: Lovely. I have all of it. Once more, from the morning?
+
+# The day itself. The names of the five planets belong together: Today, Today again, Still today, Today, once more, Tonight.
+planet.102: Today
+# "They": the troop, which has said so every day for a week.
+planet.102.card: His troop is late. They say|they come home tomorrow.
+# "The white houses": those of the white shell, where the troop lives since all peoples changed houses.
+planet.102.start.1.hood: My troop got the white houses on the ice this year. They were to be home a week ago.
+planet.102.start.2.hood: I called my troop. They say they come home tomorrow.
+# Said on every one of the five planets, in the same words.
+planet.102.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
+# "He": Needle. Whoever takes the day from the troop ends it, and then the troop can go home.
+planet.102.start.4.ring: He collects the sound of planets. And a troop does not go home in the middle of a day. So we end the day: take it from them.
+# "Panels": the thing that gives energy.
+planet.102.start.5.ring: They woke on the better shore: three panels stand there. We have one unit more. Go round the lake.
+planet.102.rival.1.hood: Careful with them. Those are still my best units.
+# He looks forward to the sound of it, and to the player it is a fair hint: in turn 4 something comes on the shore of the troop.
+planet.102.rival.2.needle: Softly. In turn 4 it is noon, and the guard changes on their shore. I wait all morning for that sound.
+# He loves the sound of it. Two new units of the troop have just come.
+planet.102.midway.1.needle: Noon. The guard changes on the east shore. Hear the boots? Lovely.
+# "Mine": units of his troop. No number: where the player stands nobody comes in. Said again on 103, in the same words.
+planet.102.midway.2.hood: More of mine. Nobody told me.
+# He is cut off in the middle of the word "evening".
+planet.102.win.1.needle: A fine day. A morning, a noon, a little shouting at the end. I have it all. And now the eve...
+planet.102.win.2.needle: Recording. Not a sound, please. A day on the ice, take one.
+# "He": Needle.
+planet.102.win.3.ring: That is what he said this morning.
+# He has noticed nothing.
+planet.102.win.4.hood: Who?
+planet.102.again.1.needle: Recording. Not a sound, please. A day on the ice, take one.
+# Tired: Ring has heard it before.
+planet.102.again.2.ring: I know.
+# A record that was played too often. "Fast": the whole day goes by sooner.
+planet.102.hardstart.1.needle: The record is worn from all the playing. It runs a little fast today.
+planet.102.hardstart.2.ring: So their noon comes in turn 3 already. And it brings three.
+# He has said so of every take.
+planet.102.visit.1.needle: A day on the ice, take one.|I have a good feeling.
+
+planet.103: Today again
+planet.103.card: The same day. But in the|night the lake froze over.
+planet.103.start.1.hood: I called my troop. They say they come home tomorrow.
+# To Hood.
+planet.103.start.2.ring: You said that yesterday. In the same words.
+planet.103.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
+planet.103.start.4.ring: It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too.
+planet.103.midway.1.ring: Noon. Two of them come in on the east shore now, unless somebody stands there.
+planet.103.midway.2.hood: More of mine. Nobody told me.
+# To Hood. Dry.
+planet.103.midway.3.ring: I told you. Just now.
+# Cut off in the middle of the word "evening", as on 102.
+planet.103.win.1.needle: A fine day. And somebody walked over the lake. I never had that sound. And now the eve...
+planet.103.win.2.needle: Recording. Not a sound, please. A day on the ice, take one.
+# Ring repeats what Needle has just said.
+planet.103.win.3.ring: Take one. Again.
+planet.103.again.1.needle: Recording. Not a sound, please. A day on the ice, take one.
+planet.103.again.2.ring: I know. The lake is frozen.
+planet.103.hardstart.1.needle: The ice is thin today. I can hear it.
+# "The crossing": the frozen place where one can walk over the lake.
+planet.103.hardstart.2.ring: One of rank 2 of theirs stands at the crossing from the start. And their noon brings three.
+# "That part": of the record.
+planet.103.visit.1.needle: Somebody walked over the lake.|I play that part every night.
+
+planet.104: Still today
+# "Know by heart": they have done this day so often that every step sits.
+planet.104.card: The same day. They know it|by heart now, and are faster.
+planet.104.start.1.hood: I called my troop. They say they come home tomorrow.
+planet.104.start.2.needle: Recording. Not a sound, please. A day on the ice, take one.
+# "He": Needle. Something begins to seem familiar to Hood.
+planet.104.start.3.hood: Has he said that before?
+planet.104.start.4.ring: One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy.
+planet.104.start.5.ring: The energy comes from their land, and most of all from the three panels. Take those first.
+planet.104.midway.1.ring: Noon.
+planet.104.midway.2.hood: More of mine come in on the east shore now.
+# He has just told what nobody can know, and is frightened of himself.
+planet.104.midway.3.hood: How did I know that?
+planet.104.win.1.needle: A fine day. Very quick today, I nearly missed the noon. And now the eve...
+planet.104.win.2.needle: Recording. Not a sound, please. A day on the ice, take one.
+# To itself and the player. "The takes": how often this day was recorded.
+planet.104.win.3.ring: I will count the takes. Somebody has to.
+planet.104.again.1.needle: Recording. Not a sound, please. A day on the ice, take one.
+planet.104.again.2.ring: I know. They are fast.
+# "Every step sits": they do each thing without a mistake, like a dance that was practised.
+planet.104.hardstart.1.needle: They are so sure of it today. Every step sits.
+planet.104.hardstart.2.ring: More practice: two of them are rank 2. And a unit stands on each of their panels.
+planet.104.visit.1.needle: Very quick that day. I nearly|missed the noon.
+
+planet.105: Today, once more
+planet.105.card: The same day. But you wake|up in their house.
+# The line of every day, cut off in the middle of "tomorrow". "Their house": that of his troop.
+planet.105.start.1.hood: I called my troop. They say they come home tom... Why are we in their house?
+planet.105.start.2.ring: One thing is not the same. Today we woke on their shore, and they on ours.
+planet.105.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
+# He sits down in his troop's house and likes it.
+planet.105.start.4.hood: Three panels. A view of the lake. My troop lives well. I should visit more.
+planet.105.midway.1.needle: Noon. The guard changes on the east shore.
+# "The guard": the two units of noon. They serve whoever lives there.
+planet.105.midway.2.ring: They came in for us. The guard belongs to the house, not to the troop.
+planet.105.midway.3.hood: I like this day.
+planet.105.win.1.needle: A fine day. It sounded the wrong way round, but fine. And now the eve...
+planet.105.win.2.needle: Recording. Not a sound, please. A day on the ice, take one.
+# "Keep this one": stop the record here, so that this day comes back.
+planet.105.win.3.hood: It was such a good day. Can we keep this one?
+planet.105.win.4.ring: We will have it again. That is the trouble.
+planet.105.again.1.needle: Recording. Not a sound, please. A day on the ice, take one.
+planet.105.again.2.ring: I know. Their house.
+# "Cross": in a bad mood.
+planet.105.hardstart.1.needle: Somebody is cross today. I can hear it in the boots.
+planet.105.hardstart.2.ring: They want their house back: two of them are rank 2, and they play greedy.
+planet.105.visit.1.needle: It sounded the wrong way|round that day. But fine.
+
+planet.106: Tonight
+# "The needle jumps": the needle of a record player falls back, and the same place plays once more.
+planet.106.card: The same day, and it is late.|In turn 6 the needle jumps.
+# Ring takes the rest of the line from him.
+planet.106.start.1.hood: I called my troop. They say...
+# "Tomorrow": that is what the troop says. "Take five": the fifth time of this day.
+planet.106.start.2.ring: Tomorrow. I know. This is take five. I have counted.
+planet.106.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
+planet.106.start.4.ring: One thing is not the same: it is late. In turn 6 the needle jumps back, and their morning comes again.
+planet.106.start.5.ring: Then their units stand where they woke, unless somebody stands there already. Be there.
+planet.106.midway.1.hood: Noon. More of mine on the east shore.
+# To Hood, who never noticed until now that the day comes back.
+planet.106.midway.2.ring: You remember.
+planet.106.midway.3.hood: I do not know why I said that.
+# "The one who leads the day": the player. "Yours": the one who leads you, to Ring and Hood.
+planet.106.midway2.1.needle: Here. This is where it jumps. In the evening the one who leads the day says a word. Yours says nothing.
+# "There": where the player should have said something.
+planet.106.midway2.2.needle: The needle finds no sound there. It falls back to the morning.
+planet.106.midway2.3.ring: Their morning is back. Hold what you stand on.
+planet.106.win.1.hood: I can say a word for us. I know many.
+planet.106.win.2.needle: It has to be the one who leads.
+# "It": the sound of the record.
+planet.106.win.3.needle: One moment. Perhaps I had it too low. I will turn it up.
+# What he hears when the silence is loud: the player, who thinks.
+planet.106.win.4.needle: There. It is not nothing. It is somebody thinking what to do next.
+# It always was somebody thinking: Ring knew it all the time. Warm.
+planet.106.win.5.ring: It always was.
+planet.106.win.6.needle: The quietest record I have. And now the evening.
+planet.106.win.7.hood: My troop is home. They say it was a long day.
+# The skill Again, `skill.again`. He gives it to the player.
+planet.106.win.8.needle: Take this with you. A move that was good may come once more: for 3 energy a unit moves again.
+# "Again": the name of the skill, as in `skill.again`.
+planet.106.win.9.ring: That is Again. From now on you can learn it.
+# After five times "take one" it is "take two" at last.
+planet.106.again.1.needle: Recording. Not a sound, please. A day on the ice, take two.
+# "Scratch": on the record.
+planet.106.hardstart.1.needle: I dropped the record. There is a new scratch. Only a small one.
+planet.106.hardstart.2.ring: It jumps in turn 5 now. And once more in turn 8.
+# The joke: he plays silence at full volume.
+planet.106.visit.1.needle: The quietest record I have.|I play it loud.

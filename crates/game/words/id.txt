@@ -270,12 +270,13 @@ turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
+starves.ore: Bijih kurang
 starves.text: {units} unit padam setelah giliran ini, lalu hilang.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} giliran
 wins.text: Lalu mereka menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 can-win.name: Kamu bisa menang
-can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Giliran ekstra tak mengurangi skor.
+can-win.text: Menang sekarang, atau main terus sampai seluruh planet milikmu. Mulai kini giliran tak mengurangi skor.
 hold.name: Lahan cukup
 hold.text: Bertahan {turns} giliran lagi, lalu kamu menang.
 cut.name: Lahanmu terbelah
@@ -328,7 +329,9 @@ lost.cut-two: Lahannya diputus unit {side} pangkat {rank} dan {other} pangkat {o
 lost.cut-many: Lahannya diputus {units} unit. Tak ada petak kosong untuk markas.
 lost.cut-some: {units} unit terputus. Tak ada petak kosong untuk markas.
 lost.dark: Energinya habis.
+lost.no-ore: Bijihnya habis.
 lost.dark-some: {units} unit kehabisan energi.
+lost.no-ore-some: {units} unit kehabisan bijih.
 
 # A tile that a rival took since your last turn.
 since.took: Unit {side} pangkat {rank} merebut {thing} milikmu.
@@ -339,6 +342,7 @@ since.it-took-unit: Ia mengalahkan unit pangkat {lost} milikmu.
 since.it-took-both: Ia merebut unit pangkat {lost} dan {thing} milikmu.
 since.base: Markasmu jatuh. Di sini berdiri yang baru.
 since.dark: Unitmu kehabisan energi.
+since.no-ore: Unitmu kehabisan bijih.
 since.cut-off: Unitmu terputus. Tak ada petak kosong untuk markas.
 since.land: Satu giliran lalu, ini masih milikmu.
 
@@ -642,6 +646,8 @@ logbook.ring.1: Aku pegang hitungannya. Kamu pegang planetnya.
 logbook.ring.2: Kaum basal bersatu lagi. Kita lihat siapa saja yang ada di luar sana.
 logbook.ring.3: Tudung sekarang ikut kita. Aku tidak ditanya.
 logbook.ring.4: Mereka semua mau sesuatu darimu. Aku punya daftarnya.
+logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
+logbook.other.2: Kami berdua tak mau tukar. Itu juga aku yang bilang duluan.
 logbook.hood.1: Jangan lihat aku. Biasa saja.
 logbook.hood.2: Kamu tak pernah menolak. Jadi, aku ikut.
 logbook.hood.3: Di versiku, sebagian besar itu jasaku.
@@ -661,11 +667,11 @@ logbook.knight.1: Saya telah bersumpah menjaga ini. Saya hampir yakin tahu apa i
 logbook.kettle.1: Duduk dulu. Yang menolak dapat piring kecil.
 logbook.level.1: Satu tamu. Sebentar, saya hitung lagi.
 logbook.needle.1: Mohon tenang. Kedipan mata Anda terdengar.
+logbook.needle.2: Take dua. Pikiran Anda terdengar. Merdu.
 logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
 logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
 logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.
 logbook.plug.2: Saluran Anda tetap saya buka. Anda tinggal bicara.
-logbook.other.1: Aku pegang hitungannya. Aku yang bilang duluan.
 logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
 logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
 logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.

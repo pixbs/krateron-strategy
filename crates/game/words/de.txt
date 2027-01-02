@@ -276,13 +276,14 @@ climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du ha
 climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
 climbs.text: Der nächste {thing} kostet {price} Erz. Jeder, den du hast, macht 1 mehr.
 starves.name: Zu wenig Energie
+starves.ore: Zu wenig Erz
 starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs und ist verloren.
 starves.text: {units} Einheiten erlöschen am Ende dieses Zugs und sind verloren.
 wins.name: {side}: noch {turns} Züge
 wins.name turns=1: {side}: noch {turns} Zug
 wins.text: Dann gewinnen sie. Nimm mehr Land, als sie zurückholen können.
 can-win.name: Du kannst gewinnen
-can-win.text: Gewinne jetzt, oder hol dir erst den ganzen Planeten. Mehr Züge kosten keine Punkte.
+can-win.text: Gewinne jetzt, oder hol dir erst den ganzen Planeten. Züge ab jetzt kosten keine Punkte.
 hold.name: Genug Land
 hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
 hold.text: Halte es noch {turns} Züge, dann gewinnst du.
@@ -342,8 +343,12 @@ lost.cut-some units=one: {units} Einheit war abgeschnitten. Für eine Basis war 
 lost.cut-some: {units} Einheiten waren abgeschnitten. Für eine Basis war kein Feld frei.
 lost.dark count=1: Sie hatte keine Energie mehr.
 lost.dark: Sie hatten keine Energie mehr.
+lost.no-ore count=1: Sie hatte kein Erz mehr.
+lost.no-ore: Sie hatten kein Erz mehr.
 lost.dark-some units=1: Eine davon hatte keine Energie mehr.
 lost.dark-some: {units} davon hatten keine Energie mehr.
+lost.no-ore-some units=1: Eine davon hatte kein Erz mehr.
+lost.no-ore-some: {units} davon hatten kein Erz mehr.
 
 # Deine Basis, Solarzellen, Einheit. The others have another ending.
 since.took thing=land: Ein Rang {rank} von {side} nahm dein {thing}.
@@ -364,6 +369,7 @@ since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Solarzellen.
 since.it-took-both: Nahm deinen Rang {lost} samt {thing}.
 since.base: Deine Basis ist gefallen. Hier steht eine neue.
 since.dark: Deiner Einheit fehlte Energie.
+since.no-ore: Deiner Einheit fehlte Erz.
 since.cut-off: Deine Einheit war abgeschnitten. Für eine Basis war kein Feld frei.
 since.land: Das gehörte vor einem Zug noch dir.
 
@@ -673,6 +679,8 @@ logbook.ring.1: Ich führe Buch. Du führst uns.
 logbook.ring.2: Basalt ist wieder ein einziges Volk. Mal sehen, wer noch da draußen ist.
 logbook.ring.3: Kapuze reist jetzt mit. Mich hat niemand gefragt.
 logbook.ring.4: Alle wollten etwas von dir. Ich habe eine Liste geführt.
+logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
+logbook.other.2: Keiner von uns würde tauschen. Auch das habe ich zuerst gesagt.
 logbook.hood.1: Sieh mich nicht an. Tu ganz normal.
 logbook.hood.2: Du hast nie Nein gesagt. Da bin ich.
 logbook.hood.3: In meiner Version mache ich das meiste.
@@ -692,11 +700,11 @@ logbook.knight.1: Ich habe geschworen, dies zu bewachen. Ich bin fast sicher, wa
 logbook.kettle.1: Erst mal hinsetzen. Wer Nein sagt, bekommt einen kleinen Teller.
 logbook.level.1: Ein Besucher. Einen Moment, ich zähle nach.
 logbook.needle.1: Leise, bitte. Ich höre Sie blinzeln.
+logbook.needle.2: Die Zweite. Ich höre Sie denken. Herrlich.
 logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
 logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
 logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
 logbook.plug.2: Ich halte Ihre Leitung frei. Sie müssen nur etwas sagen.
-logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
 logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.

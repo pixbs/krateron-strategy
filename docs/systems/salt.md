@@ -2,7 +2,7 @@
 
 Planets 80 to 83, the first system of the third galaxy, "Swapped houses". Kettle speaks. It gives Ember.
 
-A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. Numbers are first guesses for the bots to measure.
+A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them.
 
 | | |
 |---|---|
@@ -12,26 +12,26 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The story | Our people got the key to an inn and sat down for one meal. Kettle cooks for people who wait forty years at the gate, so every guest is too full to get up, and she is glad of each new one, you too. You go through her three rooms and get our people up, and then all of them sit down in the hall for her farewell dinner |
 | The joke | The kindest host is the hardest to leave: every no is heard as "a little more" |
 | The end | You sit through her whole menu, the first guests who ever did. She lets all of them go with something warm for the way, and they book the same table for next year |
-| The look | Units basalt, houses tether, one set of colours: copper. Four rooms of one inn, so four grounds: the kitchen on hot black plates, the stove itself. The cellar in ice, cold and dark. The garden in moss. The hall on white skin, one smooth laid table (assumed; ice if that pair fails its test) |
+| The look | Units basalt, houses tether, one set of colours: copper. Four rooms of one inn, so four grounds: the kitchen on hot black plates, the stove itself. The cellar in ice, cold and dark. The garden in moss. The hall on white skin, one smooth laid table |
 | Order | 80 first, then 81 and 82 in any order, 83 last |
 
-In a level: `ground lava` for 80, `ice` for 81, `moss` for 82, `pearl` for 83, and `colours copper` on all four. The new sets of colours come with #898.
+In a level: `ground lava` for 80, `ice` for 81, `moss` for 82, `pearl` for 83, and `colours copper` on all four. All four open with north up.
 
 ## The planets
 
 | Planet | Idea of its own | n, land | The map in words |
 |---|---|---|---|
-| 80 The kitchen | Her guests are rank 2 from nine days of soup: nobody can take them, and they are too full to fight. But each eats 2 energy, and each of her panels gives 2. Rank 1 takes a panel, and one guest gets up | 3, 26 | Two round lands, a wide bridge of plates between them, lava all around. Hers: the base in the middle, six panels in a ring around it, the guests beside them, never on them |
-| 81 The cellar | Three store rooms, each a small land of hers with a base of its own. Each base that falls pays 6 ore out of its jars: one room pays for the next | 4, 33 | One long aisle from your base to the far wall. Three rooms off it, each behind one door tile, each with a base, three tiles and a unit |
-| 82 The back garden | Who sits still is overgrown. Mushrooms spread fast onto every free tile without a unit, on anybody's land, and a tile under them feeds nobody. Midway it rains, and they come up everywhere at once. You weed your land while you take theirs | 4, 37 | Two wide lands and a meadow between them, one pond. Twelve tiles of mushrooms at the start, most of them around her guests |
-| 83 The hall, final | A dinner in nine courses. Nobody asks for land: a base of yours stands for 9 rounds, then all may get up. Each course comes in through two doors, larger than the one before. The waiters have eaten too: without energy they stay one turn more | 4, 30 | One long table: a band of land, your base in the middle, a door to her kitchen at each end |
+| 80 The kitchen | Her guests are rank 2 from nine days of soup and never move: nobody can take them, and they block their chairs. What they eat is exactly what the kitchen gives, so each of the two panels that Rank 1 takes puts out one guest. Meanwhile new guests arrive, and a mark tells a round before where each will sit: stand there and he stays out | 4, 24 | A round table at the top: the base, four guests around it, a fifth before it, a panel at his left and at his right, and free chairs behind. Below it a wide doorway, then your own round land. Lava all around |
+| 81 The cellar | Three store rooms, each a small land of hers with a base of its own. Each base that falls pays ore out of its jars: one room pays for the next. 70 % of the land: two rooms at least | 5, 30 | One wide aisle from your base to the far wall. A room on the left, one on the right, one at the end, each behind one door tile, each with a base and a unit |
+| 82 The back garden | Ours sit under the mushrooms, which the game calls spires. You start with one unit and no ore. Who ends a move on a patch picks it, and the one who sat there gets up beside him and is yours. Three patches, three people, one of them rank 2: which one do you fetch first, and which before the guests are there | 4, 35 | One round garden around a pond. You at the bottom, the guests at the top. Three patches of two tiles: one at the left near you, one at the right halfway, one at the left near them |
+| 83 The hall, final | A dinner in nine courses. Nobody asks for land: a base of yours stands for 9 rounds, then all may get up. Each course comes out of both kitchens, larger than the one before, and a mark tells where. The waiters have eaten too: without energy they stay one turn more | 5, 28 | One long table, your base in the middle. At each end a door of one tile, and a kitchen behind it |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
 |---|---|---|---|---|---|
-| 80 | Blue, her guests: random, hostility 0. Four units of rank 2, six panels, 4 ore. Red: 4 tiles, three units of rank 1, 4 ore, little energy | 60 % for 2 turns | They sit down on every free tile and have 60 % first | Round 4: 10 energy for Red. She has sent soup | She has cooked again and the guests came back rested: hostility 40, six of rank 2. The soup of round 4 goes to them |
-| 81 | Blue: short, 40, can learn Rank 2. Three lands, each a base, three tiles, one unit, 4 ore. Red: 5 tiles at the end of the aisle, two units, 6 ore | 60 % for 3 turns | The rooms grow together along the aisle and shut you in at its end | Each of the three bases that falls: 6 ore for Red. Three times, each with its jar | The shelves are full again and the guests sit on the jars: two units a room, one of rank 2, and a jar pays 4 |
-| 82 | Blue: random, 20. 9 tiles, four units. Red: 10 tiles, two units, 5 ore. Spires spread at 25 % | 60 % for 3 turns | Your land grows over, your units go dark, the guests sit on what is left | Round 5: mushrooms on a third of all free tiles | It rained for a week: they spread at 50 %, and it rains in rounds 3 and 6 |
-| 83 | Blue: short, 60, has Bright panels and Ember, a land with a base behind each door. Waves through both doors: round 2 two of rank 1, round 4 four, round 6 two of rank 1 and two of rank 2, round 8 four of rank 2. Red: 9 tiles, three units, one of rank 2, 6 ore | A base stands after 9 rounds | The last base falls, or Blue has 60 % for 3 turns | Round 5: she only speaks. That was the soup | A new menu: 12 rounds, the first wave in round 1, the last two of rank 2 only |
+| 80 | Blue, her guests: still. Five units of rank 2, two panels, no energy: 10 come in, 10 are eaten. Red: 4 tiles, three units of rank 1, 5 ore, 2 energy | 66 % for 2 turns. The land outside the kitchen is just as much, so without a panel it hardly goes | In round 4 three guests of rank 2 sit down in the doorway: who is not through by then, or stands on one of the three places, does not get in any more. In round 5 five of rank 1 fill the chairs behind the table, in round 7 two of rank 2 those at the door | Round 4: 10 energy for Red. She has sent soup. The first and the second panel: only words, that somebody gets up now | The guests came back rested: they move and strike, random, 30. Two new ones, in round 5. 60 % for 3 turns. Red: 4 ore |
+| 81 | Blue: short, 40, can learn Rank 2. Three lands, each a base, three tiles, one unit, 2 ore. Red: 6 tiles at the end of the aisle, two units, 6 ore | 70 % for 3 turns | The rooms grow together along the aisle and shut you in at its end | Each of the three bases that falls: 6 ore for Red. Three times, each with its jar | She has filled the shelves again and the guests sit on the jars: two units a room, one of them rank 2, no ore. They play random, 60. A jar pays 4 |
+| 82 | Blue: short, 40, can learn Rank 2. 8 tiles, three units, 7 ore. Red: 7 tiles, one unit, no ore. No mushroom spreads | 60 % for 3 turns | Who goes for land alone is three people short, and the guests take the garden. They clear a patch too: then no mushroom shows any more where somebody sits | Each patch: a unit for Red beside the one that picked it. Near: rank 1. Halfway: rank 2. Near the guests: rank 1. Once in a match, whichever of its two tiles is taken first | The guests know Rank 2 from the start, and have 8 ore |
+| 83 | Blue: short, 60, has Rank 2, Panels, Bright panels and Ember. Two kitchens, each a base, five tiles, a unit of rank 2 and 6 ore. Waves, half of each out of each kitchen: round 2 two of rank 1, round 4 four, round 6 two of rank 1 and two of rank 2, round 8 four of rank 2. Red: 9 tiles, three units, one of rank 2, 6 ore | A base stands after 9 rounds | The last base falls, or Blue has 60 % for 3 turns | Round 5: she only speaks. That was the soup | A new menu: 12 rounds, a fifth wave, and the last three of rank 2 only. Red: 8 ore |
 
 ## The words
 
@@ -47,11 +47,16 @@ Card: Our people went in for a meal. / They are still at the table.
 | start | Kettle, glad | Guests! Sit down, sit down. You are thin. All three of you. |
 | start | Ring, calm | I am a ring. |
 | start | Kettle, glad | A thin ring. The soup is coming. |
-| start | Ring, thinking | She feeds her guests from those panels. Rank 1 can take a panel. Take one, and a guest gets up. |
+| start | Ring, thinking `panels` | The blue ones are her guests, all of them ours. Those two panels feed them. Rank 1 can take a panel. Take one, and a guest gets up. |
 | claim | Ring, calm | Nine days of soup made them rank 2. You cannot take them, and they are too full to fight. But each eats 2 energy. |
+| rival | Ring, worried | More guests are coming. If they fill the house, she has won. A mark shows who sits where next. Stand there first, and he stays out. |
 | midway | Kettle, glad | Your units look thin. I have sent them soup. Do not thank me. |
 | midway | Ring, thinking | She gave us 10 energy. We did not order that. |
 | midway | Hood, glad | I did. |
+| midway2 | Kettle, worried | Not that one! He has not finished. |
+| midway2 | Ring, calm `base` | The kitchen gives 2 less now. Look at the table: when her turn ends, somebody gets up. |
+| midway3 | Kettle, alarm | That was for the second helping! |
+| midway3 | Hood, low | There was a second helping? |
 | win | Kettle, surprised | They are getting up. Was something wrong with the soup? |
 | win | Ring, calm | Nothing was wrong. They have to go home. |
 | win | Kettle, worried | On an empty stomach? The others are in the cellar and in the garden. I will pack something. |
@@ -70,7 +75,7 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 | start | Kettle, worried | Do not open the jars down there. They are for the guests. |
 | start | Ring, calm | We are the guests. |
 | start | Kettle, glad | Then open them. |
-| start | Ring, thinking | Ours sit in three store rooms, each with a base. Rank 2 walks into a base. Each one that falls pays us 6 ore from its jars. |
+| start | Ring, thinking `base` | Ours sit in three store rooms, each with a base. Rank 2 walks into a base. Each one that falls pays us 6 ore from its jars. |
 | midway | Kettle, worried | That was the plum jar. Forty years old. Is it still good? |
 | midway | Hood, glad | It is very good. |
 | midway2 | Kettle, surprised | The pickles. Nobody ever finds the pickles. |
@@ -86,24 +91,30 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 
 ### 82. The back garden, free
 
-Card: They went out for some air. / Mushrooms grew around them.
+Card: They went out for some air. / Mushrooms grew over them.
 
 | When | Who | Words |
 |---|---|---|
 | start | Kettle, calm | The ones who could still walk went out into the garden. For some air. That was a week ago. |
 | start | Hood, surprised | One of them has a mushroom on his head. |
 | start | Kettle, glad | That is a good one. Do not pick it. It is not ready. |
-| start | Ring, thinking | Mushrooms spread fast here. A tile under them feeds nobody. A unit that ends its move on them clears them. |
-| start | Ring, calm | They will not get up while the garden is theirs. Take it, and weed our land as you go: who sits still here is overgrown. |
-| midway | Kettle, glad | Rain. Good for the mushrooms. Now they all come up at once. |
-| midway | Ring, worried | On our land too. Clear the tiles that feed your units first. |
-| win | Kettle, surprised | You weeded the whole garden. Nobody has done that since they sat down. |
+| start | Ring, calm | Those are spires. |
+| start | Kettle, glad | In my garden they are mushrooms. |
+| start | Ring, thinking | Ours sit under them, in three places. End a move on one, and whoever sits there gets up and comes with you. |
+| start | Ring, calm | Then take the garden. The guests who still stand want it too, and they are more than we are. So fetch ours first. |
+| midway | Kettle, surprised | You picked that one. It was not ready. |
+| midway | Hood, glad | He was. |
+| midway2 | Kettle, glad | That one had two bowls a day. You can see it. |
+| midway2 | Ring, surprised | He is rank 2. |
+| midway3 | Hood, surprised | This one was asleep. |
+| midway3 | Kettle, calm | He had the plums. |
+| win | Kettle, surprised | You picked my whole garden bare. Nobody has done that since they sat down. |
 | win | Kettle, glad | And all you picked is in the pot now. So you stay for dinner. |
 | win | Ring, calm | We take our people and go. |
 | win | Hood, glad | After dinner. |
-| again | Kettle, calm | It has grown over again. A garden does that when nobody weeds it. |
-| hardstart | Kettle, glad | It has rained for a week. You should see the mushrooms. |
-| hardstart | Ring, low | They spread twice as fast now. And it will rain twice. |
+| again | Kettle, calm | It has grown over again. People go out for some air, and then they sit down. |
+| hardstart | Kettle, glad | You left me no mushrooms. So I planted new ones, and your people went out to look. |
+| hardstart | Ring, low | Ours sit under them again. And this time the other guests are awake, and they know Rank 2. |
 | visit | Kettle | The mushrooms are ready now. / You may pick one. |
 
 ### 83. The hall, final

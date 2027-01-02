@@ -40,7 +40,7 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     // The first turn, once the ring has spoken.
     ("aim", || Box::new(told(Match::start(&campaign().swap_remove(10))))),
-    ("starved", || Box::new(told(starved()))),
+    ("starved", || Box::new(told(starved("store 40 3 0")))),
     ("cut-off", || Box::new(told(cut_off(WALK)))),
     ("stuck", || {
         let level = Level { first: stuck(), ..campaign().swap_remove(10) };
@@ -75,9 +75,9 @@ fn told(game: Match) -> Play {
     play
 }
 
-/// A unit had no energy at the end of the last turn.
-fn starved() -> Match {
-    let first = hand::land("red 6 38-42\nred rank3 38 39 41 42\nstore 40 3 0");
+/// A unit had no energy at the end of the last turn, or with another store no ore.
+fn starved(store: &str) -> Match {
+    let first = hand::land(&format!("red 6 38-42\nred rank3 38 39 41 42\n{store}"));
     let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
     game.send(Command::End).expect("the turn can always end");
     while game.rival().is_some() {}
@@ -166,8 +166,21 @@ mod tests {
     }
 
     #[test]
+    fn who_can_win_reads_that_before_what_was_lost() {
+        let state = STATE.replace("store", "goal hold 1\nstore");
+        let mut table = Table::on(PHONE, None, Play::scene(rival::attack(&state)));
+        table.wait();
+        assert!(open(table.game()).is_some());
+        assert!(table.game().answers().forecast.wins);
+        assert_eq!(table.play.says(table.game()), Some(line::offer()));
+    }
+
+    #[test]
     fn a_unit_without_energy_was_not_taken() {
-        assert_eq!(line::news(&starved()), Some(line::Words::new("You lost", "1 unit. It had no energy.")));
+        for (store, why) in [("store 40 3 0", "It had no energy."), ("store 40 2 20", "It had no ore.")] {
+            let game = starved(store);
+            assert_eq!(line::news(&game), Some(line::Words::new("You lost", format!("1 unit. {why}"))));
+        }
     }
 
     #[test]

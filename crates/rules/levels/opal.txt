@@ -1,0 +1,275 @@
+# Opal, the white period. The form of the lines: `map.txt`.
+checked
+star two 10
+
+say loss lady glad
+
+level 88
+coins 1
+par 5
+say start lady glad
+say start ring thinking
+say start lady calm
+say start hood calm
+say start lady low
+say rival ring thinking
+say rival ring calm
+say midway lady worried
+say midway ring thinking
+say win lady surprised
+say win lady thinking
+say win ring worried
+say win hood glad
+say again lady calm
+say hardstart lady calm
+say hardstart ring low
+say visit lady calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 bright ember gardener
+learnt red rank2
+learnt blue bright ember gardener
+spread 20
+goal land 60 turns 3
+stock red 9 4
+stock blue 0 8
+rival blue short hostility 40
+race blue saucer shell
+ground moss
+colours moss
+land 2-4 6-8 10 22-24 55-56 58 60-67 103-104 106-108 110 120-122 147-148 150-152
+red 64 67 103-104 108 120-122
+blue 2-4 8 22-24 60
+base 64 3
+spires 62 66 103 110 121-122 148 152
+red rank1 67 108 104
+blue rank1 4 60
+when round 4 clear 64 67 108 122 104 120 121 103
+hard red 64 67 108 122 104
+hard blue 22 3 24 2 23 4 8 60 7 58 10 56 61
+hard spires 122 66 148 152 110 62
+hard rival blue greedy hostility 40
+hard blue rank1 4 8 60
+hard stock blue 5 8
+hard stock red 6 8
+hard red rank1 67 108
+hard par 8
+
+level 89
+after 88
+coins 2
+par 11
+say start lady calm
+say start lady thinking
+say start ring calm
+say start ring thinking
+say midway lady glad
+say midway hood thinking
+say midway ring angry
+say win lady thinking
+say win ring calm
+say win lady calm
+say again lady calm
+say hardstart lady thinking
+say hardstart ring low
+say visit lady calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 70 turns 3
+stock red 6 8
+stock blue 0 6
+rival blue greedy hostility 100
+race blue saucer shell
+ground moss
+colours moss
+north
+land 3 7 10 13 24 56-58 61-63 65-66 68 70 104 107 110 113 122 147-149 151-152
+red 61-63 65-66 68 147-149
+blue 3 7 10 13 24 56-58 70 104 107 110 113 122 151-152
+base 62 3
+red rank1 68 149 61
+blue rank1 7 107
+blue rank2 10 110
+when base 62 falls
+hard land 62 61 63 65 66 147 148 68 149 3 7 10 13 24 56 57 58 70 104 107 110 113 122 151 152 64
+hard red 62 61 63 65 66 147 148 68 149 64
+hard red rank1 68 149
+hard blue rank2 10 110 152
+hard blue rank1 58
+hard stock red 9 8
+hard rival blue short hostility 100
+hard par 9
+
+level 90
+after 88
+coins 2
+par 7
+say start lady glad
+say start ring thinking
+say start hood calm
+say start ring calm
+say midway lady angry
+say midway ring thinking
+say midway ring calm
+say midway2 lady alarm
+say midway2 ring calm
+say midway3 lady low
+say midway3 hood glad
+say win lady low
+say win lady thinking
+say win hood glad
+say win lady calm
+say again lady low
+say hardstart lady glad
+say hardstart ring low
+say visit lady calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 drill bright ember gardener
+learnt red rank2
+learnt blue rank2 drill bright ember gardener
+spread 5
+goal land 60 turns 3
+stock red 8 8
+stock blue 0 0
+rival blue short hostility 60
+race blue saucer shell
+ground moss
+colours moss
+land 2-4 7-8 10-11 13 22-24 56-70 103-104 107-108 110-111 113 120-122 147-149 151-152
+red 64 67 103-104 108 120-122
+blue 2-4 7-8 10-11 22-24 56 58-60
+base 64 3
+drill 2 22-23
+red rank1 67 108 122
+blue rank1 24 60 7 58 11 59
+when round 3 spires 24 4 8 60 7 58 10 56 11 59
+when round 6 spires 24 4 8 60 7 58 10 56 11 59
+when round 9 spires 24 4 8 60 7 58 10 56 11 59
+hard when round 4 spires 24 4 8 60 7
+hard when round 8 spires 58 10 56 11 59
+hard rival blue short hostility 60
+hard stock blue 2 0
+hard par 12
+
+level 91
+after 88
+coins 2
+par 7
+say start lady glad
+say start hood worried
+say start lady calm
+say start ring calm
+say midway lady glad
+say midway ring alarm
+say win lady alarm
+say win hood calm
+say win lady angry
+say win hood thinking
+say again lady calm
+say hardstart lady calm
+say hardstart ring low
+say visit lady calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 10 8
+stock blue 3 8
+rival blue short hostility 40
+race blue saucer shell
+ground moss
+colours moss
+land 3-4 7-8 22 24 58 60-64 66-67 83-84 87 103-104 108 114-118 120-122 124-130 140 147
+red 63-64 67 104 108 120 122
+blue 3-4 7-8 22 24 58 60
+base 64 3
+tower 8
+red rank1 63 67 108 122
+blue rank1 24 7 60
+when round 3 give blue 117 118 114 116 115 126 129 124 130 127 125 128 140 83 84 87
+when round 3 colours bone
+hard when round 3 blue rank1 126 129 125 128
+hard when round 3 give blue 117 118 114 116 115 126 129 124 130 127 125 128 140 83 84 87
+hard when round 3 colours bone
+hard rival blue short hostility 40
+hard goal land 60 turns 2
+hard stock blue 0 8
+hard tower
+hard par 7
+
+level 92
+after 89 90 91
+gives gardener
+coins 3
+par 11
+say start lady glad
+say start ring thinking
+say start lady calm
+say start ring calm
+say midway ring glad
+say midway lady alarm
+say midway ring calm
+say win lady low
+say win lady thinking
+say win lady glad
+say win ring calm
+say win lady calm
+say win ring glad
+say win hood thinking
+say win lady calm
+say again lady glad
+say hardstart lady calm
+say hardstart ring low
+say visit lady calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue bright ember gardener
+skills yellow rank2
+learnt red rank2
+learnt blue bright ember gardener
+spread 10
+goal land 60 turns 3
+stock red 8 8
+stock yellow 0 0
+stock blue 3 8
+rival yellow random hostility 0
+rival blue greedy hostility 40
+race yellow saucer
+race blue saucer shell
+ground moss
+colours bone
+north
+land 0 2-4 7-9 11-13 15 21-23 26-28 30-34 37-39 41-48 52-53 56-57 60-61 63 66-68 70-74
+red 66-68 70-74
+yellow 0
+blue 2 21-23 26-28 30-34 37 41-48
+base 67 0 23
+tower 21
+red rank1 66 68 73
+blue rank1 30 33 42 43 22 28
+when round 6 clear 21 26 27 28 30 31 33 32 34 2
+when round 6 yellow rank1 27 31 2 34
+when round 6 give yellow 21 26 27 28 30 31 33 32 34 2
+when round 6 ore yellow 3
+when round 6 spires 45 46 48 41 47 38
+when round 6 colours moss
+hard blue 21 22 23 26 27 28 30 31 33 32 34 41 45 48 42 46 43 47 44 2 37 3 38 7
+hard when round 8 clear 21 26 27 28 30 31 33 32 34 2
+hard when round 8 yellow rank1 27 31 2 34
+hard when round 8 give yellow 21 26 27 28 30 31 33 32 34 2
+hard when round 8 ore yellow 3
+hard when round 8 spires 45 46 48 41 47 38
+hard when round 8 colours moss
+hard par 12
