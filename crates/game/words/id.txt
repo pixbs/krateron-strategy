@@ -520,6 +520,7 @@ who.siren: Sirene
 who.knight: Ksatria
 who.pilot: Pilot
 who.lamp: Lentera
+who.bellows: Ububan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

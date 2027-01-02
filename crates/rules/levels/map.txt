@@ -26,7 +26,7 @@
 #   say start hood calm               who speaks and his mood. Several of one moment follow each other. Without a
 #                                     name it is ring, in the mood of the moment. `say start ring calm drill`: the
 #                                     planet turns to a drill of the rival
-#                                     Who: ring hood machine officer ticket lady commander siren knight pilot lamp
+#                                     Who: ring hood machine officer ticket lady commander siren knight pilot lamp bellows
 #                                     Moods: calm glad low thinking surprised worried angry alarm
 #                                     Moments: start claim ore skill energy dark rival base falls warn holds count
 #                                     hold win. Only ring speaks at warn, count and hold

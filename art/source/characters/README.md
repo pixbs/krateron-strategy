@@ -23,6 +23,7 @@ The figures after the first ten:
 | Figure | Is | What it is | Speaks on |
 |---|---|---|---|
 | Lamp | the keeper of a lighthouse | the lantern of a lighthouse on a seaman's jumper, the voice in the beam that falls inwards on his book | Jet |
+| Bellows | the smith | the bellows of a forge on shoulders of heavy plate, the voice in the folds of the leather | Clay |
 
 | File | Holds |
 |---|---|
@@ -67,6 +68,7 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Harp | 40 | 10: five turns, upright and leaning a little |
 | Hat | 40 | 10: five turns of the head, level and nodding |
 | Lamp | 45 | 15: three turns of the lens × five turns |
+| Bellows | 45 | 15: it breathes, three steps from narrow to wide × five turns |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
@@ -90,6 +92,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
 | Lamp | 18 | 11 | 3 | 6 | on glass, the beam in the lantern | light on fine lines of glass, it swells along them: `(.06 + .94 sin(1.05q)²) · (.35 + .65 abs(sin(.11q - 3t)))` |
+| Bellows | 26 | 13 | 4 | 6 | on glass, the leather between the boards | gusts that run to the nozzle, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
@@ -135,6 +138,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 | Harp | plucked strings of one scale, a run up or down with the mood |
 | Hat | an old, low chest, a little unsteady |
 | Lamp | the low hum of a mantle lamp. At each full stop the lens clicks on |
+| Bellows | a stroke of air, and under it iron that rings low. At the end the hammer on the anvil |
 
 ## A new character
 

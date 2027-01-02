@@ -550,6 +550,7 @@ who.siren: Sirena
 who.knight: Cavaliere
 who.pilot: Pilota
 who.lamp: Lanterna
+who.bellows: Mantice
 
 said.unit: unità, grado {rank}
 said.free: libera

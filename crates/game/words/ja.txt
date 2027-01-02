@@ -518,6 +518,7 @@ who.siren: サイレン
 who.knight: 騎士
 who.pilot: パイロット
 who.lamp: ランタン
+who.bellows: ふいご
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

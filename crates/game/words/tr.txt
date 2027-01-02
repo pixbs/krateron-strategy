@@ -517,6 +517,7 @@ who.siren: Siren
 who.knight: Şövalye
 who.pilot: Pilot
 who.lamp: Fener
+who.bellows: Körük
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

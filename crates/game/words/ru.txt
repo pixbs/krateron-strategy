@@ -629,6 +629,7 @@ who.siren: Сирена
 who.knight: Рыцарь
 who.pilot: Пилот
 who.lamp: Фонарь
+who.bellows: Мехи
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
