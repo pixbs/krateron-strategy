@@ -426,12 +426,14 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.fog: 안개
 gift.hold: 버티기
 gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.fog: 자유 대전에서 안개를 고를 수 있다.
 gift-text.hold: 자유 대전에서 새 목표를 고를 수 있다.
 gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
@@ -662,6 +664,7 @@ logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십�
 logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
 logbook.siren.1: 안내 말씀 드립니다. 오늘은 모두 건강해 보이십니다. 바로 여러분 말씀입니다.
 logbook.lamp.1: 네? 아, 네. 이 쪽만 마저 읽겠습니다.
+logbook.lamp.2: 요즘은 창가에서 읽습니다. 아직 아무도 노크하지 않았습니다.
 logbook.pilot.1: 기장입니다. 우리는 정확히 계획한 곳에 있습니다.
 logbook.knight.1: 이것을 지키기로 맹세했습니다. 이것이 무엇인지는 거의 확실합니다.
 logbook.kettle.1: 일단 앉아. 싫다는 사람은 작은 접시야.
@@ -670,6 +673,7 @@ logbook.needle.1: 조용히 해 주십시오. 눈 깜박이는 소리가 들립�
 logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
 logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
 logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
+logbook.plug.2: 선은 늘 비워 둡니다. 말씀만 하시면 됩니다.
 logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.

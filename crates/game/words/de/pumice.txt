@@ -1,0 +1,70 @@
+# Pumice: the Pilot, who has lost the way and never says so. He says `Sie` to all, Ring `Sie` to him, Hood `du`.
+galaxy.pumice: Bimsstein
+galaxy.pumice.loss.1.pilot: Hier spricht Ihr Pilot. Wir haben eine kleine Verspätung. Vielen Dank für Ihr Verständnis.
+
+planet.71: Auf Kurs
+planet.71.card: Flugzeug im Acker, Fluss im|Weg. Der Pilot ist auf Kurs.
+planet.71.start.1.pilot: Hier spricht Ihr Pilot. Wir sind genau dort gelandet, wo ich es geplant habe. Bitte bewahren Sie Ruhe.
+planet.71.start.2.ring: Ihr Flugzeug steht mitten auf unserem Weg. Und die Leute, denen dieser Acker gehört, wollen es loswerden.
+planet.71.start.3.pilot: Eine kurze Landung. Ich habe ein Paket an Bord, und es kommt heute an. Ich bin auf Kurs.
+planet.71.start.4.hood: Dann heb doch ab.
+planet.71.start.5.pilot: Ich brauche eine Startbahn: 60 % dieses Planeten, 3 Züge lang. Ich nehme gern drei Anläufe.
+planet.71.start.6.ring: Ein Paket gehört zugestellt. Aber achte auf den Fluss: Die Leute hier springen über ein Feld Wasser. Wir nicht.
+planet.71.midway.1.pilot: Ich habe die Bremsen getestet. Sie funktionieren. Wir stehen knapp hinter dem Gewächshaus.
+planet.71.midway.2.ring: Das waren ihre Solarzellen. Jetzt sind sie weg. Er ist mittendurch gerollt.
+planet.71.midway.3.pilot: Das Gewächshaus war nicht auf meiner Karte. Also war es auch nicht da.
+planet.71.win.1.pilot: Dritter Anlauf. Wir sind in der Luft. Pünktlich wie immer.
+planet.71.win.2.hood: Wohin fliegst du eigentlich?
+planet.71.win.3.pilot: Zu der Adresse auf dem Paket. Die kenne ich auswendig. Ich muss sie nicht erst lesen.
+planet.71.win.4.ring: Sie sind dreimal um diesen Fluss herumgelaufen. Die Leute hier sind einfach drübergesprungen.
+planet.71.win.5.pilot: Ein Pilot bleibt trocken.
+planet.71.again.1.pilot: Hier spricht Ihr Pilot. Wir sind zurück, zu einer planmäßigen zweiten Landung.
+planet.71.hardstart.1.pilot: Eine planmäßige Rückkehr. Meine Mütze liegt noch auf dem Acker. Unter dem neuen Gewächshaus.
+planet.71.hardstart.2.ring: Das haben sie ihm auf die Startbahn gebaut. Und auf der Brücke steht ein Rang 2. Sie erinnern sich an ihn.
+planet.71.visit.1.pilot: Man lässt Sie herzlich grüßen.|Mit Rechnung fürs Gewächshaus.
+
+planet.72: Zwischenstopp
+planet.72.card: Der Tank ist leer. Das war so|geplant. 22 Energie pro Zug.
+planet.72.start.1.pilot: Hier spricht Ihr Pilot. Wir legen einen kurzen Zwischenstopp ein. Er stand von Anfang an im Flugplan.
+planet.72.start.2.ring: Hier ist nur Sand. Soll Ihr Paket auf einen Planeten voller Sand?
+planet.72.start.3.pilot: Nein. Aber der Tank ist leer. Das Flugzeug braucht 22 Energie pro Zug, sonst bleibt es hier.
+planet.72.start.4.hood: Frag doch die Leute hier, wo du bist.
+planet.72.start.5.pilot: Ich frage nicht. Ich weiß, wo ich bin. Ich bin hier.
+planet.72.start.6.ring: Die Leute hier springen über die Teiche und wollen unsere Solarzellen. Ein Sprung endet am Ufer: Bau ein Feld weiter landeinwärts.
+planet.72.midway.1.pilot: Gute Nachrichten. Ich habe den Reservekanister gefunden. Er ist leer, bringt aber 5 Erz. Er lag unter meinem Sitz.
+planet.72.midway.2.ring: Sie haben zwei Planeten lang darauf gesessen.
+planet.72.midway.3.pilot: Ein Pilot hat seine Reserven stets griffbereit.
+planet.72.win.1.pilot: Der Tank ist voll. Wir starten pünktlich.
+planet.72.win.2.hood: Pünktlich wofür? Du weißt doch gar nicht, wo du bist.
+planet.72.win.3.pilot: Ich bin nur zu früh. Verflogen ist etwas anderes.
+planet.72.win.4.ring: Lesen Sie uns die Adresse vor. Wir sagen Ihnen den Weg.
+planet.72.win.5.pilot: Nicht nötig. Ich erkenne den Planeten, wenn ich ihn sehe. Er ist aus Eis.
+planet.72.again.1.pilot: Hier spricht Ihr Pilot. Wieder ein kurzer Zwischenstopp. Es ist derselbe.
+planet.72.hardstart.1.pilot: Wieder ein kurzer Zwischenstopp. Der Tank hat ein kleines Leck. Das war eingeplant.
+planet.72.hardstart.2.ring: Jetzt braucht er also 24 Energie pro Zug. Und der Reservekanister liegt wieder unter seinem Sitz.
+planet.72.visit.1.pilot: Der Tank ist voll. Geprüft.|Ich prüfe ihn jetzt täglich.
+
+planet.73: Gleich da
+planet.73.card: Eis wie daheim, kein Wasser.|Er weiß genau: Hier ist es.
+planet.73.start.1.pilot: Hier spricht Ihr Pilot. Wir sind am Ziel. Eis, Säulen aus Fels, Kälte. Das ist die Adresse.
+planet.73.start.2.ring: Es sieht wirklich aus wie zu Hause.
+planet.73.start.3.pilot: Die Leute hier wollen nicht für das Paket unterschreiben. Sie sagen, sie hätten nichts bestellt.
+planet.73.start.4.hood: Vielleicht stimmt das ja.
+planet.73.start.5.pilot: Es ist der richtige Planet. Also sind es die richtigen Leute. Helfen Sie mir, sie zur Unterschrift zu bewegen.
+planet.73.start.6.ring: Halte 3 Züge lang die Hälfte des Landes, dann unterschreiben sie vielleicht. So ganz ohne Wasser können sie von jeder Seite kommen.
+planet.73.midway.1.pilot: Ich habe dem ganzen Planeten gesagt, dass das Paket da ist. Jetzt kommen alle und wollen es sehen.
+planet.73.midway.2.ring: Allerdings. Auch von der anderen Seite. Auf diesem Planeten hat niemand den Rücken frei.
+planet.73.win.1.pilot: Sie unterschreiben immer noch nicht. Dabei steht es hier klar und deutlich. Ich lese es ihnen vor.
+planet.73.win.2.pilot: Adresse: Planet Erste Schritte.
+planet.73.win.3.ring: Das hier ist nicht Erste Schritte. Erste Schritte ist unser Planet, weit weg von hier. Dort hat alles angefangen.
+planet.73.win.4.pilot: Dann sind Sie das. Ich habe Sie in der ganzen Galaxie gesucht.
+planet.73.win.5.ring: Wir standen die ganze Zeit neben Ihnen.
+planet.73.win.6.pilot: Sie hätten etwas sagen können.
+planet.73.win.7.hood: Ich unterschreibe. Meine Unterschrift ist sehr schön.
+planet.73.win.8.ring: Im Paket ist eine Technik: Sprung. Unsere Einheiten springen jetzt über ein Feld Wasser.
+planet.73.win.9.hood: Das hat er um jeden See herumgetragen. Und hier gibt es überhaupt kein Wasser.
+planet.73.win.10.pilot: Also kommt es ungebraucht an. In einwandfreiem Zustand.
+planet.73.again.1.pilot: Hier spricht Ihr Pilot. Ich komme jetzt oft hier vorbei. Es liegt auf jeder meiner Strecken.
+planet.73.hardstart.1.pilot: Ein zweites Paket, für die Leute hier. Diesmal ist es wirklich für sie. Sie glauben mir nicht.
+planet.73.hardstart.2.ring: Sie kennen jetzt seine Stimme. Diesmal kommen sie sofort um den Planeten herum.
+planet.73.visit.1.pilot: Auf Kurs. Ich bin oft hier.|Es liegt auf jeder Strecke.

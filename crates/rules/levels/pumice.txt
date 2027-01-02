@@ -1,0 +1,171 @@
+# Pumice, on course. The form of the lines: `map.txt`.
+checked
+star two 10
+
+say loss pilot calm
+
+level 71
+coins 1
+par 7
+say start pilot calm
+say start ring thinking
+say start pilot calm
+say start hood thinking
+say start pilot calm
+say start ring calm
+say midway pilot calm
+say midway ring low
+say midway pilot calm
+say win pilot glad
+say win hood thinking
+say win pilot calm
+say win ring thinking
+say win pilot calm
+say again pilot calm
+say hardstart pilot calm
+say hardstart ring low
+say visit pilot calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 panels crossing
+learnt red rank2
+learnt blue rank2 panels crossing
+spread 5
+goal land 60 turns 3
+stock red 8 8
+stock blue 5 8
+rival blue random hostility 60
+race blue shell tether
+ground moor
+colours rust
+land 0-1 3-5 7-13 15-16 21-26 29 32 35-36 39 45-46 55 58 60-61 65 68
+red 0 5 15 25 35
+blue 3-4 8 22-24 60
+base 0 4
+panels 3 22
+spires 32 36 55 68
+red rank1 5 15
+blue rank1 23
+blue rank2 8
+when land 40 clear 3 22
+hard rival blue short hostility 40
+hard stock blue 2 8
+hard blue 3-4 7-8 10 22-24
+hard panels 3 7 22-23
+hard blue rank1 8 24
+hard blue rank2 10
+hard par 8
+
+level 72
+after 71
+coins 1
+par 6
+say start pilot calm
+say start ring calm
+say start pilot thinking
+say start hood thinking
+say start pilot calm
+say start ring calm
+say midway pilot glad
+say midway ring thinking
+say midway pilot calm
+say win pilot glad
+say win hood thinking
+say win pilot calm
+say win ring calm
+say win pilot calm
+say again pilot calm
+say hardstart pilot calm
+say hardstart ring low
+say visit pilot calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 panels crossing
+learnt red rank2
+learnt blue rank2 panels crossing
+spread 0
+goal energy 22
+stock red 6 8
+stock blue 3 6
+rival blue random hostility 80
+race blue shell tether
+ground sand
+colours rust
+land 0-3 5-6 8 10-11 13-21 23-26 29-30 32 35-37 39-40 45-46 48 55 58-62 65 68
+red 15 25-26 29-30 32
+blue 8 11 61 65
+base 29 11
+spires 39 46 58 60
+red rank1 15 25
+blue rank1 65
+blue rank2 8
+when round 4 ore red 5
+hard rival blue random hostility 80
+hard goal energy 24
+hard stock blue 8 8
+hard blue 8 10-11 13 61 65 68
+hard blue rank1 61 65
+hard par 9
+
+level 73
+after 72
+gives crossing
+coins 2
+par 13
+say start pilot glad
+say start ring thinking
+say start pilot calm
+say start hood calm
+say start pilot calm
+say start ring calm
+say midway pilot glad
+say midway ring alarm
+say win pilot angry
+say win pilot calm
+say win ring surprised
+say win pilot thinking
+say win ring calm
+say win pilot low
+say win hood glad
+say win ring glad
+say win hood thinking
+say win pilot calm
+say again pilot calm
+say hardstart pilot calm
+say hardstart ring low
+say visit pilot calm
+planet 3
+allow unit
+skills red rank2 panels drill
+skills blue rank2 panels
+learnt red rank2
+learnt blue rank2 panels
+spread 5
+goal land 50 turns 3
+stock red 13 8
+stock blue 0 8
+rival blue greedy hostility 40
+race blue shell tether
+ground ice
+colours ice
+land 0-91
+red 0-1 4 10 16 22
+blue 8-9 40-44 88
+base 0 42
+spires 3 12 14 30-31 36-37 46 48 51 75 80 83-84 86
+red rank1 1 22
+red rank2 4
+blue rank1 9 40
+blue rank2 8
+when round 6 give blue 56-59
+when round 6 blue rank1 57 59
+when round 6 blue rank2 58
+hard goal land 55 turns 3
+hard rival blue greedy hostility 40
+hard stock red 12 8
+hard when round 2 give blue 56-59
+hard when round 2 blue rank1 57 59
+hard when round 2 blue rank2 58
+hard par 15

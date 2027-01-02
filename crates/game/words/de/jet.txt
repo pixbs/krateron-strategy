@@ -1,0 +1,89 @@
+# Jet in German. What a line means: en/jet.txt.
+# The crew is `die Hafenarbeiter`, their small light `das Hafenlicht`, never `Laterne`: that is the name of the keeper.
+# The day shift is `sie`, one: so a `Sie` that starts a sentence does not read as the formal "you".
+galaxy.jet: Gagat
+galaxy.jet.loss.1.lamp: Sie gehen? Dann schließen Sie bitte die Tür. Leise.
+
+planet.53: Der dunkle Pier
+planet.53.card: Ein Leuchtturm ohne Licht.|Finde seinen Pier im Dunkeln.
+planet.53.start.1.ring: Diese ganze Galaxie ist dunkel. Auf der Karte steht hier ein Leuchtturm, und ich sehe kein Licht.
+planet.53.start.2.lamp: Das Licht ist an. Es scheint nach innen. Ich lese gerade. Ruhe, bitte.
+planet.53.start.3.hood: Und die Schiffe?
+planet.53.start.4.lamp: Es kommt nie ein Schiff. Also braucht niemand das Licht. Also lese ich.
+planet.53.start.5.lamp: Vorsicht mit den Hafenarbeitern auf dem Pier. Die halten ihn für das Schiff frei und räumen alles andere weg.
+planet.53.start.6.ring: Seine Lampe muss wieder nach außen leuchten. Der Weg nach oben beginnt am Pier. Rings um unser Land sehen wir zwei Felder weit.
+planet.53.claim.1.ring: Das Dunkel weicht erst, wenn der Zug endet. Und niemand geht dorthin, wo wir noch nicht hingesehen haben.
+planet.53.claim.2.hood: Endlich. Ein Ort, an dem Flüstern normal ist.
+planet.53.midway.1.lamp: Die Hafenarbeiter haben das Hafenlicht angezündet. Das tun sie, wenn sich Treibholz bewegt.
+planet.53.midway.2.ring: Ihr Hafenlicht ist ein Turm. Er hält Rang 1 und 2 auf, auf seinem Feld und daneben. Geh um den Teich herum.
+planet.53.win.1.lamp: Hat da etwas angelegt? Mir war, als hätte ich den Pier gehört.
+planet.53.win.2.ring: Ja, wir. Vor einer ganzen Weile.
+planet.53.win.3.lamp: Dann habe ich mein erstes Schiff verpasst. Macht nichts. Im Buch steht, dass sie sehr groß sind.
+planet.53.win.4.hood: Er liest über Schiffe. Unseres liegt an seinem Pier.
+planet.53.win.5.lamp: Der Lampenraum ist oben. Kommen Sie herauf, wenn es sein muss. Aber leise.
+planet.53.again.1.lamp: Sie wieder. Der Pier ist, wo er immer war. Leise, bitte.
+planet.53.hardstart.1.lamp: Die Hafenarbeiter reden nur noch von Ihrem Schiff. Das Hafenlicht brennt jetzt immer, damit sie das nächste nicht verpassen.
+planet.53.hardstart.2.ring: Das nächste sind wieder wir. Diesmal sehen sie uns kommen.
+planet.53.visit.1.lamp: Heute kein Schiff.|Ihres zählt nicht doppelt.
+
+planet.54: Die Tagschicht
+planet.54.card: Sie schläft, bis es Tag wird.|Es wurde nie Tag. Geh leise.
+planet.54.start.1.lamp: Leise, bitte. Der Weg zu meiner Treppe führt an der Tagschicht vorbei, und die schläft.
+planet.54.start.2.hood: Schläft? Seit wann?
+planet.54.start.3.lamp: Die Arbeit beginnt, wenn es Tag wird. Darauf wartet sie seit neunzig Jahren. Sehr treu.
+planet.54.start.4.lamp: Wenn Sie zwei Fünftel des Planeten nehmen, wacht sie auf. Das kam einmal vor. Da war sie sehr schlecht gelaunt.
+planet.54.start.5.ring: Dann such dir die ersten zwei Fünftel gut aus. Danach greift sie uns an, und zwar von drei Orten zugleich.
+planet.54.midway.1.lamp: Jetzt ist es passiert. Die Tagschicht ist wach.
+planet.54.midway.2.hood: Die fragen, ob schon Morgen ist. Sagt ihnen das mal jemand?
+planet.54.midway.3.ring: Ist es nicht, und sie sind schlecht gelaunt. Halte, was wir haben.
+planet.54.win.1.lamp: Die Tagschicht ist wieder im Bett. Das sei der schlimmste Morgen seit neunzig Jahren gewesen, sagt sie.
+planet.54.win.2.hood: Wie viele Morgen gab es denn?
+planet.54.win.3.lamp: Zwei. Dieser war der schlimmere, sagt sie.
+planet.54.again.1.lamp: Leise. Die Tagschicht ist gerade erst wieder eingeschlafen.
+planet.54.hardstart.1.lamp: Die Tagschicht hat jetzt einen leichten Schlaf. Einer hält immer Wache.
+planet.54.hardstart.2.ring: Dann wacht sie schon bei einem Viertel des Planeten auf, nicht erst bei zwei Fünfteln.
+planet.54.visit.1.lamp: Von dem Morgen reden sie noch.|Im Schlaf.
+
+planet.55: Die Treppe
+planet.55.card: 400 Stufen und kein Aufzug.|Auf halbem Weg steht sein Tee.
+planet.55.start.1.lamp: Der Lampenraum liegt ganz oben. Vierhundert Stufen. Ich habe sie einmal gezählt, beim Hinaufgehen.
+planet.55.start.2.hood: Gibt es einen Aufzug?
+planet.55.start.3.lamp: Es gibt ein Buch über Aufzüge. Es steht oben.
+planet.55.start.4.lamp: Die Hafenarbeiter wohnen hier oben und mögen keine Füße auf der Treppe. Bald kommen sie herunter und sagen es Ihnen.
+planet.55.start.5.ring: Nur ein Weg führt hinauf, zwei Felder breit. Über die Lücke hinweg sehen wir die oberen Stufen und jeden Hafenarbeiter, der kommt.
+planet.55.midway.1.lamp: Sie sind auf Stufe zweihundert. Da steht mein Tee. Ich habe ihn in Kapitel drei dort abgestellt.
+planet.55.midway.2.hood: Er ist kalt. Er ist sehr kalt.
+planet.55.midway.3.ring: Er gibt 6 Energie. Nimm ihn.
+planet.55.win.1.hood: Dreihundert~neunund~neunzig. Vierhundert. Ich spüre meinen Umhang nicht mehr.
+planet.55.win.2.lamp: Sie stehen vor der Tür. Haben Sie den Tee mitgebracht?
+planet.55.win.3.ring: Den haben wir getrunken.
+planet.55.win.4.lamp: Ach. Dann kommen Sie trotzdem herein.
+planet.55.again.1.lamp: Schon wieder die Treppe? Es sind immer noch vierhundert Stufen. Ich habe keine dazugebaut.
+planet.55.hardstart.1.lamp: Vorsicht heute auf der Treppe. Die Hafenarbeiter tragen meine neuen Bücher herauf. Es sind viele.
+planet.55.hardstart.2.ring: Dann sind es auch mehr Hafenarbeiter. Und sie bewachen seine neue Tasse: Diesmal gibt es keinen Tee für uns.
+planet.55.visit.1.lamp: Neue Tasse auf Stufe 200.|Bitte nicht anfassen.
+
+planet.56: Der Lampenraum
+planet.56.card: Ganz oben, im Lampenraum.|Er muss nur einmal aufblicken.
+planet.56.start.1.lamp: Kommen Sie herein. Vorsicht, die Bücher. Ich sitze in der Mitte, wo das Licht ist.
+planet.56.start.2.ring: Ihre Lampe beleuchtet eine Buchseite. Drehen Sie sie nach außen, und sie beleuchtet eine Galaxie.
+planet.56.start.3.lamp: Dann finde ich die Stelle nicht wieder. Fragen Sie mich nach diesem Kapitel noch einmal.
+planet.56.start.4.hood: Dieses Kapitel dauert schon drei Planeten.
+planet.56.start.5.ring: Dann gehen wir zu ihm. Sein Raum ist der Bohrer mitten im Land der Hafenarbeiter. Ein Rang 2 kommt hinein.
+planet.56.midway.1.lamp: Sie wieder. Vierhundert Stufen, und kein einziges Wort.
+planet.56.midway.2.lamp: Hier reden sonst alle. Sie nicht. Was lesen Sie gerade?
+planet.56.midway.3.ring: Er hat aufgeblickt, und sein Licht mit ihm. Es ist Tag.
+planet.56.midway.4.hood: Sieh dir meinen Umhang an. Ich hatte vergessen, wie gut er aussieht.
+planet.56.midway.5.ring: Jetzt sehen wir alle Hafenarbeiter. Und alle Hafenarbeiter sehen uns.
+planet.56.win.1.lamp: Das ist also der Hafen. Im Buch ist er größer.
+planet.56.win.2.ring: Die Galaxie ist hell. Jetzt finden die Schiffe zu Ihnen.
+planet.56.win.3.lamp: Schiffe? Hierher? Aber ich bin doch erst bei Kapitel neun.
+planet.56.win.4.hood: Du hast neunzig Jahre auf ein Schiff gewartet.
+planet.56.win.5.lamp: Ich habe neunzig Jahre über Schiffe gelesen. Das ist viel ruhiger.
+planet.56.win.6.ring: Ihre Hafenarbeiter haben unser Schiff gesehen. Jetzt winken sie. Das haben sie geübt.
+planet.56.win.7.lamp: Nehmen Sie das Dunkel mit, wenn Sie möchten. Ich brauche es nicht mehr.
+planet.56.win.8.lamp: Und falls ein Schiff kommt, sagen Sie ihm, es soll anklopfen.
+planet.56.again.1.lamp: Es ist Tag, ich weiß. Ich lese jetzt am Fenster.
+planet.56.hardstart.1.lamp: Verzeihen Sie das Dunkel. Ich habe Band zwei gefunden.
+planet.56.hardstart.2.ring: Er liest wieder. Und die Hafenarbeiter haben einen Turm neben seine Tür gestellt, gegen Besuch.
+planet.56.visit.1.lamp: Ein Schiff war da und klopfte.|Ich war an einer guten Stelle.

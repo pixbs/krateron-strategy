@@ -1,0 +1,79 @@
+# The telephone exchange and its wrong connections. "Foi engano" is what one says after a wrong call, here and at the end of 124.
+galaxy.coral: Coral
+galaxy.coral.begin.1.ring: Estamos bem longe. Eu gostaria de ligar para casa e dizer que está tudo bem.
+galaxy.coral.begin.2.plug: Central. Eu ligo todo mundo com todo mundo. Número, por favor? Um momento. Vou transferir.
+galaxy.coral.loss.1.plug: Eles dizem: obrigado pela visita. Eu disse que vocês vão tentar de novo. Ligação completada.
+
+planet.121: A estátua
+planet.121.card: Encomendaram uma estátua.|É você. Não se mexa.
+planet.121.start.1.plug: Ligação completada. Eles dizem: até que enfim, desçam logo. A estátua está duas semanas atrasada, e o jardim, cheio de convidados.
+planet.121.start.2.ring: Não somos estátua nenhuma. Foi engano.
+planet.121.start.3.plug: Engano não existe. Só existe gente errada. Eles dizem: fiquem bem no meio e não se mexam.
+planet.121.start.4.ring: Enquanto esta ligação durar, não há outra. Então, parados. Mantenha uma base de pé por 10 turnos e deixe as duas multidões brigarem.
+planet.121.midway.1.plug: Ligação para a estátua. São os críticos. Já estão a caminho. Eu disse que vocês mal podem esperar.
+planet.121.midway.2.ring: Um deles é patente 3 e toma qualquer unidade. Deixe entrar e feche a ponte atrás dele. O que fica isolado some.
+planet.121.win.1.plug: Eles dizem que é a melhor estátua que já tiveram. Tão quieta. Tão calada.
+planet.121.win.2.hood: Ninguém olhou para mim.
+planet.121.win.3.plug: Eles perguntam quanto custa. Um momento. Vou transferir para alguém que sabe.
+planet.121.win.4.ring: Não. Para casa. Transfira para casa.
+planet.121.again.1.plug: Eles dizem que a estátua voltou. Guardaram o pedestal. Eu disse que vocês adoraram.
+planet.121.hardstart.1.plug: Eles dizem que a exposição foi prorrogada. O dobro de convidados. Desta vez os críticos chegam primeiro.
+planet.121.visit.1.plug: Guardaram o pedestal de vocês.|Nada mais fica tão parado.
+
+planet.122: Visita ao imóvel
+planet.122.card: Planeta à venda. Você compra.|12 de minério por turno.
+planet.122.start.1.plug: Ligação completada. Eles dizem: vende-se. Único dono, foi embora faz tempo. Os compradores são vocês, e atrasados para a visita.
+planet.122.start.2.hood: A gente vai comprar um planeta?
+planet.122.start.3.plug: Eles dizem que o preço é 12 de minério por turno. E que tem outro interessado. Sempre tem.
+planet.122.start.4.ring: Vão nos mostrar a terra aos poucos. Construa brocas nela, e painéis para alimentá-las. 12 de minério por turno.
+planet.122.midway.1.plug: Eles dizem: este é o campo. É de vocês, para olhar. Só não reparem no mato.
+planet.122.midway.2.hood: O campo é o mato.
+planet.122.midway2.1.plug: Eles dizem: a oficina fica com o outro interessado. O prédio principal não está à venda. Tem uma luz acesa, caso o dono volte.
+planet.122.win.1.plug: 12 de minério por turno. Eles dizem: vendido. O planeta é de vocês. Assinem aqui.
+planet.122.win.2.ring: Não queremos um planeta. Queremos ligar para casa.
+planet.122.win.3.plug: Então não deviam ter vindo ver o imóvel.
+planet.122.win.4.hood: A gente fica com ele?
+planet.122.again.1.plug: Eles dizem que os donos voltaram. É alguma coisa com um vazamento. Eu disse que vocês dão uma olhada.
+planet.122.hardstart.1.plug: Eles dizem que o preço subiu. 15 por turno. E desta vez o outro interessado visita primeiro.
+planet.122.visit.1.plug: O planeta é de vocês. Ninguém|rega. A luz continua acesa.
+
+planet.123: Time visitante
+planet.123.card: Acham que você é o visitante.|Quatro lados. Capuz apita.
+planet.123.start.1.plug: Ligação completada. Eles dizem: o time visitante, até que enfim. A taça tem quatro times, e três já estão esperando.
+planet.123.start.2.plug: Eles perguntam quem é o juiz.
+planet.123.start.3.hood: Eu.
+planet.123.start.4.ring: Quatro lados, todos iguais. A base inicial de cada um é um gol. Quando ela cai, Capuz dá o gol para nós, seja de quem for: 5 de minério.
+planet.123.midway.1.hood: Gol. Nosso. 5 de minério.
+planet.123.midway.2.ring: Por quê?
+planet.123.midway.3.hood: Eu não sei as regras.
+planet.123.midway.1.plug: Eles dizem: gol. O juiz deles leu as regras. Vale para todos eles.
+planet.123.midway2.1.hood: Gol. Nosso. Eu sou muito rigoroso.
+planet.123.midway3.1.hood: Foi no nosso gol. Então o gol é nosso. 5 de minério.
+planet.123.win.1.plug: Eles dizem que a taça é de vocês. É taça mesmo, dá para beber nela. Querem de volta no ano que vem.
+planet.123.win.2.hood: Jogo limpo. Eu vi tudo.
+planet.123.win.3.plug: Eles perguntam o nome do juiz. É para uma carta.
+planet.123.win.4.hood: Diz que foi Anel.
+planet.123.again.1.plug: Eles dizem que os donos da taça voltaram. Tem uma carta para o juiz. É longa.
+planet.123.hardstart.1.plug: Eles dizem: jogo de volta. Desta vez trazem um juiz próprio. Ele sabe ler.
+planet.123.visit.1.plug: Dão brilho na taça. Treinam.|Perguntam por Anel.
+
+planet.124: A central
+planet.124.card: A própria central. Três|ligações presas nas linhas.
+planet.124.start.1.plug: São vocês que vão me consertar? Eles dizem que eu ligo errado. Eu não vejo onde.
+planet.124.start.2.ring: Não somos. Mas vamos dar uma olhada. Depois, transfira para casa.
+planet.124.start.3.plug: Três ligações estão presas nas minhas linhas. A estátua, o imóvel e a taça. Todas ao mesmo tempo.
+planet.124.start.4.ring: Cada ligação são duas tomadas unidas por um cabo. Ponha uma unidade no cabo: ele se parte, e as duas pontas empobrecem. Corte os três.
+planet.124.midway.1.plug: A ligação do jardim caiu. Eles dizem que a estátua se mexeu. Eu disse que acontece.
+planet.124.midway2.1.plug: A ligação do imóvel caiu. Eles dizem que o preço também.
+planet.124.midway3.1.plug: A ligação da taça caiu. Eles perguntam quem ganhou. Eu disse que sim.
+planet.124.win.1.plug: Todas as linhas livres. Pela primeira vez. Que silêncio aqui dentro.
+planet.124.win.2.plug: Pronto. Vocês queriam ligar para casa. Um momento. Vou transferir.
+planet.124.win.3.ring: Finalmente.
+planet.124.win.4.plug: Ligação completada. É o número certo, olhei duas vezes. Pode falar. Não, Anel, não é para você. É para quem está no comando.
+planet.124.win.5.hood: Ai, não.
+planet.124.win.6.plug: Alô? Tem alguém aí? Não ouço nada. Não tem ninguém.
+planet.124.win.7.plug: Foi engano.
+planet.124.win.8.ring: Era o número certo.
+planet.124.again.1.plug: Todas as linhas livres. Ninguém ligou desde então. Eu ligo de mim para mim, só para ouvir uma voz.
+planet.124.hardstart.1.plug: Alguém plugou tudo de volta. As três ligações estão na linha de novo. E trouxeram amigos.
+planet.124.visit.1.plug: A linha para casa está livre.|Ninguém fala. Eu escuto.
