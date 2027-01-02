@@ -30,11 +30,13 @@ Each planet but 98 has one lock: a single tile of spires that stands alone, so t
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
 |---|---|---|---|---|---|
-| 97 | Blue: random, 40, 4 ore, has Tower, High tower and Gate. 10 tiles, two towers, three units. Red: 8 tiles, two units, 6 ore | 60 % for 3 turns | He steps from gate to gate and is where you are not | Red takes the lock: 8 ore for Red | A third form turned up, older, and it is his: he starts with 14 tiles, six units and a third tower beside your land, plays random 80, and the cash box is empty |
+| 97 | Blue: random, 40, 7 ore, has Tower, High tower and Gate. 12 tiles, two towers, three units beside them. Red: 8 tiles, two units, 6 ore | 60 % for 3 turns | He steps from gate to gate and is where you are not | Red takes the lock: 8 ore for Red | A third form turned up, older, and it is his: he starts with 14 tiles, six units and a third tower beside your land, plays random 80, and the cash box is empty |
 | 98 | Blue: short, 60, 1 ore, can learn Rank 2. 13 tiles, five units. Red: 12 tiles, three units, 6 ore | 60 % for 3 turns | He comes through his own door while it is shut for you | Round 4: the tower in the door is gone. Round 7: a tower stands there again if the tile is free, and it belongs to the side that holds the tile. Round 10: gone for good | Short of staff: open in round 5 only, then shut until round 12. He has Rank 2 and plays greedy |
 | 99 | Blue: short, 40, 8 ore, can learn nothing. 11 tiles, five units at the front door. Red: 7 tiles, three units, 6 ore | 60 % for 3 turns | You turn the key too early and stand before a shut door, or too late, and he is out | Red takes the lock: a tower stands in the front door if that tile is free, and the tower in the back door is gone | They moved the lock inside, behind the front door. He has Rank 2, a unit of it at each door, and plays greedy |
 | 100 | Blue: short, 40, 4 ore, has Tower, High tower and Gate. 15 tiles, four units. Red: 8 tiles, four units, 8 ore | 60 % for 3 turns | He comes out through his own wall, and you never reach the lock | Red takes the lock: the three towers of the wall are gone | A second key is missing: the wall is shut again, the lock lies deeper in his land, and he plays greedy |
 
+- `par` is 6, 7, 8 and 7, on the second visit 12, 12, 8 and 9. The good bot wins 96, 92, 84 and 77 of 100, on the second visit 63, 48, 48 and 50.
+- On 97 a unit of his goes through a gate in his first turn, each time: R-SKL-11 is seen before Ring speaks of it.
 - On 99 he has no Gate: with it he would be at the back door as soon as you open it.
 - His half of 98, the fortress of 99 and the land behind the wall of 100 are each more than 40 % of the planet, so nobody wins from outside.
 - A tower that the lock or the clock sets belongs to who holds the tile. Whoever has the front door of 99 when the key turns has shut him in.

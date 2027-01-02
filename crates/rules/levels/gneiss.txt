@@ -1,5 +1,6 @@
 # Gneiss, the key office. The form of the lines: `map.txt`.
-star two 16
+checked
+star sun 18
 say loss officer calm
 
 level 97
@@ -35,11 +36,11 @@ learnt blue tower high gate
 spread 0
 goal land 60 turns 3
 stock red 6 8
-stock blue 4 8
+stock blue 7 8
 rival blue random hostility 40
 land 3 4 7 8 10 11 13 22 24 56-70 103 104 107 108 110 111 113 120-122 147-149 151 152
 red 64 67 104 107 108 120 122 152
-blue 3 4 7 11 13 22 24 57-59
+blue 3 4 7 10 11 13 22 24 56-59
 base 22 120
 tower 13 57
 spires 62
