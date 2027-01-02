@@ -158,6 +158,7 @@ anew.then: Danach ist alles wie beim ersten Start. Es gibt kein Zurück.
 anew.sure: Ganz sicher?
 language.name: Deutsch
 language.system: Systemsprache
+language.no-net: Kein Netz. Die Sprache bleibt.
 
 # PLATE above the keys
 name.unit: Einheit

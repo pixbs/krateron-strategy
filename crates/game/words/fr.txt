@@ -164,6 +164,7 @@ anew.then: Tout redevient comme au premier lancement. C’est irréversible.
 anew.sure: Vraiment ?
 language.name: Français
 language.system: Langue du système
+language.no-net: Pas de réseau. La langue reste.
 
 # PLATE above the keys.
 name.unit: Unité

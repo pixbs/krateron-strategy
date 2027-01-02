@@ -150,6 +150,7 @@ anew.then: Wszystko będzie jak przy pierwszym uruchomieniu. Tego nie da się co
 anew.sure: Na pewno?
 language.name: Polski
 language.system: Język systemu
+language.no-net: Brak sieci. Język bez zmian.
 
 # PLATE above the keys
 name.unit: Oddział

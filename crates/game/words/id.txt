@@ -141,6 +141,7 @@ anew.then: Semuanya kembali seperti saat pertama dibuka. Ini tidak bisa dibatalk
 anew.sure: Kamu yakin?
 language.name: Bahasa Indonesia
 language.system: Bahasa sistem
+language.no-net: Tidak ada jaringan. Bahasa tetap.
 
 # PLATE above the keys
 name.unit: Unit

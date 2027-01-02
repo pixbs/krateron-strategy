@@ -162,6 +162,7 @@ anew.then: 모든 것이 처음 켰을 때로 돌아간다. 되돌릴 수 없다
 anew.sure: 정말 새로 시작할까?
 language.name: 한국어
 language.system: 시스템 언어
+language.no-net: 연결 없음. 언어는 그대로.
 
 # PLATE
 name.unit: 유닛

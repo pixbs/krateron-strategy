@@ -150,6 +150,7 @@ anew.then: Усе стане як під час першого запуску. �
 anew.sure: Точно?
 language.name: Українська
 language.system: Мова системи
+language.no-net: Немає мережі. Мова лишається.
 
 # PLATE
 name.unit: Загін

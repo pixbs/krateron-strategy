@@ -162,6 +162,7 @@ anew.then: すべてが最初の状態に戻る。取り消せない。
 anew.sure: 本当に初期化する？
 language.name: 日本語
 language.system: システムの言語
+language.no-net: ネットなし。言語はこのまま。
 
 # PLATE
 name.unit: ユニット

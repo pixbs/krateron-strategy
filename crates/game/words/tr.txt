@@ -141,6 +141,7 @@ anew.then: Sonra her şey ilk açılıştaki gibi olur. Bu geri alınamaz.
 anew.sure: Emin misin?
 language.name: Türkçe
 language.system: Sistem dili
+language.no-net: Ağ yok. Dil değişmedi.
 
 # PLATE above the keys
 name.unit: Birim

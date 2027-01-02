@@ -349,6 +349,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 - The game speaks the language of the system. The first start leads straight into a match, so the settings with the key Language open from the pause of a match too, and the pause opens while somebody speaks. From any match it is Pause, Settings, Language, never farther.
 - Behind it: all languages, each by its own name in its own letters. Who opened a wrong one finds the way back. First stands that of the system.
 - A tap changes it at once, on this screen too. Back leads to the settings, from there to the pause, and the match goes on as it was.
+- On the web another language is loaded at the tap. Without a net the list says so, and the old one stays.
 - No talk is lost: what is said right then begins again in the new language. So does what was heard or skipped, until a command is given.
 
 ## A new start
