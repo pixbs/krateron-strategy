@@ -40,7 +40,9 @@ const COMES: f64 = 650.;
 const STIRRED: f64 = 1100.;
 const SHAKEN: f64 = 240.;
 /// How a unit and a base are seen in their hexagons: degrees from above, how near, and where the ground lies.
-const UNIT: ([f64; 2], i32) = ([50., 2.8], 46);
+/// Turned by this a unit looks straight at us.
+const FRONT: f64 = -30.;
+const UNIT: ([f64; 2], i32) = ([50., 3.1], 50);
 const BASE: ([f64; 2], i32) = ([42., 1.], 42);
 /// Percent of the land that wins.
 const LANDS: [u32; 3] = [60, 80, 40];
@@ -861,14 +863,14 @@ impl Setup {
                     let units = self.seats[seat].look.units;
                     if !self.troops.iter().any(|(dress, _)| *dress == units) {
                         let look = Look { units, ..Look::default() };
-                        self.troops.push((units, near(look, false, UNIT.0, UNIT.1)));
+                        self.troops.push((units, near(look, false, FRONT, UNIT.0, UNIT.1)));
                         return true;
                     }
                 }
                 Item::Buildings(seat) => {
                     let race = self.seats[seat].look.buildings;
                     if !self.houses.iter().any(|(one, _)| *one == race) {
-                        self.houses.push((race, near(race.into(), true, BASE.0, BASE.1)));
+                        self.houses.push((race, near(race.into(), true, 0., BASE.0, BASE.1)));
                         return true;
                     }
                 }
@@ -1269,7 +1271,18 @@ impl Place for Setup {
     }
 }
 
+fn all_people(picture: &mut Picture) {
+    picture.clear(Tone::Night);
+    for (row, turned) in (0..).zip([FRONT]) {
+        for (i, (_, race)) in (0..).zip(Race::ALL) {
+            let cut = tinted(&near(race.into(), false, turned, UNIT.0, UNIT.1), Tone::Yellow);
+            looks_out(picture, [24 + 42 * i, 26 + 50 * row], 23, Some(&cut), Tone::Glacier);
+        }
+    }
+}
+
 pub(crate) const SCENES: &[Scene] = &[
+    ("peoples", || Box::new(crate::place::Still(all_people)) as Box<dyn Place>),
     ("arrows", || Box::new(Setup::of(Version::Arrows, 5)) as Box<dyn Place>),
     ("tabs", || Box::new(Setup::of(Version::Tabs, 5))),
     ("ladder", || Box::new(Setup::of(Version::Ladder, 5))),

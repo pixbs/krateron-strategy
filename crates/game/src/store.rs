@@ -326,7 +326,7 @@ impl Scenery {
         Self::with(look, home, alone, None)
     }
 
-    /// `one`: nothing but the base and one unit, so far from the north.
+    /// `one`: nothing but one unit, so far from the north.
     fn with(look: Look, home: Home, alone: bool, one: Option<usize>) -> Self {
         let level = find(&[], GROUND).expect("a planet of the map");
         let tiles = sphere(level.first.n);
@@ -350,6 +350,7 @@ impl Scenery {
             stands[*id] = Stand { kind: if alone || one.is_some() { Kind::Empty } else { kind }, side: 1, unit };
         }
         if let Some(place) = one {
+            stands[base].kind = Kind::Empty;
             stands[ring[place.min(ring.len() - 1)]].unit = Some(Unit { rank: 1, pose: Pose::Ready });
         }
         let up = tiles[base].ground.up;
@@ -429,16 +430,21 @@ pub(crate) fn house(race: Race) -> Picture {
 
 /// What fills a hexagon: one unit of these people without its head, or their base. Very near and from the front, for from
 /// above nobody sees what a unit wears.
-pub(crate) fn near(look: Look, is_base: bool, [tilt, zoom]: [f64; 2], low: i32) -> Picture {
-    planet::build::units::alone(!is_base);
+pub(crate) fn near(look: Look, is_base: bool, turned: f64, [tilt, zoom]: [f64; 2], low: i32) -> Picture {
+    planet::build::units::alone((!is_base).then_some(turned));
     let mut scenery = Scenery::with(look, Home::Ice, is_base, (!is_base).then_some(3));
-    let whole = scenery.paint([0., -tilt, zoom], [320; 2], None);
-    planet::build::units::alone(false);
-    let [x, y] = scenery.globe.at(if is_base { scenery.base } else { scenery.units[0] }, 0.).unwrap_or([160; 2]);
+    let id = if is_base { scenery.base } else { scenery.units[0] };
+    // Right below the middle of the view it stands upright, beside it all leans outwards.
+    let up = scenery.globe.up(id);
+    let at = [up.x.atan2(up.z), up.y.asin()].map(|angle| f64::from(angle).to_degrees());
+    let [east, north] = [0, 1].map(|i| at[i] - scenery.at[i]);
+    let whole = scenery.paint([east, north - tilt, zoom], [320; 2], None);
+    planet::build::units::alone(None);
+    let [x, y] = scenery.globe.at(id, 0.).unwrap_or([160; 2]);
     let [width, height] = HOUSE;
     let mut cut = Picture::new(width as usize, height as usize, Tone::Snow);
     for (across, down) in (0..height).flat_map(|down| (0..width).map(move |across| (across, down))) {
-        if let Some(tone) = whole.at(x - width / 2 - if is_base { 0 } else { 3 } + across, y - low + down) {
+        if let Some(tone) = whole.at(x - width / 2 + across, y - low + down) {
             cut.set(across, down, tone);
         }
     }

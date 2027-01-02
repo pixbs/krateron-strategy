@@ -530,12 +530,13 @@ fn wind(ground: &Ground, ahead: Point3) -> Point2 {
 }
 
 thread_local! {
-    static ALONE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static ALONE: std::cell::Cell<Option<f64>> = const { std::cell::Cell::new(None) };
 }
 
-/// For a picture of the clothes: from now on a squad is one figure in the middle of its tile, without a head.
-pub fn alone(on: bool) {
-    ALONE.set(on);
+/// For a picture of the clothes: from now on a squad is one figure in the middle of its tile, without a head, turned by
+/// so many degrees.
+pub fn alone(turned: Option<f64>) {
+    ALONE.set(turned);
 }
 
 /// Every unit as a squad on its tile, looking to the front right, each figure in its stance.
@@ -543,9 +544,12 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
     for (id, rank, stances) in stances {
         let ground = world.tiles[*id].ground;
         maker.on(&world.tiles[*id]);
-        let feet = if ALONE.get() { stand([(0., 0., 0.); 3], 1.) } else { squad(world, *id) };
+        let feet = match ALONE.get() {
+            Some(degrees) => stand([(0., 0., degrees); 3], 1.),
+            None => squad(world, *id),
+        };
         for (k, (feet, stance)) in feet.into_iter().zip(stances).enumerate() {
-            if ALONE.get() && k > 0 {
+            if ALONE.get().is_some() && k > 0 {
                 break;
             }
             figure(maker, (feet, &ground), (world.sites[*id].dress, *rank), stance, k == 0);
@@ -572,7 +576,7 @@ pub(super) fn figure(
         [x + east, y + north, z + up]
     };
     let wind = wind(ground, Feet { turned: looks, ..feet }.ahead(ground));
-    if !ALONE.get() {
+    if ALONE.get().is_none() {
         maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
     }
     if stance.small >= 1. {
