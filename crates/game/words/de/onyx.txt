@@ -1,0 +1,86 @@
+# Onyx. The Knight says `Ihr` and `Euch` to everybody, alone or many, and nothing else that is old. Ring says `Sie` to him, Hood `du`.
+# His vow: `Das habe ich geschworen.` He guards `ein wenig`, and is `fast sicher` in the first talk and the last.
+galaxy.onyx: Onyx
+galaxy.onyx.loss.1.knight: Es hält. Ein wenig. Versucht es ruhig noch einmal.
+
+planet.75: Der Schwur
+planet.75.card: Vier Posten, jeder mit Turm.|Er bewacht alles ein wenig.
+planet.75.start.1.knight: Halt. Dieser Planet steht unter meinem Schutz. Ich habe geschworen, einen Planeten zu bewachen, mit ganzem Herzen.
+planet.75.start.2.ring: Diesen?
+planet.75.start.3.knight: Ich bin fast sicher. Er war rund. Also bewache ich alle. Ein wenig.
+planet.75.start.4.hood: Du hast vergessen, welchen.
+planet.75.start.5.knight: Ich habe nichts vergessen. Ich bin gründlich.
+planet.75.start.6.ring: Wer geschworen hat, spürt es in der Brust, wenn sein Planet fällt. Wir nehmen Ihnen diesen ab. Dann wissen Sie es.
+planet.75.start.7.ring: Vier kleine Posten, jeder mit eigener Basis. Und er tauscht 4 Energie gegen 1 Erz. Nimm einen nach dem anderen.
+planet.75.claim.1.knight: Das gehört sich nicht. Aber bitte, fahrt fort.
+planet.75.midway.1.knight: Mir fehlt Erz. Ich habe die Wärme meiner Küchen dafür eingetauscht. Das Abendessen bleibt heute kalt.
+planet.75.midway.2.ring: Er hat Energie zu Erz gemacht. Rechne mit neuen Einheiten an seinen Posten.
+planet.75.win.1.ring: Der Planet gehört uns. Spüren Sie etwas?
+planet.75.win.2.knight: Einen Moment. Nein. Nichts. Ein wenig Hunger.
+planet.75.win.3.hood: Dann war es nicht dieser.
+planet.75.win.4.knight: Dieser nicht. Da bin ich erleichtert. Ich habe ihn so schlecht bewacht.
+planet.75.win.5.knight: Bleiben noch zwei. Ich werde sie mit allem bewachen, was ich noch habe. Es wird jedes Mal weniger.
+planet.75.again.1.knight: Halt. Ah. Ihr. Dieser hat nicht wehgetan. Ihr dürft durch. Ein wenig.
+planet.75.hardstart.1.knight: Zur Sicherheit habe ich noch einmal geschworen, nur für diesen Planeten. Jetzt muss ich es ernst meinen.
+planet.75.hardstart.2.ring: Diesmal liegt an jedem Posten mehr Erz, und er gibt es klüger aus.
+planet.75.visit.1.knight: Es tat nicht weh. Ich bewache|ihn trotzdem. Ab und zu.
+
+planet.76: Das Turnier
+planet.76.card: Vier gegen vier, nach Regeln.|Niemand kauft Einheiten dazu.
+planet.76.start.1.knight: Diesen Planeten verteidige ich nach den alten Regeln. Ein Turnier. Vier von mir, vier von Euch.
+planet.76.start.2.hood: Und wenn wir mit fünf kommen?
+planet.76.start.3.knight: Niemand kommt mit fünf. Das wäre ungerecht. Auch das habe ich geschworen, glaube ich.
+planet.76.start.4.ring: Niemand kauft oder befördert hier Einheiten, er nicht und wir auch nicht. Verlier keine. Seine drei Türme stehen zwischen den Bahnen.
+planet.76.midway.1.knight: Halt. Halbzeit. Nach altem Brauch bekommen beide Seiten zu essen. Je 4 Energie.
+planet.76.midway.2.hood: Der Brauch gefällt mir. Gibt es noch mehr davon?
+planet.76.midway.3.knight: Es gibt auch einen für Kapuzen. Er fällt mir gerade nicht ein. Ihr habt Glück.
+planet.76.win.1.ring: Der Turnierplatz gehört uns. Spüren Sie etwas?
+planet.76.win.2.knight: Einen Stich. Nein. Das ist nur Rost. Nichts.
+planet.76.win.3.knight: Ein schönes Turnier, und es war nicht einmal mein Planet. So sind sie mir am liebsten.
+planet.76.win.4.hood: Wessen Planet ist es dann?
+planet.76.win.5.knight: Ich bewache ihn, bis jemand nach ihm fragt.
+planet.76.again.1.knight: Ein Rückspiel? Die Regeln sind noch dieselben. Ich habe nachgesehen.
+planet.76.hardstart.1.knight: Ich habe die Regeln noch einmal gelesen. Die Heimmannschaft hat fünf. Es tut mir leid. So steht es da.
+planet.76.hardstart.2.ring: Also fünf gegen vier. Dafür haben zwei von unseren Rang 2.
+planet.76.visit.1.knight: Es hat noch niemand gefragt.|Ich mähe solange den Rasen.
+
+planet.77: Die lange Wache
+planet.77.card: Zwei Türme sperren den Norden.|Er vergisst manches. Warte ab.
+planet.77.start.1.knight: Hier kommt Ihr nicht durch. Zwei Türme, keine Lücke. Ich habe an alles gedacht.
+planet.77.start.2.hood: Zwei Türme? Dann muss es dieser Planet sein.
+planet.77.start.3.knight: Das habe ich auch gerade gedacht. Es kann nur dieser sein.
+planet.77.start.4.ring: Rang 1 und 2 kommen an keinem Turm vorbei. Also halten wir den Süden und warten. Er hat viele Planeten und nur ein Gedächtnis.
+planet.77.midway.1.knight: Was macht dieser Turm hier? Den kenne ich nicht. Wachen, weg damit.
+planet.77.midway.2.ring: Er hat seinen eigenen Turm abreißen lassen. Der Weg nach Norden ist frei.
+planet.77.midway.3.hood: Ich mag ihn mit jedem Planeten mehr.
+planet.77.win.1.ring: Der Planet gehört uns. Spüren Sie etwas?
+planet.77.win.2.knight: Nichts. Dabei habe ich ihn so gut bewacht. Mit zwei Türmen.
+planet.77.win.3.hood: Mit einem. Den anderen hast du abreißen lassen.
+planet.77.win.4.knight: Habe ich das? Dann war es richtig. Ich tue nie etwas Falsches. Das habe ich geschworen.
+planet.77.again.1.knight: Wieder zwei Türme. Ich habe sie gezählt. Zählt ab und zu für mich nach.
+planet.77.hardstart.1.knight: Ich habe auf jeden Turm geschrieben, wozu er da ist. Jetzt kann mir nichts mehr entfallen.
+planet.77.hardstart.2.ring: Mit Kreide. Die hält länger als sein Gedächtnis, aber nicht ewig.
+planet.77.visit.1.knight: Ein Turm steht hier noch.|Wozu er da ist, steht drauf.
+
+planet.78: Der Mond
+planet.78.card: Nur ein Mond, kaum bewacht.|Nimm ihn im Vorbeigehen mit.
+planet.78.start.1.knight: Das war der letzte, und keiner hat wehgetan. Vielleicht habe ich geschworen, eine Brücke zu bewachen.
+planet.78.start.2.hood: Und du wüsstest nicht mal, welche.
+planet.78.start.3.ring: Hier bleibt nur noch dieser Mond. Wir nehmen ihn unterwegs mit, und dann suchen wir die Brücke.
+planet.78.start.4.knight: Der da? Bitte sehr. Da steht kein Turm von mir. Zwei Wachen, der Ruhe wegen.
+planet.78.midway.1.knight: Oh. Da. In der Brust. Es tut weh. Aber das ist doch ein Mond.
+planet.78.midway.2.ring: Der Staub fällt ab, und darunter ist Messing, wie bei all seinen Planeten. Es ist einer von ihnen. Ein kleiner.
+planet.78.midway.3.knight: Mein Planet. Ich habe ihn gefunden. Wachen! Alle meine Türme, hierher, mit ganzem Herzen!
+planet.78.midway.4.ring: Er hat nicht geschaut, auf wessen Land er sie stellt. Ein Turm hilft immer der Seite, auf deren Feld er steht.
+planet.78.win.1.knight: Er ist gefallen. Der eine Planet. Und ich hatte Wache.
+planet.78.win.2.ring: Er ist nicht gefallen. Er hat neue Nachbarn. Wir behalten das Land. Sie behalten die Wache.
+planet.78.win.3.knight: Ein einziger Planet? Ganz und gar bewacht? Nicht nur ein wenig?
+planet.78.win.4.ring: Ganz und gar.
+planet.78.win.5.knight: Da fällt mir ein Stein vom Herzen. Die anderen waren so viel Arbeit.
+planet.78.win.6.knight: Ein Ritter zahlt seine Schulden, und ich habe kein Erz. Nehmt den Tausch: Aus 4 Energie wird 1 Erz.
+planet.78.win.7.hood: Welcher Planet war es noch gleich?
+planet.78.win.8.knight: Dieser. Ich bin fast sicher.
+planet.78.again.1.knight: Halt. Dieser Planet steht unter meinem Schutz. Dieser hier. Ich habe es mir aufgeschrieben.
+planet.78.hardstart.1.knight: Ich bewache ihn jetzt ganz und gar, wie abgemacht. Vielleicht habe ich übertrieben. Würdet Ihr es prüfen?
+planet.78.hardstart.2.ring: Ein Turm von Anfang an, daneben seine beste Einheit. So gut hat er noch nie etwas bewacht.
+planet.78.visit.1.knight: Ein Planet, ganz und gar. Ich|gehe jeden Tag einmal herum.

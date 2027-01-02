@@ -1,0 +1,84 @@
+# White shell in our houses. Level is `Wasserwaage`, he, a `Vermesser`. Even is `gerade`, odd `ungerade`.
+# `In der Waage` is level and balanced, and his name is in it: it stands for the play on words on planet 86.
+galaxy.chalk: Kreide
+galaxy.chalk.loss.1.level: Vielen Dank für Ihre Felder. Ich zähle gleich noch einmal.
+
+planet.84: Der Bescheid
+planet.84.card: Hier ist ein Feld zu viel.|Er nimmt unsere, bis es passt.
+planet.84.start.1.ring: Ein Brief von den Leuten in unseren Häusern auf Kreide. „Ihr Planet ist ein Feld zu breit. Mit der Behebung wurde begonnen.“
+planet.84.start.2.level: Guten Tag. Mein Name ist Wasserwaage, ich bin Vermesser. Ihr Planet hat 53 Felder. Zwei Seiten können 53 nicht gerecht teilen.
+planet.84.start.3.ring: Er hat recht. 53 durch zwei geht nicht auf. Halbe Felder gibt es nicht.
+planet.84.start.4.hood: Hilf ihm nicht auch noch.
+planet.84.start.5.level: Also ist ein Feld zu viel, und niemand weiß, welches. Ich nehme eines nach dem anderen weg und zähle jedes Mal neu.
+planet.84.claim.1.ring: Seine Leute ziehen auf eigenem Land 6 Felder weit, unsere 4. Auf diesem Band kommt er in einem Zug von einem Ende zum anderen.
+planet.84.rival.1.level: Wir haben dieses Jahr Ihre Häuser bekommen. Sechs Seiten, alle gleich. Ich habe nachgemessen. Gute Häuser.
+planet.84.rival.2.ring: Vielen Dank.
+planet.84.rival.3.hood: Ring.
+planet.84.midway.1.level: Ich nehme dieses hier. Einen Moment. 53. Dieses war es nicht.
+planet.84.midway.2.ring: Sie haben es uns genommen und behalten. Der Planet hat so viele Felder wie vorher.
+planet.84.midway.3.level: Das ist richtig. Ich werde sie weiter weg bringen müssen.
+planet.84.win.1.level: Das meiste gehört jetzt Ihnen. Und zusammen sind es immer noch 53.
+planet.84.win.2.hood: Dann haben jetzt wir das eine zu viel.
+planet.84.win.3.level: Das ist möglich. Ich sehe auf den nächsten Planeten nach. Sie sind alle ein Feld zu breit.
+planet.84.again.1.level: Guten Tag. Sie sind wieder da. Ein Feld mehr wird es davon nicht. Ich habe es geprüft.
+planet.84.hardstart.1.level: Ich habe in der Nacht noch einmal gezählt. Immer noch 53. Ich fange also von vorn an, mit mehr Leuten und früher.
+planet.84.hardstart.2.ring: Es sind mehr als beim ersten Mal, und sie sind gierig. Im 2. Zug nimmt er uns ein Feld und im 5. noch eines.
+planet.84.visit.1.level: 53 Felder. Ich habe gezählt.|Es sind immer noch 53.
+
+planet.85: Das Sieb
+planet.85.card: Er nahm jedes fragliche Feld.|Das Land hängt an Fäden.
+planet.85.start.1.level: Hier war ich schon. Ich habe jedes Feld weggenommen, bei dem ich nicht sicher war.
+planet.85.start.2.hood: Das sind ja lauter Löcher.
+planet.85.start.3.level: Ich war bei vielen nicht sicher. Jetzt sind es 45. Immer noch ungerade.
+planet.85.start.4.ring: Das bleibt von unserem Planeten: Fäden zwischen Löchern. Ganze Teile hängen an einem Feld, bei ihm und bei uns. Bewache diese Felder.
+planet.85.midway.1.level: Vielleicht ist es dieses.
+planet.85.midway.2.ring: Ein Feld, und aus unserem Land sind zwei geworden. Jedes hat jetzt seine eigene Basis und sein eigenes Lager.
+planet.85.midway.3.ring: Auch sein Land hängt an einzelnen Feldern. Nimm eines davon, und alles dahinter ist abgeschnitten.
+planet.85.win.1.level: Sie haben mein Land mit einem Feld durchgeschnitten. Mit einem einzigen Feld.
+planet.85.win.2.level: Ich habe immer gesagt, dass es auf jedes einzelne Feld ankommt. Niemand hört zu.
+planet.85.win.3.hood: Er ist stolz auf dich.
+planet.85.again.1.level: Guten Tag. Ich habe nichts zurückgebracht. Ich bin immer noch nicht sicher.
+planet.85.hardstart.1.level: Letzte Nacht war ich wieder hier. Zwei weitere Felder kamen mir falsch vor.
+planet.85.hardstart.2.ring: Darum ist unser Land diesmal von Anfang an in zwei Teilen. Und seine Leute sind gierig.
+planet.85.visit.1.level: 45 Felder und 10 Löcher.|Löcher zähle ich jetzt mit.
+
+planet.86: Halbe-halbe
+planet.86.card: Eine Linie teilt den Planeten.|Ein Feld liegt auf der Linie.
+planet.86.start.1.level: Ich habe eine Linie gezogen. 18 Felder für Sie, 18 für mich und eines auf der Linie. Dieses eine ist zu viel.
+planet.86.start.2.hood: Ach, das nehme ich.
+planet.86.start.3.level: Ich nehme es selbst weg. Und zur Sicherheit noch eines.
+planet.86.start.4.ring: Eines, und zur Sicherheit noch eines. Das sind zwei. Ungerade minus zwei bleibt ungerade.
+planet.86.start.5.level: So kann man es auch sehen.
+planet.86.claim.1.ring: Freies Land gibt es hier nicht. Wer mehr als die Hälfte hat und sie hält, gewinnt. Ein Feld mehr als er genügt.
+planet.86.midway.1.level: Sie haben mehr als ich. Das ist nicht in der Waage. Ich nehme eines zurück.
+planet.86.midway.2.ring: Er hat ausgeglichen. Hol dir zwei Felder Vorsprung. Dann darf er ruhig eines nehmen.
+planet.86.win.1.level: Sie haben mehr. Ich habe weniger. Hier ist nichts in der Waage.
+planet.86.win.2.ring: Das war es nie. Auf dem letzten Planeten zähle ich mit Ihnen.
+planet.86.win.3.level: Das würden Sie tun?
+planet.86.win.4.hood: Ich kann auch zählen. Mich fragt ja keiner.
+planet.86.again.1.level: Guten Tag. Die Linie ist, wo sie war. Ich habe sie noch einmal gezogen, zur Sicherheit.
+planet.86.hardstart.1.level: Ich habe die Linie neu gezogen. Gerader. Sie verläuft jetzt ein wenig näher an Ihrer Basis.
+planet.86.hardstart.2.ring: Er beginnt mit fünf Feldern mehr als wir. Und er gleicht zweimal aus.
+planet.86.visit.1.level: 18 und 18 und eines.|Das eine ist immer noch da.
+
+planet.87: Das letzte Feld
+planet.87.card: Der kleinste. Alle Wege|führen über Wasserwaages Feld.
+planet.87.start.1.level: Der letzte Planet. 21 Felder. Ich habe weggenommen, was ich konnte, und es ist ungerade.
+planet.87.start.2.ring: Diesmal zähle ich mit Ihnen.
+planet.87.start.3.hood: Ring. Du tust es schon wieder.
+planet.87.start.4.ring: Alle Wege führen hier über ein Feld, und darauf steht seine Basis. Nur Rang 2 kommt in eine Basis hinein.
+planet.87.midway.1.level: Sie stehen auf meinem Feld. Ich habe es noch nie von außen gesehen.
+planet.87.midway.2.ring: Haben Sie es mitgezählt?
+planet.87.midway.3.level: Das Feld, auf dem man steht, zählt man nicht. Man steht ja darauf.
+planet.87.win.1.ring: Zählen Sie noch einmal. Mit dem Feld, auf dem Sie standen.
+planet.87.win.2.level: Einen Moment. 19, 20, 21. 22.
+planet.87.win.3.level: 22. Eine gerade Zahl. Es war immer eine gerade Zahl. Auf jedem Planeten.
+planet.87.win.4.hood: Und die vielen Felder, die du weggetragen hast?
+planet.87.win.5.level: Ich bringe sie zurück. Eines nach dem anderen. Ich zähle laut mit.
+planet.87.win.6.level: Meine Leute gehen ein ganzes Land ab, um es zu vermessen: 6 Felder pro Zug, nicht 4. Nehmen Sie den Eilmarsch. Sie kommen noch weit.
+planet.87.win.7.ring: Genau gezählt. Ich habe gern mit ihm gearbeitet.
+planet.87.win.8.hood: Ich weiß. Ich war dabei.
+planet.87.again.1.level: Guten Tag. Bitte halten Sie still. Ich zähle. 22. Vielen Dank.
+planet.87.hardstart.1.level: Mein eigenes Feld habe ich mitgezählt. Dann dachte ich: Und das Stativ von meinem Messgerät? 23.
+planet.87.hardstart.2.ring: Wieder ungerade. Also fängt er von vorn an, und zwei seiner Einheiten haben jetzt Rang 2.
+planet.87.visit.1.level: 22. Ich zähle jeden Morgen.|Es ist eine gute Zahl.
