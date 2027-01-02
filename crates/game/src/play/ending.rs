@@ -644,12 +644,12 @@ impl Ending {
     fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
         let level = played(level, hard);
         // Again is hard already after a hard one.
-        let more = level.hard.is_some().then_some(Item::Hard { coin: brought.coin });
+        let visit = level.hard.is_some().then_some(Item::Hard { coin: brought.coin });
         let items = match brought.next.filter(|_| win.gives != Some("end")) {
-            Some(next) => vec![Item::Map, more.filter(|_| brought.coin).unwrap_or(Item::Again), next],
+            Some(next) => vec![Item::Map, visit.filter(|_| brought.coin).unwrap_or(Item::Again), next],
             None => {
                 let mut items = vec![Item::Again];
-                items.extend(more);
+                items.extend(visit);
                 items.extend((level.id >= FREE).then_some(Item::Other));
                 items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
                 items
