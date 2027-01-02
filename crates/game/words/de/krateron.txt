@@ -1,0 +1,97 @@
+# Krateron in German. What a line means: en/krateron.txt.
+# The line of people who wait is `Warteschlange`, short `Schlange`: `Linie` is only the one on the ground. Kettle says `du`.
+galaxy.krateron: Krateron
+galaxy.krateron.begin.1.ring: Noch eine Sonne, dann sind wir zu Hause. Krateron ist der Planet in der Mitte.
+galaxy.krateron.begin.2.hood: Warum ist da eine Schlange?
+galaxy.krateron.begin.3.ring: Alle, die wir je getroffen haben, sind hier. Und alle sagen dasselbe: Krateron wurde ihnen versprochen.
+galaxy.krateron.loss.1.officer: Ihre Nummer wurde aufgerufen. Sie waren nicht da. Bitte ziehen Sie eine neue.
+
+planet.129: Die Warteschlange
+planet.129.card: Schlange vor deinem Zuhause.|Und du stehst ganz hinten.
+planet.129.start.1.officer: Willkommen in der Warteschlange für Krateron. Sie haben die Nummer 9.215. Bitte warten Sie hinter der Maschine.
+planet.129.start.2.ring: Wir wohnen dort.
+planet.129.start.3.officer: Dann kennen Sie ja den Weg, wenn Ihre Nummer aufgerufen wird.
+planet.129.start.4.ring: Einer steht hinter dem anderen, und jede Seite berührt nur ihre Nachbarn. Nimm sie dir der Reihe nach vor.
+planet.129.midway.1.commander: Guten Morgen. Eine Absperrung, damit sich niemand vordrängelt. Sie haben die Ramme dabei? Gut. Hier sind meine Fragen, Seite drei.
+planet.129.win.1.officer: Sie stehen ganz vorn. So ist eine Warteschlange nicht gedacht.
+planet.129.win.2.lady: Krateron wurde uns versprochen. Wir hatten um die Aussicht gebeten, und niemand hat Nein gesagt.
+planet.129.win.3.officer: Uns ebenfalls. Schweigen gilt als Zustimmung. So steht es im Formular.
+planet.129.win.4.machine: Frage an den Planeten: Ist es ein Zuhause? Keine Antwort. Weiter anstehen.
+planet.129.win.5.ring: Sie alle haben die Person gefragt, die uns führt. Und die hat noch nie ein Wort gesagt.
+planet.129.win.6.hood: Ich habe auch einmal gefragt. Ich bin immer noch hier.
+planet.129.again.1.officer: Guten Tag. Sie standen schon einmal ganz vorn. Das wurde vermerkt. Bitte stellen Sie sich hinten an.
+planet.129.hardstart.1.officer: Die Schlange hat sich neu gebildet. Es gab Beschwerden über Drängelei. Sie stehen ganz hinten, und es gibt Absperrungen.
+planet.129.visit.1.officer: Nummer 9.216, bitte.|Niemand? Dann die nächste.
+
+planet.130: Drei Lichter
+planet.130.card: Nebel. Dein Volk ist darin,|an drei Orten. Finde es.
+planet.130.start.1.pilot: Hier spricht Ihr Pilot. Krateron liegt voraus, wir sind pünktlich. Wir lagern hier. Ich sagte, wir landen dort. Niemand hat Nein gesagt.
+planet.130.start.2.siren: Achtung. Achtung. Jemand ist im Nebel. An drei Orten.
+planet.130.start.3.ring: Das sind wir. Unser Volk kam uns entgegen und hat sich im Nebel verloren: drei Orte, drei Basen. Finde die beiden anderen.
+planet.130.midway.1.lamp: Ist es dunkel? Ich habe mir zum Warten ein Buch mitgebracht. Einen Moment. So. Jetzt weiß ich nicht mehr, wo ich war.
+planet.130.win.1.knight: Halt. Ich habe geschworen, einen Planeten zu bewachen. Fast sicher Ihren. Ich fragte, und niemand hat Nein gesagt. Also bewache ich ihn.
+planet.130.win.2.ring: Vor wem?
+planet.130.win.3.knight: Das habe ich nicht gefragt.
+planet.130.win.4.siren: Achtung. Ich habe gerufen: Ist da jemand? Niemand hat geantwortet. Also ist der Planet leer, und ich darf ihn haben.
+planet.130.win.5.hood: Wir waren alle da. Wir sind nur still.
+planet.130.again.1.pilot: Hier spricht Ihr Pilot. Wir sind nie abgeflogen. Krateron liegt voraus, genau wie gestern. Wir sind pünktlich.
+planet.130.hardstart.1.lamp: Verzeihen Sie die Dunkelheit. Ich habe noch ein Buch gefunden. Den Weg kennen Sie inzwischen, glaube ich.
+planet.130.visit.1.lamp: Drei Lichter, alle Ihre.|Ich lese bei einem vierten.
+
+planet.131: Umzugstag
+planet.131.card: Heute tauscht jeder sein Haus.|Deins bekommt der Nachbar.
+planet.131.start.1.kettle: Setz dich, setz dich. Hier warten alle auf Krateron. Und einmal im Jahr tauschen alle die Häuser. Das ist heute. Suppe?
+planet.131.start.2.level: Guten Tag. Ich vermesse. Ich habe Kraterons Felder gezählt und gefragt, ob ich es noch einmal von innen darf. Niemand hat Nein gesagt.
+planet.131.start.3.ring: Sie lagern auf unserem Heimweg. Ab Zug 5 gehört das Haus neben jeder Basis der nächsten Seite, mit allem, was dort gebaut ist.
+planet.131.start.4.ring: Unser Garten geht an Gelb. Zieh die Einheiten rechtzeitig heraus. Die drei Bohrer von Blau kommen zu uns. Lass sie heil.
+planet.131.midway.1.kettle: Schlüssel für alle. Jedes Haus geht an den nächsten Gast. Nicht drängeln. Danach gibt es Suppe.
+planet.131.midway2.1.kettle: Suppe für alle, die vorn liegen. Du bist ja ganz dünn. Meine Gäste sind immer zu satt, um zu gehen. Du wirst sehen.
+planet.131.win.1.needle: Leise, bitte. Ich nehme Krateron auf. Ich habe gefragt. Niemand hat Nein gesagt. Niemand hat Nein gesagt. Niemand hat Nein gesagt.
+planet.131.win.2.hood: Die Platte hängt.
+planet.131.win.3.ring: Aber sie hat recht, dreimal. Niemand hat Nein gesagt.
+planet.131.win.4.kettle: Und ich habe gefragt, ob ich dort ein Gasthaus aufmachen darf. Du hast die Suppe angesehen. Das war für mich ein Ja.
+planet.131.again.1.kettle: Da bist du ja wieder. Setz dich. Die Häuser bleiben bis nächstes Jahr, wo sie sind. Die Suppe ist noch dieselbe.
+planet.131.hardstart.1.kettle: Die Schlüssel sind wieder durcheinander. Heute tauschen alle zweimal. Iss erst einmal.
+planet.131.visit.1.kettle: Es gibt Suppe. Es gibt immer|Suppe. Setz dich.
+
+planet.132: Die Geschenke
+planet.132.card: Alle haben ein Geschenk dabei.|Keins ist, wonach es aussieht.
+planet.132.start.1.plug: Sie sind verbunden. Man lässt ausrichten: Willkommen, Sie sind fast zu Hause. Alle haben ein Geschenk für Sie, und eine kleine Frage.
+planet.132.start.2.hood: Die wollen den Planeten. Das sind keine Geschenke.
+planet.132.start.3.ring: Sie lagern rings um uns. Drei Geschenke kommen auf uns zu, und jedes ist eine Last.
+planet.132.midway.1.bellows: Mein Geschenk. Eine Rüstung, ein wenig leichter als sonst. Wer drinsteckt, dem kann nichts passieren. Die Rüstung frisst trotzdem.
+planet.132.midway2.1.plug: Mein Geschenk. Ein zweites Zuhause, mit einer Leitung dorthin. Es liegt auf der anderen Seite des Planeten. Sie sind verbunden.
+planet.132.midway3.1.other: Mein Geschenk. Zwölf Felsnadeln für die Felder um deine Basis. Sie sind gezählt. Bitte lauf nicht hinein.
+planet.132.win.1.cage: Ich habe nur eine Frage. Mein Vogel ist vielleicht auf Krateron. Darf ich dort warten, ohne hinzusehen? Niemand hat Nein gesagt.
+planet.132.win.2.bellows: Ich habe gefragt, ob der Planet eine Rüstung will. Rundherum. Niemand hat Nein gesagt.
+planet.132.win.3.other: Ich bin Ring. Ring wohnt auf Krateron. Also wohne ich dort. Ich habe niemanden gefragt. Das versteht sich von selbst.
+planet.132.win.4.ring: Tut es nicht.
+planet.132.win.5.hood: Ein ganzer Planet, und kein einziges Geschenk für mich.
+planet.132.again.1.plug: Man lässt ausrichten: Willkommen zurück. Es gibt noch mehr Geschenke. Ich habe gesagt, Sie können es kaum erwarten.
+planet.132.hardstart.1.plug: Man lässt ausrichten, die Geschenke waren zu klein. Diese sind größer. Ich habe gesagt, Sie sind entzückt.
+planet.132.visit.1.plug: Die Geschenke sind noch da.|Niemand wollte sie zurück.
+
+planet.46: Krateron
+planet.46.card: Zuhause. Drei sind eingezogen.|Du hast nie Nein gesagt.
+planet.46.start.1.ring: Zu Hause. Jemand hat die Säulen verschoben.
+planet.46.start.2.lady: Ein wenig nach links. Die Aussicht war verstellt.
+planet.46.start.3.officer: Ihre Nummer wurde noch nicht aufgerufen. Bitte warten Sie draußen vor Ihrem Planeten.
+planet.46.start.4.machine: Licht gefunden. Zuhause gefunden. Säen. Gießen. Säen.
+planet.46.start.5.ring: Drei von ihnen wohnen jetzt hier, und der Beamte hat das meiste Erz. Es ist dein Zuhause. Lass dir Zeit.
+planet.46.midway.1.commander: Guten Morgen. Sie greifen Ihr eigenes Zuhause an. Darf ich zusehen? Beachten Sie den mit dem Notizblock gar nicht.
+planet.46.midway2.1.machine: Frage an die Bewohner: Ist es ein Zuhause? Keine Antwort. Weitermachen.
+planet.46.win.1.ring: Zu Hause. Alles gehört wieder uns.
+planet.46.win.2.commander: Ein schöner Angriff. Dürfen wir jetzt hereinkommen? Durch die Tür. Sie haben eine, ich habe nachgesehen.
+planet.46.win.3.ring: Sie stehen alle noch draußen. Jeder hat dich um diesen Planeten gebeten, und du hast nichts gesagt.
+planet.46.win.4.officer: Schweigen gilt als Zustimmung. So steht es im Formular.
+planet.46.win.5.ring: Dann sag jetzt Nein, und sie gehen nach Hause.
+planet.46.win.6.hood: Kein Wort.
+planet.46.win.7.machine: Frage an die Bewohner: Ist es ein Zuhause? Keine Antwort.
+planet.46.win.8.machine: Keine Antwort ist kein Nein. Zuhause gefunden.
+planet.46.win.9.machine: Licht an. Alle Lichter. Grund: Es sind alle heimgekommen.
+planet.46.win.10.lady: Es ist ein wenig voll. Man wird sich daran gewöhnen.
+planet.46.win.11.ring: Einmal ist unser halbes Volk fortgegangen. Und jetzt sieh dich um. Du hast nie ein Wort gesagt, und alle sind gekommen.
+planet.46.win.12.hood: Also kein Nein. Ich zeige ihnen ihre Zimmer. Das gute ist meins.
+planet.46.again.1.ring: Zu Hause. Es ist voll, und es ist laut. Die drei ganz vorn möchten noch einmal darum spielen. Tu ihnen den Gefallen.
+planet.46.hardstart.1.officer: Ein Formular ist aufgetaucht. Wer den Planeten fünf Züge lang hält, bekommt ihn. Wir haben es heute Morgen eingereicht.
+planet.46.visit.1.ring: Zu Hause. Ein volles Haus.|Das Licht ist für dich an.

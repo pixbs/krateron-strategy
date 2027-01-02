@@ -143,9 +143,7 @@ fn every_planet_is_whole_normal_and_hard() {
     numbers.sort_unstable();
     assert!(numbers.windows(2).all(|two| two[0] != two[1]), "two planets have one number");
     assert!((31..=45).chain(47..=52).all(|old| numbers.contains(&old)), "a save knows them by these");
-    // It waits for a later galaxy.
-    let kept = read_levels(include_str!("../levels/krateron.txt")).unwrap();
-    for planet in planets().iter().chain(&kept) {
+    for planet in planets() {
         let hard = planet.hard.as_deref().expect("every planet can be played hard");
         for (level, name) in [(planet, planet.id.to_string()), (hard, format!("{}, hard", planet.id))] {
             let state = &level.first;

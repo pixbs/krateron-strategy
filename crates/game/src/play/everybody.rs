@@ -35,7 +35,7 @@ const HOUSES: [Cover; 4] = [Cover::Drill, Cover::Tower, Cover::Panels, Cover::Hi
 
 pub(super) struct Everybody {
     /// The line that turns the lights on, by its place in the talk.
-    at: usize,
+    pub at: usize,
     /// How many steps each tile lies from the base of the player, and the longest way.
     steps: Vec<usize>,
     far: usize,
