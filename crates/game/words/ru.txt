@@ -69,10 +69,17 @@ key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
-key.size: Размер
-key.rivals: Соперники
-key.sharp: Хитрость
 key.new: Новая
+key.small: Малая
+key.middle: Средняя
+key.large: Большая
+key.land: Цель {percent}%
+key.ground: Грунт
+key.colours: Цвета
+seat.sharp: Хитрый {sharp}
+seat.person: Человек
+seat.none: Никто
+seat.ai: ИИ
 key.unit: Отряд
 key.rank-up: Повысить
 key.panels: Панели
@@ -630,8 +637,6 @@ store.price coins=few: {coins} монеты
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: Под этим номером всегда одна и та же планета.
 free.size: Сначала её размер.
 free.rivals: Потом сколько соперников.
 free.sharp: Дальше — хитрость соперников.
@@ -675,6 +680,7 @@ who.lamp: Фонарь
 who.bellows: Мехи
 who.level: Ватерпас
 who.needle: Игла
+who.cage: Клетка
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
@@ -746,9 +752,6 @@ said.gives: даёт: {gift}
 said.coins: Монеты, {now}
 said.page-before: Предыдущая страница
 said.next-page: Следующая страница
-said.size: Размер {size}
-said.rivals: Соперники {rivals}
-said.sharp: Хитрость {sharp}
 said.number: Номер {number}
 
 # The web page.

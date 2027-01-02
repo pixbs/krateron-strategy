@@ -83,10 +83,17 @@ key.galaxy: Galaxie
 key.page-before: Vorige
 key.next-page: Nächste
 key.find: Suchen
-key.size: Größe
-key.rivals: Gegner
-key.sharp: Schläue
 key.new: Neu
+key.small: Klein
+key.middle: Mittel
+key.large: Groß
+key.land: Land {percent} %
+key.ground: Boden
+key.colours: Farben
+seat.sharp: Schläue {sharp}
+seat.person: Mensch
+seat.none: Niemand
+seat.ai: KI
 key.unit: Einheit
 key.rank-up: Befördern
 key.panels: Solar
@@ -550,8 +557,6 @@ store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze
 store.price: {coins} Münzen
 
-free.planet: Planet {number}
-free.number: Diese Nummer ergibt immer diesen Planeten.
 free.size: Zuerst seine Größe.
 free.rivals: Dann, wie viele Gegner.
 free.sharp: Dann, wie schlau sie sind.
@@ -595,6 +600,7 @@ who.lamp: Laterne
 who.bellows: Blasebalg
 who.level: Wasserwaage
 who.needle: Nadel
+who.cage: Käfig
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -669,9 +675,6 @@ said.gives: gibt {gift}
 said.coins: Münzen, {now}
 said.page-before: Vorige Seite
 said.next-page: Nächste Seite
-said.size: Größe {size}
-said.rivals: Gegner {rivals}
-said.sharp: Schläue {sharp}
 said.number: Nummer {number}
 
 # The web page

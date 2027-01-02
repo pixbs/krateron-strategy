@@ -70,10 +70,17 @@ key.galaxy: Галактика
 key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
-key.size: Розмір
-key.rivals: Суперники
-key.sharp: Хитрість
 key.new: Інша
+key.small: Мала
+key.middle: Середня
+key.large: Велика
+key.land: Мета {percent}%
+key.ground: Ґрунт
+key.colours: Кольори
+seat.sharp: Хитрий {sharp}
+seat.person: Людина
+seat.none: Ніхто
+seat.ai: ШІ
 key.unit: Загін
 key.rank-up: Підвищити
 key.panels: Панелі
@@ -637,8 +644,6 @@ store.price coins=few: {coins} монети
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: За цим номером завжди та сама планета.
 free.size: Спершу її розмір.
 free.rivals: Потім скільки суперників.
 free.sharp: Далі — хитрість суперників.
@@ -682,6 +687,7 @@ who.lamp: Ліхтар
 who.bellows: Міх
 who.level: Ватерпас
 who.needle: Голка
+who.cage: Клітка
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -750,9 +756,6 @@ said.gives: дає: {gift}
 said.coins: Монети, {now}
 said.page-before: Попередня сторінка
 said.next-page: Наступна сторінка
-said.size: Розмір {size}
-said.rivals: Суперники {rivals}
-said.sharp: Хитрість {sharp}
 said.number: Номер {number}
 
 page.name: Krateron
