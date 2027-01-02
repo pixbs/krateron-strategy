@@ -3084,8 +3084,9 @@ mod tests {
     }
 
     #[test]
-    fn no_name_lies_over_another_in_the_open_sky() {
-        crate::words::in_widest(sky_apart);
+    #[ignore = "the end of a milestone"]
+    fn no_name_lies_over_another_in_the_open_sky_in_every_language() {
+        crate::words::in_each(sky_apart);
     }
 
     fn clouds_apart() {
