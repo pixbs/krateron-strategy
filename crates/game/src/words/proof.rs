@@ -94,11 +94,7 @@ fn faults(line: &Line, english: &[&Line]) -> Vec<String> {
     for place in needed.into_iter().filter(|place| !has(line, place)) {
         wrong.push(format!("does not say `{{{place}}}`, and no case does"));
     }
-    // What the game puts into a place is not known here: as much as two figures.
-    let text: String = (0..)
-        .zip(line.text.split(['{', '}']))
-        .map(|(i, part)| if i % 2 == 0 { part } else { "00" })
-        .collect();
+    let text = Line::filled(line.text);
     let mut strange: Vec<char> =
         text.chars().filter(|letter| !['|', text::BREAK].contains(letter) && !text::has(*letter)).collect();
     strange.sort_unstable();

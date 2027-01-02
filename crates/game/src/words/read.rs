@@ -35,6 +35,13 @@ impl<'a> Line<'a> {
         Some((room, rows.unwrap_or(1)))
     }
 
+    /// The text with something in its places. What the game puts there is not known here: as much as two figures.
+    #[allow(dead_code, reason = "the proof asks")]
+    pub fn filled(text: &str) -> String {
+        let parts = text.split(['{', '}']).enumerate();
+        parts.map(|(i, part)| if i % 2 == 0 { part } else { "00" }).collect()
+    }
+
     /// A key writes it below its hexagon or in it: its words stay whole, and a second row starts only between two.
     #[allow(dead_code, reason = "the proof asks")]
     pub fn is_on_key(name: &str) -> bool {
