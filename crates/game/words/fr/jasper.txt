@@ -1,0 +1,96 @@
+# The neighbours. The Lady goes on with `on` for herself. "In rows" is `bien alignés`, a row is `rangée`: `rang` is the
+# rank of a unit. The short way is `raccourci`.
+galaxy.jasper: Jaspe
+galaxy.jasper.loss.1.commander: Bien tenté. Revenez demain. Madame et moi, nous serons encore fâchés.
+
+# The word for a day when everybody may come in.
+planet.93: Portes ouvertes
+planet.93.card: Madame habite la forteresse.|Elle a fait ôter les bastions.
+planet.93.start.1.commander: Bonjour. On a interverti les clés. J’habite maintenant une coquille blanche, et Madame, ma forteresse.
+planet.93.start.2.ring: Alors échangez-les.
+planet.93.start.3.lady: Certainement pas.
+planet.93.start.4.commander: Il n’en est pas question. Mais elle a fait enlever mes bastions. Ils lui bouchaient la vue.
+planet.93.start.5.commander: Voudriez-vous attaquer la forteresse, s’il vous plaît ? Il faut bien que quelqu’un montre à Madame à quoi sert un mur.
+planet.93.claim.1.ring: Aucun bastion, et un raccourci pour entrer. Bizarre, pour une forteresse. Entre avant que quelqu’un n’arrange ça.
+planet.93.midway.1.commander: Pardonnez-moi. Je ne pouvais pas regarder ça. J’ai fait remettre trois bastions, sur le raccourci. De tout petits.
+planet.93.midway.2.ring: C’est pourtant vous qui nous avez demandé d’attaquer.
+planet.93.midway.3.commander: Une vraie attaque. Sans bastions, ce n’est qu’une promenade.
+planet.93.win.1.commander: Vous y êtes. Et Madame ne s’est même pas défendue. Pas un seul ordre.
+planet.93.win.2.lady: Chez soi, on ne crie pas.
+planet.93.win.3.commander: C’est chez moi.
+planet.93.win.4.lady: C’était. À propos, vos soldats sont sur ma terrasse. Bien alignés. Il faudrait que quelqu’un s’en occupe.
+planet.93.again.1.commander: Bonjour. Mes trois bastions sont toujours là. Madame y a accroché quelque chose. Ne me dites pas quoi.
+planet.93.hardstart.1.commander: J’ai mal dormi. Cette fois, j’ai donc envoyé les bastions tout de suite.
+planet.93.hardstart.2.ring: Le raccourci est fermé dès le tour 2. Et deux unités de Madame sont maintenant de rang 2.
+planet.93.visit.1.lady: Les bastions ont des rideaux.|Ne le lui dites surtout pas.
+
+planet.94: La parade
+planet.94.card: Quinze soldats bien alignés|sur la terrasse de Madame.
+planet.94.start.1.ring: Une lettre d’elle. « Les soldats du Commandant sont sur ma terrasse. Bien alignés. Veuillez les enlever. Cordialement. »
+planet.94.start.2.commander: Une maison sans un seul mur. Alors j’ai mobilisé tout le monde. Le mur, c’est eux.
+planet.94.start.3.hood: Tout le monde, ça fait combien ?
+planet.94.start.4.commander: Quinze. Demain, davantage.
+planet.94.start.5.ring: Une unité ne lui coûte jamais plus de 4 de minerai. Ses rangs 1 ne prennent aucune unité, mais toute case où il n’y a personne.
+planet.94.midway.1.lady: Attendez. Trois rangées. Une terrasse en demande quatre. C’est insoutenable.
+planet.94.midway.2.lady: On lui a demandé une rangée de plus.
+planet.94.midway.3.hood: Encore ? Mais on était en train de les enlever.
+planet.94.midway.4.lady: On le sait bien. Mais trois rangées, c’est pire que quatre.
+planet.94.win.1.lady: La terrasse est libre. De nouveau, on ne voit absolument rien. C’est parfait.
+planet.94.win.2.commander: Ils se tenaient si bien. Vous avez vu ces rangées ?
+planet.94.win.3.lady: On les a vues. Elles étaient bien droites.
+planet.94.win.4.commander: Bien droites. Elle a dit : bien droites. Notez ça.
+planet.94.again.1.commander: Bonjour. Vous arrivez à temps pour la parade. Mettez-vous sur le côté, je vous prie. Les rangées sont juste comme il faut.
+planet.94.hardstart.1.commander: J’ai mobilisé la réserve. Et la réserve de la réserve.
+planet.94.hardstart.2.ring: Ils sont dix-huit, maintenant. Trois sont de rang 2, et ceux-là prennent des unités.
+planet.94.visit.1.commander: Les rangées sont complètes.|Elle regarde. Je l’ai vue.
+
+planet.95: Le mal du pays
+planet.95.card: Ses soldats veulent rentrer.|Tiens la forteresse 10 tours.
+planet.95.start.1.commander: Bonjour. Mes soldats ont le mal du pays. Ils veulent rentrer à la forteresse. Ce soir.
+planet.95.start.2.commander: Moi, non. Voudriez-vous la tenir contre eux ? Dix tours, et ils renonceront.
+planet.95.start.3.hood: La dernière fois, il fallait l’attaquer.
+planet.95.start.4.commander: Oui. Et elle est tombée, faute de monde sur les murs. Je voudrais la voir tenir. Une fois en cent ans.
+planet.95.start.5.ring: Tiens une base 10 tours. Les bastions sont à nous : deux arrêtent les rangs 1 et 2, le haut bastion arrête tout s’il a de l’énergie.
+# `N’y être pour personne` is what one has said at the door. again.1 takes it up.
+planet.95.rival.1.lady: On n’y est pour personne. Si quelqu’un demande : on n’y est pour personne.
+planet.95.midway.1.commander: Voilà donc à quoi elle ressemble quand elle tient. Magnifique. Cent ans, et personne n’est venu voir ça.
+planet.95.midway.2.commander: Votre haut bastion clignotait. Je lui ai envoyé de l’énergie. On ne laisse pas un mur dans le noir.
+planet.95.midway.3.ring: Peu importe qui est derrière ses murs : il aide.
+planet.95.win.1.commander: Ils ont renoncé. Ils sont assis dans le sable et ils chantent.
+planet.95.win.2.lady: Ils peuvent venir le dimanche. Par la porte. Un par un.
+planet.95.win.3.commander: Vous les laisseriez entrer ?
+planet.95.win.4.lady: On n’est pas de pierre.
+planet.95.win.5.hood: Lui, si.
+planet.95.again.1.lady: Ce n’est pas dimanche. Mais pour vous, on y est.
+planet.95.hardstart.1.commander: Mes soldats ont écrit chez eux. Maintenant, la réserve est là aussi.
+planet.95.hardstart.2.ring: Cette fois, c’est 12 tours, et chaque vague est plus grosse.
+planet.95.visit.1.lady: Un par un, tous les dimanches.|Ils s’essuient les pieds.
+
+planet.96: La porte d’à côté
+planet.96.card: Deux voisins, toi au milieu.|Chacun te demande de l’aide.
+planet.96.start.1.lady: Il a construit un mur sur ma terrasse. Un mur bas. On est priée de croire que c’est un banc.
+planet.96.start.2.commander: Elle a percé une fenêtre dans mon mur d’enceinte. Une fenêtre. Dans un mur.
+# `Faire quelque chose` is to do something, `lui faire quelque chose` to do something to her: midway.2 takes it up.
+planet.96.start.3.commander: Pourriez-vous faire quelque chose, je vous prie ?
+planet.96.start.4.lady: On allait justement vous demander la même chose. À cause de lui.
+planet.96.start.5.ring: Tous deux te l’ont demandé, et tous deux regardent. Quoi que tu fasses à l’un, l’autre aura son mot à dire.
+planet.96.midway.1.commander: C’était la maison d’une dame. On n’entre pas comme ça chez une dame.
+planet.96.midway.2.commander: Je vous ai demandé de faire quelque chose. Pas de lui faire quelque chose. Je viens de mobiliser six soldats pour elle.
+planet.96.midway2.1.lady: Un vieux soldat attend de la visite pendant cent ans. Et vous, vous ne frappez même pas.
+planet.96.midway2.2.lady: On lui a fait installer deux bastions. Il ne l’avouera pas, mais il dort mieux.
+planet.96.win.1.ring: Les deux maisons sont ouvertes. Et maintenant, vous les échangez, ces clés ?
+planet.96.win.2.lady: Non. Derrière ses murs, on ne voit absolument rien. C’est parfait.
+planet.96.win.3.commander: Non. Sans murs, on a de la visite. Tous les jours. Je n’osais pas le dire.
+planet.96.win.4.hood: Alors pourquoi vous vous plaignez ?
+planet.96.win.5.commander: On a une nouvelle maison. On se plaint. Cela se fait.
+planet.96.win.6.lady: La fenêtre dans son mur donne sur le banc de ma terrasse. On pourrait s’y asseoir. À quatre heures.
+planet.96.win.7.commander: Maintenant, je vois qui vient. Plus besoin d’armée. Prenez mes renforts : aucune unité ne vous coûtera plus de 4 de minerai.
+planet.96.win.8.ring: Ce sont les Renforts. Désormais, tu peux apprendre cette technique.
+planet.96.win.9.hood: Je viendrai à quatre heures.
+planet.96.win.10.lady: Personne ne vous a invité.
+planet.96.again.1.commander: Bonjour. Vous êtes en avance. Le banc est libre jusqu’à quatre heures. Asseyez-vous donc.
+planet.96.hardstart.1.lady: Nous sommes fâchés. C’est à cause de la hauteur du banc.
+# He corrects her last word: "of the wall".
+planet.96.hardstart.2.commander: Du mur.
+planet.96.hardstart.3.ring: Ils ont donc tous deux repris les armes, et ils commencent avec plus de terrain.
+planet.96.visit.1.commander: À quatre heures, nous sommes|à la fenêtre. Restez en vue.

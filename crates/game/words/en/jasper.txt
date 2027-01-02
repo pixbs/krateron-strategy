@@ -1,0 +1,128 @@
+# The neighbours. The keys were mixed up: the Lady of the white shell lives in the desert fortress, the Commander of the
+# fortress in her white shell. Each complains about what the other does with the old house, each asks you to do
+# something about it, and each takes it badly when you do. Neither wants to change back, and neither says why before
+# the last planet. Only I may complain about my neighbour: that is the joke of all four.
+# She calls herself "one". He is a courteous old soldier and calls his soldiers "they".
+galaxy.jasper: Jasper
+# "Each other": the Lady and he. He is glad of the visit and of the quarrel.
+galaxy.jasper.loss.1.commander: A fine try. Come back tomorrow. We will still be cross with each other.
+
+# A fortress without one tower. A short way leads in, and a long one round the side.
+planet.93: The open fortress
+planet.93.card: She lives in his fortress and|had the towers taken away.
+# To the player's party. "My fortress": he still calls it his.
+planet.93.start.1.commander: Good morning. The keys were mixed up. I live in a white shell now, and she in my fortress.
+planet.93.start.2.ring: Then change back.
+planet.93.start.3.lady: Certainly not.
+# Both answer at once and mean it: they agree, for the only time.
+planet.93.start.4.commander: Out of the question. But she had my towers taken away. They stood in her view.
+planet.93.start.5.commander: Would you attack it, please? Somebody has to show her what a wall is for.
+planet.93.claim.1.ring: No tower, and a short way in. That is not like a fortress. Be inside before somebody mends it.
+# He sends towers to the house he has asked you to attack. "Small ones" is his excuse.
+planet.93.midway.1.commander: Forgive me. I could not watch. I have sent three towers back, to the short way. Small ones.
+planet.93.midway.2.ring: You asked us to attack.
+planet.93.midway.3.commander: A real attack. Against nothing it is only a walk.
+planet.93.win.1.commander: You are in. And she did not defend it at all. Not one order.
+# "One's own house": she means the fortress.
+planet.93.win.2.lady: One does not shout in one's own house.
+planet.93.win.3.commander: It is my house.
+# "My terrace": that of the white shell he lives in now. "Somebody": you. It leads to The parade.
+planet.93.win.4.lady: It was. Your soldiers stand on my terrace, by the way. In rows. Somebody should see to that.
+# He suspects that she has decorated his towers.
+planet.93.again.1.commander: Good morning. My three towers still stand. She has hung something on them. Do not tell me what.
+planet.93.hardstart.1.commander: I slept badly. So this time I have sent the towers at once.
+planet.93.hardstart.2.ring: The short way is shut from round 2. And two of her units are rank 2 now.
+# To the player, in secret: "he" is the Commander.
+planet.93.visit.1.lady: Three towers. One has hung|curtains. He must not know.
+
+# His house, the white shell: open land, and on it three straight rows of five soldiers.
+planet.94: The parade
+planet.94.card: His soldiers stand on her|terrace. In rows. Fifteen.
+# A letter in her form: politeness around an order. As on The best view.
+planet.94.start.1.ring: A letter from her. "His soldiers stand on my terrace. In rows. Please remove them. With kind regards."
+planet.94.start.2.commander: A house without one wall. So I called up everybody. They are the wall.
+planet.94.start.3.hood: How many is everybody?
+planet.94.start.4.commander: Fifteen. More tomorrow.
+planet.94.start.5.ring: A unit never costs him more than 4 ore. All are rank 1: they take no unit. But they take every tile nobody stands on.
+# She asked for the rows to go, and now she wants one more: order is worth more to her than her terrace.
+planet.94.midway.1.lady: Wait. Three rows. A terrace wants four. It hurts to look at.
+planet.94.midway.2.lady: One has asked him for one more row.
+planet.94.midway.3.hood: More of them? We were taking them away.
+planet.94.midway.4.lady: One knows. But three rows are worse than four.
+planet.94.win.1.lady: The terrace is free. Nothing in the view again. Perfect.
+planet.94.win.2.commander: They stood so well. Did you see the rows?
+planet.94.win.3.lady: One saw them. They were straight.
+# "Write that down": to his soldier with the notepad, a short order.
+planet.94.win.4.commander: Straight. She said straight. Write that down.
+# The player is a guest at the parade now, not an enemy.
+planet.94.again.1.commander: Good morning. You are in time for the parade. Please stand at the side. The rows are just right.
+planet.94.hardstart.1.commander: I have called up the reserve. And the reserve of the reserve.
+planet.94.hardstart.2.ring: Eighteen now. Three of them are rank 2, and those take units.
+# "She looks": the Lady, at the rows, from her window.
+planet.94.visit.1.commander: The rows are full again.|She looks. I have seen it.
+
+# You hold the old fortress against his own soldiers, who want to go home.
+planet.95: Homesick
+planet.95.card: His homesick soldiers want in.|Hold the fortress 10 rounds.
+planet.95.start.1.commander: Good morning. My soldiers are homesick. They want back into the fortress. Tonight.
+# "I do not": he does not want back.
+planet.95.start.2.commander: I do not. Would you hold it against them? Ten rounds, then they give up.
+# "Last time": on The open fortress.
+planet.95.start.3.hood: Last time you wanted us to attack it.
+# "Once in a hundred years": in a hundred years nobody has ever attacked it, so he never saw it hold.
+planet.95.start.4.commander: Yes. And it fell, with nobody at the walls. Now I want to see it hold. Once in a hundred years.
+planet.95.start.5.ring: Keep a base standing for 10 rounds. The towers are ours: two stop rank 1 and 2, the high one stops all while it has energy.
+# She lives there and hides: what one lets a servant say at the door.
+planet.95.rival.1.lady: One is not at home. If they ask: one is not at home.
+planet.95.midway.1.commander: So that is how it looks when it holds. Magnificent. A hundred years, and nobody came to see this.
+# "Sent it energy": he helps against his own soldiers.
+planet.95.midway.2.commander: Your high tower flickered. I have sent it energy. One does not let a wall go dark.
+planet.95.midway.3.ring: He helps whoever stands behind his walls.
+planet.95.win.1.commander: They have given up. They sit in the sand and sing.
+planet.95.win.2.lady: They may come on Sundays. Through the gate, and one at a time.
+planet.95.win.3.commander: You would let them in?
+# "Not made of stone": one has a heart. Hood takes it at its word: the Commander has a head of stone.
+planet.95.win.4.lady: One is not made of stone.
+planet.95.win.5.hood: He is.
+planet.95.again.1.lady: It is not Sunday. But one is at home. For you.
+# "They": his soldiers.
+planet.95.hardstart.1.commander: They have written home. Now the reserve has come too.
+planet.95.hardstart.2.ring: 12 rounds this time, and every wave is larger.
+# She is proud of them by now: "they" are his soldiers, and wiping one's feet is the highest praise.
+planet.95.visit.1.lady: They come on Sundays. One at|a time. They wipe their feet.
+
+# Both houses on one planet, side by side, and you in front of them.
+planet.96: Next door
+planet.96.card: Both on one planet, you|between. Each asks for help.
+planet.96.start.1.lady: He has built a wall on my terrace. A low one. One is asked to believe it is a bench.
+planet.96.start.2.commander: She has cut a window into my outer wall. A window. In a wall.
+planet.96.start.3.commander: Would you do something about her, please?
+planet.96.start.4.lady: One was about to ask the same. About him.
+planet.96.start.5.ring: Both asked, and both will watch. Whatever you do to one, the other will have a word to say about it.
+# You have taken her base, as he asked. He is angry for her.
+planet.96.midway.1.commander: That was a lady's house. One does not walk into a lady's house.
+planet.96.midway.2.commander: I asked for something to be done about her. Not to her. I have called up six for her.
+# You have taken his base, as she asked. She is angry for him: "an old soldier" is the Commander.
+planet.96.midway2.1.lady: An old soldier waits a hundred years for a visit. And you do not even knock.
+planet.96.midway2.2.lady: One has had two towers put up for him. He will not say so, but he sleeps better.
+planet.96.win.1.ring: Both houses stand open. Now will you change back?
+# What she always wanted, on The terrace: a place where one sees nothing.
+planet.96.win.2.lady: No. Behind his walls one sees nothing at all. It is perfect.
+# He was lonely behind his walls for a hundred years.
+planet.96.win.3.commander: No. Without walls people come. Every day. I did not want to say.
+planet.96.win.4.hood: Then why did you complain?
+planet.96.win.5.commander: One has a new house. One complains. It is what one does.
+# An invitation, as near to one as she gets. "At four o'clock" is her hour, since The garden.
+planet.96.win.6.lady: The window in his wall looks onto the bench on my terrace. One could sit there. At four o'clock.
+# "My call-up": the skill. A new unit never costs more than 4 ore.
+planet.96.win.7.commander: I see who comes now. I need no army for that. Take my call-up: no unit will cost you more than 4 ore.
+planet.96.win.8.ring: That is Call-up. From now on you can learn it.
+planet.96.win.9.hood: I will come at four.
+planet.96.win.10.lady: You were not asked.
+planet.96.again.1.commander: Good afternoon. You are early. The bench is free until four. Do sit.
+planet.96.hardstart.1.lady: We have quarrelled. It is about the height of the bench.
+# He still says it is a wall, she still says it is a bench.
+planet.96.hardstart.2.commander: It is a wall.
+planet.96.hardstart.3.ring: So both have armed again, and both start larger.
+# "We": he and the Lady. It is the best he can offer: a place in the view.
+planet.96.visit.1.commander: At four we sit at the window.|You are in the view. Stay.

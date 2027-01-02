@@ -1,0 +1,95 @@
+# The neighbours. The fortress is «twierdza», its wall «mur», the house of the Lady a seashell, «muszla».
+# The two say «pan» and «pani» to each other. "One" of the Lady is «my», as in flint.txt.
+galaxy.jasper: Jaspis
+galaxy.jasper.loss.1.commander: Ładna próba. Proszę wrócić jutro. My z sąsiadką dalej będziemy pokłóceni.
+
+planet.93: Otwarta twierdza
+planet.93.card: Dama mieszka w jego twierdzy.|Kazała zabrać z niej wieże.
+planet.93.start.1.commander: Dzień dobry. Pomylono klucze. Ja mieszkam teraz w białej muszli, a ona w mojej twierdzy.
+planet.93.start.2.ring: To proszę się zamienić z powrotem.
+planet.93.start.3.lady: W żadnym razie.
+planet.93.start.4.commander: Wykluczone. Ale ona kazała zabrać moje wieże. Zasłaniały jej widok.
+planet.93.start.5.commander: Czy mogliby Państwo na tę twierdzę napaść? Ktoś musi damie pokazać, do czego służy mur.
+planet.93.claim.1.ring: Ani jednej wieży i krótka droga do środka. Jak na twierdzę to dziwne. Wejdź, zanim ktoś to naprawi.
+planet.93.midway.1.commander: Proszę wybaczyć. Nie mogłem na to patrzeć. Odesłałem trzy wieże, na krótką drogę. Takie małe.
+planet.93.midway.2.ring: Sam pan prosił, żebyśmy napadli.
+planet.93.midway.3.commander: Prosiłem o prawdziwy atak. Kiedy nikt się nie broni, to tylko spacer.
+planet.93.win.1.commander: Są Państwo w środku. A ona wcale się nie broniła. Ani jednego rozkazu.
+planet.93.win.2.lady: We własnym domu się nie krzyczy.
+planet.93.win.3.commander: To mój dom.
+planet.93.win.4.lady: Był. Nawiasem mówiąc, pana żołnierze stoją na moim tarasie. W rzędach. Ktoś powinien coś z tym zrobić.
+planet.93.again.1.commander: Dzień dobry. Moje trzy wieże wciąż stoją. Dama coś na nich powiesiła. Proszę mi nie mówić co.
+planet.93.hardstart.1.commander: Źle spałem. Dlatego tym razem wysłałem wieże od razu.
+planet.93.hardstart.2.ring: Od drugiej tury krótka droga jest zamknięta. A dama ma już dwa oddziały rangi 2.
+planet.93.visit.1.lady: Wieże dostały od nas firanki.|On nie może się dowiedzieć.
+
+planet.94: Parada
+planet.94.card: Jego żołnierze na jej tarasie.|W rzędach. Jest ich piętnastu.
+planet.94.start.1.ring: List od niej. „Jego żołnierze stoją na moim tarasie. W rzędach. Proszę ich usunąć. Z wyrazami szacunku”.
+# «Stać murem», to stand like a wall: to hold together for somebody.
+planet.94.start.2.commander: Dom bez jednego muru. Więc ogłosiłem zaciąg i przyszli wszyscy. Stoją murem.
+planet.94.start.3.hood: Wszyscy, czyli ilu?
+planet.94.start.4.commander: Piętnastu. Jutro więcej.
+planet.94.start.5.ring: Nowy oddział kosztuje go najwyżej 4 rudy. Wszystkie mają rangę 1: oddziału nie wezmą, ale zajmą każde pole, na którym nikt nie stoi.
+planet.94.midway.1.lady: Chwileczkę. Trzy rzędy. Tarasowi należą się cztery. Aż boli patrzeć.
+planet.94.midway.2.lady: Poprosiliśmy go o jeszcze jeden rząd.
+planet.94.midway.3.hood: Jeszcze jeden? Przecież mieliśmy ich stąd zabrać.
+planet.94.midway.4.lady: Wiemy. Ale trzy rzędy są gorsze niż cztery.
+planet.94.win.1.lady: Taras jest wolny. Znów nie widać zupełnie nic. Ideał.
+planet.94.win.2.commander: Tak ładnie stali. Widziała pani te rzędy?
+planet.94.win.3.lady: Widzieliśmy. Były równe.
+planet.94.win.4.commander: Równe. Powiedziała: równe. Zapisać to.
+planet.94.again.1.commander: Dzień dobry. Zdążyli Państwo na paradę. Proszę stanąć z boku. Rzędy są akurat idealne.
+planet.94.hardstart.1.commander: Powołałem rezerwę. I rezerwę rezerwy.
+planet.94.hardstart.2.ring: Teraz to osiemnaście oddziałów. Trzy mają rangę 2, a takie biorą już inne oddziały.
+planet.94.visit.1.commander: Rzędy znowu są w komplecie.|Ona patrzy. Sam widziałem.
+
+planet.95: Tęsknota
+planet.95.card: Jego żołnierze chcą do domu.|Broń twierdzy przez 10 tur.
+planet.95.start.1.commander: Dzień dobry. Moi żołnierze tęsknią za domem. Chcą wrócić do twierdzy. Dziś w nocy.
+planet.95.start.2.commander: Ja nie. Czy mogliby Państwo jej przed nimi bronić? Dziesięć tur i dadzą za wygraną.
+planet.95.start.3.hood: Ostatnio chciałeś, żebyśmy na nią napadli.
+planet.95.start.4.commander: Tak. I padła, bo na murach nikt nie stał. A ja chcę zobaczyć, jak się trzyma. Chociaż raz na sto lat.
+planet.95.start.5.ring: Utrzymaj choć jedną bazę przez 10 tur. Wieże są nasze: dwie zatrzymują rangę 1 i 2, a wysoka wszystkie, póki ma energię.
+planet.95.rival.1.lady: Nie ma nas w domu. Gdyby pytali: nie ma nas w domu.
+planet.95.midway.1.commander: Więc tak to wygląda, kiedy się trzyma. Wspaniale. Sto lat i nikt nie przyszedł popatrzeć.
+planet.95.midway.2.commander: Państwa wysoka wieża zamigotała. Posłałem jej energię. Porządny mur nie gaśnie.
+planet.95.midway.3.ring: Pomaga każdemu, kto akurat stoi za jego murami.
+planet.95.win.1.commander: Dali za wygraną. Siedzą na piasku i śpiewają.
+planet.95.win.2.lady: Mogą przychodzić w niedziele. Przez bramę i pojedynczo.
+planet.95.win.3.commander: Wpuściłaby ich pani?
+planet.95.win.4.lady: Nie jesteśmy z kamienia.
+planet.95.win.5.hood: On jest.
+planet.95.again.1.lady: Dziś nie jest niedziela. Ale jesteśmy w domu. Dla Państwa.
+planet.95.hardstart.1.commander: Napisali do domu. Teraz przyszła też rezerwa.
+planet.95.hardstart.2.ring: Tym razem 12 tur, a każda fala jest większa.
+planet.95.visit.1.lady: Przychodzą w niedziele.|Pojedynczo. Wycierają buty.
+
+# What one says of the neighbour next door: he lives behind the wall.
+planet.96: Za ścianą
+planet.96.card: Jedna planeta, dwoje sąsiadów.|Każde prosi cię o pomoc.
+planet.96.start.1.lady: Postawił mur na moim tarasie. Niski. Mamy wierzyć, że to ławka.
+planet.96.start.2.commander: Wycięła okno w moim zewnętrznym murze. Okno. W murze.
+planet.96.start.3.commander: Czy mogliby Państwo coś z nią zrobić?
+planet.96.start.4.lady: Właśnie mieliśmy prosić o to samo. Tylko że z nim.
+planet.96.start.5.ring: Oboje prosili i oboje będą patrzeć. Cokolwiek zrobisz jednemu z nich, drugie będzie miało coś do powiedzenia.
+planet.96.midway.1.commander: To był dom damy. Do domu damy nie wchodzi się ot tak.
+# «Coś z nią» and «coś jej»: about her, to her.
+planet.96.midway.2.commander: Prosiłem, żeby coś z nią zrobić. A nie coś jej zrobić. Powołałem dla niej sześć oddziałów.
+planet.96.midway2.1.lady: Stary żołnierz od stu lat czeka na gości. A Państwo nawet nie pukają.
+planet.96.midway2.2.lady: Kazaliśmy postawić dla niego dwie wieże. Nie przyzna się, ale lepiej teraz śpi.
+planet.96.win.1.ring: Oba domy stoją otworem. Czy teraz zamienią się Państwo z powrotem?
+planet.96.win.2.lady: Nie. Zza jego murów nie widać zupełnie nic. Ideał.
+planet.96.win.3.commander: Nie. Kiedy nie ma murów, przychodzą goście. Codziennie. Nie chciałem się przyznać.
+planet.96.win.4.hood: To czemu narzekaliście?
+planet.96.win.5.commander: Ma się nowy dom, to się narzeka. Tak wypada.
+planet.96.win.6.lady: Okno w jego murze wychodzi na ławkę na moim tarasie. Można by tam usiąść. O czwartej.
+planet.96.win.7.commander: Teraz widzę, kto przychodzi. Armii mi do tego nie trzeba. Proszę wziąć mój zaciąg: nowy oddział za najwyżej 4 rudy.
+planet.96.win.8.ring: To zdolność „Zaciąg”. Od teraz możesz ją odblokować.
+planet.96.win.9.hood: Przyjdę o czwartej.
+planet.96.win.10.lady: Pana nie zapraszaliśmy.
+planet.96.again.1.commander: Dzień dobry. Są Państwo przed czasem. Ławka jest wolna do czwartej. Proszę siadać.
+planet.96.hardstart.1.lady: Pokłóciliśmy się. O wysokość ławki.
+planet.96.hardstart.2.commander: To jest mur.
+planet.96.hardstart.3.ring: Czyli oboje znowu się uzbroili. I na początku mają więcej ziemi.
+planet.96.visit.1.commander: O czwartej siadamy przy oknie.|Widać Państwa. Proszę zostać.

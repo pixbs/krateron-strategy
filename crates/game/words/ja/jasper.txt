@@ -1,0 +1,94 @@
+# The neighbours. "Short way" 近道, "in rows" 整列して, her house 白い殻の家. Soldiers are 兵, counted 名 by the commander.
+# He has 我々 for "I" too. Where that would take in his soldiers, the sentence is turned.
+galaxy.jasper: 碧玉
+galaxy.jasper.loss.1.commander: いい攻めでした。また明日どうぞ。あの方とは、明日も仲が悪いままですので。
+
+planet.93: 丸腰の要塞
+planet.93.card: 司令官の要塞に、貴婦人が住む。|塔は、ぜんぶ片づけさせた。
+planet.93.start.1.commander: おはようございます。鍵の手違いで、我々は白い殻の家に、あの方は我々の要塞に。
+planet.93.start.2.ring: では、元に戻してはいかがです。
+planet.93.start.3.lady: お断りですわ。
+planet.93.start.4.commander: それは論外です。ただ、塔をぜんぶ片づけられました。眺めの邪魔だそうで。
+planet.93.start.5.commander: どうか、攻めていただけませんか。壁が何のためにあるか、お教えしたい。
+planet.93.claim.1.ring: 塔はなく、近道まである。要塞らしくない。誰かが直す前に、中へ入ろう。
+planet.93.midway.1.commander: お許しを。見ていられませんでした。近道に、塔を三つ戻しました。ほんの小さいのを。
+planet.93.midway.2.ring: 攻めてほしいとおっしゃったのは、そちらです。
+planet.93.midway.3.commander: 本物の攻撃を、です。守りのない所を攻めても、ただの散歩です。
+planet.93.win.1.commander: お入りになりましたね。あの方は守りもせず、号令ひとつかけませんでした。
+planet.93.win.2.lady: 自分の家で大声など、はしたないですわ。
+planet.93.win.3.commander: 我々の家です。
+planet.93.win.4.lady: でしたわね。ところで、お宅の兵がわたくしのテラスに。整列して。どなたか、何とかなさって。
+planet.93.again.1.commander: おはようございます。三つの塔に、何か掛けられました。何なのかは、言わないでください。
+planet.93.hardstart.1.commander: 昨夜はよく眠れませんでした。ですから今回は、すぐに塔を戻します。
+planet.93.hardstart.2.ring: 近道は2ターン目からふさがる。しかも、相手の2体はもうランク2だ。
+planet.93.visit.1.lady: 塔にカーテンを掛けましたの。|あの方には、どうかご内密に。
+
+planet.94: 閲兵式
+planet.94.card: 貴婦人のテラスに、兵がいる。|しかも整列して。15体も。
+planet.94.start.1.ring: 貴婦人から手紙だ。「拝啓。テラスに兵がおります。整列して。どけてくださいませ。敬具」
+planet.94.start.2.commander: 壁がひとつもない家です。そこで、全員を動員いたしました。皆が、壁です。
+planet.94.start.3.hood: 全員って、何人？
+planet.94.start.4.commander: 十五名です。明日は、もっと。
+planet.94.start.5.ring: 司令官は鉱石4までで兵を増やす。ランク1だからユニットは取れないが、空きマスは取る。
+planet.94.midway.1.lady: お待ちになって。三列ですの？テラスなら四列ですわ。見ていて、つらいこと。
+planet.94.midway.2.lady: あの方に、もう一列お願いしましたの。
+planet.94.midway.3.hood: 増やすの？ぼくたち、片づけてるとこだよ？
+planet.94.midway.4.lady: 存じております。でも、三列は四列より見苦しいですもの。
+planet.94.win.1.lady: テラスが空きましたわ。眺めの中には、また何もございません。完璧ですわ。
+planet.94.win.2.commander: あんなに見事に立っておりましたのに。列を、ご覧になりましたか。
+planet.94.win.3.lady: 見ましたわ。まっすぐでしたわね。
+planet.94.win.4.commander: まっすぐ。まっすぐ、とおっしゃった。記録せよ。
+planet.94.again.1.commander: おはようございます。ちょうど閲兵式です。どうぞ、端のほうへ。今、列が完璧ですので。
+planet.94.hardstart.1.commander: 予備の兵を動員いたしました。予備の、そのまた予備もです。
+planet.94.hardstart.2.ring: 今度は18体。うち3体はランク2で、こちらのユニットも取れる。
+planet.94.visit.1.commander: 列が、また埋まりました。|あの方がご覧です。見ましたとも。
+
+# 里心がつく: to get homesick, as an old soldier says it.
+planet.95: 里心
+planet.95.card: 兵たちが、要塞に帰りたがる。|10ターン、守りきろう。
+planet.95.start.1.commander: おはようございます。兵たちに里心がつきました。要塞に帰りたいと。今夜にも。
+planet.95.start.2.commander: 帰りたいのは、兵だけです。守っていただけませんか。10ターンで、あきらめます。
+planet.95.start.3.hood: この前は、攻めてって言ったよね。
+planet.95.start.4.commander: はい。誰も守らず、落ちました。今度は、守りきるところが見たいのです。百年に一度は。
+planet.95.start.5.ring: 基地を10ターン守ろう。塔は味方。ふたつはランク2まで、高い塔は電力があれば全部止める。
+planet.95.rival.1.lady: わたくし、留守ですの。聞かれたら、留守だとおっしゃってくださいな。
+planet.95.midway.1.commander: 守りきるとは、こういう姿ですか。すばらしい。百年、誰も見に来ませんでした。
+planet.95.midway.2.commander: そちらの高い塔がちらついたので、電力をお送りしました。壁を暗くはできません。
+planet.95.midway.3.ring: 自分の壁の内側にいる者なら、司令官は誰でも助けるらしい。
+planet.95.win.1.commander: 兵はあきらめました。砂に座って、歌っております。
+planet.95.win.2.lady: 日曜なら、いらしてもかまいませんわ。門から、ひとりずつ。
+planet.95.win.3.commander: 入れていただけるのですか。
+# 石頭: a stone for a head, and somebody who never gives way.
+planet.95.win.4.lady: わたくし、石頭ではございませんもの。
+planet.95.win.5.hood: あの人は、本物の石頭だよ。
+planet.95.again.1.lady: 今日は日曜ではございません。でも、あなた方になら、留守にはいたしませんわ。
+planet.95.hardstart.1.commander: 兵たちが里に手紙を出しました。おかげで今度は、予備まで来ております。
+planet.95.hardstart.2.ring: 今回は12ターンだ。相手は毎回、前より多く来る。
+planet.95.visit.1.lady: 日曜に来ますの。ひとりずつ。|足も、ちゃんとふきますのよ。
+
+planet.96: 隣同士
+planet.96.card: 貴婦人と司令官に、はさまれた。|どちらも、助けてほしいそうだ。
+planet.96.start.1.lady: わたくしのテラスに、あの方が壁を。低い壁ですの。ベンチのつもりですって。
+planet.96.start.2.commander: あの方が、我々の外壁に窓を開けました。窓です。壁に。
+planet.96.start.3.commander: あの方のことを、何とかしていただけませんか。
+planet.96.start.4.lady: わたくしも今、同じお願いをするところでしたの。あの方のことで。
+planet.96.start.5.ring: どちらも頼み、どちらも見ている。片方に何をしても、もう片方が黙っていない。
+planet.96.midway.1.commander: 貴婦人の家ですよ。貴婦人の家に、ずかずかと上がり込むとは。
+planet.96.midway.2.commander: 何とかとは申しましたが、手を出せとは申しておりません。あの方へ六名、動員しました。
+planet.96.midway2.1.lady: 老兵が百年も、お客を待ったのですよ。それなのに、ノックもなさらないなんて。
+planet.96.midway2.2.lady: 塔をふたつ、建てて差し上げましたの。ご本人は認めませんが、よく眠れるようですわ。
+planet.96.win.1.ring: どちらの家も開きました。今度こそ、元に戻しますか。
+planet.96.win.2.lady: いいえ。あの方の壁の内側からは、何ひとつ見えませんの。完璧ですわ。
+planet.96.win.3.commander: いいえ。壁がないと、人が来ます。毎日です。言うつもりはなかったのですが。
+planet.96.win.4.hood: じゃあ、なんで文句言ってたの？
+planet.96.win.5.commander: 新しい家に越したら、まず文句です。そういうものです。
+planet.96.win.6.lady: あの壁の窓から、テラスのベンチが見えますの。座れなくもございませんわね。四時なら。
+planet.96.win.7.commander: 誰が来るか、今は見えます。軍は不要です。「動員」をどうぞ。ユニットが鉱石4までで買えます。
+planet.96.win.8.ring: それが「動員」だ。これからは習得できる。
+planet.96.win.9.hood: 四時に行くね。
+planet.96.win.10.lady: お招きしておりませんわ。
+planet.96.again.1.commander: こんにちは。お早いですね。ベンチは四時まで空いております。どうぞ、おかけください。
+planet.96.hardstart.1.lady: けんかをいたしましたの。ベンチの高さのことで。
+planet.96.hardstart.2.commander: 壁です。
+planet.96.hardstart.3.ring: それで、どちらもまた守りを固めた。土地も、はじめから前より広い。
+planet.96.visit.1.commander: 四時には、ふたりで窓辺に。|そちらも眺めの中。そのままで。

@@ -1,0 +1,94 @@
+# The neighbours.
+galaxy.jasper: Jaspe
+galaxy.jasper.loss.1.commander: Bela tentativa. Voltem amanhã. Ela e eu ainda vamos estar brigados.
+
+planet.93: Fortaleza aberta
+planet.93.card: Ela mora na fortaleza dele e|mandou tirar as torres.
+planet.93.start.1.commander: Bom dia. Houve uma confusão com as chaves. Agora eu moro numa concha branca, e ela, na minha fortaleza.
+planet.93.start.2.ring: Então troquem de volta.
+planet.93.start.3.lady: De modo algum.
+planet.93.start.4.commander: Fora de questão. Mas ela mandou tirar as minhas torres. Estavam tapando a vista dela.
+planet.93.start.5.commander: Poderiam atacar a fortaleza, por favor? Alguém tem que mostrar a ela para que serve uma muralha.
+planet.93.claim.1.ring: Nenhuma torre, e um caminho curto até lá dentro. Isso nem parece fortaleza. Entre antes que alguém conserte.
+planet.93.midway.1.commander: Perdoem-me. Não aguentei ficar olhando. Mandei três torres de volta, para o caminho curto. Das pequenas.
+planet.93.midway.2.ring: Foi o comandante que nos pediu para atacar.
+planet.93.midway.3.commander: Um ataque de verdade. Sem nada pela frente, é só um passeio.
+planet.93.win.1.commander: Vocês entraram. E ela não moveu uma palha. Nem uma única ordem.
+planet.93.win.2.lady: Não se grita na própria casa.
+planet.93.win.3.commander: A casa é minha.
+planet.93.win.4.lady: Era. Aliás, os seus soldados estão no meu terraço. Em fileiras. Alguém deveria tomar providências.
+planet.93.again.1.commander: Bom dia. As minhas três torres continuam de pé. Ela pendurou alguma coisa nelas. Não me contem o quê.
+planet.93.hardstart.1.commander: Dormi mal. Por isso, desta vez, mandei as torres logo no começo.
+planet.93.hardstart.2.ring: O caminho curto fecha já no turno 2. E agora duas unidades dela são patente 2.
+planet.93.visit.1.lady: Pusemos cortinas nas torres.|Ele não pode ficar sabendo.
+
+planet.94: Desfile
+planet.94.card: Quinze soldados dele no|terraço dela. Em fileiras.
+planet.94.start.1.ring: Uma carta da Senhora. "Os soldados dele estão no meu terraço. Em fileiras. Queiram retirá-los, por favor. Cordialmente."
+# `Reforços` is the name of the skill.
+planet.94.start.2.commander: Uma casa sem uma única muralha. Então chamei reforços. Todos. A muralha são eles.
+planet.94.start.3.hood: Todos são quantos?
+planet.94.start.4.commander: Quinze. Amanhã, mais.
+planet.94.start.5.ring: Nenhuma unidade custa a ele mais de 4 de minério. São todas patente 1: não tomam unidades. Mas tomam toda casa sem ninguém em cima.
+planet.94.midway.1.lady: Esperem. Três fileiras. Um terraço pede quatro. Dói na vista.
+planet.94.midway.2.lady: Já pedimos a ele mais uma fileira.
+planet.94.midway.3.hood: Mais? Mas a gente estava tirando os soldados.
+planet.94.midway.4.lady: Sabemos disso. Mas três fileiras são piores que quatro.
+planet.94.win.1.lady: O terraço está livre. De novo não se vê absolutamente nada. Perfeito.
+planet.94.win.2.commander: Estavam tão bem formados. A senhora viu as fileiras?
+planet.94.win.3.lady: Não havia como não ver. Estavam retas.
+planet.94.win.4.commander: Retas. Ela disse retas. Anote isso, soldado.
+planet.94.again.1.commander: Bom dia. Chegaram bem na hora do desfile. Fiquem ali do lado, por favor. As fileiras estão perfeitas.
+planet.94.hardstart.1.commander: Chamei a reserva. E a reserva da reserva.
+planet.94.hardstart.2.ring: Agora são dezoito. Três são patente 2, e esses tomam unidades.
+planet.94.visit.1.commander: Fileiras completas de novo.|Ela olha para elas. Eu vi.
+
+planet.95: Saudade
+planet.95.card: Soldados com saudade de casa.|Defenda a fortaleza 10 turnos.
+planet.95.start.1.commander: Bom dia. Os meus soldados estão com saudade de casa. Querem voltar para a fortaleza. Hoje à noite.
+planet.95.start.2.commander: Eu não. Poderiam defendê-la deles, por favor? Dez turnos, e eles desistem.
+planet.95.start.3.hood: Da outra vez você queria que a gente atacasse.
+planet.95.start.4.commander: Sim. E ela caiu, sem ninguém nas muralhas. Agora quero vê-la resistir. Uma vez em cem anos.
+planet.95.start.5.ring: Mantenha uma base de pé por 10 turnos. As torres são nossas: duas barram as patentes 1 e 2. O torreão, com energia, barra todas.
+# What a maid says at the door: "A senhora não está em casa."
+planet.95.rival.1.lady: A Senhora não está em casa. Se perguntarem: a Senhora não está em casa.
+planet.95.midway.1.commander: Então é assim quando ela resiste. Magnífico. Cem anos, e ninguém veio ver isto.
+planet.95.midway.2.commander: O torreão de vocês piscou. Mandei energia para ele. Não se deixa uma muralha às escuras.
+planet.95.midway.3.ring: Ele ajuda quem estiver atrás das muralhas dele, seja quem for.
+planet.95.win.1.commander: Eles desistiram. Estão sentados na areia, cantando.
+planet.95.win.2.lady: Podem vir aos domingos. Pelo portão, e um de cada vez.
+planet.95.win.3.commander: A senhora os deixaria entrar?
+planet.95.win.4.lady: Ninguém é de pedra.
+planet.95.win.5.hood: Ele é.
+planet.95.again.1.lady: Não é domingo. Mas, para vocês, a Senhora está em casa.
+planet.95.hardstart.1.commander: Eles escreveram para casa. Agora veio a reserva também.
+planet.95.hardstart.2.ring: Desta vez são 12 turnos, e cada onda vem maior.
+planet.95.visit.1.lady: Vêm aos domingos, um a um.|E limpam os pés na entrada.
+
+# Neighbours who share a wall between their houses.
+planet.96: Vizinhos de muro
+planet.96.card: Os dois num só planeta, e você|no meio. Ambos pedem ajuda.
+planet.96.start.1.lady: O Comandante ergueu uma muralha no meu terraço. Baixinha. E ainda quer que se acredite que é um banco.
+planet.96.start.2.commander: Ela abriu uma janela na minha muralha externa. Uma janela. Numa muralha.
+planet.96.start.3.commander: Poderiam fazer alguma coisa a respeito dela, por favor?
+planet.96.start.4.lady: Estávamos para pedir o mesmo. A respeito dele.
+planet.96.start.5.ring: Os dois pediram, e os dois vão assistir. O que você fizer com um, o outro vai comentar.
+planet.96.midway.1.commander: Era a casa de uma senhora. Não se entra assim na casa de uma senhora.
+planet.96.midway.2.commander: Pedi que fizessem alguma coisa a respeito dela. Não contra ela. Chamei reforços para ela. Seis.
+planet.96.midway2.1.lady: Um velho soldado espera cem anos por uma visita. E vocês nem batem à porta.
+planet.96.midway2.2.lady: Mandamos pôr duas torres para ele. Ele não vai admitir, mas dorme melhor assim.
+planet.96.win.1.ring: As duas casas estão abertas. E agora, trocam de volta?
+planet.96.win.2.lady: Não. Atrás das muralhas dele não se vê absolutamente nada. É perfeito.
+planet.96.win.3.commander: Não. Sem muralhas, vem gente. Todo dia. Eu não queria dizer.
+planet.96.win.4.hood: Então por que vocês reclamavam?
+planet.96.win.5.commander: Quem muda de casa reclama. É de praxe.
+planet.96.win.6.lady: A janela na muralha dele dá para o banco do meu terraço. Alguém poderia se sentar ali. Às quatro.
+planet.96.win.7.commander: Agora eu vejo quem vem. Para isso não preciso de exército. Fiquem com os meus reforços: cada unidade custará no máximo 4 de minério.
+planet.96.win.8.ring: É a técnica Reforços. A partir de agora, você pode aprender.
+planet.96.win.9.hood: Eu venho às quatro.
+planet.96.win.10.lady: Você não foi convidado.
+planet.96.again.1.commander: Boa tarde. Chegaram cedo. O banco está livre até as quatro. Sentem-se, por favor.
+planet.96.hardstart.1.lady: Nós brigamos. Por causa da altura do banco.
+planet.96.hardstart.2.commander: É uma muralha.
+planet.96.hardstart.3.ring: Então os dois se armaram de novo, e os dois começam com mais terra.
+planet.96.visit.1.commander: Às quatro, nós dois à janela.|Vocês são a vista. Fiquem.
