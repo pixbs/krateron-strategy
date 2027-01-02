@@ -134,6 +134,16 @@ pub(crate) fn open(name: &str) -> Option<Box<dyn Place>> {
     if let Some(colours) = name.strip_prefix("colours-").and_then(Colours::named) {
         return Some(Box::new(Grounds::of(colours)));
     }
+    let id = |head: &str| name.strip_prefix(head).and_then(|id| id.parse::<u32>().ok());
+    if let Some(id) = id("near-") {
+        return crate::map::beside(id, false);
+    }
+    if let Some(id) = id("won-") {
+        return crate::map::beside(id, true);
+    }
+    if let Some(id) = id("play-") {
+        return Some(Box::new(crate::play::Play::start(id, false)));
+    }
     all().find(|(known, _)| *known == name).map(|(_, open)| open())
 }
 

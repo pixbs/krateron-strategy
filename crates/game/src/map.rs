@@ -2103,6 +2103,12 @@ impl Place for Map {
 }
 
 /// A game in which so many planets are won, the first of them hard too.
+/// The plate of a planet that is open, or won: only on a trial branch.
+pub(crate) fn beside(id: u32, is_won: bool) -> Option<Box<dyn Place>> {
+    let at = planets().iter().position(|planet| planet.id == id)?;
+    Some(rests(At::Planet(at), shown(at + usize::from(is_won), 0)))
+}
+
 pub(crate) fn shown(won: usize, hard: usize) -> Shared {
     let mut shared = Shared::new(None);
     let save = &mut shared.save;
