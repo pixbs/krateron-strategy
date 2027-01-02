@@ -78,6 +78,19 @@ pub extern "C" fn language(only: bool) {
     });
 }
 
+/// The language whose words are missing: `words/uk.txt`. Length 0: none.
+#[unsafe(no_mangle)]
+pub extern "C" fn lacks() -> *const u8 {
+    hand_over(game::lacks().unwrap_or_default().into())
+}
+
+/// The file of a language lies in the buffer, or only its two letters, if it did not come.
+#[unsafe(no_mangle)]
+pub extern "C" fn bring() {
+    let pack = TEXT.with_borrow(|buffer| String::from_utf8_lossy(buffer).into_owned());
+    with(|shell| shell.game.bring(pack));
+}
+
 /// Three lines about the game: its language, its name and what it is.
 #[unsafe(no_mangle)]
 pub extern "C" fn about() -> *const u8 {
