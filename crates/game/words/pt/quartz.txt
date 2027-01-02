@@ -13,8 +13,9 @@ planet.102.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take 
 planet.102.start.4.ring: Agulha coleciona o som dos planetas. E tropa nenhuma volta para casa no meio do dia. Então vamos encerrar o dia: tome-o da tropa.
 planet.102.start.5.ring: A tropa acordou na margem melhor: lá há três painéis. Nós temos uma unidade a mais. Dê a volta no lago.
 planet.102.rival.1.hood: Cuidado. Essas ainda são as minhas melhores unidades.
+planet.102.rival.2.needle: Baixinho, por favor. No turno 4 é meio-dia. Troca da guarda na margem da tropa. Passo a manhã toda esperando esse som.
 planet.102.midway.1.needle: Meio-dia. Troca da guarda na margem leste. Estão ouvindo as botas? Que lindo.
-planet.102.midway.2.hood: Mais duas unidades minhas. Ninguém me avisou.
+planet.102.midway.2.hood: Mais unidades minhas. Ninguém me avisou.
 planet.102.win.1.needle: Que belo dia. Uma manhã, um meio-dia, alguns gritos no fim. Está tudo gravado. E agora a noi...
 planet.102.win.2.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
 planet.102.win.3.ring: Foi isso que ela disse hoje de manhã.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: Você disse isso ontem. Com as mesmas palavras.
 planet.103.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
 planet.103.start.4.ring: É o mesmo dia. Uma coisa está diferente: o meio do lago congelou de noite. Esse caminho é curto. Para a tropa também.
 planet.103.midway.1.ring: Meio-dia. Agora duas unidades da tropa entram pela margem leste, a não ser que haja alguém lá.
-planet.103.midway.2.hood: Mais duas unidades minhas. Ninguém me avisou.
+planet.103.midway.2.hood: Mais unidades minhas. Ninguém me avisou.
 planet.103.midway.3.ring: Eu avisei. Agora mesmo.
 planet.103.win.1.needle: Que belo dia. E alguém andou por cima do lago. Esse som eu ainda não tinha. E agora a noi...
 planet.103.win.2.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Ela já não disse isso antes?
 planet.104.start.4.ring: Uma coisa está diferente. A tropa sabe este dia de cor: uma unidade dela joga, e depois joga de novo, por 3 de energia.
 planet.104.start.5.ring: A energia vem da terra dela, e mais ainda dos três painéis. Comece por eles.
 planet.104.midway.1.ring: Meio-dia.
-planet.104.midway.2.hood: Mais duas unidades minhas entram agora pela margem leste.
+planet.104.midway.2.hood: Mais unidades minhas entram agora pela margem leste.
 planet.104.midway.3.hood: Como é que eu sabia disso?
 planet.104.win.1.needle: Que belo dia. Hoje foi tão rápido que quase perdi o meio-dia. E agora a noi...
 planet.104.win.2.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Amanhã. Eu sei. Este é o take cinco. Eu contei.
 planet.106.start.3.needle: Gravando. Silêncio, por favor. Um dia no gelo, take um.
 planet.106.start.4.ring: Uma coisa está diferente: já é tarde. No turno 6 a agulha pula para trás, e a manhã da tropa volta.
 planet.106.start.5.ring: Aí as unidades dela estarão de novo onde acordaram, a não ser que já haja alguém lá. Chegue antes.
-planet.106.midway.1.hood: Meio-dia. Mais duas unidades minhas na margem leste.
+planet.106.midway.1.hood: Meio-dia. Mais unidades minhas na margem leste.
 planet.106.midway.2.ring: Você se lembrou.
 planet.106.midway.3.hood: Não sei por que eu disse isso.
 planet.106.midway2.1.needle: Aqui. É aqui que o disco pula. À noite, quem guia o dia diz uma palavra. Quem guia vocês não diz nada.

@@ -3,7 +3,7 @@
 # and the player notice. docs/systems/quartz.md
 # The lines that come back every day are the same to the letter in all five planets. That is the joke: never vary them.
 #   "I called my troop. They say they come home tomorrow."  "Recording. Not a sound, please. A day on the ice, take one."
-#   "Two more of mine. Nobody told me."  "One thing is not the same."
+#   "More of mine. Nobody told me."  "One thing is not the same."
 # "Take one": what one says before a recording, the first try. To Needle every day is the first. "Noon": the middle of the day.
 # "The guard": two units that come at noon to relieve those of the morning. "My troop": the stealth keep, which Hood once led.
 galaxy.quartz: Quartz
@@ -24,10 +24,12 @@ planet.102.start.4.ring: He collects the sound of planets. And a troop does not 
 # "Panels": the thing that gives energy.
 planet.102.start.5.ring: They woke on the better shore: three panels stand there. We have one unit more. Go round the lake.
 planet.102.rival.1.hood: Careful with them. Those are still my best units.
+# He looks forward to the sound of it, and to the player it is a fair hint: in turn 4 something comes on the shore of the troop.
+planet.102.rival.2.needle: Softly. In turn 4 it is noon, and the guard changes on their shore. I wait all morning for that sound.
 # He loves the sound of it. Two new units of the troop have just come.
 planet.102.midway.1.needle: Noon. The guard changes on the east shore. Hear the boots? Lovely.
-# Said again on 103, in the same words.
-planet.102.midway.2.hood: Two more of mine. Nobody told me.
+# "Mine": units of his troop. No number: where the player stands nobody comes in. Said again on 103, in the same words.
+planet.102.midway.2.hood: More of mine. Nobody told me.
 # He is cut off in the middle of the word "evening".
 planet.102.win.1.needle: A fine day. A morning, a noon, a little shouting at the end. I have it all. And now the eve...
 planet.102.win.2.needle: Recording. Not a sound, please. A day on the ice, take one.
@@ -52,7 +54,7 @@ planet.103.start.2.ring: You said that yesterday. In the same words.
 planet.103.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
 planet.103.start.4.ring: It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too.
 planet.103.midway.1.ring: Noon. Two of them come in on the east shore now, unless somebody stands there.
-planet.103.midway.2.hood: Two more of mine. Nobody told me.
+planet.103.midway.2.hood: More of mine. Nobody told me.
 # To Hood. Dry.
 planet.103.midway.3.ring: I told you. Just now.
 # Cut off in the middle of the word "evening", as on 102.
@@ -78,7 +80,7 @@ planet.104.start.3.hood: Has he said that before?
 planet.104.start.4.ring: One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy.
 planet.104.start.5.ring: The energy comes from their land, and most of all from the three panels. Take those first.
 planet.104.midway.1.ring: Noon.
-planet.104.midway.2.hood: Two more of mine come in on the east shore now.
+planet.104.midway.2.hood: More of mine come in on the east shore now.
 # He has just told what nobody can know, and is frightened of himself.
 planet.104.midway.3.hood: How did I know that?
 planet.104.win.1.needle: A fine day. Very quick today, I nearly missed the noon. And now the eve...
@@ -126,7 +128,7 @@ planet.106.start.2.ring: Tomorrow. I know. This is take five. I have counted.
 planet.106.start.3.needle: Recording. Not a sound, please. A day on the ice, take one.
 planet.106.start.4.ring: One thing is not the same: it is late. In turn 6 the needle jumps back, and their morning comes again.
 planet.106.start.5.ring: Then their units stand where they woke, unless somebody stands there already. Be there.
-planet.106.midway.1.hood: Noon. Two more of mine on the east shore.
+planet.106.midway.1.hood: Noon. More of mine on the east shore.
 # To Hood, who never noticed until now that the day comes back.
 planet.106.midway.2.ring: You remember.
 planet.106.midway.3.hood: I do not know why I said that.

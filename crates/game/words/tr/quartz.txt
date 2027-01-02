@@ -13,8 +13,9 @@ planet.102.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir g
 planet.102.start.4.ring: İğne gezegenlerin sesini topluyor. Tayfa da gün bitmeden eve dönmez. O hâlde günü biz bitirelim: onu ellerinden al.
 planet.102.start.5.ring: Onlar iyi olan kıyıda uyandı: orada üç panel var. Bizim bir birimimiz fazla. Gölün çevresinden dolaş.
 planet.102.rival.1.hood: Dikkat et. Onlar hâlâ benim en iyi birimlerim.
+planet.102.rival.2.needle: Sessizce, lütfen. 4. turda öğle oluyor. Onların kıyısında nöbet değişiyor. Bütün sabah o sesi bekliyorum.
 planet.102.midway.1.needle: Öğle vakti. Doğu kıyısında nöbet değişiyor. Botları duyuyor musunuz? Ne güzel.
-planet.102.midway.2.hood: İki birimim daha. Bana söyleyen olmadı.
+planet.102.midway.2.hood: Başka birimlerim de varmış. Bana söyleyen olmadı.
 planet.102.win.1.needle: Güzel bir gündü. Bir sabah, bir öğle, sonunda biraz bağırış. Hepsi kayıtta. Şimdi de akş...
 planet.102.win.2.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
 planet.102.win.3.ring: Bu sabah da aynısını söyledi.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: Bunu dün de söyledin. Kelimesi kelimesine.
 planet.103.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
 planet.103.start.4.ring: Yine aynı gün. Tek bir fark var: gece gölün ortası dondu. O yol kısa. Onlar için de.
 planet.103.midway.1.ring: Öğle vakti. Şimdi doğu kıyısına iki birimleri geliyor, tabii orada duran biri yoksa.
-planet.103.midway.2.hood: İki birimim daha. Bana söyleyen olmadı.
+planet.103.midway.2.hood: Başka birimlerim de varmış. Bana söyleyen olmadı.
 planet.103.midway.3.ring: Ben söyledim. Az önce.
 planet.103.win.1.needle: Güzel bir gündü. Üstelik biri gölün üstünden yürüdü. O ses bende hiç yoktu. Şimdi de akş...
 planet.103.win.2.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Bunu daha önce de söylemedi mi?
 planet.104.start.4.ring: Tek bir fark var. Bu günü ezbere biliyorlar: bir birimleri yürüyor, sonra 3 enerjiyle bir kez daha yürüyor.
 planet.104.start.5.ring: Enerji topraklarından geliyor, en çok da o üç panelden. Önce panelleri al.
 planet.104.midway.1.ring: Öğle vakti.
-planet.104.midway.2.hood: Şimdi doğu kıyısına iki birimim daha geliyor.
+planet.104.midway.2.hood: Şimdi doğu kıyısına başka birimlerim de geliyor.
 planet.104.midway.3.hood: Bunu nereden bildim?
 planet.104.win.1.needle: Güzel bir gündü. Bugün çok hızlıydı, az kalsın öğleyi kaçırıyordum. Şimdi de akş...
 planet.104.win.2.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Yarın. Biliyorum. Bu, kayıt beş. Saydım.
 planet.106.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
 planet.106.start.4.ring: Tek bir fark var: vakit geç. 6. turda iğne geriye atlıyor, onların sabahı yeniden geliyor.
 planet.106.start.5.ring: O zaman birimleri yine uyandıkları yerde durur, tabii orada zaten biri yoksa. Sen orada ol.
-planet.106.midway.1.hood: Öğle vakti. Doğu kıyısında iki birimim daha.
+planet.106.midway.1.hood: Öğle vakti. Doğu kıyısında başka birimlerim de var.
 planet.106.midway.2.ring: Hatırladın.
 planet.106.midway.3.hood: Bunu niye söyledim, bilmiyorum.
 planet.106.midway2.1.needle: İşte burası. Burada atlıyor. Akşam olunca günün lideri bir söz söyler. Sizin lideriniz tek kelime etmiyor.

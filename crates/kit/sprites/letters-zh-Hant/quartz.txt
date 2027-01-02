@@ -1948,6 +1948,21 @@ nnnnn.nnnnn
 n..nnn...nn
 ...........
 
+整 11 13
+...........
+...n...n...
+nnnnnnnnnnn
+.n.n.n.n.n.
+.nnnnn.n.n.
+..nnn...n..
+.n.n.n.n.n.
+nnnnnnnnnnn
+.....n.....
+..nn.nnnnn.
+..nn.n.....
+nnnnnnnnnnn
+...........
+
 數 11 13
 ...........
 ...n...nn..
@@ -3326,6 +3341,21 @@ nnnnn..n.nn
 ..n.....n..
 nnnnn..n.n.
 ..n..nn...n
+...........
+
+輕 11 13
+...........
+..n..nnnnnn
+nnnnn......
+..n...n.n.n
+nnnnnn.n.n.
+n.n.nn.n.n.
+nnnnn.n.n.n
+n.n.n......
+nnnnn.nnnnn
+..n.....nn.
+nnnnn...nn.
+..n..nnnnnn
 ...........
 
 轉 11 13

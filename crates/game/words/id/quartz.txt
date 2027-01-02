@@ -13,8 +13,9 @@ planet.102.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas
 planet.102.start.4.ring: Jarum mengumpulkan suara planet. Pasukan tak akan pulang sebelum harinya selesai. Jadi kita akhiri harinya: rebut hari ini dari mereka.
 planet.102.start.5.ring: Mereka bangun di tepi danau yang lebih bagus: ada tiga panel di sana. Unit kita lebih banyak satu. Kitari danaunya.
 planet.102.rival.1.hood: Hati-hati, ya. Itu masih unit terbaikku.
+planet.102.rival.2.needle: Mohon pelan-pelan. Giliran 4 itu tengah hari. Pergantian jaga di tepi mereka. Sepanjang pagi saya menunggu suara itu.
 planet.102.midway.1.needle: Tengah hari. Pergantian jaga di tepi timur. Anda dengar sepatu botnya? Merdu.
-planet.102.midway.2.hood: Dua unitku lagi. Tak ada yang bilang ke aku.
+planet.102.midway.2.hood: Unitku bertambah. Tak ada yang bilang ke aku.
 planet.102.win.1.needle: Hari yang indah. Ada pagi, ada tengah hari, ada sedikit teriakan di akhir. Semuanya terekam. Dan sekarang mala...
 planet.102.win.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.102.win.3.ring: Tadi pagi dia juga bilang begitu.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: Kemarin kamu juga bilang begitu. Kata demi kata.
 planet.103.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.103.start.4.ring: Ini hari yang sama. Ada satu hal yang berbeda: bagian tengah danau membeku semalam. Lewat situ lebih dekat. Bagi mereka juga.
 planet.103.midway.1.ring: Tengah hari. Sekarang dua unit mereka masuk dari tepi timur, kecuali kalau ada yang berdiri di sana.
-planet.103.midway.2.hood: Dua unitku lagi. Tak ada yang bilang ke aku.
+planet.103.midway.2.hood: Unitku bertambah. Tak ada yang bilang ke aku.
 planet.103.midway.3.ring: Aku sudah bilang. Barusan.
 planet.103.win.1.needle: Hari yang indah. Dan ada yang berjalan di atas danau. Suara itu belum pernah saya punya. Dan sekarang mala...
 planet.103.win.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Dia sudah pernah bilang begitu, ya?
 planet.104.start.4.ring: Ada satu hal yang berbeda. Mereka sudah hafal hari ini: satu unit mereka jalan, lalu jalan lagi, dengan 3 energi.
 planet.104.start.5.ring: Energinya dari lahan mereka, terutama dari tiga panel itu. Rebut panelnya dulu.
 planet.104.midway.1.ring: Tengah hari.
-planet.104.midway.2.hood: Sekarang dua unitku lagi masuk dari tepi timur.
+planet.104.midway.2.hood: Sekarang unitku bertambah di tepi timur.
 planet.104.midway.3.hood: Dari mana aku tahu itu?
 planet.104.win.1.needle: Hari yang indah. Cepat sekali hari ini, tengah harinya nyaris terlewat. Dan sekarang mala...
 planet.104.win.2.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Besok. Aku tahu. Ini take lima. Sudah kuhitung.
 planet.106.start.3.needle: Sedang merekam. Mohon jangan bersuara. Sehari di atas es, take satu.
 planet.106.start.4.ring: Ada satu hal yang berbeda: sudah larut. Di giliran 6 jarumnya meloncat mundur, dan pagi mereka datang lagi.
 planet.106.start.5.ring: Lalu unit mereka berdiri lagi di tempat mereka bangun, kecuali kalau sudah ada yang di sana. Pastikan kamu di sana.
-planet.106.midway.1.hood: Tengah hari. Dua unitku lagi di tepi timur.
+planet.106.midway.1.hood: Tengah hari. Unitku bertambah di tepi timur.
 planet.106.midway.2.ring: Kamu ingat.
 planet.106.midway.3.hood: Aku tak tahu kenapa aku bilang begitu.
 planet.106.midway2.1.needle: Di sini. Di sinilah jarumnya meloncat. Saat malam, pemimpin hari itu mengucapkan satu kata. Pemimpin Anda diam saja.

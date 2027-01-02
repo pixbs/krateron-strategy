@@ -6,13 +6,14 @@ say loss needle glad
 
 level 102
 coins 2
-par 7
+par 6
 say start hood worried
 say start hood low
 say start needle calm
 say start ring thinking
 say start ring calm
 say rival hood worried
+say rival needle glad
 say midway needle glad
 say midway hood surprised
 say win needle glad
@@ -31,7 +32,7 @@ skills blue rank2
 learnt red rank2
 spread 0
 goal land 60 turns 3
-stock red 7 8
+stock red 9 8
 stock blue 0 6
 rival blue short hostility 10
 race blue shell keep
@@ -81,7 +82,7 @@ goal land 60 turns 3
 stock red 3 8
 stock blue 0 6
 like 102
-rival blue short hostility 10
+rival blue short hostility 40
 race blue shell keep
 ground ice
 colours violet
@@ -94,7 +95,8 @@ panels 53 112 143
 red rank1 65 66 69
 blue rank1 57 113
 when round 4 blue rank1 56 110
-hard stock red 5 8
+when round 4 ore blue 3
+hard stock red 4 8
 hard blue 53-54 56-57 110 112-113 143 149
 hard blue rank2 149
 hard rival blue greedy hostility 40
@@ -180,7 +182,7 @@ goal land 60 turns 3
 stock red 6 8
 stock blue 4 6
 like 102
-rival blue short hostility 10
+rival blue short hostility 40
 race red shell
 race blue basalt keep
 ground ice
@@ -240,7 +242,7 @@ goal land 60 turns 3
 stock red 5 8
 stock blue 0 6
 like 102
-rival blue short hostility 10
+rival blue greedy hostility 30
 race blue shell keep
 ground ice
 colours ink
@@ -253,10 +255,11 @@ panels 53 112 143
 red rank1 65 66 69
 blue rank1 57 113
 when round 4 blue rank1 56 110
+when round 4 ore blue 3
 when round 6 blue rank1 57 113
 when round 6 colours violet
 hard stock red 4 8
-hard stock blue 2 6
+hard stock blue 3 6
 hard rival blue greedy hostility 40
 hard when round 4 blue rank1 56 110
 hard when round 5 blue rank1 57 113

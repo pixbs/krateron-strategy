@@ -958,21 +958,6 @@ nnnnnnnn.nn
 .........nn
 ...........
 
-떨 11 13
-...........
-nnnnnnn..nn
-nn.nn....nn
-nn.nn.nnnnn
-nn.nn....nn
-nnnnnnn..nn
-...........
-.nnnnnnnnn.
-.........n.
-.nnnnnnnnn.
-.n.........
-.nnnnnnnnn.
-...........
-
 또 11 13
 ...........
 .nnnnnnnnn.
@@ -3086,6 +3071,21 @@ nnnnnnnnnnn
 ..nnnnnnn..
 .n.......n.
 ..nnnnnnn..
+...........
+
+치 11 13
+...........
+..nnn....nn
+.........nn
+nnnnnnn..nn
+...nn....nn
+...nn....nn
+...nn....nn
+..n.n....nn
+..n.n....nn
+.n...n...nn
+n.....n..nn
+.........nn
 ...........
 
 칸 11 13

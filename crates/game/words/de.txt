@@ -89,6 +89,7 @@ key.small: Klein
 key.middle: Mittel
 key.large: Groß
 key.land: Land {percent} %
+key.hold-out: Halten
 key.ground: Boden
 key.colours: Farben
 seat.sharp: Schläue {sharp}
@@ -275,30 +276,34 @@ climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du ha
 climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
 climbs.text: Der nächste {thing} kostet {price} Erz. Jeder, den du hast, macht 1 mehr.
 starves.name: Zu wenig Energie
-starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs.
-starves.text: {units} Einheiten erlöschen am Ende dieses Zugs.
+starves.text units=one: {units} Einheit erlischt am Ende dieses Zugs und ist verloren.
+starves.text: {units} Einheiten erlöschen am Ende dieses Zugs und sind verloren.
 wins.name: {side}: noch {turns} Züge
 wins.name turns=1: {side}: noch {turns} Zug
 wins.text: Dann gewinnen sie. Nimm mehr Land, als sie zurückholen können.
 can-win.name: Du kannst gewinnen
-can-win.text: Gewinne jetzt, oder spiel weiter, bis dir der ganze Planet gehört.
+can-win.text: Gewinne jetzt, oder hol dir erst den ganzen Planeten. Mehr Züge kosten keine Punkte.
 hold.name: Genug Land
 hold.text turns=one: Halte es noch {turns} Zug, dann gewinnst du.
 hold.text: Halte es noch {turns} Züge, dann gewinnst du.
 cut.name: Land geteilt
 cut.text: Jeder Teil hat eigene Basis und eigenes Lager. Verbinde die Teile.
+joins.name: Land wieder vereint
+joins.text: Eine Basis reicht, die andere ist weg. Auch die Lager sind jetzt eins.
+wakes.name: Dein Bohrer läuft wieder
+wakes.text: Er macht aus {energy} Energie {ore} Erz pro Zug.
 stuck.name: Keiner kommt weiter
 stuck.text: Nach diesem Zug hast du verloren.
 stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
-rival.lost-base-text ore=0: Sie gründen eine neue.
-rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
+rival.lost-base-text ore=0: Sie bauen eine neue, solange eins ihrer Felder frei ist.
+rival.lost-base-text: Ein Teil vom Erz gehört dir. Sie bauen eine neue Basis, solange eins ihrer Felder frei ist.
 rival.lost-base-fog: Falls sie eine neue haben, dann im Nebel.
 rival.cut: {side} ist geteilt
-rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.
+rival.cut-energy: Jeder Teil hat jetzt seine eigene Basis. Wo Energie fehlt, verlieren sie Einheiten.
 rival.cut-ore: Schlecht für dich: Die neue Basis gibt ihnen 1 Erz mehr.
 rival.lost-units: {side}: {units} verloren
-rival.lost-units-text: Ihre Einheiten waren abgeschnitten, ohne Platz für eine Basis.
+rival.lost-units-text: Ihre Einheiten waren abgeschnitten. Für eine Basis war kein Feld frei.
 
 goal.name: Ziel
 goal.hold: Halte {wanted} von {land} Feldern {turns} Züge lang.
@@ -330,11 +335,11 @@ lost.bases: {bases} Basen
 lost.took: Ein Rang {rank} von {side} hat sie genommen.
 lost.took-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} haben sie genommen.
 lost.took-many: {units} Einheiten haben sie genommen.
-lost.cut: Ein Rang {rank} von {side} hat sie abgeschnitten. Für eine Basis war kein Platz.
-lost.cut-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} haben sie abgeschnitten. Für eine Basis war kein Platz.
-lost.cut-many: {units} Einheiten haben sie abgeschnitten. Für eine Basis war kein Platz.
-lost.cut-some units=one: {units} Einheit war abgeschnitten, ohne Platz für eine Basis.
-lost.cut-some: {units} Einheiten waren abgeschnitten, ohne Platz für eine Basis.
+lost.cut: Ein Rang {rank} von {side} hat sie abgeschnitten. Für eine Basis war kein Feld frei.
+lost.cut-two: Ein Rang {rank} von {side} und ein Rang {other_rank} von {other} haben sie abgeschnitten. Für eine Basis war kein Feld frei.
+lost.cut-many: {units} Einheiten haben sie abgeschnitten. Für eine Basis war kein Feld frei.
+lost.cut-some units=one: {units} Einheit war abgeschnitten. Für eine Basis war kein Feld frei.
+lost.cut-some: {units} Einheiten waren abgeschnitten. Für eine Basis war kein Feld frei.
 lost.dark count=1: Sie hatte keine Energie mehr.
 lost.dark: Sie hatten keine Energie mehr.
 lost.dark-some units=1: Eine davon hatte keine Energie mehr.
@@ -359,7 +364,7 @@ since.it-took-both thing=panels: Nahm deinen Rang {lost} samt Solarzellen.
 since.it-took-both: Nahm deinen Rang {lost} samt {thing}.
 since.base: Deine Basis ist gefallen. Hier steht eine neue.
 since.dark: Deiner Einheit fehlte Energie.
-since.cut-off: Deine Einheit war abgeschnitten, ohne Platz für eine Basis.
+since.cut-off: Deine Einheit war abgeschnitten. Für eine Basis war kein Feld frei.
 since.land: Das gehörte vor einem Zug noch dir.
 
 # LESSONS
@@ -370,7 +375,7 @@ lesson-name.skills: Techniken
 lesson-name.bases: Basen
 lesson.land: Einheiten nehmen 1 Feld pro Zug. Tipp eine an, dann ein helles Feld.
 lesson.unit: Deine Basis gibt Einheiten für Erz. Jede nimmt 1 Feld pro Zug.
-lesson.energy: Einheiten fressen sie, Land gibt sie. Nimm Land, sonst erlischt eine.
+lesson.energy: Einheiten fressen sie, Land gibt sie. Nimm Land, sonst erlischt eine und ist weg.
 lesson.skills: Bezahl Erz und lerne eine. Sie gilt nur auf diesem Planeten.
 lesson.bases: Rang 2 nimmt Basen. Ein Viertel vom Erz gehört dann dir.
 lesson.rank-2: Befördere eine Einheit. Sie nimmt Rang 1, Bohrer und Basen.
@@ -555,6 +560,7 @@ store.unfit: Passt nicht zu diesem Boden
 store.buy: Kaufen
 store.use: Wählen
 store.in-use: Gewählt
+store.free: Fürs freie Spiel
 store.yours: Gehört dir
 store.short coins=one: {coins} Münze fehlt
 store.short: {coins} Münzen fehlen
@@ -588,6 +594,75 @@ guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 
 guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt. Kommt keiner weiter, verlierst du.
 guide.hold-out: Manchmal reicht es, eine Basis bis zum Schluss zu halten. Der Balken um den Planeten zeigt, wie viele Züge vorbei sind. Ist ein markiertes Feld leer, kommt dort nächsten Zug eine Einheit der Gegner.
 
+# FAVOURS. `Bitten`, never `Gefallen`: here a base is `gefallen`, and a name beside that word would be dead.
+key.favours: Bitten
+key.other-favour: Andere Bitte
+said.favour-done: eine ist erfüllt
+end.favour: Bitte erfüllt: {who}
+end.favours favours=one: {favours} Bitte erfüllt
+end.favours: {favours} Bitten erfüllt
+
+favour.cut-off: Nimm ein Feld und schneide damit zwei Einheiten der Gegner ab. Das spart zwei Kämpfe.
+favour.cut-off.thanks: Ein Feld hat gereicht. Niemand musste kämpfen.
+favour.base-first: Nimm eine Basis, bevor du eine Einheit nimmst. Es darf niemand merken.
+favour.base-first.thanks: Rein und raus. Ich hätte es fast selbst nicht gemerkt.
+favour.six-drills: Befehl: Bohrer bauen. Wiederholen, bis sechs Bohrer stehen.
+favour.six-drills.thanks: Sechs Bohrer gefunden. Lager ist voll. Wegwerfen.
+favour.lose-base: Verlier eine Basis und gewinne trotzdem. Eine gestohlene Basis bekommt Besuch.
+favour.lose-base.thanks: Gestohlen ist ein großes Wort. Sag einfach, du hast kurz weggesehen.
+favour.build-nothing: Frage 12. Können Sie gewinnen, ohne ein Gebäude zu bauen? Das wollte ich schon immer.
+favour.build-nothing.thanks: Kein einziges Gebäude. Und wir bauen seit hundert Jahren.
+favour.three-bases: Bitte nehmen Sie in einer Partie drei Basen. Wir brauchen drei Stempel.
+favour.three-bases.thanks: Drei Stempel, sehr gut. Wir lesen das Formular in vierzig Jahren.
+favour.one-hunter: Auftrag für eine einzige Einheit: drei Einheiten nehmen. Grund: Unkraut.
+favour.one-hunter.thanks: Unkraut entfernt: drei. Arbeiter: einer. Gut.
+favour.sweep-land: Gewinnen Sie ohne Felsnadeln auf Ihrem Land. Man hat gern freie Sicht.
+favour.sweep-land.thanks: Keine einzige Felsnadel. Man könnte beinahe hinsehen.
+favour.two-units: Gewinne, ohne je mehr als zwei Einheiten zu haben. Jede frisst.
+favour.two-units.thanks: Zwei haben gereicht. Sag es den anderen nicht.
+favour.three-taken: Frage 30. Können Sie in einem Zug drei Einheiten oder Gebäude nehmen?
+favour.three-taken.thanks: Drei in einem Zug. Der Notizblock ist so gut wie voll.
+favour.play-on: Ziel erreicht. Noch nicht gewinnen. Zwei Züge weitermachen. Grund: keine Antwort.
+favour.play-on.thanks: Antwort gefunden. Es war schon vor zwei Zügen genug. Gut.
+favour.no-tower: Gewinne ohne einen einzigen Turm. Ich will sehen, ob das geht.
+favour.no-tower.thanks: Es geht. Habe ich immer gesagt. Frag bloß niemanden.
+favour.rank-three: Befördern Sie eine Einheit auf Rang 3. Laut Buch sind die sehr groß.
+favour.rank-three.thanks: Ist sie schon vorbei? Ich habe zu spät aufgesehen. Macht nichts.
+favour.spare-one: Zwei Gegner: Gewinnen Sie, ohne je das Land des einen zu betreten. Ich schwor ihm Frieden.
+favour.spare-one.thanks: Der Friede hielt. Mit wem, da bin ich mir fast sicher.
+favour.ten-fed: Mach zehn Einheiten auf einmal satt, und keine darf erlöschen. Hier geht niemand hungrig weg.
+favour.ten-fed.thanks: Zehn, und alle satt. Dünn sind sie immer noch. Setz dich.
+favour.stay-put: Achtung. Gewinnen Sie, und lassen Sie eine Einheit von Anfang bis Ende auf ihrem Feld.
+favour.stay-put.thanks: Ich habe sie zweimal zum Gehen aufgefordert. Sie blieb. Sehr gut.
+favour.second-base: Hier spricht Ihr Pilot. Nächster Halt: Ihre zweite Basis, jenseits des Wassers.
+favour.second-base.thanks: Eine zweite Basis. Jetzt bin ich auf Kurs zu beiden.
+favour.equal-build: Gewinnen Sie mit gleich vielen Solarzellen und Bohrern, je mindestens zwei. Das ist im Lot.
+favour.equal-build.thanks: So viele Solarzellen wie Bohrer. Endlich ist es im Lot.
+favour.take-none: Gewinne, ohne eine Einheit der Gegner zu nehmen. Es darf ihnen nichts passieren.
+favour.take-none.thanks: Kein Kratzer an ihnen. Das ist sichere Arbeit.
+favour.again-twice: Zweimal „Nochmal ziehen“ in einem Zug, bitte. Was gut klingt, darf wiederkommen.
+favour.again-twice.thanks: Zweimal in einem Zug. Wie schön. Ich habe die zweite Aufnahme behalten.
+favour.late-attack: Pst. Gewinnen Sie, aber betreten Sie vor Zug 8 kein Land der Gegner. Der Vogel schläft.
+favour.late-attack.thanks: Niemand ist aufgewacht. Niemand hat gefragt. Danke. Ganz leise.
+favour.two-lines: Nehmen Sie zwei Gegnern im selben Zug je eine Einheit ab. Ich verbinde Sie mit beiden.
+favour.two-lines.thanks: Sie sind mit beiden zugleich verbunden. Beide sagen: falsch verbunden.
+favour.high-tower: Bauen Sie einen Hochturm. In meinem Buch heißt das Leuchtturm.
+favour.high-tower.thanks: So sieht das also aus. Im Buch ist er größer.
+favour.spare-spires: Achtung. Gewinnen Sie, ohne eine Felsnadel zu räumen. Jede ist sehr tapfer.
+favour.spare-spires.thanks: Achtung, Felsnadeln. Es sind alle in Sicherheit. Ich habe gezählt. Zweimal.
+favour.three-quarters: Gewinnen Sie mit drei Vierteln des Landes. Ich mag lange Landebahnen.
+favour.three-quarters.thanks: Viel Platz. Ich habe ihn bis zum Ende genutzt. Mit Absicht.
+favour.spare-buildings: Gewinnen Sie, ohne Solarzellen oder Bohrer der Gegner zu betreten. Ein Ritter schont Küchen.
+favour.spare-buildings.thanks: Das Essen der Gegner blieb warm. So siegt man. Glaube ich.
+favour.three-rivals: Gewinne gegen drei Gegner. Der Tisch ist für vier gedeckt.
+favour.three-rivals.thanks: Vier an einem Tisch. Drei sind früh gegangen. Mehr für dich.
+favour.exact-tiles: Gewinnen Sie mit genau so vielen Feldern, wie das Ziel verlangt. Nicht eins mehr.
+favour.exact-tiles.thanks: Einen Moment. Ich zähle nach. Keins zu viel. Danke.
+favour.idle-turn: Gewinnen Sie, und tun Sie einen ganzen Zug lang nichts. Ich nehme die Stille auf.
+favour.idle-turn.thanks: Wie schön. Einen ganzen Zug lang nichts. Meine beste Aufnahme.
+favour.all-raised: Gewinne mit mindestens zwei Einheiten, keine davon Rang 1. Rang 1 ist zu leicht.
+favour.all-raised.thanks: Alle schön schwer. Ich habe jede gewogen. Sichere Arbeit.
+
 # THE LOGBOOK
 logbook.title: Logbuch
 logbook.nobody: Ihr kennt euch noch nicht.
@@ -607,8 +682,18 @@ logbook.lady.1: Ohne Sie sähe man mehr.
 logbook.lady.2: Ein wenig weiter links. Ja. Man gewöhnt sich an Sie.
 logbook.commander.1: Haben Sie unsere Mauern gesehen? Bitte, in aller Ruhe.
 logbook.commander.2: Seite zwei von neunzig. Welcher Turm gefiel Ihnen am besten?
-logbook.needle.1: Blättern Sie bitte noch einmal um. Was für ein Klang.
+logbook.siren.1: Achtung. Heute sehen alle sehr gut aus. Damit sind Sie gemeint.
+logbook.lamp.1: Wie? Ach so. Ich lese nur noch die Seite zu Ende.
+logbook.pilot.1: Hier spricht Ihr Pilot. Wir sind genau da, wo ich es geplant habe.
+logbook.knight.1: Ich habe geschworen, dies zu bewachen. Ich bin fast sicher, was es ist.
+logbook.kettle.1: Erst mal hinsetzen. Wer Nein sagt, bekommt einen kleinen Teller.
+logbook.level.1: Ein Besucher. Einen Moment, ich zähle nach.
+logbook.needle.1: Leise, bitte. Ich höre Sie blinzeln.
 logbook.needle.2: Die Zweite. Ich höre Sie denken. Herrlich.
+logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
+logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
+logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
+logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
 logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.

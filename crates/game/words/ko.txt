@@ -90,6 +90,7 @@ key.small: 작음
 key.middle: 중간
 key.large: 큼
 key.land: 땅 {percent}%
+key.hold-out: 버티기
 key.ground: 지형
 key.colours: 색상
 seat.sharp: 똑똑함 {sharp}
@@ -237,7 +238,7 @@ base.gives-both: 턴마다 광석 1과 전기 1을 준다.
 base.gives-ore: 턴마다 광석 1을 준다.
 base.seat: 내 땅의 중심.
 base.units: 유닛은 여기서 나온다.
-base.new-unit: 새 유닛은 내 땅에 놓으면 바로 움직인다. 새 땅에 놓으면 다음 턴부터 움직인다.
+base.new-unit: 새 유닛은 내 땅에 놓으면 바로 움직일 수 있다. 내 땅 밖에 놓으면 다음 턴부터다.
 base.lands: 새 유닛은 내 땅이든 새 땅이든 놓으면 바로 움직인다.
 panels.text: 턴마다 전기 {energy}를 준다.
 drill.text: 턴마다 전기 3을 광석 {ore}로 바꾼다.
@@ -271,28 +272,33 @@ turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
-starves.text: 이번 턴이 끝나면 유닛 {units}개의 불이 꺼진다.
+starves.text: 이번 턴이 끝나면 불이 꺼져 유닛 {units}개를 잃는다.
 wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
 wins.text: 상대가 다 되찾지 못할 만큼 땅을 빼앗자.
 can-win.name: 이길 수 있다
-can-win.text: 지금 끝내도 되고, 별을 다 차지할 때까지 계속해도 된다.
+can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 더 해도 점수는 줄지 않는다.
 hold.name: 땅은 충분하다
 hold.text: {turns}턴만 더 지키면 이긴다.
 cut.name: 땅이 끊겼다
 cut.text: 이제 땅마다 기지도 광석도 따로다. 다시 잇자.
+joins.name: 땅이 다시 이어졌다
+joins.text: 두 기지 중 하나만 남고, 창고도 하나로 합쳐졌다.
+wakes.name: 드릴이 다시 움직인다
+wakes.text: 턴마다 전기 {energy}을 광석 {ore}로 바꾼다.
+wakes.text ore=3: 턴마다 전기 {energy}을 광석 {ore}으로 바꾼다.
 stuck.name: 더는 아무도 나아갈 수 없다
 stuck.text: 이번 턴이 끝나면 진다.
 stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
-rival.lost-base-text ore=0: 상대는 새 기지를 세웠다.
-rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
+rival.lost-base-text ore=0: 상대는 유닛 없는 빈 칸이 하나라도 있으면 기지를 다시 세운다.
+rival.lost-base-text: 광석 일부를 얻었다. 상대는 유닛 없는 빈 칸이 하나라도 있으면 기지를 다시 세운다.
 rival.lost-base-fog: 상대가 새 기지를 세웠다면, 안개 속에 있다.
 rival.cut: {side}의 땅이 둘로 끊겼다
-rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
+rival.cut-energy: 이제 두 땅은 기지도 전기도 따로다. 전기가 모자란 쪽은 유닛을 잃는다.
 rival.cut-ore: 손해다. 새 기지가 상대에게 광석을 1 더 준다.
 rival.lost-units: {side}이 유닛 {units}개를 잃었다
-rival.lost-units-text: 끊긴 땅에 기지를 세울 자리가 없었다.
+rival.lost-units-text: 끊긴 땅에 기지를 세울 빈 칸이 없었다.
 
 goal.name: 목표
 goal.hold: {land}칸 중 {wanted}칸을 {turns}턴 동안 지키면 이긴다.
@@ -318,10 +324,10 @@ lost.bases: 기지 {bases}곳
 lost.took: {side} 랭크 {rank} 유닛에게 빼앗겼다.
 lost.took-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛에게 빼앗겼다.
 lost.took-many: 유닛 {units}개에게 빼앗겼다.
-lost.cut: {side} 랭크 {rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 자리가 없었다.
+lost.cut: {side} 랭크 {rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 lost.dark: 전기가 없어서 불이 꺼졌다.
 lost.dark-some: 유닛 {units}개는 전기가 없어서 불이 꺼졌다.
 
@@ -342,7 +348,7 @@ since.it-took-both thing=base: 이 유닛이 여기 있던 랭크 {lost} 유닛�
 since.it-took-both thing=spires: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
 since.base: 내 기지가 무너졌다. 여기 새 기지가 섰다.
 since.dark: 전기가 없어서 내 유닛의 불이 꺼졌다.
-since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 자리가 없었다.
+since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 since.land: 한 턴 전에는 내 땅이었다.
 
 # LESSONS
@@ -353,7 +359,7 @@ lesson-name.skills: 기술
 lesson-name.bases: 기지
 lesson.land: 유닛은 턴마다 한 칸을 차지한다. 유닛을 누르고, 밝은 칸을 누르자.
 lesson.unit: 기지에서 광석으로 유닛을 산다. 유닛마다 턴당 한 칸씩 차지한다.
-lesson.energy: 유닛은 전기를 먹고, 땅은 전기를 낸다. 땅을 늘리지 않으면 유닛의 불이 꺼진다.
+lesson.energy: 유닛은 전기를 먹고, 땅은 낸다. 땅을 늘리지 않으면 불이 꺼져 유닛을 잃는다.
 lesson.skills: 광석을 내고 배운다. 이 별에 있는 동안 남는다.
 lesson.bases: 랭크 2는 기지에 들어간다. 광석의 4분의 1을 얻는다.
 lesson.rank-2: 유닛의 랭크를 올리자. 랭크 1, 드릴, 기지를 빼앗는다.
@@ -470,7 +476,7 @@ map.of-all: {now}/{all}
 map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
 map.you-have: 받은 보상
-map.you-get: 보상
+map.you-get: 승리 보상
 cloud.home: 고향
 cloud.lost: 잃어버린 것들
 cloud.swapped: 뒤바뀐 집
@@ -532,6 +538,7 @@ store.unfit: 지금 지형과 안 어울림
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
+store.free: 자유 대전용
 store.yours: 보유 중
 store.short: 코인 {coins}개 부족
 store.price: 코인 {coins}개
@@ -564,6 +571,76 @@ guide.towers: 탑은 제 칸과 옆의 내 칸을 지켜 랭크 1과 2를 막는
 guide.win: 목표 선까지 땅을 차지해 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 먼저 그렇게 하거나 내 기지가 다 없어지면 진다. 더는 아무도 나아갈 수 없으면 진다.
 guide.hold-out: 버티면 이기는 별도 있다. 마지막 턴까지 기지를 하나라도 지키자. 별 둘레의 막대가 지난 턴을 보여 준다. 표시된 칸에는 다음 턴에 상대 유닛이 온다. 그 칸에 유닛이나 건물이 먼저 있으면 못 온다.
 
+# FAVOURS: 부탁, and one who does it 들어주다. A match is 게임.
+# The level of those who have no story yet: Level 합니다, exact. Needle soft 해요. Cage 합니다 in a whisper, 쉿. Plug 합니다, an
+# operator: 연결해 드립니다. Bellows 반말, short and kind.
+key.favours: 부탁
+key.other-favour: 다른 부탁
+said.favour-done: 하나 완료
+end.favour: {who}의 부탁
+end.favours: 부탁 {favours}개
+
+favour.cut-off: 한 번 움직여서 상대 유닛 둘과 기지 사이의 땅을 끊으세요. 싸움이 두 번 줄어요.
+favour.cut-off.thanks: 칸 하나로 끝났어요. 아무도 안 싸웠고요.
+favour.base-first: 상대 유닛을 빼앗기 전에 기지부터 빼앗아 줘. 아무도 모르게.
+favour.base-first.thanks: 들어갔다가 바로 나왔네. 나도 못 볼 뻔했어.
+favour.six-drills: 명령: 드릴 짓기. 드릴 6개가 설 때까지 반복.
+favour.six-drills.thanks: 드릴 6개 확인. 창고 가득 참. 버리기.
+favour.lose-base: 기지를 하나 빼앗기고도 이겨 줘. 도둑맞은 기지엔 손님이 오거든.
+favour.lose-base.thanks: 도둑맞았다는 말은 좀 거창해. 잠깐 한눈팔았다고 해.
+favour.build-nothing: 12번 질문입니다. 아무것도 짓지 않고 이기실 수 있습니까? 늘 해 보고 싶었습니다.
+favour.build-nothing.thanks: 정말 아무것도 안 지으셨군요. 저희는 백 년 동안 짓기만 했습니다.
+favour.three-bases: 한 게임에서 기지 세 곳을 빼앗아 주십시오. 도장이 세 개 필요합니다.
+favour.three-bases.thanks: 도장 세 개, 아주 좋습니다. 양식은 40년 뒤에 읽겠습니다.
+favour.one-hunter: 작업: 유닛 하나로 상대 유닛 3개 빼앗기. 이유: 잡초.
+favour.one-hunter.thanks: 제거한 잡초: 셋. 일한 유닛: 하나. 양호.
+favour.sweep-land: 댁의 땅에 뾰족바위를 하나도 남기지 말고 이겨 주세요. 전망은 트여야지요.
+favour.sweep-land.thanks: 뾰족바위가 하나도 없군요. 이만하면 거의 봐 줄 만하네요.
+favour.two-units: 유닛을 늘 둘까지만 두고 이겨 주세요. 하나하나 다 전기를 먹거든요.
+favour.two-units.thanks: 둘이면 충분했네요. 다른 유닛들한테는 말하지 마세요.
+favour.three-taken: 30번 질문입니다. 한 턴에 유닛이나 건물을 세 개 빼앗으실 수 있습니까?
+favour.three-taken.thanks: 한 턴에 셋이라니. 수첩이 꽤 찼습니다.
+favour.play-on: 목표 달성 시 승리 보류. 2턴 더 계속. 이유: 응답 없음.
+favour.play-on.thanks: 응답 확인. 2턴 전에 이미 충분했음. 양호.
+favour.no-tower: 탑 없이 이겨 줘. 그게 되는지 보고 싶어.
+favour.no-tower.thanks: 되네. 내가 처음부터 된다고 했잖아. 딴 데 가서 묻지는 마.
+favour.rank-three: 유닛 하나를 랭크 3까지 올려 주세요. 책을 보니 아주 크다더군요.
+favour.rank-three.thanks: 벌써 지나갔습니까? 고개를 늦게 들었군요. 괜찮습니다.
+favour.spare-one: 두 상대 중 한쪽 땅에는 끝까지 들어가지 말고 이겨 주십시오. 평화를 맹세했습니다.
+favour.spare-one.thanks: 평화를 지켰습니다. 어느 쪽과 맹세했는지도 거의 확실합니다.
+favour.ten-fed: 유닛 열 개를 한꺼번에 먹여 살리렴. 하나도 불이 꺼지면 안 된다. 굶길 순 없지.
+favour.ten-fed.thanks: 열 모두 잘 먹었구나. 그래도 아직 말랐네. 앉으렴.
+favour.stay-put: 안내 말씀 드립니다. 유닛 하나는 첫 턴부터 이길 때까지 같은 칸에 두시기 바랍니다.
+favour.stay-put.thanks: 떠나 달라고 두 번 안내했습니다. 안 떠났습니다. 아주 훌륭합니다.
+favour.second-base: 기장입니다. 다음 도착지는 물 건너편입니다. 거기에 두 번째 기지를 세워 주십시오.
+favour.second-base.thanks: 두 번째 기지입니다. 이제 두 곳 모두를 향해 순항 중입니다.
+favour.equal-build: 패널과 드릴 수를 똑같이 맞춰 이겨 주십시오. 적어도 둘씩입니다. 그래야 수평입니다.
+favour.equal-build.thanks: 패널 하나에 드릴 하나. 드디어 수평입니다.
+favour.take-none: 상대 유닛은 하나도 빼앗지 말고 이겨 줘. 걔들한테 무슨 일 생기면 안 되지.
+favour.take-none.thanks: 다들 흠집 하나 없네. 이게 안전한 솜씨지.
+favour.again-twice: 한 턴에 재이동을 두 번 써 주세요. 좋은 대목은 한 번 더 들어야죠.
+favour.again-twice.thanks: 한 턴에 두 번. 참 좋네요. 두 번째 녹음을 남겨 뒀어요.
+favour.late-attack: 쉿. 8턴 전에는 상대 땅에 들어가지 말고 이겨 주십시오. 새가 자고 있습니다.
+favour.late-attack.thanks: 아무도 깨지 않았고, 아무도 묻지 않았습니다. 조용히 감사드립니다.
+favour.two-lines: 같은 턴에 두 상대에게서 유닛을 하나씩 빼앗아 주십시오. 양쪽 다 연결해 드립니다.
+favour.two-lines.thanks: 두 곳에 동시에 연결되었습니다. 양쪽 다 잘못 거셨다고 합니다.
+favour.high-tower: 높은 탑을 지어 주세요. 제 책에서는 그걸 등대라고 합니다.
+favour.high-tower.thanks: 아, 이게 등대군요. 책에서는 더 컸습니다.
+favour.spare-spires: 안내 말씀 드립니다. 뾰족바위를 하나도 치우지 말고 이겨 주십시오. 용감한 분들입니다.
+favour.spare-spires.thanks: 뾰족바위 여러분, 안내 말씀 드립니다. 모두 안전하십니다. 두 번 셌습니다.
+favour.three-quarters: 땅의 4분의 3을 차지하고 이겨 주십시오. 활주로는 길수록 좋습니다.
+favour.three-quarters.thanks: 활주로가 넉넉했습니다. 끝까지 다 썼습니다. 계획대로입니다.
+favour.spare-buildings: 상대의 패널과 드릴에 들어가지 말고 이겨 주십시오. 기사는 부엌을 건드리지 않습니다.
+favour.spare-buildings.thanks: 저쪽 저녁밥이 아직 따뜻합니다. 승리란 이런 것입니다. 아마도.
+favour.three-rivals: 상대가 셋인 별에서 이기고 오렴. 상은 넷이 먹게 차려 놨다.
+favour.three-rivals.thanks: 넷이 앉았는데 셋은 먼저 갔구나. 네가 더 먹으렴.
+favour.exact-tiles: 목표에 적힌 칸 수에 정확히 맞춰 이겨 주십시오. 한 칸도 넘으면 안 됩니다.
+favour.exact-tiles.thanks: 잠시만요. 다시 세겠습니다. 한 칸도 안 넘었습니다. 감사합니다.
+favour.idle-turn: 한 턴은 통째로 아무것도 하지 말고, 그래도 이겨 주세요. 고요를 녹음하고 있어요.
+favour.idle-turn.thanks: 참 좋네요. 한 턴 내내 아무 소리도 없어요. 제 최고의 녹음이에요.
+favour.all-raised: 유닛을 둘 이상 남기고 이겨 줘. 랭크 1은 하나도 없어야 해. 너무 가벼워.
+favour.all-raised.thanks: 다들 묵직하네. 하나하나 달아 봤어. 안전해.
+
 # THE LOGBOOK
 logbook.title: 일지
 logbook.nobody: 아직 만난 적이 없다.
@@ -583,8 +660,18 @@ logbook.lady.1: 여러분만 안 계시면, 더 많이 보이겠군요.
 logbook.lady.2: 조금만 왼쪽으로. 네, 거기요. 여러분도 보다 보니 익숙해지는군요.
 logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십시오.
 logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
-logbook.needle.1: 책장을 한 번 더 넘겨 주세요. 좋은 소리네요.
+logbook.siren.1: 안내 말씀 드립니다. 오늘은 모두 건강해 보이십니다. 바로 여러분 말씀입니다.
+logbook.lamp.1: 네? 아, 네. 이 쪽만 마저 읽겠습니다.
+logbook.pilot.1: 기장입니다. 우리는 정확히 계획한 곳에 있습니다.
+logbook.knight.1: 이것을 지키기로 맹세했습니다. 이것이 무엇인지는 거의 확실합니다.
+logbook.kettle.1: 일단 앉아. 싫다는 사람은 작은 접시야.
+logbook.level.1: 손님 한 분. 잠시만요, 다시 세겠습니다.
+logbook.needle.1: 조용히 해 주십시오. 눈 깜박이는 소리가 들립니다.
 logbook.needle.2: 테이크 2. 생각하시는 소리가 들립니다. 좋네요.
+logbook.bellows.1: 너무 가벼워. 그건 고칠 수 있지.
+logbook.cage.1: 부디 조용히. 새는 잠깐 나갔을 뿐입니다.
+logbook.plug.1: 연결되었습니다. 손님을 찾는 전화랍니다.
+logbook.other.1: 숫자는 내가 챙길게요. 그 말은 내가 먼저 했어요.
 logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
 logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
 logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.

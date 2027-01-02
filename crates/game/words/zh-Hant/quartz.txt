@@ -12,8 +12,9 @@ planet.102.start.3.needle: 要錄音了，請不要出聲。冰上的一天，�
 planet.102.start.4.ring: 他在收集星球的聲音。一天還沒過完，隊伍不會回家。我們攻下今天，讓它結束。
 planet.102.start.5.ring: 他們在比較好的那一岸醒來，有三片光能板。我們多一支小隊。繞過湖去吧。
 planet.102.rival.1.hood: 小心一點啦。那還是我最好的小隊耶。
+planet.102.rival.2.needle: 請輕聲。第4回合就到中午了，他們那一岸衛兵交接。我整個早上都在等那個聲音。
 planet.102.midway.1.needle: 中午了。東岸衛兵交接。您聽到靴子聲了嗎？真好聽。
-planet.102.midway.2.hood: 我的小隊又多了兩支。都沒人跟我說。
+planet.102.midway.2.hood: 又有我的小隊來了。都沒人跟我說。
 planet.102.win.1.needle: 美好的一天。有早晨，有中午，最後還有一點吵鬧。全都錄到了。再來，就是傍……
 planet.102.win.2.needle: 要錄音了，請不要出聲。冰上的一天，第一次。
 planet.102.win.3.ring: 今天早上也是這樣說的。
@@ -31,7 +32,7 @@ planet.103.start.2.ring: 你昨天也這樣說，一個字都沒變。
 planet.103.start.3.needle: 要錄音了，請不要出聲。冰上的一天，第一次。
 planet.103.start.4.ring: 還是同一天。只有一點不一樣：夜裡湖中間結冰了。那條路很近。對他們來說也是。
 planet.103.midway.1.ring: 中午了。他們有兩支小隊要從東岸進來，除非有小隊站在那裡。
-planet.103.midway.2.hood: 我的小隊又多了兩支。都沒人跟我說。
+planet.103.midway.2.hood: 又有我的小隊來了。都沒人跟我說。
 planet.103.midway.3.ring: 我說了。就在剛剛。
 planet.103.win.1.needle: 美好的一天。還有人從湖上走過去。我從來沒錄過這種聲音。再來，就是傍……
 planet.103.win.2.needle: 要錄音了，請不要出聲。冰上的一天，第一次。
@@ -50,7 +51,7 @@ planet.104.start.3.hood: 這句話，他之前是不是說過啊？
 planet.104.start.4.ring: 只有一點不一樣：這一天他們背起來了。小隊行動完，花3點能量，又行動一次。
 planet.104.start.5.ring: 能量來自他們的土地，那三片光能板給得最多。先拿下光能板。
 planet.104.midway.1.ring: 中午了。
-planet.104.midway.2.hood: 我的小隊又要來兩支了，在東岸。
+planet.104.midway.2.hood: 現在，東岸又有我的小隊要來了。
 planet.104.midway.3.hood: 等等，我是怎麼知道的？
 planet.104.win.1.needle: 美好的一天。今天好快，中午差一點沒錄到。再來，就是傍……
 planet.104.win.2.needle: 要錄音了，請不要出聲。冰上的一天，第一次。
@@ -87,7 +88,7 @@ planet.106.start.2.ring: 明天。我知道。這是第五次。我有在數。
 planet.106.start.3.needle: 要錄音了，請不要出聲。冰上的一天，第一次。
 planet.106.start.4.ring: 只有一點不一樣：時間很晚了。第6回合會跳針，他們的早晨又會回來。
 planet.106.start.5.ring: 到時候，他們的小隊會站回醒來的地方，除非那裡已經有小隊。你要先佔住。
-planet.106.midway.1.hood: 中午了。我的小隊又要來兩支了，在東岸。
+planet.106.midway.1.hood: 中午了。東岸又有我的小隊要來了。
 planet.106.midway.2.ring: 你記得。
 planet.106.midway.3.hood: 我也不知道我為什麼會這樣說。
 planet.106.midway2.1.needle: 就是在這裡跳針的。傍晚，帶頭的人會說句話。可是帶領兩位的那位，什麼都沒說。

@@ -1,0 +1,88 @@
+# Marble. The Commander again, at page two of ninety: "siz" to everybody, "Yaz bunu" to the one with the notepad. The word he waits for is "dur".
+galaxy.marble: Mermer
+galaxy.marble.begin.1.commander: Günaydın. Nihayet geldiniz. Yüz yıl duvar ördük, ilk gelen siz oldunuz.
+galaxy.marble.begin.2.commander: Sorularım bitmedi. Bu, doksan sayfanın ikincisi ve siz hiç konuşmuyorsunuz.
+galaxy.marble.begin.3.commander: O yüzden artık her soru bir duvar ve bu galaksiye giden yolunuzun üstünde duruyor. Ona ne yaparsanız cevabınız odur.
+galaxy.marble.begin.4.hood: Doksan sayfa. Ben de şöyle bir uğrayıp çıkarız sanmıştım.
+galaxy.marble.loss.1.commander: Bu henüz bir cevap sayılmaz. Yarın aynı duvarda buluşalım mı?
+
+planet.107: Bitmemiş duvar
+planet.107.card: Yeni duvarda bir gedik var.|Üç tur sonra kapanıyor.
+planet.107.start.1.commander: Birinci soru. Biraz bekler misiniz, lütfen? Duvarda bir gedik kaldı. Üç tura bitmiş olur.
+planet.107.start.2.hood: Gediği olan bir duvar. Tam bana göre.
+planet.107.start.3.ring: Gedik senin dördüncü turunun başında kapanıyor. Arkasında bağlantısı kesilen toprak bir üs kurar, ama yalnızca birimsiz bir karoda.
+planet.107.midway.1.commander: İşte. Bitti. Umarım beklemişsinizdir.
+planet.107.midway.2.ring: Komutanın duvarı solda sivri kayalarda bitiyor. Onların içinden geçebiliriz.
+planet.107.midway2.1.commander: Duvarın arkasındasınız. Hem de şimdiden. Yaz bunu.
+planet.107.win.1.commander: Birinci cevap deftere geçti. Beklemeyi sevmiyorsunuz. Yüz yıldan sonra ben de sevmiyorum.
+planet.107.win.2.commander: Vaktiyle kendi duvarlarımızı denemek için bir koçbaşı yapmıştık. Burada kimse itmek istemedi. Lütfen siz alın.
+planet.107.win.3.ring: Koçbaşı. Onunla 2. rütbe birim de 3. rütbe gibi kuleye girer. Bir sonraki gezegenden itibaren senin.
+planet.107.win.4.hood: Kendi duvarlarını yıkacak şeyi bize eliyle veriyor.
+planet.107.win.5.commander: Elbette. İkinci soruyu başka nasıl cevaplayacaksınız?
+planet.107.again.1.commander: Günaydın. Gedik açık, geçen seferki gibi. Kapatmaya gönlüm elvermedi.
+planet.107.hardstart.1.commander: Notları okuduk. Duvar artık iki turda bitiyor, gedikte de biri duruyor.
+planet.107.visit.1.commander: Gedik hâlâ açık.|Sizin için öyle bırakıyoruz.
+
+planet.108: Koçbaşı
+planet.108.card: Denizden denize iki duvar.|Gedik yok, ama koçbaşın var.
+planet.108.start.1.commander: İkinci soru. İnce mi, kalın mı? İlk duvar bir kule kalınlığında, ikincisi iki kule.
+planet.108.start.2.commander: Bu sefer gedik yok, dolanacak yol da yok. Bizzat baktım.
+planet.108.start.3.ring: Burada Koçbaşı becerisini biliyorsun. 2. rütbe birim kuleye girer, kule de yok olur.
+planet.108.start.4.hood: Arka kapıyı özledim.
+planet.108.midway.1.commander: İlkini yıktınız. Onu onardık. Sizin toprağınızda duruyor, yani artık sizin duvarınız.
+planet.108.midway.2.hood: Şimdi de bize duvar örüyor.
+planet.108.win.1.commander: İkinci cevap: ince de olsa kalın da olsa koçbaşı. Gayet açık.
+planet.108.win.2.commander: Üçüncü soru daha zor. Onun için bana ikinci bir bölük lazım.
+planet.108.win.3.hood: Demek bunlardan daha var.
+planet.108.again.1.commander: İki duvar da yine ayakta. Askerlerim sizin yıktığınızdan daha hızlı onarırmış. Bakalım mı?
+planet.108.hardstart.1.commander: Biz de öğreniyoruz. Artık iki duvar da kalın, askerlerimin de kendi koçbaşı var.
+planet.108.visit.1.commander: İki duvar da onarıldı.|Buyurun, yine yıkın.
+
+planet.109: İki bölük
+planet.109.card: İki bölük, iki duvar.|İkisi de saldırını bekliyor.
+planet.109.start.1.commander: Üçüncü soru. Hangi bölüğüm duvarını daha iyi savunuyor? Birinci bölük solda, ikincisi sağda.
+planet.109.start.2.commander: Araları iyi değil. İkisi de en çok kendi duvarını beğendiğinizi söylüyor.
+planet.109.start.3.ring: İki rakip var, birbirlerinden de toprak alıyorlar. Bu kavga uzun sürmez. Bundan yararlan.
+planet.109.midway.1.commander: Sonunda bir konuda anlaştılar. Aralarına bir duvar. Etti üç.
+planet.109.midway.2.hood: Şimdi de ikisi birden bize bakıyor.
+planet.109.win.1.commander: Üçüncü cevap: ikinci bölük. Hayır, birinci. İkisinden de geçtiniz. İkisini de yaz.
+planet.109.win.2.hood: Birbirlerine karşı duvar ördüler.
+planet.109.win.3.commander: Hem de en iyi duvarlarını. İkisi de bunu itiraf etmez.
+planet.109.again.1.commander: Bölükler yine dost oldu. Önce hangisine saldıracağınızı soruyorlar.
+planet.109.hardstart.1.commander: Bu sefer aralarındaki duvarı daha ilk gün ördüler. Artık sizi beklemekten başka işleri yok.
+planet.109.visit.1.commander: İki bölük de selam yolladı.|Her biri ötekinden çok.
+
+planet.110: Dur deyin
+planet.110.card: Duvarlar yaklaşıyor.|Komutan dur demeni bekliyor.
+planet.110.start.1.commander: Dördüncü soru. Bir duvar ne kadar yakın durabilir? Bu birincisi. Siz dur diyene kadar her yenisi daha yakına gelir.
+planet.110.start.2.hood: Ama biz hiçbir şey demeyiz ki.
+planet.110.start.3.commander: Evet, demezsiniz. İlginç olan da bu.
+planet.110.start.4.ring: Senin dördüncü ve yedinci turunun başında Komutan sivri kayaların arasına birer duvar örer. Birimimizin durduğu yere öremez.
+planet.110.midway.1.commander: İkinci duvar. Çok mu yakın? Öyle olsa söylerdiniz, değil mi?
+planet.110.midway2.1.hood: Dur. Dur! Bunu neden kimse yazmıyor?
+planet.110.midway2.2.commander: Siz değil, lütfen. Ben sessiz olana soruyorum.
+planet.110.win.1.commander: Dördüncü cevap: hiçbir duvar fazla yakın değil. Ben bir daha soramadan geçip gittiniz.
+planet.110.win.2.hood: Ben dur dedim. İki kere.
+planet.110.win.3.commander: Kayıtlarımızda var. Dokuzuncu sayfada, gürültüler başlığı altında.
+planet.110.again.1.commander: Dördüncü soruyu bir daha denemek isteriz. Belki bugün dur dersiniz.
+planet.110.hardstart.1.commander: Askerlerim hızlandı, duvarlar artık daha erken geliyor. Tek sözünüz yeter, dururuz.
+planet.110.visit.1.commander: Üç duvar da hâlâ ayakta.|Dur diyen çıkmadı.
+
+planet.111: Çepeçevre
+planet.111.card: Çepeçevre beş duvar.|Komutan her şeyi düşünmüş.
+planet.111.start.1.commander: Bu sayfanın son sorusu. Kimsenin geçemeyeceği bir duvar var mı? İşte beş tane, çepeçevre.
+planet.111.start.2.commander: Bu sefer ne gedik var ne arka kapı. Sizden öğrendik.
+planet.111.start.3.hood: Çepeçevre mi? Neyin çevresinde?
+planet.111.start.4.ring: Bizim. Biz inerken ördüler. Biz içerideyiz, toprak dışarıda. Koçbaşıyla duvarları birer birer geç.
+planet.111.midway.1.commander: Yarı yarıya dışarıdasınız. Defterli askerimin artık içeride bir masası var. Siz ona aldırmayın.
+planet.111.win.1.commander: Beş duvar, beş cevap. Her seferinde aynı cevap: dosdoğru içinden.
+planet.111.win.2.commander: Demek beğendiğiniz bir duvar yok.
+planet.111.win.3.ring: Duvarlarınız iyiydi. Ama yüz yıl kimse gelmedi. Giriş nerede?
+planet.111.win.4.commander: Giriş mi? Giriş yok. Bütün mesele de buydu.
+planet.111.win.5.hood: Kapı güzel şeydir. Gelen kapıyı çalar.
+planet.111.win.6.commander: Kapı. Hem duvar ayakta kalır hem de gelen gelir. Yüz yıl kimsenin aklına gelmedi. Yaz bunu.
+planet.111.win.7.commander: O hâlde üçüncü sayfa. Artık baştan sona kapılar hakkında. Kaldı seksen sekiz sayfa.
+planet.111.win.8.hood: Keşke kapı demeseydim.
+planet.111.again.1.commander: Beşi de yine ayakta, her birinde bir kapı var. Yine de koçbaşını kullanır mısınız? Eski günlerin hatırına.
+planet.111.hardstart.1.commander: Kapıları denedik. Herkes birden geldi. Duvarlar yine kapalı, askerlerim de sizinle birlikte içeride oturuyor.
+planet.111.visit.1.commander: Artık kapı var. Buyurun.|Eşiğe dikkat edin.

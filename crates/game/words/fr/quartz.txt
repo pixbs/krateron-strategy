@@ -1,6 +1,6 @@
 # Quartz in French. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: `On enregistre. ... première prise.`, `J’ai appelé ma troupe. ...`,
-# `Encore deux des miens. Personne ne me dit rien.`, `Une seule chose a changé`, `Et maintenant, la soir...` (la soirée)
+# `Encore des miens. Personne ne me dit rien.`, `Une seule chose a changé`, `Et maintenant, la soir...` (la soirée)
 # Aiguille is `elle` and says `vous` to everybody. The troop is `la troupe, elle`, its units are `ils`.
 galaxy.quartz: Quartz
 galaxy.quartz.loss.1.needle: Merveilleux. J’ai tout. Encore une fois, depuis le matin ?
@@ -13,8 +13,9 @@ planet.102.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journ
 planet.102.start.4.ring: Aiguille collectionne le son des planètes. Une troupe ne rentre pas en pleine journée. Alors finissons-en : prends-leur la journée.
 planet.102.start.5.ring: La troupe s’est réveillée sur la meilleure rive, avec trois panneaux. Nous, on a une unité de plus. Fais le tour du lac.
 planet.102.rival.1.hood: Doucement avec elles. Ce sont toujours mes meilleures unités.
+planet.102.rival.2.needle: Pas trop fort. Au tour 4, il est midi : relève de la garde sur la rive de la troupe. J’attends ce son toute la matinée.
 planet.102.midway.1.needle: Midi. Relève de la garde sur la rive est. Vous entendez les bottes ? Merveilleux.
-planet.102.midway.2.hood: Encore deux des miens. Personne ne me dit rien.
+planet.102.midway.2.hood: Encore des miens. Personne ne me dit rien.
 planet.102.win.1.needle: Une belle journée. Une matinée, un midi, quelques cris à la fin. J’ai tout. Et maintenant, la soir...
 planet.102.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.102.win.3.ring: C’est ce qu’elle a dit ce matin.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: Tu l’as déjà dit hier. Mot pour mot.
 planet.103.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.103.start.4.ring: C’est la même journée. Une seule chose a changé : cette nuit, le milieu du lac a gelé. Par là, c’est court. Pour eux aussi.
 planet.103.midway.1.ring: Midi. Deux des leurs arrivent maintenant sur la rive est, sauf si quelqu’un s’y trouve déjà.
-planet.103.midway.2.hood: Encore deux des miens. Personne ne me dit rien.
+planet.103.midway.2.hood: Encore des miens. Personne ne me dit rien.
 planet.103.midway.3.ring: Si. Moi. À l’instant.
 planet.103.win.1.needle: Une belle journée. Et quelqu’un a marché sur le lac. Ce son-là, je ne l’avais pas. Et maintenant, la soir...
 planet.103.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Aiguille n’a pas déjà dit ça ?
 planet.104.start.4.ring: Une seule chose a changé. Ils connaissent cette journée par cœur : une de leurs unités bouge, puis bouge encore, pour 3 d’énergie.
 planet.104.start.5.ring: L’énergie vient de leur territoire, et surtout des trois panneaux. Prends-les d’abord.
 planet.104.midway.1.ring: Midi.
-planet.104.midway.2.hood: Et voilà encore deux des miens sur la rive est.
+planet.104.midway.2.hood: Et voilà encore des miens sur la rive est.
 planet.104.midway.3.hood: Comment je savais ça, moi ?
 planet.104.win.1.needle: Une belle journée. Très rapide aujourd’hui, j’ai failli manquer midi. Et maintenant, la soir...
 planet.104.win.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Demain. Je sais. C’est la cinquième prise. J’ai co
 planet.106.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.106.start.4.ring: Une seule chose a changé : il est tard. Au tour 6, l’aiguille saute en arrière, et pour eux, le matin revient.
 planet.106.start.5.ring: Alors leurs unités reviennent là où elles se sont réveillées, sauf si quelqu’un s’y trouve déjà. À toi d’y être.
-planet.106.midway.1.hood: Midi. Encore deux des miens sur la rive est.
+planet.106.midway.1.hood: Midi. Encore des miens sur la rive est.
 planet.106.midway.2.ring: Tu t’en souviens.
 planet.106.midway.3.hood: Je ne sais pas pourquoi j’ai dit ça.
 planet.106.midway2.1.needle: Là. C’est là que ça saute. Le soir, la personne qui mène les autres dit un mot. Celle qui vous mène ne dit rien.

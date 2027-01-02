@@ -86,6 +86,10 @@ impl Save {
             let paid = self.bought.entry(ware).or_insert(price);
             *paid = price.min(*paid);
         }
+        for (id, stand) in other.favours {
+            let mine = self.favours.entry(id).or_insert(stand);
+            *mine = stand.max(*mine);
+        }
         self.kept.append(&mut other.kept);
         self.parts.append(&mut other.parts);
         self.open.append(&mut other.open);
@@ -174,6 +178,12 @@ mod tests {
         line(format!("days{}", chance.some(&["20884", "20885", "20886"])));
         line(format!("swift{}", chance.some(&["31", "47"])));
         line(format!("intact{}", chance.some(&["31", "32"])));
+        for id in ["cut-off", "no-tower", "moon-walk"] {
+            let stands = ["0", "1", "2", "done", "told", "thanked"];
+            if let Some(stand) = stands.get(chance.below(9) as usize) {
+                line(format!("favour {id} {stand}"));
+            }
+        }
         for key in [
             "bought keep-units",
             "bought keep-planet",
@@ -264,6 +274,7 @@ mod tests {
                 assert!(both.done.is_superset(&one.done) && both.days.is_superset(&one.days));
                 assert!(both.swift.is_superset(&one.swift) && both.intact.is_superset(&one.intact));
                 assert!(one.counts.iter().all(|(what, times)| both.counts[what] >= *times));
+                assert!(one.favours.iter().all(|(id, stand)| both.favours[id] >= *stand));
                 assert!(both.later.lines.is_superset(&one.later.lines));
                 let far = |save: &Save| -> BTreeMap<String, u32> {
                     let text = save.achieved();

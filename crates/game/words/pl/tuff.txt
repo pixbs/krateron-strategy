@@ -23,9 +23,9 @@ planet.32: Zamknięta brama
 planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
 planet.32.start.1.ring: Ich świder zamyka jedyne wyjście. Oddział rangi 1 go nie ruszy. Rangi 2 owszem.
 planet.32.start.2.ring: Zapłać rudą, odblokuj rangę 2 i awansuj oddział. Zdolność działa na tej planecie.
-planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Awansuj oba, a jednemu zgaśnie światło.
+planet.32.start.3.ring: Oddziały jedzą energię, ziemia ją daje. Jeśli awansujesz oba, zabraknie jej: jeden zgaśnie i przepadnie.
 planet.32.skill.1.ring: Starczy ci rudy na zdolność. Dotknij „Zdolności” i wybieraj.
-planet.32.energy.1.ring: Widzisz błyskawicę? W następnej turze energia się skończy i oddział zgaśnie.
+planet.32.energy.1.ring: Widzisz błyskawicę? Za turę skończy się energia i oddział zgaśnie. Skrusz iglice, te ostre dzikie skały, a zyskasz nową ziemię.
 planet.32.dark.1.ring: To światło zgasło. Trzeba mniej oddziałów albo więcej ziemi.
 planet.32.count.1.ring turns=one: {who} wygrają za {turns} turę. Zajmij więcej ziemi, niż zdołają odbić.
 planet.32.count.1.ring turns=few: {who} wygrają za {turns} tury. Zajmij więcej ziemi, niż zdołają odbić.

@@ -83,6 +83,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 占地{percent}%
+key.hold-out: 坚守
 key.ground: 地表
 key.colours: 颜色
 seat.sharp: 智力{sharp}
@@ -229,7 +230,7 @@ base.gives-both: 每回合产出1块矿石和1点能量。
 base.gives-ore: 每回合产出1块矿石。
 base.seat: 这片土地的中心。
 base.units: 小队从这里出发。
-base.new-unit: 新小队放在己方土地，本回合还能行动；放到外面，就不能了。
+base.new-unit: 新小队放在你的土地上，本回合还能行动。放到外面占新地，就算行动过了。
 base.lands: 新小队不管放在己方土地还是外面，本回合都能行动。
 panels.text: 每回合产出{energy}点能量。
 drill.text: 每回合把3点能量变成{ore}块矿石。
@@ -265,28 +266,32 @@ climbs.text thing=unit: 下一支{thing}要{price}块矿石。每多一支，就
 climbs.text thing=panels: 下一块{thing}要{price}块矿石。每多一块，就贵1块。
 climbs.text thing=drill: 下一台{thing}要{price}块矿石。每多一台，就贵1块。
 starves.name: 能量不够
-starves.text: 这回合结束时，会有{units}支小队熄灭。
+starves.text: 这回合结束时，会有{units}支小队熄灭并消失。
 wins.name: {side}{turns}回合后获胜
 wins.name turns=1: {side}下回合获胜
 wins.text: 快去抢地，别让他们占够。
 can-win.name: 你可以获胜了
-can-win.text: 可立即获胜，也可继续，直到占领整颗星球。
+can-win.text: 可以现在获胜，也可以继续，直到占领整颗星球。多打几回合，得分也不会少。
 hold.name: 土地够了
 hold.text: 再守{turns}回合，你就赢了。
 cut.name: 土地被切断
 cut.text: 每一块各有各的基地，矿石也各算各的。把它们连起来。
+joins.name: 土地重新连上了
+joins.text: 两座基地只留下一座，两边的仓库也合成一个。
+wakes.name: 你的钻机又能用了
+wakes.text: 每回合把{energy}点能量变成{ore}块矿石。
 stuck.name: 谁也无法前进
 stuck.text: 本回合结束后你就输了。
 stuck.open: 让一支小队远离对手，就能继续。
 rival.lost-base: {side}丢了基地
-rival.lost-base-text ore=0: 他们有了一座新基地。
-rival.lost-base-text: 好事：一部分矿石归你了。他们有了一座新基地。
+rival.lost-base-text ore=0: 只要他们还有一格空着、没有小队，就会再建一座基地。
+rival.lost-base-text: 一部分矿石归你了。只要他们还有一格空着、没有小队，就会再建一座基地。
 rival.lost-base-fog: 就算他们有了新基地，也藏在迷雾里。
 rival.cut: {side}被切成两块
-rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是能量不足，对你就是好事。
+rival.cut-energy: 两块地现在各有基地，各养各的小队。哪块能量不够，哪块就会损失小队。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
 rival.lost-units: {side}损失{units}支小队
-rival.lost-units-text: 被切断了退路，又没有空地可建基地。
+rival.lost-units-text: 被切断了退路，又没有一格空着，建不了基地。
 
 goal.name: 目标
 goal.hold: 占领{wanted}/{land}格，守住{turns}回合就赢。
@@ -313,10 +318,10 @@ lost.bases: {bases}座基地
 lost.took: 被{side}{rank}级小队拿下。
 lost.took-two: 被{side}{rank}级小队和{other}{other_rank}级小队拿下。
 lost.took-many: 被{units}支小队拿下。
-lost.cut: 被{side}{rank}级小队切断退路，又没有空地可建基地。
-lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断退路，又没有空地可建基地。
-lost.cut-many: 被{units}支小队切断退路，又没有空地可建基地。
-lost.cut-some: 有{units}支小队被切断退路，又没有空地可建基地。
+lost.cut: 被{side}{rank}级小队切断退路，又没有一格空着，建不了基地。
+lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断退路，又没有一格空着，建不了基地。
+lost.cut-many: 被{units}支小队切断退路，又没有一格空着，建不了基地。
+lost.cut-some: 有{units}支小队被切断退路，又没有一格空着，建不了基地。
 lost.dark: 因能量不足而熄灭。
 lost.dark-some: 有{units}支因能量不足而熄灭。
 
@@ -328,7 +333,7 @@ since.it-took-unit: 它拿下了你的{lost}级小队。
 since.it-took-both: 它拿下了你的{lost}级小队和{thing}。
 since.base: 你的基地丢了。这里出现了一座新的。
 since.dark: 你的小队没有能量，熄灭了。
-since.cut-off: 你的小队被切断退路，又没有空地可建基地。
+since.cut-off: 你的小队被切断退路，又没有一格空着，建不了基地。
 since.land: 上回合还是你的。
 
 # Lessons.
@@ -339,7 +344,7 @@ lesson-name.skills: 技能
 lesson-name.bases: 基地
 lesson.land: 小队每回合能拿下一格。先点小队，再点发亮的格子。
 lesson.unit: 在基地用矿石买小队。每支小队每回合能拿下一格。
-lesson.energy: 小队吃能量，土地给能量。多占些地，不然小队会熄灭。
+lesson.energy: 小队吃能量，土地给能量。多占些地，不然会有小队熄灭并消失。
 lesson.skills: 花矿石学会一个技能。只在这颗星球上有效。
 lesson.bases: 2级小队能走进基地。四分之一的矿石归你。
 lesson.rank-2: 升级一支小队。它能拿下1级小队、钻机和基地。
@@ -455,7 +460,7 @@ map.of-all: {now}/{all}
 map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
 map.you-have: 已获得
-map.you-get: 奖励
+map.you-get: 获胜奖励
 cloud.home: 家乡
 cloud.lost: 弄丢的东西
 cloud.swapped: 换来换去的家
@@ -517,6 +522,7 @@ store.unfit: 不适合~现在的地面
 store.buy: 购买
 store.use: 使用
 store.in-use: 使用中
+store.free: 用于自由模式
 store.yours: 已拥有
 store.short: 还差{coins}枚金币
 store.price: {coins}枚金币
@@ -549,6 +555,76 @@ guide.towers: 哨塔守护它那一格，还有旁边属于你的格子，1级�
 guide.win: 占地占到目标线，多半要守3回合，就能获胜。打掉对手所有基地也行。之后可以接着玩。对手先做到，或者你一座基地都不剩，你就输了。谁也无法前进时，你就输了。
 guide.hold-out: 有的星球守得住就赢：最后一回合结束，还剩一座基地就行。守了几回合，看星球周围的进度条。有标记的格子，下回合对手小队会来。那里先有小队或建筑，就来不了。
 
+# FAVOURS: 小忙 个, one does it 帮忙. A match is 一局.
+# Those who have no story yet: Level, Needle, Cage and Plug say 我 and 您. Level counts, Needle hears: 好听, a take 一遍. Cage
+# whispers, 嘘. Plug is an exchange: 接通. Bellows 我, 你, short and kind.
+key.favours: 帮个小忙
+key.other-favour: 换一个
+said.favour-done: 有一个完成了
+end.favour: 帮了{who}的忙
+end.favours: 帮了{favours}个小忙
+
+favour.cut-off: 只动一次，就切断对手两支小队的退路。省得打两仗。
+favour.cut-off.thanks: 一格就够了。谁也不用打。
+favour.base-first: 拿下小队之前，先拿下一座基地。别让人发现啊。
+favour.base-first.thanks: 进去就出来了。我自己都差点没看见。
+favour.six-drills: 命令：建造钻机。重复，直到同时有6台。
+favour.six-drills.thanks: 发现6台钻机。仓库已满。倒掉。
+favour.lose-base: 丢一座基地，还是要赢。基地被偷了，才有人来嘛。
+favour.lose-base.thanks: “偷”字说重了。就说你一时没看住。
+favour.build-nothing: 第十二问：什么建筑也不建，您能赢吗？我一直想这样试一次。
+favour.build-nothing.thanks: 真的什么也没建。而我们修城墙，修了一百年。
+favour.three-bases: 请在一局内拿下三座基地。本窗口需要三个章。
+favour.three-bases.thanks: 三个章，很好。表格将于四十年后审阅。
+favour.one-hunter: 任务：用同一支小队拿下对手3支小队。原因：杂草。
+favour.one-hunter.thanks: 已清除杂草：3棵。出动小队：1支。良好。
+favour.sweep-land: 获胜的时候，请让您的土地上一片石林也没有。我们喜欢视野开阔。
+favour.sweep-land.thanks: 一片石林也没有。几乎可以入眼了。
+favour.two-units: 赢一局，小队从头到尾不超过两支。每一支都要吃能量。
+favour.two-units.thanks: 两支就够了。别告诉其他小队。
+favour.three-taken: 第三十问：您能在一回合内拿下三样吗？小队和建筑都算。
+favour.three-taken.thanks: 一回合三样。本子快记满了。
+favour.play-on: 达成目标后，暂不获胜。再继续2回合。原因：无人回答。
+favour.play-on.thanks: 收到回答。2回合前就够了。良好。
+favour.no-tower: 一座哨塔也别建，赢给我看看。我想知道行不行。
+favour.no-tower.thanks: 还真行。我早就说行吧。别去问别人啊。
+favour.rank-three: 请把一支小队升到3级。书上说，3级小队非常大。
+favour.rank-three.thanks: 它过去了吗？我抬头晚了。没关系。
+favour.spare-one: 有两个对手时，请获胜，但绝不可踏入其中一方的土地。我立过誓，与那一方和平相处。
+favour.spare-one.thanks: 和平守住了。是跟哪一方，我几乎可以肯定。
+favour.ten-fed: 同时养十支小队，一支也别熄灭。谁都不能饿着肚子走呀。
+favour.ten-fed.thanks: 十支，都吃饱啦。还是这么瘦。坐下。
+favour.stay-put: 请大家注意。请让一支小队从第一回合起一步不动，直到获胜。
+favour.stay-put.thanks: 我请它离开，请了两次。它没有走。非常好。
+favour.second-base: 这里是机长广播。下一站：水的对岸。请在那里建起您的第二座基地。
+favour.second-base.thanks: 第二座基地。现在两座都在我的航线上。
+favour.equal-build: 获胜时，光能板和钻机请保持一样多，至少各两个。这才叫水平。
+favour.equal-build.thanks: 一块光能板，对一台钻机。终于水平了。
+favour.take-none: 要赢，可对手的小队一支也别拿下。千万别让他们出事。
+favour.take-none.thanks: 他们身上一道划痕也没有。这活儿，安全。
+favour.again-twice: 请在一回合内用两次“再行动”。好的一段，值得再听一遍。
+favour.again-twice.thanks: 一回合两次。真好听。第二遍我留下来了。
+favour.late-attack: 嘘。要赢，但第8回合之前请别踏入对手的土地。鸟在睡觉。
+favour.late-attack.thanks: 谁也没醒，谁也没问。小声说一句：谢谢您。
+favour.two-lines: 请在同一回合内，从两个对手那里各拿下一支小队。我为您同时接通两边。
+favour.two-lines.thanks: 两边同时接通了。他们都说：您打错了。
+favour.high-tower: 请建一座高塔。我的书上说，那叫灯塔。
+favour.high-tower.thanks: 原来就是这个。书里的更大一些。
+favour.spare-spires: 请大家注意。直到获胜，一片石林也不要清掉。它们非常勇敢。
+favour.spare-spires.thanks: 请石林注意。大家都很安全。我数过了。两遍。
+favour.three-quarters: 请占住四分之三的土地再获胜。我喜欢长一点的跑道。
+favour.three-quarters.thanks: 跑道很长，我全用完了。这是计划好的。
+favour.spare-buildings: 请获胜，但不要踏入对手的光能板和钻机。骑士不动别人的厨房。
+favour.spare-buildings.thanks: 他们的晚饭还是热的。胜利就该这样。大概。
+favour.three-rivals: 去赢一局有三个对手的。桌上摆好了四副碗筷呢。
+favour.three-rivals.thanks: 四位一桌，三位先走啦。剩下的都归你。
+favour.exact-tiles: 获胜时，请正好占住目标要求的格数。一格也不要多。
+favour.exact-tiles.thanks: 请稍等。我再数一遍。一格也没多。谢谢您。
+favour.idle-turn: 请获胜，但要有一整个回合什么也不做。我在录安静的声音。
+favour.idle-turn.thanks: 真好听。整整一回合，什么也没有。这是我录得最好的一遍。
+favour.all-raised: 赢的时候至少要有两支小队，1级的一支也不能有。1级太轻了。
+favour.all-raised.thanks: 都很沉。我一支一支称过了。安全。
+
 # The logbook.
 logbook.title: 日志
 logbook.nobody: 你们还没见过面。
@@ -568,8 +644,18 @@ logbook.lady.1: 您要是不在，能看见的会更多。
 logbook.lady.2: 往左一点。对。看着看着，也就习惯您了。
 logbook.commander.1: 我们的城墙，您看过了吗？请慢慢看。
 logbook.commander.2: 第二页，一共九十页。您最喜欢哪一座哨塔？
-logbook.needle.1: 请您把这一页再翻一次。真好听。
-logbook.needle.2: 录音，第二条。我听见您在思考。真好听。
+logbook.siren.1: 请大家注意。今天大家气色都很好。说的就是您。
+logbook.lamp.1: 嗯？哦，是。让我把这一页看完。
+logbook.pilot.1: 我是您的机长。我们正好在我计划的位置。
+logbook.knight.1: 我发过誓要守护它。它是什么，我几乎可以肯定。
+logbook.kettle.1: 先坐下。谁说不要，就给小碟子。
+logbook.level.1: 访客一位。请稍等，我再数一遍。
+logbook.needle.1: 请轻声。我听得见您眨眼。
+logbook.needle.2: 录音，第二条。我听得见您思考。真好听。
+logbook.bellows.1: 你太轻了。这个有办法。
+logbook.cage.1: 请小声。鸟只是出去一会儿。
+logbook.plug.1: 已为您接通。对方说是找您的。
+logbook.other.1: 数数归我。这话是我先说的。
 logbook.basalt: 他们不盖房子，只让岩石升起来，再弄得平平整整。
 logbook.keep: 他们什么都藏，连没人找的东西也藏。
 logbook.saucer: 主人早就不在了，机器还在接着干活。

@@ -1,6 +1,6 @@
 # Quartz in Polish. What a line means: en/quartz.txt.
 # Igła is she in grammar, and so is the needle of the record: igła przeskakuje. «Południe» is the south too, so noon is «samo południe».
-# The same to the letter on all planets: «Dzwoniłem do swoich...», «Nagrywam...», «Jeszcze dwa moje oddziały...», «Jest jedna różnica», «A teraz wiecz...».
+# The same to the letter on all planets: «Dzwoniłem do swoich...», «Nagrywam...», «Jeszcze więcej moich oddziałów...», «Jest jedna różnica», «A teraz wiecz...».
 galaxy.quartz: Kwarc
 galaxy.quartz.loss.1.needle: Pięknie. Mam wszystko nagrane. Jeszcze raz, od rana?
 
@@ -12,8 +12,9 @@ planet.102.start.3.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie
 planet.102.start.4.ring: Igła zbiera dźwięki planet. A w środku dnia nikt nie wraca do domu. Skończmy więc ten dzień: odbierz im go.
 planet.102.start.5.ring: Obudzili się na lepszym brzegu: stoją tam trzy panele. My mamy o jeden oddział więcej. Obejdź jezioro.
 planet.102.rival.1.hood: Ostrożnie z nimi. To wciąż moje najlepsze oddziały.
+planet.102.rival.2.needle: Ciszej. W turze 4 jest południe i na ich brzegu zmienia się warta. Czekam na ten dźwięk cały ranek.
 planet.102.midway.1.needle: Samo południe. Na wschodnim brzegu zmienia się warta. Słyszą Państwo te buty? Pięknie.
-planet.102.midway.2.hood: Jeszcze dwa moje oddziały. Nikt mi nic nie mówił.
+planet.102.midway.2.hood: Jeszcze więcej moich oddziałów. Nikt mi nic nie mówił.
 planet.102.win.1.needle: Piękny dzień. Ranek, południe, na koniec trochę krzyku. Mam wszystko nagrane. A teraz wiecz...
 planet.102.win.2.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
 planet.102.win.3.ring: Dokładnie to samo mówiła dziś rano.
@@ -31,7 +32,7 @@ planet.103.start.2.ring: Mówiłeś to wczoraj. Tymi samymi słowami.
 planet.103.start.3.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
 planet.103.start.4.ring: To ten sam dzień. Jest jedna różnica: w nocy zamarzł środek jeziora. Tamtędy jest blisko. Dla nich też.
 planet.103.midway.1.ring: Samo południe. Teraz na wschodni brzeg wejdą dwa ich oddziały, chyba że ktoś tam stoi.
-planet.103.midway.2.hood: Jeszcze dwa moje oddziały. Nikt mi nic nie mówił.
+planet.103.midway.2.hood: Jeszcze więcej moich oddziałów. Nikt mi nic nie mówił.
 planet.103.midway.3.ring: Ja ci mówiłem. Przed chwilą.
 planet.103.win.1.needle: Piękny dzień. I ktoś przeszedł po jeziorze. Takiego dźwięku jeszcze nie miałam. A teraz wiecz...
 planet.103.win.2.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
@@ -50,7 +51,7 @@ planet.104.start.3.hood: Czy ona tego już kiedyś nie mówiła?
 planet.104.start.4.ring: Jest jedna różnica. Znają ten dzień na pamięć: ich oddział robi ruch, a potem jeszcze drugi, za 3 energii.
 planet.104.start.5.ring: Energię daje im ziemia, a najwięcej dają trzy panele. Zacznij od nich.
 planet.104.midway.1.ring: Samo południe.
-planet.104.midway.2.hood: Teraz na wschodni brzeg wejdą jeszcze dwa moje oddziały.
+planet.104.midway.2.hood: Teraz na wschodni brzeg wejdzie jeszcze więcej moich oddziałów.
 planet.104.midway.3.hood: Skąd ja to wiem?
 planet.104.win.1.needle: Piękny dzień. Bardzo szybki, o mało nie przegapiłam południa. A teraz wiecz...
 planet.104.win.2.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
@@ -87,7 +88,7 @@ planet.106.start.2.ring: Jutro. Wiem. To już ujęcie piąte. Liczyłem.
 planet.106.start.3.needle: Nagrywam. Proszę o ciszę. Dzień na lodzie, ujęcie pierwsze.
 planet.106.start.4.ring: Jest jedna różnica: zrobiło się późno. W turze 6 igła przeskoczy do tyłu i u nich znowu będzie rano.
 planet.106.start.5.ring: Wtedy ich oddziały staną tam, gdzie się obudziły, chyba że ktoś już tam stoi. Bądź tam przed nimi.
-planet.106.midway.1.hood: Samo południe. Jeszcze dwa moje oddziały na wschodnim brzegu.
+planet.106.midway.1.hood: Samo południe. Jeszcze więcej moich oddziałów na wschodnim brzegu.
 planet.106.midway.2.ring: Ty to pamiętasz.
 planet.106.midway.3.hood: Nie wiem, czemu to powiedziałem.
 planet.106.midway2.1.needle: O, tutaj przeskakuje. Wieczorem ten, kto prowadzi innych, mówi parę słów. A ten, kto prowadzi Państwa, milczy.

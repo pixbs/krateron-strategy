@@ -1,6 +1,6 @@
 # Quartz in Italian. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: "Si registra. ... primo ciak.", "Ho chiamato la mia truppa. ...",
-# "Altri due dei miei. Nessuno mi dice mai niente.", "È cambiata una cosa sola", "E adesso la ser..." (la sera)
+# "Altri dei miei. Nessuno mi dice mai niente.", "È cambiata una cosa sola", "E adesso la ser..." (la sera)
 # Puntina is "lei" and says "voi" to the party, the player too. The troop is "la truppa", its units are "loro".
 galaxy.quartz: Quarzo
 galaxy.quartz.loss.1.needle: Che meraviglia. Ho tutto. Ancora una volta, dalla mattina?
@@ -13,8 +13,9 @@ planet.102.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul g
 planet.102.start.4.ring: Puntina colleziona i suoni dei pianeti. Una truppa non torna a casa a metà giornata. Quindi finiamo noi il giorno: toglilo alla truppa.
 planet.102.start.5.ring: La truppa si è svegliata sulla riva migliore: lì ci sono tre pannelli. Noi abbiamo un'unità in più. Fai il giro del lago.
 planet.102.rival.1.hood: Piano con loro. Quelle sono ancora le mie unità migliori.
+planet.102.rival.2.needle: Senza far rumore. Al turno 4 è mezzogiorno: cambio della guardia sulla riva della truppa. È tutta la mattina che aspetto quel suono.
 planet.102.midway.1.needle: Mezzogiorno. Cambio della guardia sulla riva est. Sentite gli stivali? Che meraviglia.
-planet.102.midway.2.hood: Altri due dei miei. Nessuno mi dice mai niente.
+planet.102.midway.2.hood: Altri dei miei. Nessuno mi dice mai niente.
 planet.102.win.1.needle: Una bella giornata. Una mattina, un mezzogiorno, qualche grido alla fine. Ho tutto. E adesso la ser...
 planet.102.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.102.win.3.ring: È quello che ha detto stamattina.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: L'hai detto anche ieri. Con le stesse parole.
 planet.103.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.103.start.4.ring: È lo stesso giorno. È cambiata una cosa sola: stanotte il centro del lago è gelato. Da lì la strada è corta. Anche per loro.
 planet.103.midway.1.ring: Mezzogiorno. Adesso due di loro arrivano sulla riva est, a meno che lì non ci sia già qualcuno.
-planet.103.midway.2.hood: Altri due dei miei. Nessuno mi dice mai niente.
+planet.103.midway.2.hood: Altri dei miei. Nessuno mi dice mai niente.
 planet.103.midway.3.ring: Te l'ho detto io. Un attimo fa.
 planet.103.win.1.needle: Una bella giornata. E qualcuno ha camminato sul lago. Quel suono non ce l'avevo. E adesso la ser...
 planet.103.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Puntina non l'ha già detto?
 planet.104.start.4.ring: È cambiata una cosa sola. Sanno questo giorno a memoria: una loro unità si muove, e per 3 di energia si muove ancora.
 planet.104.start.5.ring: L'energia viene dalla loro terra, e soprattutto dai tre pannelli. Prendi prima quelli.
 planet.104.midway.1.ring: Mezzogiorno.
-planet.104.midway.2.hood: Adesso arrivano altri due dei miei sulla riva est.
+planet.104.midway.2.hood: Adesso arrivano altri dei miei sulla riva est.
 planet.104.midway.3.hood: E io come lo sapevo?
 planet.104.win.1.needle: Una bella giornata. Oggi molto veloce, quasi mi perdevo il mezzogiorno. E adesso la ser...
 planet.104.win.2.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Domani. Lo so. Questo è il quinto ciak. Li ho contati.
 planet.106.start.3.needle: Si registra. Silenzio, per favore. Una giornata sul ghiaccio, primo ciak.
 planet.106.start.4.ring: È cambiata una cosa sola: è tardi. Al turno 6 la puntina salta indietro, e per loro torna la mattina.
 planet.106.start.5.ring: Allora le loro unità tornano dove si sono svegliate, a meno che lì non ci sia già qualcuno. Fatti trovare lì.
-planet.106.midway.1.hood: Mezzogiorno. Altri due dei miei sulla riva est.
+planet.106.midway.1.hood: Mezzogiorno. Altri dei miei sulla riva est.
 planet.106.midway.2.ring: Te lo ricordi.
 planet.106.midway.3.hood: Non so perché l'ho detto.
 planet.106.midway2.1.needle: Ecco. È qui che salta. La sera, chi guida la giornata dice una parola. Chi guida voi non dice niente.

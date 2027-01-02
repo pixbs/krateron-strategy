@@ -1,6 +1,6 @@
 # Quartz in German. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: `Aufnahme läuft. ... die Erste.`, `Ich habe meine Truppe angerufen. ...`,
-# `Noch zwei von meinen. ...`, `Nur eines ist anders`, `Und jetzt der Abe...` `Die Erste, die Fünfte, die Zweite`: take one, five, two.
+# `Noch mehr von meinen. ...`, `Nur eines ist anders`, `Und jetzt der Abe...` `Die Erste, die Fünfte, die Zweite`: take one, five, two.
 # Nadel is `sie` and says `Sie` to everybody. The troop is `die Truppe, sie`, its units `sie` and `ihnen`.
 galaxy.quartz: Quarz
 galaxy.quartz.loss.1.needle: Herrlich. Ich habe alles. Noch einmal, vom Morgen an?
@@ -13,8 +13,9 @@ planet.102.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem E
 planet.102.start.4.ring: Nadel sammelt den Klang von Planeten. Und mitten am Tag geht keine Truppe nach Hause. Also beenden wir den Tag: Nimm ihn der Truppe ab.
 planet.102.start.5.ring: Die Truppe ist am besseren Ufer aufgewacht: Dort stehen drei Solarzellen. Wir haben dafür eine Einheit mehr. Geh um den See herum.
 planet.102.rival.1.hood: Vorsicht mit denen. Das sind immer noch meine besten Einheiten.
+planet.102.rival.2.needle: Leise, bitte. In Zug 4 ist Mittag, und am Ufer der Truppe wechselt die Wache. Auf diesen Klang warte ich den ganzen Morgen.
 planet.102.midway.1.needle: Mittag. Am Ostufer wechselt die Wache. Hören Sie die Stiefel? Herrlich.
-planet.102.midway.2.hood: Noch zwei von meinen. Mir sagt ja keiner was.
+planet.102.midway.2.hood: Noch mehr von meinen. Mir sagt ja keiner was.
 planet.102.win.1.needle: Ein schöner Tag. Ein Morgen, ein Mittag, am Ende ein wenig Geschrei. Ich habe alles. Und jetzt der Abe...
 planet.102.win.2.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.102.win.3.ring: Das hat sie heute Morgen schon gesagt.
@@ -32,7 +33,7 @@ planet.103.start.2.ring: Das hast du gestern schon gesagt. Mit denselben Worten.
 planet.103.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.103.start.4.ring: Es ist derselbe Tag. Nur eines ist anders: Der See ist über Nacht in der Mitte zugefroren. Der Weg dort ist kurz. Auch für die Truppe.
 planet.103.midway.1.ring: Mittag. Jetzt kommen am Ostufer zwei von der Truppe dazu, es sei denn, dort steht schon jemand.
-planet.103.midway.2.hood: Noch zwei von meinen. Mir sagt ja keiner was.
+planet.103.midway.2.hood: Noch mehr von meinen. Mir sagt ja keiner was.
 planet.103.midway.3.ring: Doch. Ich. Gerade eben.
 planet.103.win.1.needle: Ein schöner Tag. Und jemand ist über den See gegangen. Diesen Klang hatte ich noch nie. Und jetzt der Abe...
 planet.103.win.2.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
@@ -51,7 +52,7 @@ planet.104.start.3.hood: Hat Nadel das nicht schon mal gesagt?
 planet.104.start.4.ring: Nur eines ist anders. Die Truppe kann diesen Tag auswendig: Eine ihrer Einheiten zieht, und für 3 Energie zieht sie gleich noch einmal.
 planet.104.start.5.ring: Die Energie kommt aus ihrem Land, und am meisten von den drei Solarzellen. Nimm die zuerst.
 planet.104.midway.1.ring: Mittag.
-planet.104.midway.2.hood: Jetzt kommen am Ostufer noch zwei von meinen dazu.
+planet.104.midway.2.hood: Jetzt kommen am Ostufer noch mehr von meinen dazu.
 planet.104.midway.3.hood: Woher wusste ich das?
 planet.104.win.1.needle: Ein schöner Tag. Sehr schnell heute, fast hätte ich den Mittag verpasst. Und jetzt der Abe...
 planet.104.win.2.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
@@ -88,7 +89,7 @@ planet.106.start.2.ring: Morgen. Ich weiß. Das ist schon die Fünfte. Ich habe 
 planet.106.start.3.needle: Aufnahme läuft. Bitte keinen Laut. Ein Tag auf dem Eis, die Erste.
 planet.106.start.4.ring: Nur eines ist anders: Es ist spät. In Zug 6 springt die Nadel zurück, und für die Truppe ist wieder Morgen.
 planet.106.start.5.ring: Dann stehen ihre Einheiten wieder da, wo sie aufgewacht sind, es sei denn, dort steht schon jemand. Sei vorher da.
-planet.106.midway.1.hood: Mittag. Noch zwei von meinen am Ostufer.
+planet.106.midway.1.hood: Mittag. Noch mehr von meinen am Ostufer.
 planet.106.midway.2.ring: Du erinnerst dich.
 planet.106.midway.3.hood: Ich weiß nicht, warum ich das gesagt habe.
 planet.106.midway2.1.needle: Hier. Hier springt die Platte. Wer die anderen führt, sagt am Abend ein Wort. Bei Ihnen kommt da nichts.

@@ -75,6 +75,7 @@ key.small: Mała
 key.middle: Średnia
 key.large: Duża
 key.land: Cel {percent}%
+key.hold-out: Przetrwaj
 key.ground: Podłoże
 key.colours: Kolory
 seat.sharp: Spryt {sharp}
@@ -229,7 +230,7 @@ base.gives-both: Daje 1 rudę i 1 energię na turę.
 base.gives-ore: Daje 1 rudę na turę.
 base.seat: Serce twojej ziemi.
 base.units: Stąd ruszają oddziały.
-base.new-unit: Na twojej ziemi nowy oddział rusza się od razu, na cudzej dopiero w następnej turze.
+base.new-unit: Nowy oddział na twojej ziemi może się jeszcze ruszyć. Na nowej ziemi ma już ruch za sobą.
 base.lands: Nowy oddział może się ruszyć od razu, na twojej ziemi i poza nią.
 panels.text: Dają {energy} energii na turę.
 drill.text: Robi z 3 energii {ore} rudy na turę.
@@ -272,35 +273,39 @@ climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, któ
 climbs.text thing=tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
 climbs.text thing=high-tower: Następna {thing} kosztuje {price} rudy. Każda, którą już masz, podnosi cenę o 1.
 starves.name: Za mało energii
-starves.text units=one: {units} oddział zgaśnie z końcem tej tury.
-starves.text units=few: {units} oddziały zgasną z końcem tej tury.
-starves.text: {units} oddziałów zgaśnie z końcem tej tury.
+starves.text units=one: {units} oddział zgaśnie po tej turze i przepadnie.
+starves.text units=few: {units} oddziały zgasną po tej turze i przepadną.
+starves.text: {units} oddziałów zgaśnie po tej turze i przepadnie.
 wins.name turns=one: {side} wygrają za {turns} turę
 wins.name turns=few: {side} wygrają za {turns} tury
 wins.name: {side} wygrają za {turns} tur
 wins.text: Zajmij więcej ziemi, niż zdołają odbić.
 can-win.name: Możesz wygrać
-can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja.
+can-win.text: Wygraj teraz albo graj, aż cała planeta będzie twoja. Więcej tur nie obniży wyniku.
 hold.name: Ziemi wystarczy
 hold.text turns=one: Utrzymaj ją jeszcze {turns} turę i wygrywasz.
 hold.text turns=few: Utrzymaj ją jeszcze {turns} tury i wygrywasz.
 hold.text: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
 cut.name: Ziemia przecięta
 cut.text: Każda część ma własną bazę i własny zapas. Połącz je.
+joins.name: Ziemia znów połączona
+joins.text: Jedna baza wystarczy: drugiej już nie ma. Zapasy też są teraz wspólne.
+wakes.name: Twój świder znów działa
+wakes.text: Robi z {energy} energii {ore} rudy na turę.
 stuck.name: Nikt nie ruszy dalej
 stuck.text: Po tej turze przegrywasz.
 stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
-rival.lost-base-text ore=0: Stawiają nową bazę.
-rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.lost-base-text ore=0: Stawiają nową, dopóki mają choć jedno wolne pole.
+rival.lost-base-text: Część ich rudy jest twoja. Stawiają nową bazę, dopóki mają choć jedno wolne pole.
 rival.lost-base-fog: Jeśli mają nową, to stoi we mgle.
 rival.cut: {side} rozcięci na dwoje
-rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
+rival.cut-energy: Każda część ma teraz własną bazę. Gdzie zabraknie energii, oddziały zgasną i przepadną.
 rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
 rival.lost-units: {side} stracili {units} oddziałów
 rival.lost-units units=one: {side} stracili {units} oddział
 rival.lost-units units=few: {side} stracili {units} oddziały
-rival.lost-units-text: Odcięto je, a na bazę nie było miejsca.
+rival.lost-units-text: Odcięto ich ziemię, a na bazę nie było wolnego pola.
 
 # What wins.
 goal.name: Cel
@@ -354,23 +359,23 @@ lost.took-two side=green other=yellow: Zadały je oddział zielonych rangi {rank
 lost.took-many: Zadało je {units} oddziałów.
 lost.took-many units=one: Zadał je {units} oddział.
 lost.took-many units=few: Zadały je {units} oddziały.
-lost.cut: Odcięci przez: {side}, ranga {rank}. Na bazę nie było miejsca.
-lost.cut side=yellow: Odciął je oddział żółtych rangi {rank}. Na bazę nie było miejsca.
-lost.cut side=green: Odciął je oddział zielonych rangi {rank}. Na bazę nie było miejsca.
-lost.cut side=blue: Odciął je oddział niebieskich rangi {rank}. Na bazę nie było miejsca.
-lost.cut-two: Odcięli je {side}, ranga {rank}, i {other}, ranga {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=blue other=blue: Odcięły je oddziały niebieskich rang {rank} i {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=green other=green: Odcięły je oddziały zielonych rang {rank} i {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=yellow other=yellow: Odcięły je oddziały żółtych rang {rank} i {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=blue other=green: Odcięły je oddział niebieskich rangi {rank} i oddział zielonych rangi {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=blue other=yellow: Odcięły je oddział niebieskich rangi {rank} i oddział żółtych rangi {other_rank}. Na bazę nie było miejsca.
-lost.cut-two side=green other=yellow: Odcięły je oddział zielonych rangi {rank} i oddział żółtych rangi {other_rank}. Na bazę nie było miejsca.
-lost.cut-many: Odcięło je {units} oddziałów rywali. Na bazę nie było miejsca.
-lost.cut-many units=one: Odciął je {units} oddział rywala. Na bazę nie było miejsca.
-lost.cut-many units=few: Odcięły je {units} oddziały rywali. Na bazę nie było miejsca.
-lost.cut-some units=one: {units} oddział odcięto, a na bazę nie było miejsca.
-lost.cut-some units=few: {units} oddziały odcięto, a na bazę nie było miejsca.
-lost.cut-some: {units} oddziałów odcięto, a na bazę nie było miejsca.
+lost.cut: Odcięci przez: {side}, ranga {rank}. Na bazę nie było wolnego pola.
+lost.cut side=yellow: Odciął je oddział żółtych rangi {rank}. Na bazę nie było wolnego pola.
+lost.cut side=green: Odciął je oddział zielonych rangi {rank}. Na bazę nie było wolnego pola.
+lost.cut side=blue: Odciął je oddział niebieskich rangi {rank}. Na bazę nie było wolnego pola.
+lost.cut-two: Odcięli je {side}, ranga {rank}, i {other}, ranga {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=blue other=blue: Odcięły je oddziały niebieskich rang {rank} i {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=green other=green: Odcięły je oddziały zielonych rang {rank} i {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=yellow other=yellow: Odcięły je oddziały żółtych rang {rank} i {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=blue other=green: Odcięły je oddział niebieskich rangi {rank} i oddział zielonych rangi {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=blue other=yellow: Odcięły je oddział niebieskich rangi {rank} i oddział żółtych rangi {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-two side=green other=yellow: Odcięły je oddział zielonych rangi {rank} i oddział żółtych rangi {other_rank}. Na bazę nie było wolnego pola.
+lost.cut-many: Odcięło je {units} oddziałów rywali. Na bazę nie było wolnego pola.
+lost.cut-many units=one: Odciął je {units} oddział rywala. Na bazę nie było wolnego pola.
+lost.cut-many units=few: Odcięły je {units} oddziały rywali. Na bazę nie było wolnego pola.
+lost.cut-some units=one: {units} oddział odcięto, a na bazę nie było wolnego pola.
+lost.cut-some units=few: {units} oddziały odcięto, a na bazę nie było wolnego pola.
+lost.cut-some: {units} oddziałów odcięto, a na bazę nie było wolnego pola.
 lost.dark: Zabrakło energii.
 lost.dark-some: Bez energii: {units}.
 
@@ -403,7 +408,7 @@ since.it-took-both thing=tower: Wziął twój oddział rangi {lost} i wieżę.
 since.it-took-both thing=high-tower: Wziął twój oddział rangi {lost} i wysoką wieżę.
 since.base: Twoja baza padła. Nowa stoi tutaj.
 since.dark: Twojemu oddziałowi zabrakło energii.
-since.cut-off: Twój oddział odcięto, a na bazę nie było miejsca.
+since.cut-off: Twój oddział odcięto, a na bazę nie było wolnego pola.
 since.land: Turę temu było twoje.
 
 # LESSONS
@@ -414,7 +419,7 @@ lesson-name.skills: Zdolności
 lesson-name.bases: Bazy
 lesson.land: Oddział zajmuje jedno pole na turę. Dotknij go, potem jasnego pola.
 lesson.unit: Baza sprzedaje oddziały za rudę. Każdy zajmuje jedno pole na turę.
-lesson.energy: Oddziały ją jedzą, ziemia ją daje. Zajmij ziemię, bo oddział zgaśnie.
+lesson.energy: Oddziały ją jedzą, ziemia ją daje. Zajmij ziemię, bo oddział zgaśnie i przepadnie.
 lesson.skills: Zapłać rudą i odblokuj jedną. Działa tylko na tej planecie.
 lesson.bases: Oddział rangi 2 wchodzi do bazy. Ćwierć jej rudy jest twoja.
 lesson.rank-2: Awansuj oddział. Bierze oddziały rangi 1, świdry i bazy.
@@ -609,6 +614,7 @@ store.unfit: Nie pasuje do tego podłoża
 store.buy: Kup
 store.use: Użyj
 store.in-use: W użyciu
+store.free: Do wolnej gry
 store.yours: Już masz
 store.short coins=one: Brakuje {coins} monety
 store.short coins=few: Brakuje {coins} monet
@@ -645,6 +651,75 @@ guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
 guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
 
+# FAVOURS. Who speaks formally says «Państwo» or «proszę». Latarnia and Czajnik show no gender of their own.
+key.favours: Przysługi
+key.other-favour: Inna
+said.favour-done: jedna wyświadczona
+end.favour: Przysługa: {who}
+end.favours: {favours} przysług
+end.favours favours=one: {favours} przysługa
+end.favours favours=few: {favours} przysługi
+favour.cut-off: Jednym ruchem odetnij dwa oddziały rywali. To dwie walki mniej.
+favour.cut-off.thanks: Starczyło jedno pole. Nikt nie musiał walczyć.
+favour.base-first: Najpierw weź cudzą bazę, a oddziały dopiero potem. I żeby nikt nie zauważył.
+favour.base-first.thanks: Raz, dwa i po wszystkim. Nawet ja prawie nic nie widziałem.
+favour.six-drills: Rozkaz: zbudować świder. Powtarzać, aż będzie sześć świdrów.
+favour.six-drills.thanks: Znaleziono sześć świdrów. Magazyn pełny. Wyrzucić.
+favour.lose-base: Strać bazę i mimo to wygraj. Do skradzionej od razu ktoś przyleci.
+favour.lose-base.thanks: „Skradziona” to za dużo powiedziane. Mów, że to była chwila nieuwagi.
+favour.build-nothing: Pytanie 12. Czy mogliby Państwo wygrać, nie stawiając ani jednego budynku? Marzę o tym od lat.
+favour.build-nothing.thanks: Ani jednego budynku. A my od stu lat tylko budujemy.
+favour.three-bases: Proszę wziąć trzy bazy w jednej rozgrywce. Potrzebne są trzy pieczątki.
+favour.three-bases.thanks: Trzy pieczątki, bardzo dobrze. Formularz przeczytamy za czterdzieści lat.
+favour.one-hunter: Zadanie dla jednego oddziału: wziąć trzy oddziały rywali. Powód: chwasty.
+favour.one-hunter.thanks: Usunięte chwasty: trzy. Pracownicy: jeden. Dobrze.
+favour.sweep-land: Proszę wygrać bez ani jednej iglicy na swojej ziemi. Miło mieć czysty widok.
+favour.sweep-land.thanks: Ani jednej iglicy. Prawie da się na to patrzeć.
+favour.two-units: Wygraj, mając cały czas najwyżej dwa oddziały. Każdy chce jeść.
+favour.two-units.thanks: Dwa starczyły. Tylko nie mów reszcie.
+favour.three-taken: Pytanie 30. Czy mogliby Państwo wziąć w jednej turze trzy oddziały lub budynki?
+favour.three-taken.thanks: Trzy w jednej turze. Notes jest już całkiem pełny.
+favour.play-on: Po osiągnięciu celu nie wygrywać. Kontynuować przez dwie tury. Powód: brak odpowiedzi.
+favour.play-on.thanks: Znaleziono odpowiedź. Wystarczyło już dwie tury temu. Dobrze.
+favour.no-tower: Wygraj bez żadnej wieży. Chcę zobaczyć, czy się da.
+favour.no-tower.thanks: Da się. Od początku to mówiłem. Tylko nikogo nie pytaj.
+favour.rank-three: Proszę awansować oddział do rangi 3. Według książki takie są bardzo duże.
+favour.rank-three.thanks: Już przeszedł? Podnoszę wzrok, a tu nikogo. Nic nie szkodzi.
+favour.spare-one: Proszę wygrać z dwoma rywalami, ale na ziemię jednego nie wchodzić. Przysiągłem mu pokój.
+favour.spare-one.thanks: Pokój utrzymany. Z którym z nich, tego jestem prawie pewien.
+favour.ten-fed: Miej naraz dziesięć oddziałów i niech żaden nie zgaśnie. Nikt nie wychodzi głodny.
+favour.ten-fed.thanks: Dziesięć i wszystkie najedzone. Dalej są chude. Siadaj.
+favour.stay-put: Uwaga. Proszę wygrać tak, żeby jeden oddział ani razu nie opuścił swojego pola.
+favour.stay-put.thanks: Kazałam mu odejść. Dwa razy. Został. Bardzo dobrze.
+favour.second-base: Mówi Państwa pilot. Następny przystanek: druga własna baza, za wodą.
+favour.second-base.thanks: Druga baza. Teraz jestem na kursie do obu.
+favour.equal-build: Proszę wygrać, mając tyle paneli, ile świdrów, co najmniej po dwa. Wtedy jest w poziomie.
+favour.equal-build.thanks: Panele i świdry, jeden do jednego. Nareszcie w poziomie.
+favour.take-none: Wygraj, nie biorąc ani jednego oddziału rywali. Nic im się nie może stać.
+favour.take-none.thanks: Ani draśnięcia. To jest bezpieczna robota.
+favour.again-twice: Poproszę „Drugi ruch” dwa razy w jednej turze. Dobry ruch warto powtórzyć.
+favour.again-twice.thanks: Dwa razy w jednej turze. Pięknie. Zostawiam drugie nagranie.
+favour.late-attack: Psst. Proszę wygrać, a na ziemię rywali wejść najwcześniej w turze 8. Ptak śpi.
+favour.late-attack.thanks: Nikt się nie obudził. Nikt nie pytał. Dziękuję. Szeptem.
+favour.two-lines: Proszę w tej samej turze wziąć oddziały dwóch różnych rywali. Łączę Państwa z oboma.
+favour.two-lines.thanks: Mają Państwo połączenie z oboma naraz. Mówią, że to pomyłka.
+favour.high-tower: Proszę zbudować wysoką wieżę. Moja książka nazywa to latarnią morską.
+favour.high-tower.thanks: A więc tak wygląda. W książce jest większa.
+favour.spare-spires: Uwaga. Proszę wygrać i nie skruszyć ani jednej iglicy. Są bardzo dzielne.
+favour.spare-spires.thanks: Uwaga, iglice. Wszystkie są bezpieczne. Liczyłam. Dwa razy.
+favour.three-quarters: Proszę wygrać, mając trzy czwarte ziemi. Lubię długi pas startowy.
+favour.three-quarters.thanks: Mnóstwo miejsca. Wykorzystałem całe. Celowo.
+favour.spare-buildings: Proszę wygrać i nie brać rywalom paneli ani świdrów. Rycerz oszczędza kuchnie.
+favour.spare-buildings.thanks: Ich obiad nie wystygł. Tak się wygrywa. Chyba.
+favour.three-rivals: Wygraj z trzema rywalami. Stół jest nakryty dla czworga.
+favour.three-rivals.thanks: Czworo przy jednym stole. Troje wyszło wcześniej. Więcej dla ciebie.
+favour.exact-tiles: Proszę wygrać, mając dokładnie tyle pól, ile wymaga cel. Ani jednego więcej.
+favour.exact-tiles.thanks: Chwileczkę. Liczę jeszcze raz. Ani jednego za dużo. Dziękuję.
+favour.idle-turn: Proszę wygrać, a przez jedną całą turę nie robić nic. Nagrywam ciszę.
+favour.idle-turn.thanks: Pięknie. Cała tura niczego. Moje najlepsze nagranie.
+favour.all-raised: Wygraj, mając co najmniej dwa oddziały i żadnego rangi 1. Ranga 1 jest za lekka.
+favour.all-raised.thanks: Ciężkie, wszystkie co do jednego. Każdy zważyłem. Bezpieczne.
+
 # THE LOGBOOK
 logbook.title: Dziennik
 logbook.nobody: Jeszcze się nie znacie.
@@ -664,8 +739,18 @@ logbook.lady.1: Bez Państwa byłoby widać więcej.
 logbook.lady.2: Trochę w lewo. Tak. Do Państwa można przywyknąć.
 logbook.commander.1: Widzieli już Państwo nasze mury? Proszę się nie spieszyć.
 logbook.commander.2: Strona druga z dziewięćdziesięciu. Która wieża była najlepsza?
-logbook.needle.1: Proszę jeszcze raz przewrócić tę stronę. Co za dźwięk.
-logbook.needle.2: Ujęcie drugie. Słyszę, jak Państwo myślą. Pięknie.
+logbook.siren.1: Uwaga. Wszyscy dziś świetnie wyglądają. Mowa o Państwu.
+logbook.lamp.1: Słucham? Ach, tak. Tylko doczytam stronę.
+logbook.pilot.1: Mówi Państwa pilot. Jesteśmy dokładnie tam, gdzie planowałem.
+logbook.knight.1: Przysiągłem tego strzec. Jestem prawie pewien, co to jest.
+logbook.kettle.1: Najpierw siadać. Kto odmawia, dostaje mały talerz.
+logbook.level.1: Jeden gość. Chwileczkę, przeliczę jeszcze raz.
+logbook.needle.1: Ciszej, proszę. Słychać, jak Państwo mrugają.
+logbook.needle.2: Ujęcie drugie. Słychać, jak Państwo myślą. Pięknie.
+logbook.bellows.1: Za mało ważysz. Coś na to poradzimy.
+logbook.cage.1: Proszę ciszej. Ptak wyleciał tylko na chwilę.
+logbook.plug.1: Połączenie gotowe. Mówią, że to do Państwa.
+logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
 logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
 logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
 logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.
