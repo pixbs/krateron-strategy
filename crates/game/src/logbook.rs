@@ -220,7 +220,11 @@ impl Logbook {
         if let Some([x, y]) = plan.head {
             text::centred(picture, word!("logbook.title"), x, y, true, Tone::Snow);
         }
-        plate::bare(picture, plan.plate);
+        let [_, y, _, high] = plan.plate;
+        // Before a figure it goes from edge to edge, as the sheet of a talk: nothing of him stands beside it.
+        let sheet = [-plate::FREE, y, zones.width + 2 * plate::FREE, high];
+        let is_sheet = zones.upright && matches!(page, Page::Figure(_));
+        plate::bare(picture, if is_sheet { sheet } else { plan.plate });
         if let Page::People(race) = page {
             self.draw_people(picture, plan.picture, race, name.is_some(), time);
         }
