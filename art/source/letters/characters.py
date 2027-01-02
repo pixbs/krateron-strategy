@@ -1,5 +1,5 @@
 """The characters of Japanese, Korean and Chinese for `crates/kit/sprites`: only those that our words use, their upright
-strokes made as wide as ours. The rules: docs/letters.md.
+strokes made as wide as ours. One file for each file of words: `letters-ja/flint.txt` for `words/ja/flint.txt`. The rules: docs/letters.md.
 
     python3 art/source/letters/characters.py <folder> [language ...]
 
@@ -19,11 +19,9 @@ WIDE = "…—“”‘’·"
 SIDE = 11
 
 
-def used(language):
-    """All characters of its words that are not ours."""
-    words = ROOT / "crates/game/words"
-    files = [words / f"{language}.txt", words / f"{language}-story.txt"]
-    lines = [line for file in files if file.exists() for line in file.read_text("utf8").splitlines()]
+def used(language, file):
+    """All characters of a file of words that are not ours."""
+    lines = file.read_text("utf8").splitlines()
     text = "".join(line.split(": ", 1)[-1] for line in lines if not line.startswith("#"))
     wide = "" if language == "ko" else WIDE
     return {character for character in text if ord(character) >= 0x2E80 or character in wide}
@@ -91,14 +89,20 @@ def heavier(grid):
 
 def main(folder, languages):
     for language in languages or LANGUAGES:
-        wanted = used(language)
+        words = ROOT / "crates/game/words"
+        files = {f"{language}.txt": words / f"{language}.txt"}
+        files |= {f"{language}/{file.name}": file for file in sorted((words / language).glob("*.txt"))}
+        uses = {name: used(language, file) for name, file in files.items()}
+        wanted = set().union(*uses.values())
         drawn = load(Path(folder) / f"fusion-pixel-12px-proportional-{LANGUAGES[language]}.bdf", wanted)
         missing = "".join(sorted(wanted - drawn.keys()))
         print(f"{language}: {len(drawn)} characters" + (f", the font has no {missing}" if missing else ""))
         rows = lambda grid: "\n".join("".join("n" if ink else "." for ink in row) for row in grid)
-        sprites = (f"{name} {SIDE} 13\n{rows(heavier(grid))}\n" for name, grid in sorted(drawn.items()))
-        file = ROOT / f"crates/kit/sprites/letters-{language}.txt"
-        file.write_text("\n".join(sprites), "utf8", newline="\n")
+        sprites = {name: f"{name} {SIDE} 13\n{rows(heavier(grid))}\n" for name, grid in drawn.items()}
+        for name, own in uses.items():
+            file = ROOT / f"crates/kit/sprites/letters-{name}"
+            file.parent.mkdir(exist_ok=True)
+            file.write_text("\n".join(sprites[one] for one in sorted(own & drawn.keys())), "utf8", newline="\n")
 
 
 if __name__ == "__main__":

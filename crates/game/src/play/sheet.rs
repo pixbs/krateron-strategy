@@ -100,23 +100,8 @@ mod tests {
     use super::*;
     use crate::{Screen, story};
 
-    /// Every spoken line of the stories.
-    fn lines() -> Vec<String> {
-        let rows = include_str!("../../../../docs/story.md").lines();
-        let cells = rows.map(|row| row.split(" | ").collect::<Vec<_>>());
-        let lines = cells.filter_map(|cells| match cells[..] {
-            ["| before" | "| match" | "| after" | "| loss", _, words] => {
-                Some(words.trim_end_matches(" |").to_owned())
-            }
-            _ => None,
-        });
-        lines.collect()
-    }
-
     #[test]
     fn every_message_fits_on_every_screen() {
-        let told = lines();
-        assert_eq!(told.len(), 180);
         let screen = |width, height, density| Screen { width, height, density, covered: [0.0; 4] };
         let covered = |screen, covered| Screen { covered, ..screen };
         for screen in [
@@ -131,7 +116,7 @@ mod tests {
             let shown = [Race::Basalt, Race::Shell].into_iter().flat_map(|own| {
                 planets().iter().flat_map(move |level| story::all(level, own)).map(|page| page.words)
             });
-            for words in shown.chain(told.iter().cloned()) {
+            for words in shown {
                 let sheet = Sheet::new(&zones, &words);
                 let wide = sheet.rows.iter().map(|row| text::width(row, sheet.big)).max();
                 let [left, star, ..] = sheet.star;

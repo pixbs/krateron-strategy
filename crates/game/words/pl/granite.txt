@@ -1,0 +1,39 @@
+# Desert fortress.
+galaxy.granite: Granit
+galaxy.granite.begin.1.commander: Dzień dobry. Od stu lat budujemy mury.
+galaxy.granite.begin.2.commander: Nikt nigdy nie przyszedł.
+galaxy.granite.begin.3.commander: Czy mogliby Państwo na nas napaść? Tak na serio, z całych sił.
+galaxy.granite.begin.4.hood: Lubię go.
+galaxy.granite.loss.1.commander: Już? Proszę wrócić jutro.
+
+planet.40: Mur zewnętrzny
+planet.40.card: Wszędzie mury i jedna luka.|Znajdź ją i jesteś w środku.
+planet.40.start.1.commander: Mur zewnętrzny. Na tego z notesem proszę nie zwracać uwagi.
+planet.40.start.2.ring: Wieża strzeże swojego pola i sąsiednich. Szukaj luki.
+planet.40.claim.1.commander: Cudownie. Zapisać to.
+planet.40.win.1.commander: Pierwsza strona pełna. Czy można prosić jeszcze raz, tylko wolniej?
+planet.40.win.2.ring: Nie.
+
+planet.44: Tylne drzwi
+planet.44.card: Szerokie wejście ma mury.|Wąskiego nie pilnuje nikt.
+planet.44.start.1.commander: Chwileczkę. Mury są z drugiej strony. Tu nie ma na co napadać.
+planet.44.start.2.ring: Dlatego tu jesteśmy. Chce prawdziwego ataku, a ta strona jest otwarta.
+planet.44.start.3.hood: Ja zawsze wchodzę tylnymi drzwiami.
+planet.44.falls.1.commander: A tak wolno?
+planet.44.win.1.commander: Sto lat murów. I wszystkie z przodu.
+planet.44.win.2.ring: Teraz już pan wie, gdzie postawić następny.
+planet.44.win.3.commander: Pracy na kolejne sto lat. Dziękuję.
+
+planet.41: Serce
+planet.41.card: Wysokie wieże jedzą energię.|Żywią je panele i ziemia.
+planet.41.start.1.commander: Serce twierdzy. Nikt nigdy tu nie wszedł.
+planet.41.start.2.commander: Są Państwo wypoczęci? Dobrze się spało? Chcę, żeby było uczciwie.
+planet.41.start.3.ring: To do ciebie. Moim zdaniem dasz radę.
+planet.41.start.4.ring: Wysoka wieża zatrzymuje oddziały wszystkich rang, póki ma energię. Dają ją panele i ziemia. Zajmij jedno i drugie.
+planet.41.win.1.commander: Są Państwo w środku. To najlepszy dzień od stu lat.
+planet.41.win.2.commander: Mam kilka pytań. To strona pierwsza z dziewięćdziesięciu.
+planet.41.win.3.hood: W nogi.
+planet.41.win.4.ring: Jedno pytanie. Do tego, kto zdobył pana mury.
+planet.41.win.5.commander: Który mur podobał się najbardziej?
+planet.41.win.6.hood: Milczy. To normalne.
+planet.41.win.7.commander: Brak słów. Zapisać to.

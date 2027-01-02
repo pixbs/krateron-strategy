@@ -3,6 +3,7 @@
 # 48: a round wood without water, 13 energy a turn. 49: two keeps, each with one door. 70 % is all that lies outside.
 # The tower reaches five of his eight tiles: the door, the base and two tiles behind it stay open for rank 2.
 checked
+star hole 16
 say loss hood calm
 
 level 47
@@ -42,6 +43,7 @@ hard blue rank1 29
 hard blue rank2 8
 
 level 34
+after 47
 coins 1
 par 8
 was 4
@@ -75,6 +77,7 @@ hard blue rank1 3
 hard blue rank2 2
 
 level 48
+after 47
 coins 1
 par 5
 say start hood low
@@ -110,6 +113,7 @@ hard spread 30
 hard rival blue greedy hostility 0
 
 level 49
+after 34 48
 gives free
 coins 1
 par 7

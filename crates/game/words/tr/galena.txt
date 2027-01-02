@@ -1,0 +1,45 @@
+# Saucer
+galaxy.galena: Galen
+galaxy.galena.begin.1.ring: Eskiden burada birileri yaşarmış. Sonra gitmişler, makinelere de haber veren olmamış.
+galaxy.galena.begin.2.hood: Evde kimse yok mu? Hiç hoşuma gitmedi. Fazla derli toplu.
+galaxy.galena.begin.3.ring: Her gün daha çok toprak alıyorlar. Birinin onları kapatması gerek.
+galaxy.galena.loss.1.machine: Yine bekleriz. Yeriniz ayrılmıştır.
+
+planet.38: Tarla
+planet.38.card: Makineler ekiyor da ekiyor.|Her gün biraz daha toprak.
+planet.38.start.1.machine: Ek. Sula. Biç. Depo dolu. Dök. Ek.
+planet.38.start.2.hood: Merhaba?
+planet.38.start.3.machine: 12. tarlada bilinmeyen cisim. Yabani ot. Otu sök.
+planet.38.start.4.ring: Kukuleta, seni görmüyor. Bir işi bitiriyor, ötekine geçiyor, sonra hepsi baştan.
+planet.38.start.5.ring: Temizlediği her sivri kayadan 2 cevher kazanıyor. Onları ondan önce sen temizle.
+planet.38.claim.1.machine: Ek. Sula. Yabani ot bulundu. Çok yabani ot bulundu.
+planet.38.win.1.machine: Tarla yok. Tarlaya git. Tarla yok. Tarlaya git.
+planet.38.win.2.ring: Biri durdurana kadar bunu söyleyecek.
+planet.38.win.3.hood: Bana yabani ot dedi.
+
+planet.39: Atölye
+planet.39.card: Tamir ettiğini bozuyor.|Kazanmak için turda 12 cevher.
+planet.39.start.1.machine: Bozuk parça bulundu. Tamir et. Bozuk parça bulunamadı. Parça boz.
+planet.39.start.2.hood: Onu az önce kendisi mi bozdu?
+planet.39.start.3.ring: Tamir etmesi gerek. Demek ki ona bozuk bir şey lazım. Yıllardır böyle yapıyor.
+planet.39.start.4.ring: Burada turda 12 cevhere ulaşan kazanır. Her matkap 3 enerji yer, önce toprak al.
+planet.39.claim.1.machine: Bozuk parça bulundu. Bozuk parça bulundu. Bozuk parça bulundu.
+planet.39.win.1.machine: Parça bulunamadı. Ara. Parça bulunamadı. Ara.
+planet.39.win.2.hood: Pelerinimde bir delik var.
+planet.39.win.3.machine: Bozuk parça bulundu.
+
+planet.50: Ana bina
+planet.50.card: Bütün emirler buradan çıkar.|Burayı al, seni dinlesinler.
+planet.50.start.1.machine: Bina sakinlerine soru: Yeterli mi? Cevap yok. Devam.
+planet.50.start.2.ring: Demek sebebi buymuş. Onlara, biri dur diyene kadar devam edin, denmiş.
+planet.50.start.3.hood: Dur!
+planet.50.start.4.machine: Ses ana binadan gelmiyor. Devam.
+planet.50.start.5.ring: Yalnızca binayı elinde tutanı dinliyor. O da sen olmalısın.
+planet.50.start.6.ring: Onun matkaplarını paneller besliyor. Panelleri al, matkaplar durur.
+planet.50.claim.1.machine: Kapıda bilinmeyen cisim. Bina sakinleri mi? Cevap yok. Devam.
+planet.50.win.1.machine: Bina sakinlerine soru: Yeterli mi?
+planet.50.win.2.ring: Bina senin elinde. Sana soruyor.
+planet.50.win.3.machine: Cevap bulundu. Yeterli.
+planet.50.win.4.machine: Tarla kapalı. Atölye kapalı. Işıklar kapalı.
+planet.50.win.5.machine: Bir ışık açık kalacak. Sebep: Eve dönen olabilir.
+planet.50.win.6.hood: Vizörüme bir şey kaçtı. Bana bakma.
