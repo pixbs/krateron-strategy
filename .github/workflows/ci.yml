@@ -1,5 +1,5 @@
-# The required check "ci", and the only thing that runs on a push: format, lint, tests, web build.
-# The same job puts the build online, so nothing is built twice.
+# All that runs on a push: format and lint, tests, web build, side by side. The required check "ci"
+# is the last job, green only if all are. The job of the web build also puts it online.
 #   Pull request: a preview at a fixed address. The row "Preview" in the checks opens the game.
 #   main: the preview "main", https://main-krateron.hey-41c.workers.dev.
 # The live version moves with a tag only: release.yml. What takes long (phone builds) is there too.
@@ -18,16 +18,17 @@ concurrency:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0 # makes target smaller
   WRANGLER: wrangler@4.177.0
   ONLINE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }} # without the token nothing goes online, and nothing fails
 
+# Together the same as `cargo x check` and `cargo x web`.
 jobs:
-  ci:
+  crates:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
-      statuses: write # the row "Preview"
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,11 +41,99 @@ jobs:
           found="$(git ls-remote --tags origin "refs/tags/$tag")"
           [ -z "$found" ] || { echo "::error::$tag is released, Cargo.toml needs the next version"; exit 1; }
 
+      - name: What was built before
+        id: target
+        uses: ./.github/actions/built
+        with:
+          name: crates
+
       - name: Install Rust
         run: rustup toolchain install
 
-      - name: Check
-        run: cargo x check
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --quiet --workspace --all-targets -- -D warnings
+
+      - name: Tests of all but the game
+        run: cargo test --quiet --workspace --exclude game
+
+      - name: Keep what was built
+        if: github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: ${{ steps.target.outputs.key }}
+
+  # Three machines. What belongs to neither of the first two runs in "rest", so nothing can be left out.
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [play, scenes, rest]
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: What was built before
+        id: target
+        uses: ./.github/actions/built
+        with:
+          name: game
+
+      - name: Install Rust
+        run: rustup toolchain install
+
+      - name: Tests
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          play=(play:: map::)
+          scenes=(scenes:: speed:: place:: controls::)
+          case "$PART" in
+            play) cargo test --quiet -p game --lib -- "${play[@]}" ;;
+            scenes) cargo test --quiet -p game --lib -- "${scenes[@]}" "${play[@]/#/--skip=}" ;;
+            rest)
+              cargo test --quiet -p game --lib -- "${play[@]/#/--skip=}" "${scenes[@]/#/--skip=}"
+              cargo test --quiet -p game --test '*'
+              cargo test --quiet -p game --doc
+              ;;
+          esac
+
+      - name: Keep what was built
+        if: github.event_name == 'push' && matrix.part == 'rest'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: ${{ steps.target.outputs.key }}
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      statuses: write # the row "Preview"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: What was built before
+        id: target
+        uses: ./.github/actions/built
+        with:
+          name: x
+
+      - name: Install Rust
+        run: rustup toolchain install
 
       - name: Web build
         run: cargo x web
@@ -69,3 +158,24 @@ jobs:
           url="$(npx --yes "$WRANGLER" preview --name "$NAME" --json | jq -er '.preview.urls[0]')"
           gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
             -f state=success -f context=Preview -f description="Open the game" -f target_url="$url"
+
+      - name: Keep what was built
+        if: github.event_name == 'push'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: target
+          key: ${{ steps.target.outputs.key }}
+
+  ci:
+    needs: [crates, game, web]
+    if: always() # a job that is left out would count as green
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Is all green?
+        env:
+          ENDED: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "crates, game, web: $ENDED"
+          [ "$ENDED" = "success success success" ]

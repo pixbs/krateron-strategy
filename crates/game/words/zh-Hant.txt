@@ -8,6 +8,7 @@
 #   Ring 小環            a small ring. Not 圓環: that is a roundabout there
 #   Hood 兜帽            the hood of a coat      Machine 機器
 #   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
+#   Siren 警笛            the one that warns, not the one of the sea     Knight 騎士           Pilot 飛行員
 # Galaxies: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
 #   Amber 琥珀            Flint 燧石                  Granite 花崗岩
@@ -71,7 +72,7 @@ key.go-on: 繼續
 key.next-line: 下一句
 key.next-planet: 下一顆
 key.easier: 簡單 +{ore}
-key.hard: 困難
+key.hard: 再次造訪
 key.title: Krateron
 key.play: 開始
 key.free: 自由模式
@@ -246,6 +247,7 @@ dear.ore: 要{price}塊礦石，你有{ore}塊。
 dear.energy: 要{price}點能量，你有{energy}點。
 
 turn.theirs: 對手行動中。
+turn.name: 輪到{side}
 climbs.name: 漲價了
 climbs.text: 下一座{thing}要{price}塊礦石。每多一座，就貴1塊。
 climbs.text thing=unit: 下一支{thing}要{price}塊礦石。每多一支，就貴1塊。
@@ -394,6 +396,7 @@ gift-text.sharp: 自由模式裡有最聰明的對手。
 # The end of a match.
 end.name: {planet}|是{side}的了
 end.name side=red: {planet}|是你的了
+end.won: {side}|獲勝
 end.turns: 回合
 end.units-lost: 損失小隊
 end.bases-lost: 損失基地
@@ -506,6 +509,10 @@ who.officer: 辦事員
 who.ticket: 辦事員
 who.lady: 夫人
 who.commander: 指揮官
+who.siren: 警笛
+who.knight: 騎士
+who.pilot: 飛行員
+who.kettle: 水壺
 
 # Screen reader.
 said.unit: {rank}級小隊
@@ -557,7 +564,7 @@ said.off: {what}，關閉
 said.go-on: 繼續
 said.skip: 略過
 said.easier: 簡單點，礦石+{ore}
-said.hard-coin: 困難，金幣+1
+said.hard-coin: 再次造訪，金幣+1
 said.another-planet: 換一顆星球
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -566,7 +573,7 @@ said.points: 分數{score}
 said.closed: 尚未開放
 said.open: 已開放
 said.won: 已攻下
-said.won-hard: 困難已攻下
+said.won-hard: 再次造訪已攻下
 said.final: 最後一關
 said.gives: 給{gift}
 said.coins: 金幣，{now}枚

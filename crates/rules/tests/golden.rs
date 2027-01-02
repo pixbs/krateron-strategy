@@ -127,12 +127,15 @@ fn patch(state: &mut State, value: &Value) {
 fn first(game: &Value) -> State {
     let settings = &game["settings"];
     let mut state = State {
+        midway: Default::default(),
+        happened: Vec::new(),
         n: number(&game["n"]) as usize,
         tiles: Vec::new(),
         stores: BTreeMap::new(),
         turn: 0,
         side: Side::Red,
         sides: text(&settings["sides"]).chars().map(side).collect(),
+        people: vec![Side::Red],
         allow: vec![Purchase::Unit, Purchase::Rank2, Purchase::Rank3, Purchase::Panels, Purchase::Drill],
         skills: Vec::new(),
         own_skills: Default::default(),

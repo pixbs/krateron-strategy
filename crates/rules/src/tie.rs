@@ -1,7 +1,8 @@
-//! Red can never take anything any more: R-VIC-07, R-VIC-08.
+//! No person can ever take anything any more: R-VIC-07, R-VIC-08.
 
 use crate::ask::{beside, needs};
 use crate::board::neighbours;
+use crate::midway::waits;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Realm, Side, State, TileId, living, realms};
 use crate::turn::{feeds, settle};
@@ -12,29 +13,31 @@ const ROUND: u32 = 3;
 /// So many rounds without a change are enough, and before the last of them it is said: R-VIC-08.
 const PATIENCE: u32 = 10;
 
-/// Who wins if red can never take a tile any more, and nobody else can or has for long. None while it is open: the rival
-/// with the most tiles, however many red has.
+/// Who wins if no person can ever take a tile any more, and nobody else can or has for long. None while it is open: the
+/// rival with the most tiles, however many red has. Where several people play, whoever has the most.
 pub fn tie(state: &State) -> Option<Side> {
     let living = living(state);
-    let is_over = state.winner.is_some() || living.len() < 2 || !living.contains(&Side::Red);
+    let is_person = |side: &Side| state.people.contains(side);
+    let is_over = state.winner.is_some() || living.len() < 2 || !living.iter().any(is_person);
     if is_over || !matches!(state.goal, Goal::Land { .. }) || !shut_in(state) {
         return None;
     }
-    let rivals = || living.iter().copied().filter(|side| *side != Side::Red);
+    let rivals = || living.iter().copied().filter(|side| !is_person(side));
     let stands_still = state.turn.saturating_sub(state.since) + 1 >= PATIENCE;
     if !stands_still && !is_shut(state, &rivals().collect::<Vec<_>>()) {
         return None;
     }
     let tiles = |side: Side| state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-    let most = rivals().rev().max_by_key(|&side| tiles(side))?;
+    let can_win = |side: &Side| state.people.len() > 1 || !is_person(side);
+    let most = living.iter().copied().filter(can_win).rev().max_by_key(|&side| tiles(side))?;
     // Who holds the land the level asks for wins by that.
     let holds = |side: &Side| *side != most && state.streak[*side as usize] > 0;
     (!living.iter().any(holds)).then_some(most)
 }
 
-/// Whether red can never take a tile any more.
+/// Whether no person can ever take a tile any more.
 pub(crate) fn shut_in(state: &State) -> bool {
-    is_shut(state, &[Side::Red])
+    !waits(state) && is_shut(state, &state.people)
 }
 
 /// Whether none of these sides can ever take a tile any more. One step is enough to look at: what stands in the way goes
@@ -137,6 +140,20 @@ mod tests {
         assert_eq!(tie(&equal), Some(Side::Blue));
         let holds = state(&format!("{equal}\nstreak 1 0 0 0"));
         assert_eq!(tie(&holds), None, "red wins by the land it holds");
+    }
+
+    #[test]
+    fn of_several_people_the_one_with_the_most_tiles_wins() {
+        let people = format!("{FIRST}\npeople red blue\nred 8 11\nblue 16 18\nred rank1 8");
+        assert_eq!(tie(&state(&people)), None, "nobody guards 16");
+        let first = state(&format!("{people}\nblue rank1 16 18"));
+        assert_eq!(tie(&first), Some(Side::Red));
+        assert_eq!(first.to_string().parse(), Ok(first.clone()));
+        let mut other = first.clone();
+        other.swap(Side::Red, Side::Blue);
+        assert_eq!((tie(&other), &other.sides[..]), (Some(Side::Blue), &[Side::Blue, Side::Red][..]));
+        other.swap(Side::Blue, Side::Red);
+        assert_eq!(other, first);
     }
 
     #[test]
@@ -271,6 +288,17 @@ mod tests {
             assert_eq!(state.since, state.turn);
         }
         assert!(state.shut, "now nobody can take anything");
+    }
+
+    #[test]
+    fn nobody_is_stuck_while_a_round_to_come_changes_the_planet() {
+        let shut = format!("{FIRST}\nred 11\nblue 8 16 18\nred rank1 6\nblue rank1 8");
+        for (more, sides) in
+            [("", 1), ("when round 9", 1), ("when round 9 clear 8", 0), ("wave 9 blue rank1 8", 0)]
+        {
+            assert_eq!(tie(&state(&format!("{shut}\n{more}"))).iter().count(), sides, "{more}");
+        }
+        assert!(tie(&state(&format!("{shut}\nwhen round 9 clear 8\nhappened 0"))).is_some());
     }
 
     /// Four islands. Crossing leads from one to the other.

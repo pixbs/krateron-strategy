@@ -1,8 +1,10 @@
 //! A match at one moment, and the realms in it.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::board::neighbours;
+use crate::midway::Midway;
 use crate::random::Random;
 use crate::skill::Skill;
 
@@ -21,6 +23,15 @@ pub enum Side {
 
 impl Side {
     pub const ALL: [Side; 4] = [Side::Red, Side::Yellow, Side::Green, Side::Blue];
+
+    /// This side, once these two have changed places.
+    pub fn swapped(self, one: Side, other: Side) -> Side {
+        match self {
+            _ if self == one => other,
+            _ if self == other => one,
+            _ => self,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -141,6 +152,8 @@ pub struct State {
     pub side: Side,
     /// The sides of this match in turn order.
     pub sides: Vec<Side>,
+    /// Those of them that people play, in turn order: R-TURN-05. Mostly red alone.
+    pub people: Vec<Side>,
     pub allow: Vec<Purchase>,
     /// What can be learnt in this level, in the order of the tree. Mostly nothing.
     /// Ask `learnable`: a side may have a list of its own.
@@ -154,6 +167,10 @@ pub struct State {
     /// Chance in percent that spires spread, per tile and round.
     pub spires: u32,
     pub goal: Goal,
+    /// What the level lets happen between its start and its end, in the order of its file.
+    pub midway: Arc<Vec<Midway>>,
+    /// The places in that list of what has happened, in the order it did.
+    pub happened: Vec<usize>,
     /// By side: units taken, units lost, ore ever earned, own turns in a row with the share of land.
     pub taken: [u32; 4],
     pub lost: [u32; 4],
@@ -165,6 +182,62 @@ pub struct State {
     pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,
+}
+
+impl State {
+    /// The same match, with these two sides in each other's place: R-TURN-05.
+    pub fn swap(&mut self, one: Side, other: Side) {
+        // All fields by name: a new one that holds sides is not to be forgotten.
+        let State {
+            n: _,
+            tiles,
+            stores: _,
+            turn: _,
+            side,
+            sides,
+            people,
+            allow: _,
+            skills: _,
+            own_skills,
+            learnt,
+            again: _,
+            spires: _,
+            goal: _,
+            // Only in the campaign, where one plays alone.
+            midway: _,
+            happened: _,
+            taken,
+            lost,
+            earned,
+            streak,
+            since: _,
+            shut: _,
+            winner,
+            random: _,
+        } = self;
+        for tile in tiles {
+            tile.swap(one, other);
+        }
+        for side in sides.iter_mut().chain(people).chain([side]).chain(winner) {
+            *side = side.swapped(one, other);
+        }
+        let (one, other) = (one as usize, other as usize);
+        own_skills.swap(one, other);
+        learnt.swap(one, other);
+        taken.swap(one, other);
+        lost.swap(one, other);
+        earned.swap(one, other);
+        streak.swap(one, other);
+    }
+}
+
+impl Tile {
+    /// As [`State::swap`].
+    pub fn swap(&mut self, one: Side, other: Side) {
+        for side in self.side.iter_mut().chain(self.unit.as_mut().map(|unit| &mut unit.side)) {
+            *side = side.swapped(one, other);
+        }
+    }
 }
 
 /// Own tiles that touch, lowest id first.

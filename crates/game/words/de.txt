@@ -5,6 +5,7 @@
 #   Hood       Kapuze, he: `jemand namens Kapuze`, `er`. His cloak is `Umhang`
 #   Machine    Maschine, `sie`       Officer    Beamter, at a counter too
 #   Lady       Dame                  Commander  Kommandant
+#   Siren      Sirene, `sie`         Knight     Ritter             Pilot  Pilot
 #
 # The galaxies, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
@@ -71,7 +72,7 @@ key.next-line: Weiter
 key.next-planet: Weiter
 key.again: Von vorn
 key.easier: Leichter +{ore}
-key.hard: Schwer
+key.hard: Zweiter Besuch
 key.language: Sprache
 key.guide: Hilfe
 key.title: Krateron
@@ -255,6 +256,7 @@ dear.energy: Kostet {price} Energie, du hast {energy}.
 
 # News of the match.
 turn.theirs: Ist jetzt am Zug.
+turn.name: {side} ist am Zug
 climbs.name: Preise steigen
 climbs.text thing=unit: Die nächste {thing} kostet {price} Erz. Jede, die du hast, macht 1 mehr.
 climbs.text thing=panels: Die nächsten {thing} kosten {price} Erz. Alle, die du hast, machen je 1 mehr.
@@ -422,6 +424,7 @@ gift-text.sharp: Die schlausten Gegner im freien Spiel.
 # THE END of a match
 end.name: {planet}|gehört {side}
 end.name side=red: {planet}|gehört dir
+end.won: {side}|hat gewonnen
 end.turns: Züge
 end.units-lost: Verlorene Einheiten
 end.bases-lost: Verlorene Basen
@@ -544,6 +547,10 @@ who.officer: Beamter
 who.ticket: Beamter
 who.lady: Dame
 who.commander: Kommandant
+who.siren: Sirene
+who.knight: Ritter
+who.pilot: Pilot
+who.kettle: Teekessel
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -602,7 +609,7 @@ said.off: {what} aus
 said.go-on: Weiter
 said.skip: Überspringen
 said.easier: Leichter, Erz +{ore}
-said.hard-coin: Schwer, Münze +1
+said.hard-coin: Zweiter Besuch, Münze +1
 said.another-planet: Anderer Planet
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -611,7 +618,7 @@ said.points: {score} Punkte
 said.closed: geschlossen
 said.open: offen
 said.won: gewonnen
-said.won-hard: schwer gewonnen
+said.won-hard: beim zweiten Besuch gewonnen
 said.final: Finale
 said.gives: gibt {gift}
 said.coins: Münzen, {now}

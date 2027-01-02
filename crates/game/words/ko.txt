@@ -6,6 +6,7 @@
 #   Ring 고리            a ring, as of a planet. Not 링: that is a boxing ring first
 #   Hood 후드            the hood of a coat. Not 두건: that is a kerchief, or worn at a funeral
 #   Machine 기계          Officer 담당자, at a counter too      Lady 귀부인        Commander 사령관
+#   Siren 사이렌          the one that warns     Knight 기사         Pilot 조종사
 # Galaxies: the six rocks by their Korean names.
 #   Tuff 응회암          Obsidian 흑요석            Galena 방연석
 #   Amber 호박석          Flint 부싯돌                Granite 화강암
@@ -73,7 +74,7 @@ key.go-on: 계속
 key.next-line: 다음
 key.next-planet: 다음 별
 key.easier: 쉬움 +{ore}
-key.hard: 어려움
+key.hard: 두 번째 방문
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
@@ -253,6 +254,7 @@ dear.ore: 광석이 {price} 필요하다. 지금은 {ore}.
 dear.energy: 전기가 {price} 필요하다. 지금은 {energy}.
 
 turn.theirs: 상대 차례다.
+turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
@@ -406,6 +408,7 @@ gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있�
 # THE END
 end.name: {planet},|{side}이 차지
 end.name side=red: {planet}|차지!
+end.won: {side}|승리
 end.turns: 턴
 end.units-lost: 잃은 유닛
 end.bases-lost: 잃은 기지
@@ -520,6 +523,10 @@ who.officer: 담당자
 who.ticket: 담당자
 who.lady: 귀부인
 who.commander: 사령관
+who.siren: 사이렌
+who.knight: 기사
+who.pilot: 조종사
+who.kettle: 주전자
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}
@@ -571,7 +578,7 @@ said.off: {what} 꺼짐
 said.go-on: 계속
 said.skip: 건너뛰기
 said.easier: 쉬움, 광석 +{ore}
-said.hard-coin: 어려움, 코인 +1
+said.hard-coin: 두 번째 방문, 코인 +1
 said.another-planet: 다른 별
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -580,7 +587,7 @@ said.points: 점수 {score}
 said.closed: 잠김
 said.open: 열림
 said.won: 이김
-said.won-hard: 어려움으로 이김
+said.won-hard: 두 번째 방문도 이김
 said.final: 마지막 별
 said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개

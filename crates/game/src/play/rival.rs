@@ -13,6 +13,7 @@ use super::Play;
 use super::hand;
 use super::hud::Zones;
 use super::lost::Loss;
+use super::midway::Comes;
 use super::motion::Motion;
 use super::skills;
 use super::stage::{Stage, Tap};
@@ -74,6 +75,8 @@ pub(crate) struct Watch {
     ear: Ear,
     /// This side was heard to begin. It is not if there is nothing to see.
     announced: bool,
+    /// What happened midway when his turn ended: the player sees it in his own.
+    pub comes: Option<Comes>,
     /// Due now.
     pub sounds: Vec<Sound>,
 }
@@ -90,7 +93,7 @@ impl Watch {
             Input::Press { .. } => self.down = true,
             Input::Release { .. } if tap.is_some() => self.hurry(stage),
             Input::Release { .. } => self.free |= self.down,
-            Input::Wheel { .. } | Input::Key(_) => self.free = true,
+            Input::Wheel { .. } | Input::Slide { .. } | Input::Key(_) => self.free = true,
             _ => {}
         }
     }
@@ -152,15 +155,25 @@ impl Watch {
             step.motion.show(stage, &Marks::default());
         }
         if over {
-            (0..step.count).for_each(|_| drop(game.rival()));
+            (0..step.count).for_each(|_| self.obey(game));
             self.step = None;
         }
+    }
+
+    /// His next command is carried out.
+    fn obey(&mut self, game: &mut Match) {
+        if let Some(Ahead { events, next, .. }) =
+            game.ahead().front().filter(|first| first.next.side == PLAYER)
+        {
+            self.comes = Comes::cut(game.state(), next, &mut events.clone());
+        }
+        game.rival();
     }
 
     fn begin(&mut self, game: &mut Match, stage: &mut Stage, speed: u8, still: bool) {
         // What nobody can see takes no time.
         while game.ahead().front().is_some_and(|first| !seen(first)) {
-            game.rival();
+            self.obey(game);
         }
         // The planet turns for the next move too.
         while game.ahead().iter().filter(|ahead| seen(ahead)).count() == 1 && game.think() {}
@@ -189,12 +202,16 @@ impl Watch {
             _ => None,
         };
         let events: Vec<Event> =
-            game.ahead().iter().take(count).flat_map(|ahead| ahead.events.clone()).collect();
+            game.ahead().iter().take(count).flat_map(|ahead| his(ahead).to_vec()).collect();
         let sounds = self.ear.hear(&events);
         if !std::mem::replace(&mut self.announced, true) {
             self.sounds.push(Sound::Rival);
         }
-        let motion = Motion::new(game.state(), &last.next, &events, still || count > 1);
+        let before = if count > 1 { &game.ahead()[count - 2].next } else { game.state() };
+        let comes = Comes::cut(before, &last.next, &mut last.events.clone());
+        let comes = comes.filter(|_| last.next.side == PLAYER);
+        let after = comes.as_ref().map_or(&last.next, Comes::between);
+        let motion = Motion::new(game.state(), after, &events, still || count > 1);
         let lead = match way {
             Some(_) if still => WHOLE,
             Some(_) => STONE * STONES as f64,
@@ -278,7 +295,7 @@ impl Watch {
 
 /// The planet shows it, or the edge.
 fn seen(ahead: &Ahead) -> bool {
-    matches!(ahead.command, Command::Learn(..)) || !places(ahead).is_empty()
+    matches!(ahead.command, Command::Learn(..)) || !places(his(ahead)).is_empty()
 }
 
 /// Stones from one tile to another in the colour of a side, `laid` of them at most.
@@ -324,10 +341,16 @@ fn stone(picture: &mut Picture, [x, y]: [i32; 2], side: Side) {
     picture.fill(x - 1, y - 1, 3, 3, Tone::side(side as u8));
 }
 
-/// Where a command is seen.
-fn places(ahead: &Ahead) -> Vec<TileId> {
+/// What comes of a command in his own turn. What happens midway when it ends is seen in the turn of the player.
+fn his(ahead: &Ahead) -> &[Event] {
+    let midway = ahead.events.iter().position(|event| matches!(event, Event::Midway { .. }));
+    &ahead.events[..midway.filter(|_| ahead.next.side == PLAYER).unwrap_or(ahead.events.len())]
+}
+
+/// Where events are seen.
+pub(super) fn places(events: &[Event]) -> Vec<TileId> {
     let mut places = Vec::new();
-    for event in &ahead.events {
+    for event in events {
         match *event {
             Event::Taken { at, .. }
             | Event::Moved { to: at, .. }
@@ -342,7 +365,11 @@ fn places(ahead: &Ahead) -> Vec<TileId> {
             | Event::Dark { at, .. }
             | Event::Spread { to: at, .. } => places.push(at),
             Event::Fell { ref tiles, .. } => places.extend(tiles),
-            Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
+            Event::Idle { .. }
+            | Event::Income { .. }
+            | Event::Turn { .. }
+            | Event::Won { .. }
+            | Event::Midway { .. } => {}
         }
     }
     places
@@ -350,7 +377,7 @@ fn places(ahead: &Ahead) -> Vec<TileId> {
 
 /// Tiles of the player that a command changes.
 fn touched(before: &State, ahead: &Ahead) -> Vec<TileId> {
-    places(ahead).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
+    places(his(ahead)).into_iter().filter(|at| before.tiles[*at].side == Some(PLAYER)).collect()
 }
 
 /// What the player has to see of the next `count` commands: with the `more` moves after them, with ever fewer of these,
@@ -375,7 +402,7 @@ fn lists(game: &Match, count: usize, more: usize) -> Vec<Vec<TileId>> {
 fn look(before: &State, ahead: &Ahead) -> Vec<TileId> {
     let mut look = touched(before, ahead);
     if look.is_empty() {
-        look = places(ahead);
+        look = places(his(ahead));
     }
     look.sort_unstable();
     look.dedup();
@@ -625,7 +652,7 @@ mod tests {
     fn the_camera_shows_this_move_and_the_next_and_goes_back() {
         let mut table = Table::new(attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7"));
         table.play.frame(&mut table.shared, 0.0, &mut table.picture);
-        let left = table.stage().told();
+        let left = table.stage().view();
         let free = |[x, y]: [i32; 2]| (0..260).contains(&x) && (52..460).contains(&y);
         while table.runs() {
             table.frame();
@@ -641,10 +668,10 @@ mod tests {
         for at in lost.units.iter().chain(&lost.land) {
             assert!(table.stage().at(*at, 0.0).is_some_and(free), "{at} was taken");
         }
-        assert_eq!(table.stage().told().zoom, left.zoom);
-        let rests = table.stage().told();
+        assert_eq!(table.stage().view().zoom, left.zoom);
+        let rests = table.stage().view();
         (0..60).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), rests, "without a touch it stands still");
+        assert_eq!(table.stage().view(), rests, "without a touch it stands still");
     }
 
     #[test]
@@ -668,21 +695,21 @@ mod tests {
         table.end();
         (0..40).for_each(|_| table.frame());
         let stage = table.play.stage.as_mut().unwrap();
-        let left = stage.told();
+        let left = stage.view();
         stage.follow(&[vec![0, 1]], 0.1);
         (0..10).for_each(|_| table.frame());
-        assert_ne!(table.stage().told(), left);
+        assert_ne!(table.stage().view(), left);
         table.play.stage.as_mut().unwrap().go_back(&[]);
         // A tap on the way back is one on what is seen then. After it the planet goes on.
         table.frame();
         let (id, x, y) = (1, 300.0, 700.0);
         table.play.input(&mut table.shared, Input::Press { id, x, y });
-        let held = table.stage().told();
+        let held = table.stage().view();
         (0..10).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), held, "nothing turns under a finger");
+        assert_eq!(table.stage().view(), held, "nothing turns under a finger");
         table.play.input(&mut table.shared, Input::Cancel { id });
         (0..10).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), left);
+        assert_eq!(table.stage().view(), left);
     }
 
     #[test]
@@ -720,8 +747,9 @@ mod tests {
         game.send(Command::End).unwrap();
         let mut table = Table::new(game);
         table.frame();
-        table.play.stage.as_mut().unwrap().whole();
-        let mut last = table.stage().told().zoom;
+        let stage = table.play.stage.as_mut().unwrap();
+        stage.fly(planet::View { zoom: 1., ..stage.view() });
+        let mut last = table.stage().view().zoom;
         // For each side whether the planet came nearer or not, each time that changed.
         let mut ways: Vec<(Side, Vec<bool>)> = Vec::new();
         while table.runs() {
@@ -730,7 +758,7 @@ mod tests {
                 ways.push((side, Vec::new()));
             }
             table.frame();
-            let zoom = table.stage().told().zoom;
+            let zoom = table.stage().view().zoom;
             let (_, way) = ways.last_mut().unwrap();
             if zoom != last && table.runs() && way.last() != Some(&(zoom > last)) {
                 way.push(zoom > last);

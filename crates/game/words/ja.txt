@@ -5,6 +5,7 @@
 # Figures: what one sees, or the role.
 #   Ring リング          a ring, as of a planet     Hood ずきん       the cloth hood. Not フード: that is food first
 #   Machine 機械          Officer 係員, at a counter too             Lady 貴婦人       Commander 司令官
+#   Siren サイレン        the one that warns     Knight 騎士         Pilot パイロット
 # Galaxies: the six rocks by their Japanese names, all in kanji.
 #   Tuff 凝灰岩          Obsidian 黒曜石            Galena 方鉛鉱
 #   Amber 琥珀            Flint 火打石                Granite 花崗岩
@@ -74,7 +75,7 @@ key.go-on: つづける
 key.next-line: 次へ
 key.next-planet: 次の星
 key.easier: 簡単 +{ore}
-key.hard: 難しい
+key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
@@ -251,6 +252,7 @@ dear.ore: 鉱石が{price}必要。今は{ore}。
 dear.energy: 電力が{price}必要。今は{energy}。
 
 turn.theirs: 相手のターン。
+turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
@@ -397,6 +399,7 @@ gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
 # THE END
 end.name: {planet}は|{side}の手に
 end.name side=red: {planet}を|手に入れた
+end.won: {side}の|勝ち
 end.turns: ターン
 end.units-lost: ユニット損失
 end.bases-lost: 基地損失
@@ -511,6 +514,10 @@ who.officer: 係員
 who.ticket: 係員
 who.lady: 貴婦人
 who.commander: 司令官
+who.siren: サイレン
+who.knight: 騎士
+who.pilot: パイロット
+who.kettle: やかん
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
@@ -562,7 +569,7 @@ said.off: {what}オフ
 said.go-on: 続ける
 said.skip: スキップ
 said.easier: 簡単、鉱石+{ore}
-said.hard-coin: 難しい、コイン+1
+said.hard-coin: 再訪、コイン+1
 said.another-planet: 別の星
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -571,7 +578,7 @@ said.points: スコア{score}
 said.closed: まだ行けない
 said.open: 行ける
 said.won: 勝った
-said.won-hard: 難しいほうで勝った
+said.won-hard: 再訪でも勝った
 said.final: 最後の星
 said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚

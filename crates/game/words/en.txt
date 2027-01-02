@@ -53,9 +53,10 @@ key.go-on: Play
 key.next-line: Next
 # Another planet of free play, after a win. Room: 60 pixels, 2 rows.
 key.next-planet: Next
-# The same planet with {ore} more ore, or with sharper rivals. Room: 60 pixels, 2 rows.
+# The same planet with {ore} more ore, after a loss. Room: 60 pixels, 2 rows.
 key.easier: Easier +{ore}
-key.hard: Hard
+# The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
+key.hard: Second visit
 # After the last win of all: the name of the game, to its title. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
@@ -330,6 +331,9 @@ dear.energy: Costs {price} energy, you have {energy}.
 
 # News of the match.
 turn.theirs: They move now.
+# Several people play on one device, and the turn of this one begins: the name of a plate. {side}: `side.blue`. Room: 104
+# pixels, 2 rows.
+turn.name: {side}'s turn
 climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
@@ -516,6 +520,8 @@ gift-text.sharp: The sharpest rivals in free play.
 # {planet} is a name, {side} who has won.
 end.name: {planet}|is {side}
 end.name side=red: {planet}|is yours
+# Several people played on one device: {side} is the winner, red too. Room: 190 pixels, large, 2 rows at `|`.
+end.won: {side}|has won
 # What was counted, one row each. {par}: a good number of turns. Room: 170 pixels.
 end.turns: Turns
 end.units-lost: Units lost
@@ -675,6 +681,12 @@ who.officer: Officer
 who.ticket: Officer
 who.lady: Lady
 who.commander: Commander
+# A loudspeaker that warns, a great helm, a helmet with a mask.
+who.siren: Siren
+who.knight: Knight
+who.pilot: Pilot
+# The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
+who.kettle: Kettle
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
@@ -736,7 +748,7 @@ said.off: {what} off
 said.go-on: Go on
 said.skip: Skip
 said.easier: Easier, ore +{ore}
-said.hard-coin: Hard, coin +1
+said.hard-coin: Second visit, coin +1
 said.another-planet: Another planet
 # A talk and the receipt.
 said.speaks: {who}: {words}
@@ -747,7 +759,7 @@ said.points: Score {score}
 said.closed: closed
 said.open: open
 said.won: won
-said.won-hard: won hard
+said.won-hard: won on the second visit
 said.final: final
 said.gives: gives {gift}
 said.coins: Coins, {now}
