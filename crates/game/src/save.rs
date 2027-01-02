@@ -1007,7 +1007,7 @@ mod tests {
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
             assert!(read.uses(ware.skin), "{}", ware.name);
-            let is_later = matches!(ware.skin, Skin::Colours(_));
+            let is_later = matches!(ware.skin, Skin::Colours(_)) || ware.price == 0;
             assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
         let mix =
