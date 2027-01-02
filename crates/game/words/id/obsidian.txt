@@ -1,0 +1,52 @@
+# Stealth keep
+galaxy.obsidian: Obsidian
+galaxy.obsidian.loss.1.hood: Itu tadi cuma latihan, kan?
+
+planet.47: Pertemuan
+planet.47.card: Satu danau, dua jalan memutar.|Satu markas, satu lawan.
+planet.47.start.1.hood: Sst. Sebelah sini. Jangan, jangan lihat aku. Biasa saja.
+planet.47.start.2.ring: Semua bisa melihatmu, Tudung. Cuma kamu yang berbisik-bisik.
+planet.47.start.3.hood: Aku butuh yang jago. Kamu jago? Coba lawan pasukanku, sebentar saja.
+planet.47.start.4.ring: Ada dua jalan mengitari danau. Serang lewat yang satu, jaga yang lain.
+planet.47.rival.1.hood: Hati-hati, ya. Itu unit terbaikku.
+planet.47.win.1.hood: Kamu jago. Kamu diterima.
+planet.47.win.2.hood: Markasku dicuri maling. Markasku yang cantik. Sejak itu aku tak bisa tidur.
+planet.47.win.3.ring: Kapan kejadiannya?
+planet.47.win.4.hood: Tadi pagi.
+
+planet.34: Pos pantau
+planet.34.card: Dari tengah semua jalan terlihat.|Sekarang Biru yang di sana.
+planet.34.start.1.hood: Dari planet ini para maling mengawasi jalan ke markasku.
+planet.34.start.2.ring: Dia benar. Tanpa pos ini mereka buta. Silakan, giliranmu.
+planet.34.start.3.ring: Semua jalan bertemu di tengah. Unit pangkat 2 mengusir mereka dari sana.
+planet.34.claim.1.hood: Wah, kamu sudah sering begini, ya.
+planet.34.win.1.ring: Kerja bagus. Dari sisi ini jalan ke markasnya sudah terbuka.
+planet.34.win.2.hood: Ingatkan aku: jangan pernah mencuri darimu.
+
+planet.48: Planet sunyi
+planet.48.card: Di sini energi yang menang:|13 per giliran, sebelum Biru.
+planet.48.start.1.hood: Ini juga punyaku dulu. Tempatku yang sunyi. Aku ke sini kalau mau berpikir.
+planet.48.start.2.ring: Dan mereka ambil juga?
+planet.48.start.3.hood: Pertama markasku, lalu kesunyianku. Tolong rebut lagi untukku, ya.
+planet.48.start.4.ring: Kamu menang dengan 13 energi per giliran. Karang tak pernah tumbuh di panel.
+planet.48.claim.1.hood: Jangan berisik. Ini planet sunyi.
+planet.48.win.1.hood: Dengar. Sudah sunyi lagi.
+planet.48.win.2.hood: Aku lupa, sunyi itu ternyata membosankan.
+planet.48.win.3.ring: Kamu selangkah lebih dekat ke markasnya.
+
+planet.49: Markas curian
+planet.49.card: Rebut lagi markasnya. Menaranya|menjaga markas, bukan pintunya.
+planet.49.start.1.hood: Itu dia. Markasku. Lihat, sedih sekali mukanya.
+planet.49.start.2.ring: Penjagaannya ketat. Tak usah buru-buru, rebut dulu lahan di sekitarnya.
+planet.49.start.3.ring: Menara menahan unit pangkat 1 dan 2, juga di sebelahnya. Pintu dan markasnya tak dijaga.
+planet.49.falls.1.hood: Pintunya. Tolong, hati-hati pintunya.
+planet.49.win.1.ring: Kamu berhasil. Aku periksa catatannya dulu. Barangkali ketahuan siapa malingnya.
+planet.49.win.2.ring: Aneh. Pemilik markas ini cuma satu, dari hari pertama sampai sekarang.
+planet.49.win.3.ring: Tudung. Ini tak pernah dicuri. Kamu suruh kami lawan pasukanmu sendiri.
+planet.49.win.4.hood: Dicuri itu kata yang berat. Anggap saja: aku meleng sebentar.
+planet.49.win.5.ring: Jangan bilang ke aku. Bilang ke yang sudah bertarung untukmu.
+planet.49.win.6.hood: Kamu benar. Maaf. Tak ada yang mampir ke markas. Kalau dicuri, ramai.
+planet.49.win.7.hood: Lagi pula kamu hebat sekali tadi. Aku boleh ikut?
+planet.49.win.8.ring: Itu bukan keputusanku. Kamu yang memimpin kami.
+planet.49.win.9.hood: Kamu tak bilang apa-apa.
+planet.49.win.10.hood: Berarti tidak ditolak. Aku ambil jubahku dulu.

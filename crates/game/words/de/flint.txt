@@ -1,0 +1,58 @@
+# White shell
+galaxy.flint: Feuerstein
+galaxy.flint.loss.1.lady: Ah. Die Aussicht.
+
+planet.52: Neue Nachbarn
+planet.52.card: Sie war zuerst hier.|Dir gefällt es hier auch.
+planet.52.start.1.ring: Eine neue Galaxie. Sie sieht leer aus, und das hier ist ein guter Platz für unsere Basis.
+planet.52.start.2.lady: Verzeihung. Was ist das?
+planet.52.start.3.ring: Unsere Basis. Wir sind gerade angekommen.
+planet.52.start.4.lady: Sie ist schwarz. Sie hat Ecken. Und sie steht mir in der Aussicht.
+planet.52.start.4.lady bought=1: Die haben Sie gekauft. Das sieht man. Und sie steht mir in der Aussicht.
+planet.52.start.5.lady: Bitte entfernen Sie sie. Sonst tun wir es.
+planet.52.start.6.ring: Das Land der Dame liegt wie ein langes Band um dich herum. Schneide es durch, dann ist jeder Teil ärmer.
+planet.52.win.1.lady: Sie steht ja immer noch da.
+planet.52.win.2.hood: Sie ist sogar gewachsen.
+planet.52.win.3.lady: Sie hören von uns. In Schönschrift.
+
+planet.42: Der Garten
+planet.42.card: Deine Säulen werfen Schatten.|Sie kommt von zwei Seiten.
+planet.42.card bought=1: Deine Basis wirft Schatten.|Sie kommt von zwei Seiten.
+planet.42.start.1.lady: Ihre Säulen werfen Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
+planet.42.start.1.lady bought=1: Ihre Neuerwerbung wirft Schatten auf meinen Garten. Jeden Tag ab vier Uhr.
+planet.42.start.2.hood: Was wächst denn da?
+planet.42.start.3.lady: Nichts. Pflanzen würden die Linien stören.
+planet.42.start.4.ring: Zwei Gegner. Lass sie aneinander~geraten und nimm, was frei bleibt.
+planet.42.rival.1.lady: Gelb und Grün können sich nicht einigen, wo die Bank stehen soll. Sehen Sie bitte weg.
+planet.42.win.1.lady: Sie sind durch meinen Garten gelaufen.
+planet.42.win.2.hood: Ich bin auf dem Weg geblieben.
+planet.42.win.3.lady: Da ist kein Weg.
+planet.42.win.4.hood: Jetzt schon.
+
+planet.43: Die Terrasse
+planet.43.card: Hier sah sie so gern nichts.|Jetzt sieht sie dich.
+planet.43.start.1.lady: Von dieser Terrasse aus sah man gar nichts. Es war vollkommen.
+planet.43.start.2.lady: Jetzt sieht man Sie.
+planet.43.start.3.ring: Sie könnten die Stühle umdrehen.
+planet.43.start.4.ring: Die Gegner beginnen mit mehr Land als du. Die Felsnadeln in der Mitte halten niemanden auf.
+planet.43.win.1.lady: Im Abendlicht sind Ihre Säulen beinahe ...
+planet.43.win.1.lady bought=1: Im Abendlicht ist Ihre Basis beinahe ...
+planet.43.win.2.ring: Beinahe was?
+planet.43.win.3.lady: Nichts. Gehen Sie.
+
+planet.45: Beste Aussicht
+planet.45.card: Die beste Aussicht. Nimm sie,|dann muss sie mit dir reden.
+planet.45.start.1.ring: Ein Brief von ihr. „Sehr geehrte Nachbarn. Ziehen Sie fort. Mit freundlichen Grüßen.“
+planet.45.start.2.hood: Die Handschrift ist wirklich schön.
+planet.45.start.3.ring: Hier wohnt sie, wegen der besten Aussicht von allen. Nimm sie ihr, dann muss sie mit uns reden.
+planet.45.start.4.ring: Das Land hat drei Arme. Wer die Mitte hält, hält alle drei.
+planet.45.claim.1.lady: Sie stehen im Bild!
+planet.45.win.1.lady: Jetzt haben Sie die beste Aussicht. Und ich habe keine.
+planet.45.win.2.ring: Sie können sie zurückhaben. Wir wollen nur einen Platz zum Bleiben.
+planet.45.win.3.lady: Einfach so?
+planet.45.win.4.lady: Dann bleiben Sie. Aber ein wenig weiter links. Noch etwas. Halt.
+planet.45.win.5.lady: Sehen Sie. Ihre Säule steht nicht mehr in der Aussicht. Sie ist die Aussicht.
+planet.45.win.5.lady bought=1: Sehen Sie. Ihre Basis steht nicht mehr in der Aussicht. Sie ist die Aussicht.
+planet.45.win.6.hood: Und wo stehe ich?
+planet.45.win.7.lady: Hinter der Säule.
+planet.45.win.7.lady bought=1: Hinter der Basis.

@@ -1,0 +1,50 @@
+# Tether
+galaxy.amber: 호박석
+galaxy.amber.loss.1.officer: 방문이 종료되었습니다. 만족도 조사에 참여해 주시기 바랍니다.
+
+planet.51: 입국장
+planet.51.card: 더 가려면 여길 지나야 한다.|패널로 된 선이 가로막는다.
+planet.51.start.1.officer: 우주 정거장에 오신 것을 환영합니다. 허가증을 보여 주십시오.
+planet.51.start.2.ring: 그냥 지나가는 길입니다.
+planet.51.start.3.officer: 그러시면 통과 허가증이 필요합니다.
+planet.51.start.4.hood: 도서관 회원증은 있어.
+planet.51.start.5.ring: 선 위의 패널이 담당자의 드릴을 먹여 살려요. 차지하면 드릴이 멈춰요.
+planet.51.claim.1.officer: 선 뒤에서 기다려 주십시오. 선 뒤에서!
+planet.51.win.1.officer: 이렇게 그냥 들어오시면 안 됩니다.
+planet.51.win.2.ring: 벌써 들어왔습니다.
+planet.51.win.3.officer: 그러시면 창구로 가 주십시오. 아무 창구나 괜찮습니다.
+
+planet.36: 1번 창구
+planet.36.card: 1번 창구에서 도장 받기.|책상은 둘, 담당자는 하나.
+planet.36.start.1.ticket: 1번 창구입니다. 저희는 2번 창구 도장을 받아 오신 서류에만 도장을 찍습니다.
+planet.36.start.2.ring: 그러면 2번 창구는 어디에 도장을 찍습니까?
+planet.36.start.3.ticket: 저희 도장을 받아 오신 서류에만 찍습니다.
+planet.36.start.4.ring: 담당자의 기지는 둘, 광석도 따로예요. 하나를 빼앗아 문 닫게 하고, 그다음 나머지예요.
+planet.36.win.1.ticket: 도장 찍어 드렸습니다. 2번 창구에는 말씀하지 말아 주십시오.
+planet.36.win.2.hood: 나 펜 하나 가져왔어.
+planet.36.win.3.ring: 도로 갖다 놔.
+planet.36.win.4.hood: 두 자루 다?
+
+planet.37: 2번 창구
+planet.37.card: 2번 창구에서 도장 받기.|줄을 두 번 선다.
+planet.37.start.1.ticket: 2번 창구입니다. 1번 창구에서 보내서 오셨습니까?
+planet.37.start.2.hood: 응.
+planet.37.start.3.ticket: 1번 창구는 지금껏 아무도 보낸 적이 없습니다.
+planet.37.start.4.ring: 기지가 둘이면 광석도 두 배예요. 우리 땅은 잇지 마세요. 이으면 기지가 하나만 남아요.
+planet.37.win.1.ticket: 창구를 통째로 가져가셨습니다. 그런 경우의 양식은 없습니다.
+planet.37.win.2.hood: 그럼 만들어.
+planet.37.win.3.ticket: 새 양식이라니. 이날을 몇 년이나 기다렸습니다.
+
+planet.35: 마지막 관문
+planet.35.card: 다음 별들로 가는 관문.|랭크 3 하나가 막고 있다.
+planet.35.start.1.officer: 도장 두 개, 아주 좋습니다. 관문은 40년 뒤에 열립니다.
+planet.35.start.2.hood: 난 시간 많아.
+planet.35.start.3.ring: 우린 없어, 후드. 관문은 여기 본거지에서 여닫아요. 차지해서 직접 열죠.
+planet.35.start.4.ring: 랭크 3과 싸우지 마세요. 턴마다 전기 2, 광석 1을 먹어요. 뒤를 끊으면 불이 꺼져요.
+planet.35.claim.1.officer: 고객님은 9214번입니다. 번호를 부를 때까지 기다려 주십시오.
+planet.35.win.1.officer: 직접 여셨군요. 그러면 양식만 확인하면 됩니다.
+planet.35.win.2.officer: 아. 이건 잘못된 양식입니다.
+planet.35.win.3.hood: 고리, 숨 쉬어.
+planet.35.win.4.ring: 나는 숨 안 쉬어.
+planet.35.win.5.officer: 맞는 양식은 1번 창구에서 드립니다.
+planet.35.win.6.ring: 관문이 열렸어요. 앞장서 주세요. 다른 양식이 또 나오기 전에요.

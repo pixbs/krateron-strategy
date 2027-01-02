@@ -1,0 +1,50 @@
+# Tether. A counter is an «okienko».
+galaxy.amber: Bursztyn
+galaxy.amber.loss.1.officer: Wizyta dobiegła końca. Uprzejmie prosimy o ocenę obsługi.
+
+planet.51: Przybycie
+planet.51.card: Dalsza droga wiedzie tędy.|Zamyka ją rząd paneli.
+planet.51.start.1.officer: Witamy na stacji. Poproszę przepustkę.
+planet.51.start.2.ring: Chcemy tylko przejść.
+planet.51.start.3.officer: W takim razie potrzebna jest przepustka na przejście.
+planet.51.start.4.hood: Mam kartę biblioteczną.
+planet.51.start.5.ring: Panele na linii żywią jego świdry. Weź je, a świdry staną.
+planet.51.claim.1.officer: Proszę czekać za linią. Za linią!
+planet.51.win.1.officer: Tu nie można tak po prostu wejść.
+planet.51.win.2.ring: Właśnie weszliśmy.
+planet.51.win.3.officer: To proszę podejść do okienka. Obojętnie którego.
+
+planet.36: Okienko 1
+planet.36.card: Pieczątka z okienka 1.|Jeden urzędnik, dwa biurka.
+planet.36.start.1.ticket: Tu okienko 1. Stemplujemy tylko to, co ostemplowało okienko 2.
+planet.36.start.2.ring: A co stempluje okienko 2?
+planet.36.start.3.ticket: Tylko to, co ostemplowaliśmy my.
+planet.36.start.4.ring: Ma dwie bazy, a każda ma własną rudę. Weź jedną, potem drugą.
+planet.36.win.1.ticket: Oto pieczątka. Tylko proszę nie mówić okienku 2.
+planet.36.win.2.hood: Wziąłem długopis.
+planet.36.win.3.ring: Odłóż go.
+planet.36.win.4.hood: Oba?
+
+planet.37: Okienko 2
+planet.37.card: Pieczątka z okienka 2.|W kolejce stoisz dwa razy.
+planet.37.start.1.ticket: Tu okienko 2. Czy przysyła Państwa okienko 1?
+planet.37.start.2.hood: Tak.
+planet.37.start.3.ticket: Okienko 1 nigdy nikogo nie przysłało.
+planet.37.start.4.ring: Dwie bazy dają dwa razy więcej rudy. Nie łącz ziem, bo zostanie jedna baza.
+planet.37.win.1.ticket: Zajęli Państwo całe okienko. Na to nie ma formularza.
+planet.37.win.2.hood: To go zrób.
+planet.37.win.3.ticket: Nowy formularz. Czekałem na to latami.
+
+planet.35: Ostatnia brama
+planet.35.card: Brama do dalszych planet.|Drogę zamyka oddział rangi 3.
+planet.35.start.1.officer: Dwie pieczątki, bardzo dobrze. Brama otworzy się przed Państwem za czterdzieści lat.
+planet.35.start.2.hood: Mam czas.
+planet.35.start.3.ring: A my nie. Bramą steruje główna baza. Weź ją i otwórz bramę bez niego.
+planet.35.start.4.ring: Nie walcz z oddziałem rangi 3. Je 2 energii i 1 rudę na turę. Przetnij pasek ziemi za nim.
+planet.35.claim.1.officer: Mają Państwo numer 9214. Proszę czekać na swoją kolej.
+planet.35.win.1.officer: Otworzyli Państwo sami. To zostaje mi tylko sprawdzić formularz.
+planet.35.win.2.officer: Oj. To nie ten formularz.
+planet.35.win.3.hood: Pierścieniu, oddychaj.
+planet.35.win.4.ring: Ja nie oddycham.
+planet.35.win.5.officer: Właściwy wydaje okienko 1.
+planet.35.win.6.ring: Brama otwarta. Prowadź nas, zanim znajdzie się następny formularz.

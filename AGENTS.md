@@ -22,7 +22,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 7. Above about 800 hand-written lines: stop, merge what stands on its own, go on in a second pull request.
 8. `main` is red: that comes before everything else. Mend it or revert.
 9. A part, a shared change or a mend of `main` gets a small issue of its own first (`gh issue create`, same milestone), and its pull request closes that one. Only the last part closes the big issue.
-10. A feature with words comes in all languages, in the same pull request: `docs/words.md`, "A new line". Its issue says so, and has `crates/game/words/*.txt` and the four files of characters, `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}.txt`, under "Files". So two of those never run at the same time.
+10. A feature with words comes in all languages, in the same pull request: `docs/words.md`, "A new line". Its issue says so, and has `crates/game/words/*.txt` and the four files of characters, `crates/kit/sprites/letters-{ja,ko,zh-Hans,zh-Hant}.txt`, under "Files". Two of those may run side by side, the second one merges `main`: `docs/words.md`, "Side by side". A new galaxy has files of its own, so any number of them may: `docs/play.md`, "A level as text".
 
 ## Versions
 
@@ -54,7 +54,8 @@ Nobody answers questions during the build. A step that is refused is not worked 
 | The look of the planets of the five other races, do's and don'ts | `art/source/home-planets/README.md` |
 | The look of the pictures of the achievements, how to add one | `art/source/achievements/README.md` |
 | Every word a player sees or hears, one file for each language | `docs/words.md`, `crates/game/words` |
-| Who says what, and why a planet is fought for | `docs/story.md` |
+| The world, the figures, who talks how | `docs/story.md` |
+| A galaxy: its planets, how they are won, every word that is said | its page in `docs/systems` |
 | What goes to Apple and Google, and what their forms were told | `docs/app-store.md`, `docs/google-play.md` |
 | How achievements and leaderboards get into the stores | `docs/achievements.md`, `scripts/stores` |
 | How the planet is drawn, what is hard | `docs/engine.md` |

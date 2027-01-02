@@ -1,0 +1,52 @@
+# Stealth keep.
+galaxy.obsidian: Obsydian
+galaxy.obsidian.loss.1.hood: To była tylko rozgrzewka, tak?
+
+planet.47: Spotkanie
+planet.47.card: Jezioro i dwie drogi wokół.|Jedna baza, jeden rywal.
+planet.47.start.1.hood: Psst. Tutaj. Nie, nie patrz na mnie. Zachowuj się normalnie.
+planet.47.start.2.ring: Kapturze, wszyscy cię widzą. Tylko ty tu szepczesz.
+planet.47.start.3.hood: Szukam kogoś, kto umie walczyć. Umiesz? Powalcz z moimi, tylko troszeczkę.
+planet.47.start.4.ring: Wokół jeziora są dwie drogi. Jedną uderz, drugiej pilnuj.
+planet.47.rival.1.hood: Ostrożnie. To moje najlepsze oddziały.
+planet.47.win.1.hood: Umiesz. Masz tę robotę.
+planet.47.win.2.hood: Złodzieje ukradli mi bazę. Moją piękną bazę. Od tamtej pory nie śpię.
+planet.47.win.3.ring: A kiedy to było?
+planet.47.win.4.hood: Dziś rano.
+
+planet.34: Czatownia
+planet.34.card: Ze środka widać każdą drogę.|W środku są niebiescy.
+planet.34.start.1.hood: Z tej planety złodzieje pilnują drogi do mojej bazy.
+planet.34.start.2.ring: Ma rację. Bez niej są ślepi. Twój ruch.
+planet.34.start.3.ring: Wszystkie drogi schodzą się w środku. Oddział rangi 2 wygoni ich stamtąd.
+planet.34.claim.1.hood: Widzę, że to nie twój pierwszy raz.
+planet.34.win.1.ring: Świetnie. Z tej strony droga do jego bazy stoi otworem.
+planet.34.win.2.hood: Przypomnij mi, żebym nigdy cię nie okradał.
+
+planet.48: Cicha planeta
+planet.48.card: Tu liczy się energia: 13 na turę,|zanim niebiescy wezmą ziemię.
+planet.48.start.1.hood: Ta planeta też była moja. Moja cicha planeta. Przylatywałem tu pomyśleć.
+planet.48.start.2.ring: I ją też ukradli?
+planet.48.start.3.hood: Najpierw bazę, potem ciszę. Odzyskaj mi ją, proszę.
+planet.48.start.4.ring: Wygrasz, gdy dojdziesz do 13 energii na turę. Iglice rosną na pustej ziemi, ale nie na panelach.
+planet.48.claim.1.hood: Nie tak głośno. To cicha planeta.
+planet.48.win.1.hood: Słyszysz? Znowu cisza.
+planet.48.win.2.hood: Już zapomniałem, jakie to nudne.
+planet.48.win.3.ring: Jesteśmy o krok bliżej jego bazy.
+
+planet.49: Skradziona baza
+planet.49.card: Odzyskaj jego bazę. Wieża|pilnuje jej, ale nie drzwi.
+planet.49.start.1.hood: Oto ona. Moja baza. Widzisz, jaka jest smutna?
+planet.49.start.2.ring: Dobrze jej pilnują. Nie spiesz się, najpierw zajmij ziemię wokół.
+planet.49.start.3.ring: Wieża zatrzymuje oddziały rangi 1 i 2 na swoim polu i obok. Drzwi i baza stoją otworem.
+planet.49.falls.1.hood: Drzwi. Proszę, uważaj na drzwi.
+planet.49.win.1.ring: Udało się! Zajrzę do zapisków. Może się dowiemy, kim są złodzieje.
+planet.49.win.2.ring: Dziwne. Ta baza miała zawsze jednego właściciela, od pierwszego dnia do dziś.
+planet.49.win.3.ring: Kapturze. Nikt jej nie ukradł. Napuściłeś nas na swoich.
+planet.49.win.4.hood: „Skradziona” to za dużo powiedziane. Powiedzmy, że na chwilę odwróciłem wzrok.
+planet.49.win.5.ring: Nie mów tego mnie. Powiedz temu, kto za ciebie walczył.
+planet.49.win.6.hood: Masz rację. Przepraszam. Zwykłej bazy nikt nie odwiedza. Do skradzionej od razu ktoś przyleci.
+planet.49.win.7.hood: A tobie tak dobrze szło. Weźmiesz mnie ze sobą?
+planet.49.win.8.ring: Nie ja o tym decyduję. To ty nas prowadzisz.
+planet.49.win.9.hood: Milczysz.
+planet.49.win.10.hood: Czyli to nie jest „nie”. Idę po płaszcz.

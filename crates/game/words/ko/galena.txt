@@ -1,0 +1,45 @@
+# Saucer
+galaxy.galena: 방연석
+galaxy.galena.begin.1.ring: 옛날엔 여기 주민이 살았어요. 다들 떠났는데, 기계한테는 아무도 말을 안 했어요.
+galaxy.galena.begin.2.hood: 집에 아무도 없어? 마음에 안 들어. 너무 깔끔해.
+galaxy.galena.begin.3.ring: 기계들이 날마다 땅을 넓혀요. 누군가 꺼 줘야 해요.
+galaxy.galena.loss.1.machine: 재방문 환영. 자리 보관 중.
+
+planet.38: 밭
+planet.38.card: 기계들은 심고 또 심는다.|날마다 밭이 넓어진다.
+planet.38.start.1.machine: 심기. 물 주기. 거두기. 창고 가득 참. 버리기. 심기.
+planet.38.start.2.hood: 저기요?
+planet.38.start.3.machine: 12번 밭에 미확인 물체. 잡초로 판정. 잡초 제거.
+planet.38.start.4.ring: 기계는 네가 누군지 몰라. 시킨 순서대로만 해. 끝나면 처음부터 또 하고.
+planet.38.start.5.ring: 기계는 뾰족바위를 치울 때마다 광석 2를 벌어요. 우리가 먼저 치우죠.
+planet.38.claim.1.machine: 심기. 물 주기. 잡초 발견. 잡초 다수 발견.
+planet.38.win.1.machine: 밭 없음. 밭으로 이동. 밭 없음. 밭으로 이동.
+planet.38.win.2.ring: 누가 멈춰 줄 때까지 저 말만 할 거예요.
+planet.38.win.3.hood: 나보고 잡초래.
+
+planet.39: 정비소
+planet.39.card: 고치려고 부순다.|턴마다 광석 12면 이긴다.
+planet.39.start.1.machine: 고장 부품 발견. 수리. 고장 부품 없음. 부품 부수기.
+planet.39.start.2.hood: 방금 자기가 부순 거 아냐?
+planet.39.start.3.ring: 고치는 게 일이에요. 그러니 고장 난 게 있어야 해요. 몇 년째 저래요.
+planet.39.start.4.ring: 여기선 광석으로 이겨요. 턴마다 12. 드릴 하나가 전기 3을 먹으니, 땅부터예요.
+planet.39.claim.1.machine: 고장 부품 발견. 고장 부품 발견. 고장 부품 발견.
+planet.39.win.1.machine: 고장 부품 없음. 찾기. 고장 부품 없음. 찾기.
+planet.39.win.2.hood: 내 망토에 구멍이 났어.
+planet.39.win.3.machine: 고장 부품 발견.
+
+planet.50: 본관
+planet.50.card: 모든 명령은 여기서 나온다.|차지하면 기계들이 듣는다.
+planet.50.start.1.machine: 주민에게 질문. 이제 그만해도 되는가. 응답 없음. 계속.
+planet.50.start.2.ring: 그래서였군요. 누가 그만하라고 할 때까지 계속하라고 시킨 거예요.
+planet.50.start.3.hood: 그만!
+planet.50.start.4.machine: 본관에서 온 목소리 아님. 계속.
+planet.50.start.5.ring: 본관 주인의 말만 들어요. 그 주인이 그쪽이어야 해요.
+planet.50.start.6.ring: 패널이 기계의 드릴을 먹여 살려요. 패널을 차지하면 드릴이 멈춰요.
+planet.50.claim.1.machine: 문 앞에 미확인 물체. 주민인가. 응답 없음. 계속.
+planet.50.win.1.machine: 주민에게 질문. 이제 그만해도 되는가.
+planet.50.win.2.ring: 지금 본관의 주인은 그쪽이에요. 그쪽한테 묻는 거예요.
+planet.50.win.3.machine: 응답 확인. 이제 그만함.
+planet.50.win.4.machine: 밭 끔. 정비소 끔. 불 끔.
+planet.50.win.5.machine: 불 하나는 켜 둠. 이유: 누가 집에 돌아올지도 모름.
+planet.50.win.6.hood: 바이저에 뭐가 들어갔어. 나 보지 마.

@@ -1,0 +1,49 @@
+galaxy.amber: 琥珀
+galaxy.amber.loss.1.officer: 您的案件已辦理完畢。請填寫滿意度調查。
+
+planet.51: 抵達
+planet.51.card: 要往前走，一定得經過這裡。|光能板排成一條線，擋住了路。
+planet.51.start.1.officer: 歡迎蒞臨太空站。請出示通行證。
+planet.51.start.2.ring: 我們只是路過。
+planet.51.start.3.officer: 那麼，請出示路過許可證。
+planet.51.start.4.hood: 我有借書證。
+planet.51.start.5.ring: 那條線上的光能板養著辦事員的鑽機。拿下它們，鑽機就停了。
+planet.51.claim.1.officer: 請在等候線後方排隊。請退到線後！
+planet.51.win.1.officer: 您不能就這樣走進來。
+planet.51.win.2.ring: 我們已經走進來了。
+planet.51.win.3.officer: 那麼，請到櫃檯辦理。哪個櫃檯都可以。
+
+planet.36: 1號櫃檯
+planet.36.card: 要去1號櫃檯蓋一個章。|一位辦事員，兩張桌子。
+planet.36.start.1.ticket: 這裡是1號櫃檯。2號櫃檯蓋過章的，本櫃才蓋章。
+planet.36.start.2.ring: 那2號櫃檯蓋什麼？
+planet.36.start.3.ticket: 本櫃蓋過章的。
+planet.36.start.4.ring: 他有兩座基地，礦石各算各的。先關閉一座，再關閉另一座。
+planet.36.win.1.ticket: 您的章蓋好了。請不要告訴2號櫃檯。
+planet.36.win.2.hood: 我拿了一支筆。
+planet.36.win.3.ring: 放回去。
+planet.36.win.4.hood: 兩支都要喔？
+
+planet.37: 2號櫃檯
+planet.37.card: 還要去2號櫃檯蓋一個章。|你得排兩次隊。
+planet.37.start.1.ticket: 這裡是2號櫃檯。是1號櫃檯請您過來的嗎？
+planet.37.start.2.hood: 對啊。
+planet.37.start.3.ticket: 1號櫃檯從來沒有請誰過來。
+planet.37.start.4.ring: 我們有兩座基地，礦石就有兩份。兩塊地不要連起來，一連就只剩一座了。
+planet.37.win.1.ticket: 您把整個櫃檯都拿下了。這種情況沒有表格可以填。
+planet.37.win.2.hood: 那就做一張嘛。
+planet.37.win.3.ticket: 一張新表格。這一天，我等了好多年。
+
+planet.35: 最後一道門
+planet.35.card: 門後是別的星球。|一支3級小隊擋在路上。
+planet.35.start.1.officer: 兩個章，很好。四十年後，大門將為您開啟。
+planet.35.start.2.hood: 我有的是時間。
+planet.35.start.3.ring: 我們沒有。大門由這裡的主基地控制。拿下它，自己開門。
+planet.35.start.4.ring: 不要跟3級小隊硬碰硬。它每回合吃2點能量和1塊礦石。切斷它背後那條細長的地。
+planet.35.claim.1.officer: 您是9214號。請耐心等候叫號。
+planet.35.win.1.officer: 您自己把門打開了。那我只需要核對您的表格。
+planet.35.win.2.officer: 不好意思，這張表格不對。
+planet.35.win.3.hood: 小環，深呼吸。
+planet.35.win.4.ring: 我不呼吸。
+planet.35.win.5.officer: 正確的表格，請到1號櫃檯領取。
+planet.35.win.6.ring: 門開了。快帶我們過去，免得又多出一張表格。

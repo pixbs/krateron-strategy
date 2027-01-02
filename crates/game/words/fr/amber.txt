@@ -1,0 +1,50 @@
+# Tether.
+galaxy.amber: Ambre
+galaxy.amber.loss.1.officer: Votre visite est terminée. Merci de nous laisser votre avis.
+
+planet.51: L’arrivée
+planet.51.card: La route passe par ici.|Une ligne de panneaux la barre.
+planet.51.start.1.officer: Bienvenue à la station. Votre laissez-passer, je vous prie.
+planet.51.start.2.ring: Nous voulons seulement passer.
+planet.51.start.3.officer: Il vous faut donc un laissez-passer pour passer.
+planet.51.start.4.hood: J’ai une carte de bibliothèque.
+planet.51.start.5.ring: Les panneaux de la ligne nourrissent ses foreuses. Prends-les, et ses foreuses s’arrêtent.
+planet.51.claim.1.officer: Veuillez attendre derrière la ligne. Derrière la ligne !
+planet.51.win.1.officer: On n’entre pas ici comme ça.
+planet.51.win.2.ring: Apparemment, si.
+planet.51.win.3.officer: Alors veuillez vous présenter à un guichet. N’importe lequel.
+
+planet.36: Le guichet 1
+planet.36.card: Un tampon du guichet 1.|Un seul agent, deux guichets.
+planet.36.start.1.ticket: Ici le guichet 1. Nous ne tamponnons que ce que le guichet 2 a tamponné.
+planet.36.start.2.ring: Et le guichet 2, il tamponne quoi ?
+planet.36.start.3.ticket: Uniquement ce que nous avons tamponné.
+planet.36.start.4.ring: Il a deux bases, et chacune a son propre minerai. Ferme un guichet, puis l’autre.
+planet.36.win.1.ticket: Voici votre tampon. N’en dites rien au guichet 2, je vous prie.
+planet.36.win.2.hood: J’ai pris un stylo.
+planet.36.win.3.ring: Repose-le.
+planet.36.win.4.hood: Les deux ?
+
+planet.37: Le guichet 2
+planet.37.card: Un tampon du guichet 2.|Tu fais la queue deux fois.
+planet.37.start.1.ticket: Ici le guichet 2. C’est le guichet 1 qui vous envoie ?
+planet.37.start.2.hood: Oui.
+planet.37.start.3.ticket: Le guichet 1 n’a jamais envoyé personne.
+planet.37.start.4.ring: Deux bases donnent deux fois plus de minerai. Ne relie pas tes deux terrains : il ne resterait qu’une base.
+planet.37.win.1.ticket: Vous avez pris le guichet tout entier. Il n’y a pas de formulaire pour ça.
+planet.37.win.2.hood: Alors fais-en un.
+planet.37.win.3.ticket: Un nouveau formulaire. J’attends ce jour depuis des années.
+
+planet.35: La dernière porte
+planet.35.card: La porte vers d’autres planètes.|Un rang 3 barre le passage.
+planet.35.start.1.officer: Deux tampons, c’est parfait. La porte s’ouvrira pour vous dans quarante ans.
+planet.35.start.2.hood: J’ai le temps.
+planet.35.start.3.ring: Pas nous. La porte se commande depuis la base principale, ici. Prends-la, et ouvre toi-même.
+planet.35.start.4.ring: N’affronte pas le rang 3. Il mange 2 d’énergie et 1 de minerai par tour. Coupe l’étroite bande de terrain derrière lui.
+planet.35.claim.1.officer: Vous avez le numéro 9 214. Veuillez attendre votre tour.
+planet.35.win.1.officer: Vous avez ouvert vous-même. Il ne me reste donc qu’à vérifier votre formulaire.
+planet.35.win.2.officer: Oh. Ce n’est pas le bon formulaire.
+planet.35.win.3.hood: Anneau, respire.
+planet.35.win.4.ring: Je ne respire pas.
+planet.35.win.5.officer: Le bon se retire au guichet 1.
+planet.35.win.6.ring: La porte est ouverte. Fais-nous passer, avant qu’il y ait un autre formulaire.
