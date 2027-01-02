@@ -323,6 +323,7 @@ impl Space {
             let own = match form {
                 // Where a window is low they have no room below each other, or above the second sun.
                 0 if is_low => [[-0.38, -up], [0.38, -up]],
+                1 if is_low => [[-0.1, 0.52], OWN[form][1]],
                 2 if is_low => [OWN[form][0], [0.15, 1.]],
                 _ => OWN[form],
             };
