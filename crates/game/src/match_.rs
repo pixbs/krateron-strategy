@@ -4,7 +4,7 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
-use planet::build::world::{Look, Looks, Race};
+use planet::build::world::{Dress, Look, Looks};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
@@ -27,6 +27,8 @@ pub(crate) const EASIER: i32 = 5;
 pub(crate) struct Scenery {
     pub looks: Looks,
     pub home: Home,
+    /// It opens with north up, whoever plays where.
+    pub north: bool,
 }
 
 impl Scenery {
@@ -303,11 +305,9 @@ impl Match {
         self.terms.scenery
     }
 
-    /// The race of the first rival. Without one the planet is all basalt.
-    pub(crate) fn opponent(&self) -> Race {
-        self.rivals
-            .first()
-            .map_or(Race::Basalt, |rival| self.terms.scenery.looks[rival.side as usize].buildings)
+    /// The units of the first rival. Without one the planet is all basalt.
+    pub(crate) fn opponent(&self) -> Dress {
+        self.rivals.first().map_or(Dress::Basalt, |rival| self.terms.scenery.looks[rival.side as usize].units)
     }
 
     /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has
