@@ -32,17 +32,16 @@ function tell() {
 }
 speak()
 
-// The sketch: a state of the game, a screen, and how all galaxies are drawn.
-const scene = true, chosen = { state: 'three', place: 'all', version: '0' }, row = document.getElementById('sketch')
-const begin = () => { write(`sketch-${chosen.version === '1' ? 'b-' : ''}${chosen.state}-${chosen.place}`); game.start_scene() }
+// The sketch: a state of the game and a screen. Home won shows how the next galaxy comes.
+const scene = true, chosen = { state: 'new', place: 'map' }, row = document.getElementById('sketch')
+const begin = () => { write(`sketch-${chosen.state}-${chosen.state === 'one' && chosen.place === 'map' ? 'comes' : chosen.place}`); game.start_scene() }
 const mark = () => { for (const key of row.querySelectorAll('button')) key.ariaPressed = chosen[key.dataset.kind] === key.value }
 row.addEventListener('click', ({ target }) => {
   const key = target.closest('button')
   if (!key) return
   chosen[key.dataset.kind] = key.value
-  // The other drawing is seen where one stands now.
-  if (key.dataset.kind === 'version') game.version(Number(key.value))
-  else { begin(); measure() }
+  begin()
+  measure()
   mark()
   canvas.focus()
   wake()

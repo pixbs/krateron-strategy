@@ -93,6 +93,8 @@ pub(crate) struct Shared {
     pub save: Save,
     /// The level that was played last, since the app was opened.
     pub last: Option<u32>,
+    /// The galaxy from which free play or the weekly planet was opened.
+    pub page: Option<usize>,
 }
 
 impl Shared {
@@ -116,6 +118,7 @@ impl Shared {
             news: None,
             levels,
             last: save.playing.as_ref().map(Match::level),
+            page: None,
             save,
         };
         new.set_free(new.last.and_then(Free::of));

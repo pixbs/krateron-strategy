@@ -258,10 +258,3 @@ pub extern "C" fn control(line: usize) {
 pub extern "C" fn said() -> *const u8 {
     hand_over(with(|shell| shell.game.said()))
 }
-
-/// Of the sketch: how all galaxies are drawn.
-#[unsafe(no_mangle)]
-pub extern "C" fn version(number: u32) {
-    game::show_version(number as u8);
-    input(Input::Still(false));
-}

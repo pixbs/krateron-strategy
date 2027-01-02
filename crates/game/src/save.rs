@@ -66,8 +66,6 @@ pub struct Save {
     /// Seconds played.
     pub played: f64,
     pub later: Later,
-    /// Of the sketch, not in the text: whether a planet was won in good time, and without a loss.
-    pub lights: BTreeMap<u32, [bool; 2]>,
 }
 
 /// What a later version wrote and this one does not know. A device that is behind takes nothing away from the others.
@@ -151,7 +149,6 @@ impl Default for Save {
             outside: false,
             played: 0.,
             later: Later::default(),
-            lights: BTreeMap::new(),
         }
     }
 }
@@ -386,12 +383,6 @@ impl Save {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
     }
 
-    /// Won, in good time, no unit lost, won hard.
-    pub fn lights(&self, planet: &Level) -> [bool; 4] {
-        let [time, units] = self.lights.get(&planet.id).copied().unwrap_or_default();
-        [self.has_won(planet), time, units, self.hard.contains_key(&planet.id)]
-    }
-
     /// The planet as the map shows it: as the best match left it, else as it begins.
     pub fn stands<'a>(&'a self, planet: &'a Level) -> &'a State {
         self.won.get(&planet.id).unwrap_or(&planet.first)
@@ -499,9 +490,6 @@ impl Save {
         if id >= FREE {
             return Some(Win { score, coins: 0, gives: None });
         }
-        let now = [par.is_some_and(|par| score.turns.count <= par), score.units.count == 0];
-        let lights = self.lights.entry(id).or_default();
-        *lights = [0, 1].map(|i| lights[i] || now[i]);
         let open = |save: &Save| -> Vec<u32> {
             planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
         };
