@@ -1,16 +1,17 @@
-promotion: Estrategia por turnos en un pequeño planeta. Toma terreno, mineral y bases.
+promotion: Estrategia por turnos en pequeños planetas. Toma terreno, mineral y bases. A solas, o hasta cuatro personas en el mismo dispositivo.
 
-Cada partida es un pequeño planeta, y todo su terreno se puede tomar.
+Cada partida es un pequeño planeta. Alguien vive allí, y todo el terreno se puede tomar.
 
 Tus unidades avanzan a casillas nuevas, y esas casillas son tuyas. El terreno y los paneles dan energía; las bases y los taladros dan mineral. Con mineral se compran unidades, y la energía las mantiene encendidas. Si gastas demasiado, una unidad se apaga.
 
-- Seis galaxias con 21 planetas. Los primeros son pequeños y enseñan una cosa a la vez.
-- Seis pueblos, cada uno con sus edificios, sus unidades y su planeta.
-- Siete personajes con algo que decir, desde Ring, tu guía, hasta una máquina atascada en un bucle.
-- Diez habilidades. Un planeta ganado puede darte una para siempre.
-- Juego libre: un planeta nuevo cada vez. Con su número, un amigo juega en el mismo.
+- {galaxies} galaxias, {systems} sistemas solares, {planets} planetas. Los primeros son pequeños y enseñan una cosa a la vez.
+- Una historia en cada planeta. Te esperan un farero que alumbra hacia adentro, una posadera con huéspedes demasiado llenos para levantarse y una máquina atascada en un bucle.
+- Seis pueblos, cada uno con sus edificios y sus unidades. Algunos se han intercambiado las casas.
+- Algunos planetas están cubiertos de niebla. En otros hay que aguantar hasta que acabe el último turno.
+- Habilidades: un planeta ganado puede darte una para siempre.
+- Juego libre: un planeta nuevo cada vez, de una a cuatro personas en un solo dispositivo. Con su número, un amigo juega en el mismo planeta. El juego ocupa el lugar de quien falte.
 - El planeta semanal: el mismo para todos, un intento al día, uno nuevo cada domingo.
-- 32 logros, dos clasificaciones y un solo progreso en todos tus dispositivos, con Game Center y iCloud.
+- Logros, dos clasificaciones y un solo progreso en todos tus dispositivos, con Game Center y iCloud.
 - «Deshacer» anula todo lo que hiciste en tu turno.
 - Puntos por cada planeta y un modo difícil para los que ya conoces.
 

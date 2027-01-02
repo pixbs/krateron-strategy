@@ -138,7 +138,9 @@ impl Row {
     /// The planet as this row plays it.
     fn level(&self, level: &Level) -> Level {
         let mut level = if self.hard { level.hard.as_deref().unwrap_or(level) } else { level }.clone();
-        if let Some(skills) = self.skills {
+        // Where nothing can be bought nothing is learnt either.
+        let closed = level.first.allow.is_empty() && learnable(&level.first, Side::Red).is_empty();
+        if let Some(skills) = self.skills.filter(|_| !closed) {
             level.first.own_skills[Side::Red as usize] = Some(skills.to_vec());
         }
         level
@@ -554,7 +556,11 @@ fn look_for(state: &State, buys: bool) -> Command {
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
 fn play_weeks(games: u32) -> Outcome {
     let phone = screen("phone")?;
-    let levels: Vec<Level> = weeks().map(|(free, par)| Level { par: Some(par), ..free.level() }).collect();
+    let level = |(free, par): (Free, u32)| {
+        let level = free.level();
+        Level { par: Some(par), first: State { skills: Skill::FIRST.to_vec(), ..level.first }, ..level }
+    };
+    let levels: Vec<Level> = weeks().map(level).collect();
     let mut ends = shared(levels.len() as u32 * games, None, |job| {
         let level = &levels[(job / games) as usize];
         one_game(level, Bot::Good, seed(level.id, job % games), MOST)
@@ -789,7 +795,7 @@ fn play_towers(planets: u32) {
 
 /// A greedy side that can learn a skill more against two that cannot: `docs/more.md`, "The new ten". All have the first
 /// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
-/// side did not learn it both are one match.
+/// side did not learn it both are mostly one match.
 fn play_each(planets: u32, named: Option<Skill>) {
     println!(
         "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
@@ -936,9 +942,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played
 }
 
-/// What this side can learn, but for towers.
+/// What this side can learn, but for the chain of towers.
 fn no_towers(state: &State) -> Vec<Skill> {
-    learnable(state, state.side).iter().copied().filter(|&skill| skill < Skill::Tower).collect()
+    let towers = Skill::Tower.place().0;
+    learnable(state, state.side).iter().copied().filter(|skill| skill.place().0 != towers).collect()
 }
 
 /// The greedy rival without a thought of towers. What it leaves goes into a tower that is clearly worth it, or into

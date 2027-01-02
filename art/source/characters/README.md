@@ -18,11 +18,11 @@ The figures of the stories:
 | Hat | the commander | a head of stone under a general's hat, the voice is his moustache | the desert fortress |
 | Kettle | the innkeeper | an old copper kettle on the collar of a host with apron and towel, the voice is the steam over its spout | Salt |
 | Cage | the keeper of a rare bird | an old brass bird cage on a keeper's shoulders, its door open, the voice sits on the empty perch | Agate |
-| Lamp | the keeper of a lighthouse | the lantern of a lighthouse on a seaman's jumper, the voice in the beam that falls inwards on his book | Jet |
-| Bellows | the smith | the bellows of a forge on shoulders of heavy plate, the voice in the folds of the leather | Clay |
-| Level | a surveyor | a spirit level of an old instrument on its tripod: a bent glass on a ruled bar, the voice in the bubble | Chalk |
-| Needle | a collector of sounds | the sound box of an old gramophone on its bent arm, over a record. The voice stands in the groove under the needle | Quartz |
-| Plug | an operator | a plug on its cord over an old telephone exchange, the voice is the bare wire between cord and plug | Coral |
+| Lamp | the keeper of a lighthouse | a head in a sou'wester on a seaman's jumper, his visor is the lens of a lighthouse. The voice stands in the clear belt between its rings | Jet |
+| Bellows | the smith | an iron hat over a face of leather in the folds of a bellows, a riveted board for a jaw, on shoulders of heavy plate. The voice stands in the widest fold | Clay |
+| Level | a surveyor | a theodolite with its handle, its telescope and its keys, on the shoulders of a vest with pale bands. The voice stands on its screen | Chalk |
+| Needle | a collector of sounds | the horn of a gramophone on a neck of brass pipe, over a coat with a scarf. His records look out of the satchel on his back. The voice stands in the throat of the horn | Quartz |
+| Plug | an operator | an old telephone that stands like a candlestick, on a uniform whose braid is the cords of an exchange. The voice stands in the cup one speaks into | Coral |
 
 ![the figures of the stories, calm](look/calm-story.png)
 
@@ -70,11 +70,11 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Hat | 40 | 10: five turns of the head, level and nodding |
 | Kettle | 40 | 10: five turns, the lid shut and hopping |
 | Cage | 39 | 9: three turns × three places of the swing |
-| Lamp | 45 | 15: three turns of the lens × five turns |
+| Lamp | 45 | 15: three steps of a nod × five turns. He looks up while he speaks |
 | Bellows | 45 | 15: it breathes, three steps from narrow to wide × five turns |
-| Level | 40 | 10: five turns, level and tilted a little. The bubble runs to where the glass is highest, so the wave stays level |
-| Needle | 46 | 15: five turns × three of the label |
-| Plug | 40 | 10: five turns, drawn back and reaching out |
+| Level | 40 | 10: five turns, the telescope level and raised a little |
+| Needle | 40 | 10: five turns, upright and tilted to listen |
+| Plug | 40 | 10: five turns, the receiver on its hook and a hop higher |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
@@ -99,11 +99,11 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
 | Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | puffs that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))`, its last 12 lines at both ends thinner |
 | Cage | 19 | 16 | 4 | 5 | on the perch of the swing, behind the bars in front and before those at the back. It leans with the swing | chimes 8 lines wide, every second line .4, each rings out for itself: `k = floor(q/4)`, `u = 2.2t + hash(5.1k)`, `(.25 + .75 (1 - part of u after the point)^1.3) · (.55 + .45 hash(k + 2.9 floor(u)))`, round from one chime to the next |
-| Lamp | 18 | 11 | 3 | 6 | on glass, the beam in the lantern | light on fine lines of glass, it swells along them: `(.06 + .94 sin(1.05q)²) · (.35 + .65 abs(sin(.11q - 3t)))` |
-| Bellows | 26 | 13 | 4 | 6 | on glass, the leather between the boards | gusts that run to the nozzle, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
-| Level | 22 | 6.5 | 0 | 3 | on glass, the bubble | a rule. One column of three is a mark, each fifth mark a long one, the rest .7 as high. They rise by quarters, from the middle to both ends alike: `i = abs(2q)`, `abs(sin(.25i - 6t)) · (.65 + .35 abs(sin(.1i + 2.3t)))` |
-| Needle | 25 | 10 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
-| Plug | 19 | 15 | 3 | 4 | in the open | a call that rings, then nothing, along the wire to the plug: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
+| Lamp | 21 | 10 | 3 | 4.5 | on glass, the belt of the lens | light on fine lines of glass, it swells along them: `(.06 + .94 sin(1.05q)²) · (.35 + .65 abs(sin(.11q - 3t)))` |
+| Bellows | 24 | 9.5 | 4 | 4 | on glass, the widest fold | gusts that run through it, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
+| Level | 16 | 9 | 0 | 4 | on glass, the screen | a rule. One column of three is a mark, each fifth mark a long one, the rest .7 as high. They rise by quarters, from the middle to both ends alike: `i = abs(2q)`, `abs(sin(.25i - 6t)) · (.65 + .35 abs(sin(.1i + 2.3t)))` |
+| Needle | 20 | 13 | 3 | 5.5 | on glass, the throat of the horn | each note bites at its front and fades behind it. They run on, and every two seconds the record jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
+| Plug | 19 | 13 | 3 | 5.5 | on glass, the cup one speaks into | a call that rings, then nothing, from one end to the other: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 

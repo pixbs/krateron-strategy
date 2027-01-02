@@ -85,6 +85,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 佔地{percent}%
+key.hold-out: 堅守
 key.ground: 地表
 key.colours: 顏色
 seat.sharp: 智力{sharp}
@@ -272,7 +273,7 @@ wins.name: {side}{turns}回合後獲勝
 wins.name turns=1: {side}下回合獲勝
 wins.text: 快去搶地，別讓他們佔夠。
 can-win.name: 你可以獲勝了
-can-win.text: 可以現在獲勝，也可以繼續，直到佔領整顆星球。多打幾回合，分數也不會少。
+can-win.text: 可以現在獲勝，也可以繼續，直到佔領整顆星球。從現在起多打幾回合，分數也不會少。
 hold.name: 土地夠了
 hold.text: 再守{turns}回合，你就贏了。
 cut.name: 土地被切斷
@@ -412,12 +413,14 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3個對手
 gift.sharp: 聰明對手
+gift.fog: 霧
 gift.hold: 堅守
 gift.end: 大家
 gift-text.free: 沒有名字的星球。
 gift-text.size-6: 自由模式裡有大小6的星球。
 gift-text.rivals-3: 自由模式裡可以有第三個對手。
 gift-text.sharp: 自由模式裡有最聰明的對手。
+gift-text.fog: 自由模式裡可以有霧。
 gift-text.hold: 自由模式裡有新的目標。
 gift-text.end: 商店裡有大家的小隊和建築。
 
@@ -556,6 +559,76 @@ guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級�
 guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
 guide.hold-out: 有的星球，守得住就贏：到最後一回合結束，還剩一座基地就行。守了幾回合，看星球周圍的進度條。有標記的格子，下回合對手的小隊會過來。那裡先有小隊或建築，它就來不了。
 
+# FAVOURS: 小忙 個, one does it 幫忙. A match is 一局.
+# Those who have no story yet: Level, Needle, Cage and Plug say 我 and 您. Level counts, Needle hears: 好聽, a take 一遍. Cage
+# whispers, 噓. Plug is an exchange: 接通. Bellows 我, 你, short and kind.
+key.favours: 幫個小忙
+key.other-favour: 換一個
+said.favour-done: 有一個完成了
+end.favour: 幫了{who}的忙
+end.favours: 幫了{favours}個小忙
+
+favour.cut-off: 只動一次，就切斷對手兩支小隊的退路。省得打兩場。
+favour.cut-off.thanks: 一格就夠了。誰都不用打。
+favour.base-first: 拿下小隊之前，先拿下一座基地。不要被發現喔。
+favour.base-first.thanks: 進去就出來了。我自己都差點沒看到。
+favour.six-drills: 指令：建造鑽機。重複，直到同時有6台。
+favour.six-drills.thanks: 偵測到6台鑽機。倉庫已滿。丟棄。
+favour.lose-base: 失去一座基地，還是要贏。基地被偷了，才有人來嘛。
+favour.lose-base.thanks: 「偷」這個字太重了啦。就說你恍神了一下。
+favour.build-nothing: 第十二題：什麼建築都不蓋，您能贏嗎？我一直很想這樣試一次。
+favour.build-nothing.thanks: 真的什麼都沒蓋。而我們蓋城牆，蓋了一百年。
+favour.three-bases: 請在一局內拿下三座基地。本櫃需要三個章。
+favour.three-bases.thanks: 三個章，很好。表格將於四十年後審閱。
+favour.one-hunter: 任務：用同一支小隊拿下對手3支小隊。原因：雜草。
+favour.one-hunter.thanks: 已清除雜草：3株。出動小隊：1支。良好。
+favour.sweep-land: 獲勝的時候，請讓您的土地上一片石林都沒有。我們喜歡視野開闊。
+favour.sweep-land.thanks: 一片石林都沒有。幾乎可以入眼了。
+favour.two-units: 贏一局，小隊從頭到尾不超過兩支。每一支都要吃能量。
+favour.two-units.thanks: 兩支就夠了。不要告訴其他小隊。
+favour.three-taken: 第三十題：您能在一回合內拿下三樣嗎？小隊和建築都算。
+favour.three-taken.thanks: 一回合三樣。筆記本快寫滿了。
+favour.play-on: 達成目標後，暫不獲勝。再繼續2回合。原因：無人回應。
+favour.play-on.thanks: 收到回應。2回合前就夠了。良好。
+favour.no-tower: 一座哨塔都不要蓋，贏給我看嘛。我想知道行不行。
+favour.no-tower.thanks: 真的可以耶。我早就說可以啦。不要去問別人喔。
+favour.rank-three: 請把一支小隊升到3級。書上說，3級小隊非常大。
+favour.rank-three.thanks: 它過去了嗎？我太晚抬頭了。沒關係。
+favour.spare-one: 有兩個對手時，請獲勝，但絕不可踏入其中一方的土地。我發過誓，與那一方和平相處。
+favour.spare-one.thanks: 和平守住了。是跟哪一方，我幾乎可以確定。
+favour.ten-fed: 同時養十支小隊，一支都不能熄滅喔。誰都不可以餓著肚子走。
+favour.ten-fed.thanks: 十支，都吃飽了。還是這麼瘦。來，坐下。
+favour.stay-put: 各位請注意。請讓一支小隊從第一回合起一步都不動，直到獲勝。
+favour.stay-put.thanks: 我請它離開，請了兩次。它沒有走。非常好。
+favour.second-base: 這裡是機長廣播。下一站：水的對岸。請在那裡建立您的第二座基地。
+favour.second-base.thanks: 第二座基地。現在兩座都在我的航線上。
+favour.equal-build: 獲勝時，光能板和鑽機請保持一樣多，至少各兩個。這樣才水平。
+favour.equal-build.thanks: 一片光能板，對一台鑽機。終於水平了。
+favour.take-none: 要贏，可是對手的小隊一支都別拿下。千萬不能讓他們出事。
+favour.take-none.thanks: 他們身上一道刮痕都沒有。這樣才叫安全。
+favour.again-twice: 請在一回合內用兩次「再行動」。好的一段，值得再聽一遍。
+favour.again-twice.thanks: 一回合兩次。真好聽。第二遍我留下來了。
+favour.late-attack: 噓。要贏，但第8回合之前請不要踏入對手的土地。鳥在睡覺。
+favour.late-attack.thanks: 沒有人醒來，也沒有人問。小聲說一句：謝謝您。
+favour.two-lines: 請在同一回合內，從兩個對手那裡各拿下一支小隊。我為您同時接通兩邊。
+favour.two-lines.thanks: 兩邊同時接通了。他們都說：您打錯了。
+favour.high-tower: 請蓋一座高塔。我的書上說，那叫燈塔。
+favour.high-tower.thanks: 原來就是這個。書裡的比較大。
+favour.spare-spires: 各位請注意。直到獲勝，一片石林都不要清掉。它們非常勇敢。
+favour.spare-spires.thanks: 各位石林請注意。每一位都很安全。我數過了。兩次。
+favour.three-quarters: 請佔住四分之三的土地再獲勝。我喜歡長一點的跑道。
+favour.three-quarters.thanks: 跑道很長，我全部用完了。這是計畫好的。
+favour.spare-buildings: 請獲勝，但不要踏入對手的光能板和鑽機。騎士不碰別人的廚房。
+favour.spare-buildings.thanks: 他們的晚餐還是熱的。勝利就該這樣。應該吧。
+favour.three-rivals: 去贏一局有三個對手的。桌上已經擺了四副碗筷呢。
+favour.three-rivals.thanks: 四位一桌，三位先走了。剩下的都給你吃。
+favour.exact-tiles: 獲勝時，請剛好佔住目標要求的格數。一格都不要多。
+favour.exact-tiles.thanks: 請稍等。我再數一遍。一格都沒有多。謝謝您。
+favour.idle-turn: 請獲勝，但要有一整個回合什麼都不做。我在錄安靜的聲音。
+favour.idle-turn.thanks: 真好聽。整整一回合，什麼都沒有。這是我錄得最好的一遍。
+favour.all-raised: 贏的時候至少要有兩支小隊，1級的一支都不能有。1級太輕了。
+favour.all-raised.thanks: 都很重。我一支一支秤過了。安全。
+
 # The logbook.
 logbook.title: 日誌
 logbook.nobody: 你們還沒見過面。
@@ -564,6 +637,8 @@ logbook.ring.1: 數數交給我，星球交給你。
 logbook.ring.2: 玄武岩的族人又是一家人了。現在去看看，外面還有誰。
 logbook.ring.3: 兜帽現在跟著我們了。沒有人問過我。
 logbook.ring.4: 他們每個都有事找你。我列了一張清單。
+logbook.other.1: 數數交給我。這句話是我先說的。
+logbook.other.2: 我們兩個都不換。這句話也是我先說的。
 logbook.hood.1: 不要看我。自然一點。
 logbook.hood.2: 你又沒說不行。所以我就來啦。
 logbook.hood.3: 在我講的故事裡，大部分都是我做的喔。
@@ -577,15 +652,17 @@ logbook.commander.1: 我們的城牆，您看過了嗎？請慢慢看。
 logbook.commander.2: 第二頁，一共九十頁。您最喜歡哪一座哨塔？
 logbook.siren.1: 各位請注意。今天大家氣色都很好。說的就是您。
 logbook.lamp.1: 嗯？喔，是。讓我把這一頁看完。
+logbook.lamp.2: 現在我坐在窗邊看書。還沒有人敲過門。
 logbook.pilot.1: 我是您的機長。我們正好在我計畫的位置。
 logbook.knight.1: 我發過誓要守護它。它是什麼，我幾乎可以肯定。
 logbook.kettle.1: 先坐下。誰說不要，就給小碟子。
 logbook.level.1: 訪客一位。請稍候，我再數一遍。
 logbook.needle.1: 請輕聲。我聽得見您眨眼。
+logbook.needle.2: 錄音，第二次。我聽得見您思考。真好聽。
 logbook.bellows.1: 你太輕了。這個有辦法。
 logbook.cage.1: 請小聲。鳥只是出去一會兒。
 logbook.plug.1: 已為您接通。對方說是找您的。
-logbook.other.1: 數數交給我。這話是我先說的。
+logbook.plug.2: 線路一直幫您留著。您只要出個聲就好。
 logbook.basalt: 他們不蓋房子，只讓岩石升起來，再弄得平平整整。
 logbook.keep: 他們什麼都藏，連沒人要找的東西也藏。
 logbook.saucer: 主人早就不在了，機器還在繼續工作。

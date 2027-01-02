@@ -283,7 +283,7 @@ struct Now {
     leads: Leads,
     /// The last turn in which it could be done.
     turn: u32,
-    /// Nobody is hungry any more: the warning goes at once, and is back with an undo.
+    /// Nobody is hungry any more, or no skill can be paid: the plate goes at once, and is back with an undo.
     fed: bool,
     scene: Shown,
     /// The planet has not turned yet for it.
@@ -312,7 +312,7 @@ impl Lessons {
         if let Some(now) = &mut self.now {
             let leads = now.lesson.leads(game);
             now.leads = leads.unwrap_or_default();
-            now.fed = now.lesson == Lesson::Energy && leads.is_none();
+            now.fed = matches!(now.lesson, Lesson::Energy | Lesson::Skills) && leads.is_none();
             if leads.is_some() {
                 now.turn = turn;
             }
@@ -469,8 +469,9 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::Screen;
+    use crate::place::Place as _;
     use crate::play::table::{PHONE, Table};
+    use crate::{Input, Screen};
 
     /// The lesson that can be read now.
     fn read(table: &Table) -> Option<Lesson> {
@@ -631,6 +632,55 @@ mod tests {
         give(&mut table, Command::End);
         assert!(table.shared.save.heard.contains("did-energy"));
         assert_eq!(table.game().tally().dark, 0);
+    }
+
+    #[test]
+    fn skills_are_spoken_of_only_while_one_can_be_paid() {
+        let saved = "rules 6\nheard did-land did-unit did-energy";
+        let mut table = Table::on(PHONE, Some(saved), Play::start(32, false));
+        assert_eq!(read(&table), Some(Lesson::Skills));
+        while Lesson::Skills.leads(table.game()).is_some() {
+            let mut all = rules::legal(table.game().state()).into_iter();
+            let unit = all.find(|command| matches!(command, Command::Unit(_)));
+            table.play.act(&mut table.shared, Some(unit.expect("what is left buys no skill")));
+            table.wait();
+        }
+        assert!(table.play.lessons.words().is_none());
+        table.press("Undo");
+        table.wait();
+        assert_eq!(read(&table), Some(Lesson::Skills));
+    }
+
+    #[test]
+    fn a_lesson_in_a_low_window_leaves_the_base_away_from_the_rim() {
+        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
+        for planet in [32, 48] {
+            let table = Table::on(window, None, Play::start(planet, false));
+            assert_eq!(read(&table), Some(Lesson::Unit));
+            let Some([Some(Press::Go(base)), _]) = Lesson::Unit.leads(table.game()) else { unreachable!() };
+            let stage = table.play.stage.as_ref().unwrap();
+            let ([_, y], [_, middle, radius]) = (stage.at(base, 0.0).unwrap(), stage.air().unwrap());
+            assert!(f64::from(y) > middle - radius / 4.0, "{planet}: {y} of {middle}, {radius}");
+        }
+    }
+
+    #[test]
+    fn who_turns_the_planet_in_a_low_window_sees_what_lies_under_the_plate() {
+        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
+        for (screen, goes) in [(window, true), (PHONE, false)] {
+            let mut table = Table::on(screen, None, Play::start(32, false));
+            assert_eq!(read(&table), Some(Lesson::Unit));
+            let ((x, y), (to, _)) = (table.place([100, 120]), table.place([150, 120]));
+            for input in [Input::Press { id: 1, x, y }, Input::Move { id: 1, x: to, y }] {
+                table.play.input(&mut table.shared, input);
+            }
+            table.play.input(&mut table.shared, Input::Release { id: 1, x: to, y });
+            table.wait();
+            assert_eq!(table.play.says(table.game()).is_none(), goes, "{screen:?}");
+            table.play.act(&mut table.shared, Some(Command::End));
+            table.wait();
+            assert!(table.play.says(table.game()).is_some(), "the next turn speaks again");
+        }
     }
 
     /// A tablet has no room for the scene, and what nobody sees asks for no picture.

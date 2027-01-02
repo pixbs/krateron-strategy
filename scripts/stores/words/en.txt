@@ -22,14 +22,54 @@ flint.name: Good neighbours
 flint.text: Win Flint
 granite.name: Walls tested
 granite.text: Win Granite
+jet.name: Light reading
+jet.text: Win Jet
+slate.name: You were warned
+slate.text: Win Slate
+mica.name: It is not lost
+mica.text: Win Mica
+pyrite.name: Satisfied customers
+pyrite.text: Win Pyrite
+pumice.name: On course
+pumice.text: Win Pumice
+onyx.name: Almost sure
+onyx.text: Win Onyx
+salt.name: Just a little more
+salt.text: Win Salt
+chalk.name: One too many
+chalk.text: Win Chalk
+opal.name: No comment
+opal.text: Win Opal
+jasper.name: Nothing to complain about
+jasper.text: Win Jasper
+gneiss.name: All in order
+gneiss.text: Win Gneiss
+quartz.name: Good morning again
+quartz.text: Win Quartz
+marble.name: Page two of ninety
+marble.text: Win Marble
+clay.name: Nothing can happen
+clay.text: Win Clay
+agate.name: Not a sound
+agate.text: Win Agate
+coral.name: Please hold the line
+coral.text: Win Coral
+garnet.name: The real one
+garnet.text: Win Garnet
+krateron.name: Promised to everybody
+krateron.text: Win Krateron
 planets21.name: Twenty-one
 planets21.text: Win 21 planets
+planets50.name: Fifty
+planets50.text: Win 50 planets
+planets100.name: One hundred
+planets100.text: Win 100 planets
 hard1.name: Once more
-hard1.text: Win a planet on hard
+hard1.text: Win a planet on a second visit
 hard10.name: Sharper
-hard10.text: Win 10 planets on hard
+hard10.text: Win 10 planets on a second visit
 hard21.name: Sharpest
-hard21.text: Win 21 planets on hard
+hard21.text: Win 21 planets on a second visit
 full1.name: Nothing to add
 full1.text: Score 100 on a planet
 full10.name: To the point
@@ -54,6 +94,12 @@ learn5.name: Fast learner
 learn5.text: Learn 5 skills in one match
 spires50.name: Count the spires
 spires50.text: Clear 50 spires
+hold.name: Still here
+hold.text: Win a planet by holding out
+fog.name: Out of the clouds
+fog.text: Win a planet in fog
+favour.name: Much obliged
+favour.text: Do somebody a favour
 free1.name: New ground
 free1.text: Win a planet in free play
 free10.name: Far from home
@@ -69,7 +115,7 @@ week5.text: Win the weekly planet in 5 different weeks
 
 # From here on a comma does no harm.
 board.score.name: Score
-board.score.text: The best scores of all planets, normal and hard, added
+board.score.text: The best scores of all planets, first and second visit, added
 board.week.name: Weekly planet
 board.week.text: Your best try this week. Fewer turns and fewer losses score more
 challenge.week.name: Weekly planet

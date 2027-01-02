@@ -1,0 +1,88 @@
+# Marble. The Commander again: page two of ninety, each question a wall. He waits for "basta".
+galaxy.marble: Marmo
+galaxy.marble.begin.1.commander: Buongiorno. Eccovi. Abbiamo costruito mura per cent'anni, e prima di voi non è mai venuto nessuno.
+galaxy.marble.begin.2.commander: Ho ancora delle domande. Siamo a pagina due di novanta, e voi non dite mai una parola.
+galaxy.marble.begin.3.commander: Così adesso ogni domanda è un muro sulla vostra strada verso questa galassia. Quello che ne fate è la vostra risposta.
+galaxy.marble.begin.4.hood: Novanta pagine. E io che speravo in una visita breve.
+galaxy.marble.loss.1.commander: Questa non era ancora una risposta. Facciamo domani, stesso muro?
+
+planet.107: Muro incompiuto
+planet.107.card: Il suo nuovo muro ha un varco.|Si chiude fra tre turni.
+planet.107.start.1.commander: Domanda uno. Potreste aspettare, per favore? Il muro ha un varco. Fra tre turni è finito.
+planet.107.start.2.hood: Un muro con un varco. Ecco un muro che fa per me.
+planet.107.start.3.ring: Il varco si chiude all'inizio del tuo quarto turno. Di là, la terra tagliata fuori fonda una base, ma solo su una casella senza unità.
+planet.107.midway.1.commander: Ecco. Finito. Spero che abbiate aspettato.
+planet.107.midway.2.ring: A sinistra il suo muro finisce tra le guglie selvatiche. Quelle ci lasciano passare.
+planet.107.midway2.1.commander: Siete oltre il muro. Di già. Soldato, prendi nota.
+planet.107.win.1.commander: La risposta uno è scritta. Non vi piace aspettare. Neanche a me, dopo cent'anni.
+planet.107.win.2.commander: Una volta abbiamo costruito un ariete, per provare i nostri muri. Qui nessuno ha voluto spingerlo. Prendetelo, per favore.
+planet.107.win.3.ring: L'Ariete. Con questo un grado 2 entra in una torre, come fa un grado 3. Ce l'hai dal prossimo pianeta.
+planet.107.win.4.hood: Ci regala l'arnese che sfonda i suoi muri.
+planet.107.win.5.commander: Certo. Se no, come rispondereste alla domanda due?
+planet.107.again.1.commander: Buongiorno. Il varco è aperto, come l'altra volta. Non ho avuto cuore di chiuderlo.
+planet.107.hardstart.1.commander: Abbiamo letto gli appunti. Ora il muro è finito in due turni, e nel varco c'è qualcuno.
+planet.107.visit.1.commander: Il varco è ancora aperto.|Lo lasciamo così, per voi.
+
+planet.108: Ariete
+planet.108.card: Due muri, da mare a mare.|Nessun varco, ma un ariete.
+planet.108.start.1.commander: Domanda due. Sottile o spesso? Il primo muro è profondo una torre, il secondo due.
+planet.108.start.2.commander: Stavolta non c'è nessun varco, e non ci si gira intorno. Ho controllato di persona.
+planet.108.start.3.ring: Qui hai l'Ariete. Un grado 2 entra in una torre, e la torre non c'è più.
+planet.108.start.4.hood: Mi manca la porta sul retro.
+planet.108.midway.1.commander: Il primo l'avete sfondato. Noi l'abbiamo riparato. Sta sulla vostra terra, quindi adesso il muro è vostro.
+planet.108.midway.2.hood: Adesso costruisce muri per noi.
+planet.108.win.1.commander: Risposta due: sottile o spesso, voi prendete l'ariete. Chiarissimo.
+planet.108.win.2.commander: La domanda tre è più difficile. Per quella mi serve una seconda compagnia.
+planet.108.win.3.hood: Quindi ce ne sono altri.
+planet.108.again.1.commander: I due muri sono di nuovo in piedi. I miei uomini dicono che riparano più in fretta di quanto voi sfondiate. Vediamo?
+planet.108.hardstart.1.commander: Impariamo anche noi. Adesso i muri sono spessi tutti e due, e i miei uomini hanno un ariete loro.
+planet.108.visit.1.commander: I due muri sono riparati.|Tornate pure a sfondarli.
+
+planet.109: Due compagnie
+planet.109.card: Due compagnie, due muri.|Ognuna vuole il tuo attacco.
+planet.109.start.1.commander: Domanda tre. Quale delle mie compagnie difende meglio il suo muro? La prima sta a sinistra, la seconda a destra.
+planet.109.start.2.commander: Non vanno d'accordo. Ognuna sostiene che il muro che vi è piaciuto di più è il suo.
+planet.109.start.3.ring: Due rivali, e si prendono la terra anche fra loro. Questa lite non durerà. Approfittane.
+planet.109.midway.1.commander: Finalmente sono d'accordo su una cosa. Un muro fra loro due. E con questo fanno tre.
+planet.109.midway.2.hood: E adesso guardano noi, tutte e due.
+planet.109.win.1.commander: Risposta tre: la seconda compagnia. No, la prima. Le avete sfondate entrambe. Soldato, prendi nota: entrambe.
+planet.109.win.2.hood: Hanno costruito un muro l'una contro l'altra.
+planet.109.win.3.commander: Il loro migliore. Nessuna delle due lo ammetterà mai.
+planet.109.again.1.commander: Le compagnie hanno fatto pace. Chiedono quale delle due attaccherete per prima.
+planet.109.hardstart.1.commander: Stavolta hanno costruito il muro fra loro due già il primo giorno. Adesso non hanno altro da fare che aspettarvi.
+planet.109.visit.1.commander: Saluti dalle due compagnie.|Ognuna ne manda di più.
+
+planet.110: Dite basta
+planet.110.card: I muri si avvicinano.|Lui aspetta che tu dica basta.
+planet.110.start.1.commander: Domanda quattro. Quanto può avvicinarsi un muro? Ecco il primo. Ogni muro nuovo sarà più vicino, finché non dite basta.
+planet.110.start.2.hood: Ma noi non diciamo mai niente.
+planet.110.start.3.commander: Appunto. È questo il bello.
+planet.110.start.4.ring: Arrivano muri all'inizio dei tuoi turni 4 e 7, fra le guglie. Dove sta una nostra unità, lui non può costruire.
+planet.110.midway.1.commander: Il secondo muro. È troppo vicino? Me lo direste, vero?
+planet.110.midway2.1.hood: Basta. Basta! Perché nessuno prende nota?
+planet.110.midway2.2.commander: Non Lei, per favore. Lo chiedo a chi non parla mai.
+planet.110.win.1.commander: Risposta quattro: nessun muro è troppo vicino. Eravate già dall'altra parte prima che potessi chiederlo di nuovo.
+planet.110.win.2.hood: Io ho detto basta. Due volte.
+planet.110.win.3.commander: L'abbiamo scritto. È a pagina nove, alla voce rumori.
+planet.110.again.1.commander: Vorremmo riprovare la domanda quattro. Forse oggi direte basta.
+planet.110.hardstart.1.commander: I miei uomini sono diventati veloci, perciò i muri arrivano prima. Una vostra parola, e ci fermiamo.
+planet.110.visit.1.commander: I tre muri sono ancora lì.|Nessuno ha detto basta.
+
+planet.111: Tutt'intorno
+planet.111.card: Cinque muri, tutt'intorno.|Ha pensato a tutto.
+planet.111.start.1.commander: L'ultima domanda di questa pagina. Esiste un muro che nessuno può passare? Eccone cinque, tutt'intorno.
+planet.111.start.2.commander: Stavolta niente varchi e niente porta sul retro. Abbiamo imparato da voi.
+planet.111.start.3.hood: Tutt'intorno a cosa?
+planet.111.start.4.ring: A noi. Li hanno costruiti mentre atterravamo. Noi siamo dentro, la terra è fuori. Usa l'ariete, un muro alla volta.
+planet.111.midway.1.commander: Siete già fuori per metà. Quello col taccuino adesso ha una scrivania lì dentro. Non badate a lui.
+planet.111.win.1.commander: Cinque muri, cinque risposte. Ed è sempre la stessa: sfondare.
+planet.111.win.2.commander: Quindi non c'è un muro che vi piaccia.
+planet.111.win.3.ring: Erano buoni muri. Ma per cent'anni non è venuto nessuno. Da dove si entra?
+planet.111.win.4.commander: Da dove si entra? Da nessuna parte. L'idea era proprio quella.
+planet.111.win.5.hood: Ci vorrebbe una porta. Alla porta la gente bussa.
+planet.111.win.6.commander: Una porta. Così il muro resta in piedi, e la gente viene lo stesso. Cent'anni, e nessuno ci ha pensato. Soldato, prendi nota.
+planet.111.win.7.commander: Pagina tre, allora. Adesso parla solo di porte. Mancano ottantotto pagine.
+planet.111.win.8.hood: Non dovevo dire porta.
+planet.111.again.1.commander: Sono di nuovo in piedi tutti e cinque, ognuno con una porta. Usereste lo stesso l'ariete? In nome dei vecchi tempi.
+planet.111.hardstart.1.commander: Abbiamo provato le porte. Sono venuti tutti insieme. Così i muri sono di nuovo chiusi, e i miei uomini stanno dentro con voi.
+planet.111.visit.1.commander: Adesso c'è una porta. Entrate.|Attenti al gradino.

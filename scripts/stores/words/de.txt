@@ -18,14 +18,54 @@ flint.name: Gute Nachbarn
 flint.text: Gewinne Feuerstein
 granite.name: Mauern geprüft
 granite.text: Gewinne Granit
+jet.name: Bei Licht gelesen
+jet.text: Gewinne Gagat
+slate.name: Sie wurden gewarnt
+slate.text: Gewinne Schiefer
+mica.name: Ist nicht verloren
+mica.text: Gewinne Glimmer
+pyrite.name: Zufriedene Kundschaft
+pyrite.text: Gewinne Katzengold
+pumice.name: Genau auf Kurs
+pumice.text: Gewinne Bimsstein
+onyx.name: Fast ganz sicher
+onyx.text: Gewinne Onyx
+salt.name: Ein bisschen geht noch
+salt.text: Gewinne Salz
+chalk.name: Eins zu viel
+chalk.text: Gewinne Kreide
+opal.name: Kein Kommentar
+opal.text: Gewinne Opal
+jasper.name: Man kann nicht klagen
+jasper.text: Gewinne Jaspis
+gneiss.name: Alles in bester Ordnung
+gneiss.text: Gewinne Gneis
+quartz.name: Und wieder guten Morgen
+quartz.text: Gewinne Quarz
+marble.name: Seite zwei von neunzig
+marble.text: Gewinne Marmor
+clay.name: Da kann nichts passieren
+clay.text: Gewinne Lehm
+agate.name: Keinen Mucks
+agate.text: Gewinne Achat
+coral.name: Bitte bleiben Sie am Apparat
+coral.text: Gewinne Koralle
+garnet.name: Das Original
+garnet.text: Gewinne Granat
+krateron.name: Allen versprochen
+krateron.text: Gewinne Krateron
 planets21.name: Einundzwanzig
 planets21.text: Gewinne 21 Planeten
+planets50.name: Fünfzig
+planets50.text: Gewinne 50 Planeten
+planets100.name: Hundert
+planets100.text: Gewinne 100 Planeten
 hard1.name: Noch einmal
-hard1.text: Gewinne einen Planeten auf Schwer
+hard1.text: Gewinne einen Planeten beim zweiten Besuch
 hard10.name: Schärfer
-hard10.text: Gewinne 10 Planeten auf Schwer
+hard10.text: Gewinne 10 Planeten beim zweiten Besuch
 hard21.name: Schärfer geht nicht
-hard21.text: Gewinne 21 Planeten auf Schwer
+hard21.text: Gewinne 21 Planeten beim zweiten Besuch
 full1.name: Dem ist nichts hinzuzufügen
 full1.text: Hol 100 Punkte auf einem Planeten
 full10.name: Punktgenau
@@ -50,6 +90,12 @@ learn5.name: Schnell von Begriff
 learn5.text: Lerne 5 Techniken in einer Partie
 spires50.name: Zähl die Felsnadeln
 spires50.text: Räume 50 Felsnadeln
+hold.name: Immer noch da
+hold.text: Halte durch und gewinne so einen Planeten
+fog.name: Aus allen Wolken
+fog.text: Gewinne einen Planeten im Nebel
+favour.name: Verbindlichsten Dank
+favour.text: Tu jemandem einen Gefallen
 free1.name: Neuland
 free1.text: Gewinne einen Planeten im freien Spiel
 free10.name: Weit weg von daheim
@@ -64,7 +110,7 @@ week5.name: Stammgast
 week5.text: Gewinne den Wochenplaneten in 5 verschiedenen Wochen
 
 board.score.name: Punkte
-board.score.text: Die besten Punkte aller Planeten, normal und schwer, zusammengezählt
+board.score.text: Die besten Punkte aller Planeten, erster und zweiter Besuch, zusammengezählt
 board.week.name: Wochenplanet
 board.week.text: Dein bester Versuch der Woche. Weniger Züge und Verluste bringen mehr Punkte
 challenge.week.name: Wochenplanet

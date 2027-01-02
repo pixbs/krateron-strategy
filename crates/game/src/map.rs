@@ -77,6 +77,8 @@ enum Item {
     Play,
     /// The plate of what a planet gives: to its page in the guide.
     Thing,
+    /// On the plate of the suns or of one sun: to what the figures have asked.
+    Favours,
     /// To the store.
     Coins,
     Pause,
@@ -118,6 +120,8 @@ pub(crate) struct Map {
     worlds: Vec<World>,
     /// Those that can be spent.
     coins: u32,
+    /// Whether one of the favours that stand open was done. None: nobody asks for anything.
+    asks: Option<bool>,
     look: Look,
     /// How each closed galaxy can be opened, and free play.
     gates: Vec<Option<String>>,
@@ -164,6 +168,12 @@ pub(crate) struct Map {
     pause: Pause,
     leaves: Option<Leaves>,
     go: Option<Go>,
+}
+
+/// What the hexagon of the favours tells.
+fn asks(save: &Save) -> Option<bool> {
+    let open = save.favours();
+    (!open.is_empty()).then(|| open.iter().any(|favour| save.is_favour_done(favour)))
 }
 
 /// How a closed planet can be opened.
@@ -237,6 +247,8 @@ struct Plan {
 const ASIDE: i32 = 76;
 /// With less room above the keys of the pause there is no map behind them.
 const LOW: i32 = 96;
+/// The hexagon on the corner of a plate.
+const HANGS: i32 = 14;
 /// The hexagon a thing looks out of.
 const LOOKS: i32 = 30;
 
@@ -390,6 +402,7 @@ impl Map {
         let mut new = Self {
             gates: (0..galaxies().len()).map(gate).collect(),
             coins: save.purse(),
+            asks: asks(save),
             look: save.look,
             free_gate: (!save.given().contains(&"free")).then(|| first(planets()[gives_free()].id)),
             week: save.week(shared.now),
@@ -449,6 +462,14 @@ impl Map {
         Self { at, flight, ..new }
     }
 
+    /// Where free play and the weekly planet were opened.
+    fn back_to(mut self, shared: &Shared) -> Self {
+        if let Some(cloud) = shared.cloud.filter(|cloud| self.is_there(*cloud)) {
+            self.galaxy = self.meant_in(cloud);
+        }
+        self
+    }
+
     /// The weekly planet is near. As long as it is closed its sun, and how it opens.
     pub fn week(shared: &Shared) -> Self {
         let new = Self { flight: None, dusk: None, ..Self::new(shared) };
@@ -458,7 +479,7 @@ impl Map {
         }
         // The try is left as it is: it was day there.
         let is_left = shared.save.playing.as_ref().is_some_and(Match::is_try);
-        Self { at: At::Week, dusk: is_left.then_some(0.), ..new }
+        Self { at: At::Week, dusk: is_left.then_some(0.), ..new.back_to(shared) }
     }
 
     /// The planet that comes next is near.
@@ -484,7 +505,7 @@ impl Map {
 
     /// From the planet of free play, turned so many degrees, out to the suns of the cloud.
     pub fn far(shared: &Shared, east: i32) -> Self {
-        let mut new = Self { dusk: None, ..Self::new(shared) };
+        let mut new = Self { dusk: None, ..Self::new(shared).back_to(shared) };
         new.at = At::Cloud(cloud_of(new.galaxy));
         let from = new.space(&Zones::new(&shared.screen)).stand(At::Free, 0.);
         new.flight = Some(Flight { from, to: new.at, ms: 0., over: None });
@@ -534,9 +555,11 @@ impl Map {
                     keys.push((Item::Play, "", word!("key.play"), STAR));
                 }
             }
-            // One swipes from cloud to cloud: that has no key.
-            At::Cloud(_) => {
-                if self.gates[self.galaxy].is_none() {
+            At::Cloud(cloud) => {
+                // From a cloud that is won the way goes on. Back one swipes: that has no key.
+                if self.is_there(cloud + 1) {
+                    keys.push((Item::Cloud(cloud + 1), "", story::cloud(&clouds()[cloud + 1]), STAR));
+                } else if self.gates[self.galaxy].is_none() {
                     keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
                 }
             }
@@ -600,6 +623,14 @@ impl Map {
         Some(places(zones, Main::Outside(3), Row::None, &told).plate)
     }
 
+    /// The hexagon of the favours hangs on a corner of the plate that is there anyway, where no word of it stands.
+    fn favours(&self, zones: &Zones) -> Option<[i32; 2]> {
+        self.asks.filter(|_| matches!(self.at, At::Cloud(_) | At::Sun(_)))?;
+        let [x, y, wide, high] = self.plate(zones)?;
+        // Upright the dots of the galaxies stand at its right.
+        Some(if zones.upright { [x + 3, y + 1] } else { [x + wide - 6, y + high + 2] })
+    }
+
     /// How far the name of a closed planet and its plate, so high, stand higher: below them is what the planet gives.
     fn risen(&self, zones: &Zones, high: i32) -> i32 {
         let gift = self.worlds[self.hand].level.gives.as_deref().and_then(gift);
@@ -633,29 +664,28 @@ impl Map {
         ];
         let high = |words: &String| Told { words, ..Told::default() }.size(zones.width - 28)[1];
         let low = seats(zones)[STAR][1] - 18 - told.iter().map(high).max().unwrap_or(0);
+        let plates = told.each_ref().map(|words| {
+            places(zones, Main::Outside(3), Row::None, &Told { words, ..Told::default() }).plate
+        });
+        let plate = plates
+            .iter()
+            .fold([zones.width, 0], |[left, under], [x, y, _, high]| [left.min(*x), under.max(y + high)]);
         let Plan { middle, radius, .. } = Plan::of(zones);
         // What the keys leave free, with a little air.
         let width =
             self.pause.left(zones).map_or(zones.width - 126, |left| (left - 8).min(zones.width - 126));
-        let goes_on = self.is_there(1);
         let mut space = match self.pause.roof(zones) {
-            None => Space::new(zones, [width, low], middle, radius, goes_on),
+            None => Space::new(zones, [width, low], plate, middle, radius),
             Some(roof) => {
                 // The pause has more keys: what is seen of the map stands above them.
                 let top = zones.top + 4;
                 let low = if matches!(self.at, At::Sun(_)) { low } else { low.min(roof) };
                 let radius = radius.min(f64::from(roof - top) / 2.4);
                 let middle = [middle[0], middle[1].min(roof - (radius * 1.2) as i32)];
-                Space::new(zones, [width, low], middle, radius, goes_on).above(top, roof)
+                Space::new(zones, [width, low], plate, middle, radius).above(top, roof)
             }
         };
-        space.lands = self.free.lands(zones);
-        // On the way from cloud to cloud the suns of free play and of the weekly planet stay where they are seen.
-        let [here, now] = [space.stand(At::Cloud(0), 0.), self.camera(&space)];
-        space.along = match self.at {
-            At::Cloud(_) if space.is_out(&now) => [0, 1].map(|i| now.at[i] - here.at[i]),
-            _ => space.hubs[cloud_of(self.galaxy)],
-        };
+        (space.lands, space.here) = (self.free.lands(zones), cloud_of(self.galaxy));
         space
     }
 
@@ -672,6 +702,7 @@ impl Map {
             }
         }
         self.coins = save.purse();
+        self.asks = asks(save);
         if self.free.is_old(save) {
             self.free = Tabs::new(shared);
             self.near.forget();
@@ -751,9 +782,11 @@ impl Map {
                 self.around(item, &space, &space.stand(self.at, self.time))
             }
             Item::Thing => self.thing(zones).map_or([0; 4], |(_, place)| place),
-            // The next one shows at the edge, the one before lies behind the keys.
+            Item::Favours => self.favours(zones).map_or([0; 4], |[x, y]| {
+                column::finger([x - HANGS, y - HANGS, 2 * HANGS, 2 * HANGS], zones.points)
+            }),
+            // The way back has no key: who listens finds it where keys that lead out stand.
             Item::Cloud(cloud) if self.at == At::Cloud(cloud + 1) => seats(zones)[0],
-            Item::Cloud(cloud) => self.place(Item::Galaxy(clouds()[cloud].galaxies.start), zones),
             Item::Coins => corners(zones, self.coins)[0],
             Item::Pause => corners(zones, self.coins)[1],
             _ => {
@@ -769,8 +802,8 @@ impl Map {
         let (at, far) = match item {
             Item::Planet(planet) => (space.planet(planet, self.time), space.size(planet) as i32 + 2),
             Item::Galaxy(galaxy) => (space.sun(galaxy), 14),
-            Item::Free => (space.own()[0], 14),
-            Item::Week => (space.own()[1], 14),
+            Item::Free => (space.own(space.here)[0], 14),
+            Item::Week => (space.own(space.here)[1], 14),
             _ => return [0; 4],
         };
         let [x, y] = space.seen(camera, at);
@@ -779,15 +812,21 @@ impl Map {
 
     fn under(&self, zones: &Zones, spot: (i32, i32)) -> Option<Item> {
         let thing = self.page().map(|_| Item::Thing);
-        let mut keys =
-            self.keys().into_iter().map(|(item, ..)| item).chain(thing).chain([Item::Coins, Item::Pause]);
+        let asks = self.favours(zones).map(|_| Item::Favours);
+        let mut keys = self
+            .keys()
+            .into_iter()
+            .map(|(item, ..)| item)
+            .chain(thing)
+            .chain(asks)
+            .chain([Item::Coins, Item::Pause]);
         let key = keys.find(|item| inside(self.place(*item, zones), spot));
         if key.is_some() {
             return key;
         }
         let space = self.space(zones);
         // Its name belongs to it too.
-        let labels = self.labels(&space, &space.stand(self.at, self.time), self.plate(zones));
+        let labels = self.labels(zones, &space, &space.stand(self.at, self.time));
         if let Some((item, _)) = labels.iter().find(|(_, label)| inside(label.place, spot)) {
             return Some(*item);
         }
@@ -797,13 +836,7 @@ impl Map {
             f64::from(spot.0 - x - middle).hypot((spot.1 - y - middle).into()) - f64::from(middle)
         };
         let near = |item: &Item| away(item) < f64::from(22. / zones.points - 8.);
-        let thing = self.things().filter(near).min_by(|a, b| away(a).total_cmp(&away(b)));
-        thing.or_else(|| {
-            // What shows of the next cloud leads there.
-            let At::Cloud(cloud) = self.at else { return None };
-            let first = Item::Galaxy(clouds().get(cloud + 1)?.galaxies.start);
-            (self.is_there(cloud + 1) && near(&first)).then_some(Item::Cloud(cloud + 1))
-        })
+        self.things().filter(near).min_by(|a, b| away(a).total_cmp(&away(b)))
     }
 
     /// So many pixels a cloud goes aside by itself and comes back, towards the next one or the one before.
@@ -860,18 +893,15 @@ impl Map {
         self.things()
             .chain(keys)
             .chain(self.page().map(|_| Item::Thing))
+            .chain(self.asks.filter(|_| matches!(self.at, At::Cloud(_) | At::Sun(_))).map(|_| Item::Favours))
             .chain([Item::Coins, Item::Pause])
             .collect()
     }
 
-    /// The same for who listens, and the ways to other clouds: they have no key, one swipes.
+    /// The same for who listens, and the way back to the cloud before: it has no key, one swipes.
     fn spoken(&self) -> Vec<Item> {
-        let mut all = self.items();
-        if let At::Cloud(cloud) = self.at {
-            let beside = [cloud.checked_sub(1), Some(cloud + 1).filter(|next| self.is_there(*next))];
-            all.extend(beside.into_iter().flatten().map(Item::Cloud));
-        }
-        all
+        let before = if let At::Cloud(cloud) = self.at { cloud.checked_sub(1) } else { None };
+        self.items().into_iter().chain(before.map(Item::Cloud)).collect()
     }
 
     /// What a key does there: another planet or galaxy makes it another key.
@@ -944,6 +974,10 @@ impl Map {
                 self.go = Some(Go::Store);
                 Sound::Tap
             }
+            Item::Favours => {
+                self.go = Some(Go::Favours);
+                Sound::Tap
+            }
             Item::Thing => {
                 self.go = Some(Go::Guide(self.page()));
                 Sound::Tap
@@ -954,6 +988,7 @@ impl Map {
                     self.shaken = Some((item, 0.));
                     Sound::No
                 } else {
+                    shared.cloud = Some(cloud_of(self.galaxy));
                     self.fly(if item == Item::Free { At::Free } else { At::Week }, zones);
                     Sound::Choose
                 }
@@ -1244,59 +1279,40 @@ impl Map {
         (labels, shut)
     }
 
-    /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun, but for
-    /// the two that are no galaxies. At rest the next cloud has only its own name, at the edge.
+    /// The names of all clouds that are seen, on the way from one to the next too: each goes with its own.
     fn names_out(&self, zones: &Zones, space: &Space, camera: &Camera) -> Vec<Label> {
-        let (at, rests) = (cloud_of(self.galaxy), self.pull == 0. && self.flight.is_none());
-        let (mut names, mut stay) = (Vec::new(), Vec::new());
-        for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud)) {
+        let mut names = Vec::new();
+        for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud) && space.sees(camera, *cloud)) {
             let rest = space.stand(At::Cloud(cloud), self.time);
             let [right, down] = [0, 1].map(|i| ((rest.at[i] - camera.at[i]) * camera.zoom).round() as i32);
-            if rests && cloud != at {
-                let [x, y] = space.seen(camera, space.sun(clouds()[cloud].galaxies.start));
-                let (first, second) = text::broken(story::cloud(&clouds()[cloud]), NARROW, false);
-                let rows = [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), NIGHT[1]));
-                if cloud == at + 1 {
-                    let mut label = Label::new(rows.collect(), [x, y], 14, false, space.window);
-                    // Upright it stands beside the coins.
-                    let [left, _, wide, _] = purse(zones, self.coins);
-                    label.place[0] = label.place[0].max(if zones.upright { left + wide + 5 } else { 2 });
+            for (_, mut label) in self.galaxy_labels((zones, space, &rest), cloud) {
+                label.place[0] += right;
+                label.place[1] += down;
+                let [x, y, ..] = label.place;
+                if !space.is_covered(camera, [x, y + 8]) {
                     names.push(label);
-                }
-                continue;
-            }
-            for (item, mut label) in self.galaxy_labels(space, &rest, cloud) {
-                if let Item::Galaxy(galaxy) = item {
-                    let [x, y] = space.seen(camera, space.sun(galaxy));
-                    label.place =
-                        [label.place[0] + right, label.place[1] + down, label.place[2], label.place[3]];
-                    if x > 0 && y > 0 && !space.is_covered(camera, space.sun(galaxy)) {
-                        names.push(label);
-                    }
-                } else if cloud == at {
-                    stay.push(label);
                 }
             }
         }
-        // What goes past the two that stay is hidden as long as it would lie over them.
-        names.retain(|name: &Label| !stay.iter().any(|one| meets(one.place, name.place)));
-        names.extend(stay);
         names
     }
 
     /// The names below the suns of a cloud, as it stands at rest, and how each one opens.
-    fn galaxy_labels(&self, space: &Space, camera: &Camera, cloud: usize) -> Vec<(Item, Label)> {
+    fn galaxy_labels(
+        &self,
+        (zones, space, camera): (&Zones, &Space, &Camera),
+        cloud: usize,
+    ) -> Vec<(Item, Label)> {
+        let dots = self.dots(zones, space).into_iter().map(|([x, y], _)| [x - 4, y - 4, 9, 9]);
+        let favours = self.favours(zones).map(|[x, y]| [x - HANGS, y - HANGS, 2 * HANGS, 2 * HANGS]);
+        let fixed = corners(zones, self.coins).into_iter().chain(self.plate(zones)).chain(favours);
+        let fixed: Vec<_> = fixed.chain(dots).collect();
         let [bright, quiet] = NIGHT;
         let suns = clouds()[cloud].galaxies.clone();
         // Behind the galaxies free play and the weekly planet.
         let [free, week] = [suns.len(), suns.len() + 1];
-        // In a low window free play and Tuff stand close beside each other, and one row of suns close below the other.
-        let low = space.is_upright() && space.name > NARROW;
-        // These stand in every cloud where they do in the first one.
-        let stays = [0, 1].map(|k| camera.at[k] - space.hubs[cloud][k] + space.along[k]);
-        let sun = |i: usize| match i {
-            _ if i >= free => space.seen(&Camera { at: stays, ..*camera }, space.own()[i - free]),
-            _ => space.seen(camera, space.sun(suns.start + i)),
+        let sun = |i: usize| {
+            space.seen(camera, if i < free { space.sun(suns.start + i) } else { space.own(cloud)[i - free] })
         };
         let item = |i: usize| match i {
             _ if i == free => Item::Free,
@@ -1307,6 +1323,8 @@ impl Map {
         let own_label = |i: usize, room: i32, above: bool| {
             let galaxy = story::galaxy(&galaxies()[of(gives_free())]);
             let says = match &self.free_gate {
+                // Where there is no room at all its name stands alone: that it is bright says enough.
+                _ if room == 0 => None,
                 Some(_) => Some(word!("map.win", galaxy = galaxy)),
                 None => (i == week).then(|| self.week.short()),
             };
@@ -1316,6 +1334,7 @@ impl Map {
             };
             // What it says needs two rows: its name has two only where nothing else is left.
             let (whole, room) = match room {
+                0 => (NARROW, 0),
                 NARROW => (NARROW, LEAST),
                 _ if says.is_some() => (i32::MAX, room),
                 _ => (room, room),
@@ -1346,25 +1365,29 @@ impl Map {
             };
             let tone = if galaxy == self.galaxy && !is_own_chosen { bright } else { quiet };
             let (first, second) = text::broken(&says, room, false);
-            let says = [Some(first), second].into_iter().flatten().map(|says| (says.to_owned(), quiet));
+            // Where there is no room at all its name stands alone: a tap says the rest.
+            let says = [Some(first), second].into_iter().flatten().filter(|_| room > 0);
+            let says = says.map(|says| (says.to_owned(), quiet));
             let rows = [(story::galaxy(one).to_owned(), tone)].into_iter().chain(says).collect();
             let far = (space.orbit(within(galaxy).last().unwrap_or(0))[1] * camera.zoom) as i32 + 8;
             // Three rows stand closer: there is little room above the next galaxy.
             let step = if second.is_some() { ROW - 2 } else { ROW };
-            Label::close(step, rows, sun(i), far.max(if low { 11 } else { 12 }), above, space.window)
+            Label::close(step, rows, sun(i), far.max(12), above, space.window)
         };
         let all = 0..week + 1;
+        // In a low window free play and Tuff stand close beside each other.
+        let low = cloud == 0 && space.is_upright() && space.name > NARROW;
         let room = |i: usize| if i == free && low { LEAST } else { SAYS };
         let mut labels: Vec<Label> = all.clone().map(|i| label(i, room(i), false)).collect();
         let lowest = space.window[1] + space.window[3];
         // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
-        // Twice: one that has moved can be in the way of an earlier one.
-        for galaxy in all.clone().chain(all.clone()) {
+        // Three times: one that has moved can be in the way of an earlier one, and only at last a name stands alone.
+        for (turn, galaxy) in (0..3).flat_map(|turn| all.clone().map(move |galaxy| (turn, galaxy))) {
             let is_free = |labels: &[Label], one: &Label| {
                 let suns = all.clone().filter(|other| *other != galaxy).map(sun);
                 let suns = suns.map(|[x, y]| [x - 9, y - 10, 19, 21]);
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
-                let mut taken = suns.chain(names.map(|(_, other)| other.place));
+                let mut taken = suns.chain(names.map(|(_, other)| other.place)).chain(fixed.iter().copied());
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
                 let is_seen = y >= top - 4 && y + high <= lowest && x + wide <= left + width - 2;
                 is_seen && !taken.any(|other| meets(one.place, other))
@@ -1375,14 +1398,13 @@ impl Map {
                     one.place[0] = (one.place[0] + by).max(2);
                     one
                 };
-                let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS][..] } else { &[SAYS, NARROW] };
-                let others = rooms.iter().flat_map(|&room| {
-                    [0, -6, 6, -12, 12, -18, 18]
-                        .map(|by| (room, false, by))
-                        .into_iter()
-                        .chain([(room, true, 0)])
-                });
-                let others = others.chain([(SAYS, false, -24), (SAYS, false, 24)]);
+                let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS, 0][..] } else { &[SAYS, NARROW, 0] };
+                // The nearest first.
+                let steps = [0, -3, 3, -6, 6, -9, 9, -12, 12, -15, 15, -18, 18, -21, 21, -24, 24];
+                let others = rooms
+                    .iter()
+                    .filter(|room| **room > 0 || turn == 2)
+                    .flat_map(|&room| steps.map(|by| (room, false, by)).into_iter().chain([(room, true, 0)]));
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;
                 }
@@ -1392,16 +1414,16 @@ impl Map {
     }
 
     /// The names beside a sun, or below all suns.
-    fn labels(&self, space: &Space, camera: &Camera, plate: Option<[i32; 4]>) -> Vec<(Item, Label)> {
+    fn labels(&self, zones: &Zones, space: &Space, camera: &Camera) -> Vec<(Item, Label)> {
         match self.at {
             At::Planet(_) if self.flight.is_some_and(|flight| flight.over.is_some()) => {
-                self.galaxy_labels(space, camera, cloud_of(self.galaxy))
+                self.galaxy_labels((zones, space, camera), cloud_of(self.galaxy))
             }
             At::Planet(_) | At::Free | At::Week => Vec::new(),
             At::Sun(galaxy) if self.flight.is_none_or(|flight| flight.over.is_none()) => {
-                self.planet_labels((space, camera, plate), galaxy)
+                self.planet_labels((space, camera, self.plate(zones)), galaxy)
             }
-            _ => self.galaxy_labels(space, camera, cloud_of(self.galaxy)),
+            _ => self.galaxy_labels((zones, space, camera), cloud_of(self.galaxy)),
         }
     }
 
@@ -1439,12 +1461,10 @@ impl Map {
         let is_seen = |[x, y]: [i32; 2], far: i32| {
             (-far..width + far).contains(&x) && (-far..height + far).contains(&y)
         };
-        for planet in 0..planets().len() {
-            if self.gates[of(planet)].is_some() && !self.is_there(cloud_of(of(planet)))
-                || space.is_covered(&camera, space.sun(of(planet)))
-            {
-                continue;
-            }
+        let there = (0..clouds().len()).filter(|cloud| self.is_there(*cloud) && space.sees(&camera, *cloud));
+        let suns = there.flat_map(|cloud| clouds()[cloud].galaxies.clone());
+        let suns = suns.filter(|galaxy| !space.is_covered(&camera, space.seen(&camera, space.sun(*galaxy))));
+        for planet in suns.flat_map(within).collect::<Vec<_>>() {
             let at = space.seen(&camera, space.planet(planet, self.time));
             let radius = space.size(planet) * zoom;
             let is_near = planet == self.hand && radius > space.size(planet) + 3.;
@@ -1606,7 +1626,7 @@ impl Map {
                 let cloud = &clouds()[cloud_of(self.galaxy)];
                 let own = || cloud.galaxies.clone().flat_map(within);
                 let (won, all) = (won(&mut own()), own().count());
-                let says = match self.goes_on() && !self.swiped {
+                let says = match self.goes_on() {
                     true => word!("map.swipe", won = won, all = all),
                     false => word!("map.tap-system", won = won, all = all),
                 };
@@ -1628,29 +1648,69 @@ impl Map {
         }
     }
 
-    /// A dot for each cloud there is, as on the home screen of a phone: beside the plate, in the way the clouds lie.
-    fn draw_dots(&self, picture: &mut Picture, zones: &Zones) {
-        /// So many at most, and from one to the next.
-        const MOST: usize = 5;
+    /// The dots for the clouds there are, and the cloud of each, as on the home screen of a phone.
+    fn dots(&self, zones: &Zones, space: &Space) -> Vec<([i32; 2], usize)> {
+        /// So many at most: the others lie farther on.
+        const MOST: usize = 9;
         const APART: i32 = 12;
-        let (At::Cloud(here), Some([x, y, wide, high])) = (self.at, self.plate(zones)) else { return };
-        let count = (0..clouds().len()).filter(|cloud| self.is_there(*cloud)).count();
+        let (At::Cloud(here), Some([x, y, wide, high])) = (self.at, self.plate(zones)) else {
+            return Vec::new();
+        };
+        let count = (0..clouds().len()).take_while(|cloud| self.is_there(*cloud)).count();
         if count < 2 {
-            return;
+            return Vec::new();
         }
         let first = here.saturating_sub(MOST / 2).min(count.saturating_sub(MOST));
         let dots = first..count.min(first + MOST);
         let half = (dots.len() as i32 - 1) * APART / 2;
-        for (i, cloud) in (0..).zip(dots) {
-            let far = i * APART - half;
-            let at = if zones.upright {
-                [i32::midpoint(x + wide, zones.width), y + high / 2 - far]
-            } else {
-                [x + wide / 2 + far, y + high + 11]
-            };
+        let [_, top, _, room] = space.window;
+        let place = |far: i32| match zones.upright {
+            // At the right edge, the first one lowest: as the clouds lie.
+            true => [zones.width - 7, top + room / 2 - far],
+            false => [x + wide / 2 + far, y + high + 11],
+        };
+        (0..).zip(dots).map(|(i, cloud)| (place(i * APART - half), cloud)).collect()
+    }
+
+    /// The dots, and an arrow where the way leads off the screen.
+    fn draw_dots(&self, picture: &mut Picture, zones: &Zones, space: &Space, still: bool) {
+        let (At::Cloud(here), dots) = (self.at, self.dots(zones, space)) else { return };
+        for &(at, cloud) in &dots {
             let (radius, tone) = if cloud == here { (3., Tone::Snow) } else { (2., Tone::Glacier) };
             space::disc(picture, at, radius, tone);
         }
+        // On the way from one to the next the line runs on without arrows.
+        if dots.is_empty() || self.pull != 0. || self.flight.is_some() {
+            return;
+        }
+        let steps = if still { 0 } else { (self.time * 2.5) as i32 % 4 };
+        if here > 0 {
+            draw_arrow(picture, zones, self.door(zones, space, here, false), steps);
+        }
+        if self.is_there(here + 1) {
+            draw_arrow(picture, zones, self.door(zones, space, here, true), steps);
+        }
+    }
+
+    /// Where the way leaves the screen to the next cloud, or to the one before, and whether that is right or down.
+    fn door(&self, zones: &Zones, space: &Space, here: usize, on: bool) -> ([i32; 2], bool) {
+        let k = usize::from(zones.upright);
+        let end = space.window[k] + space.window[k + 2];
+        if !on {
+            let mut spot = space.way_at(here, here, if zones.upright { end - 8 } else { 8 });
+            spot[k] = if zones.upright { end } else { 0 };
+            return (spot, zones.upright);
+        }
+        if !zones.upright {
+            return ([end, space.way_at(here, here + 1, end - 8)[1]], true);
+        }
+        // Between the coins and the pause, or below them where the way runs there.
+        let [coins, pause] = corners(zones, self.coins);
+        let [x, _] = space.way_at(here, here + 1, zones.top + 12);
+        if (coins[0] + coins[2] + 9..pause[0] - 8).contains(&x) {
+            return ([x, zones.top + 4], false);
+        }
+        ([space.way_at(here, here + 1, zones.top + 38)[0], zones.top + 30], false)
     }
 
     fn draw_about(&self, picture: &mut Picture, zones: &Zones) {
@@ -1661,6 +1721,27 @@ impl Map {
         if let Some((gift, place)) = self.thing(zones) {
             self.draw_thing(picture, zones, &gift, place);
         }
+        if let Some(at) = self.favours(zones) {
+            self.draw_favours(picture, at);
+        }
+    }
+
+    /// A key without a word. A dot on it: one of them is done.
+    fn draw_favours(&self, picture: &mut Picture, [x, y]: [i32; 2]) {
+        let held = self.finger.as_ref().is_some_and(|(_, held)| *held == Some(Item::Favours));
+        let lit = held || self.over == Some(Item::Favours);
+        let (quiet, sign) = (picture.quiet(Tone::Night), sprite(Sheet::Signs, "talk"));
+        let [face, ink] = if lit { [quiet, Tone::Night] } else { [Tone::Shade, Tone::Snow] };
+        shape::hexagon(picture, [x, y], HANGS + 1, [Tone::Night, Tone::Night]);
+        shape::hexagon(picture, [x, y], HANGS, [face, quiet]);
+        let paint = Paint { ink: Some(ink), ..Paint::default() };
+        sign.draw(picture, x - sign.width / 2, y - sign.height / 2 + 1, paint);
+        if self.asks == Some(true) {
+            // On the night, away from the words.
+            let x = if x < picture.width as i32 / 2 { x - 15 } else { x + 6 };
+            plate::cut(picture, [x, y - 14, 9, 9], Tone::Night, 2);
+            plate::cut(picture, [x + 2, y - 12, 5, 5], Tone::Snow, 1);
+        }
     }
 
     /// The thing itself looks out of a hexagon, beside it its name and what it does.
@@ -1668,7 +1749,15 @@ impl Map {
         let [x, y, wide, _] = place;
         let has = self.worlds[self.hand].stands >= Stands::Won;
         plate::bare(picture, place);
-        looks_out(picture, [x + 38, y + 38], gift.stands, if has { Tone::Glacier } else { Tone::Shade });
+        let (middle, face) = ([x + 38, y + 38], if has { Tone::Glacier } else { Tone::Shade });
+        if gift.is_sign {
+            let (sign, ink) = (gift.stands, if has { Tone::Night } else { Tone::Snow });
+            shape::hexagon(picture, middle, LOOKS, [face, Tone::Night]);
+            let corner = [middle[0] - sign.width / 2, middle[1] - sign.height / 2];
+            sign.draw(picture, corner[0], corner[1], Paint { ink: Some(ink), ..Paint::default() });
+        } else {
+            looks_out(picture, middle, gift.stands, face);
+        }
         let left = x + if zones.upright { ASIDE } else { ASIDE - 4 };
         let whose = if has { word!("map.you-have") } else { word!("map.you-get") };
         // Lying the page sign stands beside the first row.
@@ -1739,7 +1828,7 @@ impl Map {
             if self.flight.is_none() {
                 self.draw_corners(picture, space, &camera);
             }
-            for (_, label) in self.labels(space, &camera, self.plate(zones)) {
+            for (_, label) in self.labels(zones, space, &camera) {
                 label.draw(picture);
             }
         }
@@ -1749,7 +1838,7 @@ impl Map {
                 self.draw_name(picture, zones);
             }
             self.draw_about(picture, zones);
-            self.draw_dots(picture, zones);
+            self.draw_dots(picture, zones, space, shared.still);
         }
         if self.dusk.is_none() {
             draw_head(picture, zones, self.coins);
@@ -1826,6 +1915,10 @@ impl Map {
                 words::commas(&[own(item), stands, short.as_deref().unwrap_or_default()])
             }
             Item::Thing => word!("key.guide").into(),
+            Item::Favours => {
+                let done = if self.asks == Some(true) { word!("said.favour-done") } else { "" };
+                words::commas(&[word!("key.favours"), done])
+            }
             Item::Coins => {
                 words::commas(&[word!("said.coins", now = self.coins).as_str(), word!("key.store")])
             }
@@ -1862,6 +1955,18 @@ fn edge(zones: &Zones) -> f64 {
 /// Whether this planet ends the story of its galaxy.
 fn is_final(level: &Level) -> bool {
     galaxies().iter().any(|galaxy| galaxy.last() == level.id)
+}
+
+/// Its tip lies near that spot and steps towards it. `ahead`: it points right or down.
+fn draw_arrow(picture: &mut Picture, zones: &Zones, (spot, ahead): ([i32; 2], bool), steps: i32) {
+    let (k, back) = (usize::from(zones.upright), if ahead { -1 } else { 1 });
+    for (along, aside) in (-1..9).flat_map(|along| (-7..8).map(move |aside| (along, aside))) {
+        let mut at = spot;
+        at[k] += back * (6 - steps + along);
+        at[1 - k] += aside;
+        let is_arrow = aside.abs() < 6 && (0..2).contains(&(along - aside.abs()));
+        picture.set(at[0], at[1], if is_arrow { Tone::Snow } else { Tone::Night });
+    }
 }
 
 /// The coins that can be spent, and the pause sign.
@@ -2016,10 +2121,12 @@ impl Place for Map {
             let fresh = shared.stale || moves;
             return Frame { fresh, next: self.pause.next(still), go: self.go.take() };
         }
-        let mut moves = self.step(ms, still, &space);
+        let moves = self.step(ms, still, &space);
         if let Some(hard) = self.plays.take_if(|_| self.flight.is_none()) {
+            // Without a picture of the map in between: its name and its keys would flash up.
             self.play(hard, shared);
-            moves = true;
+            let go = self.leave(0., picture, &zones, &space);
+            return Frame { fresh: true, next: Some(0.), go };
         }
         let now = self.time * 1000.;
         let keys: Vec<_> = self.keys().iter().rev().map(|(item, ..)| (*item, self.meant(*item))).collect();
@@ -2275,6 +2382,13 @@ pub(crate) const SCENES: &[Scene] = &[
         })
     }),
     ("map", || rests(At::Sun(1), some())),
+    ("map-favours", || {
+        let mut shared = some();
+        let first = shared.save.favours()[0].id;
+        shared.save.do_favours(&[first]);
+        rests(At::Sun(1), shared)
+    }),
+    ("galaxy-favours", || rests(At::Cloud(0), shown(14, 0))),
     ("map-first", || rests(At::Sun(0), shown(0, 0))),
     ("map-bought", || rests(At::Planet(4), bought())),
     ("map-closed", || rests(At::Planet(18), shown(3, 1))),
@@ -2282,6 +2396,7 @@ pub(crate) const SCENES: &[Scene] = &[
     ("map-galena", || rests(At::Sun(2), some())),
     ("map-tower", || gives("tower", false)),
     ("map-high-tower", || gives("high", true)),
+    ("map-ram", || gives("ram", false)),
     ("map-flint", || rests(At::Sun(4), some())),
     ("space-sun", || rests(At::Sun(3), some())),
     ("space-planet", || rests(At::Planet(8), some())),
@@ -2692,7 +2807,8 @@ mod tests {
             };
             let sees = |all: &(Map, Shared, Picture)| -> Vec<Item> {
                 let is_cloud = |item: &Item| matches!(item, Item::Cloud(_));
-                assert!(!all.0.items().iter().any(is_cloud), "a key");
+                let (At::Cloud(cloud), keys) = (all.0.at, all.0.keys()) else { panic!("at a cloud") };
+                assert!(!keys.iter().any(|key| matches!(key.0, Item::Cloud(to) if to < cloud)), "a key back");
                 all.0.spoken().into_iter().filter(is_cloud).collect()
             };
             let all = begin(won(5, None), PHONE, far);
@@ -2714,17 +2830,24 @@ mod tests {
                     wait(&mut all);
                     assert_eq!((all.0.at, sees(&all)), (at, to), "{screen:?}");
                 }
-                // The same free play and the same weekly planet, in the same place.
-                let place = |map: &Map, item: Item| map.place(item, &Zones::new(&screen));
-                let here = [Item::Free, Item::Week].map(|item| place(&all.0, item));
-                tap(&mut all, Item::Week);
-                wait(&mut all);
-                tap(&mut all, Item::Out);
-                wait(&mut all);
-                assert_eq!(all.0.at, At::Cloud(1));
-                tap(&mut all, Item::Cloud(0));
-                wait(&mut all);
-                assert_eq!([Item::Free, Item::Week].map(|item| place(&all.0, item)), here);
+                // Free play and the weekly planet stand in each of them, and lead back there.
+                for cloud in [1, 0] {
+                    if all.0.at != At::Cloud(cloud) {
+                        tap(&mut all, Item::Cloud(cloud));
+                        wait(&mut all);
+                    }
+                    for item in [Item::Week, Item::Free] {
+                        tap(&mut all, item);
+                        if item == Item::Week {
+                            wait(&mut all);
+                            tap(&mut all, Item::Out);
+                        } else {
+                            all.0 = far(&all.1);
+                        }
+                        wait(&mut all);
+                        assert_eq!(all.0.at, At::Cloud(cloud), "{item:?} on {screen:?}");
+                    }
+                }
             }
             // The win that ends a cloud leads over to the next one.
             let last = galaxies()[5].last();
@@ -2825,7 +2948,9 @@ mod tests {
         let mut faults = std::collections::BTreeMap::new();
         for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, won)])
         {
-            let (mut map, ..) = begin(shown(won, 0), screen, far);
+            // Then the weekly planet has the most to say.
+            let shared = Shared { now: week::SHOWN, ..shown(won, 0) };
+            let (mut map, ..) = begin(shared, screen, far);
             let zones = Zones::new(&screen);
             let all = places.iter().copied();
             for (at, turn) in all.flat_map(|at| (0..150).step_by(3).map(move |turn| (at, turn))) {
@@ -2838,7 +2963,7 @@ mod tests {
                 let space = map.space(&zones);
                 let camera = space.stand(at, map.time);
                 let plate = map.plate(&zones).unwrap();
-                let labels = map.labels(&space, &camera, Some(plate));
+                let labels = map.labels(&zones, &space, &camera);
                 let around = |item| map.around(item, &space, &camera);
                 let mut taken: Vec<[i32; 4]> = map.things().map(around).collect();
                 let mut fault = |what: String| {
@@ -2860,10 +2985,11 @@ mod tests {
                         .iter_mut()
                         .for_each(|[x, y, w, h]| (*x, *y, *w, *h) = (*x + 5, *y + 4, *w - 10, *h - 8));
                     // The weekly planet comes there.
-                    let [x, y] = space.seen(&camera, space.own()[1]);
+                    let [x, y] = space.seen(&camera, space.own(space.here)[1]);
                     taken.push([x - 9, y - 10, 19, 21]);
                 }
                 taken.extend([map.place(Item::Pause, &zones), plate]);
+                taken.extend(map.dots(&zones, &space).iter().map(|([x, y], _)| [x - 3, y - 3, 7, 7]));
                 for (i, (item, label)) in labels.iter().enumerate() {
                     let [x, y, wide, high] = label.place;
                     let [_, top, width, _] = space.window;
@@ -2901,6 +3027,11 @@ mod tests {
     #[ignore = "the end of a milestone"]
     fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate_in_every_language() {
         crate::words::in_each(names_apart);
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn no_name_lies_over_another_on_the_whole_map_in_every_language() {
         crate::unwritten::on_whole_map(|| crate::words::in_each(clouds_apart));
     }
 

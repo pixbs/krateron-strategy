@@ -7,20 +7,17 @@ use kit::sprite::{Look, Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, text};
 use rules::{Cover, Purchase, Rank, Side, State, TileId, income, lit, neighbours};
 
+use super::fog;
 use super::hand::Hand;
 use super::hud::{Chosen, Press};
 use super::lost::{self, Loss};
 use super::stage::Stage;
-use super::{fog, rival};
 use crate::match_::{Match, PLAYER, colour, knows};
 
 /// So far above what stands on the tile.
 const ABOVE: i32 = 3;
 /// Units above the ground where most needles end.
 const NEEDLES: f64 = 18.;
-/// So many stones, and pixels from one to the next, below what comes down. One of them is always out, the next one lower.
-const STONES: u32 = 3;
-const APART: i32 = 6;
 /// Half as wide as a lamp.
 const LAMP: i32 = 4;
 /// What spires take. It has no drawing of its own.
@@ -33,8 +30,8 @@ enum Moves {
     Flickers,
     /// It is so many pixels higher now.
     Up(i32),
-    /// It comes down from the sky, along the stones of a way.
-    Falls,
+    /// It comes down here: it hops in the middle of its tile, for higher it would hang over the next one.
+    Lands,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -51,6 +48,21 @@ impl Sign {
     /// The ore of a harvest, so many pixels high in its hop, in this colour.
     pub fn ore(at: TileId, up: i32, side: u8) -> Self {
         Self { at, name: "ore", side, moves: Moves::Up(up), look: Look::Plain }
+    }
+
+    /// Whether it is seen at a pixel, with its way down and its hop.
+    fn shows(&self, stage: &Stage, high: i32, [x, y]: [i32; 2]) -> bool {
+        let (Some([middle, top]), Some(sprite)) = (stage.top(self.at), Sheet::Signs.sprite(self.name)) else {
+            return false;
+        };
+        let foot = self.foot(sprite);
+        let tall = foot + sprite.height + high * motion::HOP + 1;
+        (x - middle).abs() <= sprite.width / 2 + 1 && (top - tall..top - foot.min(0)).contains(&y)
+    }
+
+    /// So far its lower edge is above what stands on the tile.
+    fn foot(&self, sprite: &Sprite) -> i32 {
+        if self.moves == Moves::Lands { -sprite.height / 2 } else { ABOVE }
     }
 }
 
@@ -169,7 +181,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
     // What comes with the next round, wherever nothing else calls.
     let waves = fog::coming(state).into_iter().filter(|(at, ..)| !signs.iter().any(|sign| sign.at == *at));
     let wave =
-        |(at, side, rank)| Sign { side: colour(state, side), ..own(self::rank(rank), Moves::Falls)(&at) };
+        |(at, side, rank)| Sign { side: colour(state, side), ..own(self::rank(rank), Moves::Lands)(&at) };
     signs.extend(waves.map(wave).collect::<Vec<_>>());
     signs
 }
@@ -231,18 +243,18 @@ pub(crate) fn ready(
     game: &Match,
     signs: &[Sign],
     high: i32,
-    spot @ [x, y]: [i32; 2],
+    spot: [i32; 2],
 ) -> Option<TileId> {
     let units = &game.answers().useful.units;
-    let shows = |sign: &&Sign| {
-        let (Some([middle, top]), Some(sprite)) = (stage.top(sign.at), Sheet::Signs.sprite(sign.name)) else {
-            return false;
-        };
-        let tall = ABOVE + sprite.height + high * motion::HOP + 1;
-        (x - middle).abs() <= sprite.width / 2 + 1 && (top - tall..top).contains(&y)
-    };
-    let sign = signs.iter().rev().filter(|sign| units.contains(&sign.at)).find(shows);
+    let sign = signs.iter().rev().filter(|sign| units.contains(&sign.at));
+    let sign = sign.into_iter().find(|sign| sign.shows(stage, high, spot));
     sign.map(|sign| sign.at).or_else(|| stage.body(spot).filter(|at| units.contains(at)))
+}
+
+/// The tile whose target, or whose unit that comes down, is seen at a pixel: it hangs before the land behind it.
+pub(crate) fn hangs(stage: &Stage, signs: &[Sign], high: i32, spot: [i32; 2]) -> Option<TileId> {
+    let hangs = |sign: &&Sign| sign.name == "target" || sign.moves == Moves::Lands;
+    signs.iter().rev().filter(hangs).find(|sign| sign.shows(stage, high, spot)).map(|sign| sign.at)
 }
 
 /// `beat`: the picture of 12 a second. None: nothing moves. `high`: how many times higher a sign hops.
@@ -262,10 +274,9 @@ pub(crate) fn draw(
             continue;
         }
         let lift = match (sign.moves, beat) {
-            (Moves::Hops, Some(beat)) => high * motion::hop(beat, sign.at as u32),
+            (Moves::Hops | Moves::Lands, Some(beat)) => high * motion::hop(beat, sign.at as u32),
             (Moves::Flickers, Some(beat)) if !motion::flicker(beat) => continue,
             (Moves::Up(up), _) => up,
-            (Moves::Falls, _) => STONES as i32 * APART,
             _ => 0,
         };
         // Between the needles nobody would see it.
@@ -284,14 +295,7 @@ pub(crate) fn draw(
             picture.fill(left, top, wide, high, Tone::Night);
             picture.fill(left + 1, top + 1, wide - 2, high - 2, Tone::Snow);
         }
-        if sign.moves == Moves::Falls {
-            for stone in (0..STONES).filter(|stone| beat.is_none_or(|beat| beat / 2 % (STONES + 1) != *stone))
-            {
-                let low = (STONES - stone) as i32 * APART - APART / 2;
-                rival::stone(picture, [x, y - low], Side::ALL[sign.side as usize]);
-            }
-        }
-        sprite.draw(picture, x - sprite.width / 2, y - ABOVE - sprite.height - lift, paint);
+        sprite.draw(picture, x - sprite.width / 2, y - sign.foot(sprite) - sprite.height - lift, paint);
     }
 }
 
@@ -303,6 +307,23 @@ mod tests {
     use crate::Screen;
     use crate::play::hud::Zones;
     use crate::play::stage::Room;
+    use crate::play::table::{PHONE, Table};
+    use crate::play::{Play, means};
+
+    #[test]
+    fn a_tap_on_a_unit_that_comes_down_means_its_tile() {
+        let mut table = Table::on(PHONE, None, Play::start(58, false));
+        while fog::coming(table.game().state()).is_empty() {
+            table.end();
+        }
+        let (at, ..) = fog::coming(table.game().state())[0];
+        table.play.stage.as_mut().unwrap().turn_to(at);
+        table.wait();
+        let stage = table.play.stage.as_ref().unwrap();
+        let [x, top] = stage.top(at).unwrap();
+        let tap = stage.under([x, top - 5]).unwrap();
+        assert_eq!(means(table.game(), stage, &Hand::default(), &table.play.teach, tap), Some(at));
+    }
 
     #[test]
     fn the_ore_over_a_base_covers_no_figure_beside_it() {

@@ -18,14 +18,54 @@ flint.name: Bons voisins
 flint.text: Gagne Silex
 granite.name: Murs testés
 granite.text: Gagne Granit
+jet.name: Lecture éclairée
+jet.text: Gagne Jais
+slate.name: Vous voilà prévenus
+slate.text: Gagne Ardoise
+mica.name: Rien n’est perdu
+mica.text: Gagne Mica
+pyrite.name: Clients satisfaits
+pyrite.text: Gagne Pyrite
+pumice.name: Le cap est bon
+pumice.text: Gagne Ponce
+onyx.name: Presque sûr et certain
+onyx.text: Gagne Onyx
+salt.name: Tu en reprendras bien un peu
+salt.text: Gagne Sel
+chalk.name: Une de trop
+chalk.text: Gagne Craie
+opal.name: Sans commentaire
+opal.text: Gagne Opale
+jasper.name: On ne va pas se plaindre
+jasper.text: Gagne Jaspe
+gneiss.name: Tout est en règle
+gneiss.text: Gagne Gneiss
+quartz.name: Bonjour et rebonjour
+quartz.text: Gagne Quartz
+marble.name: Page deux sur quatre-vingt-dix
+marble.text: Gagne Marbre
+clay.name: Il ne peut rien t’arriver
+clay.text: Gagne Argile
+agate.name: Motus et bouche cousue
+agate.text: Gagne Agate
+coral.name: Ne quittez pas
+coral.text: Gagne Corail
+garnet.name: Le vrai de vrai
+garnet.text: Gagne Grenat
+krateron.name: Promise à tout le monde
+krateron.text: Gagne Krateron
 planets21.name: Vingt et une
 planets21.text: Gagne 21 planètes
+planets50.name: Cinquante
+planets50.text: Gagne 50 planètes
+planets100.name: Cent
+planets100.text: Gagne 100 planètes
 hard1.name: Encore une fois
-hard1.text: Gagne une planète en difficile
+hard1.text: Gagne une planète à la deuxième visite
 hard10.name: Plus corsé
-hard10.text: Gagne 10 planètes en difficile
+hard10.text: Gagne 10 planètes à la deuxième visite
 hard21.name: On ne peut plus corsé
-hard21.text: Gagne 21 planètes en difficile
+hard21.text: Gagne 21 planètes à la deuxième visite
 full1.name: Rien à ajouter
 full1.text: Marque 100 points sur une planète
 full10.name: Droit au but
@@ -50,6 +90,12 @@ learn5.name: Esprit vif
 learn5.text: Apprends 5 techniques dans une même partie
 spires50.name: Compte les aiguilles
 spires50.text: Dégage 50 aiguilles
+hold.name: Toujours là
+hold.text: Gagne une planète en tenant bon
+fog.name: La tête hors des nuages
+fog.text: Gagne une planète dans le brouillard
+favour.name: Grand merci
+favour.text: Rends service à quelqu’un
 free1.name: Terre inconnue
 free1.text: Gagne une planète en jeu libre
 free10.name: Loin de la maison
@@ -64,7 +110,7 @@ week5.name: Fidèle au poste
 week5.text: Gagne la planète hebdo 5 semaines différentes
 
 board.score.name: Score
-board.score.text: Les meilleurs scores de toutes les planètes, normal et difficile, additionnés
+board.score.text: Total des meilleurs scores de chaque planète, première et deuxième visite
 board.week.name: Planète hebdo
 board.week.text: Ton meilleur essai de la semaine. Moins de tours et de pertes, plus de points
 challenge.week.name: Planète hebdo

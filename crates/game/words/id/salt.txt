@@ -1,0 +1,96 @@
+# Salt, the inn of the station: penginapan. A course is a hidangan, a jar a stoples.
+# The plums are candied mango here, "manisan mangga": the jar that stands in every kitchen. The pickles are "acar".
+# Kettle: Ceret. She calls herself "Ibu", so one hears a woman and a host. She says "kalian" to all who came, "kamu" to one.
+# Cincin is formal with her: "saya", "kami". She sounds like a mother at the table: short orders, and food before all else.
+galaxy.salt: Garam
+galaxy.salt.loss.1.kettle: Kalian tidak jadi pulang? Bagus. Ibu tambah satu piring lagi.
+
+planet.80: Dapur
+planet.80.card: Kaum kita mampir makan.|Sampai kini masih di meja.
+planet.80.start.1.ring: Setahun sekali semua kaum bertukar rumah. Sebagian kaum kita dapat penginapan. Mereka masuk untuk sekali makan, sembilan hari lalu.
+planet.80.start.2.kettle: Ada tamu! Duduk, duduk. Kalian kurus sekali. Tiga-tiganya.
+planet.80.start.3.ring: Saya ini cincin.
+planet.80.start.4.kettle: Cincin yang kurus. Supnya sebentar lagi.
+planet.80.start.5.ring: Unit Biru itu tamunya, semua kaum kita. Makannya dari dua panel itu. Unit pangkat 1 bisa merebutnya: satu panel, satu tamu beranjak.
+planet.80.claim.1.ring: Sembilan hari makan sup, mereka jadi pangkat 2. Tak bisa direbut, tapi terlalu kenyang untuk melawan. Dan tiap unit makan 2 energi.
+planet.80.rival.1.ring: Ada tamu lagi. Kalau rumahnya penuh, dia menang. Tanda menunjukkan kursi berikutnya. Taruh unit di situ, dan tamunya tak bisa masuk.
+planet.80.midway.1.kettle: Unitmu kelihatan kurus. Sudah Ibu kirimi sup. Tak usah berterima kasih.
+planet.80.midway.2.ring: Kita diberi 10 energi. Padahal kita tidak pesan.
+planet.80.midway.3.hood: Aku yang pesan.
+planet.80.midway2.1.kettle: Jangan yang itu! Dia belum selesai makan.
+planet.80.midway2.2.ring: Dapurnya kini memberi 2 energi lebih sedikit. Lihat mejanya: begitu gilirannya selesai, ada yang beranjak.
+planet.80.midway3.1.kettle: Itu untuk yang mau tambah!
+planet.80.midway3.2.hood: Jadi boleh tambah?
+planet.80.win.1.kettle: Mereka beranjak dari meja. Supnya kurang enak?
+planet.80.win.2.ring: Supnya enak. Tapi mereka harus pulang.
+planet.80.win.3.kettle: Dengan perut kosong? Yang lain ada di gudang bawah dan di kebun. Ibu bungkuskan sesuatu, ya.
+planet.80.again.1.kettle: Kamu lagi. Bagus. Masih kurus saja. Kompornya sudah menyala.
+planet.80.hardstart.1.kettle: Ibu masak lagi. Wanginya ke mana-mana, dan semua kursi sudah penuh.
+planet.80.hardstart.2.ring: Mereka kembali sendiri. Sudah cukup istirahat, jadi kali ini mereka melawan.
+planet.80.visit.1.kettle: Awas, kompornya panas.|Ya, yang sedang kamu injak.
+
+planet.81: Gudang bawah
+planet.81.card: Sisanya turun ambil stoples.|Di bawah ada tiga ruang.
+planet.81.start.1.ring: Yang lain turun ke gudang bawah untuk ambil satu stoples. Di sana dingin, gelap, penuh es. Kata mereka, serasa di rumah.
+planet.81.start.2.kettle: Stoples di bawah jangan dibuka. Itu untuk tamu.
+planet.81.start.3.ring: Tamunya itu kami.
+planet.81.start.4.kettle: Oh, kalau begitu buka saja.
+planet.81.start.5.ring: Kaum kita ada di tiga ruang, masing-masing dengan markas. Unit pangkat 2 bisa merebutnya. Tiap markas memberi 6 bijih dari stoplesnya.
+planet.81.midway.1.kettle: Itu manisan mangga. Umurnya empat puluh tahun. Masih enak?
+planet.81.midway.2.hood: Enak sekali.
+planet.81.midway2.1.kettle: Acarnya! Belum pernah ada yang bisa menemukan acar itu.
+planet.81.midway3.1.kettle: Rak terakhir. Ibu sampai lupa ada rak itu. Isinya apa?
+planet.81.midway3.2.hood: Mangga lagi.
+planet.81.win.1.kettle: Tiga ruang, dan semua stoples terbuka. Empat puluh tahun manisan mangga.
+planet.81.win.2.hood: Tiga puluh sembilan. Satu tahun isinya acar.
+planet.81.win.3.kettle: Kamu hitung! Belum pernah ada yang menghitung. Ayo naik, semuanya. Kalian pasti lapar.
+planet.81.again.1.kettle: Raknya sudah penuh lagi. Ibu tidak tega melihatnya kosong.
+planet.81.hardstart.1.kettle: Raknya sudah Ibu isi lagi. Kali ini tamunya duduk tepat di atas stoples.
+planet.81.hardstart.2.ring: Sekarang tiap ruang berisi dua unit, satu di antaranya pangkat 2. Stoples barunya juga kecil: 4 bijih.
+planet.81.visit.1.kettle: Satu stoples Ibu simpankan.|Sudah ada namamu di situ.
+
+planet.82: Kebun belakang
+planet.82.card: Mereka keluar cari angin.|Lalu ditumbuhi jamur.
+planet.82.start.1.kettle: Yang masih kuat jalan pergi ke kebun. Cari angin sebentar. Itu seminggu yang lalu.
+planet.82.start.2.hood: Ada yang kepalanya ditumbuhi jamur.
+planet.82.start.3.kettle: Nah, itu jamur bagus. Jangan dipetik. Belum siap.
+planet.82.start.4.ring: Itu karang.
+planet.82.start.5.kettle: Di kebun Ibu, itu jamur.
+planet.82.start.6.ring: Kaum kita ada di bawahnya, di tiga tempat. Hentikan unitmu di salah satunya: yang duduk di situ bangun dan ikut denganmu.
+planet.82.start.7.ring: Lalu rebut kebun ini. Tamu yang masih berdiri juga mau, dan mereka lebih banyak dari kita. Jadi jemput dulu kaum kita.
+planet.82.midway.1.kettle: Yang itu kalian petik. Padahal belum siap.
+planet.82.midway.2.hood: Yang di bawahnya sudah.
+planet.82.midway2.1.kettle: Yang itu makan dua mangkuk sehari. Kelihatan, kan.
+planet.82.midway2.2.ring: Dia pangkat 2.
+planet.82.midway3.1.hood: Yang ini tidur.
+planet.82.midway3.2.kettle: Dia habis makan manisan.
+planet.82.win.1.kettle: Kalian petik kebun Ibu sampai bersih. Sejak mereka duduk di situ, belum ada yang melakukannya.
+planet.82.win.2.kettle: Semua yang kalian petik sudah masuk panci. Jadi kalian makan dulu di sini.
+planet.82.win.3.ring: Kami jemput kaum kami, lalu pergi.
+planet.82.win.4.hood: Setelah makan.
+planet.82.again.1.kettle: Sudah penuh jamur lagi. Mereka keluar cari angin, lalu duduk.
+planet.82.hardstart.1.kettle: Kalian habiskan semua jamur Ibu. Jadi Ibu tanam yang baru, dan kaum kalian keluar melihatnya.
+planet.82.hardstart.2.ring: Kaum kita ada di bawahnya lagi. Tamu yang lain kali ini tidak tidur, dan sudah menguasai Pangkat 2.
+planet.82.visit.1.kettle: Jamurnya sudah siap dipetik.|Kamu boleh petik satu.
+
+planet.83: Ruang makan
+planet.83.card: Jamuan perpisahan 9 hidangan.|Tak ada yang boleh berdiri.
+planet.83.start.1.kettle: Akhirnya kalian semua duduk semeja. Tak ada yang pulang sebelum jamuan perpisahan. Sembilan hidangan.
+planet.83.start.2.hood: Pernah ada yang sampai ke hidangan terakhir?
+planet.83.start.3.kettle: Ini penginapan stasiun. Tamu Ibu menunggu gerbangnya empat puluh tahun. Ibu tidak bisa masak sedikit.
+planet.83.start.4.ring: Di sini lahan tidak penting. Pertahankan markasmu selama 9 giliran, dan semua kaum kita boleh berdiri.
+planet.83.start.5.ring: Hidangannya masuk lewat dua pintu, dan yang berikutnya selalu lebih besar.
+planet.83.rival.1.ring: Pelayannya juga sudah makan. Tanpa energi, mereka bertahan satu giliran lagi sebelum padam.
+planet.83.midway.1.kettle: Nah, itu tadi supnya.
+planet.83.midway.2.hood: Semua itu baru supnya?
+planet.83.win.1.kettle: Hidangan terakhir. Belum pernah ada yang sampai ke hidangan terakhir.
+planet.83.win.2.kettle: Berarti kalian sudah kenyang. Berarti sekarang kalian semua pulang.
+planet.83.win.3.ring: Kaum kami sudah pesan meja yang sama untuk tahun depan. Semuanya.
+planet.83.win.4.kettle: Semuanya! Kalau begitu, bawa ini untuk di jalan. Unit tanpa energi jadi bertahan satu giliran lagi.
+planet.83.win.5.ring: Itu Bara. Sekarang kamu bisa mempelajarinya.
+planet.83.win.6.hood: Biar aku yang bawa.
+planet.83.win.7.ring: Tidak.
+planet.83.again.1.kettle: Mejamu masih ada. Selalu ada. Tidak Ibu berikan kepada siapa pun.
+planet.83.hardstart.1.kettle: Menu baru. Dua belas hidangan. Ibu susun khusus untukmu.
+planet.83.hardstart.2.ring: Berarti 12 giliran. Dan hidangan pertamanya sudah di jalan.
+planet.83.visit.1.kettle: Kursimu masih hangat.|Ibu yang menghangatkannya.

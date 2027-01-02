@@ -18,14 +18,54 @@ flint.name: Buon vicinato
 flint.text: Vinci Selce
 granite.name: Mura collaudate
 granite.text: Vinci Granito
+jet.name: Lettura illuminante
+jet.text: Vinci Giaietto
+slate.name: Vi avevo avvertiti
+slate.text: Vinci Ardesia
+mica.name: Perso non è
+mica.text: Vinci Mica
+pyrite.name: Clienti soddisfatti
+pyrite.text: Vinci Pirite
+pumice.name: Rotta confermata
+pumice.text: Vinci Pomice
+onyx.name: Sicuro o quasi
+onyx.text: Vinci Onyx
+salt.name: Un altro pochino
+salt.text: Vinci Sale
+chalk.name: Una di troppo
+chalk.text: Vinci Gesso
+opal.name: No comment
+opal.text: Vinci Opale
+jasper.name: Non ci si può lamentare
+jasper.text: Vinci Diaspro
+gneiss.name: Tutto in regola
+gneiss.text: Vinci Gneiss
+quartz.name: Di nuovo buongiorno
+quartz.text: Vinci Quarzo
+marble.name: Pagina due di novanta
+marble.text: Vinci Marmo
+clay.name: Non può succedere niente
+clay.text: Vinci Argilla
+agate.name: Acqua in bocca
+agate.text: Vinci Agata
+coral.name: Attendere prego
+coral.text: Vinci Corallo
+garnet.name: Quello vero
+garnet.text: Vinci Granato
+krateron.name: Promesso a tutti
+krateron.text: Vinci Krateron
 planets21.name: Ventuno
 planets21.text: Vinci 21 pianeti
+planets50.name: Cinquanta
+planets50.text: Vinci 50 pianeti
+planets100.name: Cento
+planets100.text: Vinci 100 pianeti
 hard1.name: Ancora una volta
-hard1.text: Vinci un pianeta a difficile
+hard1.text: Vinci un pianeta alla seconda visita
 hard10.name: Più tosto
-hard10.text: Vinci 10 pianeti a difficile
+hard10.text: Vinci 10 pianeti alla seconda visita
 hard21.name: Tostissimo
-hard21.text: Vinci 21 pianeti a difficile
+hard21.text: Vinci 21 pianeti alla seconda visita
 full1.name: Niente da aggiungere
 full1.text: Fai 100 punti su un pianeta
 full10.name: Dritto al punto
@@ -50,6 +90,12 @@ learn5.name: Tutto al volo
 learn5.text: Impara 5 abilità in una partita
 spires50.name: Conta le guglie
 spires50.text: Abbatti 50 guglie
+hold.name: Ancora in piedi
+hold.text: Vinci un pianeta resistendo fino alla fine
+fog.name: Giù dalle nuvole
+fog.text: Vinci un pianeta nella nebbia
+favour.name: A buon rendere
+favour.text: Fai un favore a qualcuno
 free1.name: Terra nuova
 free1.text: Vinci un pianeta nel gioco libero
 free10.name: Lontano da casa
@@ -64,7 +110,7 @@ week5.name: Di casa
 week5.text: Vinci il pianeta settimanale in 5 settimane diverse
 
 board.score.name: Punti
-board.score.text: I punti migliori di tutti i pianeti, normale e difficile, sommati
+board.score.text: I punti migliori di tutti i pianeti, prima e seconda visita, sommati
 board.week.name: Pianeta settimanale
 board.week.text: Il tuo miglior tentativo della settimana. Meno turni e perdite, più punti
 challenge.week.name: Pianeta settimanale

@@ -48,7 +48,7 @@ planet.33.start.1.ring: Tu ich przywódca ma główną bazę. Oddział rangi 2 w
 planet.33.start.2.ring: Odblokuj ją i tutaj, awansuj oddział i weź ich bazę, zanim oni wezmą twoją.
 planet.33.start.3.ring: Twój świder robi z 3 energii 2 rudy. Panele już znasz: żywią dwa oddziały.
 planet.33.base.1.ring: Twoja baza padła. Stoi nowa, uboższa. Pilnuj jej.
-planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy.
+planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę robi z 3 energii 2 rudy. To jedna ze zdolności.
 planet.33.win.1.ring: Lud bazaltu znów jest jeden. Świder jest twój.
 planet.33.win.2.ring: Ich przywódca poprosił o pracę. Powiedziałem: licz iglice.
 planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i bardzo smutne.

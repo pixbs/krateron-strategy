@@ -1,16 +1,17 @@
-promotion: Estratégia por turnos num pequeno planeta. Tome terra, minério e bases.
+promotion: Estratégia por turnos em pequenos planetas. Tome terra, minério e bases. Para uma pessoa, ou até quatro no mesmo dispositivo.
 
-Cada partida é um pequeno planeta, e toda a terra dele pode ser tomada.
+Cada partida é um pequeno planeta. Alguém mora ali, e toda a terra pode ser tomada.
 
-Suas unidades avançam para novas casas, e as casas passam a ser suas. Terra e painéis dão energia, bases e brocas dão minério. Minério compra unidades, energia as mantém acesas. Se gastar demais, uma unidade se apaga.
+Suas unidades avançam para novas casas, e as casas passam a ser suas. Terra e painéis dão energia, bases e brocas dão minério. Com minério você compra unidades, e a energia as mantém acesas. Se gastar demais, uma unidade se apaga.
 
-- Seis galáxias com 21 planetas. Os primeiros são pequenos e ensinam uma coisa de cada vez.
-- Seis povos, cada um com suas construções, suas unidades e seu planeta.
-- Sete personagens com algo a dizer, de Aro, seu guia, a uma máquina presa num ciclo sem fim.
-- Dez técnicas. Um planeta vencido pode dar uma a você para sempre.
-- Jogo livre: um planeta novo a cada vez. Com o número dele, um amigo joga no mesmo.
+- {galaxies} galáxias, {systems} sistemas solares, {planets} planetas. Os primeiros são pequenos e ensinam uma coisa de cada vez.
+- Uma história em cada planeta. Você encontra um faroleiro com a lâmpada virada para dentro, uma dona de pousada com hóspedes de barriga cheia demais para se levantar e uma máquina presa num ciclo sem fim.
+- Seis povos, cada um com suas construções e suas unidades. Alguns trocaram de casa entre si.
+- Alguns planetas estão cobertos de névoa. Em outros, é preciso aguentar firme até o fim do último turno.
+- Técnicas: um planeta vencido pode dar uma a você para sempre.
+- Jogo livre: um planeta novo a cada vez, para uma a quatro pessoas em um só dispositivo. Com o número dele, um amigo joga no mesmo planeta. O jogo assume o lugar de quem faltar.
 - O planeta semanal: o mesmo para todo mundo, uma tentativa por dia, um novo todo domingo.
-- 32 conquistas, dois placares e um só progresso em todos os seus dispositivos, com o Game Center e o iCloud.
+- Conquistas, dois placares e um só progresso em todos os seus dispositivos, com o Game Center e o iCloud.
 - “Desfazer” reverte tudo o que você fez no turno.
 - Pontos para cada planeta e um modo difícil para os que você já conhece.
 

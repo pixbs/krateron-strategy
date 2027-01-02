@@ -1,0 +1,91 @@
+# Saucer
+galaxy.mica: 운모
+galaxy.mica.loss.1.machine: 불 발견. 색: 빨강. 불 끄기. 명령 완료. 취침 시간.
+
+planet.62: 창문
+planet.62.card: 누가 돌아올까 켜 둔 불 하나.|오래는 못 간다.
+planet.62.start.1.machine: 불 하나 켜 둠. 이유: 누가 집에 돌아올지도 모름.
+planet.62.start.2.machine: 명령 발견: 불 끄기. 실행 중. 이 불의 남은 시간: 5턴.
+planet.62.start.3.hood: 그럼 그 명령을 멈추면 되잖아.
+planet.62.start.4.machine: 명령 중지 방법: 스위치 사용. 스위치 분실 아님. 위치 미확인.
+planet.62.start.5.machine: 새로운 불 발견. 색: 빨강. 명령: 불 끄기. 작업반 출동.
+planet.62.start.6.ring: 우리가 지킬 불이 높은 탑 둘을 먹여 살려요. 5턴 동안 언덕 근처엔 아무도 못 가요. 작업반 눈엔 우리도 불이에요.
+planet.62.midway.1.machine: 불 끄기. 명령 완료. 이상 무.
+planet.62.midway.2.machine: 탑 보고: 불 없음. 이유: 불을 껐음. 명령: 불 끄기. 이상 무.
+planet.62.midway.3.ring: 상대 패널이 사라졌고, 막는 탑도 없어요. 이제 언덕을 차지하죠.
+planet.62.win.1.machine: 불 꺼짐. 누가 집에 돌아와도 아무것도 안 보임.
+planet.62.win.2.ring: 다음 별들엔 아직 불이 켜져 있어요. 오래는 못 가요. 스위치 찾는 걸 도와주죠.
+planet.62.win.3.machine: 어두운 패널 밑에서 밝은 패널 발견. 전기 3을 줌. 가져가도 됨. 이유: 불 필요.
+planet.62.win.4.hood: 우리한테 선물을 줬어. 우리를 좋아하나 봐.
+planet.62.win.5.machine: 미확인 물체 발견. 모양: 망토. 스위치 아님.
+planet.62.again.1.machine: 불 켜져 있었음. 불 꺼짐. 손님: 지난번과 같음.
+planet.62.hardstart.1.machine: 불 수리 완료. 불 켜짐.
+planet.62.hardstart.2.machine: 명령 실행 중: 불 끄기. 남은 시간: 8턴.
+planet.62.hardstart.3.ring: 불은 고쳤는데 명령은 그대로예요. 이번엔 8턴 동안 언덕이 막혀요.
+planet.62.visit.1.machine: 불: 꺼짐. 손님: 다녀감.|메모: 문 열어 둘 것.
+
+planet.63: 수색
+planet.63.card: 헛간, 우물, 상자.|기계는 아직 안 들여다봤다.
+planet.63.start.1.machine: 스위치 수색. 수색 목록: 헛간, 우물, 상자. 순서: 상관없음.
+planet.63.start.2.machine: 수색 규칙: 별의 60%를 3턴 동안 확인. 그래도 안 나오면 없는 것으로 처리.
+planet.63.start.3.hood: 난 물건을 잘 찾아. 물건들이 날 찾아오거든.
+planet.63.start.4.machine: 망토 수색. 발견: 펜 두 자루. 스위치 아님.
+planet.63.start.5.ring: 세 곳 모두 길게 뻗은 땅 끝에 있어요. 뭔가 들었는데, 기계도 뭔지 몰라요.
+planet.63.midway.1.machine: 헛간 수색. 발견: 광석 5. 스위치 아님. 가져가도 됨.
+planet.63.midway2.1.machine: 우물 수색. 발견: 전기 6, 조금 젖음. 스위치 아님.
+planet.63.midway3.1.machine: 상자 열림. 발견: 작업반, 꺼진 상태. 이제 꺼진 상태 아님.
+planet.63.midway3.2.hood: 닫아. 상자 닫아.
+planet.63.midway3.3.machine: 상자 뚜껑 없음. 뚜껑은 사용 중.
+planet.63.win.1.machine: 수색 완료. 결과: 끈, 또 끈, 메모.
+planet.63.win.2.ring: 메모에 뭐라고 적혀 있죠?
+planet.63.win.3.machine: 메모 내용: 스위치 여기 없음.
+planet.63.win.4.hood: 그걸 누가 썼는데?
+planet.63.win.5.machine: 글씨 확인: 본인 글씨. 날짜: 미확인. 메모 제자리에 둠.
+planet.63.again.1.machine: 다시 수색. 이유: 물건이 움직였을지도 모름. 물건은 움직이지 않음.
+planet.63.hardstart.1.machine: 물건 전부 도로 넣음. 규칙: 물건은 도로 넣을 것. 어디에 넣을지는 규칙에 없음.
+planet.63.hardstart.2.ring: 그래서 상자가 딴 데 있어요. 바로 옆일 수도 있고, 안의 작업반은 더 강해요.
+planet.63.visit.1.machine: 헛간: 끈. 우물: 끈.|상자: 열림. 메모: 제자리.
+
+planet.64: 램프 세 개
+planet.64.card: 램프 셋이 드릴을 먹여 살린다.|하나씩 차례로 꺼진다.
+planet.64.start.1.machine: 램프 세 개 발견. 전부 켜짐. 밝은 데서 계속 수색.
+planet.64.start.2.machine: 실행 중: 불 끄기. 램프 1: 3턴째. 램프 2: 5턴째. 램프 3: 7턴째.
+planet.64.start.3.hood: 그다음엔?
+planet.64.start.4.machine: 그다음엔 어두운 데서 계속 수색.
+planet.64.start.5.ring: 램프 하나로 드릴 하나, 광석 2예요. 램프가 꺼지면 우리 땅이 먹여 살려야 해요.
+planet.64.midway.1.machine: 램프 1 꺼짐. 명령 완료. 램프 두 개 발견.
+planet.64.midway2.1.machine: 램프 2 꺼짐. 램프 한 개 발견.
+planet.64.midway2.2.hood: 그걸 꼭 세야겠어?
+planet.64.midway3.1.machine: 램프 3 꺼짐. 램프 없음. 더듬어서 계속 수색.
+planet.64.midway3.2.ring: 이제 캄캄해요. 드릴을 먹여 살리는 건 땅과 우리가 직접 지은 패널이에요.
+planet.64.win.1.machine: 수색 완료. 스위치 없음. 램프 없음.
+planet.64.win.2.hood: 네가 그 명령을 그만 내리면 되잖아.
+planet.64.win.3.machine: 명령 중지 불가. 명령 중지 방법: 스위치 사용.
+planet.64.win.4.hood: 그 말 할 줄 알았어.
+planet.64.win.5.machine: 망토 수색. 발견: 숟가락. 스위치 아님. 숟가락 주인: 미확인.
+planet.64.again.1.machine: 램프 세 개 발견. 전부 꺼짐. 개수 이상 무.
+planet.64.hardstart.1.machine: 램프 세 개 수리 완료. 전부 켜짐.
+planet.64.hardstart.2.machine: 연습으로 더 빨라짐. 램프 1: 3턴째. 램프 2: 4턴째. 램프 3: 5턴째.
+planet.64.visit.1.machine: 램프: 0. 빨간 패널: 있음.|그건 명령에 안 적혀 있음.
+
+planet.65: 불 꺼진 집
+planet.65.card: 마지막 불이 꺼졌다.|불을 켜자: 턴마다 전기 22.
+planet.65.start.1.machine: 마지막 불 꺼짐. 누가 집에 돌아와도 아무것도 안 보임.
+planet.65.start.2.machine: 스위치 계속 수색. 수색용 불: 없음.
+planet.65.start.3.hood: 내 바이저도 안 보여.
+planet.65.start.4.ring: 우리한텐 불이 있어요. 우리가 선 땅은 환하죠. 여기선 그게 유일한 불이에요.
+planet.65.start.5.ring: 턴마다 전기 22면 집이 환해져요. 눈에 띄면 꺼지니, 우리 땅 안쪽에 지으세요.
+planet.65.midway.1.machine: 불 발견. 출처: 램프 아님. 색: 빨강.
+planet.65.midway.2.machine: 명령에 없는 불. 그래도 켜져 있음.
+planet.65.win.1.machine: 집 환함. 출처: 손님. 질문: 집에 누가 있는가.
+planet.65.win.2.ring: 그쪽한테 묻는 거예요.
+planet.65.win.3.machine: 응답 확인. 집에 누가 있음. 명령 중지: 불 끄기. 이유: 이제 이유 없음.
+planet.65.win.4.hood: 그럼 스위치는?
+planet.65.win.5.machine: 스위치 발견. 위치: 뚜껑 밑. 뚜껑은 수색 안 함. 이유: 뚜껑이 수색 담당.
+planet.65.win.6.hood: 여태 머리에 이고 다닌 거야?
+planet.65.win.7.machine: 머리 미확인. 스위치 필요 없음. 불은 계속 켜 둠.
+planet.65.win.8.machine: 문도 열어 둠. 이유: 누가 집에 돌아옴.
+planet.65.again.1.machine: 불 켜져 있음. 아는 손님. 들어와도 됨.
+planet.65.hardstart.1.machine: 연례 불 점검. 불 끄기. 작업반은 모름. 이유: 점검이라서.
+planet.65.hardstart.2.ring: 또 캄캄해요. 작업반은 빛나는 건 다 꺼 버려요. 이번엔 턴마다 전기 26이에요.
+planet.65.visit.1.machine: 불: 켜짐. 문: 열림.|스위치: 뚜껑 밑. 안 씀.

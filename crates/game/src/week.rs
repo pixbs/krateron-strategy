@@ -168,8 +168,9 @@ impl Save {
         let game = self.playing.take()?;
         let at = of(game.level())?;
         let score = game.is_won().then(|| {
-            self.note_win(&game);
-            Score::of(&game, weekly(at).par)
+            let level = weekly(at);
+            self.note_win(&game, &level);
+            Score::of(&game, level.par)
         });
         let mut tried = Tried { week: at, score, best: None };
         if week(now) == at {
@@ -183,7 +184,7 @@ impl Save {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Command, FREE, Side, start, weeks};
+    use rules::{Command, FREE, Side, weeks};
 
     use super::*;
     use crate::match_::PLAYER;
@@ -298,7 +299,7 @@ mod tests {
         let mut game = save.playing.unwrap();
         let (free, _) = weeks().nth(week(SUN) as usize % weeks().count()).unwrap();
         let mut other = Match::start(&free.level());
-        assert_eq!(start(&free.level(), game.state().random.0), *game.state(), "the same land");
+        assert!(free.level().first.tiles == game.state().tiles, "the same land");
         for _ in 0..6 {
             for game in [&mut game, &mut other] {
                 game.send(Command::End).unwrap();

@@ -18,14 +18,54 @@ flint.name: Добрые соседи
 flint.text: Пройди Кремень
 granite.name: Стены проверены
 granite.text: Пройди Гранит
+jet.name: Лампа для чтения
+jet.text: Пройди Гагат
+slate.name: Вас предупреждали
+slate.text: Пройди Сланец
+mica.name: Ещё не всё потеряно
+mica.text: Пройди Слюду
+pyrite.name: Довольные клиенты
+pyrite.text: Пройди Пирит
+pumice.name: Строго по курсу
+pumice.text: Пройди Пемзу
+onyx.name: Почти наверняка
+onyx.text: Пройди Оникс
+salt.name: Ну ещё ложечку
+salt.text: Пройди Соль
+chalk.name: Одна клетка лишняя
+chalk.text: Пройди Мел
+opal.name: Без комментариев
+opal.text: Пройди Опал
+jasper.name: Грех жаловаться
+jasper.text: Пройди Яшму
+gneiss.name: Всё по форме
+gneiss.text: Пройди Гнейс
+quartz.name: И снова доброе утро
+quartz.text: Пройди Кварц
+marble.name: Вторая страница из девяноста
+marble.text: Пройди Мрамор
+clay.name: Ничего не случится
+clay.text: Пройди Глину
+agate.name: Ни звука
+agate.text: Пройди Агат
+coral.name: Оставайтесь на линии
+coral.text: Пройди Коралл
+garnet.name: Настоящее Кольцо
+garnet.text: Пройди Гранат
+krateron.name: Обещана всем
+krateron.text: Пройди Krateron
 planets21.name: Двадцать одна
 planets21.text: Пройди 21 планету
+planets50.name: Пятьдесят
+planets50.text: Пройди 50 планет
+planets100.name: Сто
+planets100.text: Пройди 100 планет
 hard1.name: Ещё раз
-hard1.text: Пройди планету на сложном
+hard1.text: Пройди планету при втором визите
 hard10.name: Острее
-hard10.text: Пройди 10 планет на сложном
+hard10.text: Пройди 10 планет при втором визите
 hard21.name: Острее некуда
-hard21.text: Пройди 21 планету на сложном
+hard21.text: Пройди 21 планету при втором визите
 full1.name: Нечего добавить
 full1.text: Набери 100 очков на планете
 full10.name: В самую точку
@@ -50,6 +90,12 @@ learn5.name: Всё на лету
 learn5.text: Изучи 5 навыков за одну партию
 spires50.name: Считай шпили
 spires50.text: Снеси 50 шпилей
+hold.name: Мы ещё здесь
+hold.text: Выстой до последнего хода и пройди планету
+fog.name: Проясняется
+fog.text: Пройди планету в тумане
+favour.name: Премного благодарны
+favour.text: Окажи кому-нибудь услугу
 free1.name: Новые края
 free1.text: Пройди планету в свободной игре
 free10.name: Далеко от дома
@@ -64,7 +110,7 @@ week5.name: Уже традиция
 week5.text: Пройди 5 планет недели
 
 board.score.name: Счёт
-board.score.text: Лучшие результаты всех планет вместе, обычные и на сложном
+board.score.text: Лучшие результаты всех планет вместе, за первый и второй визит
 board.week.name: Планета недели
 board.week.text: Твоя лучшая попытка за неделю. Меньше ходов и потерь — больше очков
 challenge.week.name: Планета недели

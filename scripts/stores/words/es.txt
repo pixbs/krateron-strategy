@@ -18,14 +18,54 @@ flint.name: Buenos vecinos
 flint.text: Gana Pedernal
 granite.name: Murallas a prueba
 granite.text: Gana Granito
+jet.name: A la luz de un libro
+jet.text: Gana Azabache
+slate.name: Quien avisa no es traidor
+slate.text: Gana Pizarra
+mica.name: Perdido no está
+mica.text: Gana Mica
+pyrite.name: Clientes satisfechos
+pyrite.text: Gana Pirita
+pumice.name: Según lo previsto
+pumice.text: Gana Pómez
+onyx.name: Seguro o casi
+onyx.text: Gana Onyx
+salt.name: Un poquito más
+salt.text: Gana Sal
+chalk.name: Una de más
+chalk.text: Gana Tiza
+opal.name: Sin comentarios
+opal.text: Gana Ópalo
+jasper.name: No me puedo quejar
+jasper.text: Gana Jaspe
+gneiss.name: Todo en regla
+gneiss.text: Gana Gneis
+quartz.name: Buenos días otra vez
+quartz.text: Gana Cuarzo
+marble.name: Página dos de noventa
+marble.text: Gana Mármol
+clay.name: Aquí no pasa nada
+clay.text: Gana Arcilla
+agate.name: Ni pío
+agate.text: Gana Ágata
+coral.name: Manténgase a la espera
+coral.text: Gana Coral
+garnet.name: El de verdad
+garnet.text: Gana Granate
+krateron.name: Prometido a todos
+krateron.text: Gana Krateron
 planets21.name: Veintiuno
 planets21.text: Gana 21 planetas
+planets50.name: Cincuenta
+planets50.text: Gana 50 planetas
+planets100.name: Cien
+planets100.text: Gana 100 planetas
 hard1.name: Una vez más
-hard1.text: Gana un planeta en difícil
+hard1.text: Gana un planeta en la segunda visita
 hard10.name: Más difícil
-hard10.text: Gana 10 planetas en difícil
+hard10.text: Gana 10 planetas en la segunda visita
 hard21.name: Más difícil todavía
-hard21.text: Gana 21 planetas en difícil
+hard21.text: Gana 21 planetas en la segunda visita
 full1.name: Nada que añadir
 full1.text: Consigue 100 puntos en un planeta
 full10.name: En su punto
@@ -50,6 +90,12 @@ learn5.name: Todo al vuelo
 learn5.text: Aprende 5 habilidades en una partida
 spires50.name: Cuenta las agujas
 spires50.text: Despeja 50 agujas
+hold.name: Aquí seguimos
+hold.text: Aguanta hasta el final y gana así un planeta
+fog.name: Bajar de las nubes
+fog.text: Gana un planeta con niebla
+favour.name: Quedo en deuda con usted
+favour.text: Hazle un favor a alguien
 free1.name: Terreno nuevo
 free1.text: Gana un planeta en juego libre
 free10.name: Lejos de casa
@@ -64,7 +110,7 @@ week5.name: Como de la casa
 week5.text: Gana el planeta semanal en 5 semanas distintas
 
 board.score.name: Puntos
-board.score.text: Los mejores puntos de todos los planetas, normal y difícil, sumados
+board.score.text: Los mejores puntos de todos los planetas, primera y segunda visita, sumados
 board.week.name: Planeta semanal
 board.week.text: Tu mejor intento de la semana. Menos turnos y menos pérdidas dan más puntos
 challenge.week.name: Planeta semanal

@@ -1,0 +1,143 @@
+# White shell in our houses: Level, a surveyor, whose people live in black bases with corners this year. He is a spirit level:
+# polite, exact to the tile, never loud, takes a joke for a statement. Each planet has an odd number of tiles by his count, so two
+# sides cannot share it evenly, so one tile is too many, and he takes tiles away to find it: always two, so it stays odd.
+# Numbers stay figures. "Even" and "odd" are said of numbers all through: one word for each, the same on all four planets.
+galaxy.chalk: Chalk
+# After a loss, on all four planets. To the player, grateful: now he has more to count.
+galaxy.chalk.loss.1.level: Thank you for your tiles. I count again at once.
+
+# A letter that announces something, hung up or sent by an office.
+planet.84: The notice
+# "Ours": our tiles. He: Level.
+planet.84.card: One tile here is too many.|He takes ours to find it.
+# To the player. Ring reads a letter from the neighbours who live in our houses this year: once a year all peoples change
+# houses. "Too wide": like a shelf that does not fit, said of a planet.
+planet.84.start.1.ring: A letter from the people in our houses on Chalk. "Your planet is one tile too wide. We have begun to mend it."
+# His first words to everybody. "I survey": I measure land, it is my trade. His count is one short on every planet: he
+# never counts the tile under his own base. Nobody notices it until the last planet, so nobody says it.
+planet.84.start.2.level: Good day. I am Level. I survey. Your planet has 53 tiles, and two sides cannot share 53 evenly.
+# Dry, and with respect: he counts too.
+planet.84.start.3.ring: He is right. Half of 53 is not a number of tiles.
+# To Ring.
+planet.84.start.4.hood: Do not help him.
+planet.84.start.5.level: So one tile is too many, and nobody knows which. I take them away one by one and count again.
+# To the player. "Band": the land, a ring around a lake. "At both ends": at both fronts.
+planet.84.claim.1.ring: His people walk 6 tiles through their own land, ours 4. On this band he is at both ends in one move.
+# "Your houses": bases of basalt, black, with six corners. He praises them like an expert.
+planet.84.rival.1.level: We got your houses this year. Six sides, all equal. I have measured. Good houses.
+# Flattered. To Level.
+planet.84.rival.2.ring: Thank you.
+# A warning in one word: do not make friends with him.
+planet.84.rival.3.hood: Ring.
+# He takes a tile of ours, counts again, and gets the same number.
+planet.84.midway.1.level: I take this one. One moment. 53. It was not this one.
+# To Level, patient. It points out why his count cannot change.
+planet.84.midway.2.ring: You took it from us and kept it. The planet has as many tiles as before.
+# "Them": the tiles.
+planet.84.midway.3.level: That is true. I shall have to carry them farther away.
+# "You": the player's side. "It": the planet.
+planet.84.win.1.level: You hold most of it now. And together it is still 53.
+# "The one too many": the one tile too many.
+planet.84.win.2.hood: So the one too many is ours now.
+planet.84.win.3.level: That is possible. I will look on the next planets. They are all one tile too wide.
+# To the player, who visits a planet already won. Takes a visit for something to be counted.
+planet.84.again.1.level: Good day. You are back. That makes no tile more. I have checked.
+planet.84.hardstart.1.level: I counted again at night. Still 53. So I begin again, with more people, and earlier.
+# To the player. "They": his people.
+planet.84.hardstart.2.ring: More of them, and they play greedy. He takes a tile of ours in round 2 and again in round 5.
+# Two rows, as on a card.
+planet.84.visit.1.level: 53 tiles. I counted again.|It is still 53.
+
+# A kitchen sieve: a land full of holes.
+planet.85: The sieve
+# "Doubtful": he was not sure of it. "Threads": the land hangs together by single tiles.
+planet.85.card: He took every doubtful tile.|The land hangs by threads.
+planet.85.start.1.level: I have been here before. I took away every tile I was not sure of.
+planet.85.start.2.hood: It is full of holes.
+# "Not sure of many": a little ashamed. "It": the planet, its number of tiles.
+planet.85.start.3.level: I was not sure of many. It is 45 now. Still odd.
+# To the player. "Joints": the single tiles that hold two parts together.
+planet.85.start.4.ring: This is what he leaves of our planet: threads between holes. Whole parts hang on one tile, his and ours. Guard the joints.
+# "This one": the tile that is too many. He has just taken a tile of ours.
+planet.85.midway.1.level: Perhaps it is this one.
+# "Store": the ore and energy of a base.
+planet.85.midway.2.ring: One tile, and our land is two lands. Each has its own base and its own store now.
+planet.85.midway.3.ring: His land hangs on single tiles too. Take one, and what lies behind it is cut off.
+planet.85.win.1.level: You cut my land with one tile. One tile.
+# Happy that somebody proved it, though he lost by it.
+planet.85.win.2.level: I have always said that one tile matters. Nobody listens.
+# To the player.
+planet.85.win.3.hood: He is proud of you.
+planet.85.again.1.level: Good day. I have put nothing back. I am still not sure.
+# "Wrong": not as they should be.
+planet.85.hardstart.1.level: I was here again last night. Two more tiles looked wrong to me.
+planet.85.hardstart.2.ring: So our land is in two parts from the start. And his people play greedy.
+planet.85.visit.1.level: 45 tiles and 10 holes.|I count the holes too now.
+
+# Two halves, both the same: fifty and fifty.
+planet.86: Half and half
+planet.86.card: A line cuts the planet in two.|One tile lies on the line.
+# "That one": the tile on the line.
+planet.86.start.1.level: I drew a line. 18 tiles for you, 18 for me, and one on the line. That one is too many.
+# Takes "too many" for free of charge.
+planet.86.start.2.hood: I will take it.
+# The tile itself is to go away. "To be safe": in case it was the wrong one.
+planet.86.start.3.level: I take it away myself. And one more, to be safe.
+planet.86.start.4.ring: One, and one to be safe. That is two. Odd less two is odd.
+# To Ring, who has just proved that it cannot work. Polite.
+planet.86.start.5.level: That is one way to look at it.
+# To the player. "Free": that belongs to nobody.
+planet.86.claim.1.ring: No tile here is free. Who holds more than half, and keeps it, wins. One tile more than he has would do.
+# "Level" here: even, the same on both sides. In English it is also his name: a play on words that may be lost.
+planet.86.midway.1.level: You have more than I have. That is not level. I take one back.
+# To the player. "Evened it": made both sides equal.
+planet.86.midway.2.ring: He evened it. Be two tiles ahead. Then he can take one.
+# Sad. As above, "level": even.
+planet.86.win.1.level: You have more. I have less. Nothing here is level.
+# To Level, kind: an offer.
+planet.86.win.2.ring: It never was. On the last planet I will count with you.
+planet.86.win.3.level: You would?
+# Left out. To nobody.
+planet.86.win.4.hood: I can count too. Nobody asks.
+planet.86.again.1.level: Good day. The line is where it was. I drew it again, to be sure.
+# To the player. He thinks that this is a better line.
+planet.86.hardstart.1.level: I have drawn the line again. Straighter. It runs a little nearer to your base now.
+planet.86.hardstart.2.ring: He starts with five tiles more than we have. And he evens it twice.
+# "The one": the single tile on the line.
+planet.86.visit.1.level: 18 and 18 and one.|The one is still there.
+
+# The tile that was missing in every count: the one he stands on.
+planet.87: The last tile
+# "The smallest one": the smallest planet. "His own tile": the one his base stands on.
+planet.87.card: The smallest one. All ways|lead over his own tile.
+planet.87.start.1.level: The last one. 21 tiles. I have taken away all that I could, and it is odd.
+planet.87.start.2.ring: This time I count with you.
+# "It": to be friends with him.
+planet.87.start.3.hood: Ring. You are doing it again.
+# To the player. "Walks into a base": takes it.
+planet.87.start.4.ring: All ways here lead over one tile, and his base stands on it. Only rank 2 walks into a base.
+# To the player, who has just taken his base. "It": the tile.
+planet.87.midway.1.level: You are standing on my tile. I have never seen it from outside.
+planet.87.midway.2.ring: Did you count it?
+# "One": nobody, in general. The sentence is the whole story: so obvious that he never thought of it.
+planet.87.midway.3.level: One does not count the tile one stands on. One stands on it.
+# To Level.
+planet.87.win.1.ring: Count again. With the tile you stood on.
+# He counts aloud to the end: 21 was his number, 22 is the true one.
+planet.87.win.2.level: One moment. 19, 20, 21. 22.
+# "Even": a number that two can share. "It": the number of tiles.
+planet.87.win.3.level: 22. It was even all the time. On every planet.
+planet.87.win.4.hood: And all the tiles you carried away?
+planet.87.win.5.level: I will put them back. One at a time. I will count aloud.
+# "Long walk": the name of the skill, `skill.walk`. "You have far to go": as praise and as a fact.
+planet.87.win.6.level: My people walk a whole land to measure it: 6 tiles in a move, not 4. Take Long walk. You have far to go.
+# To the player. "Him": Level.
+planet.87.win.7.ring: An exact count. I liked working with him.
+planet.87.win.8.hood: I know. I was there.
+# To the player, in the middle of his count.
+planet.87.again.1.level: Good day. Please stand still. I am counting. 22. Thank you.
+# "Instrument": what he measures with, on three legs. "23": his new, wrong number.
+planet.87.hardstart.1.level: I counted my own tile. Then I thought: and the stand of my instrument? 23.
+planet.87.hardstart.2.ring: Odd again. So he is at it again, and two of his units are rank 2 now.
+# "It": the number of tiles.
+planet.87.visit.1.level: 22. I count it every morning.|It is a good number.

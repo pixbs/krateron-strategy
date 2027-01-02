@@ -18,14 +18,54 @@ flint.name: Tetangga baik
 flint.text: Menangkan Batu api
 granite.name: Tembok teruji
 granite.text: Menangkan Granit
+jet.name: Lampu baca
+jet.text: Menangkan Batu jet
+slate.name: Sudah diperingatkan
+slate.text: Menangkan Batu sabak
+mica.name: Cuma belum ketemu
+mica.text: Menangkan Mika
+pyrite.name: Pelanggan puas
+pyrite.text: Menangkan Pirit
+pumice.name: Sesuai rute
+pumice.text: Menangkan Batu apung
+onyx.name: Hampir yakin
+onyx.text: Menangkan Oniks
+salt.name: Ayo tambah lagi
+salt.text: Menangkan Garam
+chalk.name: Kelebihan satu petak
+chalk.text: Menangkan Kapur
+opal.name: Tanpa komentar
+opal.text: Menangkan Opal
+jasper.name: Tak ada keluhan
+jasper.text: Menangkan Jasper
+gneiss.name: Berkas lengkap
+gneiss.text: Menangkan Gneis
+quartz.name: Selamat pagi lagi
+quartz.text: Menangkan Kuarsa
+marble.name: Baru sampai halaman dua
+marble.text: Menangkan Marmer
+clay.name: Tak akan terjadi apa-apa
+clay.text: Menangkan Tanah liat
+agate.name: Diam-diam saja
+agate.text: Menangkan Akik
+coral.name: Mohon jangan tutup telepon
+coral.text: Menangkan Koral
+garnet.name: Cincin yang asli
+garnet.text: Menangkan Garnet
+krateron.name: Sudah dijanjikan ke semua
+krateron.text: Menangkan Krateron
 planets21.name: Dua puluh satu
 planets21.text: Menangkan 21 planet
+planets50.name: Lima puluh
+planets50.text: Menangkan 50 planet
+planets100.name: Seratus
+planets100.text: Menangkan 100 planet
 hard1.name: Sekali lagi
-hard1.text: Menangkan satu planet di tingkat sulit
+hard1.text: Menangkan satu planet di kunjungan kedua
 hard10.name: Makin tajam
-hard10.text: Menangkan 10 planet di tingkat sulit
+hard10.text: Menangkan 10 planet di kunjungan kedua
 hard21.name: Paling tajam
-hard21.text: Menangkan 21 planet di tingkat sulit
+hard21.text: Menangkan 21 planet di kunjungan kedua
 full1.name: Tak perlu ditambah
 full1.text: Raih skor 100 di satu planet
 full10.name: Tepat sasaran
@@ -50,6 +90,12 @@ learn5.name: Cepat paham
 learn5.text: Pelajari 5 keahlian dalam satu laga
 spires50.name: Hitung karang
 spires50.text: Bongkar 50 karang
+hold.name: Masih di sini
+hold.text: Bertahan sampai giliran terakhir dan menangkan satu planet
+fog.name: Mulai cerah
+fog.text: Menangkan satu planet berkabut
+favour.name: Beribu terima kasih
+favour.text: Penuhi permintaan seseorang
 free1.name: Lahan baru
 free1.text: Menangkan satu planet di main bebas
 free10.name: Jauh dari rumah
@@ -64,7 +110,7 @@ week5.name: Langganan
 week5.text: Menangkan planet pekan ini di 5 pekan berbeda
 
 board.score.name: Skor
-board.score.text: Skor terbaik semua planet, normal dan sulit, dijumlahkan
+board.score.text: Skor terbaik semua planet, kunjungan pertama dan kedua, dijumlahkan
 board.week.name: Planet pekan ini
 board.week.text: Skor terbaikmu pekan ini. Makin sedikit giliran dan unit hilang, makin tinggi
 challenge.week.name: Planet pekan ini

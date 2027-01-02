@@ -21,4 +21,6 @@ What `<name>.mjs` exports:
 | `node look.mjs <name>` | `../look/<name>.png` |
 | `node ../../../crates/kit/sprites/characters.mjs <name>` | the file of the game |
 
+`BIG=1` before a command carves half as large, in seconds: good for a first look at the shape. Each level top is dark there, which it is not at full size.
+
 Then its entry in `FIGURES` of `crates/kit/src/character.rs`, where its wave and its movement are, its voice in `crates/x/src/voices.rs` and `VOICES`.

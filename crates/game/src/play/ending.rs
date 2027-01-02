@@ -20,6 +20,7 @@ use super::hud::Zones;
 use super::stage::{Room, Stage};
 use super::{line, lost, people, sheet, skills};
 use crate::ball;
+use crate::favours::{self, Favour};
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
 use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
@@ -153,6 +154,8 @@ pub(crate) struct Ending {
 pub(crate) struct Gift {
     #[allow(dead_code, reason = "the map shows it")]
     pub stands: &'static Sprite,
+    /// It is a sign of one tone and no drawing.
+    pub is_sign: bool,
     pub name: &'static str,
     pub line: &'static str,
 }
@@ -163,7 +166,10 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 
 /// By the word in `Level::gives`. The end gives the last look.
 pub(crate) fn gift(word: &str) -> Option<Gift> {
-    let thing = |sheet, stands, name, line| Some(Gift { stands: sprite(sheet, stands), name, line });
+    let thing = |sheet, stands, name, line| {
+        let is_sign = matches!(sheet, Sheet::SignsBig);
+        Some(Gift { stands: sprite(sheet, stands), is_sign, name, line })
+    };
     if let Ok(skill) = word.parse() {
         let (sheet, stands) = match skill {
             Skill::Rank2 => (Sheet::Units, "unit-2"),
@@ -185,6 +191,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
         "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
         "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
+        "fog" => thing(Sheet::Tiles, "plain", word!("gift.fog"), word!("gift-text.fog")),
         "hold" => thing(Sheet::Tiles, "base", word!("gift.hold"), word!("gift-text.hold")),
         "end" => thing(Sheet::Units, "unit-1", word!("gift.end"), word!("gift-text.end")),
         _ => None,
@@ -210,14 +217,22 @@ pub(crate) fn flat(word: &str) -> &'static str {
     }
 }
 
+/// Turns as the goal counts them: who holds out for eight wins in the ninth, and that one is not told.
+fn held(state: &State, turns: u32) -> u32 {
+    match state.goal {
+        Goal::Hold(rounds) if turns > rounds => turns - 1,
+        _ => turns,
+    }
+}
+
 /// The rows of the score.
-fn counted(score: &Score, par: u32) -> [Line; 5] {
+fn counted(state: &State, score: &Score, par: u32) -> [Line; 5] {
     let Score { turns, units, bases, more } = *score;
     // Nothing was taken, nothing stands there: three zeros above the score read as no points.
     let takes = |less: u32| if less > 0 { format!("-{less}") } else { String::new() };
     let early = if more > 0 { format!("+{more}") } else { takes(turns.less) };
     [
-        Line::Count(word!("end.turns-of", turns = turns.count, par = par), early),
+        Line::Count(word!("end.turns-of", turns = held(state, turns.count), par = held(state, par)), early),
         Line::Count(word!("end.units-lost-of", units = units.count), takes(units.less)),
         Line::Count(word!("end.bases-lost-of", bases = bases.count), takes(bases.less)),
         Line::Rule,
@@ -543,6 +558,29 @@ impl Ending {
 
     /// The end of the match that is played, None as long as nobody has won. A win is saved here.
     pub fn of(shared: &mut Shared) -> Option<Self> {
+        let mut new = Self::ended(shared)?;
+        let done = shared.save.tell_favours();
+        if !done.is_empty() {
+            new.pays(&done);
+            shared.output.save = Some(shared.save.to_string());
+        }
+        Some(new)
+    }
+
+    /// A row for the favours that the match has done, behind the coins of the planet.
+    fn pays(&mut self, done: &[&Favour]) {
+        let name = match done {
+            [one] => word!("end.favour", who = figure::name(one.who)),
+            more => word!("end.favours", favours = more.len()),
+        };
+        let number = format!("+{}", done.len());
+        let line = Line::Thing { sign: "coin-flat", name, number, words: String::new(), page: None };
+        let coins = |line: &Line| matches!(line, Line::Score(_) | Line::Thing { sign: "coin-flat", .. });
+        let at = self.lines.iter().rposition(coins).map_or(self.lines.len(), |at| at + 1);
+        self.lines.insert(at, line);
+    }
+
+    fn ended(shared: &mut Shared) -> Option<Self> {
         let game = shared.save.playing.as_ref()?;
         let (winner, hard) = (game.winner()?, game.is_hard());
         let level = find(&shared.levels, game.level())?.clone();
@@ -597,7 +635,7 @@ impl Ending {
         shared.output.sounds.push(if tried.score.is_some() { Sound::Win } else { Sound::Loss });
         let mut new = Self::new(level, winner, state);
         match (&tried.score, level.par) {
-            (Some(score), Some(par)) => new.lines.extend(counted(score, par)),
+            (Some(score), Some(par)) => new.lines.extend(counted(&new.state, score, par)),
             _ => {
                 let name = story::name(level);
                 new.lines = vec![
@@ -680,7 +718,7 @@ impl Ending {
             new.lines.extend(rows.map(|(what, row)| Line::Count(what.into(), row.count.to_string())));
             return new;
         };
-        new.lines.extend(counted(&win.score, par));
+        new.lines.extend(counted(&new.state, &win.score, par));
         if win.coins > 0 {
             new.lines.push(Line::Thing {
                 sign: "coin-flat",
@@ -690,7 +728,10 @@ impl Ending {
                 page: None,
             });
         }
-        if let Some((word, gift)) = win.gives.and_then(|word| Some((word, gift(word)?))) {
+        let with: Vec<String> = win.with.iter().map(Skill::to_string).collect();
+        for (word, gift) in
+            with.iter().map(String::as_str).chain(win.gives).filter_map(|word| Some((word, gift(word)?)))
+        {
             new.lines.push(Line::Thing {
                 sign: flat(word),
                 name: gift.name.into(),
@@ -715,7 +756,7 @@ impl Ending {
             }
         }
         // The receipt that opens free play is full without it.
-        let tip = more(&win.score, par).filter(|_| win.gives != Some("free"));
+        let tip = more(&win.score, held(&new.state, par)).filter(|_| win.gives != Some("free"));
         new.lines.extend(tip.map(|words| Line::thing("again", "", &words)));
         new
     }
@@ -1252,7 +1293,7 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     let next = Some(Item::Next { level: 41, hard });
     let brought =
         Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, next, own: Race::Basalt };
-    Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
+    Ending::won(&good, state, Win { score, coins, gives, with: Vec::new() }, hard, brought)
 }
 
 /// What Blue has is the player's, and the other way round.
@@ -1294,7 +1335,7 @@ fn idle(level: &Level) -> Match {
 /// A win where the match began.
 fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     let coins = if gives.is_some() { level.coins } else { 0 };
-    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives };
+    let win = Win { score: Score::new(level.par, 14, 3, 0), coins, gives, with: Vec::new() };
     let brought = Brought { coins: [40, 46], tells: gives.is_some(), coin: true, ..Brought::default() };
     Ending::won(level, level.first.clone(), win, false, brought)
 }
@@ -1361,6 +1402,23 @@ pub(crate) const SCENES: &[Scene] = &[
                 Some("high"),
                 vec![story::line("galaxy.obsidian"), story::line("galaxy.galena")],
             )
+        })
+    }),
+    ("win-favour", || {
+        Shown::scene(|| {
+            let mut ending = detunata(false, 1, Some("tower"), Vec::new());
+            ending.pays(&[&favours::all()[1]]);
+            ending
+        })
+    }),
+    ("win-two-skills", || {
+        Shown::scene(|| {
+            let level = find(planets(), 78).expect("a planet of the map");
+            let score = Score::new(level.par, 6, 1, 0);
+            let win =
+                Win { score, coins: level.coins, gives: level.gives.as_deref(), with: vec![Skill::Salvage] };
+            let brought = Brought { coins: [40, 46], coin: true, ..Brought::default() };
+            Ending::won(level, level.first.clone(), win, false, brought)
         })
     }),
     ("win-again", || Shown::scene(|| detunata(false, 0, None, Vec::new()))),
@@ -1476,7 +1534,7 @@ mod tests {
         // The next planet is open from the first win on, and none was won that could be visited again.
         let items = |more| vec![Item::Map, more, Item::Next { level: 32, hard: false }];
         let more = Item::Hard { coin: true };
-        let all: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
+        let all = planets().iter().map(|planet| planet.coins + 1).sum::<u32>() + favours::coins();
         let coin = |count: u32| format!("Coin {count} of {all}");
         assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(more)));
         assert_eq!(end(false), (vec![], items(more)));
@@ -1783,7 +1841,7 @@ mod tests {
                 coin: true,
                 next: Some(Item::Next { level: level.id, hard: false }),
             };
-            let win = Win { score, coins: 2, gives };
+            let win = Win { score, coins: 2, gives, with: Vec::new() };
             let won = Ending::won(level, level.first.clone(), win, false, brought());
             let mut lost = Ending::lost(level, &Match::start(level), Side::Yellow);
             let why = "Turn 40: rank 3 took your last base.|No free tile was left for a new one.";
@@ -1810,6 +1868,13 @@ mod tests {
                 is_whole(&tried(is_won, later), &Zones::new(&screen));
             }
         }
+    }
+
+    #[test]
+    fn who_holds_out_for_eight_turns_reads_eight() {
+        let state = State { goal: Goal::Hold(8), ..campaign()[0].first.clone() };
+        assert_eq!([4, 8, 9, 12].map(|turns| held(&state, turns)), [4, 8, 8, 11]);
+        assert_eq!(held(&campaign()[0].first, 9), 9);
     }
 
     #[test]
