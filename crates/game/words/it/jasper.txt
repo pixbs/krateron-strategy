@@ -14,7 +14,7 @@ planet.93.claim.1.ring: Nessuna torre, e una scorciatoia per entrare. Strano, pe
 planet.93.midway.1.commander: Perdonatemi. Non riuscivo a guardare. Ho fatto rimettere tre torri, sulla scorciatoia. Piccole piccole.
 planet.93.midway.2.ring: Ma è stato Lei a chiederci di attaccare. E adesso la scorciatoia è chiusa.
 planet.93.midway.3.commander: Un attacco vero. Senza torri è solo una passeggiata.
-planet.93.win.1.commander: Siete dentro. E la Signora non si è nemmeno difesa. Neanche un ordine.
+planet.93.win.1.commander: Siete dentro. E la Signora non ha mosso un dito. Neanche un ordine.
 planet.93.win.2.lady: In casa propria non si alza la voce.
 planet.93.win.3.commander: È casa mia.
 planet.93.win.4.lady: Lo era. A proposito, i vostri soldati sono sulla mia terrazza. Tutti in fila. Qualcuno dovrebbe provvedere.

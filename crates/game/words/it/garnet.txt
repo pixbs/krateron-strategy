@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Siamo a una sconfitta. L'ho annotata. Torna, e conti
 
 planet.125: Conteggio
 planet.125.card: L'altra metà conta guglie.|Anche il loro anello è Anello.
-planet.125.start.1.other: Finora 4.212 guglie. Ognuna a cui andiamo addosso rende 2 di minerale. Per favore, non toccarle. Sono contate.
+planet.125.start.1.other: Finora 4.212 guglie. Ognuna a cui andiamo addosso ci rende 2 di minerale. Per favore, non toccarle. Sono contate.
 planet.125.start.2.ring: Contano una guglia andandole addosso. Poi non c'è più. Quindi il numero non è mai giusto.
 planet.125.start.3.other: È giusto ogni volta. Per un momento.
 planet.125.start.4.ring: L'idea era mia, quindi ora li fermiamo. Abbatti prima tu la fascia di guglie e costruisci pannelli. Su terra curata non cresce niente.

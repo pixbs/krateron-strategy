@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Wie viele?
 planet.66.midway.3.hood: Vierhundert. Es ist immer dieselbe Karte. Das hat mir viel Zeichnen erspart.
 planet.66.win.1.hood: Sie haben sich beruhigt. Ich habe ihnen eine zweite Karte versprochen. Mit mehr Platz zum Zeichnen.
 planet.66.win.2.ring: Du gibst ihnen ihr Erz zurück.
-planet.66.win.3.hood: Sobald mir einfällt, wo der sichere Ort war. Aber sieh mal, was sie dagelassen haben. Bohrer, Solarzellen. Die will ja niemand.
+planet.66.win.3.hood: Sobald mir einfällt, wo der sichere Ort war. Aber ich habe etwas von ihnen gelernt. Bohrer, Solarzellen: In Stücken ist alles Erz wert.
 planet.66.win.4.hood: Ich nenne das Bergung. 2 Erz pro Stück. Das kannst du haben. Ich nehme nur einen kleinen Anteil.
 planet.66.win.5.ring: Er bekommt keinen Anteil. Die Bergung gehört dir: 2 Erz für jeden Bohrer, jeden Turm und jedes Feld Solarzellen, die du nimmst.
 planet.66.again.1.hood: Die schon wieder. Sag ihnen, ich bin jemand anders. Es gibt viele Kapuzen.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Er sieht genauso aus wie der letzte. Heide, See, Landeng
 planet.67.start.3.hood: Darum reicht ja auch eine Karte für alle. Ich bin eben sparsam.
 planet.67.start.4.hood: Diese Kunden haben auf ihrer Karte eine gerade Linie gezogen und sie gebaut. Jetzt verlangen sie Maut. Für den Weg zu meiner Basis.
 planet.67.start.5.ring: Sechs Gebäude in einer Reihe quer durch die Heide, Bohrer und Solarzellen. Die Linie führt geradewegs in den See.
-planet.67.start.6.ring: Die Bergung hast du jetzt: Jedes Gebäude, das du nimmst, bringt 2 Erz. Nimm die Linie auseinander. Das macht sich bezahlt.
+planet.67.start.6.ring: Die Bergung hast du jetzt: Jedes dieser Gebäude bringt dir 2 Erz. Nimm die Linie auseinander. Das macht sich bezahlt.
 planet.67.midway.1.ring: Hier endet die Linie am Wasser. Am anderen Ufer geht sie weiter.
 planet.67.midway.2.hood: Sie warten, bis der See austrocknet. Sieh mal, sie haben die Mautkasse dagelassen. 4 Erz.
 planet.67.win.1.hood: Die Linie ist weg. Jetzt denkt niemand mehr, dass meine Basis in einem See liegt.

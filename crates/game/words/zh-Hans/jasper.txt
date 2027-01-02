@@ -14,7 +14,7 @@ planet.93.claim.1.ring: 没有哨塔，还有条近路。这哪像要塞。趁�
 planet.93.midway.1.commander: 请您原谅。我实在看不下去，送了三座哨塔回去，就在近路上。都是小的。
 planet.93.midway.2.ring: 是您请我们来攻打的。现在近路堵上了。
 planet.93.midway.3.commander: 我说的是动真格的。没人守，那只能算散步。
-planet.93.win.1.commander: 您进来了。她居然一点都没守，一道命令也没下。
+planet.93.win.1.commander: 您进来了。她居然连手指都没动一下，一道命令也没下。
 planet.93.win.2.lady: 在自己家里，哪有大喊大叫的。
 planet.93.win.3.commander: 那是我家。
 planet.93.win.4.lady: 以前是。对了，您的士兵站在我的露台上，一排一排的。总得有人去管管。

@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Quante?
 planet.66.midway.3.hood: Quattrocento. La mappa è sempre la stessa. Così ho disegnato molto meno.
 planet.66.win.1.hood: Si sono calmati. Gli ho promesso una seconda mappa. Con più spazio per disegnare.
 planet.66.win.2.ring: Tu li rimborserai.
-planet.66.win.3.hood: Appena mi ricordo dov'era, il posto sicuro. Ma guarda che cosa hanno lasciato. Trivelle, pannelli. Non li vuole nessuno.
+planet.66.win.3.hood: Appena mi ricordo dov'era, il posto sicuro. Ma da loro ho imparato una cosa. Trivelle, pannelli: a pezzi, tutto vale minerale.
 planet.66.win.4.hood: Io lo chiamo Recupero. 2 di minerale al pezzo. Te lo lascio. Mi tengo solo una piccola parte.
 planet.66.win.5.ring: Lui non si tiene niente. Il Recupero è tuo: 2 di minerale per ogni trivella, torre o casella di pannelli che prendi.
 planet.66.again.1.hood: Ancora loro. Digli che sono un altro. Di cappucci ce ne sono tanti.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: È identico all'ultimo. Brughiera, lago, istmo. Sotto qu
 planet.67.start.3.hood: Per questo basta una mappa sola. Io non spreco niente.
 planet.67.start.4.hood: Questi clienti hanno tirato una linea retta sulla mappa e l'hanno costruita. Adesso chiedono un pedaggio. Per andare alla mia base!
 planet.67.start.5.ring: Sei edifici in fila attraverso la brughiera, trivelle e pannelli. La linea finisce dritta nel lago.
-planet.67.start.6.ring: Adesso hai il Recupero: ogni edificio che prendi rende 2 di minerale. Smonta la linea. Si ripaga da sola.
+planet.67.start.6.ring: Adesso hai il Recupero: ognuno di quegli edifici che prendi rende 2 di minerale. Smonta la linea. Si ripaga da sola.
 planet.67.midway.1.ring: Qui la linea si ferma davanti all'acqua. Riprende sull'altra riva.
 planet.67.midway.2.hood: Aspettano che il lago si asciughi. Guarda, hanno lasciato la cassa del pedaggio. 4 di minerale.
 planet.67.win.1.hood: La linea non c'è più. Adesso nessuno penserà più che la mia base sia in fondo a un lago.

@@ -15,7 +15,7 @@ planet.93.claim.1.ring: Aucun bastion, et un raccourci pour entrer. Bizarre, pou
 planet.93.midway.1.commander: Pardonnez-moi. Je ne pouvais pas regarder ça. J’ai fait remettre trois bastions, sur le raccourci. De tout petits.
 planet.93.midway.2.ring: C’est pourtant vous qui nous avez demandé d’attaquer. Et maintenant, le raccourci est fermé.
 planet.93.midway.3.commander: Une vraie attaque. Sans bastions, ce n’est qu’une promenade.
-planet.93.win.1.commander: Vous y êtes. Et Madame ne s’est même pas défendue. Pas un seul ordre.
+planet.93.win.1.commander: Vous y êtes. Et Madame n’a pas levé le petit doigt. Pas un seul ordre.
 planet.93.win.2.lady: Chez soi, on ne crie pas.
 planet.93.win.3.commander: C’est chez moi.
 planet.93.win.4.lady: C’était chez vous. À propos, vos soldats sont sur ma terrasse. Bien alignés. Il faudrait que quelqu’un s’en occupe.

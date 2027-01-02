@@ -17,7 +17,7 @@ galaxy.garnet.loss.1.other: That is one loss. I have written it down. Come back,
 planet.125: The count
 planet.125.card: The other half counts spires.|Their ring says it is Ring.
 # "We": the other half. 4,212: written as the language writes thousands, the same each time it comes back.
-planet.125.start.1.other: 4,212 spires so far. Each one we walk into is 2 ore. Please do not touch any. They are counted.
+planet.125.start.1.other: 4,212 spires so far. Each one we walk into is 2 ore to us. Please do not touch any. They are counted.
 # Ring to the player, over the other one's head.
 planet.125.start.2.ring: They count a spire by walking into it. Then it is gone. So the number is never right.
 planet.125.start.3.other: It is right each time. For a moment.

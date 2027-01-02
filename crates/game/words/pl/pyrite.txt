@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Ile?
 planet.66.midway.3.hood: Czterysta. To ciągle ta sama mapa. Oszczędziłem sobie mnóstwo rysowania.
 planet.66.win.1.hood: Uspokoili się. Obiecałem im drugą mapę. Będzie na niej więcej miejsca do rysowania.
 planet.66.win.2.ring: Oddasz im rudę.
-planet.66.win.3.hood: Jak tylko się dowiem, gdzie jest to bezpieczne miejsce. Ale patrz, co zostawili. Świdry, panele. Nikt tego nie chce.
+planet.66.win.3.hood: Jak tylko się dowiem, gdzie jest to bezpieczne miejsce. Ale podsunęli mi pomysł. Świdry, panele: na części wszystko jest warte rudę.
 planet.66.win.4.hood: Nazywam to Odzyskiem. 2 rudy od sztuki. Weź to sobie. Dla mnie tylko drobna prowizja.
 planet.66.win.5.ring: Żadnej prowizji. Odzysk jest twój: 2 rudy za każdy świder, każdą wieżę i każde pole paneli, które weźmiesz.
 planet.66.again.1.hood: Znowu oni. Powiedz im, że to nie ja. Mało to kapturów na świecie?
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Jest taka sama jak poprzednia. Bagno, jezioro, przesmyk.
 planet.67.start.3.hood: Dlatego na wszystkie wystarczy jedna mapa. Nie lubię marnotrawstwa.
 planet.67.start.4.hood: Ci klienci narysowali na swojej mapie prostą linię i ją zbudowali. Każą sobie płacić za przejście, i to do mojej bazy.
 planet.67.start.5.ring: Sześć budynków w rzędzie przez bagno, świdry i panele. Linia wchodzi prosto w jezioro.
-planet.67.start.6.ring: Masz już Odzysk: każdy wzięty budynek to 2 rudy. Rozbierz tę linię. Sama na siebie zarobi.
+planet.67.start.6.ring: Masz już Odzysk: każdy z tych budynków to 2 rudy. Rozbierz tę linię. Sama na siebie zarobi.
 planet.67.midway.1.ring: Tu linia urywa się przy wodzie. Na drugim brzegu biegnie dalej.
 planet.67.midway.2.hood: Czekają, aż jezioro wyschnie. Patrz, zostawili opłaty za przejście. 4 rudy.
 planet.67.win.1.hood: Linii już nie ma. Teraz nikt nie pomyśli, że moja baza leży w jeziorze.

@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Kaç tane?
 planet.66.midway.3.hood: Dört yüz. Hepsi aynı harita. Çizmesi hiç uzun sürmedi.
 planet.66.win.1.hood: Sakinleştiler. Onlara ikinci bir harita sözü verdim. Çizecek yeri daha bol.
 planet.66.win.2.ring: Cevherlerini geri vereceksin.
-planet.66.win.3.hood: O güvenli yerin neresi olduğunu hatırlar hatırlamaz. Ama bak, neler bırakmışlar. Matkap, panel. Bunları kimse istemez.
+planet.66.win.3.hood: O güvenli yerin neresi olduğunu hatırlar hatırlamaz. Ama onlardan bir şey öğrendim. Matkap, panel: parçalayınca hepsi cevher eder.
 planet.66.win.4.hood: Ben buna Ganimet diyorum. Tanesi 2 cevher. Senin olsun. Ben yalnızca küçük bir pay alırım.
 planet.66.win.5.ring: Ona pay yok. Ganimet senin: aldığın her matkap, panel ve kule 2 cevher kazandırır.
 planet.66.again.1.hood: Yine onlar. Söyle onlara, ben o değilim. Etrafta bir sürü kukuleta var.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Bir öncekinin tıpatıp aynısı. Bataklık, göl, dar 
 planet.67.start.3.hood: İşte bu yüzden hepsine tek harita yetiyor. Ben israfı sevmem.
 planet.67.start.4.hood: Buradaki müşteriler haritaya dümdüz bir çizgi çekip onu inşa etmiş. Üssüme giden yol diye geçiş ücreti alıyorlar.
 planet.67.start.5.ring: Bataklığın bir ucundan öbür ucuna altı bina, matkaplar ve paneller. Çizgi dosdoğru göle giriyor.
-planet.67.start.6.ring: Ganimet becerisi artık sende: aldığın her bina 2 cevher. Çizgiyi parça parça al. Masrafını kendi çıkarır.
+planet.67.start.6.ring: Ganimet becerisi artık sende: bu binaların her biri 2 cevher. Çizgiyi parça parça al. Masrafını kendi çıkarır.
 planet.67.midway.1.ring: Çizgi burada, suyun kıyısında kesiliyor. Karşı kıyıda devam ediyor.
 planet.67.midway.2.hood: Gölün kurumasını bekliyorlar. Bak, ücret kutusunu bırakmışlar. 4 cevher.
 planet.67.win.1.hood: Çizgi gitti. Artık kimse üssümü gölün dibinde sanmaz.

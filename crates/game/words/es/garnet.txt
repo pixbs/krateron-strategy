@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Con esta va una derrota. Ya la apunté. Vuelve, y se
 
 planet.125: El recuento
 planet.125.card: La otra mitad cuenta agujas.|Otro anillo dice ser Anillo.
-planet.125.start.1.other: 4212 agujas hasta ahora. Cada una que pisamos da 2 de mineral. No toques ninguna, por favor. Están contadas.
+planet.125.start.1.other: 4212 agujas hasta ahora. Cada una que pisamos nos da 2 de mineral. No toques ninguna, por favor. Están contadas.
 planet.125.start.2.ring: Cuentan una aguja pisándola. Después ya no está. Así que el número nunca es correcto.
 planet.125.start.3.other: Es correcto todas las veces. Por un momento.
 planet.125.start.4.ring: Fue idea mía, así que lo terminamos. Despeja la franja de agujas antes que ellos y pon paneles. En terreno cuidado no crece nada.

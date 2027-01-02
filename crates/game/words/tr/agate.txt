@@ -10,7 +10,7 @@ planet.116: Açık kafes
 planet.116.card: En nadir kuş dışarıda.|Onu ara. Ama sessizce.
 planet.116.start.1.cage: Ancak kendi toprağınızda arayabilirsiniz. Onun için toprak alın. Buradaki gözlemciler kuşu uyuyor sanıyor. Öyle bilsinler.
 planet.116.start.2.cage: Bir de tahta köprüden geçmeyin. Gıcırdıyor. Arkasındakiler hemen uyanır.
-planet.116.start.3.ring: Tahta köprü kısa yol, ama ikinci bir rakibi uyandırır. Gölün çevresinden dolanan uzun yol kimseyi uyandırmaz.
+planet.116.start.3.ring: Tahta köprü, batımızdaki karo, kısa yol, ama ikinci bir rakibi uyandırır. Gölün çevresinden dolanan yol kimseyi uyandırmaz.
 planet.116.midway.1.cage: Bir tüy. O hiç tüy dökmez. Demek ki acelesi vardı. Ya da tüy onun değil.
 planet.116.midway2.1.cage: Köprü! Gıcırdar demiştim. Şimdi uyandılar, kuşu da soracaklar.
 planet.116.midway2.2.hood: Parmak uçlarımda yürüdüm.

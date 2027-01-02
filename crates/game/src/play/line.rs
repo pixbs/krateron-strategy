@@ -362,7 +362,9 @@ fn again(energy: i32) -> Words {
 /// At the start of the player's turn: whose turns run, that the own land was cut, and what was lost.
 pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
-    let warns = rival::counts(state).map(|(side, left)| {
+    // The ring has just said it, but where several people play nobody speaks: units that fell come before it.
+    let told = !game.is_shared() && !game.lost().units.is_empty();
+    let warns = rival::counts(state).filter(|_| !told).map(|(side, left)| {
         let name = word!("wins.name", side = self::side(state, side), turns = left);
         Words::new(name, word!("wins.text"))
     });
@@ -513,8 +515,8 @@ fn told(state: &State, lost: &Lost) -> Option<Words> {
     takers.dedup();
     let takers: Vec<_> =
         takers.into_iter().map(|(side, rank)| (self::side(state, side), rank as u8)).collect();
-    // All units that were not dark fell with their land.
-    let all_cut = cut_off > 0 && cut_off + dark == units;
+    // All units that were not dark fell with their land, and nobody walked onto more of it than the cut took.
+    let all_cut = cut_off > 0 && cut_off + dark == units && lost.taken.len() == takers.len();
     let took = match (&takers[..], all_cut) {
         ([], _) => String::new(),
         (&[(side, rank)], false) => word!("lost.took", side = side, rank = rank, count = count - dark),

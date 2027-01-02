@@ -10,7 +10,7 @@ planet.116: Otwarta klatka
 planet.116.card: Najrzadszy ptak wyszedł.|Szukaj go. Po cichu.
 planet.116.start.1.cage: Szukać można tylko na swojej ziemi. Proszę więc zajmować ziemię. Tutejsi widzowie myślą, że ptak śpi. Niech tak zostanie.
 planet.116.start.2.cage: Tylko nie przez kładkę. Skrzypi. Ci za nią od razu się obudzą.
-planet.116.start.3.ring: Kładka to krótsza droga, ale budzi drugiego rywala. Dłuższa, wokół jeziora, nie budzi nikogo.
+planet.116.start.3.ring: Kładka, pole na zachód od nas, to krótsza droga, ale budzi drugiego rywala. Dłuższa, wokół jeziora, nie budzi nikogo.
 planet.116.midway.1.cage: Pióro. On nigdy nie gubi piór. Czyli się spieszył. Albo to nie jego pióro.
 planet.116.midway2.1.cage: Kładka! Mówiłem, że skrzypi. Teraz nie śpią i zapytają o ptaka.
 planet.116.midway2.2.hood: Szedłem na palcach.

@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Quantos?
 planet.66.midway.3.hood: Quatrocentos. É sempre o mesmo mapa. Quase nem precisei desenhar.
 planet.66.win.1.hood: Eles se acalmaram. Prometi um segundo mapa. Com mais espaço para desenhar.
 planet.66.win.2.ring: Você vai devolver o minério deles.
-planet.66.win.3.hood: Assim que eu descobrir onde fica esse lugar seguro. Mas olha o que eles largaram. Brocas, painéis. Ninguém quer isso.
+planet.66.win.3.hood: Assim que eu descobrir onde fica esse lugar seguro. Mas eles me ensinaram uma coisa. Brocas, painéis: em pedaços, tudo vale minério.
 planet.66.win.4.hood: Eu chamo isso de Sucata. 2 de minério por peça. Pode ficar para você. Eu só quero uma comissãozinha.
 planet.66.win.5.ring: Nada de comissão. A Sucata é sua: 2 de minério por broca, torre ou casa de painéis que você tomar.
 planet.66.again.1.hood: Eles de novo. Diz que não sou eu. Capuz é o que não falta por aí.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Ele é igual ao último. Brejo, lago, istmo. Todo planet
 planet.67.start.3.hood: Por isso o mesmo mapa serve para todos. Eu detesto desperdício.
 planet.67.start.4.hood: Estes clientes traçaram uma linha reta no mapa deles e a construíram. Agora cobram pedágio. Pelo caminho até a minha base!
 planet.67.start.5.ring: Seis edifícios em fila pelo brejo, brocas e painéis. A linha entra direto no lago.
-planet.67.start.6.ring: Você já tem a Sucata: cada edifício que tomar rende 2 de minério. Desmonte essa linha. Ela se paga sozinha.
+planet.67.start.6.ring: Você já tem a Sucata: cada um desses edifícios rende 2 de minério. Desmonte essa linha. Ela se paga sozinha.
 planet.67.midway.1.ring: Aqui a linha para na água. E continua na outra margem.
 planet.67.midway.2.hood: Estão esperando o lago secar. Olha, deixaram a caixinha do pedágio. 4 de minério.
 planet.67.win.1.hood: A linha sumiu. Agora ninguém mais pensa que a minha base fica dentro de um lago.

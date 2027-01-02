@@ -459,7 +459,7 @@ end.held turns=1: {side} menguasai {wanted} dari {land} petak.
 end.last-base: Giliran {turn}: unit pangkat {rank} merebut markas terakhirmu.|Tak ada petak kosong untuk yang baru.
 end.stuck: Tak ada lagi yang bisa merebut petak. Artinya kamu kalah.
 advice.starved: Unitmu kehabisan energi. Hitung dulu sebelum membeli.
-advice.base: Mereka lolos dari unit pangkat 1 milikmu. Taruh unit pangkat 2 di sebelah markas, atau serang duluan.
+advice.base: Taruh unit pangkat 2 di sebelah markas, atau serang duluan.
 advice.units: Unit mereka lebih banyak. Tiap unit merebut satu petak per giliran.
 advice.ore: Bijihmu cuma menumpuk di gudang. Pakailah.
 advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang kosong dulu.
