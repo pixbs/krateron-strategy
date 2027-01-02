@@ -5353,6 +5353,21 @@ n.....n.nn.
 .nnnn.nnn..
 ...........
 
+잘 11 13
+...........
+nnnnnnn.nn.
+...n....nn.
+..n.n...nnn
+.n...n..nn.
+n.....n.nn.
+...........
+.nnnnnnnnn.
+.........n.
+.nnnnnnnnn.
+.n.........
+.nnnnnnnnn.
+...........
+
 잠 11 13
 ...........
 nnnnnnn.nn.

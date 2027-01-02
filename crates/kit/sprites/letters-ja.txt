@@ -2443,6 +2443,21 @@ n.nnnnnnn.n
 nn....nn...
 ...........
 
+切 11 13
+...........
+.n..nnnnnnn
+.n....nn.nn
+.n....nn.nn
+.nnn..nn.nn
+nn....nn.nn
+.n....nn.nn
+.n.n..nn.nn
+.n.n..nn.nn
+.nnn.n...nn
+.....n...nn
+....n...nn.
+...........
+
 刈 11 13
 ...........
 ....nn....n

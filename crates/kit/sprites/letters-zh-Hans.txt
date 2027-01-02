@@ -4648,6 +4648,21 @@ nnnnnn.n.n.
 nn...nn...n
 ...........
 
+敲 11 13
+...........
+..n.....nn.
+nnnnnn..nn.
+.n..n...nnn
+.nnnn...nn.
+........nn.
+nnnnnn.nnnn
+n....n.nn.n
+nnnn.n.nn.n
+nn.n.n..n.n
+nnnn.n...n.
+n...nn.nn.n
+...........
+
 整 11 13
 ...........
 ...n...n...
@@ -8876,6 +8891,21 @@ nnnnnnnnnnn
 .nn....n...
 .nn.n...n..
 .nnn.....nn
+...........
+
+门 11 13
+...........
+n..nnnnnnnn
+.n.......nn
+.........nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn.......nn
+nn......nnn
 ...........
 
 闭 11 13
