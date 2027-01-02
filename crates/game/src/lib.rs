@@ -16,6 +16,8 @@ mod map;
 pub mod match_;
 mod music;
 mod near;
+#[cfg(test)]
+mod old;
 mod place;
 mod play;
 pub mod save;
