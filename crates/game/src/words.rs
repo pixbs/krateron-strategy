@@ -365,13 +365,18 @@ pub(crate) fn in_widest(test: impl Fn()) {
 /// The same in all languages of the game too. For quick ones, and at the end of a milestone.
 #[cfg(test)]
 pub(crate) fn in_each(test: impl Fn()) {
-    in_widest(&test);
+    // A fault in one language does not hide those of the next.
+    let holds = |test: &dyn Fn()| std::panic::catch_unwind(std::panic::AssertUnwindSafe(test)).is_ok();
+    let mut faults = if holds(&|| in_widest(&test)) { Vec::new() } else { vec!["en"] };
     for language in languages().filter(|language| *language != "en") {
         println!("in {language}");
         speak(language);
-        test();
+        if !holds(&test) {
+            faults.push(language);
+        }
     }
     speak("");
+    assert!(faults.is_empty(), "not in {faults:?}");
 }
 
 /// For [`word!`].

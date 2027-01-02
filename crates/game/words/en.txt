@@ -566,8 +566,9 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
-gift.fog: Fog
 gift.hold: Hold out
+# On a key of free play too, where it is on or off. Room: 60 pixels.
+gift.fog: Fog
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
 gift-text.free: Planets without a name.

@@ -824,6 +824,24 @@ impl Ending {
         let keys = self.keys(zones);
         let least = |side: usize| keys.iter().map(|place| place[side]).min().expect("an end has keys");
         let (left, top) = (least(0), least(1));
+        // Lying it goes down to the edge of the screen, and that can be covered.
+        let below = if zones.upright { EDGE } else { EDGE.max(zones.bottom + 4) };
+        // The lines on a paper of this width, and how high it is.
+        let rows = |width: i32, gap: i32| {
+            let (mut y, mut lines) = (0, Vec::new());
+            for (i, line) in self.lines.iter().enumerate() {
+                let high = line.high(width - 2 * EDGE);
+                lines.push([y, high]);
+                y += high
+                    + match (line, self.lines.get(i + 1)) {
+                        (Line::Count(..), Some(Line::Count(..))) => text::line_height(false) - SMALL,
+                        // The hexagon of its page is higher than the row.
+                        (_, Some(Line::Thing { page: Some(_), .. })) => gap.max(TIGHT),
+                        _ => gap,
+                    };
+            }
+            (lines, EDGE + y - gap + below)
+        };
         let (x, width, low) = if zones.upright {
             (12, zones.width - 24, top - 12)
         } else {
@@ -834,25 +852,15 @@ impl Ending {
             let Line::Name(name) = &self.lines[0] else { unreachable!("the name comes first") };
             let name = name.split_once('|').map_or(0, |(planet, _)| text::width(planet, true));
             let width = WIDE.max(name.max(self.wide()) + 2 * EDGE);
+            // Or where it would be higher than the screen. Half of the picture stays for the planet.
+            let most = width.max((left - 10) * 2 / 3);
+            let fits = |width: &i32| rows(*width, LEAST).1 <= zones.height - 10;
+            let width = (width..most).step_by(12).find(fits).unwrap_or(most);
             (left - 10 - width, width, zones.height)
         };
-        // Lying it goes down to the edge of the screen, and that can be covered.
-        let below = if zones.upright { EDGE } else { EDGE.max(zones.bottom + 4) };
-        let room = width - 2 * EDGE;
         let lay = |gap: i32| {
-            let (mut y, mut lines) = (0, Vec::new());
-            for (i, line) in self.lines.iter().enumerate() {
-                let high = line.high(room);
-                lines.push([y, high]);
-                y += high
-                    + match (line, self.lines.get(i + 1)) {
-                        (Line::Count(..), Some(Line::Count(..))) => text::line_height(false) - SMALL,
-                        // The hexagon of its page is higher than the row.
-                        (_, Some(Line::Thing { page: Some(_), .. })) => gap.max(TIGHT),
-                        _ => gap,
-                    };
-            }
-            Paper { x, width, low, lines, high: EDGE + y - gap + below, planet: [0; 3] }
+            let (lines, high) = rows(width, gap);
+            Paper { x, width, low, lines, high, planet: [0; 3] }
         };
         let fits = |gaps: std::ops::RangeInclusive<i32>, most: i32| {
             let good = gaps.rev().map(lay).find(|paper| paper.high <= most);
@@ -1852,7 +1860,7 @@ mod tests {
             let better = "They came past rank 1. Keep a rank 2 beside the base, or strike first.";
             lost.lines.splice(1.., [Line::thing("", "", why), Line::thing("again", "", better)]);
             for ending in [&won, &lost] {
-                for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560)] {
+                for screen in [PHONE, WINDOW, screen(585, 745), screen(390, 560), screen(1440, 900)] {
                     is_whole(ending, &Zones::new(&screen));
                 }
                 let paper = ending.paper(&Zones::new(&PHONE));
