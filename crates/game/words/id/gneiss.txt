@@ -49,7 +49,7 @@ planet.99: Mohon coba kuncinya
 planet.99.card: Pintunya terbuka. Kamu tetap|diminta mencoba kuncimu.
 planet.99.start.1.officer: Benteng di tengah rawa. Mungkin ini yang benar. Anda wajib mencoba kuncinya.
 planet.99.start.2.ring: Pintu depannya terbuka lebar. Untuk apa pakai kunci?
-planet.99.start.3.officer: Pintu yang terbuka tanpa kunci itu menyalahi prosedur. Gemboknya pohon bengkok itu. Silakan.
+planet.99.start.3.officer: Pintu yang terbuka tanpa kunci itu menyalahi prosedur. Gemboknya di sana, di panel itu. Silakan.
 planet.99.start.4.ring: Formulirnya sudah kubaca. Kunci ini mengunci pintu depan dan membuka yang belakang, sekali saja. Unitnya di depan. Pilih saat yang pas.
 planet.99.midway.1.officer: Cocok. Pintu depan terkunci, pintu belakang terbuka. Satu kunci, dua gembok. Kami berhemat kunci.
 planet.99.midway.2.hood: Tapi kami ada di depan.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Benteng di bukit pasir. Akhirnya ada rumah yang tempatn
 planet.100.start.3.officer: Ini juga loket 1. Rumah ini jatah kami. Surat pengosongannya sudah kami kirim kepada diri kami sendiri.
 planet.100.start.4.hood: Lalu?
 planet.100.start.5.officer: Belum kami jawab.
-planet.100.claim.1.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya batu yang berdiri sendiri. Rebut petak itu, dan temboknya terbuka.
+planet.100.claim.1.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya ada di panel di depannya. Rebut petak itu, dan temboknya terbuka.
 planet.100.midway.1.officer: Gembok utama. Hanya kunci pertama yang bisa membukanya, dan kunci itu hilang sejak Anda pertama kali ke stasiun kami.
 planet.100.midway.2.hood: Yang ini, ya? Habisnya berkilau. Tadinya mau kukembalikan.
 planet.100.midway.3.ring: Tudung.

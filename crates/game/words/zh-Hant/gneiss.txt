@@ -49,7 +49,7 @@ planet.99: 請試試鑰匙
 planet.99.card: 門本來就開著。|他還是要你試試鑰匙。
 planet.99.start.1.officer: 這是一座濕地要塞。也許就是這間。依規定，您一定得試一下鑰匙。
 planet.99.start.2.ring: 正門開著。要鑰匙做什麼？
-planet.99.start.3.officer: 沒用鑰匙就開著的門，不合規定。鎖就是那邊的歪樹。請。
+planet.99.start.3.officer: 沒用鑰匙就開著的門，不合規定。鎖就在那邊的光能板上。請。
 planet.99.start.4.ring: 表格上寫著，鑰匙只能用一次：鎖上正門，打開後門。他的小隊在正門。選好時機。
 planet.99.midway.1.officer: 對上了。正門已鎖，後門已開。一把鑰匙兩道鎖，這樣省鑰匙。
 planet.99.midway.2.hood: 我們就站在正門口耶。
@@ -71,7 +71,7 @@ planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年還是第一�
 planet.100.start.3.officer: 這裡也是1號櫃檯今年分到的房子。本櫃已經通知自己搬走。
 planet.100.start.4.hood: 然後呢？
 planet.100.start.5.officer: 本櫃還沒有回信。
-planet.100.claim.1.ring: 他的牆有三座哨塔守著，沒有缺口。鎖就是那塊單獨立著的岩石。拿下那一格，牆就開了。
+planet.100.claim.1.ring: 他的牆有三座哨塔守著，沒有缺口。鎖就在牆前的光能板上。拿下那一格，牆就開了。
 planet.100.midway.1.officer: 這是總鎖，只有第一把鑰匙能開。從各位第一次蒞臨太空站那天起，它就不見了。
 planet.100.midway.2.hood: 是這把嗎？誰叫它亮閃閃的嘛。我本來要放回去的啦。
 planet.100.midway.3.ring: 兜帽。

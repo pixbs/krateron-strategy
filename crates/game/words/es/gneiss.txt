@@ -49,7 +49,7 @@ planet.99: Prueben su llave
 planet.99.card: La puerta está abierta, y aun|así hay que probar la llave.
 planet.99.start.1.officer: Una fortaleza en el pantano. Quizá sea esta. Es obligatorio probar la llave.
 planet.99.start.2.ring: La puerta principal está abierta. ¿Para qué queremos una llave?
-planet.99.start.3.officer: Una puerta abierta sin llave no está en regla. La cerradura es aquel árbol torcido. Adelante, por favor.
+planet.99.start.3.officer: Una puerta abierta sin llave no está en regla. La cerradura está ahí, en los paneles. Adelante, por favor.
 planet.99.start.4.ring: Según el formulario, la llave cierra la puerta principal y abre la trasera, una sola vez. Los azules están delante. Elige el momento.
 planet.99.midway.1.officer: Funciona. La puerta principal está cerrada y la trasera, abierta. Una llave, dos cerraduras. Ahorramos en llaves.
 planet.99.midway.2.hood: Nosotros estábamos delante.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Una fortaleza en las dunas. Por una vez, el suelo va co
 planet.100.start.3.officer: Aquí está también la ventanilla 1. Esta casa nos la asignaron a nosotros. Ya nos hemos enviado el aviso de desalojo.
 planet.100.start.4.hood: ¿Y?
 planet.100.start.5.officer: Aún no hemos contestado.
-planet.100.claim.1.ring: Tres torres cierran el muro azul, sin un solo hueco. La cerradura es la roca que está sola. Toma esa casilla y el muro se abre.
+planet.100.claim.1.ring: Tres torres cierran el muro azul, sin un solo hueco. La cerradura está en los paneles de delante. Toma esa casilla y el muro se abre.
 planet.100.midway.1.officer: La cerradura maestra. Solo la abre la primera llave, y esa falta desde su primera visita a nuestra estación.
 planet.100.midway.2.hood: ¿Es esta? Brillaba mucho. Pensaba devolverla.
 planet.100.midway.3.ring: Capucha.

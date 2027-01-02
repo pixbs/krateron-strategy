@@ -49,7 +49,7 @@ planet.99: Proszę użyć klucza
 planet.99.card: Drzwi są otwarte. Klucza i tak|trzeba użyć.
 planet.99.start.1.officer: Twierdza na mokradłach. Być może to ta właściwa. Użycie klucza jest obowiązkowe.
 planet.99.start.2.ring: Drzwi frontowe stoją otworem. Po co nam klucz?
-planet.99.start.3.officer: Drzwi otwarte bez klucza to nieprawidłowość. Zamek jest w tamtym krzywym drzewie. Proszę.
+planet.99.start.3.officer: Drzwi otwarte bez klucza to nieprawidłowość. Zamek jest tam, przy panelach. Proszę.
 planet.99.start.4.ring: Czytałem formularz. Klucz zamyka tu drzwi frontowe i otwiera tylne, tylko raz. Jego oddziały stoją od frontu. Wybierz moment.
 planet.99.midway.1.officer: Pasuje. Drzwi frontowe zamknięte, tylne otwarte. Jeden klucz, dwa zamki. Oszczędzamy na kluczach.
 planet.99.midway.2.hood: A my staliśmy od frontu.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Twierdza na wydmach. Choć raz grunt pasuje do domu.
 planet.100.start.3.officer: To także okienko 1. Ten dom przydzielono nam samym. Wysłaliśmy sobie wezwanie do opuszczenia lokalu.
 planet.100.start.4.hood: I co?
 planet.100.start.5.officer: Jeszcze sobie nie odpowiedzieliśmy.
-planet.100.claim.1.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest w skale, która stoi osobno. Weź to pole, a mur się otworzy.
+planet.100.claim.1.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest przy panelach przed murem. Weź to pole, a mur się otworzy.
 planet.100.midway.1.officer: To główny zamek. Otwiera go tylko pierwszy klucz, a tego brakuje od Państwa pierwszej wizyty na naszej stacji.
 planet.100.midway.2.hood: Ten? Błyszczał. Miałem go odwiesić.
 planet.100.midway.3.ring: Kapturze.

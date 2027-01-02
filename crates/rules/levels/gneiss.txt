@@ -95,7 +95,7 @@ stock blue 1 8
 rival blue short hostility 60
 land 2-4 7 8 10 11 19 20 22-24 56 58-64 67 69 103 104 107 108 110 111 117 118 120-122 151 152
 red 64 67 103 104 107 108 117 118 120-122 152
-blue 2-4 7 8 19 20 22-24 58 60 62
+blue 2-4 7 8 19 20 22-24 58 60-62
 base 24 122
 tower 62
 red rank1 64 67 108
@@ -125,7 +125,7 @@ colours mint
 north
 say start officer calm
 say start ring thinking
-say start officer calm
+say start officer calm panels
 say start ring calm
 say midway officer glad
 say midway hood thinking
@@ -151,16 +151,16 @@ stock blue 8 8
 rival blue short hostility 40
 land 6 11 12 15 16 19 20 51-55 57 59 66-68 70 71 73 105-107 111-113 115-121 236
 red 112 113 115-119
-blue 15 16 52-54 66-68 70 71 73
+blue 15 16 52-54 59 66-68 70 71 73 121
 base 66 113
 tower 16
-spires 121
+panels 121
 red rank1 112 118 119
 blue rank1 52 53 70 71 73
 when tile 121 taken clear 16
 when tile 121 taken tower 54
 hard rival blue greedy hostility 40
-hard spires 73
+hard panels 73
 hard stock red 10 8
 hard stock blue 1 8
 hard blue 15 16 51-54 66-68 70 71 73
@@ -186,7 +186,7 @@ say start ring thinking
 say start officer calm
 say start hood calm
 say start officer low
-say claim ring thinking
+say claim ring thinking panels
 say midway officer surprised
 say midway hood worried
 say midway ring angry
@@ -217,15 +217,15 @@ stock blue 4 8
 rival blue short hostility 40
 land 4 5 9 10 14 17 35 87-104 154 155 158-160 164 167 181-183 222-227 231 233
 red 154 155 158 181-183 231 233
-blue 5 10 90-93 96-98 100 103 223 224 226 227
+blue 5 10 90-94 96-98 100 103 223 224 226 227
 base 5 181
 tower 92 103 227
-spires 94
+panels 94
 red rank1 154 155 183 233
 blue rank1 91 97 98 223
 when tile 94 taken clear 92 103 227
 hard rival blue greedy hostility 40
-hard spires 98
+hard panels 98
 hard blue 5 10 90-94 96-100 103 222-224 226 227
 hard stock red 10 8
 hard stock blue 4 8

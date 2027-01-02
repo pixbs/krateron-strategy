@@ -49,7 +49,7 @@ planet.99: Schlüsselprobe
 planet.99.card: Die Tür steht offen. Du sollst|sie trotzdem aufschließen.
 planet.99.start.1.officer: Eine Festung im Moor. Vielleicht ist es ja diese. Die Schlüssel~probe ist Pflicht.
 planet.99.start.2.ring: Die Vordertür steht offen. Wozu brauchen wir einen Schlüssel?
-planet.99.start.3.officer: Eine Tür, die ohne Schlüssel offen steht, ist nicht in Ordnung. Das Schloss ist der krumme Baum dort. Bitte.
+planet.99.start.3.officer: Eine Tür, die ohne Schlüssel offen steht, ist nicht in Ordnung. Das Schloss ist dort, bei den Solarzellen. Bitte.
 planet.99.start.4.ring: Laut Formular schließt der Schlüssel vorn ab und hinten auf, aber nur einmal. Seine Einheiten stehen vorn. Pass den richtigen Moment ab.
 planet.99.midway.1.officer: Er passt. Die Vordertür ist zu, die Hintertür ist offen. Ein Schlüssel, zwei Schlösser. Wir sparen an Schlüsseln.
 planet.99.midway.2.hood: Wir standen vorn.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Eine Festung in den Dünen. Ausnahmsweise passt der Bod
 planet.100.start.3.officer: Hier ist auch Schalter 1. Dieses Haus wurde uns selbst zugeteilt. Wir haben uns bereits die Kündigung geschickt.
 planet.100.start.4.hood: Und?
 planet.100.start.5.officer: Wir haben noch nicht geantwortet.
-planet.100.claim.1.ring: Drei Türme schließen seine Mauer, ohne Lücke. Das Schloss ist der Fels, der allein steht. Nimm dieses Feld, und die Mauer geht auf.
+planet.100.claim.1.ring: Drei Türme schließen seine Mauer, ohne Lücke. Das Schloss ist bei den Solarzellen davor. Nimm dieses Feld, und die Mauer geht auf.
 planet.100.midway.1.officer: Das Hauptschloss. Es geht nur mit dem ersten Schlüssel auf. Und der fehlt seit Ihrem ersten Besuch auf unserer Station.
 planet.100.midway.2.hood: Ist es der hier? Er hat so geglänzt. Ich wollte ihn noch zurückhängen.
 planet.100.midway.3.ring: Kapuze.

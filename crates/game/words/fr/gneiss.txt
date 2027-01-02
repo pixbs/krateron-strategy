@@ -49,7 +49,7 @@ planet.99: Essayez votre clé
 planet.99.card: La porte est ouverte. Il faut|quand même essayer la clé.
 planet.99.start.1.officer: Une forteresse dans la tourbière. C’est peut-être la bonne. L’essai de la clé est obligatoire.
 planet.99.start.2.ring: La porte d’entrée est ouverte. Pourquoi nous faudrait-il une clé ?
-planet.99.start.3.officer: Une porte ouverte sans clé n’est pas en règle. La serrure, c’est cet arbre tordu. Je vous en prie.
+planet.99.start.3.officer: Une porte ouverte sans clé n’est pas en règle. La serrure est là, près des panneaux. Je vous en prie.
 planet.99.start.4.ring: Selon le formulaire, la clé ferme l’entrée et ouvre l’arrière, une seule fois. Ses unités sont devant. Choisis bien ton moment.
 planet.99.midway.1.officer: Elle fonctionne. L’entrée est fermée, l’arrière est ouvert. Une clé, deux serrures. Nous économisons sur les clés.
 planet.99.midway.2.hood: On était devant.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Une forteresse dans les dunes. Pour une fois, le sol va
 planet.100.start.3.officer: C’est aussi le guichet 1. Cette maison nous a été attribuée, à nous. Nous nous sommes envoyé un avis d’expulsion.
 planet.100.start.4.hood: Et alors ?
 planet.100.start.5.officer: Nous n’avons pas encore répondu.
-planet.100.claim.1.ring: Trois bastions ferment son mur, sans une brèche. La serrure, c’est le rocher isolé. Prends cette case, et le mur s’ouvre.
+planet.100.claim.1.ring: Trois bastions ferment son mur, sans une brèche. La serrure est aux panneaux, juste devant. Prends cette case, et le mur s’ouvre.
 planet.100.midway.1.officer: La serrure principale. Seule la première clé l’ouvre, et elle manque depuis votre première visite à notre station.
 planet.100.midway.2.hood: C’est celle-ci ? Elle brillait. J’allais la remettre à sa place.
 planet.100.midway.3.ring: Capuche.

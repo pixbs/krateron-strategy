@@ -49,7 +49,7 @@ planet.99: Anahtarı deneyiniz
 planet.99.card: Kapı açık. Yine de anahtarın|denenmesi zorunlu.
 planet.99.start.1.officer: Bataklıkta bir kale. Belki de budur. Anahtarınızı denemeniz zorunludur.
 planet.99.start.2.ring: Ön kapı ardına kadar açık. Anahtara ne gerek var?
-planet.99.start.3.officer: Anahtarsız açılan kapı usule aykırıdır. Kilit, şu eğri ağaç. Buyurun lütfen.
+planet.99.start.3.officer: Anahtarsız açılan kapı usule aykırıdır. Kilit orada, panellerin yanında. Buyurun lütfen.
 planet.99.start.4.ring: Formu okudum. Burada anahtar ön kapıyı kilitler, arkayı açar. Yalnızca bir kez. Birimleri önde duruyor. Zamanını iyi seç.
 planet.99.midway.1.officer: Anahtar uydu. Ön kapı kilitli, arka kapı açık. Bir anahtar, iki kilit. Anahtardan tasarruf ediyoruz.
 planet.99.midway.2.hood: Biz ön kapıdaydık.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Kumullarda bir kale. İlk defa evin yeri doğru.
 planet.100.start.3.officer: Burası aynı zamanda 1. gişe. Bu ev bize tahsis edildi. Kendimize tahliye tebligatı gönderdik.
 planet.100.start.4.hood: Eee?
 planet.100.start.5.officer: Henüz cevap vermedik.
-planet.100.claim.1.ring: Duvarını üç kule kapatıyor, hiç boşluk yok. Kilit, tek başına duran kaya. O karoyu al, duvar açılsın.
+planet.100.claim.1.ring: Duvarını üç kule kapatıyor, hiç boşluk yok. Kilit, duvarın önündeki panellerde. O karoyu al, duvar açılsın.
 planet.100.midway.1.officer: Ana kilit. Yalnızca birinci anahtarla açılır. O anahtar da istasyonumuza ilk ziyaretinizden beri kayıp.
 planet.100.midway.2.hood: Bu mu acaba? Parlıyordu. Geri koyacaktım.
 planet.100.midway.3.ring: Kukuleta.

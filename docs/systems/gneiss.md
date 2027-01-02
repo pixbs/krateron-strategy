@@ -17,7 +17,7 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 
 `gneiss.txt`. `ground moss` for 97, `ice` for 98, `moor` for 99, `sand` for 100. On all four `colours mint`, `race blue fortress tether`, and `north`, so that the whole land lies in the middle and nothing of his stands behind the horizon. No spires spread here.
 
-Each planet but 98 has one lock: a single tile of spires that stands alone, so that it is seen from far. Red takes that tile, and the key turns. What it opens is never what one thought.
+Each planet but 98 has one lock, a single tile that is seen from far. Red takes that tile, and the key turns. What it opens is never what one thought. On 97 it is a tile of mushrooms, on 99 and 100 his own panels: spires are gone as soon as a unit of his stands there, and then nobody sees the lock any more.
 
 ## The planets
 
@@ -32,8 +32,8 @@ Each planet but 98 has one lock: a single tile of spires that stands alone, so t
 |---|---|---|---|---|---|
 | 97 | Blue: random, 40, 7 ore, has Tower, High tower and Gate. 12 tiles, two towers, three units beside them. Red: 8 tiles, two units, 6 ore | 60 % for 3 turns | He steps from gate to gate and is where you are not | Red takes the lock: 8 ore for Red | A third form turned up, older, and it is his: he starts with 14 tiles, six units and a third tower beside your land, plays random 80, and the cash box is empty |
 | 98 | Blue: short, 60, 1 ore, can learn Rank 2. 13 tiles, five units. Red: 12 tiles, three units, 6 ore | 60 % for 3 turns | He comes through his own door while it is shut for you | Round 4: the tower in the door is gone. Round 7: a tower stands there again if the tile is free, and it belongs to the side that holds the tile. Round 10: gone for good | Short of staff: open in round 5 only, then shut until round 12. He has Rank 2 and plays greedy |
-| 99 | Blue: short, 40, 8 ore, can learn nothing. 11 tiles, five units at the front door. Red: 7 tiles, three units, 6 ore | 60 % for 3 turns | You turn the key too early and stand before a shut door, or too late, and he is out | Red takes the lock: a tower stands in the front door if that tile is free, and the tower in the back door is gone | They moved the lock inside, behind the front door. He has Rank 2, a unit of it at each door, and plays greedy |
-| 100 | Blue: short, 40, 4 ore, has Tower, High tower and Gate. 15 tiles, four units. Red: 8 tiles, four units, 8 ore | 60 % for 3 turns | He comes out through his own wall, and you never reach the lock | Red takes the lock: the three towers of the wall are gone | A second key is missing: the wall is shut again, the lock lies deeper in his land, and he plays greedy |
+| 99 | Blue: short, 40, 8 ore, can learn nothing. 13 tiles, five units at the front door. Red: 7 tiles, three units, 6 ore | 60 % for 3 turns | You turn the key too early and stand before a shut door, or too late, and he is out | Red takes the lock: a tower stands in the front door if that tile is free, and the tower in the back door is gone | They moved the lock inside, behind the front door. He has Rank 2, a unit of it at each door, and plays greedy |
+| 100 | Blue: short, 40, 4 ore, has Tower, High tower and Gate. 16 tiles, four units. Red: 8 tiles, four units, 8 ore | 60 % for 3 turns | He comes out through his own wall, and you never reach the lock | Red takes the lock: the three towers of the wall are gone | A second key is missing: the wall is shut again, the lock lies deeper in his land, and he plays greedy |
 
 - `par` is 6, 7, 8 and 7, on the second visit 12, 12, 8 and 9. The good bot wins 96, 92, 84 and 77 of 100, on the second visit 63, 48, 48 and 50.
 - On 97 a unit of his goes through a gate in his first turn, each time: R-SKL-11 is seen before Ring speaks of it.
@@ -105,7 +105,7 @@ Card: The door is open. He asks / you to try your key anyway.
 |---|---|---|
 | start | Officer, calm | A fortress in the moor. Perhaps this is the one. You are required to try your key. |
 | start | Ring, thinking | The front door stands open. Why would we need a key? |
-| start | Officer, calm | A door that is open without a key is not in order. The lock is that bent tree. Please. |
+| start | Officer, calm `panels` | A door that is open without a key is not in order. The lock is there, at the panels. Please. |
 | start | Ring, calm | I have read the form. Here the key shuts the front door and opens the back, once. His units stand at the front. Choose the moment. |
 | midway | Officer, glad | It fits. The front door is locked, the back door is open. One key, two locks. We save on keys. |
 | midway | Hood, thinking | We were standing at the front. |
@@ -131,7 +131,7 @@ Card: A fortress in the dunes, and / the last key on the board.
 | start | Officer, calm | It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave. |
 | start | Hood, calm | And? |
 | start | Officer, low | We have not answered yet. |
-| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile, and the wall opens. |
+| claim | Ring, thinking `panels` | Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens. |
 | midway | Officer, surprised | The master lock. It opens only with the first key, and that one has been missing since your first visit to our station. |
 | midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
 | midway | Ring, angry | Hood. |
