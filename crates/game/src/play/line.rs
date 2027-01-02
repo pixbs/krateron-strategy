@@ -2,14 +2,13 @@
 //! Its words: `docs/interface.md`, "Words". It names nothing this planet does not have.
 
 use std::cmp::Reverse;
-use std::collections::BTreeSet;
 
 use kit::Picture;
 use kit::plate::Told;
 use rules::{
-    Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side, Skill,
-    State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, legal, needs,
-    neighbours, range, tie,
+    BARTER, Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side,
+    Skill, State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable, legal,
+    needs, neighbours, range, tie, yields,
 };
 
 use super::figure;
@@ -18,7 +17,7 @@ use super::hud::{Chosen, Press};
 use super::lost;
 use super::rival;
 use crate::controls;
-use crate::match_::{Lost, Match, PLAYER, knows, knows_energy};
+use crate::match_::{Lost, Match, PLAYER, called, knows, knows_energy};
 use crate::place::Still;
 use crate::scenes::Scene;
 use crate::words::{self, Named, named, word};
@@ -119,6 +118,10 @@ fn has(state: &State, what: Purchase, cover: Cover) -> bool {
     knows(state, what) || state.tiles.iter().any(|tile| tile.cover == cover)
 }
 
+fn learnt(state: &State, skill: Skill) -> bool {
+    state.learnt[PLAYER as usize].contains(&skill)
+}
+
 fn has_ore(state: &State) -> bool {
     !state.allow.is_empty() || !learnable(state, PLAYER).is_empty()
 }
@@ -152,6 +155,9 @@ fn takes(state: &State, rank: Rank) -> String {
             if has(state, Purchase::Drill, Cover::Drill) {
                 parts.push(word!("takes.drills"));
             }
+            if learnt(state, Skill::Ram) && has(state, Purchase::Tower, Cover::Tower) {
+                parts.push(word!("takes.towers"));
+            }
             parts.push(word!("takes.bases"));
         }
         Rank::Three if has(state, Purchase::High, Cover::High) => parts.push(word!("takes.all-but-high")),
@@ -163,6 +169,7 @@ fn takes(state: &State, rank: Rank) -> String {
 /// An own unit that can still act.
 fn unit(state: &State, rank: Rank) -> String {
     let more = match rank {
+        Rank::Two if learnt(state, Skill::Ram) => "",
         Rank::One | Rank::Two if has(state, Purchase::Tower, Cover::Tower) => word!("unit.tower-stops"),
         Rank::Three => word!("unit.eats"),
         _ => "",
@@ -188,17 +195,13 @@ fn taken(state: &State, at: TileId, thing: Named) -> String {
 }
 
 /// `Blue`.
-pub(crate) fn side(side: Side) -> Named {
-    match side {
+pub(crate) fn side(state: &State, side: Side) -> Named {
+    match called(state, side) {
         Side::Red => named!("side.red"),
         Side::Yellow => named!("side.yellow"),
         Side::Green => named!("side.green"),
         Side::Blue => named!("side.blue"),
     }
-}
-
-fn owner(side: Side) -> String {
-    self::side(side).text.into()
 }
 
 /// The unit on this tile, else the tile.
@@ -214,7 +217,7 @@ fn about(state: &State, at: TileId) -> Words {
         }
         PLAYER => Words::new(name, unit(state, here.rank)),
         side => Words::new(
-            word!("name.their-rank", side = self::side(side), rank = rank),
+            word!("name.their-rank", side = self::side(state, side), rank = rank),
             taken(state, at, named!("thing.unit")),
         ),
     }
@@ -246,7 +249,7 @@ fn ground(state: &State, at: TileId) -> Words {
     let thing = thing_of(tile.cover);
     let name = match tile.side {
         None => word!("name.free", thing = thing),
-        Some(side) => word!("name.theirs", side = self::side(side), thing = thing),
+        Some(side) => word!("name.theirs", side = self::side(state, side), thing = thing),
     };
     Words::new(name, taken(state, at, thing))
 }
@@ -269,7 +272,10 @@ fn own(state: &State, cover: Cover) -> Words {
             let units = if knows(state, Purchase::Unit) { word!("base.units") } else { "" };
             Words::new(word!("name.base"), words::sentences([gives, units]))
         }
-        Cover::Panels => Words::new(word!("name.panels"), word!("panels.text")),
+        Cover::Panels => {
+            let energy = yields(state, PLAYER, Cover::Panels).energy;
+            Words::new(word!("name.panels"), word!("panels.text", energy = energy))
+        }
         Cover::Drill => {
             Words::new(word!("name.drill"), word!("drill.text", ore = drill_gives(state, PLAYER)))
         }
@@ -287,7 +293,10 @@ fn thing(state: &State, what: Purchase) -> Words {
         Purchase::Unit => (word!("name.unit").to_owned(), unit(state, Rank::One)),
         Purchase::Rank2 => raised(2, word!("buy.rank-2", what = takes(state, Rank::Two))),
         Purchase::Rank3 => raised(3, word!("buy.rank-3", what = takes(state, Rank::Three))),
-        Purchase::Panels => (word!("name.panels").into(), word!("buy.panels").into()),
+        Purchase::Panels => {
+            let energy = yields(state, PLAYER, Cover::Panels).energy;
+            (word!("name.panels").into(), word!("buy.panels", energy = energy))
+        }
         Purchase::Drill => (word!("name.drill").into(), word!("buy.drill", ore = drill_gives(state, PLAYER))),
         Purchase::Tower => (word!("name.tower").into(), word!("buy.tower").into()),
         Purchase::High => (word!("name.high-tower").into(), word!("buy.high-tower").into()),
@@ -309,7 +318,7 @@ fn change(state: &State, what: Purchase) -> Store {
         Purchase::Rank2 => eats(Rank::Two, Some(Rank::One)),
         Purchase::Rank3 => eats(Rank::Three, Some(Rank::Two)),
         Purchase::Panels => {
-            change += income(Cover::Panels);
+            change += yields(state, PLAYER, Cover::Panels);
             change -= income(Cover::Empty);
         }
         Purchase::Drill => {
@@ -336,13 +345,25 @@ fn again(energy: i32) -> Words {
 pub(crate) fn news(game: &Match) -> Option<Words> {
     let state = game.state();
     let warns = rival::counts(state).map(|(side, left)| {
-        let name = word!("wins.name", side = self::side(side), turns = left);
+        let name = word!("wins.name", side = self::side(state, side), turns = left);
         Words::new(name, word!("wins.text"))
     });
     // Units that fell with their land are told first.
     let cut = || game.lost().cut_off.is_empty().then_some(game.lost().cut?);
     let cut = || cut().map(|_| Words::new(word!("cut.name"), word!("cut.text")));
     stuck(state).or(warns).or_else(cut).or_else(|| lost(game)).or_else(|| holds(game))
+}
+
+/// At the start of a turn where several people play: whose it is, and what there is to know.
+pub(crate) fn turn(game: &Match) -> Words {
+    let text = match news(game) {
+        // That something was lost is plain from what it is.
+        Some(news) if lost(game).is_some_and(|lost| lost == news) => news.text,
+        Some(news) => words::said(&[news.name, news.text]),
+        None if game.state().turn == 0 => goal(game).text,
+        None => String::new(),
+    };
+    Words::new(word!("turn.name", side = side(game.state(), PLAYER)), text)
 }
 
 /// Nobody gets any farther, and this is the last turn: R-VIC-07, R-VIC-08. One step back opens the way for a rival, mostly.
@@ -393,14 +414,14 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
                 _ => None,
             });
             let text = word!("rival.lost-base-text", ore = ore.unwrap_or_default());
-            Some(Words::new(word!("rival.lost-base", side = self::side(side)), text))
+            Some(Words::new(word!("rival.lost-base", side = self::side(game.state(), side)), text))
         }
         Event::BaseFounded { side, .. } if side != PLAYER => Some(Words::new(
-            word!("rival.cut", side = self::side(side)),
+            word!("rival.cut", side = self::side(game.state(), side)),
             if knows_energy(game.state()) { word!("rival.cut-energy") } else { word!("rival.cut-ore") },
         )),
         Event::Fell { ref units, side, .. } if side != PLAYER && !units.is_empty() => {
-            let name = word!("rival.lost-units", side = self::side(side), units = units.len());
+            let name = word!("rival.lost-units", side = self::side(game.state(), side), units = units.len());
             Some(Words::new(name, word!("rival.lost-units-text")))
         }
         _ => None,
@@ -415,10 +436,10 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
 
 /// All that rivals took since the last own turn, and units that had no energy. Until the first own action.
 pub(crate) fn lost(game: &Match) -> Option<Words> {
-    told(lost::open(game)?)
+    told(game.state(), lost::open(game)?)
 }
 
-fn told(lost: &Lost) -> Option<Words> {
+fn told(state: &State, lost: &Lost) -> Option<Words> {
     let (units, tiles, bases) = (lost.units.len(), lost.land.len(), lost.bases.len());
     let (count, dark, cut_off) = (units + tiles + bases, lost.dark.len(), lost.cut_off.len());
     let gone = [
@@ -428,10 +449,11 @@ fn told(lost: &Lost) -> Option<Words> {
     ];
     let gone: Vec<_> = gone.into_iter().filter(|(count, _)| *count > 0).map(|(_, words)| words).collect();
     // By name: blue, green, yellow.
-    let taker = |(.., unit): &(TileId, Tile, Unit)| (Reverse(unit.side as usize), unit.rank);
-    let takers: BTreeSet<_> = lost.taken.iter().map(taker).collect();
-    let takers = takers.into_iter().map(|(at, rank)| (side(Side::ALL[at.0]), rank as u8));
-    let takers: Vec<_> = takers.collect();
+    let mut takers: Vec<_> = lost.taken.iter().map(|(.., unit)| (unit.side, unit.rank)).collect();
+    takers.sort_by_key(|(side, rank)| (Reverse(called(state, *side) as usize), *rank));
+    takers.dedup();
+    let takers: Vec<_> =
+        takers.into_iter().map(|(side, rank)| (self::side(state, side), rank as u8)).collect();
     // All units that were not dark fell with their land.
     let all_cut = cut_off > 0 && cut_off + dark == units;
     let took = match (&takers[..], all_cut) {
@@ -459,9 +481,9 @@ fn told(lost: &Lost) -> Option<Words> {
 }
 
 /// What stood on a tile and who took it. `there`: he still stands there and has his name on the plate.
-fn took(stood: &Tile, unit: &Unit, there: bool) -> String {
+fn took(state: &State, stood: &Tile, unit: &Unit, there: bool) -> String {
     let lost = stood.unit.map(|unit| unit.rank as u8);
-    let (side, rank) = (side(unit.side), unit.rank as u8);
+    let (side, rank) = (side(state, unit.side), unit.rank as u8);
     // Spires were no loss, the land under them was.
     let thing = if stood.cover == Cover::Spires { named!("thing.land") } else { thing_of(stood.cover) };
     let alone = stood.cover == Cover::Empty;
@@ -482,7 +504,7 @@ fn since(game: &Match, at: TileId, words: Words) -> Words {
     let Some(lost) = lost::open(game) else { return words };
     let state = game.state();
     let text = if let Some((_, stood, unit)) = lost.taken.iter().find(|(tile, ..)| *tile == at) {
-        took(stood, unit, state.tiles[at].unit.is_some_and(|now| now.side == unit.side))
+        took(state, stood, unit, state.tiles[at].unit.is_some_and(|now| now.side == unit.side))
     } else if lost.bases.iter().any(|(_, to)| *to == at) {
         word!("since.base").into()
     } else if lost.dark.contains(&at) {
@@ -508,7 +530,9 @@ pub(crate) fn chosen(game: &Match, chosen: Chosen) -> Words {
     match chosen {
         Chosen::Unit(at) => since(game, at, foe(game, None, at).unwrap_or_else(|| about(game.state(), at))),
         Chosen::Tile(at) if game.state().tiles[at].cover == Cover::Base && pays(game, at) => {
-            since(game, at, Words::new(word!("name.base"), word!("base.new-unit")))
+            let lands = learnt(game.state(), Skill::Landing);
+            let text = if lands { word!("base.lands") } else { word!("base.new-unit") };
+            since(game, at, Words::new(word!("name.base"), text))
         }
         Chosen::Tile(at) => since(game, at, ground(game.state(), at)),
     }
@@ -527,7 +551,7 @@ pub(crate) fn theirs() -> &'static str {
 
 /// The turn of a rival.
 pub(crate) fn his(state: &State) -> Words {
-    Words::new(owner(state.side), theirs())
+    Words::new(side(state, state.side).text, theirs())
 }
 
 /// The key under the finger or the pointer, or the one that still looks for its tile.
@@ -537,6 +561,9 @@ pub(crate) fn pressed(game: &Match, hand: &Hand, press: Option<Press>) -> Option
         (Some(Press::Again(at)), _) => {
             let (next, _) = apply(game.state(), Command::Again(at)).ok()?;
             again(energy(game.state()) - energy(&next))
+        }
+        (Some(Press::Barter(_)), _) => {
+            Words::new(word!("barter.name"), word!("barter.text", energy = BARTER))
         }
         (_, Some(what)) => thing(game.state(), what),
         _ => return None,
@@ -553,13 +580,15 @@ fn energy(state: &State) -> i32 {
 /// Why this key did nothing.
 pub(crate) fn refused(game: &Match, hand: &Hand, press: Press) -> Option<Words> {
     let state = game.state();
+    let lacks = |command| match apply(state, command) {
+        Err(Refusal::LacksEnergy { price, energy }) => {
+            Some(Words::new(word!("dear.name"), word!("dear.energy", price = price, energy = energy)))
+        }
+        _ => None,
+    };
     match press {
-        Press::Again(at) => match apply(state, Command::Again(at)) {
-            Err(Refusal::LacksEnergy { price, energy }) => {
-                Some(Words::new(word!("dear.name"), word!("dear.energy", price = price, energy = energy)))
-            }
-            _ => None,
-        },
+        Press::Again(at) => lacks(Command::Again(at)),
+        Press::Barter(at) => lacks(Command::Barter(at)),
         Press::Buy(what) => {
             let (Chosen::Unit(at) | Chosen::Tile(at)) = hand.chosen?;
             let holding = game.answers().holding(at)?;
@@ -674,7 +703,7 @@ pub(crate) fn goal(game: &Match) -> Words {
     let text = match state.goal {
         Goal::Land { percent: 100, .. } if left > 0 => {
             let take = match state.sides[..] {
-                [_, rival] => word!("goal.take-all", side = controls::whose(rival)),
+                [_, rival] => word!("goal.take-all", side = controls::whose(state, rival)),
                 _ => word!("goal.take-all-others").into(),
             };
             words::sentences([&take, &word!("goal.left", tiles = left)])
@@ -727,7 +756,7 @@ fn all() -> Vec<Words> {
     all.extend([again(3), starves(1), starves(12)]);
     all.push(Words::new(word!("dear.name"), word!("dear.ore", price = 14, ore = 12)));
     all.push(Words::new(word!("dear.name"), word!("dear.energy", price = 3, energy = 1)));
-    let yellow = side(Side::Yellow);
+    let yellow = side(&state, Side::Yellow);
     all.push(Words::new(word!("wins.name", side = yellow, turns = 1), word!("wins.text")));
     all.push(Words::new(word!("rival.cut", side = yellow), word!("rival.cut-energy")));
     all.push(Words::new(word!("rival.lost-base", side = yellow), word!("rival.lost-base-text", ore = 1)));
@@ -754,13 +783,13 @@ fn all() -> Vec<Words> {
         let bases = vec![(HERE, HERE); takers.len()];
         let taken = takers.into_iter().map(|taker| (HERE, stood, taker)).collect();
         let (cut_off, dark) = (vec![HERE; cut_off], vec![HERE; dark]);
-        all.extend(told(&Lost { units, land, bases, taken, cut_off, dark, ..Lost::default() }));
+        all.extend(told(&state, &Lost { units, land, bases, taken, cut_off, dark, ..Lost::default() }));
     }
     let takes = |thing: Named| word!("taken.rank", thing = thing, rank = 3);
-    let since = |there, thing| words::sentences([&took(&stood, &yellow, there), &takes(thing)]);
-    let name = word!("name.their-rank", side = side(Side::Yellow), rank = 3);
+    let since = |there, thing| words::sentences([&took(&state, &stood, &yellow, there), &takes(thing)]);
+    let name = word!("name.their-rank", side = side(&state, Side::Yellow), rank = 3);
     all.push(Words::new(name, since(true, named!("thing.unit"))));
-    let name = word!("name.theirs", side = side(Side::Yellow), thing = named!("thing.high-tower"));
+    let name = word!("name.theirs", side = side(&state, Side::Yellow), thing = named!("thing.high-tower"));
     all.push(Words::new(name, since(false, named!("thing.high-tower"))));
     // Yellow has tile 41, and a tower that guards it on 42.
     for at in [HERE, 42] {

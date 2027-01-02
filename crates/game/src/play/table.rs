@@ -214,10 +214,12 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
             Command::End if dark => now.push("dark".into()),
             Command::End if side == PLAYER && next.side != PLAYER => now.push("tap".into()),
             Command::End => {}
-            Command::Again(_) if side == PLAYER => now.push("choose".into()),
-            Command::Again(_) => {}
+            Command::Again(_) | Command::Barter(_) if side == PLAYER => now.push("choose".into()),
+            Command::Again(_) | Command::Barter(_) => {}
             // What a rival learns is only seen, on his edge.
             Command::Learn(..) if side != PLAYER => learnt = true,
+            // The star falls, it hits, the skill turns white.
+            Command::Learn(..) => now.extend(["claim-5", "build", "rank"].map(String::from)),
             _ => now.push("build".into()),
         }
         if side == PLAYER {
@@ -553,7 +555,12 @@ fn a_tap_on_the_body_or_the_sign_of_a_ready_unit_chooses_it() {
                 ground.input(Input::Press { id: 1, x: x as f32, y: y as f32 });
                 let other = ground.input(Input::Release { id: 1, x: x as f32, y: y as f32 }) != Some(at);
                 hidden += u32::from(other);
+                // No double tap: each one counts.
+                let apart =
+                    |table: &mut Table| _ = table.play.stage.as_mut().unwrap().input(Input::Cancel { id: 1 });
+                apart(&mut table);
                 table.tap(x, y);
+                apart(&mut table);
                 assert_eq!(table.play.hand.chosen, Some(Chosen::Unit(at)), "{at} beside {base}: {x} {y}");
                 table.play.hand = Hand::default();
             }

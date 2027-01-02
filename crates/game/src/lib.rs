@@ -29,6 +29,7 @@ mod space;
 mod speed;
 mod store;
 mod story;
+mod test;
 mod title;
 mod trails;
 #[cfg(test)]
@@ -89,6 +90,11 @@ pub enum Input {
         x: f32,
         y: f32,
         notches: f32,
+    },
+    /// Two fingers on a trackpad: the planet goes along by so many points.
+    Slide {
+        right: f32,
+        down: f32,
     },
     Key(Key),
     /// The key of [`Key::Accept`] is let go, or the keyboard has left the game.
@@ -273,7 +279,9 @@ impl Game {
     pub fn input(&mut self, input: Input) {
         if let Input::Service(service) = input {
             // Nobody has touched anything.
-            if !self.is_scene {
+            if let Some(own) = &mut self.shared.own {
+                own.service = service;
+            } else if !self.is_scene {
                 self.shared.service = service;
                 self.shared.stale = true;
             }
@@ -315,14 +323,21 @@ impl Game {
         if let Some(go) = frame.go {
             self.lead(go);
         }
+        if let Some(there) = self.shared.comes.take() {
+            self.join(&there);
+        }
         let mut output = std::mem::take(&mut self.shared.output);
+        if let Some(own) = &mut self.shared.own {
+            output.save = own.unsaved.take();
+        }
         output.settle(self.shared.save.settings.sound);
         if !output.sounds.is_empty() || !output.soft.is_empty() {
             output.vary(self.heard);
             self.heard += 1;
         }
         self.is_new |= output.save.is_some();
-        if !self.is_scene && (output.save.is_some() || self.achieved.is_none()) {
+        let counts = !self.is_scene && self.shared.own.is_none();
+        if counts && (output.save.is_some() || self.achieved.is_none()) {
             let now = self.shared.save.achieved();
             let is_new = !now.is_empty() && self.achieved.as_ref() != Some(&now);
             output.achieved = is_new.then(|| now.clone());
@@ -364,6 +379,8 @@ impl Game {
                 | Go::Unhear
                 | Go::GiveUp
                 | Go::Connect(_)
+                | Go::Test
+                | Go::Speed
         );
         let waits = self.waits.pop_if(|_| go == Go::Back);
         self.in_match = match go {
@@ -440,7 +457,10 @@ impl Game {
     /// `leaderboards` open them, `leaderboard-week` that of the weekly planet. `week 114 1804402800`: a try on it has ended,
     /// its score, and the second since 1970 in which that stops counting. It comes whatever the switch says.
     pub fn asks(&mut self) -> Option<String> {
-        let asks = std::mem::take(&mut self.shared.asks);
+        let mut asks = std::mem::take(&mut self.shared.asks);
+        if let Some(own) = &mut self.shared.own {
+            asks = std::mem::take(&mut own.asks);
+        }
         (!self.is_scene && !asks.is_empty()).then(|| asks.join("\n"))
     }
 
@@ -461,6 +481,10 @@ impl Game {
     /// The save that lies outside, at any moment: this one and that one become one. Nobody loses anything by it, and a
     /// match does not see it.
     pub fn join(&mut self, text: &str) {
+        if let Some(own) = &mut self.shared.own {
+            own.there = Some(text.into());
+            return;
+        }
         if self.is_scene || self.shared.stranger {
             return;
         }
@@ -477,7 +501,8 @@ impl Game {
 
     /// What has to lie outside, once each time it has changed. None: it lies there, or there is nothing yet.
     pub fn progress(&mut self) -> Option<Progress> {
-        if self.is_scene || self.shared.stranger || !std::mem::take(&mut self.is_new) {
+        let counts = !self.is_scene && !self.shared.stranger && self.shared.own.is_none();
+        if !counts || !std::mem::take(&mut self.is_new) {
             return None;
         }
         let save = &self.shared.save;
@@ -497,6 +522,9 @@ impl Game {
 
     /// What [`Game::progress`] gave last lies outside now.
     pub fn written(&mut self) {
+        if self.shared.own.is_some() {
+            return;
+        }
         if let Some(given) = self.given.take().filter(|_| !self.shared.stranger) {
             self.there = Some(given);
             if !self.shared.save.outside {
@@ -509,7 +537,9 @@ impl Game {
     /// Whether what lies outside belongs to somebody else. Then nothing is joined or handed out until the game was
     /// started anew: from there on it is his.
     pub fn stranger(&mut self, is: bool) {
-        if !self.is_scene && self.shared.stranger != is {
+        if let Some(own) = &mut self.shared.own {
+            own.stranger = is;
+        } else if !self.is_scene && self.shared.stranger != is {
             self.shared.stranger = is;
             (self.there, self.given) = (None, None);
             self.changed();
@@ -518,7 +548,7 @@ impl Game {
 
     /// Whether that still holds.
     pub fn is_stranger(&self) -> bool {
-        self.shared.stranger
+        self.shared.own.as_ref().map_or(self.shared.stranger, |own| own.stranger)
     }
 
     /// Something outside has changed what the game knows of itself.

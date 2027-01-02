@@ -31,35 +31,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # The newest of this branch, or else of main: GitHub looks in this order by itself.
-      - name: Fetch what was built before
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # The same things are built by the job "web" of ci.yml, so main has a new one after each merge.
+      - name: What was built before
+        id: target
+        uses: ./.github/actions/built
         with:
-          path: target
-          key: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}
-          restore-keys: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-
-
-      # Cargo goes by the time of a file, and a checkout makes all of them new. So each file and folder
-      # gets the time at which its content was first seen here: target/seen.json.
-      - name: Give the files their times
-        shell: node {0}
-        run: |
-          const { execFileSync } = require('node:child_process')
-          const { existsSync, mkdirSync, readFileSync, utimesSync, writeFileSync } = require('node:fs')
-          const list = 'target/seen.json'
-          const before = existsSync(list) ? JSON.parse(readFileSync(list, 'utf8')) : {}
-          const now = Math.floor(Date.now() / 1000)
-          const seen = {}
-          for (const line of execFileSync('git', ['ls-tree', '-r', '-t', '-z', 'HEAD'], { encoding: 'utf8', maxBuffer: 1e8 }).split('\0')) {
-            if (!line) continue
-            const [about, path] = line.split('\t')
-            const content = about.split(' ')[2]
-            const time = before[path]?.content === content ? before[path].time : now
-            seen[path] = { content, time }
-            utimesSync(path, time, time)
-          }
-          mkdirSync('target', { recursive: true })
-          writeFileSync(list, JSON.stringify(seen))
+          name: x
 
       - name: Install Rust
         run: rustup toolchain install
@@ -74,7 +51,7 @@ jobs:
           refuse() { echo "::error::refused: $1"; echo "Refused: $1" >> "$GITHUB_STEP_SUMMARY"; exit 2; }
           touch target/start
           IFS=';' read -r -d '' -a asked <<< "$RUN" || true
-          split() { local list; list="$(xargs -n 1 printf '%s\n' <<< "$1")" && mapfile -t words <<< "$list"; }
+          split() { local list; list="$(xargs -n 1 bash -c 'printf "%s\n" "$1"' - <<< "$1")" && mapfile -t words <<< "$list"; }
           some=
           for one in "${asked[@]}"; do
             split "$one" || refuse "$one"
@@ -136,4 +113,4 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target
-          key: try-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}-${{ github.run_id }}
+          key: ${{ steps.target.outputs.key }}

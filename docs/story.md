@@ -88,6 +88,9 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | [Garnet](systems/garnet.md) | The count | The recount, Left and right, in any order | The odd one | the other Ring | the other half of basalt, and its halves | two of the same, and each has said it first |
 | [Krateron](systems/krateron.md) | none | The line, Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
 
+- "So it is not a no" is said when Hood joins, and as the last line of the game. Nowhere between.
+- The light: Galena leaves one on for somebody who may come home, Mica keeps it on for somebody who came, Krateron switches all on for everybody.
+
 ## Figures
 
 | Name | Speaks for | Drawn |
@@ -98,7 +101,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
-| Lamp | Jet | `lamp`, #899 |
+| Lamp | Jet | yes, `lamp` |
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
@@ -124,7 +127,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
-| Lamp, he | the lamp of a lighthouse: rings of glass in a housing, a cap above | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
+| Lamp, he | the lantern of a lighthouse on a seaman's jumper: a lens of glass rings, and its light falls inwards on an open book | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
 | Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |

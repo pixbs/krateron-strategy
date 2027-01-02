@@ -8,9 +8,9 @@ use std::time::{Duration, Instant};
 use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Free, Goal, Level, Logic, Purchase, Random, Rival, Side, Skill, State, TileId,
-    Useful, apply, forecast, galaxies, learnable, legal, neighbours, planets, realm, recruits, start, useful,
-    weeks,
+    Command, Cover, Event, Fog, Free, Goal, Level, Logic, Purchase, Random, Rival, Seen, Side, Skill, State,
+    Tile, TileId, Useful, apply, forecast, galaxies, known, learnable, legal, neighbours, planets, realm,
+    recruits, seen, start, useful, weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -40,6 +40,8 @@ const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy
 const CLEAR: i64 = 1000;
 /// Units it keeps where it saves for ore or energy.
 const UNITS: usize = 3;
+/// Who looks for a base finds it in so many turns, or not at all.
+const SEARCH: u32 = 20;
 /// What the planets of Tuff, the first galaxy, give.
 const HOME: [Skill; 3] = [Skill::Rank2, Skill::Panels, Skill::Drill];
 /// What all planets give: the other two skills are met in free play.
@@ -245,7 +247,7 @@ fn middle(turns: &[u32]) -> Option<u32> {
 }
 
 /// A galaxy, a planet by name or number, or nothing: all galaxies that are finished. `free` in place of it:
-/// planets of free play. `weeks`: the planet of each week. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
+/// planets of free play. `fog`: the same planets in fog and without. `weeks`: the planet of each week. `skills`: all of them, on a planet of its own for each match. `towers`: what they bring red.
 /// `each`: what each of the new skills brings, or the one that is named behind the number.
 pub fn run(words: &[&str]) -> Outcome {
     let number = |word: Option<&&str>| {
@@ -265,6 +267,10 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "free" => play_free(games.unwrap_or(2 * FREE)),
+        "fog" => {
+            play_fog(games.unwrap_or(FREE));
+            Ok(())
+        }
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
         "towers" => {
             play_towers(games.unwrap_or(FREE));
@@ -345,6 +351,14 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         }
         let (line, faults) = first_picture(level);
         lines.push((line, faults, false));
+        if level.first.fog.is_some() {
+            let found = shared(FREE, None, |game| finds(level, seed(level.id, game), false));
+            lines.push((
+                format!("fog: who looks for a base finds one after turn {}", between(found)),
+                Vec::new(),
+                false,
+            ));
+        }
         for (at, row) in rows.iter().enumerate().filter(|(_, row)| row.bot == Bot::Good) {
             // Shut in by a drill the good bot never learns rank 2. There it is a turn less than the lights need.
             let lights = || middle(&all[at - 1].won).map(|turns| turns - 1);
@@ -370,9 +384,9 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
 }
 
 fn first_picture(level: &Level) -> (String, Vec<String>) {
-    let view = first_view(&level.first, &screen("phone").expect("a phone is known"));
+    let view = first_view(level, &screen("phone").expect("a phone is known"));
     let mut faults = Vec::new();
-    if !view.seen {
+    if !view.seen && level.first.fog.is_none() {
         faults.push("a base is out of sight".into());
     }
     if view.tile < 44. {
@@ -402,13 +416,13 @@ fn play_free(planets: u32) -> Outcome {
         let mut lands = Vec::new();
         let (mut farthest, mut tile) = (0f64, f64::MAX);
         for planet in 0..planets {
-            let first = level(3, planet).first;
-            let (land, all) = in_reach(&first);
+            let level = level(3, planet);
+            let (land, all) = in_reach(&level.first);
             if land != all {
-                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).id));
+                return Err(format!("{}: {land} of {all} tiles in reach", level.id));
             }
             lands.push(all);
-            let view = first_view(&first, &phone);
+            let view = first_view(&level, &phone);
             farthest = if view.seen { farthest.max(view.farthest) } else { f64::MAX };
             tile = tile.min(view.tile);
         }
@@ -447,6 +461,90 @@ fn play_free(planets: u32) -> Outcome {
     Ok(())
 }
 
+/// So many free planets of each kind, in fog and without: when a base is found, and how often the good bot wins against
+/// the sharpest rivals.
+fn play_fog(planets: u32) {
+    println!(
+        "size sides  a base is found after turn, walking  with all ore     good bot wins in fog, without"
+    );
+    for (size, rivals) in [(4, 1), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2)] {
+        let level = |planet| Free { size, rivals, sharp: 3, planet }.level();
+        let in_fog = |planet| {
+            let mut level = level(planet);
+            Fog::lay(&mut level.first);
+            level
+        };
+        let [walks, buys] = [false, true]
+            .map(|buys| between(shared(planets, None, |planet| finds(&in_fog(planet), planet, buys))));
+        let wins = |level: &(dyn Fn(u32) -> Level + Sync)| {
+            let all =
+                Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
+            format!("{} % in {} turns", all.percent(&all.won), middle(&all.won).unwrap_or(0))
+        };
+        println!("{size:>4} {:>5}  {walks:<35}  {buys:<15}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
+    }
+}
+
+/// The turn in the middle, and those a tenth from each end.
+fn between(mut found: Vec<Option<u32>>) -> String {
+    found.sort_unstable_by_key(|turn| turn.unwrap_or(u32::MAX));
+    let at = |tenths: usize| match found[(found.len() - 1) * tenths / 10] {
+        Some(turn) => turn.to_string(),
+        None => format!("over {SEARCH}"),
+    };
+    format!("{} ({} to {})", at(5), at(1), at(9))
+}
+
+/// After which own turn red has the base of a rival in sight, if it does nothing but look for it: its units walk, and if
+/// it `buys` all ore goes into a chain of new ones.
+fn finds(level: &Level, seed: u32, buys: bool) -> Option<u32> {
+    let mut state = start(level, seed as i32);
+    for turn in 1..=SEARCH {
+        while state.side == Side::Red && state.winner.is_none() {
+            let command = look_for(&known(&state, Side::Red), buys);
+            state = apply(&state, command).expect("what it knows to be legal is legal").0;
+        }
+        let sees = seen(&state, Side::Red);
+        let rival = |tile: &Tile| tile.cover == Cover::Base && tile.side != Some(Side::Red);
+        if state.tiles.iter().zip(sees).any(|(tile, sees)| sees == Seen::Now && rival(tile)) {
+            return state.winner.is_none().then_some(turn);
+        }
+        while state.side != Side::Red && state.winner.is_none() {
+            let rival =
+                *level.rivals.iter().find(|rival| rival.side == state.side).expect("only red has none");
+            let (side, mut mind) = (state.side, Mind::new(&state, rival, seed));
+            while state.side == side && state.winner.is_none() {
+                state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
+            }
+        }
+    }
+    None
+}
+
+/// A step or a new unit towards what was never seen.
+fn look_for(state: &State, buys: bool) -> Command {
+    let sees = seen(state, state.side);
+    let mut steps = vec![usize::MAX; sees.len()];
+    let mut met: Vec<TileId> = (0..sees.len()).filter(|&at| sees[at] == Seen::Never).collect();
+    met.iter().for_each(|&at| steps[at] = 0);
+    let mut next = 0;
+    while let Some(&at) = met.get(next) {
+        next += 1;
+        for &near in neighbours(state.n, at) {
+            if steps[near] == usize::MAX {
+                steps[near] = steps[at] + 1;
+                met.push(near);
+            }
+        }
+    }
+    let goes = legal(state).into_iter().filter_map(|command| match command {
+        Command::Move { to, .. } => Some((steps[to], 0, command)),
+        Command::Beyond { at, .. } if buys => Some((steps[at], 1, command)),
+        _ => None,
+    });
+    goes.min_by_key(|&(steps, last, _)| (last, steps)).map_or(Command::End, |(.., command)| command)
+}
+
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
 fn play_weeks(games: u32) -> Outcome {
     let phone = screen("phone")?;
@@ -461,7 +559,7 @@ fn play_weeks(games: u32) -> Outcome {
         let good = Played::of(ends.drain(..games as usize).collect());
         let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
         let (land, all) = in_reach(&level.first);
-        let view = first_view(&level.first, &phone);
+        let view = first_view(level, &phone);
         let (line, mut faults) = par(level, quarter(&good.won));
         for (is_wrong, fault) in [
             (won < 60, "wins too few"),
@@ -774,9 +872,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                 break;
             }
             turns += 1;
-            let ready = useful(&state);
+            let state = &*known(&state, side);
+            let ready = useful(state);
             // A pipe that can be paid for is ready too: the way to the skills stands up.
-            let pipe = legal(&state).iter().any(|command| matches!(command, Command::Learn(..)));
+            let pipe = legal(state).iter().any(|command| matches!(command, Command::Learn(..)));
             played.empty += u32::from(ready == Useful::default() && !pipe);
         }
         let mut mind = match rival {
@@ -785,17 +884,18 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
         }
         .map(|rival| Mind::new(&state, rival, seed));
         loop {
+            let knows = known(&state, side);
             let command = match &mut mind {
                 Some(mind) => {
                     let good_bot = rival.is_none() && bot == Bot::Good;
-                    let planned = good_bot.then(|| for_goal(&state)).flatten();
+                    let planned = good_bot.then(|| for_goal(&knows)).flatten();
                     planned.unwrap_or_else(|| match good_bot {
-                        true => good(&state, mind),
-                        false => mind.choose(&state),
+                        true => good(&knows, mind),
+                        false => mind.choose(&knows),
                     })
                 }
                 None if bot == Bot::Nobody || bot == Bot::Late && turns <= LEARNING => Command::End,
-                None => follow(&state, &mut random),
+                None => follow(&knows, &mut random),
             };
             if let (None, Command::Learn(_, skill), true) = (rival, command, played.first.is_empty()) {
                 played.first.push(skill);
@@ -808,6 +908,7 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
                 Command::High(_) => played.high = 1,
                 _ => {}
             }
+            drop(knows);
             let (next, events) = apply(&state, command).expect("the command is legal");
             let mine = |event: &&Event| matches!(event, Event::BaseTaken { side: Side::Red, .. });
             fell += events.iter().filter(mine).count() as u32;

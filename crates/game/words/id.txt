@@ -5,12 +5,12 @@
 #   spires karang       unit unit           rank pangkat       ore bijih          energy energi
 #   skill keahlian     coin koin           realm, land lahan  turn giliran       tile petak
 #   move jalan         raise naikkan       goes dark padam    guard jaga         take rebut
-#   sharp tangguh      hard sulit
+#   sharp tangguh      hard, second visit kunjungan kedua
 #   a unit of a rank is "unit pangkat 2": a rank alone never acts
 #   harvest bongkar: stone, not crops      again: ulangi (the planet), jalan lagi (the skill)
 #   eat, feed: makan, memberi makan (units), memasok (drills): the pictures of the game stay
 #
-# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan. The galaxies are the rocks: id-story.txt.
+# Names: Cincin, Tudung, Mesin, Petugas, Nyonya, Komandan, Sirene, Ksatria, Pilot. The galaxies are the rocks: id-story.txt.
 #
 # The player is "kamu". Officers, the lady and the commander say "Anda", and are called so.
 # Ring and Hood say "kita" with the player, "kami" to anybody else.
@@ -58,7 +58,7 @@ key.next-line: Lanjut
 key.next-planet: Lanjut
 key.again: Ulangi
 key.easier: Mudah +{ore}
-key.hard: Sulit
+key.hard: Kunjungan kedua
 key.language: Bahasa
 key.guide: Panduan
 key.title: Krateron
@@ -82,6 +82,7 @@ key.rank: Pangkat {rank}
 key.base: Markas
 key.build: Bangun
 key.move-again: Jalan lagi
+key.barter: Barter
 key.skills: Keahlian
 key.learn: Pelajari
 key.achievements: Pencapaian
@@ -174,6 +175,7 @@ takes.spires: karang
 takes.panels: panel
 takes.rank-1: unit pangkat 1
 takes.drills: bor
+takes.towers: menara
 takes.bases: markas
 takes.all: apa saja
 takes.all-but-high: apa saja selain menara tinggi
@@ -189,7 +191,7 @@ unit.done: Sudah selesai untuk giliran ini.
 # The finger is on a key that buys something.
 buy.rank-2: Nanti bisa merebut {what}.
 buy.rank-3: Bisa merebut {what}, tapi makan 1 bijih per giliran.
-buy.panels: Bangun panel. Memberi 2 energi per giliran.
+buy.panels: Bangun panel. Memberi {energy} energi per giliran.
 buy.drill: Bangun bor. Mengubah 3 energi jadi {ore} bijih.
 buy.tower: Menahan unit pangkat 1 dan 2 di petaknya dan sekitarnya.
 buy.high-tower: Tinggikan menara. Semua tertahan selama kamu punya energi.
@@ -223,12 +225,15 @@ base.gives-ore: Memberi 1 bijih per giliran.
 base.seat: Pusat lahanmu.
 base.units: Unit baru muncul di sini.
 base.new-unit: Di lahanmu, unit baru bisa langsung jalan. Di lahan lain tidak.
-panels.text: Memberi 2 energi per giliran.
+base.lands: Di dalam maupun di luar lahanmu, unit baru bisa langsung jalan.
+panels.text: Memberi {energy} energi per giliran.
 drill.text: Mengubah 3 energi jadi {ore} bijih per giliran.
 tower.text: Menahan unit pangkat 1 dan 2 di petak ini dan sekitarnya.
 high-tower.text: Menahan semua, di sini dan di sebelahnya. Butuh {energy} energi per giliran.
 again.name: Jalan lagi
 again.text: Satu unit jalan sekali lagi dengan {energy} energi.
+barter.name: Barter
+barter.text: {energy} energi jadi 1 bijih.
 
 # Why a tap did nothing.
 far.name: Terlalu jauh
@@ -247,6 +252,7 @@ dear.energy: Harganya {price} energi, kamu punya {energy}.
 
 # News of the match.
 turn.theirs: Sekarang giliran mereka.
+turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang
@@ -347,6 +353,16 @@ skill.harvest: Bongkar
 skill.deep-drill: Bor dalam
 skill.tower: Menara
 skill.high-tower: Menara tinggi
+skill.gate: Gerbang
+skill.long-walk: Jalan jauh
+skill.ram: Dobrak
+skill.landing: Mendarat
+skill.bright-panels: Panel terang
+skill.ember: Bara
+skill.gardener: Tukang kebun
+skill.salvage: Jarahan
+skill.barter: Barter
+skill.call-up: Rekrutan
 skill-text.rank-2: Naikkan pangkat satu unit. Ia bisa merebut pangkat 1, bor dan markas.
 skill-text.rank-3: Merebut apa saja, tapi makan 1 bijih per giliran.
 skill-text.panels: Bangun panel. Memberi 2 energi per giliran.
@@ -357,10 +373,22 @@ skill-text.harvest: Bongkar karang, dapat 2 bijih.
 skill-text.deep-drill: Tiap bor memberi 3 bijih, bukan 2.
 skill-text.tower: Menahan unit pangkat 1 dan 2 di petaknya dan sekitarnya.
 skill-text.high-tower: Tinggikan satu menara. Semua tertahan selama kamu punya energi.
+skill-text.gate: Unit di sebelah menara bisa jalan ke menaramu yang lain, sejauh apa pun.
+skill-text.long-walk: Unit bisa jalan 6 petak di lahanmu, bukan 4.
+skill-text.ram: Unit pangkat 2 bisa merebut menara juga.
+skill-text.landing: Unit baru bisa langsung jalan, juga di luar lahanmu.
+skill-text.bright-panels: Tiap panel memberi 3 energi, bukan 2.
+skill-text.ember: Unit tanpa energi bertahan satu giliran lagi.
+skill-text.gardener: Karang tidak tumbuh di lahanmu.
+skill-text.salvage: Rebut bor, menara atau panel, dapat 2 bijih.
+skill-text.barter: Di markasmu, 4 energi bisa ditukar jadi 1 bijih.
+skill-text.call-up: Harga unit baru paling tinggi 4 bijih.
 skill.learnt: Sudah dipelajari.
 skill.you-have: Kamu punya {ore}.
 skill.learn-first: Pelajari {skill} dulu.
 skill.win-planet: Menangkan {planet} untuk mendapatkannya.
+skill.has-it: {side} sudah punya.
+skill.have-it: Mereka sudah punya.
 
 # What a planet gives besides skills.
 gift.free: Bebas
@@ -375,6 +403,7 @@ gift-text.sharp: Lawan paling tangguh di main bebas.
 # THE END of a match
 end.name: {planet}|direbut {side}
 end.name side=red: {planet}|kini milikmu
+end.won: {side}|menang
 end.turns: Giliran
 end.units-lost: Unit hilang
 end.bases-lost: Markas hilang
@@ -489,6 +518,11 @@ who.officer: Petugas
 who.ticket: Petugas
 who.lady: Nyonya
 who.commander: Komandan
+who.siren: Sirene
+who.knight: Ksatria
+who.pilot: Pilot
+who.kettle: Ceret
+who.lamp: Lentera
 who.level: Waterpas
 
 # SCREEN READER
@@ -541,7 +575,7 @@ said.off: {what} mati
 said.go-on: Lanjutkan
 said.skip: Lewati
 said.easier: Lebih mudah, bijih +{ore}
-said.hard-coin: Sulit, koin +1
+said.hard-coin: Kunjungan kedua, koin +1
 said.another-planet: Planet lain
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -550,7 +584,7 @@ said.points: Skor {score}
 said.closed: terkunci
 said.open: terbuka
 said.won: menang
-said.won-hard: menang di tingkat sulit
+said.won-hard: menang di kunjungan kedua
 said.final: penutup
 said.gives: memberi {gift}
 said.coins: Koin, {now}

@@ -37,7 +37,7 @@ fn with<T>(work: impl FnOnce(&mut Viewer) -> T) -> T {
 impl Viewer {
     fn new() -> Self {
         let frame = Frame { width: 1, height: 1, above: 0., below: 0., point: 1. };
-        let view = View { lon: 4., lat: -6., zoom: 0. };
+        let view = View { lon: 4., lat: -6., ..View::default() };
         Self {
             globes: [const { None }; 6],
             shown: 0,

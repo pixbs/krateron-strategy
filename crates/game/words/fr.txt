@@ -6,6 +6,7 @@
 #   Hood       Capuche, he: `un certain Capuche`, `il`. His cloak is `cape`
 #   Machine    Machine, `elle`       Officer    Agent, at a counter too
 #   Lady       Madame                Commander  Commandant
+#   Siren      Sirène, `elle`        Knight     Chevalier          Pilot  Pilote
 #
 # The galaxies, by the everyday name of the rock:
 #   Tuf, Obsidian, Galène (galena), Ambre, Silex (flint), Granit. `Obsidienne` is the word, and 7 pixels too wide:
@@ -77,7 +78,7 @@ key.next-line: Suite
 key.next-planet: Suivante
 key.again: Rejouer
 key.easier: Plus facile +{ore}
-key.hard: Difficile
+key.hard: Deuxième visite
 key.language: Langue
 key.guide: Guide
 key.title: Krateron
@@ -101,6 +102,7 @@ key.rank: Rang {rank}
 key.base: Base
 key.build: Construire
 key.move-again: Bouger encore
+key.barter: Troc
 key.skills: Techniques
 key.learn: Apprendre
 key.achievements: Succès
@@ -208,6 +210,7 @@ takes.spires: les aiguilles
 takes.panels: les panneaux
 takes.rank-1: le rang 1
 takes.drills: les foreuses
+takes.towers: les bastions
 takes.bases: les bases
 takes.all: tout
 takes.all-but-high: tout, sauf un haut bastion
@@ -221,7 +224,7 @@ unit.done: A déjà joué ce tour.
 
 buy.rank-2: Prendra {what}.
 buy.rank-3: Prendra {what}, et mangera 1 de minerai par tour.
-buy.panels: Construis des panneaux. Ils donnent 2 d’énergie par tour.
+buy.panels: Construis des panneaux. Ils donnent {energy} d’énergie par tour.
 buy.drill: Construis une foreuse. Elle change 3 d’énergie en {ore} de minerai.
 buy.tower: Arrête les rangs 1 et 2 sur sa case et les cases voisines.
 buy.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
@@ -258,12 +261,15 @@ base.gives-ore: Produit 1 de minerai par tour.
 base.seat: Le cœur de ton territoire.
 base.units: Tes unités apparaissent ici.
 base.new-unit: Une unité créée sur ton territoire peut encore bouger. Ailleurs, elle attend le prochain tour.
-panels.text: Donnent 2 d’énergie par tour.
+base.lands: Une nouvelle unité peut bouger tout de suite, sur ton territoire comme ailleurs.
+panels.text: Donnent {energy} d’énergie par tour.
 drill.text: Change 3 d’énergie en {ore} de minerai par tour.
 tower.text: Arrête les rangs 1 et 2, ici et sur les cases voisines.
 high-tower.text: Arrête tout, ici et à côté. Mange {energy} d’énergie par tour.
 again.name: Bouger encore
 again.text: Une unité bouge une fois de plus pour {energy} d’énergie.
+barter.name: Troc
+barter.text: Échange {energy} d’énergie contre 1 de minerai.
 
 far.name: Trop loin
 far.text: Une unité traverse ton territoire, puis fait un pas dehors.
@@ -280,6 +286,11 @@ dear.ore: Coûte {price} de minerai, tu en as {ore}.
 dear.energy: Coûte {price} d’énergie, tu en as {energy}.
 
 turn.theirs: À eux de jouer.
+turn.name side=red: Au tour des Rouges
+turn.name side=yellow: Au tour des Jaunes
+turn.name side=green: Au tour des Verts
+turn.name side=blue: Au tour des Bleus
+turn.name: {side} jouent
 climbs.name: Les prix montent
 climbs.text thing=panels: Les prochains {thing} coûtent {price} de minerai. Chaque panneau que tu as ajoute 1.
 climbs.text thing=tower: Le prochain {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
@@ -418,6 +429,16 @@ skill.harvest: Minage
 skill.deep-drill: Forage profond
 skill.tower: Bastion
 skill.high-tower: Haut bastion
+skill.gate: Portail
+skill.long-walk: Marche forcée
+skill.ram: Bélier
+skill.landing: Largage
+skill.bright-panels: Plein soleil
+skill.ember: Braise
+skill.gardener: Jardinier
+skill.salvage: Ferraille
+skill.barter: Troc
+skill.call-up: Renforts
 skill-text.rank-2: Fais passer une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
 skill-text.rank-3: Il prend tout, et mange 1 de minerai par tour.
 skill-text.panels: Construis des panneaux. Ils donnent 2 d’énergie par tour.
@@ -428,10 +449,22 @@ skill-text.harvest: Dégager des aiguilles rapporte 2 de minerai.
 skill-text.deep-drill: Chaque foreuse donne 3 de minerai au lieu de 2.
 skill-text.tower: Arrête les rangs 1 et 2 sur sa case et les cases voisines.
 skill-text.high-tower: Rehausse un bastion. Il arrête tout, tant que tu as de l’énergie.
+skill-text.gate: Une unité à côté d’un de tes bastions peut rejoindre n’importe quel autre.
+skill-text.long-walk: Les unités font 6 cases sur ton territoire, au lieu de 4.
+skill-text.ram: Le rang 2 prend aussi les bastions.
+skill-text.landing: Une unité créée hors de ton territoire peut bouger tout de suite.
+skill-text.bright-panels: Les panneaux donnent 3 d’énergie au lieu de 2.
+skill-text.ember: Une unité sans énergie ne s’éteint qu’un tour plus tard.
+skill-text.gardener: Plus aucune aiguille ne pousse sur ton territoire.
+skill-text.salvage: Foreuses, bastions, panneaux : chaque prise rapporte 2 de minerai.
+skill-text.barter: Dans ta base, tu peux échanger 4 d’énergie contre 1 de minerai.
+skill-text.call-up: Une nouvelle unité ne coûte jamais plus de 4 de minerai.
 skill.learnt: Apprise.
 skill.you-have: Tu en as {ore}.
 skill.learn-first: Apprends d’abord {skill}.
 skill.win-planet: Pour l’avoir, gagne : {planet}.
+skill.has-it: {side} l’ont.
+skill.have-it: Ils l’ont.
 
 gift.free: Libre
 gift.size-6: Taille 6
@@ -445,6 +478,7 @@ gift-text.sharp: Les rivaux les plus rusés en jeu libre.
 # THE END of a match, on a receipt.
 end.name: {planet}|est {side}
 end.name side=red: {planet}|est à toi
+end.won: {side}|ont gagné
 end.turns: Tours
 end.units-lost: Unités perdues
 end.bases-lost: Bases perdues
@@ -568,6 +602,11 @@ who.officer: Agent
 who.ticket: Agent
 who.lady: Madame
 who.commander: Commandant
+who.siren: Sirène
+who.knight: Chevalier
+who.pilot: Pilote
+who.kettle: Bouilloire
+who.lamp: Lanterne
 who.level: Niveau
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
@@ -631,7 +670,7 @@ said.off: {what} : non
 said.go-on: Continuer
 said.skip: Passer
 said.easier: Plus facile, minerai +{ore}
-said.hard-coin: Difficile, pièce +1
+said.hard-coin: Deuxième visite, pièce +1
 said.another-planet: Une autre planète
 said.speaks: {who} : {words}
 said.count: {what} : {less}.
@@ -640,7 +679,7 @@ said.points: Score {score}
 said.closed: fermée
 said.open: ouverte
 said.won: gagnée
-said.won-hard: gagnée en difficile
+said.won-hard: gagnée à la deuxième visite
 said.final: finale
 said.gives: donne {gift}
 said.coins: Pièces, {now}
