@@ -1,7 +1,7 @@
 # The interface
 
 **The idea: keys on the sky.** Planet and space fill the screen, no panel lies behind anything. The next step is a star on its word, all else that can be done is a hexagon. A key is there only while it can be used. Words stand on a plate above the keys, and only when there is something to say.
-- **Favours**: a hexagon of 14 with the sign `talk` and no word hangs on a corner of that plate, upright the upper left, lying the lower right: there stands no word of the plate, no name and no dot. It is there as long as somebody asks for something, on the screen of a galaxy and of a sun. A dot of snow at its upper left: one is done. Scenes `map-favours`, `galaxy-favours`.
+- **Favours**, [phone](interface/map-favours-phone.png): a hexagon of 14 with the sign `talk` and no word hangs on a corner of that plate, upright the upper left, lying the lower right: there stands no word of the plate, no name and no dot. It is there as long as somebody asks for something, on the screen of a galaxy and of a sun. A dot of snow at its upper left: one is done. Scenes `map-favours`, `galaxy-favours`.
 
 Every screen has keys.
 

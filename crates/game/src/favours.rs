@@ -889,7 +889,7 @@ green 10 27 28",
         assert_eq!(ids(&save), ["cut-off", "base-first", "lose-base"], "the machine waits");
         assert!(save.has_other_favour());
         save.send_favour(save.favours()[1]);
-        assert_eq!(ids(&save), ["cut-off", "lose-base", "four-drills"]);
+        assert_eq!(ids(&save), ["cut-off", "lose-base", "six-drills"]);
         // Once all others were asked it comes again.
         for _ in 0..all().len() {
             if ids(&save).contains(&"base-first") {
@@ -902,7 +902,7 @@ green 10 27 28",
 
     #[test]
     fn what_was_done_stays_until_its_thanks_were_read() {
-        let level = level(2, "");
+        let level = level(2, "blue 2 8 19 20 21 34|blue rank1 2 8");
         let mut save = after(4);
         let coins = save.coins();
         save.playing = played(&level, "").playing;
