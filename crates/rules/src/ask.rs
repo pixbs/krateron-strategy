@@ -2,6 +2,7 @@
 
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
+use crate::fog::sees;
 use crate::skill::{CALLUP, Skill, barters, energy, exists, knows, lessons, steps};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Tile, TileId, Unit, realm, realms};
 use crate::turn::end;
@@ -156,6 +157,9 @@ pub(crate) fn touches(state: &State, realm: &Realm, at: TileId) -> bool {
 
 /// Whether what stands on the tile lets the unit in.
 pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal> {
+    if !sees(state, unit.side, to) {
+        return Err(Refusal::Unseen);
+    }
     if state.tiles[to].unit.is_some_and(|other| other.side == unit.side) {
         return Err(Refusal::Occupied);
     }
@@ -186,7 +190,8 @@ pub fn guard(state: &State, from: TileId, side: Side) -> Option<Rank> {
 /// Whether the realm of this high tower has energy: R-GRD-06.
 pub fn lit(state: &State, at: TileId) -> bool {
     let base = realm(state, at).and_then(|realm| realm.base);
-    base.and_then(|base| state.stores.get(&base)).is_some_and(|store| store.energy > 0)
+    // In what a side knows, a high tower whose base is out of sight has a store of its own: `known`.
+    state.stores.get(&base.unwrap_or(at)).is_some_and(|store| store.energy > 0)
 }
 
 /// The lowest rank with which a unit of this side enters this tile, None where nobody does.

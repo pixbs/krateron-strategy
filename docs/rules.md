@@ -26,6 +26,8 @@ One word for one thing, in the code, the interface and the issues.
 | chain | none | two or three skills, each learnt after the one before |
 | tier | none | how dear a skill is: 1, 2, 3 |
 | guarded | none | land a tower keeps closed (R-GRD-01) |
+| fog | none | what hides land from a side. Only a few planets have it |
+| in sight, seen before | none | what a side sees now, and what it knows of a tile from before (R-FOG-01, R-FOG-02) |
 | score, coins | none | how well a match was won, and what it is worth |
 | hard, second visit | none | a planet once more, sharper. The player reads "Second visit" |
 | midway | none | what a level lets happen between its start and its end |
@@ -144,6 +146,20 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 | R-CAP-04 | Realms of one side that join keep one base: the one nearest to the claimed tile, then the older, then the one of the larger realm before joining, then the lower tile id. |
 | R-CAP-05 | Joined realms pool their stores. |
 
+## Fog
+
+Only in a level that has it. Each side has its own.
+
+| Id | Rule |
+|---|---|
+| R-FOG-01 | A side has in sight all that lies 2 tiles or nearer to its land, its units and its towers, water counted. That is brought up to date only when its own turn ends, and before the first turn; land that becomes its own is in sight at once. So nobody walks out, looks and takes the move back. |
+| R-FOG-02 | A tile was never seen, or seen before, or is in sight. In sight: the side sees all that happens there, in the turns of others too. Seen before: it knows the ground, whose it was and what was built there when it was last in sight, and no units. |
+| R-FOG-03 | No unit goes to a tile that its side does not have in sight, and none is bought there. |
+| R-FOG-04 | A rival's tower that guards a tile in sight is known, also where it stands out of sight. So a side always knows why it cannot enter. |
+| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What others have learnt and what they have in store is known to nobody, but for the store of a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
+| R-FOG-06 | Who wins is checked with all land, seen or not. The bar shows what the player knows of each side, and how much land was never seen. |
+| R-FOG-07 | The match over, the fog is gone. |
+
 ## Midway
 
 | Id | Rule |
@@ -183,6 +199,7 @@ Size of the planet, tiles, the store of each side (`stock`), which actions exist
 - `skills rank2 rank3 panels`: what can be learnt here (R-SKL-01). No such line: no skills.
 - `skills blue rank2 rank3`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
 - `learnt blue rank2 rank3`: what a side has at the start (R-SKL-05). It stands after `skills`.
+- `fog`: it lies in fog (R-FOG-01).
 - `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
 - `gives`, `coins`, `par`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
 
