@@ -14,6 +14,7 @@ use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
+use crate::free::scenery;
 use crate::match_::{Match, PLAYER, Scenery};
 use crate::place::{self, Place, Shared};
 use crate::place::{Main, Row, places};
@@ -159,18 +160,18 @@ impl Stage {
         Self::of(state, Scenery::default())
     }
 
-    pub(crate) fn of(state: &State, Scenery { looks, home }: Scenery) -> Self {
-        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state)
+    pub(crate) fn of(state: &State, Scenery { looks, home, north }: Scenery) -> Self {
+        Self::shown(|stands| Globe::at_home(home, state.n, stands, looks), state, north)
     }
 
     /// The same where something else than snow covers the planet.
     fn covered(blanket: Blanket, state: &State, looks: [Look; 4]) -> Self {
-        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state)
+        Self::shown(|stands| Globe::covered(blanket, state.n, stands, looks), state, false)
     }
 
-    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State) -> Self {
+    fn shown(globe: impl Fn(Vec<Stand>) -> Globe, state: &State, north: bool) -> Self {
         let tiles = sphere(state.n);
-        let Opening { places, middle } = Opening::of(state, &tiles);
+        let Opening { places, middle } = Opening::of(state, &tiles, north);
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
@@ -766,7 +767,7 @@ struct Opening {
 }
 
 impl Opening {
-    fn of(state: &State, tiles: &[Tile]) -> Self {
+    fn of(state: &State, tiles: &[Tile], north: bool) -> Self {
         let up = |id: TileId| tiles[id].ground.up;
         let all = |is: &dyn Fn(&rules::Tile) -> bool| -> Vec<Point3> {
             (0..tiles.len()).filter(|id| is(&state.tiles[*id])).map(up).collect()
@@ -780,6 +781,9 @@ impl Opening {
             let places: Vec<Vec3> = places.iter().map(|p| small(*p)).collect();
             between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
         };
+        if north {
+            return Self { places: (0..tiles.len()).collect(), middle: small(around(&land)) };
+        }
         let mut middle = around(if bases.len() > 1 { &bases } else { &land });
         while bases.iter().any(|b| dot(*b, middle) < REACH.to_radians().cos()) && bases.len() == 1 {
             middle = unit(lerp(middle, bases[0], 0.1));
@@ -853,8 +857,8 @@ pub struct FirstView {
     pub seen: bool,
 }
 
-pub fn first_view(state: &State, screen: &Screen) -> FirstView {
-    let mut stage = Stage::new(state);
+pub fn first_view(level: &Level, screen: &Screen) -> FirstView {
+    let (state, mut stage) = (&level.first, Stage::of(&level.first, scenery(level)));
     let room = Room::of(&Zones::new(screen));
     stage.step(0., room, true);
     let tiles = 0..state.tiles.len();
@@ -1210,12 +1214,12 @@ mod tests {
     #[test]
     fn every_level_shows_all_bases_from_afar_and_tiles_for_a_finger_when_near() {
         for level in campaign() {
-            let view = first_view(&level.first, &HAND);
+            let view = first_view(&level, &HAND);
             assert!(view.seen, "level {}: a base is out of sight", level.id);
             assert!(view.farthest <= RIM, "level {}: a base at {:.1} degrees", level.id, view.farthest);
             assert!(view.tile >= 44., "level {}: a tile of {:.1} points", level.id, view.tile);
             let view =
-                first_view(&level.first, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
+                first_view(&level, &Screen { width: 1440, height: 900, density: 1., covered: [0.; 4] });
             assert!(view.seen && view.tile >= 44., "level {}: {:.1} points on a desk", level.id, view.tile);
             let stage = Stage::new(&level.first);
             let high = |own: bool| {
@@ -1360,7 +1364,7 @@ mod tests {
         let kinds =
             Free::digits(&[]).flat_map(|size| Free::digits(&[size]).map(move |rivals| (size, rivals)));
         for (size, rivals) in kinds {
-            let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level().first, &HAND);
+            let view = first_view(&Free { size, rivals, sharp: 1, planet: 1 }.level(), &HAND);
             let good = view.seen && view.farthest <= RIM && view.tile >= 44.;
             assert!(
                 good,
@@ -1382,6 +1386,21 @@ mod tests {
                 assert!(aside.abs() > 30, "level {}: {aside}", level.id);
             }
         }
+    }
+
+    #[test]
+    fn north_stays_up_whoever_plays_where() {
+        let opens = |red: &str, blue: &str| {
+            let text = format!(
+                "level 1\nplanet 4\nnorth\nrival blue short hostility 40\nland 141-146 54 94\nred {red}\nblue {blue}\n\
+                 base {red} {blue}"
+            );
+            let level = rules::read_levels(&text).unwrap().remove(0);
+            let stage = Stage::of(&level.first, scenery(&level));
+            assert!((0..162).eq(stage.places.iter().copied()));
+            stage.middle
+        };
+        assert_eq!(opens("54", "94"), opens("94", "54"));
     }
 
     #[test]

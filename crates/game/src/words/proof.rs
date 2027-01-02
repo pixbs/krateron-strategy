@@ -151,7 +151,8 @@ mod tests {
     fn no_scene_says_anything_in_english() {
         speak("ja");
         let mut faults = Vec::new();
-        for scene in scenes() {
+        // The test menu speaks English only.
+        for scene in scenes().into_iter().filter(|scene| !scene.starts_with("test")) {
             let mut game = Game::scene(scene).unwrap();
             game.input(Input::Still(true));
             game.frame(0.0);

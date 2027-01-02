@@ -52,7 +52,7 @@ Card: She lives in his fortress and / had the towers taken away.
 | start | Commander, worried | Would you attack it, please? Somebody has to show her what a wall is for. |
 | claim | Ring, thinking | No tower, and a short way in. That is not like a fortress. Be inside before somebody mends it. |
 | midway | Commander, worried | Forgive me. I could not watch. I have sent three towers back, to the short way. Small ones. |
-| midway | Ring, angry | You asked us to attack. |
+| midway | Ring, surprised | You asked us to attack. |
 | midway | Commander, calm | A real attack. Against nothing it is only a walk. |
 | win | Commander, glad | You are in. And she did not defend it at all. Not one order. |
 | win | Lady, calm | One does not shout in one's own house. |

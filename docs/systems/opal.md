@@ -79,7 +79,7 @@ Card: Your base stands in her / picture. She wants it moved.
 | win | Lady, thinking | Now the whole picture is yours. One will call it: Base, in green. |
 | win | Ring, calm | It is a base. |
 | win | Lady, calm | One does not explain a title. |
-| again | Lady, calm | Your base is where it was. One has hung a curtain in front of it. |
+| again | Lady, calm | Your base is where it was. One has turned the chairs around. |
 | hardstart | Lady, thinking | One has thought about it. A little to the right, after all. |
 | hardstart | Ring, low | Three of rank 2 this time, through three doors. We have two units. |
 | visit | Lady | Base, in green. It is my / most talked-about work. |

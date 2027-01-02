@@ -24,7 +24,7 @@ use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::{
     Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, speed,
-    title,
+    test, title,
 };
 
 /// A name, and what stands there.
@@ -107,6 +107,9 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::talk::SCENES,
         controls::SCENES,
         speed::SCENES,
+        // A shell has no scene of the test menu.
+        #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
+        test::SCENES,
     ];
     modules.into_iter().flatten()
 }

@@ -4,7 +4,7 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
-use planet::build::world::{Look, Looks, Race};
+use planet::build::world::{Dress, Look, Looks};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
@@ -27,6 +27,8 @@ pub(crate) const EASIER: i32 = 5;
 pub(crate) struct Scenery {
     pub looks: Looks,
     pub home: Home,
+    /// It opens with north up, whoever plays where.
+    pub north: bool,
 }
 
 impl Scenery {
@@ -303,11 +305,9 @@ impl Match {
         self.terms.scenery
     }
 
-    /// The race of the first rival. Without one the planet is all basalt.
-    pub(crate) fn opponent(&self) -> Race {
-        self.rivals
-            .first()
-            .map_or(Race::Basalt, |rival| self.terms.scenery.looks[rival.side as usize].buildings)
+    /// The units of the first rival. Without one the planet is all basalt.
+    pub(crate) fn opponent(&self) -> Dress {
+        self.rivals.first().map_or(Dress::Basalt, |rival| self.terms.scenery.looks[rival.side as usize].units)
     }
 
     /// Who has won. A player without a base gets no turn any more and never comes back: that is a loss, and nobody has
@@ -332,6 +332,18 @@ impl Match {
 
     pub fn tally(&self) -> &Tally {
         &self.tally
+    }
+
+    /// For the test menu: changes the state by hand. Nothing leads back before it, and the text of the save does not know.
+    pub(crate) fn force(&mut self, change: impl FnOnce(&mut State)) {
+        change(&mut self.state);
+        self.answers.take();
+        self.undo.clear();
+        self.before = None;
+        if self.mind.is_none() || self.state.winner.is_some() {
+            self.ahead.clear();
+            self.begin();
+        }
     }
 
     /// As if the player had played so many turns: for scenes and tests.

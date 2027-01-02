@@ -120,6 +120,9 @@ impl Score {
 impl Save {
     /// R-STAT-04. Counted from the wins, so none is there twice.
     pub fn coins(&self) -> u32 {
+        if let Some(coins) = self.tested.coins {
+            return coins;
+        }
         let first = |planet: &&Level| self.has_won(planet);
         let hard = planets().iter().filter(|planet| self.hard.contains_key(&planet.id)).count();
         planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
