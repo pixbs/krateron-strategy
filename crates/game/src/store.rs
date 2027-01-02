@@ -441,13 +441,16 @@ pub(crate) fn close(thing: Close, side: u8) -> Picture {
         Close::Units(units) => {
             let alone = Unit { rank: 1, pose: Pose::Alone };
             let things = [[(Kind::Empty, None); 3].to_vec(), vec![(Kind::Empty, Some(alone))]].concat();
-            (Look { units, ..Look::default() }, things, [0., -50., 2.8], [-3, -16])
+            (Look { units, ..Look::default() }, things, [0., -58., 2.8], [0, -17])
         }
         Close::Buildings(race) => (race.into(), Vec::new(), [0., -42., 1.], [0, -12]),
     };
     let mut scenery = Scenery::with(look, Home::ICE, side, &things);
-    let whole = scenery.paint(view, [320; 2], None);
     let id = if matches!(thing, Close::Units(_)) { scenery.units[0] } else { scenery.base };
+    // Right above it, or to the north of that: so it stands upright.
+    let up = scenery.globe.up(id);
+    scenery.at = [up.x.atan2(up.z), up.y.asin()].map(|angle| f64::from(angle).to_degrees());
+    let whole = scenery.paint(view, [320; 2], None);
     let [x, y] = scenery.globe.at(id, 0.).unwrap_or([160; 2]);
     cut(&whole, [x + at[0], y + at[1]])
 }

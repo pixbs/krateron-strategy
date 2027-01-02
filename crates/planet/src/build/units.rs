@@ -166,7 +166,14 @@ fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
     if site.unit.is_some_and(|unit| unit.pose == Pose::Alone) {
-        return stand([(0., 0., 0.); 3], 1.);
+        // In the middle, and straight to the south: from there he is looked at.
+        let ground = &world.tiles[id].ground;
+        let south = [ground.x, ground.y].map(|way| -sphere::dot(ground.north, way));
+        let turned = [[1., 0.], [0., 1.]].map(|way| {
+            let [x, y] = ahead(way);
+            x * south[0] + y * south[1]
+        });
+        return [Feet { at: seen([0., 0.], 0.), turned }; 3];
     }
     site.squad.unwrap_or_else(|| {
         let guests = if site.is_own() { None } else { guests(site.kind, site.race, site.variant) };

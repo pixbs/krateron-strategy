@@ -20,7 +20,7 @@ pub const SMALL: [i32; 2] = [52, 64];
 macro_rules! seated {
     ($size:expr, $folder:literal: $($name:literal)*) => {
         [$(LazyLock::new(|| {
-            Poses::unpack($size, include_bytes!(concat!("../sprites/characters/", $folder, "/", $name, ".bin")))
+            Poses::sized($size, include_bytes!(concat!("../sprites/characters/", $folder, "/", $name, ".bin")))
         })),*]
     };
 }
@@ -154,7 +154,7 @@ struct Figure {
 /// In the order of [`Who`].
 static FIGURES: [Figure; 11] = [
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/ring.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
         half: 50,
         high: 32.0,
@@ -168,7 +168,7 @@ static FIGURES: [Figure; 11] = [
         moves: ring_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/pilot.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/pilot.bin"))),
         rest: 2,
         half: 66,
         high: 26.0,
@@ -182,7 +182,7 @@ static FIGURES: [Figure; 11] = [
         moves: pilot_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/hood.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hood.bin"))),
         rest: 8,
         half: 36,
         high: 14.0,
@@ -196,7 +196,7 @@ static FIGURES: [Figure; 11] = [
         moves: hood_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/siren.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/siren.bin"))),
         rest: 3,
         half: 104,
         high: 30.0,
@@ -210,7 +210,7 @@ static FIGURES: [Figure; 11] = [
         moves: siren_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/knight.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/knight.bin"))),
         rest: 2,
         half: 62,
         high: 14.0,
@@ -224,7 +224,7 @@ static FIGURES: [Figure; 11] = [
         moves: knight_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/lid.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lid.bin"))),
         rest: 3,
         half: 42,
         high: 16.0,
@@ -238,7 +238,7 @@ static FIGURES: [Figure; 11] = [
         moves: lid_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/hat.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hat.bin"))),
         rest: 2,
         half: 34,
         high: 18.0,
@@ -252,7 +252,7 @@ static FIGURES: [Figure; 11] = [
         moves: hat_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/cap.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cap.bin"))),
         rest: 2,
         half: 30,
         high: 26.0,
@@ -266,7 +266,7 @@ static FIGURES: [Figure; 11] = [
         moves: cap_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/ticket.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ticket.bin"))),
         rest: 2,
         half: 60,
         high: 20.0,
@@ -280,7 +280,7 @@ static FIGURES: [Figure; 11] = [
         moves: ticket_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(SIZE, include_bytes!("../sprites/characters/harp.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/harp.bin"))),
         rest: 2,
         half: 36,
         high: 40.0,
@@ -951,7 +951,11 @@ impl Poses {
         &self.pixels[pose * all..][..all]
     }
 
-    fn unpack(size: [i32; 2], file: &[u8]) -> Poses {
+    fn unpack(file: &[u8]) -> Poses {
+        Self::sized(SIZE, file)
+    }
+
+    fn sized(size: [i32; 2], file: &[u8]) -> Poses {
         let all = (size[0] * size[1]) as usize;
         let n = usize::from(file[0]);
         let (steps, rest) = file[1..].split_at(14);
