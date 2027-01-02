@@ -568,6 +568,7 @@ who.bellows: Körük
 who.level: Su terazisi
 who.needle: İğne
 who.cage: Kafes
+who.plug: Fiş
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

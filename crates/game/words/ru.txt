@@ -681,6 +681,7 @@ who.bellows: Мехи
 who.level: Ватерпас
 who.needle: Игла
 who.cage: Клетка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

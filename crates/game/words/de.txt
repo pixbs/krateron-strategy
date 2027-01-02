@@ -601,6 +601,7 @@ who.bellows: Blasebalg
 who.level: Wasserwaage
 who.needle: Nadel
 who.cage: Käfig
+who.plug: Stecker
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

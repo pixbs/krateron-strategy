@@ -655,6 +655,7 @@ who.bellows: Soufflet
 who.level: Niveau
 who.needle: Aiguille
 who.cage: Cage
+who.plug: Fiche
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
 said.unit: unité, rang {rank}

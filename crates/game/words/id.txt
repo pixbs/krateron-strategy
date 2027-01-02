@@ -570,6 +570,7 @@ who.bellows: Ububan
 who.level: Waterpas
 who.needle: Jarum
 who.cage: Sangkar
+who.plug: Colokan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
