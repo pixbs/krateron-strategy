@@ -39,6 +39,7 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Lamp => (word!("who.lamp"), Some(Who::Lamp)),
         Figure::Bellows => (word!("who.bellows"), Some(Who::Bellows)),
         Figure::Level => (word!("who.level"), Some(Who::Level)),
+        Figure::Needle => (word!("who.needle"), Some(Who::Needle)),
         Figure::Cage => (word!("who.cage"), Some(Who::Cage)),
     }
 }

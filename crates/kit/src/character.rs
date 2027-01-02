@@ -31,6 +31,7 @@ pub enum Who {
     Lamp,
     Bellows,
     Level,
+    Needle,
     Cage,
 }
 
@@ -357,6 +358,20 @@ static FIGURES: [Figure; Who::Cage as usize + 1] = [
         moves: level_moves,
     },
     Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
+        rest: 6,
+        half: 50,
+        high: 20.0,
+        bend: 12.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: needle_wave,
+        moves: needle_moves,
+    },
+    Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
         rest: 4,
         half: 38,
@@ -648,6 +663,32 @@ fn level_moves(play: &mut Play, now: &Now) -> usize {
     }
     let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
     five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
+}
+
+/// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps
+/// back and runs the same way again.
+fn needle_wave(q: f64, t: f64) -> f64 {
+    let line = q + (t * 15.0 - (t / 2.0).floor() * 9.0).floor();
+    let (note, past) = ((line / 9.0).floor(), (line / 9.0).rem_euclid(1.0));
+    let thread = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    thread * (0.1 + 0.9 * (1.0 - past).powf(1.4) * (0.4 + 0.6 * chance(note * 2.7)))
+}
+
+/// The record turns without end, and the head sways over its needle: five turns × three of the label.
+fn needle_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let every = match now.mood {
+        Mood::Low => 5,
+        _ if speaks => 2,
+        _ => 3,
+    };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let sways = match now.mood {
+        Mood::Glad => (now.seconds / if speaks { 0.4 } else { 1.2 }) as usize % 2,
+        Mood::Low => 0,
+        _ => five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.3),
+    };
+    sways * 3 + play.turn % 3
 }
 
 /// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
