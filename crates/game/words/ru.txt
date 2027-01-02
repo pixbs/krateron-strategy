@@ -148,6 +148,7 @@ anew.then: Всё станет как при первом запуске. Отм
 anew.sure: Точно?
 language.name: Русский
 language.system: Язык системы
+language.no-net: Нет сети. Язык остаётся прежним.
 
 # PLATE above the keys
 name.unit: Отряд

@@ -158,6 +158,7 @@ anew.then: Tutto torna come al primo avvio. Non si può annullare.
 anew.sure: Davvero?
 language.name: Italiano
 language.system: Lingua di sistema
+language.no-net: Niente rete. La lingua resta.
 
 name.unit: Unità
 name.rank: Grado {rank}

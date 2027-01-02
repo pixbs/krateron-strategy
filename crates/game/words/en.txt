@@ -212,6 +212,9 @@ anew.sure: Are you sure?
 language.name: English
 # The first of the list: the one of the phone or the browser. Room: 112 pixels.
 language.system: System language
+# In the same list, in the place of its title: another language was chosen on the web and its words could not be loaded.
+# Room: 212 pixels.
+language.no-net: No net. The language stays.
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
 # Names of things and units. Room: 104 pixels, 2 rows.

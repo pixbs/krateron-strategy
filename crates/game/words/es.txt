@@ -160,6 +160,7 @@ anew.then: Todo vuelve a estar como al principio. No se puede deshacer.
 anew.sure: ¿De verdad?
 language.name: Español
 language.system: Idioma del sistema
+language.no-net: Sin red. El idioma no cambia.
 
 # PLATE above the keys.
 name.unit: Unidad
