@@ -212,14 +212,22 @@ pub(crate) fn flat(word: &str) -> &'static str {
     }
 }
 
+/// Turns as the goal counts them: who holds out for eight wins in the ninth, and that one is not told.
+fn held(state: &State, turns: u32) -> u32 {
+    match state.goal {
+        Goal::Hold(rounds) if turns > rounds => turns - 1,
+        _ => turns,
+    }
+}
+
 /// The rows of the score.
-fn counted(score: &Score, par: u32) -> [Line; 5] {
+fn counted(state: &State, score: &Score, par: u32) -> [Line; 5] {
     let Score { turns, units, bases, more } = *score;
     // Nothing was taken, nothing stands there: three zeros above the score read as no points.
     let takes = |less: u32| if less > 0 { format!("-{less}") } else { String::new() };
     let early = if more > 0 { format!("+{more}") } else { takes(turns.less) };
     [
-        Line::Count(word!("end.turns-of", turns = turns.count, par = par), early),
+        Line::Count(word!("end.turns-of", turns = held(state, turns.count), par = held(state, par)), early),
         Line::Count(word!("end.units-lost-of", units = units.count), takes(units.less)),
         Line::Count(word!("end.bases-lost-of", bases = bases.count), takes(bases.less)),
         Line::Rule,
@@ -622,7 +630,7 @@ impl Ending {
         shared.output.sounds.push(if tried.score.is_some() { Sound::Win } else { Sound::Loss });
         let mut new = Self::new(level, winner, state);
         match (&tried.score, level.par) {
-            (Some(score), Some(par)) => new.lines.extend(counted(score, par)),
+            (Some(score), Some(par)) => new.lines.extend(counted(&new.state, score, par)),
             _ => {
                 let name = story::name(level);
                 new.lines = vec![
@@ -705,7 +713,7 @@ impl Ending {
             new.lines.extend(rows.map(|(what, row)| Line::Count(what.into(), row.count.to_string())));
             return new;
         };
-        new.lines.extend(counted(&win.score, par));
+        new.lines.extend(counted(&new.state, &win.score, par));
         if win.coins > 0 {
             new.lines.push(Line::Thing {
                 sign: "coin-flat",
@@ -743,7 +751,7 @@ impl Ending {
             }
         }
         // The receipt that opens free play is full without it.
-        let tip = more(&win.score, par).filter(|_| win.gives != Some("free"));
+        let tip = more(&win.score, held(&new.state, par)).filter(|_| win.gives != Some("free"));
         new.lines.extend(tip.map(|words| Line::thing("again", "", &words)));
         new
     }
@@ -1855,6 +1863,13 @@ mod tests {
                 is_whole(&tried(is_won, later), &Zones::new(&screen));
             }
         }
+    }
+
+    #[test]
+    fn who_holds_out_for_eight_turns_reads_eight() {
+        let state = State { goal: Goal::Hold(8), ..campaign()[0].first.clone() };
+        assert_eq!([4, 8, 9, 12].map(|turns| held(&state, turns)), [4, 8, 8, 11]);
+        assert_eq!(held(&campaign()[0].first, 9), 9);
     }
 
     #[test]

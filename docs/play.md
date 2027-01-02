@@ -292,7 +292,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `krateron` | Promised to everybody | Win Krateron | 30 | | save |
 | `planets21` | Twenty-one | Win 21 planets | 50 | 21 | save |
 | `planets50` | Fifty | Win 50 planets | 25 | 50 | save |
-| `planets75` | Seventy-five | Win 75 planets | 35 | 75 | save |
+| `planets100` | One hundred | Win 100 planets | 35 | 100 | save |
 | `hard1` | Once more | Win a planet on a second visit | 15 | | save |
 | `hard10` | Sharper | Win 10 planets on a second visit | 30 | 10 | save |
 | `hard21` | Sharpest | Win 21 planets on a second visit | 50 | 21 | save |

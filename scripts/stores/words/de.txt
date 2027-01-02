@@ -58,8 +58,8 @@ planets21.name: Einundzwanzig
 planets21.text: Gewinne 21 Planeten
 planets50.name: Fünfzig
 planets50.text: Gewinne 50 Planeten
-planets75.name: Fünfundsiebzig
-planets75.text: Gewinne 75 Planeten
+planets100.name: Hundert
+planets100.text: Gewinne 100 Planeten
 hard1.name: Noch einmal
 hard1.text: Gewinne einen Planeten beim zweiten Besuch
 hard10.name: Schärfer

@@ -475,7 +475,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | The turn of a rival | Blue. They move now. |
 | Several people | Blue's turn. 1 unit and 2 tiles. Red's rank 2 took them. / Blue has won. 24 tiles. Units lost 3 |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
-| Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. |
+| Score | Turns 11, good is 9. Units lost 2. Bases lost 0. Score. Coin. You get / In 9 turns it is worth more. / With no unit lost it is worth more. / With no base lost it is worth more. Who had to hold out for 8 turns reads 8 and not 9: the turn in which one takes the win is not counted |
 | The weekly planet | Weekly planet. Today's try is ready. A try is open. 5 days left. Your best score this week: 118. Your best score last week: 104. A wanderer, the same for everybody. One try a day. The best score counts. Gone in 5 days. Next try in 9 hours. Yesterday's try is still open. Finishing costs nothing. Today's waits. / Give up this try? It counts as lost. The next one is in 9 hours. / Weekly planet is lost. Best of the week. The next try is in 9 hours. Its week was over before the end. This try does not count. |
 | Loss | Blue held 49 of 81 tiles for 3 turns. / Turn 8: rank 2 took your last base. No free tile was left for a new one. |
 | Goal, tapped, in the pause, and by itself in the first turn until the first tap, 5 s where a lesson waits, scene `aim` | Hold 49 of 81 tiles for 3 turns. You hold 27. / Make 12 ore a turn. You make 7. In the pause what you have is a row of its own |

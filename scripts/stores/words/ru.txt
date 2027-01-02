@@ -58,8 +58,8 @@ planets21.name: Двадцать одна
 planets21.text: Пройди 21 планету
 planets50.name: Пятьдесят
 planets50.text: Пройди 50 планет
-planets75.name: Семьдесят пять
-planets75.text: Пройди 75 планет
+planets100.name: Сто
+planets100.text: Пройди 100 планет
 hard1.name: Ещё раз
 hard1.text: Пройди планету при втором визите
 hard10.name: Острее

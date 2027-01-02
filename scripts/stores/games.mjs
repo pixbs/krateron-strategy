@@ -69,11 +69,13 @@ function readList() {
   return list;
 }
 
-// Nobody gets to see one that he cannot achieve: a solar system comes with its line in the map, a favour with its list.
+// Nobody gets to see one that he cannot achieve: a solar system comes with its line in the map, the others with their file.
+const NEEDS = { favour: 'crates/game/favours.txt', planets100: 'crates/rules/src/sky.rs' };
+
 function inTheGame(list) {
   const map = readFileSync(join(ROOT, 'crates/rules/levels/map.txt'), 'utf8');
   const isThere = ({ id }) =>
-    id === 'favour' ? existsSync(join(ROOT, 'crates/game/favours.txt')) : !existsSync(join(ROOT, `docs/systems/${id}.md`)) || new RegExp(`^galaxy ${id}\\b`, 'm').test(map);
+    id in NEEDS ? existsSync(join(ROOT, NEEDS[id])) : !existsSync(join(ROOT, `docs/systems/${id}.md`)) || new RegExp(`^galaxy ${id}\\b`, 'm').test(map);
   const later = list.filter((one) => !isThere(one)).map(({ id }) => id);
   if (later.length) notes.add(`Not in the game yet, left out: ${later.join(', ')}`);
   return list.filter(isThere);
