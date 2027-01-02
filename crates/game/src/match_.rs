@@ -110,6 +110,8 @@ pub(crate) struct Terms {
 
 pub struct Match {
     level: u32,
+    /// The planet as on which the rivals choose.
+    like: u32,
     terms: Terms,
     rivals: Vec<Rival>,
     state: State,
@@ -367,6 +369,7 @@ impl Match {
         let mut new = Match {
             knew: state.learnt[PLAYER as usize].len(),
             level: level.id,
+            like: level.like.unwrap_or(level.id),
             terms,
             rivals,
             state,
@@ -662,7 +665,7 @@ impl Match {
         self.undo.clear();
         let side = self.state.side;
         let rival = self.rivals.iter().find(|rival| rival.side == side && self.state.winner.is_none());
-        self.mind = rival.map(|&rival| Mind::new(&self.state, rival, self.level));
+        self.mind = rival.map(|&rival| Mind::new(&self.state, rival, self.like));
         if side != PLAYER && self.state.winner.is_none() && self.state.people.contains(&side) {
             self.pass(side);
         }
@@ -897,6 +900,26 @@ mod tests {
             }
         }
         assert!(told[Side::Red as usize] > 0 && told[Side::Green as usize] > 0, "{told:?}");
+    }
+
+    /// What the rivals of this level do first, if red only ends its turns.
+    fn morning(head: &str) -> Vec<Command> {
+        let text = format!(
+            "level {head}\nplanet 4\nallow unit\nrival blue short hostility 40\nland 0-60\nred 0\nblue 40\nbase 0 40\n"
+        );
+        let mut game = Match::start(&rules::read_levels(&text).unwrap()[0]);
+        for _ in 0..3 {
+            game.send(Command::End).unwrap();
+            while game.rival().is_some() {}
+        }
+        game.commands
+    }
+
+    #[test]
+    fn a_planet_like_another_sees_the_same_rival() {
+        let others: Vec<_> = (2..9).map(|id| morning(&id.to_string())).collect();
+        assert!(others.iter().any(|other| *other != morning("1")), "the number of a planet is its own seed");
+        assert!((2..9).all(|id| morning(&format!("{id}\nlike 1")) == morning("1")));
     }
 
     #[test]
