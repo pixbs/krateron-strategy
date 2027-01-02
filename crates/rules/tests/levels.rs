@@ -282,10 +282,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     let of = |map: &str, tuff: &str| read(map, tuff).unwrap_err();
     assert!(!read(map, SMALL).unwrap()[0].checked);
     assert!(read(map, &format!("# Tuff\nchecked\n{SMALL}")).unwrap()[0].checked);
-    assert_eq!(
-        of("planet 1", SMALL),
-        "map.txt, line 1: a galaxy is `galaxy flint after obsidian`"
-    );
+    assert_eq!(of("planet 1", SMALL), "map.txt, line 1: a galaxy is `galaxy flint after obsidian`");
     assert_eq!(of(&map.replace("tuff", "ruff"), SMALL), "map.txt, line 1: there is no file `ruff.txt`");
     assert_eq!(of(map, "checked"), "map.txt, line 1: `tuff.txt` holds no planet");
     assert_eq!(of(map, "star hole"), "tuff.txt, line 1: a star is `star hole 16`");

@@ -16,7 +16,9 @@ fn main() {
         let texts: Vec<_> = texts.map(|file| fs::read_to_string(file).expect("letters are text")).collect();
         let all = texts.iter().flat_map(|text| text.split("\n\n")).map(str::trim);
         let all: BTreeMap<&str, &str> = all.filter_map(|one| Some((one.split(' ').next()?, one))).collect();
-        let all: Vec<&str> = all.into_iter().filter(|(name, _)| !name.is_empty()).map(|(_, one)| one).collect();
-        fs::write(format!("{out}/letters-{language}.txt"), all.join("\n\n") + "\n").expect("it can be written");
+        let all: Vec<&str> =
+            all.into_iter().filter(|(name, _)| !name.is_empty()).map(|(_, one)| one).collect();
+        fs::write(format!("{out}/letters-{language}.txt"), all.join("\n\n") + "\n")
+            .expect("it can be written");
     }
 }

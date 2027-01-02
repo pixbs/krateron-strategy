@@ -510,7 +510,11 @@ mod tests {
             let at = names(&game);
             game.join(THERE);
             settle(&mut game);
-            assert!(game.said().contains(&format!("{NEWS}: {} are yours.", planets_are(2))), "{}", game.said());
+            assert!(
+                game.said().contains(&format!("{NEWS}: {} are yours.", planets_are(2))),
+                "{}",
+                game.said()
+            );
             tap(&mut game, key);
             assert!(!game.said().contains(NEWS));
             assert_eq!(names(&game) != at, leads, "{:?}", names(&game));
