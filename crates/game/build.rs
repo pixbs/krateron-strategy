@@ -37,10 +37,17 @@ fn main() {
     };
     // `en/flint` is English too.
     let language = |file: &str| file.split('/').next().unwrap_or(file).to_owned();
+    // A page has only English inside and no comments. It loads the language it speaks: `pack`.
+    let is_web = env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|arch| arch == "wasm32");
     let mut texts: BTreeMap<String, String> = BTreeMap::new();
-    for (file, _) in &files {
-        let path = folder.join(format!("{file}.txt"));
-        *texts.entry(language(file)).or_default() += &format!("({file:?}, include_str!({path:?})), ");
+    for (file, text) in &files {
+        let texts = texts.entry(language(file)).or_default();
+        if !is_web {
+            let path = folder.join(format!("{file}.txt"));
+            *texts += &format!("({file:?}, include_str!({path:?})), ");
+        } else if language(file) == "en" {
+            *texts += &format!("({file:?}, {:?}), ", read::bare(text));
+        }
     }
     let read = files.iter().map(|(file, text)| {
         let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));

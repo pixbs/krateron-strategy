@@ -43,7 +43,7 @@ pub use screen::Screen;
 pub use sound::Sound;
 pub use story::name;
 pub use words::proof::{Proof, prove};
-pub use words::{about, languages, speak, speak_long, speak_only};
+pub use words::{about, lacks, languages, pack, speak, speak_long, speak_only};
 
 use kit::character::Who;
 use kit::text::BREAK;
@@ -383,6 +383,17 @@ impl Game {
         let before = words::spoken();
         speak(wanted);
         words::kept(self.shared.save.settings.language);
+        self.reword(before);
+    }
+
+    /// The words of a language have come, made by [`pack`], or only its name: then there was no net. Asked for by
+    /// [`lacks`].
+    pub fn bring(&mut self, pack: String) {
+        let before = words::spoken();
+        if let Some(came) = words::bring(pack) {
+            self.place.brought(&mut self.shared, came);
+            self.shared.stale = true;
+        }
         self.reword(before);
     }
 
