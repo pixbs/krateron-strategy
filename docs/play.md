@@ -714,6 +714,8 @@ One won by running at the bases first: planet 75, in 4 turns where 7 are good. A
 
 Mended: the lesson that turned the land away in a low window (#1100), the win told after the losses, the turns of a planet that is held, a tap on a sign (#1107), the lesson Skills while nobody can pay (#1110), the sign of who lands, two lines, the empty coin (#1120), the plate over the land in a low window (#1123), two taps that seemed lost (#1127), ore told as energy (#1132).
 
+The last one came after all of that, as new as the others, on a phone with 280 taps: 53 won in 6 turns, 54 won at the first try in 18 turns, where 8 are good, 55 open after 6 turns with 23 of 26 tiles. She would play on.
+
 **What holds for every planet**
 
 - **A rival has to be able to hurt.** His base is not left alone: a unit of rank 2 beside it, or a second base far away. Else the quickest way is always to run at it with Rank 2, and nothing else on the planet is met.
@@ -723,6 +725,7 @@ Mended: the lesson that turned the land away in a low window (#1100), the win to
 - **What changes by itself gets a word**: ore, energy, a base that comes back.
 - **Why one is there** can be told back after the planet, or the card and the first talk are not clear yet.
 - **Who stands to lose something by what is said midway sees it the turn before**, and the plate says why it is gone. On planet 122 a talk gave land away with a unit on it.
+- **A rule that was told is the whole rule.** "They wake when you hold two fifths", and they woke in round 12 too, without a word: the worst point of the last player.
 - **A number is a number.** "Two fifths of the planet" was counted by hand by both who read it.
 - **The card names what one does**, not only the story: "Find its pier in the dark", and no pier is to be seen.
 - **A hint that one needs is there in the second try too.**
