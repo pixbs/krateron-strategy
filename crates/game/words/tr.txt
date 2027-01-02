@@ -116,7 +116,8 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
-key.follow: Takip
+key.follow: Rakibi izle
+key.north: Kuzey üstte
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -400,10 +401,12 @@ gift.free: Serbest
 gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
+gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
+gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
 # THE END of a match
 end.name: {planet}:|{side} kazandı
