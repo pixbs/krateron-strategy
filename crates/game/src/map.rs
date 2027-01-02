@@ -599,8 +599,8 @@ impl Map {
     fn favours(&self, zones: &Zones) -> Option<[i32; 2]> {
         self.asks.filter(|_| matches!(self.at, At::Cloud(_) | At::Sun(_)))?;
         let [x, y, wide, high] = self.plate(zones)?;
-        // Upright names stand above it, and the dots of the galaxies at its right.
-        Some(if zones.upright { [x + 4, y + high - 2] } else { [x + wide - 6, y + high + 2] })
+        // Upright the dots of the galaxies stand at its right.
+        Some(if zones.upright { [x + 3, y + 1] } else { [x + wide - 6, y + high + 2] })
     }
 
     /// How far the name of a closed planet and its plate, so high, stand higher: below them is what the planet gives.
