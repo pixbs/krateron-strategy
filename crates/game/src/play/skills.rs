@@ -35,8 +35,10 @@ const ENDS: f64 = 1700.0;
 /// Milliseconds the planet goes out to the distance, and comes back.
 const FLIES: f64 = 480.0;
 const RETURNS: f64 = 400.0;
-/// When the first trail begins on that way, when each next one does, and how long it takes: parts of the way.
-const RISES: [f64; 3] = [0.3, 0.05, 0.4];
+/// Parts of that way: the planet has arrived, for no skill comes up on it. Then when the first trail begins, when each
+/// next one does, and how long it takes.
+const ARRIVES: f64 = 0.7;
+const RISES: [f64; 3] = [0.45, 0.04, 0.31];
 /// When its first skill is there, when each next one is, and how long it takes to flap over: parts of a trail.
 const COMES: [f64; 3] = [0.1, 0.25, 0.4];
 /// The one in hand is so much larger, and has a line around it.
@@ -423,9 +425,10 @@ impl Tree {
         stage.room_for([x, y, wide], room)
     }
 
-    /// The flight, slow at both ends.
+    /// How far the planet is on its way, slow at both ends.
     fn gone(&self) -> f64 {
-        self.flight * self.flight * (3.0 - 2.0 * self.flight)
+        let part = (self.flight / ARRIVES).min(1.0);
+        part * part * (3.0 - 2.0 * part)
     }
 
     /// How much of the trail of a chain has come up.
