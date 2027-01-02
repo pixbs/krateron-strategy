@@ -6,26 +6,28 @@ const c01=v=>max(0,min(1,v)),K=30;
 // the glass is a piece of a large circle: how large, where its top is, how thick
 const ROUND=2.9,TOP=.84,THICK=.43,BALL=-.98;
 const bubble=st=>max(-.24,min(.24,(st?.roll||0)*ROUND));
+// a part that is farther away than its shadow reaches is only the box it stands in
+const far=(s,d)=>d>.3&&(add(s,d,0),true);
 // into all that turns on the ball, and out of it again
 const into=(x,y,z,s)=>{y-=BALL+(s?.up||0);const p=s?.yaw||0,q=s?.nod||0,r=s?.roll||0,X=x*cos(p)-z*sin(p),Z=x*sin(p)+z*cos(p),Y=y*cos(q)+Z*sin(q),W=-y*sin(q)+Z*cos(q);return[X*cos(r)+Y*sin(r),-X*sin(r)+Y*cos(r)+BALL,W]};
 const out=([x,y,z],s)=>{const p=s?.yaw||0,q=s?.nod||0,r=s?.roll||0;y-=BALL;[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];const Y=y*cos(q)-z*sin(q),Z=y*sin(q)+z*cos(q);return[x*cos(p)+Z*sin(p),Y+BALL+(s?.up||0),-x*sin(p)+Z*cos(p)]};
-const knob=(s,x,y,z,r,h)=>{add(s,max(hypot(x,z)-r-.012*cos(atan2(x,z)*22),abs(y)-h)*.8,1);add(s,cylY(x,y-h-.02,z,r*.72,.02,.01),4);add(s,cylY(x,y-h-.05,z,r*.28,.04,.01),7)};
-function glass(s,x,y,z,st){const X=abs(x),u=atan2(x,y-TOP+ROUND)*ROUND,v=hypot(x,y-TOP+ROUND)-ROUND,q=hypot(v,z)-THICK,U=abs(u);
+const knob=(s,x,y,z,r,h)=>{if(far(s,hypot(x,y-h,z)-r*1.1-h*2))return;add(s,max(hypot(x,z)-r-.012*cos(atan2(x,z)*22),abs(y)-h)*.8,1);add(s,cylY(x,y-h-.02,z,r*.72,.02,.01),4);add(s,cylY(x,y-h-.05,z,r*.28,.04,.01),7)};
+function glass(s,x,y,z,st){if(far(s,box(x,y-.70,z,1.50,1.02,.58,0)))return;const X=abs(x),u=atan2(x,y-TOP+ROUND)*ROUND,v=hypot(x,y-TOP+ROUND)-ROUND,q=hypot(v,z)-THICK,U=abs(u);
   add(s,max(q,U-1.18)*.9,17);for(const k of[1.0,1.10])add(s,max(q-.008,abs(U-k)-.018)*.9,7);
   // the bubble: a rim, and the dark in it
   const e=hypot(max(abs(u-bubble(st))-.48,0),v-.02)-.31;add(s,max(q-.015,e-.045,-z),16);add(s,max(q-.025,e,-z),2);
   add(s,max(q-.06,abs(U-1.20)-.055,X-1.30)*.9,1);add(s,max(q-.035,abs(U-1.28)-.04,X-1.30)*.9,7);
-  for(const sx of[-1,1]){const e=x-sx*1.33,h=y-TOP+.25;let d=hypot(h,z)-.53;d=sm(d,max(abs(z)-.46+.16*c01((h+.9)*2.4),abs(h+.60)-.24,.24-hypot(z,(h+.94)*.9)),.12);add(s,max(d,abs(e)-.055)*.8,15);
+  for(const sx of[-1,1]){const e=x-sx*1.33,h=y-TOP+.25;if(far(s,box(e,h+.03,z,.14,.90,.58,0)))continue;let d=hypot(h,z)-.53;d=sm(d,max(abs(z)-.46+.16*c01((h+.9)*2.4),abs(h+.60)-.24,.24-hypot(z,(h+.94)*.9)),.12);add(s,max(d,abs(e)-.055)*.8,15);
    add(s,box(e,h+.02,z,.075,.27,.17,.01),sx<0?16:1);for(const k of[-.13,.13])add(s,cylX(e-sx*.07,h+.02-k,z,.09,.03,.01),10);
    add(s,cap(e,h,z,[0,.5,0],[0,.62,0],.055),7);knob(s,e,h-.67,z,.13,.055)}}
-function bar(s,x,y,z){add(s,box(x,y+.42,z,1.53,.17,.40,.03),1);add(s,box(x,y+.38,z,1.54,.016,.412,.004),7);
+function bar(s,x,y,z){if(far(s,box(x,y+.56,z,1.55,.36,.42,0)))return;add(s,box(x,y+.42,z,1.53,.17,.40,.03),1);add(s,box(x,y+.38,z,1.54,.016,.412,.004),7);
   const k=round(x/.15),long=k%5===0;add(s,max(abs(x-k*.15)-.017,abs(y+.50-(long?0:-.022))-(long?.062:.038),abs(z-.40)-.012,abs(x)-1.42),7);
   add(s,box(x,y+.66,z,.86,.08,.24,.02),7);add(s,cylY(x,y+.80,z,.20,.10,.02),4)}
-function tripod(s,x,y,z,st){const r=hypot(x,z),a=atan2(x,z);
+function tripod(s,x,y,z,st){if(far(s,box(x,y+2.1,z,2.1,1.1,2.1,0)))return;const r=hypot(x,z),a=atan2(x,z);
   add(s,cylY(x,y+1.10,z,.84,.07,.02),4);add(s,max(abs(r-.84)-.012,abs(y+1.10)-.05,.04-abs(((a/.14)%1+1)%1-.5)*.14*r),7);
   add(s,cylY(x,y+1.28,z,.34,.14,.02),7);for(const a of[.55,2.6,4.7])knob(s,x-.60*sin(a),y+1.29,z-.60*cos(a),.19,.065);
   add(s,cylY(x,y+1.50,z,1.04,.10,.03),1);add(s,cylY(x,y+1.64,z,.84,.06,.02),7);
-  for(const a of[.90,-1.20,-3.12]){const at=(r,h,k)=>[sin(a)*r+cos(a)*k,h,cos(a)*r-sin(a)*k];
+  for(const a of[.90,-1.20,-3.12]){const at=(r,h,k)=>[sin(a)*r+cos(a)*k,h,cos(a)*r-sin(a)*k];if(far(s,cap(x,y,z,at(.70,-1.64,0),at(1.95,-3.2,0),.36)))continue;
    for(const k of[-1,1])add(s,cap(x,y,z,at(.70,-1.64,k*.19),at(1.95,-3.2,k*.13),.11),15);
    add(s,cap(x,y,z,at(.74,-1.7,0),at(1.9,-3.2,0),.07),7);add(s,cap(x,y,z,at(1.02,-2.06,-.27),at(1.02,-2.06,.27),.075),4)}
   // the plumb line hangs, however he leans
