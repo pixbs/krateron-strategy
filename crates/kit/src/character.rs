@@ -31,6 +31,8 @@ pub enum Who {
     Lamp,
     Bellows,
     Level,
+    Needle,
+    Cage,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -144,7 +146,7 @@ struct Figure {
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
 /// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
-static FIGURES: [Figure; Who::Level as usize + 1] = [
+static FIGURES: [Figure; Who::Cage as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
@@ -354,6 +356,34 @@ static FIGURES: [Figure; Who::Level as usize + 1] = [
         ink: Tone::Snow,
         wave: level_wave,
         moves: level_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
+        rest: 6,
+        half: 50,
+        high: 20.0,
+        bend: 12.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: needle_wave,
+        moves: needle_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
+        rest: 4,
+        half: 38,
+        high: 32.0,
+        bend: 10.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: cage_wave,
+        moves: cage_moves,
     },
 ];
 
@@ -633,6 +663,54 @@ fn level_moves(play: &mut Play, now: &Now) -> usize {
     }
     let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
     five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
+}
+
+/// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps
+/// back and runs the same way again.
+fn needle_wave(q: f64, t: f64) -> f64 {
+    let line = q + (t * 15.0 - (t / 2.0).floor() * 9.0).floor();
+    let (note, past) = ((line / 9.0).floor(), (line / 9.0).rem_euclid(1.0));
+    let thread = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    thread * (0.1 + 0.9 * (1.0 - past).powf(1.4) * (0.4 + 0.6 * chance(note * 2.7)))
+}
+
+/// The record turns without end, and the head sways over its needle: five turns × three of the label.
+fn needle_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let every = match now.mood {
+        Mood::Low => 5,
+        _ if speaks => 2,
+        _ => 3,
+    };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let sways = match now.mood {
+        Mood::Glad => (now.seconds / if speaks { 0.4 } else { 1.2 }) as usize % 2,
+        Mood::Low => 0,
+        _ => five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.3),
+    };
+    sways * 3 + play.turn % 3
+}
+
+/// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
+fn cage_wave(q: f64, t: f64) -> f64 {
+    let chime = (q / 4.0).floor();
+    let rings = t * 2.2 + chance(chime * 5.1);
+    let line = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    let round = ((q / 4.0).fract().abs() * std::f64::consts::PI).sin().sqrt();
+    let loud = 0.25 + 0.75 * (1.0 - rings.fract()).powf(1.3);
+    line * (0.15 + 0.85 * round) * loud * (0.55 + 0.45 * chance(chime + rings.floor() * 2.9))
+}
+
+/// The empty swing goes to and fro, faster while it speaks: three turns × three places of the swing.
+fn cage_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let speaks = now.speech.loud.is_some();
+    let sways = whole((now.seconds * 0.4).sin() * 0.8) + 1;
+    let to = if speaks { pick(now.seconds / 1.4, 3) } else { sways as usize };
+    play.lean(1, to, 4) * 3 + swing(now.seconds / if speaks { 0.25 } else { 0.7 }, 3)
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

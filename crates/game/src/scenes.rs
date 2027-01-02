@@ -79,6 +79,8 @@ const PARTS: &[Scene] = &[
     ("character-lamp", || Moods::of(Who::Lamp)),
     ("character-bellows", || Moods::of(Who::Bellows)),
     ("character-level", || Moods::of(Who::Level)),
+    ("character-needle", || Moods::of(Who::Needle)),
+    ("character-cage", || Moods::of(Who::Cage)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {

@@ -9,7 +9,7 @@
 #   Hood 兜帽            the hood of a coat      Machine 機器
 #   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
 #   Siren 警笛            the one that warns, not the one of the sea     Knight 騎士           Pilot 飛行員
-# Galaxies: the six rocks by their Chinese names.
+# Solar systems: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
 #   Amber 琥珀            Flint 燧石                  Granite 花崗岩
 # Things: one word each, with the word that counts it.
@@ -20,7 +20,7 @@
 #   ore 礦石 塊           energy 能量 點              store 倉庫            skill 技能, learn 學
 #   tile 格               land 土地, 地, empty 空地. No second word for the land of a side
 #   turn 回合             side 紅方 藍方              rival 對手            leader 首領
-#   planet 星球 顆        galaxy 星系                 free play 自由模式
+#   planet 星球 顆        galaxy 銀河, solar system 恆星系                 free play 自由模式
 #   people 族人           the people who left the machines 主人: owners, not 人, there are no humans
 #   troop 隊伍: only Hood's      counter 櫃檯          stamp 章              form 表格
 #   the line of panels and of the waiting room (51) 線, 等候線
@@ -76,7 +76,7 @@ key.hard: 再次造訪
 key.title: Krateron
 key.play: 開始
 key.free: 自由模式
-key.galaxies: 星系
+key.galaxy: 銀河
 key.page-before: 上一頁
 key.next-page: 下一頁
 key.find: 搜尋
@@ -434,8 +434,8 @@ advice.ore: 礦石放著不花，一點用都沒有。
 advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開始佔。
 
 # The map.
-map.galaxies: 星系
-map.tap-galaxy: 已攻下{won}/{all}顆。請選擇星系。
+map.tap-system: 已攻下{won}/{all}顆。請選擇恆星系。
+map.swipe: 已攻下{won}/{all}顆。滑動可前往其他銀河。
 map.tap-planet: 已攻下{won}/{all}顆。請選擇星球。
 map.closed: 尚未開放
 map.win-first: 先攻下{planets}。
@@ -445,6 +445,11 @@ map.win: 攻下{galaxy}
 map.win-of: {all}個中攻下{needs}個
 map.you-have: 已獲得
 map.you-get: 獎勵
+cloud.home: 家鄉
+cloud.lost: 弄丟的東西
+cloud.swapped: 換來換去的家
+cloud.far: 遠得離譜
+cloud.sky: 無盡的星空
 
 # THE WEEKLY PLANET
 week.name: 每週星球
@@ -619,6 +624,8 @@ who.kettle: 水壺
 who.lamp: 提燈
 who.bellows: 風箱
 who.level: 水平尺
+who.needle: 唱針
+who.cage: 鳥籠
 
 # Screen reader.
 said.unit: {rank}級小隊

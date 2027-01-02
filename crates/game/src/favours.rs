@@ -8,7 +8,7 @@ use std::sync::OnceLock;
 
 use kit::key::{ALONE, Form, Key as Cap, State as Look, Touch};
 use kit::plate::{self, FREE, Told};
-use kit::sprite::Paint;
+use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, character, column, text};
 use rules::{Command, Cover, Event, Figure, Goal, Mood, Purchase, Rank, Side, Skill, State, TileId, planets};
 
@@ -563,8 +563,12 @@ impl Favours {
         text::line(picture, figure::name(now.who), left, top, false, Tone::Night);
         let count = self.count();
         let words = if is_done {
-            let sign = zones.sign("coin");
-            sign.draw(picture, right - sign.width, top + 4 - sign.height / 2, Paint::default());
+            // As on the receipt: a coin, and that it is one more.
+            let sign = Sheet::Signs.sprite("coin-flat").expect("the file has this sign");
+            let left = right - text::width("+1", false);
+            text::line(picture, "+1", left, top, false, Tone::Night);
+            let ink = Paint { ink: Some(Tone::Night), ..Paint::default() };
+            sign.draw(picture, left - 4 - sign.width, top, ink);
             now.thanks()
         } else {
             text::line(picture, &count, right - text::width(&count, false), top, false, Tone::Shade);
@@ -779,8 +783,8 @@ green 10 27 28",
     fn level(sides: usize, changes: &str) -> Level {
         // A unit does not take the place of land.
         let key = |line: &str| {
-            let mut words = line.split(' ');
-            (words.next().map(String::from), words.next().is_some_and(|word| word.starts_with("rank")))
+            let (word, rest) = line.split_once(' ').unwrap_or((line, ""));
+            (word.to_owned(), rest.starts_with("rank") && word != "skills")
         };
         let changes: Vec<&str> = changes.split('|').filter(|line| !line.is_empty()).collect();
         let base = [LAND[sides], LAND[0]].into_iter().flat_map(str::lines);
@@ -788,9 +792,9 @@ green 10 27 28",
         // First what makes the land, then what stands there.
         let mut lines: Vec<&str> = stays.chain(changes.iter().copied()).collect();
         lines.sort_by_key(|line| match key(line) {
-            (Some(word), false) if ["level", "planet"].contains(&&*word) => 0,
-            (Some(word), false) if ["sides", "land"].contains(&&*word) => 1,
-            (Some(word), false) if ["base", "panels", "spires"].contains(&&*word) => 3,
+            (word, false) if ["level", "planet"].contains(&&*word) => 0,
+            (word, false) if ["sides", "land"].contains(&&*word) => 1,
+            (word, false) if ["base", "panels", "spires"].contains(&&*word) => 3,
             (_, is_unit) => 2 + 2 * u8::from(is_unit),
         });
         read_levels(&lines.join("\n")).unwrap().remove(0)

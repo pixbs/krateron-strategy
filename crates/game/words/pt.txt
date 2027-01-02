@@ -8,7 +8,7 @@
 #   Lady       Senhora                Commander  Comandante
 #   Siren      Sirene, "ela"          Knight     Cavaleiro          Pilot  Piloto
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Obsidiana, Galena, Âmbar, Sílex (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -81,7 +81,7 @@ key.guide: Guia
 key.title: Krateron
 key.play: Jogar
 key.free: Jogo livre
-key.galaxies: Galáxias
+key.galaxy: Galáxia
 key.page-before: Anterior
 key.next-page: Próxima
 key.find: Buscar
@@ -468,8 +468,8 @@ advice.units: Ele tinha mais unidades. Cada uma toma uma casa por turno.
 advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para nada.
 advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o lado vazio.
 
-map.galaxies: Galáxias
-map.tap-galaxy: Seus planetas: {won} de {all}. Toque numa galáxia.
+map.tap-system: Seus planetas: {won} de {all}. Toque num sistema solar.
+map.swipe: Seus planetas: {won} de {all}. Deslize para outras galáxias.
 map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
 map.closed: Bloqueado
 map.win-first: Vença {planets} primeiro.
@@ -479,6 +479,11 @@ map.win: Vença {galaxy}
 map.win-of: Vença {needs} de {all}
 map.you-have: Você tem
 map.you-get: Prêmio
+cloud.home: Lar
+cloud.lost: Coisas perdidas
+cloud.swapped: Casas trocadas
+cloud.far: Lá longe
+cloud.sky: Céu aberto
 
 # THE WEEKLY PLANET
 week.name: Planeta semanal
@@ -656,6 +661,8 @@ who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
 who.level: Nível
+who.needle: Agulha
+who.cage: Gaiola
 
 said.unit: unidade, patente {rank}
 said.free: livre
