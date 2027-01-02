@@ -49,7 +49,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 |---|---|---|
 | begin | Commander, glad | Good morning. There you are. We built walls for a hundred years, and you were the first to come. |
 | begin | Commander, calm | I still have questions. This is page two of ninety, and you never say a word. |
-| begin | Commander, thinking | So each question is a wall now, and it stands on your way far out. What you do to it is your answer. |
+| begin | Commander, thinking | So each question is a wall now, and it stands in your way into this galaxy. What you do to it is your answer. |
 | begin | Hood, low | Ninety pages. I had hoped for a short visit. |
 | loss | Commander, calm | That was not an answer yet. Shall we say tomorrow, same wall? |
 
@@ -60,9 +60,9 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 | card | | His new wall has a gap. / It shuts in three turns. |
 | start | Commander, worried | Question one. Would you wait, please? The wall has a gap. It is finished in three turns. |
 | start | Hood, glad | A wall with a gap. That is my kind of wall. |
-| start | Ring, thinking | The gap shuts when your fourth turn begins. Land that is cut off behind it founds a base of its own. |
-| midway | Commander, glad | There. Finished. Thank you for waiting. |
-| midway | Ring, thinking | His wall ends at the spires. Spires let us through. |
+| start | Ring, thinking | The gap shuts with your fourth turn. Land cut off behind it founds a base, but only on a tile without a unit. |
+| midway | Commander, glad | There. Finished. I hope you waited. |
+| midway | Ring, thinking | His wall ends in the wild spires on the left. They let us through. |
 | midway2 | Commander, surprised | You are behind the wall. Already. Write that down. |
 | win | Commander, glad | Answer one is written down. You do not like to wait. Neither do I, after a hundred years. |
 | win | Commander, calm | We built a ram once, to try our own walls. Nobody here wanted to push it. Please take it. |

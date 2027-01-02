@@ -598,7 +598,7 @@ mod tests {
             let asked = code.iter().any(|(_, code)| code.contains(&format!("\"{name}\"")));
             // `list` and `page` stand in this file, `language.name` in the build, those of the story and of the colours are
             // asked for while the game runs.
-            let elsewhere = ["list", "page", "galaxy", "planet", "colours"]
+            let elsewhere = ["list", "page", "cloud", "galaxy", "planet", "colours"]
                 .contains(&name.split('.').next().unwrap())
                 || *name == "language.name";
             assert!(asked || elsewhere, "nobody asks for `{name}`");

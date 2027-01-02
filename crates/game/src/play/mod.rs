@@ -1,7 +1,9 @@
 //! A match on the screen. Each part of it has its own file.
 
 pub(crate) mod ending;
+mod everybody;
 pub(crate) mod figure;
+pub(crate) mod fog;
 pub(crate) mod hand;
 pub(crate) mod hud;
 pub(crate) mod lesson;
@@ -29,7 +31,7 @@ use kit::bar::Bar;
 use kit::plate::Told;
 use kit::{Picture, Tone};
 use planet::build::marks::Marks;
-use rules::{Command, Event, Purchase, Side, State, TileId};
+use rules::{Command, Event, Purchase, Seen, Side, State, TileId};
 
 use crate::match_::{Match, PLAYER, begin, called, colour, find, played};
 use crate::place::{self, Frame, Go, Place, Shared};
@@ -530,7 +532,8 @@ impl Play {
         let tile = means(game, stage, &self.hand, &self.teach, tap);
         // What is in hand goes where it can go: that tap is no look at the planet.
         let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
-        if tile.is_some_and(|at| !goes(at) && stage.nearer(at)) {
+        let sees = |at| fog::has(game.state(), at) == Seen::Now;
+        if tile.is_some_and(|at| !goes(at) && sees(at) && stage.nearer(at)) {
             return;
         }
         self.hand.focus = None;
@@ -971,6 +974,9 @@ impl Place for Play {
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
         self.ready(shared);
+        if let Some(stage) = &mut self.stage {
+            stage.keep_north(shared.save.settings.north);
+        }
         let still = shared.still;
         let zones = Zones::new(&shared.screen);
         let mut moves = self.pause.step(seconds, still);

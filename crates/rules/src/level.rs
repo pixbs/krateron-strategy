@@ -31,7 +31,7 @@ pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
-pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
+pub const GIFTS: [&str; 6] = ["free", "size6", "rivals3", "sharp3", "hold", "end"];
 /// When somebody speaks.
 const MOMENTS: [&str; 24] = [
     "begin",
@@ -85,6 +85,9 @@ pub enum Figure {
     /// The smith.
     Bellows,
     Level,
+    Needle,
+    Cage,
+    Plug,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -103,6 +106,9 @@ const FIGURES: &[(&str, Figure)] = &[
     ("lamp", Figure::Lamp),
     ("bellows", Figure::Bellows),
     ("level", Figure::Level),
+    ("needle", Figure::Needle),
+    ("cage", Figure::Cage),
+    ("plug", Figure::Plug),
 ];
 
 impl fmt::Display for Figure {
@@ -238,6 +244,8 @@ pub struct Level {
     pub colours: Option<String>,
     /// It opens with north up and its land in the middle. Else the base of the player lies low.
     pub north: bool,
+    /// Its rivals choose as they do on the planet with this number. None: on its own.
+    pub like: Option<u32>,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -308,8 +316,8 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
     let mut map = Map::default();
-    // What opens the last cloud.
-    let mut opens = (0, Vec::new());
+    // What opens the last cloud: the last galaxy of the one before.
+    let mut opens = Vec::new();
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
         let (head, after) = match words.iter().position(|word| *word == "after") {
@@ -330,16 +338,14 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         match (head, map.clouds.last_mut()) {
             (["cloud", id], _) => {
                 opens = match after {
-                    [] => (0, Vec::new()),
-                    [before] if needs.is_some() => {
+                    [] => Vec::new(),
+                    [before] if needs.is_none() => {
                         let cloud = map.clouds.iter().find(|cloud| cloud.id == *before);
-                        let cloud = cloud
-                            .ok_or_else(|| mistake(format!("no cloud `{before}` stands before this one")))?;
-                        enough(
-                            map.galaxies[cloud.galaxies.clone()].iter().map(|one| one.id.clone()).collect(),
-                        )?
+                        let none = || mistake(format!("no cloud `{before}` stands before this one"));
+                        let last = map.galaxies[cloud.ok_or_else(none)?.galaxies.clone()].last();
+                        last.map(|galaxy| galaxy.id.clone()).into_iter().collect()
                     }
-                    _ => return Err(mistake("a cloud opens like this: `after 4 of home`".into())),
+                    _ => return Err(mistake("a cloud opens like this: `after home`".into())),
                 };
                 let begins = map.galaxies.len();
                 map.clouds.push(Cloud { id: id.to_string(), galaxies: begins..begins });
@@ -350,7 +356,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                     return Err(mistake(format!("no galaxy `{id}` stands before this one")));
                 }
                 let (needs, after) = match (needs, after) {
-                    (None, []) => opens.clone(),
+                    (None, []) => (opens.len(), opens.clone()),
                     _ => enough(after.iter().map(|id| id.to_string()).collect())?,
                 };
                 let (star, levels) =
@@ -364,8 +370,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                 cloud.galaxies.end = map.galaxies.len();
             }
             _ => {
-                let what =
-                    "first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+                let what = "first a cloud, `cloud lost after home`, below it `galaxy flint after obsidian`";
                 return Err(mistake(what.into()));
             }
         }
@@ -469,6 +474,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         ground: None,
         colours: None,
         north: false,
+        like: None,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -537,6 +543,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
         ["north"] => level.north = true,
+        ["like", id] => level.like = Some(number(id)?),
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }

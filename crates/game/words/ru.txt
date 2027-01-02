@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The solar systems are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -62,17 +62,25 @@ key.easier: Легче +{ore}
 key.hard: Второй визит
 key.language: Язык
 key.guide: Справка
+key.logbook: Журнал
 key.title: Krateron
 key.play: Играть
 key.free: Свободная игра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
-key.size: Размер
-key.rivals: Соперники
-key.sharp: Хитрость
 key.new: Новая
+key.small: Малая
+key.middle: Средняя
+key.large: Большая
+key.land: Цель {percent}%
+key.ground: Грунт
+key.colours: Цвета
+seat.sharp: Хитрый {sharp}
+seat.person: Человек
+seat.none: Никто
+seat.ai: ИИ
 key.unit: Отряд
 key.rank-up: Повысить
 key.panels: Панели
@@ -110,7 +118,8 @@ key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.follow: Следить
+key.follow: Следить за ходом
+key.north: Север сверху
 key.talks-once: Диалоги один раз
 key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
@@ -241,6 +250,9 @@ guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
 guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
+fog.name: Туман
+fog.text: Твоих здесь ещё не было. Отряд не войдёт, пока туман не рассеется.
+fog.before: Это последнее, что было видно. Отряд не войдёт, пока снова не станет видно.
 guarded.nobody: Никто
 missed.name: Не сюда
 missed.text: Ничего не куплено.
@@ -284,6 +296,7 @@ stuck.open: Отведи отряд назад, и игра продолжитс
 rival.lost-base: {side} потеряли базу
 rival.lost-base-text ore=0: Они ставят новую базу.
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.lost-base-fog: Если у них есть новая, то она в тумане.
 rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
@@ -478,10 +491,14 @@ gift.free: Свобод~ная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
+gift.hold: Выстоять
+gift.end: Все
 gift-text.free: Планеты без имени.
 gift-text.size-6: Размер 6 в свободной игре.
 gift-text.rivals-3: Третий соперник в свободной игре.
 gift-text.sharp: Самые хитрые соперники в свободной игре.
+gift-text.hold: Новая цель в свободной игре.
+gift-text.end: Отряды и здания всех народов, в магазине.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
@@ -533,8 +550,8 @@ advice.ore: Ты копишь руду. В запасе от неё нет то�
 advice.faster: Они тебя опередили. Осмотри всю планету и начни с пустой стороны.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
+map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
+map.swipe: Твои планеты: {won} из {all}. Листай к другим галактикам.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.
@@ -544,6 +561,11 @@ map.win: Пройди {galaxy}
 map.win-of: Пройди {needs} из {all}
 map.you-have: Уже твоё
 map.you-get: Награда
+cloud.home: Родные края
+cloud.lost: Пропажи
+cloud.swapped: Обмен домами
+cloud.far: На отшибе
+cloud.sky: Открытое небо
 
 # THE WEEKLY PLANET
 week.name: Планета недели
@@ -619,8 +641,6 @@ store.price coins=few: {coins} монеты
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: Под этим номером всегда одна и та же планета.
 free.size: Сначала её размер.
 free.rivals: Потом сколько соперников.
 free.sharp: Дальше — хитрость соперников.
@@ -648,6 +668,32 @@ guide.towers: Башня охраняет себя и твои клетки ря
 guide.win: Держи землю до черты, обычно 3 хода, или оставь соперников без баз. Потом победи или играй дальше. Соперник побеждает так же. Если дальше никому не пройти, ты проиграешь.
 guide.hold-out: Иногда надо выстоять: удержи базу до конца последнего хода. Шкала вокруг планеты покажет, сколько прошло. На метку следующим ходом придёт отряд соперника, если там пусто.
 
+# THE LOGBOOK
+logbook.title: Журнал
+logbook.nobody: Встреча ещё впереди.
+logbook.nowhere: Тебя там ещё не было.
+logbook.ring.1: Счёт планетам веду я. А нас ведёшь ты.
+logbook.ring.2: Народ базальта снова един. Теперь посмотрим, кто ещё есть по соседству.
+logbook.ring.3: Капюшон теперь с нами. Меня никто не спросил.
+logbook.ring.4: Всем от тебя что-то было нужно. Я веду список.
+logbook.hood.1: Не смотри на меня. Веди себя естественно.
+logbook.hood.2: «Нет» я так и не услышал. И вот он я.
+logbook.hood.3: В моей версии почти всё сделал я.
+logbook.machine.1: Посадить. Полить. Собрать. Склад полон.
+logbook.machine.2: Одна лампа включена. Вдруг кто-то вернётся домой.
+logbook.officer.1: Ваш пропуск, пожалуйста.
+logbook.officer.2: Ваш бланк почти верный. Для «почти» есть другой бланк.
+logbook.lady.1: Без вас было бы видно больше.
+logbook.lady.2: Чуть левее. Да. К вам можно привыкнуть.
+logbook.commander.1: Вы уже видели наши стены? Прошу вас, не торопитесь.
+logbook.commander.2: Вторая страница из девяноста. Какая башня вам больше по душе?
+logbook.basalt: Они не строят, а поднимают скалу и следят, чтобы она была ровной.
+logbook.keep: Они прячут всё, даже то, чего никто не ищет.
+logbook.saucer: Машины работают дальше, хотя дома никого нет.
+logbook.tether: Они ставят печати на бланки. На печать тоже есть бланк.
+logbook.shell: Они берегут открытый вид, а посреди него стоишь ты.
+logbook.fortress: Они сто лет строят стены и мечтают хотя бы об одном госте.
+
 # WHO SPEAKS
 who.ring: Кольцо
 who.hood: Капюшон
@@ -663,6 +709,9 @@ who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
 who.level: Ватерпас
+who.needle: Игла
+who.cage: Клетка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
@@ -734,9 +783,6 @@ said.gives: даёт: {gift}
 said.coins: Монеты, {now}
 said.page-before: Предыдущая страница
 said.next-page: Следующая страница
-said.size: Размер {size}
-said.rivals: Соперники {rivals}
-said.sharp: Хитрость {sharp}
 said.number: Номер {number}
 
 # The web page.

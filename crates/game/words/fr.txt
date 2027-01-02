@@ -8,9 +8,9 @@
 #   Lady       Madame                Commander  Commandant
 #   Siren      Sirène, `elle`        Knight     Chevalier          Pilot  Pilote
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuf, Obsidian, Galène (galena), Ambre, Silex (flint), Granit. `Obsidienne` is the word, and 7 pixels too wide:
-#   on the map of galaxies three closed ones say `Gagne Obsidienne` side by side. Take it when the map gives room.
+#   on the map of a galaxy three closed ones say `Gagne Obsidienne` side by side. Take it when the map gives room.
 #
 # One word for one thing:
 #   base            base (f)               panels         panneaux (m)
@@ -81,17 +81,25 @@ key.easier: Plus facile +{ore}
 key.hard: Deuxième visite
 key.language: Langue
 key.guide: Guide
+key.logbook: Carnet
 key.title: Krateron
 key.play: Jouer
 key.free: Jeu libre
-key.galaxies: Galaxies
+key.galaxy: Galaxie
 key.page-before: Précédent
 key.next-page: Suivant
 key.find: Chercher
-key.size: Taille
-key.rivals: Rivaux
-key.sharp: Ruse
 key.new: Autre
+key.small: Petite
+key.middle: Moyenne
+key.large: Grande
+key.land: But {percent} %
+key.ground: Sol
+key.colours: Couleurs
+seat.sharp: Ruse {sharp}
+seat.person: Humain
+seat.none: Aucun
+seat.ai: IA
 key.unit: Unité
 key.rank-up: Passer au rang suivant
 key.panels: Panneau
@@ -130,7 +138,8 @@ key.motion: Animation
 key.speed-1: Allure 1
 key.speed-2: Allure 2
 key.speed-3: Allure 3
-key.follow: Suivre
+key.follow: Suivre les rivaux
+key.north: Nord en haut
 key.talks-once: Dialogues une fois
 key.talks-every: Dialogues toujours
 key.unhear: Réécouter
@@ -279,6 +288,9 @@ guarded.tower: Il y a un bastion à côté.
 guarded.high-tower: Il y a un haut bastion à côté.
 guarded.needs: Il faut un rang {rank}.
 guarded.never: Personne n’entre tant qu’il a de l’énergie.
+fog.name: Brouillard
+fog.text: Personne n’est venu ici. Une unité n’y entre que s’il se dissipe.
+fog.before: C’était ainsi la dernière fois. Il faut revoir la case pour y entrer.
 guarded.nobody: Personne
 missed.name: Pas là
 missed.text: Rien n’a été acheté.
@@ -316,6 +328,7 @@ stuck.open: Recule une unité, et la partie continue.
 rival.lost-base: {side} ont perdu une base
 rival.lost-base-text ore=0: Ils en fondent une autre.
 rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
+rival.lost-base-fog: S’ils en ont fondé une, le brouillard la cache.
 rival.cut: {side} sont coupés en deux
 rival.cut-energy: 1 de minerai de plus pour eux. Tant mieux si leurs unités y manquent d’énergie.
 rival.cut-ore: Mauvais pour toi : la nouvelle base leur donne 1 de minerai de plus.
@@ -475,10 +488,14 @@ gift.free: Libre
 gift.size-6: Taille 6
 gift.rivals-3: 3 rivaux
 gift.sharp: Ruse 3
+gift.hold: Tenir bon
+gift.end: Tout le monde
 gift-text.free: Des planètes sans nom.
 gift-text.size-6: La taille 6 en jeu libre.
 gift-text.rivals-3: Un troisième rival en jeu libre.
 gift-text.sharp: Les rivaux les plus rusés en jeu libre.
+gift-text.hold: Un nouveau but en jeu libre.
+gift-text.end: Unités et édifices de tous les peuples, à la boutique.
 
 # THE END of a match, on a receipt.
 end.name: {planet}|est {side}
@@ -511,9 +528,10 @@ advice.ore: Tu as gardé ton minerai. En réserve, il ne sert à rien.
 advice.faster: Ils ont été plus rapides. Regarde toute la planète et prends d’abord le côté vide.
 
 # THE MAP.
-map.galaxies: Galaxies
-map.tap-galaxy: {won} planètes sur {all} sont à toi. Touche une galaxie.
-map.tap-galaxy won=one: {won} planète sur {all} est à toi. Touche une galaxie.
+map.tap-system: Tu as {won} planètes sur {all}. Touche un système solaire.
+map.tap-system won=one: Tu as {won} planète sur {all}. Touche un système solaire.
+map.swipe: Tu as {won} planètes sur {all}. Glisse vers d’autres galaxies.
+map.swipe won=one: Tu as {won} planète sur {all}. Glisse vers d’autres galaxies.
 map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
 map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
 map.closed: Fermée
@@ -524,6 +542,11 @@ map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}
 map.you-have: Tu as
 map.you-get: À gagner
+cloud.home: Chez nous
+cloud.lost: Objets perdus
+cloud.swapped: Troc de toits
+cloud.far: Tout là-bas
+cloud.sky: Ciel ouvert
 
 # THE WEEKLY PLANET
 week.name: Planète hebdo
@@ -592,8 +615,6 @@ store.price coins=one: {coins} pièce
 store.price: {coins} pièces
 
 # FREE PLAY.
-free.planet: Planète {number}
-free.number: Ce numéro donne toujours la même planète.
 free.size: D’abord sa taille.
 free.rivals: Puis le nombre de rivaux.
 free.sharp: Puis leur ruse.
@@ -621,6 +642,32 @@ guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 
 guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, tu perds.
 guide.hold-out: Parfois, il suffit de tenir une base jusqu’à la fin du dernier tour. La barre autour de la planète montre combien de tours sont passés. Si une case marquée est vide, une unité rivale y arrive au prochain tour.
 
+# THE LOGBOOK.
+logbook.title: Carnet
+logbook.nobody: Vous ne vous connaissez pas encore.
+logbook.nowhere: Tu n’y as pas encore mis les pieds.
+logbook.ring.1: Je tiens le compte. Toi, tu tiens les planètes.
+logbook.ring.2: Le basalte ne fait plus qu’un seul peuple. Voyons qui d’autre vit là-bas.
+logbook.ring.3: Capuche voyage avec nous. On ne m’a rien demandé.
+logbook.ring.4: Tous voulaient quelque chose de toi. J’ai tenu la liste.
+logbook.hood.1: Ne me regarde pas. Fais comme si de rien n’était.
+logbook.hood.2: Tu n’as jamais dit non. Alors me voilà.
+logbook.hood.3: Dans ma version, j’ai presque tout fait.
+logbook.machine.1: Planter. Arroser. Récolter. Réserve pleine.
+logbook.machine.2: Une lumière allumée. Quelqu’un pourrait rentrer.
+logbook.officer.1: Votre laissez-passer, je vous prie.
+logbook.officer.2: C’est presque bon. Pour « presque », c’est un autre formulaire.
+logbook.lady.1: On verrait mieux sans vous.
+logbook.lady.2: Un peu plus à gauche. Voilà. On s’habitue à vous.
+logbook.commander.1: Avez-vous vu nos murs ? Prenez tout votre temps.
+logbook.commander.2: Page deux sur quatre-vingt-dix. Quel bastion avez-vous préféré ?
+logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
+logbook.keep: Ils cachent tout, même ce que personne ne cherche.
+logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus personne.
+logbook.tether: Ils tamponnent des formulaires, et il en faut un pour le tampon.
+logbook.shell: Ils gardent la vue dégagée, et tu es en plein milieu.
+logbook.fortress: Depuis cent ans, ils construisent des murs et espèrent une visite.
+
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau
 who.hood: Capuche
@@ -636,6 +683,9 @@ who.kettle: Bouilloire
 who.lamp: Lanterne
 who.bellows: Soufflet
 who.level: Niveau
+who.needle: Aiguille
+who.cage: Cage
+who.plug: Fiche
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
 said.unit: unité, rang {rank}
@@ -714,9 +764,6 @@ said.gives: donne {gift}
 said.coins: Pièces, {now}
 said.page-before: Page précédente
 said.next-page: Page suivante
-said.size: Taille {size}
-said.rivals: Rivaux {rivals}
-said.sharp: Ruse {sharp}
 said.number: Numéro {number}
 
 page.name: Krateron

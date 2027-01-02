@@ -64,9 +64,9 @@ struct Thing {
 }
 
 /// A race and all it has: units, then buildings, then planets. The last shelf has the colours of all planets.
-struct Shelf {
+pub(crate) struct Shelf {
     /// The race is called by its galaxy: `Galaxy::id`. Nothing: the colours.
-    galaxy: &'static str,
+    pub galaxy: &'static str,
     things: Vec<Thing>,
 }
 
@@ -126,8 +126,12 @@ impl Thing {
 }
 
 impl Shelf {
-    fn name(&self) -> &'static str {
-        if self.is_colours() { word!("store.colours") } else { galaxy(self.galaxy) }
+    pub fn name(&self) -> &'static str {
+        match () {
+            () if self.is_colours() => word!("store.colours"),
+            () if self.race() == Race::Every => word!("gift.end"),
+            () => galaxy(self.galaxy),
+        }
     }
 
     fn is_colours(&self) -> bool {
@@ -152,8 +156,20 @@ impl Shelf {
         self.things.iter().any(|thing| thing.state(save) == State::Used)
     }
 
+    /// How its units and buildings look.
+    pub fn look(&self) -> Look {
+        let dress = |thing: &Thing| if let Skin::Units(units) = thing.skin { Some(units) } else { None };
+        Look { units: self.things.iter().find_map(dress).unwrap_or_default(), ..self.race().into() }
+    }
+
+    /// The planet it comes from.
+    pub fn home(&self) -> Home {
+        let home = |thing: &Thing| if let Skin::Planet(home) = thing.skin { Some(home) } else { None };
+        self.things.iter().find_map(home).unwrap_or_default()
+    }
+
     /// Whose base stands for the race.
-    fn race(&self) -> Race {
+    pub fn race(&self) -> Race {
         let race = |thing: &Thing| if let Skin::Buildings(race) = thing.skin { Some(race) } else { None };
         self.things.iter().find_map(race).unwrap_or_default()
     }
@@ -184,12 +200,13 @@ fn name(colours: Colours) -> &'static str {
 
 /// Basalt, then all races in the order of the list, then the colours: of ice, of the planets of the races, of the other
 /// solar systems. What belongs to a system that is not on the map is not there.
-fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
+pub(crate) fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     let basalt = [Skin::Units(Dress::Basalt), Skin::Buildings(Race::Basalt), Skin::Planet(Home::ICE)];
     let things = basalt.map(|skin| Thing { skin, ware: None }).into();
     let mut all = vec![Shelf { galaxy: &galaxies()[0].id, things }];
     let mut races: Vec<&str> = Vec::new();
-    for ware in wares {
+    let is_there = |ware: &&Ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after);
+    for ware in wares.iter().filter(|ware| ware.price > 0 || is_there(ware)) {
         if !matches!(ware.skin, Skin::Colours(_)) && !races.contains(&ware.race) {
             races.push(ware.race);
             let own = wares.iter().filter(|other| other.race == ware.race);
@@ -199,7 +216,7 @@ fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
         }
     }
     let mut sets = vec![Thing { skin: Skin::Colours(Colours::Ice), ware: None }];
-    for ware in wares.iter().filter(|ware| galaxies().iter().any(|galaxy| galaxy.id == ware.after)) {
+    for ware in wares.iter().filter(is_there) {
         let skin = match ware.skin {
             Skin::Planet(home) => Skin::Colours(home.colours),
             Skin::Colours(_) => ware.skin,
@@ -394,7 +411,7 @@ impl Plan {
 }
 
 /// The own side on a planet, as the window shows it.
-struct Scenery {
+pub(crate) struct Scenery {
     look: Look,
     home: Home,
     globe: Globe,
@@ -407,28 +424,34 @@ struct Scenery {
 }
 
 impl Scenery {
-    /// `alone`: nothing stands there but the base.
-    fn new(look: Look, home: Home, alone: bool) -> Self {
+    /// Red with one of each thing.
+    pub fn new(look: Look, home: Home) -> Self {
+        let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels].map(|kind| (kind, None));
+        let units = [1, 3, 2].map(|rank| (Kind::Empty, Some(Unit { rank, pose: Pose::Ready })));
+        Self::with(look, home, 1, Kind::Base, &[built, units].concat())
+    }
+
+    /// The land of a side, 1 to 4: what stands in its middle, and around it these things from the north to the south.
+    fn with(look: Look, home: Home, side: u8, middle: Kind, things: &[(Kind, Option<Unit>)]) -> Self {
         let level = find(&[], GROUND).expect("a planet of the map");
         let tiles = sphere(level.first.n);
         let mut stands: Vec<Stand> = (0..tiles.len()).map(|id| stand(&level.first, id)).collect();
         let base = stands.iter().position(|one| one.kind == Kind::Base && one.side == 1);
         let base = base.expect("the player has a base");
         for one in &mut stands {
-            (one.unit, one.side) = (None, u8::from(one.side == 1));
+            (one.unit, one.side) = (None, if one.side == 1 { side } else { 0 });
             if !matches!(one.kind, Kind::Sea | Kind::Spires) {
                 one.kind = Kind::Empty;
             }
         }
-        stands[base] = Stand { kind: Kind::Base, side: 1, unit: None };
-        // From the north to the south.
+        stands[base] = Stand { kind: middle, side, unit: None };
         let mut ring = tiles[base].beside.clone();
         ring.sort_by(|a, b| tiles[*b].ground.up[1].total_cmp(&tiles[*a].ground.up[1]));
-        let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels];
-        let kinds = built.into_iter().map(|kind| (kind, 0)).chain([1, 3, 2].map(|rank| (Kind::Empty, rank)));
-        for (id, (kind, rank)) in ring.iter().zip(kinds) {
-            let unit = (rank > 0 && !alone).then_some(Unit { rank, pose: Pose::Ready });
-            stands[*id] = Stand { kind: if alone { Kind::Empty } else { kind }, side: 1, unit };
+        for id in &ring {
+            stands[*id] = Stand { kind: Kind::Empty, side, unit: None };
+        }
+        for (id, (kind, unit)) in ring.iter().zip(things) {
+            stands[*id] = Stand { kind: *kind, side, unit: *unit };
         }
         let up = tiles[base].ground.up;
         let at = [up[0].atan2(up[2]).to_degrees(), up[1].asin().to_degrees()];
@@ -457,7 +480,7 @@ impl Scenery {
     }
 
     /// Units from near, buildings, or the whole planet, in the middle of a window of this size.
-    fn draw(&mut self, picture: &mut Picture, window: Area, kind: usize, time: Option<f64>) {
+    pub fn draw(&mut self, picture: &mut Picture, window: Area, kind: usize, time: Option<f64>) {
         let ([x, y, width, height], kind) = (window, kind.min(2));
         // Nothing grows little by little from the view before.
         let time = time.filter(|_| self.seen == Some((kind, [width, height])));
@@ -515,17 +538,50 @@ fn ball(ground: Ground) -> Picture {
 
 /// The base of a race as it looks out of its hexagon.
 fn house(race: Race) -> Picture {
-    let mut scenery = Scenery::new(race.into(), Home::ICE, true);
+    let mut scenery = Scenery::with(race.into(), Home::ICE, 1, Kind::Base, &[]);
     let whole = scenery.paint([0., -16., 0.12], [260; 2], None);
     let [x, y] = scenery.globe.at(scenery.base, 0.).unwrap_or([130; 2]);
+    cut(&whole, [x, y - 5])
+}
+
+/// So much of a picture as a hexagon shows, with this pixel in the middle.
+fn cut(whole: &Picture, [x, y]: [i32; 2]) -> Picture {
     let [width, height] = HOUSE;
     let mut cut = Picture::new(width as usize, height as usize, Tone::Snow);
     for (across, down) in (0..height).flat_map(|down| (0..width).map(move |across| (across, down))) {
-        if let Some(tone) = whole.at(x - width / 2 + across, y - 5 - height / 2 + down) {
+        if let Some(tone) = whole.at(x - width / 2 + across, y - height / 2 + down) {
             cut.set(across, down, tone);
         }
     }
     cut
+}
+
+/// What a hexagon of free play shows from very near.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum Close {
+    Units(Dress),
+    Buildings(Race),
+}
+
+/// One unit without its head, or a base, in the colour of a side, 1 to 4. From the front: from above nobody sees what
+/// a unit wears.
+pub(crate) fn close(thing: Close, side: u8) -> Picture {
+    let (look, middle, things, view, at) = match thing {
+        Close::Units(units) => {
+            let alone = Unit { rank: 1, pose: Pose::Alone };
+            let things = [[(Kind::Empty, None); 3].to_vec(), vec![(Kind::Empty, Some(alone))]].concat();
+            (Look { units, ..Look::default() }, Kind::Empty, things, [0., -47., 3.6], [0, -21])
+        }
+        Close::Buildings(race) => (race.into(), Kind::Base, Vec::new(), [0., -42., 1.], [0, -12]),
+    };
+    let mut scenery = Scenery::with(look, Home::ICE, side, middle, &things);
+    let id = if matches!(thing, Close::Units(_)) { scenery.units[0] } else { scenery.base };
+    // Right above it, or to the north of that: so it stands upright.
+    let up = scenery.globe.up(id);
+    scenery.at = [up.x.atan2(up.z), up.y.asin()].map(|angle| f64::from(angle).to_degrees());
+    let whole = scenery.paint(view, [320; 2], None);
+    let [x, y] = scenery.globe.at(id, 0.).unwrap_or([160; 2]);
+    cut(&whole, [x + at[0], y + at[1]])
 }
 
 pub(crate) struct Store {
@@ -586,6 +642,11 @@ impl Store {
         &self.shelf().things[self.thing]
     }
 
+    /// How many shelves there are: the last one, the colours, comes once it is open.
+    fn races(&self, save: &Save) -> usize {
+        self.shelves.iter().filter(|shelf| !shelf.is_colours() || shelf.is_open(save)).count()
+    }
+
     fn plan(&self, zones: &Zones, save: &Save) -> Plan {
         if self.inside {
             let shown = self.shelf().shown(save);
@@ -594,8 +655,9 @@ impl Store {
             let plan = plan(zones, shown.len(), chosen);
             Plan { comb: plan.comb.into_iter().map(|(i, at)| (shown[i], at)).collect(), ..plan }
         } else {
-            let name = self.shelves.iter().map(|shelf| text::width(shelf.name(), false)).max();
-            Plan::races(zones, self.shelves.len(), self.race, name.unwrap_or(0))
+            let shown = &self.shelves[..self.races(save)];
+            let name = shown.iter().map(|shelf| text::width(shelf.name(), false)).max();
+            Plan::races(zones, shown.len(), self.race, name.unwrap_or(0))
         }
     }
 
@@ -743,7 +805,8 @@ impl Store {
         let (at, all) = if self.inside {
             (&mut self.thing, self.shelves[self.race].shown(&shared.save))
         } else {
-            (&mut self.race, (0..self.shelves.len()).collect())
+            let races = self.races(&shared.save);
+            (&mut self.race, (0..races).collect())
         };
         let now = all.iter().position(|i| i == at).unwrap_or(0) as i32;
         *at = all[(now + step).rem_euclid(all.len() as i32) as usize];
@@ -941,7 +1004,7 @@ impl Store {
         // Other colours change nothing that is built.
         let mut scenery =
             self.scenery.take().filter(|one| (one.look, one.home.ground) == (look, home.ground));
-        let scenery = self.scenery.insert(scenery.take().unwrap_or_else(|| Scenery::new(look, home, false)));
+        let scenery = self.scenery.insert(scenery.take().unwrap_or_else(|| Scenery::new(look, home)));
         scenery.home = home;
         scenery.draw(picture, window, skin.kind(), time);
     }
@@ -1012,7 +1075,13 @@ fn mark(picture: &mut Picture, sign: &str, [x, y]: [i32; 2], ink: Tone) {
 }
 
 /// A house in a hexagon, its middle in the middle. None: it is not painted yet.
-fn looks_out(picture: &mut Picture, [x, y]: [i32; 2], radius: i32, house: Option<&Picture>, border: Tone) {
+pub(crate) fn looks_out(
+    picture: &mut Picture,
+    [x, y]: [i32; 2],
+    radius: i32,
+    house: Option<&Picture>,
+    border: Tone,
+) {
     let mut shape = Picture::new(2 * radius as usize, 2 * radius as usize, Tone::Night);
     shape::hexagon(&mut shape, [radius; 2], radius, [Tone::Snow, Tone::Shade]);
     for (across, down) in (0..2 * radius).flat_map(|down| (0..2 * radius).map(move |across| (across, down))) {
@@ -1165,19 +1234,20 @@ fn full() -> &'static [Ware] {
 
 pub(crate) const SCENES: &[Scene] = &[
     ("store-colours", || {
-        shown(full(), planets().len(), [Some(6), Some(8)], |save| {
+        shown(full(), planets().len(), [Some(7), Some(8)], |save| {
             take(save, full(), &["saucer-planet", "colours-deep", "colours-rust", "colours-mint"]);
         })
     }),
-    ("store-colours-new", || shown(full(), 7, [Some(6), Some(1)], |_| ())),
+    ("store-colours-new", || shown(full(), 7, [Some(7), Some(1)], |_| ())),
     ("store-colours-races", || {
-        shown(full(), 18, [Some(6), None], |save| take(save, full(), &["saucer-planet"]))
+        shown(full(), 18, [Some(7), None], |save| take(save, full(), &["saucer-planet"]))
     }),
     ("store-colours-all", || {
-        shown(full(), planets().len(), [Some(6), Some(16)], |save| {
+        shown(full(), planets().len(), [Some(7), Some(16)], |save| {
             full().iter().for_each(|ware| take(save, full(), &[ware.name]));
         })
     }),
+    ("store-everybody", || shown(full(), planets().len(), [Some(6), Some(0)], |_| ())),
     ("store", || shown(&WARES, 11, [Some(2), Some(1)], |save| take(save, &WARES, &["keep-units"]))),
     ("store-first", || shown(&WARES, 0, [None; 2], |_| ())),
     ("store-races", || shown(&WARES, 11, [Some(2), None], |save| take(save, &WARES, &["keep-units"]))),
@@ -1343,6 +1413,9 @@ mod tests {
         let states: Vec<_> = states.collect();
         assert_eq!(states.iter().filter(|state| **state == State::Closed).count(), 1, "{states:?}");
         assert_eq!(states.last(), Some(&State::Closed));
+        // The colours themselves come with the first set besides that of ice.
+        let races = |won: usize| store.races(&crate::map::shown(won, 0).save);
+        assert_eq!([races(3), races(7)], [store.shelves.len() - 1, store.shelves.len()]);
     }
 
     #[test]
@@ -1358,7 +1431,7 @@ mod tests {
         };
         tap("Play");
         tap("Back");
-        let before = tap("Galaxies");
+        let before = tap("Galaxy");
         assert!(before.contains(&"Coins, 14, Store".to_owned()), "{before:?}");
         tap("Coins");
         tap("Obsidian");

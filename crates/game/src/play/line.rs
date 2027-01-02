@@ -6,16 +6,14 @@ use std::cmp::Reverse;
 use kit::Picture;
 use kit::plate::Told;
 use rules::{
-    BARTER, Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Side,
-    Skill, State, Store, Tile, TileId, Unit, apply, campaign, coming, drill_gives, guard, income, learnable,
+    BARTER, Command, Cover, DRILL_EATS, Event, Figure, Goal, HIGH_EATS, Level, Purchase, Rank, Refusal, Seen,
+    Side, Skill, State, Store, Tile, TileId, Unit, apply, campaign, drill_gives, guard, income, learnable,
     legal, needs, neighbours, range, tie, yields,
 };
 
-use super::figure;
 use super::hand::{Hand, pays};
 use super::hud::{Chosen, Press};
-use super::lost;
-use super::rival;
+use super::{figure, fog, lost, rival};
 use crate::controls;
 use crate::match_::{Lost, Match, PLAYER, called, knows, knows_energy};
 use crate::place::Still;
@@ -196,7 +194,12 @@ fn taken(state: &State, at: TileId, thing: Named) -> String {
 
 /// `Blue`.
 pub(crate) fn side(state: &State, side: Side) -> Named {
-    match called(state, side) {
+    colour(called(state, side))
+}
+
+/// The same by its colour.
+pub(crate) fn colour(side: Side) -> Named {
+    match side {
         Side::Red => named!("side.red"),
         Side::Yellow => named!("side.yellow"),
         Side::Green => named!("side.green"),
@@ -236,6 +239,18 @@ pub(crate) fn thing_of(cover: Cover) -> Named {
 }
 
 fn ground(state: &State, at: TileId) -> Words {
+    match fog::has(state, at) {
+        Seen::Now => bare(state, at),
+        Seen::Before => {
+            let Words { name, text, .. } = bare(state, at);
+            Words::new(name, words::sentences([&text, word!("fog.before")]))
+        }
+        Seen::Never => Words::new(word!("fog.name"), word!("fog.text")),
+    }
+}
+
+/// A tile as it is, or as it was seen last.
+fn bare(state: &State, at: TileId) -> Words {
     let tile = state.tiles[at];
     if !tile.land {
         return water(state);
@@ -412,6 +427,8 @@ pub(crate) fn climbs(game: &Match, command: Command) -> Option<Words> {
 
 /// What the player's own command brought that needs a word: a base that founds itself, enough land, a raised unit.
 pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Option<Words> {
+    let shows = |event: &Event| matches!(event, Event::BaseMoved { .. } | Event::Fell { .. });
+    let hides = game.state().fog.is_some() && !events.iter().any(shows);
     let base = events.iter().find_map(|event| match *event {
         Event::BaseMoved { side, .. } if side != PLAYER => {
             // A quarter of little is nothing.
@@ -421,6 +438,11 @@ pub(crate) fn brought(game: &Match, command: Command, events: &[Event]) -> Optio
             });
             let text = word!("rival.lost-base-text", ore = ore.unwrap_or_default());
             Some(Words::new(word!("rival.lost-base", side = self::side(game.state(), side)), text))
+        }
+        // Where their new one stands is not seen, or there is none.
+        Event::BaseTaken { side, .. } if side != PLAYER && hides => {
+            let name = word!("rival.lost-base", side = self::side(game.state(), side));
+            Some(Words::new(name, word!("rival.lost-base-fog")))
         }
         Event::BaseFounded { side, .. } if side != PLAYER => Some(Words::new(
             word!("rival.cut", side = self::side(game.state(), side)),
@@ -508,7 +530,7 @@ fn took(state: &State, stood: &Tile, unit: &Unit, there: bool) -> String {
 /// These words about a tile, after what the player lost there.
 fn since(game: &Match, at: TileId, words: Words) -> Words {
     let state = game.state();
-    let comes = coming(state).into_iter().find(|(tile, ..)| *tile == at);
+    let comes = fog::coming(state).into_iter().find(|(tile, ..)| *tile == at);
     let words = comes.map_or(words, |(_, side, rank)| wave(state, side, rank));
     let Some(lost) = lost::open(game) else { return words };
     let text = if let Some((_, stood, unit)) = lost.taken.iter().find(|(tile, ..)| *tile == at) {
@@ -661,6 +683,10 @@ fn foe(game: &Match, from: Option<TileId>, at: TileId) -> Option<Words> {
 /// to go there. `holds`: the tap has chosen something, and that speaks for itself.
 pub(crate) fn tapped(game: &Match, from: Option<TileId>, at: TileId, holds: bool) -> Option<(Words, bool)> {
     let state = game.state();
+    // Be it far or near: nobody goes there.
+    if fog::has(state, at) != Seen::Now {
+        return Some((since(game, at, ground(state, at)), false));
+    }
     if let Some((from, unit)) = from.and_then(|from| Some((from, state.tiles[from].unit?)))
         && state.tiles[at].land
     {
@@ -724,7 +750,9 @@ pub(crate) fn goal(game: &Match) -> Words {
                 [_, rival] => word!("goal.take-all", side = controls::whose(state, rival)),
                 _ => word!("goal.take-all-others").into(),
             };
-            words::sentences([&take, &word!("goal.left", tiles = left)])
+            // In fog nobody knows how many.
+            let left = if state.fog.is_some() { String::new() } else { word!("goal.left", tiles = left) };
+            words::sentences([&take, &left])
         }
         _ => {
             let [wanted, now] = wins(game);

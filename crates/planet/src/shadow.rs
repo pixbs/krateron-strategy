@@ -215,8 +215,10 @@ impl ShadowMap {
                 (some && self.reaches(sight, tile), all)
             })
             .unzip();
+        let last = sight.scene.layers.last().is_some_and(|last| std::ptr::eq(*last, mesh));
         let thrown = |run: &&Run| {
-            run.moves == moves && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
+            let under = !last && sight.tiles[run.tile].under;
+            run.moves == moves && !under && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
         let faces = |run: &Run| mesh.faces[run.first..][..run.count].iter();

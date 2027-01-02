@@ -45,7 +45,8 @@ pub enum Form {
 
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Key<'a> {
-    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9.
+    /// A sign in one tone, by its name in `signs.txt`, or a figure from 0 to 9. None: who draws the key puts something
+    /// else into its hexagon.
     pub sign: &'a str,
     pub word: &'a str,
     /// So wide the word of a hexagon may be if nothing stands beside it, up to the edge of the screen. A wider one has
@@ -200,6 +201,9 @@ impl Key<'_> {
 
     /// Before, next and speed are no sprites: their corners lie equally far from the middle.
     fn sign(&self, picture: &mut Picture, [x, y]: [i32; 2], big: bool, ink: Tone) {
+        if self.sign.is_empty() {
+            return;
+        }
         if let "before" | "play" | "fast-1" = self.sign {
             return shape::triangle(picture, [x, y], if big { 11 } else { 7 }, self.sign != "before", ink);
         }

@@ -17,7 +17,7 @@
 #   again           od nowa (the planet), drugi ruch (the skill)
 #   eat, feed       je, żywi: the pictures of the game stay
 #
-# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The galaxies are the rocks: pl-story.txt.
+# Names: Pierścień, Kaptur, Maszyna, Urzędnik, Dama, Komendant, Syrena, Rycerz, Pilot. The solar systems are the rocks: pl-story.txt.
 #
 # The player is «ty» and has no past tense that tells a man from a woman. Keys are commands or nouns.
 
@@ -62,17 +62,25 @@ key.easier: Łatwiej +{ore}
 key.hard: Druga wizyta
 key.language: Język
 key.guide: Poradnik
+key.logbook: Dziennik
 key.title: Krateron
 key.play: Graj
 key.free: Wolna gra
-key.galaxies: Galaktyki
+key.galaxy: Galaktyka
 key.page-before: Wstecz
 key.next-page: Dalej
 key.find: Znajdź
-key.size: Rozmiar
-key.rivals: Rywale
-key.sharp: Spryt
 key.new: Nowa
+key.small: Mała
+key.middle: Średnia
+key.large: Duża
+key.land: Cel {percent}%
+key.ground: Podłoże
+key.colours: Kolory
+seat.sharp: Spryt {sharp}
+seat.person: Człowiek
+seat.none: Nikt
+seat.ai: AI
 key.unit: Oddział
 key.rank-up: Awansuj
 key.panels: Panele
@@ -110,7 +118,8 @@ key.motion: Animacje
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Śledzenie
+key.follow: Śledź rywali
+key.north: Północ u góry
 key.talks-once: Dialogi jeden raz
 key.talks-every: Dialogi zawsze
 key.unhear: Dialogi od nowa
@@ -239,6 +248,9 @@ guarded.tower: Obok stoi wieża.
 guarded.high-tower: Obok stoi wysoka wieża.
 guarded.needs: Trzeba oddziału rangi {rank}.
 guarded.never: Nikt nie wejdzie, póki wieża ma energię.
+fog.name: Mgła
+fog.text: Twoich tu nie było. Oddział nie wejdzie, póki mgła nie opadnie.
+fog.before: To ostatnie, co było widać. Oddział nie wejdzie, zanim znów to zobaczysz.
 guarded.nobody: Nikt
 missed.name: Nie tutaj
 missed.text: Nic nie kupiono.
@@ -281,6 +293,7 @@ stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
 rival.lost-base-text ore=0: Stawiają nową bazę.
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.lost-base-fog: Jeśli mają nową, to stoi we mgle.
 rival.cut: {side} rozcięci na dwoje
 rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
 rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
@@ -468,10 +481,14 @@ gift.free: Wolna gra
 gift.size-6: Rozmiar 6
 gift.rivals-3: 3 rywali
 gift.sharp: Spryt
+gift.hold: Przetrwanie
+gift.end: Wszyscy
 gift-text.free: Planety bez nazwy.
 gift-text.size-6: Rozmiar 6 w wolnej grze.
 gift-text.rivals-3: Trzeci rywal w wolnej grze.
 gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
+gift-text.hold: Nowy cel w wolnej grze.
+gift-text.end: Oddziały i budynki wszystkich ludów, w sklepie.
 
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}
@@ -510,8 +527,8 @@ advice.ore: Ruda leżała w zapasie. Tam nic nie daje.
 advice.faster: Byli szybsi. Obejrzyj całą planetę i zacznij od pustej strony.
 
 # THE MAP
-map.galaxies: Galaktyki
-map.tap-galaxy: Twoje planety: {won} z {all}. Dotknij galaktyki.
+map.tap-system: Twoje planety: {won} z {all}. Dotknij układu słonecznego.
+map.swipe: Twoje planety: {won} z {all}. Przesuń do innych galaktyk.
 map.tap-planet: Twoje planety: {won} z {all}. Dotknij planety.
 map.closed: Zamknięte
 map.win-first: Najpierw zdobądź: {planets}.
@@ -521,6 +538,11 @@ map.win: Zdobądź {galaxy}
 map.win-of: Zdobądź {needs} z {all}
 map.you-have: Masz
 map.you-get: Nagroda
+cloud.home: Rodzinne strony
+cloud.lost: Zguby
+cloud.swapped: Zamiana domów
+cloud.far: Hen daleko
+cloud.sky: Bezkres
 
 # THE WEEKLY PLANET
 week.name: Planeta tygodnia
@@ -596,8 +618,6 @@ store.price coins=few: {coins} monety
 store.price: {coins} monet
 
 # FREE PLAY
-free.planet: Planeta {number}
-free.number: Pod tym numerem zawsze ta sama planeta.
 free.size: Najpierw jej rozmiar.
 free.rivals: Teraz liczba rywali.
 free.sharp: Teraz spryt rywali.
@@ -625,6 +645,32 @@ guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
 guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
 
+# THE LOGBOOK
+logbook.title: Dziennik
+logbook.nobody: Jeszcze się nie znacie.
+logbook.nowhere: Jeszcze cię tam nie było.
+logbook.ring.1: Ja prowadzę rachubę planet. Ty prowadzisz nas.
+logbook.ring.2: Lud bazaltu znów jest jeden. Teraz zobaczymy, kto jeszcze jest w okolicy.
+logbook.ring.3: Kaptur leci teraz z nami. Nikt mnie nie pytał.
+logbook.ring.4: Wszyscy czegoś od ciebie chcieli. Prowadzę listę.
+logbook.hood.1: Nie patrz na mnie. Zachowuj się normalnie.
+logbook.hood.2: Nie usłyszałem „nie”. No to jestem.
+logbook.hood.3: W mojej wersji większość zrobiłem ja.
+logbook.machine.1: Posadzić. Podlać. Zebrać. Magazyn pełny.
+logbook.machine.2: Jedno światło włączone. Ktoś może wrócić do domu.
+logbook.officer.1: Poproszę przepustkę.
+logbook.officer.2: Formularz jest prawie dobry. Na „prawie” jest inny formularz.
+logbook.lady.1: Bez Państwa byłoby widać więcej.
+logbook.lady.2: Trochę w lewo. Tak. Do Państwa można przywyknąć.
+logbook.commander.1: Widzieli już Państwo nasze mury? Proszę się nie spieszyć.
+logbook.commander.2: Strona druga z dziewięćdziesięciu. Która wieża była najlepsza?
+logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
+logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
+logbook.saucer: Maszyny pracują dalej, choć w domu nikogo nie ma.
+logbook.tether: Stemplują formularze. Na pieczątkę też jest formularz.
+logbook.shell: Dbają, by nic nie psuło widoku, a ty w nim stoisz.
+logbook.fortress: Od stu lat budują mury i marzą choćby o jednym gościu.
+
 # WHO SPEAKS
 who.ring: Pierścień
 who.hood: Kaptur
@@ -640,6 +686,9 @@ who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
 who.level: Poziomica
+who.needle: Igła
+who.cage: Klatka
+who.plug: Wtyczka
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
@@ -711,9 +760,6 @@ said.gives: daje: {gift}
 said.coins: Monety, {now}
 said.page-before: Poprzednia strona
 said.next-page: Następna strona
-said.size: Rozmiar {size}
-said.rivals: Rywale {rivals}
-said.sharp: Spryt {sharp}
 said.number: Numer {number}
 
 # The web page.

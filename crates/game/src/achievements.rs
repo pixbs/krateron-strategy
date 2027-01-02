@@ -5,7 +5,7 @@ use std::fmt::Write;
 
 use rules::{Command, Cover, Event, FREE, Free, State, apply, galaxies, is_whole, planets};
 
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, Seat};
 use crate::save::Save;
 
 /// For the stores too. A line for each: its id, its points, and its steps if it takes more than one.
@@ -57,13 +57,17 @@ impl Save {
     /// The same for a match that the player has won.
     pub(crate) fn note_win(&mut self, game: &Match) {
         let free = Free::of(game.level());
+        // Where each has a level of its own, all of them.
+        let sharpest =
+            |seats: [Seat; 3]| seats.iter().all(|seat| matches!(seat, Seat::Nobody | Seat::Rival(3)));
+        let is_sharp = game.terms().seats.map_or(free.is_some_and(|free| free.sharp == 3), sharpest);
         let done = [
             ("whole", game.state().lost[PLAYER as usize] == 0),
             ("land", is_whole(game.state())),
             ("late", game.was_late()),
             ("moved", game.tally().bases > 0),
             ("rivals3", free.is_some_and(|free| free.rivals == 3)),
-            ("sharp3", free.is_some_and(|free| free.sharp == 3)),
+            ("sharp3", free.is_some() && is_sharp),
         ];
         self.done.extend(done.iter().filter(|(_, is_done)| *is_done).map(|(id, _)| String::from(*id)));
         if game.level() >= FREE {
@@ -119,7 +123,7 @@ impl Save {
 
 #[cfg(test)]
 mod tests {
-    use rules::{Level, Skill, read_levels};
+    use rules::{Galaxy, Level, Skill, read_levels};
 
     use super::*;
     use crate::match_::Terms;
@@ -223,7 +227,8 @@ mod tests {
         }
         let rich = all("best", 21, 90) + &all("hard", 5, 90);
         assert_eq!(far(&read(&(rich + "bought keep-units 6\n")), "coins30"), 30, "what was spent counts too");
-        for galaxy in galaxies() {
+        let has_one = |galaxy: &&Galaxy| LIST.contains(&format!("\n{} ", galaxy.id));
+        for galaxy in galaxies().iter().filter(has_one) {
             let last = galaxy.last();
             let others: String = planets()
                 .iter()
