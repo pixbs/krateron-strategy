@@ -148,8 +148,14 @@ impl Ear {
     }
 }
 
+/// Whose notes `who` has, and how many heights lower: the other ring speaks with the voice of the ring.
+fn voice(who: Who) -> (Who, i32) {
+    if who == Who::Other { (Who::Ring, 1) } else { (who, 0) }
+}
+
 /// The note `who` gives to the letter at `index` of a text, if that one is heard.
 fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
+    let (who, lower) = voice(who);
     VOICES.iter().find(|voice| voice.0 == who)?;
     let letter = text.chars().nth(index)?.to_ascii_lowercase();
     let last = index + 1 == text.chars().count();
@@ -196,7 +202,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
         Who::Kettle => (first - 1, 3.0 * through(text, index)),
         _ => (first, bow * far),
     };
-    let note = first + i32::from(own) + run.round() as i32 + moved;
+    let note = first + i32::from(own) + run.round() as i32 + moved - lower;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
     let second = match who {
         Who::Siren => !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry),
@@ -233,7 +239,7 @@ fn flat(mood: Mood, letter: char, word: usize) -> u8 {
 impl Output {
     /// Somebody is about to speak: a shell loads the notes while they come.
     pub(crate) fn will_speak(&mut self, who: Who) {
-        self.speaker = Some(who);
+        self.speaker = Some(voice(who).0);
     }
 
     /// The letters of `text` from `before` to `now` appear. However many they are, one is heard.
@@ -383,6 +389,13 @@ mod tests {
         let notes = [0, 11, 12, 14, 25, 26].map(|at| super::note(Who::Kettle, Mood::Calm, text, at));
         let sentence = [3, 6, super::MARK].map(|note| Some(Sound::Voice(Who::Kettle, note)));
         assert_eq!((&notes[..3], &notes[3..]), (&sentence[..], &sentence[..]));
+    }
+
+    #[test]
+    fn the_other_ring_is_the_ring_a_step_lower() {
+        let note = |who| super::note(who, Mood::Calm, "a", 0);
+        let notes = [4, 3].map(|note| Some(Sound::Voice(Who::Ring, note)));
+        assert_eq!([note(Who::Ring), note(Who::Other)], notes);
     }
 
     #[test]

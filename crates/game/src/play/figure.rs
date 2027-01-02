@@ -25,6 +25,7 @@ const REACH: i32 = 176;
 fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
         Figure::Ring => (word!("who.ring"), Some(Who::Ring)),
+        Figure::Other => (word!("who.ring"), Some(Who::Other)),
         Figure::Hood => (word!("who.hood"), Some(Who::Hood)),
         Figure::Machine => (word!("who.machine"), Some(Who::Lid)),
         Figure::Officer => (word!("who.officer"), Some(Who::Cap)),

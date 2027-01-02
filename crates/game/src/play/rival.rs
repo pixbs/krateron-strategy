@@ -116,10 +116,18 @@ impl Watch {
     }
 
     /// Goes on by some seconds: one more command is chosen, and what was chosen is shown. After the last one the planet
-    /// goes back. `speed`: 1 to 3, the setting.
-    pub fn step(&mut self, game: &mut Match, stage: &mut Stage, seconds: f64, speed: u8, still: bool) {
+    /// goes back. `speed`: 1 to 3, and whether the planet turns to his moves: the settings.
+    pub fn step(
+        &mut self,
+        game: &mut Match,
+        stage: &mut Stage,
+        seconds: f64,
+        (speed, follow): (u8, bool),
+        still: bool,
+    ) {
+        self.free |= !follow;
         self.go(game, stage, seconds, speed, still);
-        if game.state().side == PLAYER && game.winner().is_none() {
+        if follow && game.state().side == PLAYER && game.winner().is_none() {
             let of = |loss: Loss| loss.tiles(game.lost());
             stage.go_back(&[of(Loss::Bases), of(Loss::Units), of(Loss::Land)].concat());
         }
@@ -672,6 +680,21 @@ mod tests {
         let rests = table.stage().view();
         (0..60).for_each(|_| table.frame());
         assert_eq!(table.stage().view(), rests, "without a touch it stands still");
+    }
+
+    #[test]
+    fn without_follow_the_planet_stays_where_the_player_left_it() {
+        let mut table = Table::new(attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7"));
+        table.shared.save.settings.follow = false;
+        table.play.frame(&mut table.shared, 0.0, &mut table.picture);
+        let left = table.stage().view();
+        while table.runs() {
+            table.frame();
+            assert_eq!(table.stage().view(), left, "after {} s", table.seconds);
+        }
+        (0..40).for_each(|_| table.frame());
+        assert!(!table.game().lost().units.is_empty(), "there was something to go to");
+        assert_eq!(table.stage().view(), left);
     }
 
     #[test]

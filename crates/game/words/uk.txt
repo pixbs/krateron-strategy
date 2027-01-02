@@ -111,6 +111,7 @@ key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Стежити
 key.talks-once: Діалоги один раз
 key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги

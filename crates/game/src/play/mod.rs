@@ -725,7 +725,8 @@ impl Play {
             return false;
         }
         let watch = self.watch.get_or_insert_default();
-        watch.step(game, stage, seconds, shared.save.settings.rival, shared.still);
+        let settings = &shared.save.settings;
+        watch.step(game, stage, seconds, (settings.rival, settings.follow), shared.still);
         shared.output.soft.append(&mut watch.sounds);
         if his(game) {
             return true;
