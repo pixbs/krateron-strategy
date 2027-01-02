@@ -686,6 +686,7 @@ who.bellows: Міх
 who.level: Ватерпас
 who.needle: Голка
 who.cage: Клітка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
