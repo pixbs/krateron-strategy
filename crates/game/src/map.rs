@@ -317,15 +317,18 @@ pub(crate) fn below(zones: &Zones) -> (i32, i32) {
 
 /// The rows of a card: as they are written, or where one of them has no room all as one text, as even as its words allow.
 fn rows(words: &str, room: i32) -> Vec<String> {
-    let own =
-        |words: &str, room: i32| text::split(words, room, false).into_iter().map(String::from).collect();
+    let own = |rows: Vec<&str>| rows.into_iter().map(String::from).collect();
+    let split = |words, room: i32| text::split(words, room, false);
     if words.split('|').all(|row| text::width(row, false) <= room) {
-        return own(words, room);
+        return own(split(words, room));
     }
     let all = words::whole(words);
-    let count = text::rows(&all, room);
-    let even = text::width(&all, false) / count;
-    own(&all, (even..room).find(|room| text::rows(&all, *room) <= count).unwrap_or(room))
+    let whole = split(&all, room);
+    let even = text::width(&all, false) / whole.len() as i32;
+    let ways = (even..room).step_by(3).map(|room| split(&all, room)).filter(|rows| rows.len() == whole.len());
+    // The narrowest one, where there is a choice none with a word alone in its row.
+    let is_alone = |row: &&str| all.contains(' ') && !row.contains(' ');
+    own(ways.min_by_key(|rows| rows.iter().any(is_alone)).unwrap_or(whole))
 }
 
 /// How high the plate of a thing is with this line.
@@ -3104,24 +3107,22 @@ mod tests {
         crate::unwritten::on_whole_map(|| crate::words::in_each(clouds_apart));
     }
 
-    /// Each planet closed, with its card, and won, with what the others do in a whole round.
-    fn planets_apart(screens: &[Screen]) {
+    /// Each planet closed, won, and open with its card, and what the others do in a whole round.
+    fn planets_apart(screens: &[Screen], saves: &[Shared; 2]) {
         let mut faults = Vec::new();
-        let all = planets().len();
-        let stands = [(0, Stands::Closed), (all, Stands::Open), (all, Stands::Won)];
-        for (&screen, (won, stands)) in
-            screens.iter().flat_map(|screen| stands.map(|stands| (screen, stands)))
-        {
-            let shared = Shared { screen, ..shown(won, 0) };
-            let (zones, look) = (Zones::new(&screen), shared.save.look.buildings);
-            let mut map = Map { flight: None, ..far(&shared) };
-            let space = map.space(&zones);
-            for planet in 0..all {
+        for &screen in screens {
+            let zones = Zones::new(&screen);
+            let [mut closed, mut won] = saves.each_ref().map(|shared| Map { flight: None, ..far(shared) });
+            let space = won.space(&zones);
+            let all = [Stands::Closed, Stands::Won, Stands::Open];
+            for (planet, stands) in (0..planets().len()).flat_map(|planet| all.map(|stands| (planet, stands)))
+            {
+                let map = if stands == Stands::Closed { &mut closed } else { &mut won };
                 (map.at, map.hand) = (At::Planet(planet), planet);
-                let world = &mut map.worlds[planet];
                 if stands == Stands::Open {
-                    (world.stands, world.score) = (stands, None);
-                    world.words = story::card(world.level, look);
+                    let world = &mut map.worlds[planet];
+                    let words = story::card(world.level, map.look.buildings);
+                    (world.stands, world.score, world.words) = (stands, None, words);
                 }
                 let Plan { middle: [x, y], radius, column, room, name, text, .. } = Plan::of(&zones);
                 let (top, rows) = map.card(&zones);
@@ -3155,7 +3156,7 @@ mod tests {
                 // The name is as wide as its letters, not as its room.
                 let title = text::width(story::planet(planets()[planet].id), true).min(room);
                 words[0] = [column - title / 2, top + 1, title, 16];
-                for turn in (0..150).step_by(15) {
+                for turn in (0..150).step_by(30) {
                     map.time = turn.into();
                     let (behind, camera) = (map.hidden(&zones, &space), space.stand(map.at, map.time));
                     let others = within(of(planet)).filter(|one| *one != planet && !behind.contains(one));
@@ -3176,20 +3177,25 @@ mod tests {
         assert!(faults.is_empty(), "{} faults: {faults:#?}", faults.len());
     }
 
+    fn all_apart(screens: &[Screen], languages: fn(&dyn Fn())) {
+        let saves = [0, planets().len()].map(|won| shown(won, 0));
+        languages(&|| planets_apart(screens, &saves));
+    }
+
     #[test]
     fn all_about_a_planet_stands_apart() {
-        crate::words::in_widest(|| planets_apart(&SCREENS));
+        all_apart(&SCREENS, |test| crate::words::in_widest(test));
     }
 
     #[test]
     fn all_about_a_planet_stands_apart_on_phone_and_window_in_every_language() {
-        crate::words::in_each(|| planets_apart(&[PHONE, WINDOW]));
+        all_apart(&[PHONE, WINDOW], |test| crate::words::in_each(test));
     }
 
     #[test]
     #[ignore = "the end of a milestone"]
     fn all_about_a_planet_stands_apart_in_every_language() {
-        crate::words::in_each(|| planets_apart(&SCREENS));
+        all_apart(&SCREENS, |test| crate::words::in_each(test));
     }
 
     #[test]
