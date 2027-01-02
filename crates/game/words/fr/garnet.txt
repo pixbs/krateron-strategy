@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Ça fait une défaite. Je l’ai notée. Reviens, et
 
 planet.125: Le comptage
 planet.125.card: Ils comptent les aiguilles.|Leur anneau se dit Anneau.
-planet.125.start.1.other: 4 212 aiguilles jusqu’ici. Chacune nous rapporte 2 de minerai quand on marche dessus. N’y touche pas, s’il te plaît. Elles sont comptées.
+planet.125.start.1.other: 4 212 aiguilles jusqu’ici. Chacune nous rapporte 2 de minerai quand on y marche. N’y touche pas, s’il te plaît. Elles sont comptées.
 planet.125.start.2.ring: Ils comptent une aiguille en marchant dessus. Après, elle n’est plus là. Le nombre n’est donc jamais juste.
 planet.125.start.3.other: Il est juste à chaque fois. Pendant un instant.
 planet.125.start.4.ring: C’était mon idée, alors on arrête. Dégage la ceinture d’aiguilles avant eux et pose des panneaux. Sur terrain entretenu, rien ne pousse.
