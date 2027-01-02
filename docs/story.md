@@ -88,7 +88,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | [Agate](systems/agate.md) | The open cage | Tracks, Mist, White on white, in any order | Where it began | Cage | the watchers of the bird | a quiet search for a bird that cannot be found by looking |
 | [Coral](systems/coral.md) | The statue | The viewing, The away team, in any order | The exchange | Plug | whoever is on the line | each connection is wrong, and Plug is sure that the people are |
 | [Garnet](systems/garnet.md) | The count | The recount, Left and right, in any order | The odd one | the other Ring | the other half of basalt, and its halves | two of the same, and each has said it first |
-| [Krateron](systems/krateron.md) | none | The line, Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
+| [Krateron](systems/krateron.md) | The line | Three lights, Moving day, The presents, in any order | Krateron | everybody | everybody | the one who never says a word has promised one planet to all |
 
 - "So it is not a no" is said when Hood joins, and as the last line of the game. Nowhere between.
 - The light: Galena leaves one on for somebody who may come home, Mica keeps it on for somebody who came, Krateron switches all on for everybody.
