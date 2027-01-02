@@ -251,9 +251,11 @@ fn free(says: &[Page], zones: &Zones) -> [i32; 4] {
     [left + ASIDE, zones.top + 3 * ASIDE, right - ASIDE, low - ASIDE]
 }
 
-/// Where a tile and what stands around it lie free above a plate.
+/// Where a tile and what stands around it lie free above a plate. In a low window as much space below it would be at
+/// the upper rim.
 pub(super) fn above(zones: &Zones, plate: i32) -> [i32; 4] {
-    [ASIDE, zones.top + 3 * ASIDE, zones.width - ASIDE, plate - 3 * ASIDE]
+    let below = if zones.low() { ASIDE } else { 3 * ASIDE };
+    [ASIDE, zones.top + 3 * ASIDE, zones.width - ASIDE, plate - below]
 }
 
 /// A planet of the map after its first turn, in which blue does this.

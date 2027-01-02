@@ -58,8 +58,8 @@ planets21.name: Yirmi bir
 planets21.text: 21 gezegen kazan
 planets50.name: Elli
 planets50.text: 50 gezegen kazan
-planets75.name: Yetmiş beş
-planets75.text: 75 gezegen kazan
+planets100.name: Yüz
+planets100.text: 100 gezegen kazan
 hard1.name: Bir daha
 hard1.text: İkinci ziyarette bir gezegen kazan
 hard10.name: Daha çetin

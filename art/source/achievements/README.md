@@ -37,7 +37,7 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 | something built or learnt | the picture the game gives for it on "You have" | `tiles.txt`, `figures.txt`, `units.txt` |
 | units, taken or met | their signs over a tile, in the colour of their side, with the sign the game uses for it | `signs-big.txt`, `signs.txt` |
 | planets won | planets of the map, red where the land is the player's: one, two or three | `planet-1.png` to `planet-3.png` |
-| the same in another way of playing | the same planets, and a small key of the game at the lower right: the skull for a second visit, the disc for free play, the turning arrow for the week, the keys of the map for 50 and 75, the house for the planet that is home | `signs.txt` |
+| the same in another way of playing | the same planets, and a small key of the game at the lower right: the skull for a second visit, the disc for free play, the turning arrow for the week, the keys of the map for 50 and 100, the house for the planet that is home | `signs.txt` |
 
 ## Never
 
@@ -136,7 +136,7 @@ As of 2026-12-31. Not changed without the owner.
 | `krateron` | Promised to everybody | one planet, the house |
 | `planets21` | Twenty-one | three planets |
 | `planets50` | Fifty | two planets, the key of a galaxy |
-| `planets75` | Seventy-five | three planets, the key of all galaxies |
+| `planets100` | One hundred | three planets, the key of all galaxies |
 | `hard1` | Once more | one planet, the skull |
 | `hard10` | Sharper | two planets, the skull |
 | `hard21` | Sharpest | three planets, the skull |
