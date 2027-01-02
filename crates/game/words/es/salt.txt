@@ -1,0 +1,91 @@
+# Salt, the inn of the station. Kettle is Tetera, `ella`. Ring calls her `la posadera`.
+# She says `tú` to one, `ustedes` to all. Ring would say `usted` to her, and says `tú` to Hood and the player.
+# Her sentences: short, warm, bossy, as at her own table. Thin is `en los huesos`, which tells no gender of the player.
+# Our people with her are `huéspedes`, one of them is `ese`, `él`. A round is a `turno`. The back garden is a `huerto`,
+# a store room a `despensa`. Words that hold in Spain and in America: `frasco`, `champiñones`, `estante`.
+galaxy.salt: Sal
+galaxy.salt.loss.1.kettle: ¿Te quedas? Qué bien. Pongo un plato más.
+
+planet.80: La cocina
+planet.80.card: Los nuestros entraron a comer.|Siguen sentados a la mesa.
+planet.80.start.1.ring: Una vez al año, los pueblos se cambian las casas. A algunos de los nuestros les tocó una posada. Entraron a comer hace nueve días.
+planet.80.start.2.kettle: ¡Más huéspedes! Siéntense, siéntense. Están en los huesos. Los tres.
+planet.80.start.3.ring: Yo soy un anillo.
+planet.80.start.4.kettle: Un anillo en los huesos. Ya viene la sopa.
+planet.80.start.5.ring: La posadera alimenta a sus huéspedes con esos paneles. El rango 1 puede tomar paneles. Toma uno, y un huésped se levanta.
+planet.80.claim.1.ring: Con nueve días de sopa, los huéspedes son rango 2. No puedes tomarlos, y están muy llenos para pelear. Pero cada uno come 2 de energía.
+planet.80.rival.1.ring: Vienen más huéspedes. Donde hay una marca, uno se sienta el próximo turno. Pon ahí una unidad antes, y se queda fuera.
+planet.80.midway.1.kettle: Veo muy flacas a tus unidades. Les mandé sopa. No me des las gracias.
+planet.80.midway.2.ring: Nos dio 10 de energía. No pedimos nada.
+planet.80.midway.3.hood: Yo sí.
+planet.80.win.1.kettle: Se levantan. ¿Le pasaba algo a la sopa?
+planet.80.win.2.ring: La sopa estaba bien. Tienen que volver a casa.
+planet.80.win.3.kettle: ¿Con el estómago vacío? Los demás están en el sótano y en el huerto. Les preparo algo para llevar.
+planet.80.again.1.kettle: Tú otra vez. Qué bien. Sigues en los huesos. Ya tengo el fuego encendido.
+planet.80.hardstart.1.kettle: Cociné otra vez. El olor llegó a todas partes, y no queda una silla libre.
+planet.80.hardstart.2.ring: Volvieron ellos solos. Y vienen descansados, así que esta vez se defienden.
+planet.80.visit.1.kettle: Ojo con la plancha, que quema.|También es el suelo.
+
+planet.81: El sótano
+planet.81.card: El resto bajó por un frasco.|Abajo hay tres despensas.
+planet.81.start.1.ring: Los demás bajaron al sótano por un frasco. Abajo hace frío, está oscuro y todo es hielo. Dicen que es como estar en casa.
+planet.81.start.2.kettle: No abran los frascos de ahí abajo. Son para los huéspedes.
+planet.81.start.3.ring: Los huéspedes somos nosotros.
+planet.81.start.4.kettle: Entonces ábranlos.
+planet.81.start.5.ring: Los nuestros están en tres despensas, cada una con una base. El rango 2 toma bases. Cada una que cae nos da 6 de mineral de sus frascos.
+planet.81.midway.1.kettle: Esas eran las ciruelas. Tienen cuarenta años. ¿Siguen buenas?
+planet.81.midway.2.hood: Buenísimas.
+planet.81.midway2.1.kettle: Los pepinillos. Nadie encuentra nunca los pepinillos.
+planet.81.midway3.1.kettle: El último estante. De ese ya ni me acordaba. ¿Y ahí qué hay?
+planet.81.midway3.2.hood: Más ciruelas.
+planet.81.win.1.kettle: Tres despensas, y no queda un frasco cerrado. Cuarenta años de ciruelas.
+planet.81.win.2.hood: Treinta y nueve. Un año fue de pepinillos.
+planet.81.win.3.kettle: Los contaste. Nadie los cuenta nunca. Ahora suban, todos. Seguro que tienen hambre.
+planet.81.again.1.kettle: Los estantes están llenos otra vez. Vacíos me daban pena.
+planet.81.hardstart.1.kettle: Volví a llenar los estantes. Esta vez los huéspedes se sentaron justo encima de los frascos.
+planet.81.hardstart.2.ring: Ahora hay dos unidades en cada despensa, y una es rango 2. Y los frascos nuevos son pequeños: 4 de mineral.
+planet.81.visit.1.kettle: Te guardé un frasco.|Lleva tu nombre.
+
+planet.82: El huerto
+planet.82.card: Salieron a tomar el aire.|Les crecieron champiñones.
+planet.82.start.1.kettle: Los que aún podían caminar salieron al huerto. Solo a tomar el aire. De eso hace una semana.
+planet.82.start.2.hood: Uno tiene un champiñón en la cabeza.
+planet.82.start.3.kettle: Ese es de los buenos. No lo arranques. Todavía no está listo.
+planet.82.start.4.ring: Los nuestros están bajo los champiñones, en tres lugares. Termina tu jugada en uno: el que esté debajo se levanta y va contigo.
+planet.82.start.5.ring: Después toma el huerto. Los huéspedes que siguen en pie también lo quieren, y son más que nosotros. Saca primero a los nuestros.
+planet.82.midway.1.kettle: Ya lo arrancaste. Y no estaba listo.
+planet.82.midway.2.hood: El de debajo sí.
+planet.82.midway2.1.kettle: Ese se tomaba dos platos al día. Se le nota.
+planet.82.midway2.2.ring: Es rango 2.
+planet.82.midway3.1.hood: Este estaba dormido.
+planet.82.midway3.2.kettle: Es el que se acabó las ciruelas.
+planet.82.win.1.kettle: Me limpiaste todo el huerto. Nadie lo hacía desde que ellos se sentaron ahí.
+planet.82.win.2.kettle: Y todo lo que arrancaste ya está en la olla. Así que se quedan a cenar.
+planet.82.win.3.ring: Nos llevamos a los nuestros y nos vamos.
+planet.82.win.4.hood: Después de cenar.
+planet.82.again.1.kettle: Ya creció todo otra vez. La gente sale a tomar el aire, y luego se sienta.
+planet.82.hardstart.1.kettle: No me dejaste ni un champiñón. Así que planté más, y los tuyos salieron a verlos.
+planet.82.hardstart.2.ring: Los nuestros están debajo otra vez. Y ahora los demás huéspedes están despiertos, y conocen el Rango 2.
+planet.82.visit.1.kettle: Los champiñones están listos.|Puedes arrancar uno.
+
+planet.83: El comedor
+planet.83.card: Una cena de despedida.|Nueve platos. Nadie se va.
+planet.83.start.1.kettle: Por fin todos en la misma mesa. Nadie se va a casa sin la cena de despedida. Nueve platos.
+planet.83.start.2.hood: ¿Alguien ha llegado alguna vez al último?
+planet.83.start.3.kettle: Esta es la posada de una estación. Mis huéspedes esperan su puerta cuarenta años. Yo no sé servir poquito.
+planet.83.start.4.ring: Aquí el terreno no cuenta. Mantén una base en pie durante 9 turnos, y todos los nuestros podrán levantarse.
+planet.83.start.5.ring: Cada plato entra por las dos puertas, y cada uno es más grande que el anterior.
+planet.83.rival.1.ring: Sus meseros también comieron. Sin energía, aguantan un turno más antes de apagarse.
+planet.83.midway.1.kettle: Esa era la sopa.
+planet.83.midway.2.hood: ¿Todo eso era la sopa?
+planet.83.win.1.kettle: El último plato. Nadie había llegado nunca al último plato.
+planet.83.win.2.kettle: Entonces ya están llenos. Entonces ya se van todos.
+planet.83.win.3.ring: Los nuestros reservaron la misma mesa para el año que viene. Todos.
+planet.83.win.4.kettle: ¡Todos! Entonces toma esto para el camino. Con esto, una unidad sin energía sigue encendida un turno más.
+planet.83.win.5.ring: Es la habilidad Rescoldo. Desde ahora puedes aprenderla.
+planet.83.win.6.hood: El rescoldo lo llevo yo.
+planet.83.win.7.ring: No.
+planet.83.again.1.kettle: Tu mesa está libre. Siempre está libre. No se la doy a nadie más.
+planet.83.hardstart.1.kettle: Un menú nuevo. Doce platos. Lo escribí para ti.
+planet.83.hardstart.2.ring: Entonces son 12 turnos. Y el primer plato ya viene en camino.
+planet.83.visit.1.kettle: Tu silla sigue caliente.|De eso me encargué yo.

@@ -1,0 +1,91 @@
+# Salt, the inn of the station. Kettle is Chaleira, "ela". Ring calls her "a dona da pousada".
+# She says "você" to one, "vocês" to all, with the plain verb of home: "leva", "não colhe". Ring would say "a senhora" to her.
+# Her sentences: short, warm, bossy, as at her own table. Thin is "pele e osso", which tells no gender of the player.
+# Our people with her are "hóspedes", one of them is "ele", "esse". A round is a "turno". A jar is a "pote",
+# a store room a "despensa", a course a "prato", the back garden "quintal".
+galaxy.salt: Sal
+galaxy.salt.loss.1.kettle: Vai ficar? Que bom. Vou pôr mais um prato na mesa.
+
+planet.80: Cozinha
+planet.80.card: Os nossos entraram para comer.|Ainda não saíram da mesa.
+planet.80.start.1.ring: Uma vez por ano, os povos trocam de casa. Alguns dos nossos ficaram com uma pousada. Entraram só para comer, há nove dias.
+planet.80.start.2.kettle: Mais hóspedes! Sentem, sentem. Vocês estão só pele e osso. Os três.
+planet.80.start.3.ring: Eu sou um anel.
+planet.80.start.4.kettle: Um anel só pele e osso. A sopa já vem.
+planet.80.start.5.ring: A dona da pousada alimenta os hóspedes com esses painéis. A patente 1 pode tomar painéis. Tome um, e um hóspede se levanta.
+planet.80.claim.1.ring: Com nove dias de sopa, os hóspedes são patente 2. Não dá para tomá-los, e estão cheios demais para lutar. Mas cada um come 2 de energia.
+planet.80.rival.1.ring: Vêm mais hóspedes por aí. Onde há uma marca, um deles senta no próximo turno. Ponha uma unidade ali antes, e ele fica de fora.
+planet.80.midway.1.kettle: Suas unidades estão tão magrinhas. Mandei sopa para elas. Não precisa agradecer.
+planet.80.midway.2.ring: Ela nos deu 10 de energia. Nós não pedimos nada.
+planet.80.midway.3.hood: Eu pedi.
+planet.80.win.1.kettle: Estão se levantando. A sopa estava ruim?
+planet.80.win.2.ring: A sopa estava boa. Eles precisam voltar para casa.
+planet.80.win.3.kettle: De barriga vazia? Os outros estão no porão e no quintal. Vou fazer uma marmita para vocês.
+planet.80.again.1.kettle: Você de novo. Que bom. Continua só pele e osso. O fogão já está aceso.
+planet.80.hardstart.1.kettle: Cozinhei de novo. O cheiro foi longe, e não sobrou uma cadeira vazia.
+planet.80.hardstart.2.ring: Eles voltaram por conta própria. E descansados: desta vez, eles reagem.
+planet.80.visit.1.kettle: Cuidado com a chapa quente.|Ela também é o chão.
+
+planet.81: Porão
+planet.81.card: O resto foi buscar um pote.|O porão tem três despensas.
+planet.81.start.1.ring: Os outros desceram ao porão para buscar um pote. Lá é frio, escuro e tudo é gelo. Dizem que é como estar em casa.
+planet.81.start.2.kettle: Não abram os potes lá embaixo. São para os hóspedes.
+planet.81.start.3.ring: Os hóspedes somos nós.
+planet.81.start.4.kettle: Então podem abrir.
+planet.81.start.5.ring: Os nossos estão em três despensas, cada uma com uma base. A patente 2 toma bases. Cada base que cai nos dá 6 de minério dos potes.
+planet.81.midway.1.kettle: Esse era o pote de ameixa. Tem quarenta anos. Ainda está bom?
+planet.81.midway.2.hood: Está ótimo.
+planet.81.midway2.1.kettle: Os picles. Ninguém nunca acha os picles.
+planet.81.midway3.1.kettle: A última prateleira. Dessa eu já nem lembrava. O que tem aí?
+planet.81.midway3.2.hood: Mais ameixa.
+planet.81.win.1.kettle: Três despensas, e não sobrou um pote fechado. Quarenta anos de ameixa.
+planet.81.win.2.hood: Trinta e nove. Um ano foi de picles.
+planet.81.win.3.kettle: Você contou. Ninguém nunca conta. Agora subam, todo mundo. Vocês devem estar com fome.
+planet.81.again.1.kettle: As prateleiras estão cheias de novo. Vazias, elas me davam dó.
+planet.81.hardstart.1.kettle: Enchi as prateleiras de novo. Desta vez, os hóspedes sentaram bem em cima dos potes.
+planet.81.hardstart.2.ring: Agora são duas unidades em cada despensa, e uma é patente 2. E os potes novos são pequenos: 4 de minério.
+planet.81.visit.1.kettle: Guardei um pote para você.|Está com o seu nome.
+
+planet.82: Quintal
+planet.82.card: Saíram para tomar um ar.|Nasceu cogumelo em cima deles.
+planet.82.start.1.kettle: Quem ainda conseguia andar saiu para o quintal. Só para tomar um ar. Isso foi há uma semana.
+planet.82.start.2.hood: Um deles está com um cogumelo na cabeça.
+planet.82.start.3.kettle: Esse é dos bons. Não colha. Ainda não está pronto.
+planet.82.start.4.ring: Os nossos estão embaixo dos cogumelos, em três lugares. Termine uma jogada em um deles: quem está ali se levanta e vem com você.
+planet.82.start.5.ring: Depois tome o quintal. Os hóspedes que ainda estão de pé também o querem, e são mais que nós. Então busque primeiro os nossos.
+planet.82.midway.1.kettle: Você colheu esse. Não estava pronto.
+planet.82.midway.2.hood: O de baixo estava.
+planet.82.midway2.1.kettle: Esse aí tomava dois pratos por dia. Dá para ver.
+planet.82.midway2.2.ring: Ele é patente 2.
+planet.82.midway3.1.hood: Este aqui estava dormindo.
+planet.82.midway3.2.kettle: Foi ele que acabou com as ameixas.
+planet.82.win.1.kettle: Você limpou meu quintal inteiro. Ninguém fazia isso desde que eles sentaram ali.
+planet.82.win.2.kettle: E tudo o que você colheu já está na panela. Então vocês ficam para o jantar.
+planet.82.win.3.ring: Vamos pegar os nossos e ir embora.
+planet.82.win.4.hood: Depois do jantar.
+planet.82.again.1.kettle: Cresceu tudo de novo. O pessoal sai para tomar um ar, e aí senta.
+planet.82.hardstart.1.kettle: Você não me deixou nenhum cogumelo. Então plantei outros, e a sua gente saiu para ver.
+planet.82.hardstart.2.ring: Os nossos estão embaixo deles de novo. E desta vez os outros hóspedes estão acordados, e conhecem a Patente 2.
+planet.82.visit.1.kettle: Os cogumelos estão prontos.|Pode colher um.
+
+planet.83: Salão
+planet.83.card: Um jantar de despedida.|Nove pratos. Ninguém levanta.
+planet.83.start.1.kettle: Enfim, todo mundo na mesma mesa. Ninguém vai para casa sem o jantar de despedida. São nove pratos.
+planet.83.start.2.hood: Alguém já chegou ao último?
+planet.83.start.3.kettle: Aqui é a pousada de uma estação. Meus hóspedes esperam quarenta anos pelo portão. Comida pouca eu não sei fazer.
+planet.83.start.4.ring: Aqui a terra não conta. Mantenha uma base de pé por 9 turnos, e todos os nossos vão poder se levantar.
+planet.83.start.5.ring: Cada prato entra pelas duas portas, e cada um é maior que o anterior.
+planet.83.rival.1.ring: Os garçons dela também comeram. Sem energia, aguentam mais um turno antes de se apagar.
+planet.83.midway.1.kettle: Essa era a sopa.
+planet.83.midway.2.hood: Tudo isso era a sopa?
+planet.83.win.1.kettle: O último prato. Ninguém nunca tinha chegado ao último prato.
+planet.83.win.2.kettle: Então ninguém mais está com fome. Então vocês todos já vão embora.
+planet.83.win.3.ring: Os nossos reservaram a mesma mesa para o ano que vem. Todos eles.
+planet.83.win.4.kettle: Todos! Então leve isto para a viagem. Com isto, uma unidade sem energia fica acesa mais um turno.
+planet.83.win.5.ring: É a técnica Brasa. A partir de agora, você pode aprendê-la.
+planet.83.win.6.hood: Eu levo a brasa.
+planet.83.win.7.ring: Não.
+planet.83.again.1.kettle: Sua mesa está livre. Está sempre livre. Não dou para mais ninguém.
+planet.83.hardstart.1.kettle: Cardápio novo. Doze pratos. Fiz para você.
+planet.83.hardstart.2.ring: Então são 12 turnos. E o primeiro prato já está a caminho.
+planet.83.visit.1.kettle: Sua cadeira ainda está quente.|Eu cuidei disso.

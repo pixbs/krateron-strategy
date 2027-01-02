@@ -1,0 +1,225 @@
+# Salt, the inn. The form of the lines: `map.txt`.
+# 80: a guest eats 2 and his chair gives 1. Seven of them, their chairs, three panels and the base: 14 eaten, 14 given.
+# 82: a patch has two tiles. Whichever is taken first, the one who sat there stands up on the other.
+checked
+star two 15
+
+say loss kettle glad
+
+level 80
+coins 1
+par 10
+race blue tether basalt
+ground lava
+colours copper
+north
+say start ring calm
+say start kettle glad
+say start ring calm
+say start kettle glad
+say start ring thinking panels
+say claim ring calm
+say rival ring worried
+say midway kettle glad
+say midway ring thinking
+say midway hood glad
+say win kettle surprised
+say win ring calm
+say win kettle worried
+say again kettle glad
+say hardstart kettle glad
+say hardstart ring low
+say visit kettle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue
+learnt red rank2
+spread 0
+goal land 55 turns 2
+stock red 4 2
+stock blue 2 0
+rival blue still hostility 0
+land 2-4 7-8 11 22-24 58-65 67 108 148 103-104 117-118 120-122
+red 64 122 104 120
+blue 4 61 3 24 8 60 11 59 2 23 22
+base 4 64
+panels 11 59 22
+red rank1 122 104 120
+blue rank2 3 8 24 60 61 2 23
+when round 4 energy red 10
+wave 3 blue rank1 7 58 65 148
+wave 5 blue rank1 62 63 67 108
+wave 7 blue rank1 122 104
+hard goal land 60 turns 3
+hard rival blue random hostility 20
+hard wave 5 blue rank1 7 58
+hard stock red 6 6
+hard par 9
+
+level 81
+after 80
+coins 2
+par 7
+race blue tether basalt
+ground ice
+colours copper
+north
+say start ring calm
+say start kettle worried
+say start ring calm
+say start kettle glad
+say start ring thinking base
+say midway kettle worried
+say midway hood glad
+say midway2 kettle surprised
+say midway3 kettle thinking
+say midway3 hood glad
+say win kettle low
+say win hood calm
+say win kettle glad
+say again kettle glad
+say hardstart kettle worried
+say hardstart ring low
+say visit kettle calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 70 turns 3
+stock red 6 8
+stock blue 2 4
+rival blue short hostility 40
+land 91-95 96-99 160 183 155 181 101 103 104 105 230 223 225-227 87 167 5 4 35 33 3 34
+red 95 99 160 183 155 181
+blue 103 104 105 230 226 227 87 167 4 33 35 34
+base 181 104 227 35
+red rank1 95 99
+blue rank1 103 226 4
+when base 104 falls ore red 6
+when base 227 falls ore red 6
+when base 35 falls ore red 6
+hard stock blue 0 4
+hard rival blue random hostility 60
+hard blue rank1 103 226 4
+hard blue rank2 105 87 33
+hard when base 104 falls ore red 4
+hard when base 227 falls ore red 4
+hard when base 35 falls ore red 4
+hard par 8
+
+level 82
+after 80
+coins 2
+par 9
+race blue tether basalt
+ground moss
+colours copper
+north
+say start kettle calm
+say start hood surprised
+say start kettle glad
+say start ring thinking
+say start ring calm
+say midway kettle surprised
+say midway hood glad
+say midway2 kettle glad
+say midway2 ring surprised
+say midway3 hood surprised
+say midway3 kettle calm
+say win kettle surprised
+say win kettle glad
+say win ring calm
+say win hood glad
+say again kettle calm
+say hardstart kettle glad
+say hardstart ring low
+say visit kettle calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+spread 0
+goal land 60 turns 3
+stock red 0 2
+stock blue 7 6
+rival blue short hostility 40
+land 22 3 24 4 2 23 8 60 7 58 11 65 68 66 69 59 148 149 147 111 63 67 108 64 122 104 120 121 103 107 151 152 57 113 6 10
+red 120 121 103 122 104 64 63
+blue 22 3 24 4 2 23 8 60 58
+base 64 22
+spires 151 152 57 113 6 10
+red rank1 63
+blue rank1 8 60 4
+when tile 152 taken red rank1 151
+when tile 113 taken red rank2 57
+when tile 10 taken red rank1 6
+when tile 151 taken red rank1 152
+when tile 57 taken red rank2 113
+when tile 6 taken red rank1 10
+hard learnt blue rank2
+hard stock blue 6 6
+hard par 10
+
+level 83
+after 81 82
+gives ember
+coins 2
+race blue tether basalt
+ground pearl
+colours copper
+north
+say start kettle glad
+say start hood worried
+say start kettle calm
+say start ring thinking
+say start ring calm
+say rival ring thinking
+say midway kettle glad
+say midway hood alarm
+say win kettle surprised
+say win kettle low
+say win ring calm
+say win kettle glad
+say win ring glad
+say win hood glad
+say win ring calm
+say again kettle glad
+say hardstart kettle glad
+say hardstart ring low
+say visit kettle calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 panels bright ember
+learnt red rank2
+learnt blue rank2 panels bright ember
+spread 0
+goal hold 9
+stock red 6 8
+stock blue 6 6
+rival blue short hostility 60
+land 91-94 96-98 222-224 100-102 226 225 164 103 227 19 105 20 18 16 84 169 79-80 83
+red 92 91 93 96 97 98 223 224 94
+blue 19 105 20 18 16 84 169 80 79 83
+base 92 19 84
+red rank1 97 223
+red rank2 93
+blue rank2 105 169
+wave 2 blue rank1 18 79
+wave 4 blue rank1 105 169 18 79
+wave 6 blue rank1 18 79
+wave 6 blue rank2 105 169
+wave 8 blue rank2 105 169 18 79
+when round 5
+hard goal hold 12
+hard stock red 8 8
+hard rival blue short hostility 80
+hard wave 2 blue rank1 18 79
+hard wave 4 blue rank1 18 79 16 83
+hard wave 6 blue rank2 18 79
+hard wave 8 blue rank2 18 79 16 83
+hard wave 10 blue rank2 18 79 16 83

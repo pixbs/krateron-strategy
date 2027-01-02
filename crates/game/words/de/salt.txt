@@ -1,0 +1,90 @@
+# Salt, the inn of the station. Kettle is Teekessel, a woman: `sie`. Ring calls her `die Wirtin`, for `sie` alone is also the guests.
+# She says `du` to one, `ihr` to all. Ring would say `Sie` to her, and says `du` to Hood and the player.
+# Her sentences: short, warm, bossy, as in her own kitchen, with `der` and `die` for whoever and whatever she means.
+# Our people with her are `Gäste`, one of them is `der` or `er`. A round is a `Zug`. A jar is a `Glas`, the first time `Einmachglas`.
+galaxy.salt: Salz
+galaxy.salt.loss.1.kettle: Du bleibst? Schön. Ich stelle noch einen Teller hin.
+
+planet.80: Die Küche
+planet.80.card: Unsere Leute gingen nur essen.|Sie sitzen immer noch da.
+planet.80.start.1.ring: Einmal im Jahr tauschen alle Völker die Häuser. Ein paar von uns bekamen ein Gasthaus. Sie gingen kurz essen, vor neun Tagen.
+planet.80.start.2.kettle: Gäste! Setzt euch, setzt euch. Ihr seid ja ganz dünn. Alle drei.
+planet.80.start.3.ring: Ich bin ein Ring.
+planet.80.start.4.kettle: Ein dünner Ring. Die Suppe kommt gleich.
+planet.80.start.5.ring: Mit diesen Solarzellen füttert die Wirtin ihre Gäste. Rang 1 kann sie nehmen. Für jedes Feld, das du nimmst, steht ein Gast auf.
+planet.80.claim.1.ring: Nach neun Tagen Suppe sind die Gäste Rang 2. Du kannst sie nicht nehmen, und sie sind zu satt zum Kämpfen. Aber jeder frisst 2 Energie.
+planet.80.rival.1.ring: Es kommen noch mehr Gäste. Wo eine Marke ist, setzt sich im nächsten Zug einer hin. Steht dort schon eine Einheit, bleibt er draußen.
+planet.80.midway.1.kettle: Deine Einheiten sind so dünn. Ich habe ihnen Suppe geschickt. Nichts zu danken.
+planet.80.midway.2.ring: Sie hat uns 10 Energie gegeben. Wir haben nichts bestellt.
+planet.80.midway.3.hood: Ich schon.
+planet.80.win.1.kettle: Sie stehen auf. War etwas mit der Suppe?
+planet.80.win.2.ring: Die Suppe war gut. Unsere Leute müssen nach Hause.
+planet.80.win.3.kettle: Mit leerem Magen? Die anderen sind im Keller und im Garten. Ich packe euch etwas ein.
+planet.80.again.1.kettle: Da bist du ja wieder. Schön. Und immer noch so dünn. Der Herd ist schon an.
+planet.80.hardstart.1.kettle: Ich habe wieder gekocht. Das hat man bis draußen gerochen, und jetzt ist jeder Stuhl besetzt.
+planet.80.hardstart.2.ring: Unsere Leute sind von selbst zurückgekommen. Jetzt sind sie ausgeruht, und diesmal wehren sie sich.
+planet.80.visit.1.kettle: Vorsicht, heiße Herdplatten.|Ja, du stehst gerade drauf.
+
+planet.81: Der Keller
+planet.81.card: Der Rest holt ein Einmachglas.|Der Keller hat drei Räume.
+planet.81.start.1.ring: Die anderen wollten nur ein Einmachglas aus dem Keller holen. Dort ist es kalt und dunkel, alles ist Eis. Wie zu Hause, sagen sie.
+planet.81.start.2.kettle: Macht da unten bloß kein Glas auf. Die sind für die Gäste.
+planet.81.start.3.ring: Die Gäste sind wir.
+planet.81.start.4.kettle: Dann macht sie auf.
+planet.81.start.5.ring: Unsere Leute sitzen in drei Räumen, jeder mit einer Basis. Rang 2 kann Basen nehmen. Jede, die fällt, gibt uns 6 Erz aus ihren Gläsern.
+planet.81.midway.1.kettle: Das waren die Pflaumen. Vierzig Jahre alt. Kann man die noch essen?
+planet.81.midway.2.hood: Und wie.
+planet.81.midway2.1.kettle: Die sauren Gurken. Die sauren Gurken findet sonst nie jemand.
+planet.81.midway3.1.kettle: Das letzte Regal. Das hatte ich ganz vergessen. Was steht denn da?
+planet.81.midway3.2.hood: Noch mehr Pflaumen.
+planet.81.win.1.kettle: Drei Räume, und jedes Glas ist offen. Vierzig Jahre Pflaumen.
+planet.81.win.2.hood: Neununddreißig. Ein Jahr war Gurken.
+planet.81.win.3.kettle: Du hast mitgezählt. Das tut sonst nie jemand. Jetzt kommt rauf, alle miteinander. Ihr habt doch Hunger.
+planet.81.again.1.kettle: Die Regale sind wieder voll. So leer konnte ich sie nicht stehen lassen.
+planet.81.hardstart.1.kettle: Ich habe die Regale wieder aufgefüllt. Diesmal sitzen die Gäste direkt auf den Gläsern.
+planet.81.hardstart.2.ring: Jetzt sitzen in jedem Raum zwei Einheiten, eine davon Rang 2. Und die neuen Gläser sind klein: 4 Erz.
+planet.81.visit.1.kettle: Ein Glas habe ich aufgehoben.|Dein Name steht drauf.
+
+planet.82: Hinterm Haus
+planet.82.card: Sie gingen kurz an die Luft.|Jetzt wachsen Pilze auf ihnen.
+planet.82.start.1.kettle: Wer noch laufen konnte, ist in den Garten gegangen. Nur kurz an die Luft. Das war vor einer Woche.
+planet.82.start.2.hood: Einer hat einen Pilz auf dem Kopf.
+planet.82.start.3.kettle: Das ist ein guter. Nicht pflücken. Der ist noch nicht so weit.
+planet.82.start.4.ring: Unsere Leute sitzen unter den Pilzen, an drei Stellen. Bleib auf einer davon stehen: Wer dort sitzt, steht auf und kommt mit.
+planet.82.start.5.ring: Dann nimm den Garten. Die Gäste, die noch stehen, wollen ihn auch, und sie sind mehr als wir. Also hol zuerst unsere Leute.
+planet.82.midway.1.kettle: Jetzt hast du ihn gepflückt. Der war noch nicht so weit.
+planet.82.midway.2.hood: Der darunter schon.
+planet.82.midway2.1.kettle: Der hatte zwei Teller am Tag. Das sieht man ihm an.
+planet.82.midway2.2.ring: Er ist Rang 2.
+planet.82.midway3.1.hood: Der hier hat geschlafen.
+planet.82.midway3.2.kettle: Der hatte die Pflaumen.
+planet.82.win.1.kettle: Du hast mir den ganzen Garten abgeerntet. Das hat keiner mehr getan, seit die da sitzen.
+planet.82.win.2.kettle: Und was du gepflückt hast, ist schon im Topf. Also bleibt ihr zum Essen.
+planet.82.win.3.ring: Wir nehmen unsere Leute und gehen.
+planet.82.win.4.hood: Nach dem Essen.
+planet.82.again.1.kettle: Alles wieder zugewachsen. Die Leute gehen kurz an die Luft, und dann setzen sie sich hin.
+planet.82.hardstart.1.kettle: Du hast mir keinen Pilz übrig gelassen. Also habe ich neue gepflanzt, und deine Leute wollten sie sehen.
+planet.82.hardstart.2.ring: Jetzt sitzen sie wieder darunter. Und diesmal sind die anderen Gäste wach und haben Rang 2 gelernt.
+planet.82.visit.1.kettle: Die Pilze sind jetzt so weit.|Einen darfst du pflücken.
+
+planet.83: Der Speisesaal
+planet.83.card: Ein Abschiedsessen für alle.|Neun Gänge. Keiner steht auf.
+planet.83.start.1.kettle: Endlich sitzt ihr alle an einem Tisch. Ohne Abschiedsessen geht hier keiner nach Hause. Neun Gänge.
+planet.83.start.2.hood: Hat den letzten schon mal jemand geschafft?
+planet.83.start.3.kettle: Das hier ist ein Stationsgasthaus. Meine Gäste warten vierzig Jahre auf ihr Tor. Kleine Portionen kenne ich nicht.
+planet.83.start.4.ring: Um Land geht es hier nicht. Halte eine Basis 9 Züge lang, dann dürfen alle unsere Leute aufstehen.
+planet.83.start.5.ring: Jeder Gang kommt durch die zwei Türen herein, und jeder ist größer als der davor.
+planet.83.rival.1.ring: Ihre Kellner haben auch gegessen. Ohne Energie halten sie einen Zug länger durch, bevor sie erlöschen.
+planet.83.midway.1.kettle: Das war die Suppe.
+planet.83.midway.2.hood: Das war alles nur die Suppe?
+planet.83.win.1.kettle: Der letzte Gang. Bis zum letzten Gang ist noch nie jemand gekommen.
+planet.83.win.2.kettle: Dann seid ihr satt. Dann geht ihr jetzt alle.
+planet.83.win.3.ring: Unsere Leute haben für nächstes Jahr denselben Tisch bestellt. Alle.
+planet.83.win.4.kettle: Alle! Dann nimm das hier mit auf den Weg. Damit leuchtet eine Einheit ohne Energie noch einen Zug länger.
+planet.83.win.5.ring: Das ist die Technik Glut. Ab jetzt kannst du sie lernen.
+planet.83.win.6.hood: Die Glut trage ich.
+planet.83.win.7.ring: Nein.
+planet.83.again.1.kettle: Dein Tisch ist frei. Er ist immer frei. Ich gebe ihn sonst keinem.
+planet.83.hardstart.1.kettle: Ein neues Menü. Zwölf Gänge. Extra für dich geschrieben.
+planet.83.hardstart.2.ring: Dann sind es 12 Züge. Und der erste Gang ist schon unterwegs.
+planet.83.visit.1.kettle: Dein Stuhl ist noch warm.|Dafür habe ich gesorgt.

@@ -1,0 +1,114 @@
+# Salt, the inn of the station. Kettle runs it, she: a warm, bossy host, glad of every guest, who hears each no as "a little
+# more". All she says ends at the table. She says a close "you" to everybody, Ring a formal one to her.
+galaxy.salt: Salt
+# After a loss. A place at the table.
+galaxy.salt.loss.1.kettle: You are staying? Good. I will lay one more place.
+
+planet.80: The kitchen
+# Once a year all peoples change houses. Some of ours, basalt, got the key to this inn. So her guests are ours.
+planet.80.card: Our people went in for a meal.|They are still at the table.
+planet.80.start.1.ring: Once a year all peoples change houses. This year some of ours got the key to an inn. They went in for one meal, nine days ago.
+# She sees three guests: the player, Ring and Hood.
+planet.80.start.2.kettle: Guests! Sit down, sit down. You are thin. All three of you.
+planet.80.start.3.ring: I am a ring.
+planet.80.start.4.kettle: A thin ring. The soup is coming.
+# The guests are too full to stand up. Who has no food gets up at last: the unit goes dark.
+planet.80.start.5.ring: She feeds her guests from those panels. Rank 1 can take a panel. Take one, and a guest gets up.
+# "Them": the guests, who are ours.
+planet.80.claim.1.ring: Nine days of soup made them rank 2. You cannot take them, and they are too full to fight. But each eats 2 energy.
+# The mark is a sign on the planet. "He": such a guest. A unit that stands on the mark keeps him out.
+planet.80.rival.1.ring: More guests are on the way. A mark shows where each will sit, a round before. Stand there first, and he stays out.
+planet.80.midway.1.kettle: Your units look thin. I have sent them soup. Do not thank me.
+planet.80.midway.2.ring: She gave us 10 energy. We did not order that.
+# Hood ordered the soup.
+planet.80.midway.3.hood: I did.
+planet.80.win.1.kettle: They are getting up. Was something wrong with the soup?
+planet.80.win.2.ring: Nothing was wrong. They have to go home.
+planet.80.win.3.kettle: On an empty stomach? The others are in the cellar and in the garden. I will pack something.
+planet.80.again.1.kettle: You again. Good. You are still thin. The stove is on.
+planet.80.hardstart.1.kettle: I have cooked again. The smell went round, and every chair is taken.
+planet.80.hardstart.2.ring: They came back by themselves. They are rested, so this time they push back.
+# The floor of this planet is one large stove: black hot plates.
+planet.80.visit.1.kettle: Mind the plates. They are hot.|They are also the floor.
+
+planet.81: The cellar
+planet.81.card: The rest went down for a jar.|The cellar has three rooms.
+planet.81.start.1.ring: The others went down to the cellar for one jar. It is cold and dark and all ice. They say it is like home.
+planet.81.start.2.kettle: Do not open the jars down there. They are for the guests.
+# Ring is exact: the jars are for the guests, and the guests are we.
+planet.81.start.3.ring: We are the guests.
+planet.81.start.4.kettle: Then open them.
+# "Falls": the base. Ore lies in the jars.
+planet.81.start.5.ring: Ours sit in three store rooms, each with a base. Rank 2 walks into a base. Each one that falls pays us 6 ore from its jars.
+# A jar of plums, forty years old. Said when the first store room falls. Then Hood has tasted it.
+planet.81.midway.1.kettle: That was the plum jar. Forty years old. Is it still good?
+planet.81.midway.2.hood: It is very good.
+# A jar of pickled cucumbers that had been lost for years.
+planet.81.midway2.1.kettle: The pickles. Nobody ever finds the pickles.
+planet.81.midway3.1.kettle: The last shelf. I had forgotten that one. What is in it?
+planet.81.midway3.2.hood: More plums.
+# One jar for each year.
+planet.81.win.1.kettle: Three rooms, and every jar open. Forty years of plums.
+planet.81.win.2.hood: Thirty-nine. One year was pickles.
+planet.81.win.3.kettle: You counted. Nobody ever counts. Now come up, all of you. You must be hungry.
+planet.81.again.1.kettle: The shelves are full again. I could not look at them empty.
+planet.81.hardstart.1.kettle: I filled the shelves again. This time the guests sit right on the jars.
+planet.81.hardstart.2.ring: Two units in each room now, one of them rank 2. And the new jars are small: 4 ore.
+planet.81.visit.1.kettle: I put a jar aside for you.|It has your name on it.
+
+planet.82: The back garden
+# Our people sit under the mushrooms, overgrown. Who picks a mushroom finds one of them.
+planet.82.card: They went out for some air.|Mushrooms grew over them.
+planet.82.start.1.kettle: The ones who could still walk went out into the garden. For some air. That was a week ago.
+planet.82.start.2.hood: One of them has a mushroom on his head.
+# "A good one", "pick", "ready": she speaks of the mushroom.
+planet.82.start.3.kettle: That is a good one. Do not pick it. It is not ready.
+planet.82.start.4.ring: Ours sit under the mushrooms, in three places. End a move on one, and whoever sits there gets up and comes with you.
+planet.82.start.5.ring: Then take the garden. The guests who still stand want it too, and they are more than we are. So fetch ours first.
+# The unit has picked a mushroom. One of ours got up from under it. Kettle means the mushroom, Hood the man.
+planet.82.midway.1.kettle: You picked that one. It was not ready.
+planet.82.midway.2.hood: He was.
+# The same at another place. "That one": he who got up. Two bowls of soup.
+planet.82.midway2.1.kettle: That one had two bowls a day. You can see it.
+planet.82.midway2.2.ring: He is rank 2.
+# And at the third. "This one": he who got up. The plums are old ones from a jar.
+planet.82.midway3.1.hood: This one was asleep.
+planet.82.midway3.2.kettle: He had the plums.
+planet.82.win.1.kettle: You picked my whole garden bare. Nobody has done that since they sat down.
+# The pot on the stove. She hears no "no".
+planet.82.win.2.kettle: And all you picked is in the pot now. So you stay for dinner.
+planet.82.win.3.ring: We take our people and go.
+planet.82.win.4.hood: After dinner.
+planet.82.again.1.kettle: It has grown over again. People go out for some air, and then they sit down.
+planet.82.hardstart.1.kettle: You left me no mushrooms. So I planted new ones, and your people went out to look.
+planet.82.hardstart.2.ring: Ours sit under them again. And this time the other guests are awake, and they know Rank 2.
+planet.82.visit.1.kettle: The mushrooms are ready now.|You may pick one.
+
+planet.83: The hall
+# A dinner that goes on for nine rounds. Courses: what is served one after the other. Nobody may get up.
+planet.83.card: Her farewell dinner for all.|Nine courses. Nobody gets up.
+planet.83.start.1.kettle: All of you at one table at last. Nobody goes home without the farewell dinner. Nine courses.
+planet.83.start.2.hood: Has anybody ever reached the last one?
+# The station is that of Amber: there one waits forty years until the gate for one's ship is open.
+planet.83.start.3.kettle: This is the inn of a station. My guests wait forty years for their gate. I do not know small meals.
+planet.83.start.4.ring: Nobody asks for land here. Keep a base standing for 9 rounds, and all of ours may get up.
+planet.83.start.5.ring: Each course comes in through the two doors, and each is larger than the one before.
+# The waiters are her units. They have Ember.
+planet.83.rival.1.ring: Her waiters have eaten too. Without energy they stay one turn more before they go dark.
+# After four rounds of attack.
+planet.83.midway.1.kettle: That was the soup.
+planet.83.midway.2.hood: All of that was the soup?
+planet.83.win.1.kettle: The last course. Nobody has ever reached the last course.
+planet.83.win.2.kettle: Then you are full. Then you will all go now.
+planet.83.win.3.ring: Our people have booked the same table for next year. All of them.
+# "It": a warm ember in a small pot. What it does: skill-text.ember.
+planet.83.win.4.kettle: All of them! Then take this for the way. It keeps a unit lit for one turn more without energy.
+# Ember: the name of the skill, skill.ember.
+planet.83.win.5.ring: That is Ember. From now on you can learn it.
+# Hood wants to carry the ember. Ring does not let him.
+planet.83.win.6.hood: I will carry it.
+planet.83.win.7.ring: No.
+planet.83.again.1.kettle: Your table is free. It is always free. I give it to nobody else.
+planet.83.hardstart.1.kettle: A new menu. Twelve courses. I wrote it for you.
+planet.83.hardstart.2.ring: Then it is 12 rounds. And the first course is on its way already.
+planet.83.visit.1.kettle: Your chair is still warm.|I kept it so.

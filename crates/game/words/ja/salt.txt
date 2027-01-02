@@ -1,0 +1,92 @@
+# Salt, the inn of the station. The story: docs/systems/salt.md. The level of the other figures: the top of story.txt.
+#
+# Kettle やかん, she: the woman who runs an eating house. She is あたし, where she needs a word at all. あんた to everybody,
+#   みんな to all at once, あの子 or その子 for a unit. Plain and warm: だよ, だね, かい, ねえ. An order ends in な: 食べていきな.
+#   Ring says です and ます to her.
+# The mushrooms of the garden きのこ, a jar びん, its plums 梅, its cucumbers きゅうり. A course 皿: nine 九皿.
+galaxy.salt: 塩
+galaxy.salt.loss.1.kettle: まだいてくれるのかい？いいね。席をもうひとつ出しておくよ。
+
+planet.80: 台所
+planet.80.card: 仲間は、食べに行っただけだった。|まだ席を立っていない。
+planet.80.start.1.ring: 年に一度、皆が家を交換する。仲間は宿屋の鍵をもらい、食事に入って九日だ。
+planet.80.start.2.kettle: お客だね！さあ、座った、座った。やせてるねえ。三人とも。
+planet.80.start.3.ring: 私はもともと輪です。
+planet.80.start.4.kettle: じゃあ、やせた輪だ。スープ、すぐ出すからね。
+planet.80.start.5.ring: やかんはパネルで客を養う。ランク1で1枚取れば、客がひとり席を立つ。
+planet.80.claim.1.ring: スープ九日で客はランク2。取れないが、満腹で戦えない。電力を2ずつ食う。
+planet.80.rival.1.ring: 客はまだ来る。席には1ターン前に印が出る。先にそこへ立てば、座れない。
+planet.80.midway.1.kettle: あんたのユニット、やせてるね。スープを届けておいたよ。お礼はいいよ。
+planet.80.midway.2.ring: 電力が10増えた。注文した覚えはない。
+planet.80.midway.3.hood: ぼくがしたよ。
+planet.80.win.1.kettle: みんな立つのかい。スープが口に合わなかったかねえ？
+planet.80.win.2.ring: スープのせいではありません。家に帰るのです。
+planet.80.win.3.kettle: すきっ腹で？あとの子は地下室と裏庭だよ。待ってな、何か包むから。
+planet.80.again.1.kettle: また来たね。よしよし。まだやせてるよ。火はつけてあるからね。
+planet.80.hardstart.1.kettle: また作ったよ。においが広がって、もう満席だ。
+planet.80.hardstart.2.ring: 皆、自分から戻ってきた。よく休んだから、今度は反撃してくる。
+planet.80.visit.1.kettle: 鉄板に気をつけな。熱いよ。|うちの床のことだよ。
+
+planet.81: 地下室
+planet.81.card: あとの仲間は、びんを取りに地下へ。|部屋は三つある。
+planet.81.start.1.ring: 残りは地下へびんを取りに行った。寒くて暗い氷の部屋だ。家と同じだそうだ。
+planet.81.start.2.kettle: 下のびんは開けちゃだめだよ。お客に出すんだから。
+planet.81.start.3.ring: 客は、私たちです。
+planet.81.start.4.kettle: じゃあ、開けな。
+planet.81.start.5.ring: 三部屋に仲間と基地。ランク2で入れる。基地を取るたび、びんから鉱石6。
+planet.81.midway.1.kettle: それは梅のびんだよ。四十年もの。まだ食べられるかい？
+planet.81.midway.2.hood: うん、すごくおいしい。
+planet.81.midway2.1.kettle: おや、きゅうりだ。きゅうりは誰にも見つからないのにねえ。
+planet.81.midway3.1.kettle: 最後の棚だね。そんな棚、あったかねえ。何が入ってる？
+planet.81.midway3.2.hood: また梅。
+planet.81.win.1.kettle: 三部屋とも、びんがぜんぶ開いてる。四十年分の梅が。
+planet.81.win.2.hood: 三十九年分だよ。一年はきゅうりだった。
+planet.81.win.3.kettle: 数えたのかい。お客じゃ初めてだよ。みんな、上がっといで。おなかすいたろ。
+planet.81.again.1.kettle: 棚はまたいっぱいだよ。空っぽじゃ、見てられなくてね。
+planet.81.hardstart.1.kettle: 棚をまたいっぱいにしたよ。今度は、お客がびんの上に座ってる。
+planet.81.hardstart.2.ring: 今度は一部屋に2体、片方はランク2だ。新しいびんは小さく、鉱石は4だ。
+planet.81.visit.1.kettle: あんたのびんを取ってあるよ。|ちゃんと名前も書いといた。
+
+planet.82: 裏庭
+planet.82.card: 外の空気を吸いに出た仲間たち。|今は、きのこの下。
+planet.82.start.1.kettle: まだ歩ける子は、裏庭に出たよ。ちょっと外の空気をって。一週間前にね。
+planet.82.start.2.hood: ひとり、頭にきのこが生えてるよ。
+planet.82.start.3.kettle: いいきのこだろ。でも取っちゃだめだよ。まだ早いからね。
+planet.82.start.4.ring: 仲間は三か所、きのこの下だ。そのマスで移動を終えれば、起きてついてくる。
+planet.82.start.5.ring: 次は庭だ。立っている客も庭を狙い、数は向こうが上だ。先に仲間を起こそう。
+planet.82.midway.1.kettle: 取ったね。まだ早いって言ったのに。
+planet.82.midway.2.hood: 下の子には、遅いくらいだよ。
+planet.82.midway2.1.kettle: その子は毎日おかわりしてたからね。見ればわかるだろ。
+planet.82.midway2.2.ring: ランク2になっている。
+planet.82.midway3.1.hood: この子、ぐっすり眠ってたよ。
+planet.82.midway3.2.kettle: 梅を食べたからね。
+planet.82.win.1.kettle: 庭のきのこを取ってくれたね。みんなが座りこんでから、初めてだよ。
+planet.82.win.2.kettle: 取った分は、もう鍋の中だよ。だから、ごはんを食べていきな。
+planet.82.win.3.ring: 仲間を連れて帰ります。
+planet.82.win.4.hood: ごはんのあとでね。
+planet.82.again.1.kettle: また生えてきたよ。外の空気を吸いに出ると、みんな座りこむからねえ。
+planet.82.hardstart.1.kettle: きのこがなくなったから、また植えたよ。そしたら、みんな見に出ちゃってね。
+planet.82.hardstart.2.ring: 仲間はまたきのこの下だ。今度はほかの客も起きていて、ランク2も習得した。
+planet.82.visit.1.kettle: きのこが食べごろだよ。|ひとつ、取っていいよ。
+
+planet.83: 大広間
+planet.83.card: お別れのごちそうは、全部で九皿。|食べ終わるまで、立てない。
+planet.83.start.1.kettle: やっとそろったね。お別れのごちそうを食べなきゃ帰さないよ。全部で九皿だ。
+planet.83.start.2.hood: 最後の皿まで行った人、いるの？
+planet.83.start.3.kettle: ステーションの宿だよ。ゲートを四十年待つ客に、軽い食事なんて出せるかい。
+planet.83.start.4.ring: ここは土地では決まらない。基地を9ターン守れば、仲間は皆、席を立てる。
+planet.83.start.5.ring: ごちそうは、ふたつの扉から来る。一皿ごとに、多くなっていく。
+planet.83.rival.1.ring: 給仕たちも食べている。電力がなくても、明かりはもう1ターン残る。
+planet.83.midway.1.kettle: 今のがスープだよ。
+planet.83.midway.2.hood: 今のぜんぶがスープ？
+planet.83.win.1.kettle: 最後の皿だよ。ここまで食べたお客は、初めてだ。
+planet.83.win.2.kettle: じゃあ、もう満腹だね。じゃあ、みんな帰っちゃうんだね。
+planet.83.win.3.ring: 仲間は来年も同じ席を予約しました。全員です。
+planet.83.win.4.kettle: 全員！これを持っていきな。電力が切れても、明かりがもう1ターンもつよ。
+planet.83.win.5.ring: これが「残り火」だ。これからは習得できる。
+planet.83.win.6.hood: ぼくが持つよ。
+planet.83.win.7.ring: だめだ。
+planet.83.again.1.kettle: あんたの席、空いてるよ。いつも空けてある。ほかの客は座らせないよ。
+planet.83.hardstart.1.kettle: 新しいメニューだよ。全部で十二皿。あんたのために考えたんだ。
+planet.83.hardstart.2.ring: つまり12ターンだ。最初の皿は、もうこちらへ向かっている。
+planet.83.visit.1.kettle: 椅子、まだあったかいよ。|あっためておいたからね。

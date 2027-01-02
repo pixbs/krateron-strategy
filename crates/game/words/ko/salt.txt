@@ -1,0 +1,91 @@
+# Salt, the inn of the station. The story: docs/systems/salt.md. The level of the other figures: the top of story.txt.
+#
+# Kettle 주전자, she: an aunt who runs an inn. 나 and 너, 너희 to all at once, 얘 and 그 애 for a unit. Warm 반말, older than that of
+#   Hood: 구나, 단다, 니, 렴, and a short order: 먹고 가. Ring says 합니다 to her.
+# Our people are 식구 here: those who eat from one pot. A jar 항아리, its plums 매실, its cucumbers 오이지. A course 코스.
+galaxy.salt: 소금
+galaxy.salt.loss.1.kettle: 더 있다 가려고? 잘 생각했다. 수저 한 벌 더 놓을게.
+
+planet.80: 주방
+planet.80.card: 밥 한 끼 먹으러 간 우리 식구.|아직도 식탁 앞에 있다.
+planet.80.start.1.ring: 1년에 한 번, 다들 집을 바꿔요. 우리 식구는 여관 열쇠를 받고 한 끼 먹으러 갔어요. 9일 전에요.
+planet.80.start.2.kettle: 손님이구나! 앉아, 앉아. 왜 이렇게 말랐니. 셋 다.
+planet.80.start.3.ring: 저는 고리라서 그렇습니다.
+planet.80.start.4.kettle: 그럼 마른 고리구나. 수프 금방 나온다.
+planet.80.start.5.ring: 주전자는 패널로 손님을 먹여 살려요. 랭크 1로 패널 하나를 빼앗으면, 손님 하나가 일어나요.
+planet.80.claim.1.ring: 9일 동안 수프를 먹고 다들 랭크 2가 됐어요. 빼앗을 수는 없지만, 배불러서 싸우지도 못해요. 하나가 전기 2씩 먹고요.
+planet.80.rival.1.ring: 손님이 더 와요. 앉을 칸에는 한 턴 전에 표시가 떠요. 먼저 가서 서 있으면 못 앉아요.
+planet.80.midway.1.kettle: 네 유닛들이 말랐더라. 수프 보내 놨다. 인사는 됐고.
+planet.80.midway.2.ring: 전기 10이 들어왔어요. 우리는 주문한 적 없는데요.
+planet.80.midway.3.hood: 내가 했어.
+planet.80.win.1.kettle: 다들 일어나는구나. 수프가 입에 안 맞았니?
+planet.80.win.2.ring: 수프는 문제없었습니다. 집에 갈 때가 됐습니다.
+planet.80.win.3.kettle: 빈속으로? 나머지는 지하실이랑 뒷마당에 있다. 기다려, 뭐 좀 싸 줄게.
+planet.80.again.1.kettle: 또 왔구나. 잘 왔다. 아직도 말랐네. 불은 켜 놨다.
+planet.80.hardstart.1.kettle: 또 끓였단다. 냄새가 퍼져서 벌써 빈자리가 없네.
+planet.80.hardstart.2.ring: 다들 제 발로 돌아왔어요. 푹 쉬어서, 이번에는 맞서 싸워요.
+planet.80.visit.1.kettle: 불판 조심하렴. 뜨겁단다.|우리 집 바닥 말이야.
+
+planet.81: 지하실
+planet.81.card: 나머지는 항아리 하나 가지러|지하실로 갔다. 방은 셋이다.
+planet.81.start.1.ring: 나머지는 항아리 하나 가지러 지하실에 갔어요. 춥고 어둡고 온통 얼음이에요. 집 같대요.
+planet.81.start.2.kettle: 거기 항아리는 열지 마라. 손님 드릴 거니까.
+planet.81.start.3.ring: 우리가 손님입니다.
+planet.81.start.4.kettle: 그럼 열어.
+planet.81.start.5.ring: 식구들은 방 셋에 있고, 방마다 기지가 있어요. 랭크 2로 들어가세요. 기지를 빼앗을 때마다 항아리에서 광석 6이 나와요.
+planet.81.midway.1.kettle: 그건 매실 항아리란다. 40년 됐지. 아직 먹을 만하니?
+planet.81.midway.2.hood: 진짜 맛있어.
+planet.81.midway2.1.kettle: 어머, 오이지네. 오이지는 아무도 못 찾던데.
+planet.81.midway3.1.kettle: 마지막 선반이구나. 까맣게 잊고 있었네. 뭐가 들었니?
+planet.81.midway3.2.hood: 또 매실.
+planet.81.win.1.kettle: 방 셋에 항아리란 항아리는 다 열렸네. 40년 치 매실이.
+planet.81.win.2.hood: 39년 치야. 한 해는 오이지였어.
+planet.81.win.3.kettle: 그걸 세고 있었구나. 세는 손님은 처음이다. 이제 다들 올라오렴. 배고프겠다.
+planet.81.again.1.kettle: 선반을 또 채워 놨다. 비어 있으니 볼 수가 있어야지.
+planet.81.hardstart.1.kettle: 선반을 또 채웠단다. 이번에는 손님들이 항아리를 깔고 앉았네.
+planet.81.hardstart.2.ring: 이제 방마다 유닛이 둘, 하나는 랭크 2예요. 새 항아리는 작아서 광석 4예요.
+planet.81.visit.1.kettle: 네 항아리 하나 따로 빼 놨다.|네 이름도 써 놨어.
+
+planet.82: 뒷마당
+planet.82.card: 바람 쐬러 나간 식구들.|그 위로 버섯이 자랐다.
+planet.82.start.1.kettle: 걸을 수 있는 애들은 바람 좀 쐬러 뒷마당에 나갔어. 일주일 전에.
+planet.82.start.2.hood: 하나는 머리에 버섯이 났는데.
+planet.82.start.3.kettle: 잘생겼지? 따면 안 된다. 아직 덜 컸어.
+planet.82.start.4.ring: 식구들은 버섯 밑에 있어요. 세 곳이에요. 버섯 칸에서 이동을 마치면, 일어나서 따라와요.
+planet.82.start.5.ring: 그다음엔 마당을 차지하세요. 아직 서 있는 손님들도 노려요. 우리보다 많으니 식구부터 데려오세요.
+planet.82.midway.1.kettle: 그걸 땄구나. 아직 덜 컸는데.
+planet.82.midway.2.hood: 얘는 다 컸어.
+planet.82.midway2.1.kettle: 그 애는 하루에 두 그릇씩 먹었단다. 보면 알겠지?
+planet.82.midway2.2.ring: 랭크 2네요.
+planet.82.midway3.1.hood: 얘는 자고 있었어.
+planet.82.midway3.2.kettle: 매실을 먹었거든.
+planet.82.win.1.kettle: 마당 버섯을 다 땄구나. 다들 주저앉은 뒤로 아무도 안 땄는데.
+planet.82.win.2.kettle: 버섯은 벌써 냄비에 들어갔다. 그러니 저녁 먹고 가.
+planet.82.win.3.ring: 식구들 데리고 가겠습니다.
+planet.82.win.4.hood: 저녁 먹고.
+planet.82.again.1.kettle: 그새 또 자랐네. 바람 쐬러 나가면 다들 주저앉는다니까.
+planet.82.hardstart.1.kettle: 버섯을 하나도 안 남겼더라. 그래서 또 심었지. 너희 식구들은 또 구경 나갔고.
+planet.82.hardstart.2.ring: 식구들이 또 버섯 밑에 있어요. 이번에는 다른 손님들도 깨어 있고, 랭크 2도 배웠어요.
+planet.82.visit.1.kettle: 이제 버섯이 다 컸단다.|하나는 따도 돼.
+
+planet.83: 연회장
+planet.83.card: 다 함께 먹는 송별 만찬.|아홉 코스. 아무도 못 일어난다.
+planet.83.start.1.kettle: 드디어 한 상에 다 모였구나. 송별 만찬도 안 먹고는 아무도 못 간다. 아홉 코스야.
+planet.83.start.2.hood: 마지막 코스까지 가 본 손님 있어?
+planet.83.start.3.kettle: 여긴 정거장 여관이야. 다들 관문 앞에서 40년을 기다리는데, 대충 먹는 밥이 어디 있니.
+planet.83.start.4.ring: 여기서 땅은 상관없어요. 기지 하나를 9턴 동안 지키면, 식구들이 다 일어날 수 있어요.
+planet.83.start.5.ring: 코스는 문 두 개로 들어와요. 갈수록 양이 많아져요.
+planet.83.rival.1.ring: 종업원들도 먹었어요. 전기가 없어도 한 턴 더 버티고 나서 불이 꺼져요.
+planet.83.midway.1.kettle: 방금 그게 수프란다.
+planet.83.midway.2.hood: 그게 다 수프였다고?
+planet.83.win.1.kettle: 마지막 코스구나. 마지막 코스까지 온 손님은 처음이야.
+planet.83.win.2.kettle: 그럼 이제 배부르겠네. 그럼 이제 다들 가겠구나.
+planet.83.win.3.ring: 식구들이 내년에도 같은 자리를 예약했습니다. 한 명도 빠짐없이.
+planet.83.win.4.kettle: 한 명도 빠짐없이! 그럼 이거 가져가렴. 전기가 없어도 유닛 불이 한 턴은 더 버틴단다.
+planet.83.win.5.ring: 이게 불씨예요. 이제부터 배울 수 있어요.
+planet.83.win.6.hood: 내가 들고 갈게.
+planet.83.win.7.ring: 안 돼.
+planet.83.again.1.kettle: 네 자리 비어 있다. 늘 비워 놔. 다른 손님은 안 앉혀.
+planet.83.hardstart.1.kettle: 새 메뉴란다. 열두 코스. 너 주려고 만들었지.
+planet.83.hardstart.2.ring: 그러면 12턴이에요. 첫 코스는 벌써 오고 있어요.
+planet.83.visit.1.kettle: 네 의자 아직 따뜻하단다.|내가 데워 놨거든.
