@@ -31,9 +31,9 @@ planet.32: Gerbang tertutup
 planet.32.card: Bor mereka menutup gerbang.|Di bawah es, panel tertidur.
 planet.32.start.1.ring: Bor mereka menutup jalan keluarmu. Unit pangkat 1 tak bisa merebutnya. Pangkat 2 bisa.
 planet.32.start.2.ring: Bayar bijih untuk Pangkat 2, lalu naikkan pangkat satu unit. Hanya di planet ini.
-planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, cahaya salah satunya padam.
+planet.32.start.3.ring: Unit makan energi, lahan memberinya. Kalau dua unitmu naik pangkat, energinya kurang: satu padam lalu hilang.
 planet.32.skill.1.ring: Bijihmu cukup untuk satu keahlian. Buka lewat tombol Keahlian.
-planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, dan satu unit padam.
+planet.32.energy.1.ring: Lihat tanda petirnya. Giliran depan energinya habis, satu unit padam. Bersihkan karang, batu runcing yang tumbuh liar: jadi lahan baru.
 planet.32.dark.1.ring: Cahaya itu sudah padam. Kurangi unit, atau tambah lahan.
 planet.32.count.1.ring turns=1: {who} menang giliran depan. Rebut lahan lebih cepat daripada mereka merebutnya kembali.
 planet.32.count.1.ring: {turns} giliran lagi {who} menang. Rebut lahan lebih cepat daripada mereka merebutnya kembali.

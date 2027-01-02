@@ -22,9 +22,9 @@ planet.32: 紧闭的大门
 planet.32.card: 他们的钻机堵住了大门。|光能板在冰下沉睡。
 planet.32.start.1.ring: 他们的钻机堵住了你唯一的出路。1级小队拿不下它，2级可以。
 planet.32.start.2.ring: 花矿石学会“2级小队”，再升级一支。学会的技能，只在这颗星球上有效。
-planet.32.start.3.ring: 小队吃能量，土地给能量。两支都升级，就会有一支熄灭。
+planet.32.start.3.ring: 小队吃能量，土地给能量。两支都升级，能量就不够，会有一支熄灭并消失。
 planet.32.skill.1.ring: 你的矿石够学一个技能了。点“技能”看看。
-planet.32.energy.1.ring: 看那道闪电。下回合能量就用完了，会有一支小队熄灭。
+planet.32.energy.1.ring: 闪电下回合用完，会有一支小队熄灭。清掉石林，那片自己长的石头，就有新地。
 planet.32.dark.1.ring: 那盏灯灭了，那支小队没了。要么少养几支，要么多占几块地。
 planet.32.count.1.ring turns=1: {who}下回合就赢了。快去抢地，别让他们占够。
 planet.32.count.1.ring: {who}再过{turns}回合就赢了。快去抢地，别让他们占够。

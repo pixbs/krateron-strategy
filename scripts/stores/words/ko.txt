@@ -18,14 +18,54 @@ flint.name: 좋은 이웃
 flint.text: 부싯돌에서 이긴다
 granite.name: 성벽 점검 끝
 granite.text: 화강암에서 이긴다
+jet.name: 등잔 밑이 밝다
+jet.text: 흑옥에서 이긴다
+slate.name: 분명히 경고했습니다
+slate.text: 점판암에서 이긴다
+mica.name: 분실 아님
+mica.text: 운모에서 이긴다
+pyrite.name: 고객 대만족
+pyrite.text: 황철석에서 이긴다
+pumice.name: 예정대로 도착
+pumice.text: 부석에서 이긴다
+onyx.name: 거의 확실합니다
+onyx.text: 오닉스에서 이긴다
+salt.name: 한 숟갈만 더
+salt.text: 소금에서 이긴다
+chalk.name: 꼭 한 칸이 남는다
+chalk.text: 백악에서 이긴다
+opal.name: 노코멘트
+opal.text: 오팔에서 이긴다
+jasper.name: 불만은 없습니다만
+jasper.text: 벽옥에서 이긴다
+gneiss.name: 서류는 완벽합니다
+gneiss.text: 편마암에서 이긴다
+quartz.name: 또 좋은 아침
+quartz.text: 석영에서 이긴다
+marble.name: 아흔 쪽 중 두 쪽째
+marble.text: 대리석에서 이긴다
+clay.name: 안전제일
+clay.text: 점토에서 이긴다
+agate.name: 숨소리도 조심조심
+agate.text: 마노에서 이긴다
+coral.name: 끊지 말고 기다려 주세요
+coral.text: 산호에서 이긴다
+garnet.name: 진짜는 나
+garnet.text: 석류석에서 이긴다
+krateron.name: 선약이 한둘이 아니다
+krateron.text: Krateron에서 이긴다
 planets21.name: 스물하나
 planets21.text: 별 21곳에서 이긴다
+planets50.name: 쉰
+planets50.text: 별 50곳에서 이긴다
+planets75.name: 일흔다섯
+planets75.text: 별 75곳에서 이긴다
 hard1.name: 한 번 더
-hard1.text: 어려움으로 별 1곳에서 이긴다
+hard1.text: 두 번째 방문 때 별 1곳에서 이긴다
 hard10.name: 더 날카롭게
-hard10.text: 어려움으로 별 10곳에서 이긴다
+hard10.text: 두 번째 방문 때 별 10곳에서 이긴다
 hard21.name: 가장 날카롭게
-hard21.text: 어려움으로 별 21곳에서 이긴다
+hard21.text: 두 번째 방문 때 별 21곳에서 이긴다
 full1.name: 더할 나위 없이
 full1.text: 별 1곳에서 100점을 받는다
 full10.name: 백발백중
@@ -50,6 +90,12 @@ learn5.name: 하나를 들으면 열
 learn5.text: 한 경기에서 기술 5개를 배운다
 spires50.name: 뾰족바위나 세어 보기
 spires50.text: 뾰족바위 50개를 치운다
+hold.name: 아직 여기 있다
+hold.text: 끝까지 버텨 별에서 이긴다
+fog.name: 구름을 벗어나
+fog.text: 안개 낀 별에서 이긴다
+favour.name: 신세 졌습니다
+favour.text: 누군가의 부탁을 들어준다
 free1.name: 새로운 땅
 free1.text: 자유 대전 별에서 이긴다
 free10.name: 집에서 멀리
@@ -64,7 +110,7 @@ week5.name: 단골
 week5.text: 이번 주의 별에서 5주 이긴다
 
 board.score.name: 점수
-board.score.text: 모든 별의 최고 점수 합계. 보통과 어려움 모두
+board.score.text: 모든 별의 최고 점수 합계. 첫 방문과 두 번째 방문 모두
 board.week.name: 이번 주의 별
 board.week.text: 이번 주 최고 기록. 턴과 손실이 적을수록 점수가 높다
 challenge.week.name: 이번 주의 별

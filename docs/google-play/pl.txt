@@ -1,17 +1,18 @@
-Strategia turowa na małej planecie. Zajmuj ziemię, wydobywaj rudę, bierz bazy.
+Strategia turowa na małych planetach. Zajmuj ziemię, wydobywaj rudę, bierz bazy.
 
-Każda rozgrywka to jedna mała planeta, a całą jej ziemię można zająć.
+Każda rozgrywka to jedna mała planeta. Ktoś na niej mieszka, a całą jej ziemię można zająć.
 
 Twoje oddziały wchodzą na nowe pola i te pola są twoje. Ziemia i panele dają energię, bazy i świdry dają rudę. Za rudę kupujesz oddziały, a dzięki energii świecą. Wydasz za dużo, a oddział zgaśnie.
 
-- Sześć galaktyk i 21 planet. Pierwsze są małe i uczą jednej rzeczy naraz.
-- Sześć ludów, każdy z własnymi budynkami, oddziałami i planetą.
-- Siedem postaci, które mają coś do powiedzenia: od Pierścienia, twojego przewodnika, po maszynę, która utknęła w pętli.
-- Dziesięć zdolności. Zdobyta planeta może dać ci jedną na zawsze.
-- Wolna gra: za każdym razem nowa planeta. Z jej numerem znajomy zagra na tej samej.
+- Galaktyk: {galaxies}, układów słonecznych: {systems}, planet: {planets}. Pierwsze planety są małe i uczą jednej rzeczy naraz.
+- Każda planeta ma swoją historię. Spotkasz latarnika, którego lampa świeci do środka, karczmarkę, u której goście tak się najedli, że nie mogą wstać, i maszynę, która utknęła w pętli.
+- Sześć ludów, każdy z własnymi budynkami i oddziałami. Niektóre zamieniły się domami.
+- Niektóre planety leżą we mgle. Na innych trzeba przetrwać do końca ostatniej tury.
+- Zdolności: zdobyta planeta może dać ci jedną na zawsze.
+- Wolna gra: za każdym razem nowa planeta. Na jednym urządzeniu może grać od jednej do czterech osób. Z numerem planety znajomy zagra na tej samej. Kogo brakuje, tego zastąpi gra.
 - Planeta tygodnia: ta sama dla wszystkich, jedna próba dziennie, co niedzielę nowa.
-- 32 osiągnięcia, dwie tabele wyników i te same postępy na wszystkich twoich urządzeniach, z Play Games.
+- Osiągnięcia, dwie tabele wyników i te same postępy na wszystkich twoich urządzeniach, z Play Games.
 - „Cofnij” wycofuje wszystko z twojej tury.
 - Wynik za każdą planetę i trudny tryb dla tych, które już znasz.
 
-Bez reklam, bez zakupów, konto nie jest potrzebne. Gra łączy się z internetem tylko na potrzeby Play Games i dopiero wtedy, gdy dotkniesz ich w grze.
+Bez reklam, bez zakupów, konto nie jest potrzebne. Gra łączy się z internetem tylko na potrzeby Play Games i dopiero po dotknięciu ich przycisku.

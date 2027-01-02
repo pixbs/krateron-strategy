@@ -69,6 +69,16 @@ function readList() {
   return list;
 }
 
+// Nobody gets to see one that he cannot achieve: a solar system comes with its line in the map, a favour with its list.
+function inTheGame(list) {
+  const map = readFileSync(join(ROOT, 'crates/rules/levels/map.txt'), 'utf8');
+  const isThere = ({ id }) =>
+    id === 'favour' ? existsSync(join(ROOT, 'crates/game/favours.txt')) : !existsSync(join(ROOT, `docs/systems/${id}.md`)) || new RegExp(`^galaxy ${id}\\b`, 'm').test(map);
+  const later = list.filter((one) => !isThere(one)).map(({ id }) => id);
+  if (later.length) notes.add(`Not in the game yet, left out: ${later.join(', ')}`);
+  return list.filter(isThere);
+}
+
 function readWords(list) {
   const lines = [...list.map(({ id }) => id), 'board.score', 'board.week', 'challenge.week', 'activity.week'];
   for (const file of readdirSync(WORDS)) {
@@ -434,7 +444,8 @@ if (!['apple', 'google'].includes(store) || flags.some((flag) => store !== 'appl
   console.error('games.mjs apple [--send] | games.mjs google [id ...]');
   process.exit(2);
 }
-const list = readList();
-const words = readWords(list);
+const known = readList();
+const words = readWords(known);
+const list = inTheGame(known);
 if (store === 'google') google(list, words, rest);
 else await apple(list, words, flags.length > 0).catch((error) => { console.error(error.message); process.exitCode = 1; });
