@@ -1,3 +1,4 @@
+import {FIGURES} from './figures.mjs';
 export const MOODS={
  ring:{glad:{in:{tilt:-.15,open:.03},loop:[0,1,2].flatMap(s=>[{tilt:-.30,spin:s*Math.PI/18,open:.06}]).concat([0,1,2].map(s=>({tilt:-.38,spin:s*Math.PI/18,open:.06})))},low:{in:{tilt:.26},loop:[{tilt:.50},{tilt:.56},{tilt:.62}]}},
  siren:{glad:{in:{pt:.14},loop:[-2,-1,0,1,2].map(k=>({pt:.28,sw:k}))},low:{in:{pt:-.17},loop:[-1,0,1].map(k=>({pt:-.34,sw:k*.8}))}},
@@ -79,4 +80,5 @@ const STORY_MOODS={
   alarm:m({hat:.04},[-2,-1,0,1,2].map((y,i)=>({yaw:y*.09,nod:-.04,hat:.07,wind:i*1.5})))}};
 
 Object.assign(CALM,STORY_CALM);Object.assign(MOODS,STORY_MOODS);
+for(const[n,{calm,moods}]of Object.entries(FIGURES))CALM[n]=calm,MOODS[n]=moods;
 export const FIRST=['ring','siren','knight','pilot','hood'],STORY=['lid','cap','ticket','harp','hat'];

@@ -134,7 +134,7 @@ key.connect: Connect
 service.other: Somebody else is signed in
 # Room: 172 pixels, 4 rows.
 service.other-text: This progress is not theirs.
-# Ring says it once, after the first galaxy is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
+# Ring says it once, after the first solar system is won. {service}: Game Center or Play Games. The key: Achievements. 100 letters
 # at most.
 service.ring: {service} can keep your achievements. The key is in the pause of the map.
 # The progress of the same player came from another device of his: planets he won there are won here now. {won} of {all}:
@@ -211,6 +211,9 @@ anew.sure: Are you sure?
 language.name: English
 # The first of the list: the one of the phone or the browser. Room: 112 pixels.
 language.system: System language
+# In the same list, in the place of its title: another language was chosen on the web and its words could not be loaded.
+# Room: 212 pixels.
+language.no-net: No net. The language stays.
 
 # PLATE above the keys: a name, and under it what is good to know, three rows of about 30 letters.
 # Names of things and units. Room: 104 pixels, 2 rows.
@@ -492,7 +495,7 @@ end.coins: {coins} coins
 end.coins coins=1: Coin
 end.of-all: {now} of {all}
 end.opens: {galaxy} is open.
-end.open-more: {galaxies} galaxies are open
+end.open-more: {galaxies} new solar systems
 end.open-names: {names}.
 # What would have given a better score.
 end.more-turns: In {turns} turns it is worth more.
@@ -520,7 +523,7 @@ map.tap-planet: {won} of {all} planets are yours. Tap a planet.
 map.closed: Closed
 map.win-first: Win {planets} first.
 map.win-some: Win {needs} of {names}.|You have {won}.
-# Small, under the name of a galaxy. Room: 74 pixels.
+# Small, under the name of a solar system. Room: 74 pixels.
 map.of-all: {now} of {all}
 # How a closed one opens. Room: 74 pixels, 2 rows.
 map.win: Win {galaxy}
@@ -591,7 +594,7 @@ store.planet: Planet
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
-# On the plate, beside the name of a galaxy: his side looks so now, it is his, so many coins are missing.
+# On the plate, beside the name of a solar system: his side looks so now, it is his, so many coins are missing.
 # Room: 136 pixels.
 store.in-use: In use
 store.yours: Yours
