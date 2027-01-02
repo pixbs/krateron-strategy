@@ -680,6 +680,7 @@ who.lamp: Ліхтар
 who.bellows: Міх
 who.level: Ватерпас
 who.needle: Голка
+who.cage: Клітка
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

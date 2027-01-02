@@ -569,6 +569,7 @@ who.lamp: 랜턴
 who.bellows: 풀무
 who.level: 수평계
 who.needle: 바늘
+who.cage: 새장
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

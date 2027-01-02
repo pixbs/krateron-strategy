@@ -560,6 +560,7 @@ who.lamp: ランタン
 who.bellows: ふいご
 who.level: 水準器
 who.needle: 針
+who.cage: 鳥かご
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

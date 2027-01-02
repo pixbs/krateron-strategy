@@ -560,6 +560,7 @@ who.lamp: Fener
 who.bellows: Körük
 who.level: Su terazisi
 who.needle: İğne
+who.cage: Kafes
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe
