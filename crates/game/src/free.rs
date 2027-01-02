@@ -864,9 +864,9 @@ mod tests {
             (Race::Saucer.into(), Race::Keep.into())
         );
         assert_eq!(scenery(&level).home, Home::MOSS, "never the planet of red");
-        let level = rules::read_levels(&format!("{text}\nground sand\nhard colours moor")).unwrap().remove(0);
+        let level = rules::read_levels(&format!("{text}\nground sand\nhard colours ice")).unwrap().remove(0);
         let [home, hard] = [&level, level.hard.as_ref().unwrap()].map(|level| scenery(level).home.name());
-        assert_eq!((home.as_str(), hard.as_str()), ("sand/moss", "sand/moor"));
+        assert_eq!((home.as_str(), hard.as_str()), ("sand/moss", "sand/ice"));
         planets().iter().flat_map(|level| [Some(level), level.hard.as_deref()]).flatten().for_each(|level| {
             scenery(level);
         });
