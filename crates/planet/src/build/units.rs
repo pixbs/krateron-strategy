@@ -7,8 +7,10 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
+use kit::packed;
+
 use super::acts::{Part, Stance, fold};
-use super::city::seen;
+use super::city::{seen, shapes};
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
@@ -191,7 +193,7 @@ pub fn squad(world: &World, id: usize) -> [Feet; 3] {
 /// What the units of a look bring with them.
 pub(super) struct Outfit {
     /// The faces of a figure.
-    shapes: &'static str,
+    shapes: &'static [u8],
     /// How far a gown or a coat flies when he runs.
     pub trails: f64,
     /// Without legs: it glides.
@@ -204,44 +206,39 @@ pub(super) struct Outfit {
     room: &'static [(Point2, f64)],
 }
 
-const PLAIN: Outfit = Outfit { shapes: "", trails: 1., glides: false, flies: false, spear: false, room: &[] };
+const PLAIN: Outfit =
+    Outfit { shapes: b"", trails: 1., glides: false, flies: false, spear: false, room: &[] };
 
 /// In the order of [`Dress`].
 static OUTFITS: [Outfit; 6] = [
     Outfit {
-        shapes: include_str!("../../shapes/squads.txt"),
+        shapes: shapes!("squads"),
         spear: true,
         room: &[([0., 0.], 5.4), ([3.2, -7.2], 1.8), ([4.6, 1.], 2.), ([4.6, 5.2], 2.6)],
         ..PLAIN
     },
     Outfit {
-        shapes: include_str!("../../shapes/shell.txt"),
+        shapes: shapes!("shell"),
         // a gown that flies as far as a coat looks like one more figure
         trails: 0.25,
         room: &[([-1.1, 0.], 4.8), ([2.6, 6.2], 2.)],
         ..PLAIN
     },
+    Outfit { shapes: shapes!("saucer"), trails: 0., glides: true, room: &[([0., 0.], 7.)], ..PLAIN },
     Outfit {
-        shapes: include_str!("../../shapes/saucer.txt"),
-        trails: 0.,
-        glides: true,
-        room: &[([0., 0.], 7.)],
-        ..PLAIN
-    },
-    Outfit {
-        shapes: include_str!("../../shapes/keep.txt"),
+        shapes: shapes!("keep"),
         spear: true,
         room: &[([-0.5, 0.], 5.4), ([-1., 5.], 2.4), ([3.2, -7.2], 1.8), ([5., 2.2], 4.4)],
         ..PLAIN
     },
     Outfit {
-        shapes: include_str!("../../shapes/fortress.txt"),
+        shapes: shapes!("fortress"),
         flies: true,
         room: &[([0., 0.], 4.8), ([5., 7.], 2.4), ([3.2, -7.4], 2.4)],
         ..PLAIN
     },
     Outfit {
-        shapes: include_str!("../../shapes/tether.txt"),
+        shapes: shapes!("tether"),
         room: &[([-0.4, 0.], 5.4), ([3.6, -5.4], 2.), ([4., 3.], 2.), ([4.1, 7.4], 2.)],
         ..PLAIN
     },
@@ -442,7 +439,7 @@ struct Side {
     stuff: Stuff,
     only: Only,
     part: Part,
-    ranks: &'static str,
+    ranks: String,
     /// Places in the corners.
     points: Vec<usize>,
     /// Of cloth: where its middle is in the wave.
@@ -454,15 +451,17 @@ static FIGURES: LazyLock<[Clothes; 6]> = LazyLock::new(|| {
     OUTFITS.each_ref().map(|outfit| {
         let mut corners = Vec::new();
         let mut places = HashMap::new();
-        let sides = outfit.shapes.lines().map(|line| side(line, &mut corners, &mut places)).collect();
+        let file = packed::open(outfit.shapes);
+        let lines = str::from_utf8(&file).expect("shapes are text").lines();
+        let sides = lines.map(|line| side(line, &mut corners, &mut places)).collect();
         Clothes { sides, corners }
     })
 });
 
-fn side(
-    line: &'static str,
+fn side<'a>(
+    line: &'a str,
     corners: &mut Vec<Corner>,
-    places: &mut HashMap<(&'static str, &'static str), usize>,
+    places: &mut HashMap<(&'a str, &'a str), usize>,
 ) -> Side {
     let mut words = line.split(' ');
     let [tone, part, ranks] = std::array::from_fn(|_| words.next().expect("tone, part and ranks"));
@@ -498,7 +497,7 @@ fn side(
     // from far away these are less than a pixel
     let only = if matches!(part, Part::Left | Part::Right | Part::Arm) { Only::Near } else { Only::Both };
     let mut mid = [0.; 3];
-    let mut point = |word: &'static str| {
+    let mut point = |word: &'a str| {
         let place = *places.entry((name, word)).or_insert_with(|| {
             let mut numbers = word.split(',').map(|n| n.parse().expect("a number"));
             let [f, l, up] = std::array::from_fn(|_| numbers.next().expect("three numbers"));
@@ -512,7 +511,7 @@ fn side(
     };
     let points: Vec<usize> = words.map(&mut point).collect();
     let mid = mul(mid, 1. / points.len() as f64);
-    Side { stuff, only, part, ranks, points, fold: fold(mid) }
+    Side { stuff, only, part, ranks: ranks.into(), points, fold: fold(mid) }
 }
 
 /// Light and shade run along cloth with its folds, from one tone to the next. `high`: how high the wave is there, −1 to 1.

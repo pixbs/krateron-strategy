@@ -60,6 +60,22 @@ The first planet was a web page, `art/planet-js`, plain JavaScript with WebGL2. 
 - More scenes: `node art/planet-js/dump/dump.mjs <folder>`.
 - The original in a browser: serve `art/planet-js`, open `?demo=2`, 3, 4 or 6. It has no units.
 
+## What lies packed
+
+In the apps the large files lie packed, and who needs one unpacks it: `crates/kit/src/packed.rs`, as gzip does it, in a form of its own. The build scripts pack them from the files in the repository, at every build. In a page nothing is packed: Brotli packs the whole game on its way.
+
+| MB (as of 2027-01-02) | In the repository | In the app | Unpacked when |
+|---|---|---|---|
+| Words of 15 languages, without comments | 3.74 | 0.95 | a language is spoken, only that one |
+| Poses of the figures | 1.94 | 0.96 | a figure is first drawn, only that one |
+| Characters of Japanese, Korean, Chinese | 0.76 | 0.09 | a language is spoken. What the list of languages needs lies beside them, as it is |
+| Shapes of the planet | 0.62 | 0.16 | the first planet, house or squad is built |
+
+- Not packed, for it is small: other sprites 0.22, levels 0.13, music 0.05. Code is 3.2.
+- One more large file: `packed::keep` in the build script, then `packed::open`, or `packed::text` for a text that is needed until the end. A file has less than 1 MB.
+- Words and characters stay in memory once they are unpacked, some 0.3 MB for a language. Of poses and shapes only what is made of them stays, as before.
+- The words with their comments are in `cargo x` and in the tests, for `words::proof`. No app and no page has them.
+
 ## Speed
 
 One picture, one thread, release, on an Apple M4 with other work on it (as of 2026-12-27), in milliseconds. First the usual view, then the worst. Near is the camera of `docs/play.md`, "View".

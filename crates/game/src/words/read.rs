@@ -106,6 +106,7 @@ pub fn read(file: &str) -> Result<Vec<(usize, Line<'_>)>, (usize, String)> {
 }
 
 /// A file without its comments and free lines: all that a game needs.
+#[allow(dead_code, reason = "the build asks")]
 pub fn bare(file: &str) -> String {
     let says = |line: &&str| !line.is_empty() && !line.starts_with('#');
     file.lines().filter(says).flat_map(|line| [line, "\n"]).collect()

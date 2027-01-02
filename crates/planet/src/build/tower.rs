@@ -4,7 +4,7 @@
 use std::ops::Range;
 use std::sync::LazyLock;
 
-use super::city::{Model, Sketch, near, read, round, size, units, without_snow, yard};
+use super::city::{Model, Sketch, near, read, round, shapes, size, units, without_snow, yard};
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top, height};
 use super::sphere::{Ground, Point2, Point3, Tile, add, cross, dot, lerp, mul, sub, unit};
@@ -13,7 +13,7 @@ use crate::maths::{cos, sin};
 use crate::{Blanket, Colour, Face, Line, Mesh, Only, Point, Vec3};
 
 /// A tower and a high one for each race, basalt first.
-static TOWERS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/towers.txt")));
+static TOWERS: LazyLock<Vec<Model>> = LazyLock::new(|| read(shapes!("towers")));
 
 pub(super) fn model(race: Race, high: bool) -> &'static Model {
     &TOWERS[race as usize * 2 + usize::from(high)]
