@@ -123,7 +123,7 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
 }
 
 /// Whether the side's own base or tower leaves no room for a unit here: R-UNIT-11.
-fn shut(tile: Tile, side: Side) -> bool {
+pub(crate) fn shut(tile: Tile, side: Side) -> bool {
     tile.side == Some(side) && matches!(tile.cover, Cover::Base | Cover::Tower | Cover::High)
 }
 
@@ -140,7 +140,8 @@ pub fn guard(state: &State, from: TileId, side: Side) -> Option<Rank> {
 /// Whether the realm of this high tower has energy: R-GRD-06.
 pub fn lit(state: &State, at: TileId) -> bool {
     let base = realm(state, at).and_then(|realm| realm.base);
-    base.and_then(|base| state.stores.get(&base)).is_some_and(|store| store.energy > 0)
+    // In what a side knows, a high tower whose base is out of sight has a store of its own: `known`.
+    state.stores.get(&base.unwrap_or(at)).is_some_and(|store| store.energy > 0)
 }
 
 /// The lowest rank with which a unit of this side enters this tile, None where nobody does.

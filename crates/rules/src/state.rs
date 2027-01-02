@@ -3,6 +3,7 @@
 use std::collections::BTreeMap;
 
 use crate::board::neighbours;
+use crate::fog::Fog;
 use crate::random::Random;
 use crate::skill::Skill;
 
@@ -163,6 +164,8 @@ pub struct State {
     pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,
+    /// None: all of it is to be seen.
+    pub fog: Option<Fog>,
 }
 
 /// Own tiles that touch, lowest id first.

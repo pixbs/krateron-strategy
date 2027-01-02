@@ -5,6 +5,7 @@ use std::collections::VecDeque;
 
 use crate::act::Event;
 use crate::board::neighbours;
+use crate::fog::Fog;
 use crate::state::{Cover, Realm, Side, State, Store, TileId, flood, realm};
 
 /// A side has just claimed `at`: first the loser's land, then the mover's.
@@ -50,6 +51,9 @@ fn split(state: &mut State, at: TileId, side: Side, taken: Option<Store>, events
 
     // Units that crossed water alone never had a base that could be cut off: R-SKL-07.
     let cut = taken.is_some() || heir.is_some();
+    if !cut && matches!(state.fog, Some(Fog::Known(_))) {
+        return;
+    }
 
     for part in parts.iter().filter(|part| part.base.is_none()) {
         let Some(site) = found(state, part) else {

@@ -113,3 +113,58 @@ fn a_match_that_stands_still_ends() {
     }
     assert_eq!((state.winner, state.turn), (Some(Side::Blue), 30));
 }
+
+/// Blue and green as they stand after some turns of fog, and the same with other land, buildings, units and ore
+/// wherever blue has never looked or does not look now.
+#[test]
+fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
+    let mut level = Free { size: 5, rivals: 2, sharp: 3, planet: 3 }.level();
+    Fog::lay(&mut level.first);
+    let mut state = start(&level, 1);
+    let mut compared = 0;
+    while state.turn < 14 && state.winner.is_none() {
+        let side = state.side;
+        for logic in [Logic::Random, Logic::Short, Logic::Greedy] {
+            let sees = seen(&state, side);
+            let mut other = state.clone();
+            other.random = Random(99);
+            for (at, tile) in other.tiles.iter_mut().enumerate().filter(|(at, _)| sees[*at] != Seen::Now) {
+                let unit = Unit { side: Side::Red, rank: Rank::Three, born: 0, acted: false };
+                let (land, unit) = (at % 3 > 0, (at % 7 == 1).then_some(unit));
+                *tile = Tile { land, side: unit.map(|_| Side::Red), cover: Cover::Empty, base_born: None, unit };
+            }
+            other.stores.retain(|at, _| other.tiles[*at].cover == Cover::Base);
+            let think = |state: &State| {
+                let mut mind = Mind::new(state, Rival { side, hostility: 50, logic }, 7);
+                std::iter::repeat_with(|| mind.choose(state)).take(4).collect::<Vec<_>>()
+            };
+            assert_eq!(think(&state), think(&other), "{side:?} in turn {}, {logic:?}", state.turn);
+            compared += usize::from(sees.iter().any(|seen| *seen == Seen::Before));
+        }
+        let mut mind = Mind::new(&state, Rival { side, hostility: 50, logic: Logic::Greedy }, 7);
+        while state.side == side && state.winner.is_none() {
+            state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
+        }
+    }
+    assert!(compared > 10, "little was seen before");
+}
+
+/// Over water a tower may stand where nobody has looked, so each bot is stopped now and then. It goes on.
+#[test]
+fn matches_in_fog_come_to_an_end() {
+    let mut over = 0;
+    for planet in 0..4 {
+        let mut level = Free { size: 4, rivals: 1, sharp: 3, planet }.level();
+        Fog::lay(&mut level.first);
+        let mut state = start(&level, 1);
+        while state.turn < 60 && state.winner.is_none() {
+            let side = state.side;
+            let mut mind = Mind::new(&state, Rival { side, ..level.rivals[0] }, planet);
+            while state.side == side && state.winner.is_none() {
+                state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
+            }
+        }
+        over += u32::from(state.winner.is_some());
+    }
+    assert!(over >= 3, "{over} of 4 are over after 60 turns");
+}
