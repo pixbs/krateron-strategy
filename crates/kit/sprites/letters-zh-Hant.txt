@@ -2728,6 +2728,21 @@ nn..nnnnnnn
 nn.....n...
 ...........
 
+提 11 13
+...........
+.n..nnnnnn.
+.n..n....n.
+nnn.nnnnnn.
+.n..n....n.
+.n..nnnnnn.
+.nn........
+nn.nnnnnnnn
+.n..nn.nn..
+.n..nn.nnnn
+.n..n.nnn..
+nn.n....nnn
+...........
+
 換 11 13
 ...........
 .n...nnnnn.
@@ -3836,6 +3851,21 @@ n.n.n....n.
 .n.n.n.n...
 .n..nn...n.
 n..n.nnnn.n
+...........
+
+燈 11 13
+...........
+..n.nnn.n.n
+..n...n.nn.
+n.n.n.n.n.n
+n.nn.n...n.
+n.n..nnnnn.
+..n.n.....n
+..n..nnnnn.
+..n..n...n.
+.n.n.nnnnn.
+.n.n..n.n..
+n...nnnnnnn
 ...........
 
 燼 11 13

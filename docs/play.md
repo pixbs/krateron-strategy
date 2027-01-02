@@ -389,7 +389,7 @@ How each is told from the others: `docs/interface.md`, "The six races".
 
 ## Music
 
-Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net.
+Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net. On the web it is made in parts and sounds from the first one on, while the rest is made: `shell/web/music.js`.
 
 | Where | Song |
 |---|---|
