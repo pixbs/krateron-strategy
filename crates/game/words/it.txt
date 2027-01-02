@@ -695,6 +695,7 @@ logbook.needle.1: Silenzio, prego. Vi sento battere le ciglia.
 logbook.bellows.1: Pesi troppo poco. Si può rimediare.
 logbook.cage.1: Sottovoce, vi prego. L'uccello è uscito solo un momento.
 logbook.plug.1: Siete in linea. Dicono che è per voi.
+logbook.plug.2: Vi tengo libera la linea. Basta dire qualcosa.
 logbook.other.1: Io tengo il conto. L'ho detto prima io.
 logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.
 logbook.keep: Nascondono tutto, anche quello che nessuno cerca.

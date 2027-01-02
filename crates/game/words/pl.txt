@@ -752,6 +752,7 @@ logbook.needle.1: Ciszej, proszę. Słychać, jak Państwo mrugają.
 logbook.bellows.1: Za mało ważysz. Coś na to poradzimy.
 logbook.cage.1: Proszę ciszej. Ptak wyleciał tylko na chwilę.
 logbook.plug.1: Połączenie gotowe. Mówią, że to do Państwa.
+logbook.plug.2: Trzymam dla Państwa linię. Wystarczy coś powiedzieć.
 logbook.other.1: Ja prowadzę rachubę planet. Powiedziałem to pierwszy.
 logbook.basalt: Nie budują, tylko podnoszą skałę i pilnują, żeby była równa.
 logbook.keep: Ukrywają wszystko, nawet to, czego nikt nie szuka.
