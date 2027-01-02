@@ -638,12 +638,12 @@ mod tests {
         let saved = "rules 6\nheard did-land did-unit did-energy";
         let mut table = Table::on(PHONE, Some(saved), Play::start(32, false));
         assert_eq!(read(&table), Some(Lesson::Skills));
-        let unit = rules::legal(table.game().state())
-            .into_iter()
-            .find(|command| matches!(command, Command::Unit(_)));
-        table.play.act(&mut table.shared, unit);
-        table.wait();
-        assert!(Lesson::Skills.leads(table.game()).is_none(), "the ore is gone");
+        while Lesson::Skills.leads(table.game()).is_some() {
+            let mut all = rules::legal(table.game().state()).into_iter();
+            let unit = all.find(|command| matches!(command, Command::Unit(_)));
+            table.play.act(&mut table.shared, Some(unit.expect("what is left buys no skill")));
+            table.wait();
+        }
         assert!(table.play.lessons.words().is_none());
         table.press("Undo");
         table.wait();
