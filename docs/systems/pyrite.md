@@ -61,7 +61,7 @@ The first row is the same on all three, as the map is.
 | start | Hood, glad | A map to my base. Nobody visits it. So I made it easy to find. |
 | start | Ring, low | This map is empty, Hood. They want their ore back. |
 | start | Hood, calm | It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe. |
-| start | Ring, calm | They take it back in kind: 2 ore for each drill and each tile of panels of ours that they take. |
+| start | Ring, calm | So they help themselves: each drill and each tile of panels of ours that they take is 2 ore to them. |
 | midway | Hood, worried | More of them. That is the boat from the south. I sold a great many maps. |
 | midway | Ring, angry | How many? |
 | midway | Hood, low | Four hundred. It is always the same map. That saved a lot of drawing. |
@@ -79,7 +79,7 @@ The first row is the same on all three, as the map is.
 | When | Who | Words |
 |---|---|---|
 | start | Hood, glad | A new planet. Completely different. Look, here the lake is on the left. |
-| start | Ring, calm | It looks exactly like the last one. Moor, lake, neck. Every planet of this sun does. |
+| start | Ring, calm | It looks exactly like the last one. Moor, lake, thin neck. Every planet of this sun does. |
 | start | Hood, calm | That is why one map does for all of them. I am not wasteful. |
 | start | Hood, angry | These buyers drew a straight line on theirs and built it. They take a toll, for the way to my base. |
 | start | Ring, thinking | Six buildings in a row across the moor, drills and panels. The line runs straight into the lake. |

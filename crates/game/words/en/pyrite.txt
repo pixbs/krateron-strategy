@@ -16,8 +16,8 @@ planet.66.start.3.hood: A map to my base. Nobody visits it. So I made it easy to
 planet.66.start.4.ring: This map is empty, Hood. They want their ore back.
 # "Put away": he says it is safe. He has forgotten where. This "somewhere safe" comes back on all three planets.
 planet.66.start.5.hood: It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe.
-# "Take it back in kind": things in place of ore. To the player, whose drills and panels they take.
-planet.66.start.6.ring: They take it back in kind: 2 ore for each drill and each tile of panels of ours that they take.
+# "Help themselves": take without asking. To the player, whose drills and panels they take.
+planet.66.start.6.ring: So they help themselves: each drill and each tile of panels of ours that they take is 2 ore to them.
 # A boat with more customers lands.
 planet.66.midway.1.hood: More of them. That is the boat from the south. I sold a great many maps.
 planet.66.midway.2.ring: How many?
@@ -44,7 +44,7 @@ planet.67: The straight line
 planet.67.card: A moor, a lake, a thin neck.|They drew a straight line.
 # He is wrong: it is the same land once more, and nothing of it is on the left.
 planet.67.start.1.hood: A new planet. Completely different. Look, here the lake is on the left.
-planet.67.start.2.ring: It looks exactly like the last one. Moor, lake, neck. Every planet of this sun does.
+planet.67.start.2.ring: It looks exactly like the last one. Moor, lake, thin neck. Every planet of this sun does.
 planet.67.start.3.hood: That is why one map does for all of them. I am not wasteful.
 # "These buyers": others than on the planet before. "Theirs": their empty map. "Toll": what one pays to use a road.
 planet.67.start.4.hood: These buyers drew a straight line on theirs and built it. They take a toll, for the way to my base.
