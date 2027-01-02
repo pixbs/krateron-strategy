@@ -420,6 +420,18 @@ pub(crate) fn make_room(star: (&mut Area, &str), beside: &mut [(&mut Area, &str)
     }
 }
 
+/// Upright, with a hexagon at each side whose word has two rows, [`Key::room`] 0: the star gets what these leave free.
+pub(crate) fn amid(star: &mut Area, beside: [(&Area, &str); 2], wide: i32) {
+    let reaches = beside.map(|(place, word)| {
+        let (first, second) = text::whole(word, place[2]);
+        let half = text::width(first, false).max(second.map_or(0, |row| text::width(row, false))) / 2;
+        let middle = place[0] + place[2] / 2;
+        middle.min(wide - middle) + half.max(place[3] / 2)
+    });
+    let side = reaches.into_iter().max().unwrap_or(0) + 4;
+    (star[0], star[2]) = (side, wide - 2 * side);
+}
+
 /// How many main keys there are: the star, and up to two hexagons beside it. In a match a lying picture keeps its lower
 /// left corner for the plate, and the hexagon stands above the row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -45,8 +45,8 @@ pub(crate) fn cloud(cloud: &Cloud) -> &'static str {
 }
 
 /// What he calls a solar system.
-pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
-    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
+pub(crate) fn galaxy(galaxy: &'static Galaxy) -> &'static str {
+    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or(&galaxy.id)
 }
 
 /// One line by its name in the file, for the scenes.

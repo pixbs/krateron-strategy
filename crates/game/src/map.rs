@@ -13,7 +13,7 @@ use crate::cloud;
 use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near};
-use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
+use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, amid, make_room, places};
 use crate::play::ending::{Gift, gift};
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
@@ -274,10 +274,10 @@ impl Plan {
         // Too low for one below the other: the words stand beside the planet.
         let (above, far) = (top + 24, width * 19 / 100);
         let radius = f64::from(far).min(f64::from(below - above) / 2.3);
-        let (from, y) = (2 * far + 24, i32::midpoint(above, below));
+        let (from, y) = (2 * far + 28, i32::midpoint(above, below));
         let (column, room) = (i32::midpoint(from, width - 6), width - 6 - from);
         let name = y - (46 + rows(room) * ROW) / 2;
-        Self { middle: [far + 12, y], radius, column, room, name, text: name + 46, card }
+        Self { middle: [far + 16, y], radius, column, room, name, text: name + 46, card }
     }
 
     /// The plate of a thing.
@@ -702,8 +702,10 @@ impl Map {
         if self.at == At::All && zones.upright {
             let keys = self.keys();
             let word = |seat: usize| keys.iter().find(|key| key.3 == seat).map_or("", |key| key.2);
-            let [left, right, star] = &mut seats;
-            make_room((star, word(STAR)), &mut [(left, word(0)), (right, word(1))], zones.width);
+            if keys.iter().any(|key| key.3 != STAR) {
+                let [left, right, star] = &mut seats;
+                amid(star, [(left, word(0)), (right, word(1))], zones.width);
+            }
         }
         if self.at != At::Week {
             return seats;
@@ -1654,8 +1656,9 @@ impl Map {
                 () => key::State::Ready,
             };
             let form = if is_main { key::Form::Star } else { key::Form::Beside };
-            let key =
-                key::Key { sign, word, room: key::ALONE, form, state, touch, ms: now, ..Default::default() };
+            // Two beside the long name of a galaxy have two rows each.
+            let room = if self.at == At::All && zones.upright { 0 } else { key::ALONE };
+            let key = key::Key { sign, word, room, form, state, touch, ms: now, ..Default::default() };
             let ms = self.flaps.ms(count - 1 - i, now);
             key.appear(picture, seats[seat], ms);
         }

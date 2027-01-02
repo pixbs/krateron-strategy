@@ -9,7 +9,7 @@ use rules::planets;
 use crate::free::{Finger, NEARER, eased, inside, nearer};
 use crate::map::{self, Map};
 use crate::near::{self, Near};
-use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
+use crate::place::{Frame, Go, Main, Place, Row, Shared, amid, places};
 use crate::play::hud::Zones;
 use crate::play::stage::Stage;
 use crate::scenes::Scene;
@@ -126,7 +126,8 @@ impl Title {
         if self.is_first() {
             return Vec::new();
         }
-        let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
+        let room = if self.free && zones.upright { 0 } else { ALONE };
+        let key = |sign, word| Cap { sign, word, room, ms: self.sky * 1000., ..Cap::default() };
         // There is room for two. The guide stands in every pause too.
         let mut keys = match self.free {
             true => vec![
@@ -136,7 +137,10 @@ impl Title {
             false => vec![(Item::Guide, key("guide", word!("key.guide")))],
         };
         keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));
-        let main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
+        let mut main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
+        if let ([left, right, star], true) = (&mut main[..], zones.upright) {
+            amid(star, [(left, keys[0].1.word), (right, keys[1].1.word)], zones.width);
+        }
         keys.into_iter().zip(main).map(|((item, key), place)| (item, key, place)).collect()
     }
 
