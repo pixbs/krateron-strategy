@@ -953,8 +953,11 @@ mod tests {
             ];
             brought(&table(), Command::Move { from: 38, to: 35 }, &events).unwrap().text
         };
-        assert_eq!(told(0), "They found a new one.");
-        assert_eq!(told(2), "Good: some of their ore is yours. They found a new one.");
+        assert_eq!(told(0), "They build a new one as long as one of their tiles is free.");
+        assert_eq!(
+            told(2),
+            "Some of their ore is yours. They build a new one as long as one of their tiles is free."
+        );
     }
 
     #[test]
