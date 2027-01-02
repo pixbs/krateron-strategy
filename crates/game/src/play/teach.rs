@@ -4,11 +4,7 @@ use std::collections::BTreeSet;
 
 use rules::{
     Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, MIDWAY, Purchase, Side, Skill, State, Store,
-<<<<<<< HEAD
     TileId, campaign, neighbours, planets, seat, sky,
-=======
-    TileId, campaign, galaxies, neighbours, planets, seat,
->>>>>>> origin/main
 };
 
 use super::hand::Hand;

@@ -283,11 +283,7 @@ fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
     }
 }
 
-<<<<<<< HEAD
-/// The units of a wave that stand there when the next round begins, as it is now: R-MID-08.
-=======
 /// The units of a wave that stand there when the next round begins, as it is now: R-MID-09.
->>>>>>> origin/main
 pub fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
     let next = |(nth, one): &(usize, &Midway)| {
         one.when == When::Wave(state.turn + 2) && !state.happened.contains(nth)

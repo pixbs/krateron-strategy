@@ -1,5 +1,5 @@
-# The open sky in Indonesian. Figures without a name in id.txt so far: Pandai Besi (bellows, the smith), Sangkar (cage),
-# Operator (plug), Waterpas (level), Jarum (needle). Only Pandai Besi and Ceret say "aku" and "kamu". Fog is "kabut".
+# The open sky in Indonesian. Names: Ububan (bellows, a smith), Sangkar (cage),
+# Operator (plug), Waterpas (level), Jarum (needle). Only Ububan and Ceret say "aku" and "kamu". Fog is "kabut".
 
 sky.begin.1.ring: Di balik galaksi terakhir, langit masih berlanjut. Belum ada petanya. Dan di rumah, semuanya punya satu permintaan kecil.
 sky.begin.2.hood: Permintaan kecil itu yang paling gawat. Tak ada yang tega menolaknya. Kamu memang tak pernah menolak.
@@ -282,19 +282,19 @@ sky.silence-on-sand.win.1.needle: Rekaman satu. Indah sekali. Di pasir, diam And
 
 sky.the-railing.name.1: Pegangan
 sky.the-railing.name.2: Awas licin
-sky.the-railing.card: Serba es, semua terpeleset.|Pandai Besi punya pegangan.
+sky.the-railing.card: Serba es, semua terpeleset.|Ububan punya pegangan.
 sky.the-railing.start.1.bellows: Di sini serba es, semua terpeleset. Aku bikin pagar pegangan untuk rumah, kepanjangan: hampir sekeliling planet. Rebut segitu, kupasang.
 sky.the-railing.win.1.bellows: Sudah terpasang. Sekarang tak ada yang bisa terpeleset jatuh dari planet. Jangan tertawa. Memangnya pernah ada yang memeriksa?
 
 sky.six-hooks.name.1: Enam gantungan
 sky.six-hooks.name.2: Lempeng panas
-sky.six-hooks.card: Enam gantungan, banyak mantel.|Pandai Besi menempa lagi.
+sky.six-hooks.card: Enam gantungan, banyak mantel.|Ububan menempa lagi.
 sky.six-hooks.start.1.bellows: Di rumah mantelnya di lantai: gantungannya cuma enam. Lempeng di sini cukup panas untuk menempa. Tinggal bijihnya, banyak tiap giliran.
 sky.six-hooks.win.1.bellows: Semua dapat gantungan. Tiap gantungan kuat menahan landasan besi. Sudah kucoba. Temboknya roboh. Gantungannya utuh. Aman.
 
 sky.weighs-nothing.name.1: Seringan daun
 sky.weighs-nothing.name.2: Dibawa angin
-sky.weighs-nothing.card: Buatan Pandai Besi berat.|Kini dia mau yang ringan.
+sky.weighs-nothing.card: Buatan Ububan berat.|Kini dia mau yang ringan.
 sky.weighs-nothing.start.1.bellows: Selama ini buatanku berat semua. Sekarang aku mau yang tak ada beratnya. Tungkunya harus panas sekali: banyak energi tiap giliran.
 sky.weighs-nothing.win.1.bellows: Beratnya nol. Angin di sini langsung mengambilnya dari tanganku. Hilang. Berarti berhasil. Dan tak ada yang berdiri di bawahnya. Aman.
 

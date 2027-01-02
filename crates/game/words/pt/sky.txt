@@ -1,5 +1,5 @@
 # The open sky in Portuguese. Figures without a name in pt.txt so far: Fole (bellows), Gaiola (cage), Telefonista (plug),
-# Nível (level), Vitrola (needle: "agulhas" are the spires). All with an article but Anel and Capuz. Fog is "neblina".
+# Nível (level), Agulha (needle; the spires are "agulhas" too). All with an article but Anel and Capuz. Fog is "neblina".
 
 sky.begin.1.ring: Depois da última galáxia, o céu continua. Ninguém fez um mapa dele. E lá em casa cada um tem um pequeno pedido.
 sky.begin.2.hood: Pedido pequeno é o pior que existe. Ninguém consegue dizer não. Se bem que você nunca diz mesmo.
@@ -264,19 +264,19 @@ sky.no-remainder.win.1.level: Dividido por um, resto zero. Exato. Um momento. Pe
 
 sky.until-morning.name.1: Até de manhã
 sky.until-morning.name.2: Passos leves
-sky.until-morning.card: A Vitrola grava uma noite. Se|a base cair, o disco pula.
+sky.until-morning.card: A Agulha grava uma noite. Se|a base cair, o disco pula.
 sky.until-morning.start.1.needle: Gravando: uma noite nas placas pretas, tomada um. Nenhum ruído, por favor. Se a base cair, o disco pula, e eu começo de novo.
 sky.until-morning.win.1.needle: Que beleza. Tenho a noite inteira, e alguém rondando a base até de manhã. Passos muito leves. Esses ficam no disco.
 
 sky.the-chord.name.1: Uma nota longa
 sky.the-chord.name.2: O gelo que zumbe
-sky.the-chord.card: Um painel zumbe. Muitos fazem|um acorde. A Vitrola quer um.
+sky.the-chord.card: Um painel zumbe. Muitos fazem|um acorde. A Agulha quer um.
 sky.the-chord.start.1.needle: Baixinho, por favor. Um painel zumbe fino, mas muitos no gelo dão um acorde. Quero isso em disco, e acorde pede muita energia por turno.
 sky.the-chord.win.1.needle: Pronto. O planeta inteiro zumbe uma nota só. Está um pouquinho desafinada. Eu não mudaria.
 
 sky.silence-on-sand.name.1: Silêncio na areia
 sky.silence-on-sand.name.2: Uma duna quieta
-sky.silence-on-sand.card: A Vitrola tem o seu silêncio|no gelo. Quer um na areia.
+sky.silence-on-sand.card: A Agulha tem o seu silêncio|no gelo. Quer um na areia.
 sky.silence-on-sand.start.1.needle: Tenho o seu silêncio no gelo, e é o meu melhor disco. Agora queria um na areia. Tomem a maior parte, senão os outros falam por cima.
 sky.silence-on-sand.win.1.needle: Tomada um. Que beleza. Na areia o seu silêncio é um pouco mais quente. Eu já imaginava. Ninguém mais vai ouvir a diferença.
 

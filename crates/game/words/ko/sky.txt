@@ -1,4 +1,4 @@
-# Names first needed here: Level 수평계, Needle 레코드 바늘, Bellows 풀무, Cage 새장, Plug 교환원. Kettle and Bellows say 반말, Needle 해요,
+# Names first needed here: Level 수평계, Needle 바늘, Bellows 풀무, Cage 새장, Plug 교환원. Kettle and Bellows say 반말, Needle 해요,
 # the Knight 하오체: 맹세했소. The others 합니다. First words: Siren 알립니다. Pilot 기장입니다. Knight 멈추시오. Cage 쉿. A hook is 옷걸이: 고리 is Ring.
 sky.begin.1.ring: 마지막 은하 뒤에도 하늘이 있어요. 지도는 없어요. 그리고 집에선 다들 작은 소원이 하나씩 있대요.
 sky.begin.2.hood: 작은 소원이 제일 골치야. 아무도 싫다고 못 하거든. 하긴, 넌 뭐든 싫다고 한 적이 없지.
@@ -263,19 +263,19 @@ sky.no-remainder.win.1.level: 주인 1, 나머지 0. 잠시만요. 다들 돌아
 
 sky.until-morning.name.1: 아침까지
 sky.until-morning.name.2: 조용한 발소리
-sky.until-morning.card: 레코드 바늘이 밤을 녹음한다.|기지가 무너지면 바늘이 튄다.
+sky.until-morning.card: 바늘이 밤을 녹음한다.|기지가 무너지면 바늘이 튄다.
 sky.until-morning.start.1.needle: 녹음해요. 검은 바위의 밤, 첫 번째. 조용히요. 기지가 무너지면 바늘이 튀어서 처음부터 다시예요.
 sky.until-morning.win.1.needle: 좋아요. 밤을 통째로 담았어요. 아침까지 누가 살금살금 기지를 돌았네요. 고운 소리라 남겨 둘게요.
 
 sky.the-chord.name.1: 긴 소리 하나
 sky.the-chord.name.2: 노래하는 얼음
-sky.the-chord.card: 패널이 모이면 화음이 된다.|레코드 바늘이 담고 싶어 한다.
+sky.the-chord.card: 패널이 모이면 화음이 된다.|바늘이 담고 싶어 한다.
 sky.the-chord.start.1.needle: 조용히요. 패널 하나는 소리가 가늘지만, 얼음에 모이면 화음이에요. 턴마다 전기를 많이 주세요.
 sky.the-chord.win.1.needle: 들어 보세요. 별 전체가 한 음으로 울려요. 조금 낮네요. 이대로 둘래요.
 
 sky.silence-on-sand.name.1: 모래 위 침묵
 sky.silence-on-sand.name.2: 고요한 언덕
-sky.silence-on-sand.card: 얼음 위의 침묵은 담았다.|레코드 바늘은 모래도 원한다.
+sky.silence-on-sand.card: 얼음 위의 침묵은 담았다.|바늘은 모래도 원한다.
 sky.silence-on-sand.start.1.needle: 얼음 위 그쪽 침묵이 최고 음반이에요. 이번엔 모래예요. 남의 말 안 섞이게 대부분 차지해 주세요.
 sky.silence-on-sand.win.1.needle: 첫 녹음. 좋아요. 모래 위 침묵은 조금 더 따뜻해요. 그럴 줄 알았어요. 남들은 못 느끼겠지만요.
 

@@ -1,5 +1,5 @@
-# New names: Ватерпас (not Уровень: that is a level of a game), Игла, Кузнец (Мехи reads as furs), Клетка, Штепсель. Игла and Клетка are he, Чайник is she, against the
-# word: none of them, nor Штепсель, says a verb in the past of itself. Дама says «мы» or no person for "one". Кузнец praises with one word: «Безопасно.»
+# New names: Ватерпас (not Уровень: that is a level of a game), Игла, Мехи (plural, the figure is he: no verb next to the name), Клетка, Штепсель. Игла and Клетка are he, Чайник is she, against the
+# word: none of them, nor Штепсель, says a verb in the past of itself. Дама says «мы» or no person for "one". Мехи praise with one word: «Безопасно.»
 sky.begin.1.ring: За последней галактикой небо не кончается. Карты его никто не составлял. А дома у каждого есть одно маленькое желание.
 sky.begin.2.hood: Маленькие желания хуже всего. Им никто не может отказать. Хотя ты и так никогда не отказываешь.
 
@@ -281,19 +281,19 @@ sky.silence-on-sand.win.1.needle: Дубль первый. Прелестно. �
 
 sky.the-railing.name.1: Перила
 sky.the-railing.name.2: Осторожно, лёд
-sky.the-railing.card: Сплошной лёд, все скользят.|У Кузнеца длинные перила.
+sky.the-railing.card: Сплошной лёд, все скользят.|У Мехов длинные перила.
 sky.the-railing.start.1.bellows: Сплошной лёд, все скользят. Я сделал для дома перила, слишком длинные: хватит на большую часть планеты. Возьми столько, и я их поставлю.
 sky.the-railing.win.1.bellows: Стоят. Теперь с планеты никто не соскользнёт. Не смейся. А кто-нибудь проверял?
 
 sky.six-hooks.name.1: Шесть крючков
 sky.six-hooks.name.2: Горячая плита
-sky.six-hooks.card: Дома шесть крючков и уйма|плащей. Кузнец скуёт ещё.
+sky.six-hooks.card: Дома шесть крючков и уйма|плащей. Мехи скуют ещё.
 sky.six-hooks.start.1.bellows: Дома плащи лежат на полу: крючков всего шесть. Эти плиты такие горячие, что на них можно ковать. Мне нужна только руда, немало за ход.
 sky.six-hooks.win.1.bellows: Крючки для всех. Каждый держит наковальню. Я пробовал. Стена рухнула. Крючок цел. Безопасно.
 
 sky.weighs-nothing.name.1: Легче пёрышка
 sky.weighs-nothing.name.2: Улетело
-sky.weighs-nothing.card: Кузнец делал тяжёлые вещи.|Теперь хочет сделать лёгкую.
+sky.weighs-nothing.card: Мехи делали тяжёлые вещи.|Теперь хотят сделать лёгкую.
 sky.weighs-nothing.start.1.bellows: Я делал только тяжёлые вещи. Теперь хочу такую, что ничего не весит. Кузница для неё нужна очень горячая: очень много энергии за ход.
 sky.weighs-nothing.win.1.bellows: Она ничего не весила. Ветер тут же вырвал её у меня из рук. Нету. Значит, получилось. И никто под ней не стоял. Безопасно.
 

@@ -1,4 +1,4 @@
-# Names first needed here: Level 水平器, Needle レコード針, Bellows ふいご (俺, close), Cage 鳥かご, Plug 交換台. Kettle is close, うちの, わよ.
+# Names first needed here: Level 水準器, Needle 針, Bellows ふいご (俺, close), Cage 鳥かご, Plug 交換台. Kettle is close, うちの, わよ.
 # First words: Siren お知らせします。 Pilot 機長です。 Knight 止まれ。 Cage しっ。 All these but Kettle and Bellows say です and ます.
 sky.begin.1.ring: 最後の銀河の先にも空は続く。地図はない。そして家には、小さな願いがひとりにひとつ。
 sky.begin.2.hood: 小さな願いが一番やっかいなんだ。誰も断れない。まあ、きみは何だって断らないけど。
@@ -245,37 +245,37 @@ sky.she-sits.win.1.kettle: 座って丸々一杯。薄くて、ぬるくて、�
 
 sky.one-bed-short.name.1: 足りないベッド
 sky.one-bed-short.name.2: 平らな岩
-sky.one-bed-short.card: 家のベッドがひとつ足りない。|水平器が平らな場所を探す。
+sky.one-bed-short.card: 家のベッドがひとつ足りない。|水準器が平らな場所を探す。
 sky.one-bed-short.start.1.level: こんにちは。ベッドが1台足りません。一番水平な所に置きます。探すので、大半が必要です。
 sky.one-bed-short.win.1.level: 一番水平な場所です。ベッドに寝て確かめました。水平です。眠りました。予定外です。
 
 sky.the-bubble.name.1: 重い側
 sky.the-bubble.name.2: 傾いた家
-sky.the-bubble.card: 家が傾いている。|水平器の泡も傾いている。
+sky.the-bubble.card: 家が傾いている。|水準器の泡も傾いている。
 sky.the-bubble.start.1.level: こんにちは。皆が片側に座り、家も泡も傾きます。反対の重しに、鉱石を毎ターン大量に。
 sky.the-bubble.win.1.level: 泡は真ん中です。少々お待ちを。皆が見に集まりました。今度は反対に傾いています。
 
 sky.no-remainder.name.1: 余りなし
 sky.no-remainder.name.2: 割り切れる星
-sky.no-remainder.card: 水平器は割り切れる星がいい。|持ち主ひとり、余りなし。
+sky.no-remainder.card: 水準器は割り切れる星がいい。|持ち主ひとり、余りなし。
 sky.no-remainder.start.1.level: こんにちは。星は分けると余ります。1で割れば余りません。最後の基地まで、お願いします。
 sky.no-remainder.win.1.level: 持ち主1、余り0。少々お待ちを。戻りたいそうです。また余ります。はい、と答えました。
 
 sky.until-morning.name.1: 朝まで
 sky.until-morning.name.2: 静かな足音
-sky.until-morning.card: レコード針が夜を録音する。|基地が落ちると、針が飛ぶ。
+sky.until-morning.card: 針が夜を録音する。|基地が落ちると、針が飛ぶ。
 sky.until-morning.start.1.needle: 録音します。黒い岩の夜、テイク1。お静かに。基地が落ちると針が飛び、最初からです。
 sky.until-morning.win.1.needle: いいですね。夜が全部録れました。朝まで誰かの忍び足が。やわらかい音です。残します。
 
 sky.the-chord.name.1: 長い音ひとつ
 sky.the-chord.name.2: うたう氷
-sky.the-chord.card: パネルが並ぶと和音になる。|レコード針は、それを録りたい。
+sky.the-chord.card: パネルが並ぶと和音になる。|針は、それを録りたい。
 sky.the-chord.start.1.needle: お静かに。パネル1枚の音は細い。氷に並べば和音です。録音に、毎ターン電力をたっぷり。
 sky.the-chord.win.1.needle: ほら。星がまるごと、ひとつの音に。少し低い。このままがいいです。
 
 sky.silence-on-sand.name.1: 砂の沈黙
 sky.silence-on-sand.name.2: 静かな砂丘
-sky.silence-on-sand.card: 氷の上の沈黙は、もう録った。|レコード針は砂でも録りたい。
+sky.silence-on-sand.card: 氷の上の沈黙は、もう録った。|針は砂でも録りたい。
 sky.silence-on-sand.start.1.needle: 氷で録ったあなたの沈黙は最高です。次は砂で。ほかの声が入るので、大半をお願いします。
 sky.silence-on-sand.win.1.needle: テイク1。いいですね。砂の沈黙は少し温かい。思ったとおり。違いは誰にもわかりません。
 

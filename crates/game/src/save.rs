@@ -6,12 +6,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 
 use planet::build::world::{Dress, Look, Race};
-<<<<<<< HEAD
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, sky, weekly};
-=======
 use planet::{Colours, Home};
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
->>>>>>> origin/main
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, sky, weekly};
 
 use crate::achievements::Feats;
 use crate::free::scenery;
