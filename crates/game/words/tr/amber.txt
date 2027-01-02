@@ -1,0 +1,50 @@
+# Tether
+galaxy.amber: Kehribar
+galaxy.amber.loss.1.officer: Ziyaretiniz sona erdi. Lütfen hizmetimizi değerlendirin.
+
+planet.51: Varış
+planet.51.card: Yolun devamı buradan geçiyor.|Bir sıra panel önünü kesiyor.
+planet.51.start.1.officer: İstasyona hoş geldiniz. İzin belgeniz, lütfen.
+planet.51.start.2.ring: Biz sadece geçip gitmek istiyoruz.
+planet.51.start.3.officer: O hâlde geçip gitme izni gerekiyor.
+planet.51.start.4.hood: Benim kütüphane kartım var.
+planet.51.start.5.ring: Çizgideki paneller matkapları besler. Panelleri al, matkaplar durur.
+planet.51.claim.1.officer: Lütfen çizginin gerisinde bekleyin. Çizginin gerisinde!
+planet.51.win.1.officer: Buraya öylece giremezsiniz.
+planet.51.win.2.ring: Girdik bile.
+planet.51.win.3.officer: O hâlde lütfen bir gişeye başvurun. Hangisi olursa olsun.
+
+planet.36: 1. gişe
+planet.36.card: 1. gişeden bir damga.|İki masa, tek memur.
+planet.36.start.1.ticket: Burası 1. gişe. Biz yalnızca 2. gişenin damgaladığını damgalarız.
+planet.36.start.2.ring: Peki 2. gişe neyi damgalar?
+planet.36.start.3.ticket: Yalnızca bizim damgaladığımızı.
+planet.36.start.4.ring: İki üssü var, her birinin cevheri ayrı. Önce birini al, sonra ötekini.
+planet.36.win.1.ticket: Buyurun damganız. Lütfen 2. gişeye söylemeyin.
+planet.36.win.2.hood: Bir kalem aldım.
+planet.36.win.3.ring: Yerine koy.
+planet.36.win.4.hood: İki kalemi de mi?
+
+planet.37: 2. gişe
+planet.37.card: 2. gişeden bir damga.|Aynı sırada iki kez bekliyorsun.
+planet.37.start.1.ticket: Burası 2. gişe. Sizi 1. gişe mi gönderdi?
+planet.37.start.2.hood: Evet.
+planet.37.start.3.ticket: 1. gişe bugüne kadar kimseyi göndermedi.
+planet.37.start.4.ring: İki üs iki kat cevher verir. Topraklarımızı birleştirme, yoksa tek üs kalır.
+planet.37.win.1.ticket: Gişeyi olduğu gibi aldınız. Bunun için formumuz yok.
+planet.37.win.2.hood: Yapıver bir tane.
+planet.37.win.3.ticket: Yeni bir form. Yıllardır bunu bekliyordum.
+
+planet.35: Son kapı
+planet.35.card: Sonraki gezegenlerin kapısı.|Yolda 3. rütbe bir birim duruyor.
+planet.35.start.1.officer: İki damga, çok güzel. Kapı size kırk yıl sonra açılacak.
+planet.35.start.2.hood: Benim vaktim var.
+planet.35.start.3.ring: Bizim yok. Kapı buradaki ana üsten açılıyor. Orayı al ve kapıyı kendin aç.
+planet.35.start.4.ring: 3. rütbe birimle dövüşme. Çok enerji yer; arkasındaki ince toprak şeridini kes, aç kalsın.
+planet.35.claim.1.officer: Sıra numaranız 9.214. Lütfen sıranızı bekleyin.
+planet.35.win.1.officer: Kapıyı kendiniz açmışsınız. Bana yalnızca formunuza bakmak kalıyor.
+planet.35.win.2.officer: Ah. Bu yanlış form.
+planet.35.win.3.hood: Çember, nefes al.
+planet.35.win.4.ring: Ben nefes almam.
+planet.35.win.5.officer: Doğrusunu 1. gişeden alabilirsiniz.
+planet.35.win.6.ring: Kapı açık. Sen öne geç, başka bir form daha çıkmadan.

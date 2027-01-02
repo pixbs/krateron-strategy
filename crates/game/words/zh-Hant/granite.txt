@@ -1,0 +1,38 @@
+galaxy.granite: 花崗岩
+galaxy.granite.begin.1.commander: 早安。我們蓋城牆，蓋了一百年。
+galaxy.granite.begin.2.commander: 從來沒有人來過。
+galaxy.granite.begin.3.commander: 能請您來攻打我們嗎？要來真的，請使出全力。
+galaxy.granite.begin.4.hood: 我喜歡他。
+galaxy.granite.loss.1.commander: 這樣就結束了？請您明天再來。
+
+planet.40: 外牆
+planet.40.card: 到處都是牆，只有一個缺口。|找到它，就進去了。
+planet.40.start.1.commander: 這是外牆。拿筆記本的那位，您不用理他。
+planet.40.start.2.ring: 哨塔守護這一格和相鄰的格子。找找看缺口在哪。
+planet.40.claim.1.commander: 太精彩了。記下來。
+planet.40.win.1.commander: 第一頁寫滿了。可以再來一次嗎？慢一點。
+planet.40.win.2.ring: 不行。
+
+planet.44: 後門
+planet.44.card: 寬的路口有牆守著。|窄的路口沒人守。
+planet.44.start.1.commander: 等一下。牆在另一邊。這邊沒有值得攻打的東西。
+planet.44.start.2.ring: 所以我們才來。他想要一場真的進攻，而這一邊沒人守。
+planet.44.start.3.hood: 我一向走後門。
+planet.44.falls.1.commander: 原來還可以這樣？
+planet.44.win.1.commander: 一百年的城牆。全部蓋在正面。
+planet.44.win.2.ring: 現在您知道下一道該蓋在哪裡了。
+planet.44.win.3.commander: 又有一百年的工作了。謝謝您。
+
+planet.41: 要塞之心
+planet.41.card: 高塔會吃能量。|光能板和土地養著它們。
+planet.41.start.1.commander: 這裡是要塞的心臟。從來沒有人進來過。
+planet.41.start.2.commander: 您休息夠了嗎？睡得好嗎？我希望這一仗打得公平。
+planet.41.start.3.ring: 他問的是你。我想你準備好了。
+planet.41.start.4.ring: 高塔有能量時，擋得住所有小隊。能量來自光能板和土地，兩樣都要拿下。
+planet.41.win.1.commander: 您進來了。這是一百年來最棒的一天。
+planet.41.win.2.commander: 我有幾個問題。這是第一頁，一共九十頁。
+planet.41.win.3.hood: 快跑。
+planet.41.win.4.ring: 只能問一題。要問，就問拿下您城牆的那位。
+planet.41.win.5.commander: 您最喜歡哪一道牆？
+planet.41.win.6.hood: 一句話都沒說。正常，一向這樣。
+planet.41.win.7.commander: 感動到說不出話。記下來。

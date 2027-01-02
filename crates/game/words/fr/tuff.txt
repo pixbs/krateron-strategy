@@ -1,0 +1,42 @@
+galaxy.tuff: Tuf
+
+planet.31: Premiers pas
+planet.31.card: La moitié des tiens est partie.|Reprends la première planète.
+planet.31.start.1.ring: Bien, tu te réveilles. Je suis Anneau. Je t’aide à mener notre peuple.
+planet.31.start.2.ring: La moitié du peuple suit maintenant un autre chef. Cherche la lumière bleue.
+planet.31.start.3.ring: Voici ton unité. Touche-la. Elle peut aller sur toutes les cases claires.
+planet.31.claim.1.ring: Ce terrain est à toi maintenant. Une unité bouge une fois par tour.
+planet.31.claim.2.ring: Fais glisser la planète pour la tourner. Il y a du terrain derrière aussi.
+planet.31.ore.1.ring: Cette base est à toi. Elle donne 1 de minerai par tour, et le minerai achète des unités.
+planet.31.rival.1.ring: Les Bleus prennent du terrain aussi. Tiens 9 cases sur 14 avant eux.
+planet.31.warn.1.ring: Ils en ont presque assez. Prends-leur du terrain, maintenant.
+planet.31.win.1.ring: La première planète est de nouveau à nous. Désormais, tu peux apprendre la technique Rang 2.
+planet.31.win.2.ring: Encore deux. Et maintenant, ils savent qu’on arrive.
+
+planet.32: La porte close
+planet.32.card: Leur foreuse bloque la porte.|Sous la glace, des panneaux solaires.
+planet.32.start.1.ring: Leur foreuse bloque ta seule sortie. Un rang 1 ne peut pas la prendre. Un rang 2, si.
+planet.32.start.2.ring: Paie en minerai pour apprendre le Rang 2, puis fais passer une unité au rang 2. Ce que tu apprends vaut pour cette planète.
+planet.32.start.3.ring: Les unités mangent de l’énergie, le terrain en donne. Si tu fais passer tes deux unités au rang 2, l’une s’éteint.
+planet.32.skill.1.ring: Tu as assez de minerai pour une technique. Elles sont sous le bouton Techniques.
+planet.32.energy.1.ring: Regarde l’éclair. Au prochain tour, il n’y a plus d’énergie, et une unité s’éteint.
+planet.32.dark.1.ring: Cette lumière s’est éteinte. Il faut moins d’unités, ou plus de terrain.
+planet.32.count.1.ring turns=1: {who} gagnent au prochain tour. Prends plus de terrain qu’ils ne peuvent en reprendre.
+planet.32.count.1.ring: {who} gagnent dans {turns} tours. Prends plus de terrain qu’ils ne peuvent en reprendre.
+planet.32.hold.1.ring: Tu as assez de terrain. Garde-le jusqu’à ce que tu puisses gagner.
+planet.32.hold.2.ring turns=one: Tiens-le encore {turns} tour, et tu gagnes.
+planet.32.hold.2.ring: Tiens-le encore {turns} tours, et tu gagnes.
+planet.32.founds.1.ring: Cette base, personne ne l’a construite. Sans base, un territoire s’en donne une tout seul. Le tien aussi.
+planet.32.win.1.ring: Des panneaux solaires dormaient sous cette glace. Ils nourrissent deux unités. Emporte-les.
+planet.32.win.2.ring: Quelques-unes de leurs unités sont passées chez nous. Elles en ont assez, de tout ça.
+
+planet.33: L’autre chef
+planet.33.card: Leur chef a une base ici.|Prends-la, ou perds la tienne.
+planet.33.start.1.ring: Leur chef a sa base principale ici. Un rang 2 entre dans les bases. Un rang 2 bleu entre aussi dans la tienne.
+planet.33.start.2.ring: Apprends le Rang 2 ici aussi, fais passer une unité au rang 2, et prends leur base avant qu’ils ne prennent la tienne.
+planet.33.start.3.ring: Ta foreuse change 3 d’énergie en 2 de minerai. Ici, tu connais déjà les Panneaux : chacun nourrit deux unités.
+planet.33.base.1.ring: Ta base est tombée. Une nouvelle se dresse, plus pauvre. Garde-la bien.
+planet.33.poor.1.ring: Tu as de l’énergie en trop, et peu de minerai. Une foreuse change 3 d’énergie en 2 de minerai par tour.
+planet.33.win.1.ring: Le basalte ne fait plus qu’un seul peuple. La foreuse est à toi.
+planet.33.win.2.ring: Leur chef a demandé du travail. J’ai dit : compte les aiguilles de roche.
+planet.33.win.3.ring: Un message. D’un certain Capuche. Il dit que c’est urgent, et très triste.

@@ -427,6 +427,17 @@ macro_rules! campaigns {
 
             campaigns!(@ $size, tuff [31, 32, 33], obsidian [47, 34, 48, 49], galena [38, 39, 50],
                 amber [51, 36, 37, 35], entrance [52], garden [42], terrace [43], view [45], granite [40, 44, 41]);
+
+            /// Each galaxy behind these six.
+            #[test]
+            #[ignore = "the end of a milestone"]
+            fn all_others() {
+                std::thread::scope(|scope| {
+                    for galaxy in &rules::galaxies()[6..] {
+                        scope.spawn(|| campaign($size, &galaxy.planets));
+                    }
+                });
+            }
         }
     )*};
     (@ $size:expr, $($name:ident $levels:tt),*) => {$(

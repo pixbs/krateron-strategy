@@ -1,0 +1,43 @@
+# Home
+galaxy.tuff: Tuff
+
+planet.31: Erste Schritte
+planet.31.card: Dein halbes Volk ist fort.|Hol den ersten Planeten zurück.
+planet.31.start.1.ring: Gut, du bist wach. Ich bin Ring. Ich helfe dir, unser Volk zu führen.
+planet.31.start.2.ring: Die Hälfte folgt jetzt einem anderen Anführer. Achte auf das blaue Licht.
+planet.31.start.3.ring: Das ist deine Einheit. Tipp sie an. Sie kann auf jedes helle Feld.
+planet.31.claim.1.ring: Dieses Land gehört jetzt dir. Eine Einheit zieht einmal pro Zug.
+planet.31.claim.2.ring: Schieb den Planeten, dann dreht er sich. Auf der Rückseite ist auch Land.
+planet.31.ore.1.ring: Das ist deine Basis. Sie gibt 1 Erz pro Zug, und für Erz bekommst du Einheiten.
+planet.31.rival.1.ring: Blau nimmt auch Land. Sei schneller: Halte 9 von 14 Feldern.
+planet.31.warn.1.ring: Blau hat fast genug. Nimm Blau Land ab, und zwar jetzt.
+planet.31.win.1.ring: Der erste Planet ist zurück. Ab jetzt kannst du Rang 2 lernen.
+planet.31.win.2.ring: Noch zwei. Jetzt wissen sie, dass wir kommen.
+
+planet.32: Das Tor ist zu
+planet.32.card: Blaus Bohrer versperrt das Tor.|Unterm Eis schlafen Solarzellen.
+planet.32.start.1.ring: Der Bohrer von Blau versperrt deinen einzigen Weg hinaus. Rang 1 kann ihn nicht nehmen. Rang 2 schon.
+planet.32.start.2.ring: Bezahl Erz und lerne Rang 2, dann befördere eine Einheit. Was du lernst, gilt für diesen Planeten.
+planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Beförderst du deine beiden Einheiten, erlischt bei einer das Licht.
+planet.32.skill.1.ring: Dein Erz reicht für eine Technik. Die Taste Techniken zeigt sie dir.
+planet.32.energy.1.ring: Sieh dir den Blitz an. Im nächsten Zug geht die Energie aus, und eine Einheit erlischt.
+planet.32.dark.1.ring: Dieses Licht ist erloschen. Weniger Einheiten, oder mehr Land.
+planet.32.count.1.ring turns=1: {who} gewinnt im nächsten Zug. Nimm mehr Land, als {who} zurückholen kann.
+planet.32.count.1.ring: {who} gewinnt in {turns} Zügen. Nimm mehr Land, als {who} zurückholen kann.
+planet.32.hold.1.ring: Das ist genug Land. Jetzt halte es, bis du gewinnen kannst.
+planet.32.hold.2.ring turns=one: Halte es noch {turns} Zug, dann gewinnst du.
+planet.32.hold.2.ring: Halte es noch {turns} Züge, dann gewinnst du.
+planet.32.founds.1.ring: Diese Basis hat niemand gebaut. Auf Land ohne Basis entsteht von selbst eine, auch auf deinem.
+planet.32.win.1.ring: Unter diesem Eis schliefen Solarzellen. Sie machen zwei Einheiten satt. Nimm sie mit.
+planet.32.win.2.ring: Ein paar Einheiten von Blau sind zu uns gekommen. Sie sind den Streit leid.
+
+planet.33: Blaus Anführer
+planet.33.card: Hier sitzt Blaus Anführer.|Seine Basis fällt oder deine.
+planet.33.start.1.ring: Hier hat Blaus Anführer seine Hauptbasis. Ein Rang 2 geht in Basen hinein. Ein Rang 2 von Blau auch in deine.
+planet.33.start.2.ring: Lerne Rang 2 auch hier, befördere eine Einheit und nimm die Basis von Blau, bevor Blau deine nimmt.
+planet.33.start.3.ring: Dein Bohrer macht aus 3 Energie 2 Erz. Solarzellen hast du hier schon gelernt: Sie machen zwei Einheiten satt.
+planet.33.base.1.ring: Deine Basis ist gefallen. Eine neue steht schon, aber sie ist ärmer. Pass gut auf sie auf.
+planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht pro Zug aus 3 Energie 2 Erz.
+planet.33.win.1.ring: Basalt ist wieder ein einziges Volk. Der Bohrer gehört dir.
+planet.33.win.2.ring: Der Anführer von Blau hat um Arbeit gebeten. Ich habe gesagt: „Zähl die Felsnadeln.“
+planet.33.win.3.ring: Eine Nachricht. Jemand namens Kapuze. Es sei dringend, sagt er, und sehr traurig.

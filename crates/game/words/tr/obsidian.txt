@@ -1,0 +1,52 @@
+# Stealth keep
+galaxy.obsidian: Obsidyen
+galaxy.obsidian.loss.1.hood: Bu sadece antrenmandı, değil mi?
+
+planet.47: Buluşma
+planet.47.card: Bir göl, çevresinde iki yol.|Bir üs, bir rakip.
+planet.47.start.1.hood: Hişt. Buradayım. Hayır, bana bakma. Normal davran.
+planet.47.start.2.ring: Seni herkes görüyor, Kukuleta. Fısıldayan tek kişi sensin.
+planet.47.start.3.hood: İşini bilen biri lazım. Bilir misin işini? Tayfamla ufak bir dövüş, o kadar.
+planet.47.start.4.ring: Gölün çevresinde iki yol var. Birinden saldır, ötekini koru.
+planet.47.rival.1.hood: Dikkat et. Onlar benim en iyi birimlerim.
+planet.47.win.1.hood: İşini biliyorsun. İşe alındın.
+planet.47.win.2.hood: Hırsızlar üssümü çaldı. Güzelim üssümü. O gün bugündür uyumadım.
+planet.47.win.3.ring: Ne zaman oldu bu?
+planet.47.win.4.hood: Bu sabah.
+
+planet.34: Gözcü noktası
+planet.34.card: Ortayı tutan her yolu görür.|Orası şimdi Mavi'nin elinde.
+planet.34.start.1.hood: Hırsızlar üssümün yolunu bu gezegenden gözlüyor.
+planet.34.start.2.ring: Haklı. Burası olmadan kör kalırlar. Hamle senin.
+planet.34.start.3.ring: Bütün yollar ortada buluşuyor. 2. rütbe birim onlarınkini oradan atar.
+planet.34.claim.1.hood: Bakıyorum da ilk seferin değil.
+planet.34.win.1.ring: İyi iş çıkardın. Bu yandan onun üssüne giden yol açık.
+planet.34.win.2.hood: Hatırlat da senden asla bir şey çalmayayım.
+
+planet.48: Sessiz gezegen
+planet.48.card: Turda 13 enerjiye ulaşan|kazanır. Mavi'den önce ulaş.
+planet.48.start.1.hood: Bu gezegen de benimdi. Sessiz gezegenim. Buraya düşünmeye gelirdim.
+planet.48.start.2.ring: Burayı da mı aldılar?
+planet.48.start.3.hood: Önce üssümü, sonra sessizliğimi. Ne olur, onu bana geri al.
+planet.48.start.4.ring: Burada turda 13 enerjiye ulaşan kazanır. Sivri kayalar boş toprakta büyür, panelde asla.
+planet.48.claim.1.hood: Yavaş, gürültü etme. Burası sessiz gezegen.
+planet.48.win.1.hood: Dinle. Yine çıt yok.
+planet.48.win.2.hood: Ne kadar sıkıcı olduğunu unutmuşum.
+planet.48.win.3.ring: Onun üssüne bir adım daha yaklaştın.
+
+planet.49: Çalınan üs
+planet.49.card: Onun üssünü geri al. Tek kule|onu korur, ama kapıyı değil.
+planet.49.start.1.hood: İşte orada. Üssüm. Görüyor musun, ne kadar üzgün duruyor?
+planet.49.start.2.ring: İyi korunuyor. Acele etme, önce çevresindeki toprağı al.
+planet.49.start.3.ring: Kule, kendi karosunda ve komşu karolarda 1. ve 2. rütbe birimleri durdurur. Kapı da üs de korumasız.
+planet.49.falls.1.hood: Kapı. Lütfen kapıya dikkat.
+planet.49.win.1.ring: Başardın. Kayıtlara bir bakayım. Belki hırsızlar kimmiş, öğreniriz.
+planet.49.win.2.ring: Tuhaf. İlk günden bugüne bu üssün tek bir sahibi var.
+planet.49.win.3.ring: Kukuleta. Onu kimse çalmamış. Bizi kendi tayfanın üstüne saldın.
+planet.49.win.4.hood: Çalındı demek ağır olur. Şöyle diyelim: bir an başka yere bakmışım.
+planet.49.win.5.ring: Bana anlatma. Senin için dövüşene anlat.
+planet.49.win.6.hood: Haklısın. Özür dilerim. Sıradan bir üsse kimse uğramaz. Çalınmış olanı görmeye herkes gelir.
+planet.49.win.7.hood: Hem sen bu işte çok iyiydin. Beni de yanına alır mısın?
+planet.49.win.8.ring: Ona ben karar veremem. Liderimiz sensin.
+planet.49.win.9.hood: Tek kelime etmiyorsun.
+planet.49.win.10.hood: Demek ki hayır değil. Pelerinimi alıp geliyorum.
