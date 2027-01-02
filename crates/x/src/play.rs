@@ -294,10 +294,18 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
-        // `sky find 2 5`: for the galaxies 2, 3 and 4 alone.
+        // `sky find 7 12-35`: for these planets alone, by their lines in the file, from 0.
         "sky" if rest.first() == Some(&"find") => {
-            let number = |at: usize| rest.get(at).and_then(|word| word.parse().ok());
-            find_sky(number(1).unwrap_or(0)..number(2).unwrap_or(GALAXIES));
+            let number = |word: &str| word.parse::<u32>().map_err(|_| format!("`{word}` is no planet"));
+            let mut wanted = Vec::new();
+            for word in &rest[1..] {
+                let (first, last) = word.split_once('-').unwrap_or((word, word));
+                wanted.extend(number(first)?..=number(last)?);
+            }
+            if wanted.is_empty() {
+                wanted.extend(0..GALAXIES * sky::SYSTEMS * sky::PLANETS);
+            }
+            find_sky(&wanted);
             Ok(())
         }
         "sky" => play_sky(games.unwrap_or(LOOKS[1])),
@@ -608,11 +616,15 @@ fn play_weeks(games: u32) -> Outcome {
 
 /// Size, rivals and how sharp they are on a planet of the open sky: a step farther on the ladder every second galaxy, and
 /// the later ones of a galaxy and of a system are farther. Where all has to be taken they are fewer and not the sharpest,
-/// or it takes too long.
+/// or it takes too long. The smallest planet has no room for the panels where energy wins.
 fn kind(place: Place) -> (u32, u32, u32) {
     let far = place.galaxy.min(8) / 2 + u32::from(place.system > 0) + place.system / 3 + 2 * place.planet;
     let (size, rivals, sharp) = LADDER[(far as usize).min(LADDER.len() - 1)];
-    if place.wish().aim == Aim::Base { (size.min(5), rivals.min(2), 2) } else { (size, rivals, sharp) }
+    match place.wish().aim {
+        Aim::Base => (size.min(5), rivals.min(2), 2),
+        Aim::Energy => (size.max(5), rivals, sharp),
+        _ => (size, rivals, sharp),
+    }
 }
 
 /// The good bot and who does nothing on a planet of the open sky, and what is wrong with it.
@@ -651,9 +663,9 @@ fn amounts(aim: Aim, size: u32) -> Vec<u32> {
 }
 
 /// Looks for a map for each planet of the open sky and prints `levels/sky-maps.txt`.
-fn find_sky(galaxies: std::ops::Range<u32>) {
+fn find_sky(wanted: &[u32]) {
     let phone = screen("phone").expect("a phone is known");
-    for place in galaxies.flat_map(Place::all) {
+    for place in wanted.iter().filter_map(|at| Place::of(sky::SKY + at)) {
         let (size, rivals, sharp) = kind(place);
         let mut random = Random((place.id().wrapping_mul(0x9e37_79b9)) as i32);
         let all: Vec<u32> = (0..10_000).collect();
@@ -661,7 +673,10 @@ fn find_sky(galaxies: std::ops::Range<u32>) {
             let free = Free { size, rivals, sharp, planet: random.pick(&all) };
             amounts(place.wish().aim, size).into_iter().find_map(|much| {
                 let level = place.on(free, 20, much);
-                let view = first_view(&level, &phone);
+                // In fog nobody sees the others at first.
+                let mut plain = level.clone();
+                plain.first.fog = None;
+                let view = first_view(&plain, &phone);
                 let is_fine = |games| {
                     let (good, faults) = on_sky(&level, games);
                     faults.is_empty().then_some(good)
