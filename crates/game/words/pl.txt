@@ -650,6 +650,7 @@ who.lamp: Latarnia
 who.bellows: Miech
 who.level: Poziomica
 who.needle: Igła
+who.cage: Klatka
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

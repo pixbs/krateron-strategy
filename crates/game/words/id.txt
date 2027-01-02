@@ -562,6 +562,7 @@ who.lamp: Lentera
 who.bellows: Ububan
 who.level: Waterpas
 who.needle: Jarum
+who.cage: Sangkar
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

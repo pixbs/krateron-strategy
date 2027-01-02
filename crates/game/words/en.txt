@@ -759,6 +759,8 @@ who.bellows: Bellows
 who.level: Level
 # The needle of a gramophone, not one to sew with. He.
 who.needle: Needle
+# A cage for a bird, with a dome. He keeps the rarest bird, and it is gone.
+who.cage: Cage
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
