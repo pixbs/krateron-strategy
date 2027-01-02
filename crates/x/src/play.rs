@@ -472,20 +472,14 @@ fn play_fog(planets: u32) {
             Fog::lay(&mut level.first);
             level
         };
-        let [walks, buys] = [false, true].map(|buys| {
-            between(shared(planets, None, |planet| finds(&in_fog(planet), planet, buys)))
-        });
+        let [walks, buys] = [false, true]
+            .map(|buys| between(shared(planets, None, |planet| finds(&in_fog(planet), planet, buys))));
         let wins = |level: &(dyn Fn(u32) -> Level + Sync)| {
             let all =
                 Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
             format!("{} % in {} turns", all.percent(&all.won), middle(&all.won).unwrap_or(0))
         };
-        println!(
-            "{size:>4} {:>5}  {walks:<32}  {buys:<15}  {}, {}",
-            rivals + 1,
-            wins(&in_fog),
-            wins(&level)
-        );
+        println!("{size:>4} {:>5}  {walks:<32}  {buys:<15}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
     }
 }
 
