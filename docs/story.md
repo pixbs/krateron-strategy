@@ -47,6 +47,7 @@ For everybody who writes words, in any language. What each language decides firs
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
+| Level | Chalk | yes, `level` |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -61,6 +62,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Machine, it | a wide pale lid on a hose | orders and reports to itself. No "I", no "you", no feeling. Its last lines are the warmest of the game and keep that flat form | evil, broken grammar for fun |
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
+| Level, he | a spirit level on a tripod: a bent glass with a bubble | a surveyor. Dry and exact, a figure in every second line, to the tile. Measures first, then speaks. Sorry to insist, and insists | rounds a figure, loses his temper |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
 
 ### Who says which "you"
@@ -74,6 +76,7 @@ For a language with two forms.
 | Ring | Officer, Lady, Commander | formal, cool |
 | Hood | everybody | close. He has no sense of rank, at a counter too |
 | Officer, Lady | everybody | formal, to the whole party |
+| Level | everybody | formal, as to a client |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
 | Machine | | speaks to nobody |
 | The interface | the player | close, one person |
