@@ -54,13 +54,13 @@ pub(crate) fn name(who: Figure) -> &'static str {
 pub(crate) struct Portrait(Option<(Who, Character)>);
 
 impl Portrait {
-    /// With his upper left corner there. `dark`: only his shape. `seconds`: any clock that goes on.
+    /// With his upper left corner there. Without a mood only his shape. `seconds`: any clock that goes on.
     pub fn draw(
         &mut self,
         picture: &mut Picture,
         [x, y]: [i32; 2],
         who: Figure,
-        dark: bool,
+        mood: Option<Mood>,
         seconds: Option<f64>,
     ) {
         let Some(who) = known(who).1 else { return };
@@ -70,11 +70,11 @@ impl Portrait {
         };
         let now = Now {
             seconds: seconds.unwrap_or(0.0),
-            mood: character::Mood::Calm,
+            mood: drawn(mood.unwrap_or(Mood::Calm)),
             speech: Speech::default(),
-            still: dark || seconds.is_none(),
+            still: mood.is_none() || seconds.is_none(),
         };
-        if !dark {
+        if mood.is_some() {
             return figure.draw(picture, [x, y], false, picture.sky, &now);
         }
         let (width, height) = (character::WIDTH, character::HEIGHT);
