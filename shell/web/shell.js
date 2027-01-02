@@ -150,9 +150,8 @@ const keys = [...bar.querySelectorAll('button')]
 const press = (group, chosen) => keys.filter((key) => key.dataset[group]).forEach((key) => { key.ariaPressed = key === chosen })
 let here = '0'
 keys.forEach((key) => key.addEventListener('click', () => {
-  const { screen, way, follow } = key.dataset
+  const { screen, follow } = key.dataset
   if (screen) { game.sketch(Number(screen), screen === here); here = screen; press('screen', key); slow(); measure() }
-  if (way) { game.switch(0, way === 'b'); press('way', key) }
   if (follow) { const on = key.ariaPressed !== 'true'; game.switch(1, on); key.ariaPressed = on }
   wake()
   canvas.focus()

@@ -517,7 +517,11 @@ impl Stage {
                 }
             }
             Input::Release { id, .. } => {
-                let [x, y] = self.control.release(id)?;
+                let hit = self.control.release(id);
+                if hit.is_none() && self.control.zooms() {
+                    self.taken();
+                }
+                let [x, y] = hit?;
                 return self.under([x + room.x, y + room.y]);
             }
             Input::Cancel { id } => self.control.cancel(id),

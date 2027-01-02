@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Krateron camera</title>
-    <meta name="claude:search" content="A playable sketch of the strategy game Krateron with one camera on five screens: a match, a planet of the map, the weekly planet, free play and a win. A row above switches between two ways to turn the planet, north up or a free ball. Pixel art in twelve colours.">
+    <meta name="claude:search" content="A playable sketch of the strategy game Krateron with one camera on five screens: a match, a planet of the map, the weekly planet, free play and a win. The planet is a free ball: drag, pinch, twist, double tap. Pixel art in twelve colours.">
     <meta name="description" content="Turn-based strategy on a small planet of ice and basalt.">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#5f98a8">
@@ -26,7 +26,7 @@
   <body>
     <div id="bar">
       <div><button data-screen="0" aria-pressed="true">Match</button><button data-screen="1" aria-pressed="false">Map</button><button data-screen="2" aria-pressed="false">Weekly</button><button data-screen="3" aria-pressed="false">Free play</button><button data-screen="4" aria-pressed="false">Win</button></div>
-      <div><button data-way="a" aria-pressed="true">A North up</button><button data-way="b" aria-pressed="false">B Free ball</button><button data-follow="1" aria-pressed="true">Follow rivals</button></div>
+      <div><button data-follow="1" aria-pressed="true">Follow rivals</button></div>
     </div>
     <canvas id="picture" tabindex="0" role="application" aria-label="Krateron"></canvas>
     <div id="controls"></div>

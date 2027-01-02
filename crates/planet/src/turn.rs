@@ -7,7 +7,7 @@ use crate::maths::{cos, sin};
 use crate::{Vec3, View};
 
 /// B, a free ball. Else A: north comes up again by itself.
-pub static FREE: AtomicBool = AtomicBool::new(false);
+pub static FREE: AtomicBool = AtomicBool::new(true);
 /// The camera goes where a rival moves.
 pub static FOLLOW: AtomicBool = AtomicBool::new(true);
 /// No tips stand before the planet.
