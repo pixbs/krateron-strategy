@@ -15,7 +15,7 @@ use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
 use crate::free::scenery;
-use crate::match_::{Match, PLAYER, Scenery};
+use crate::match_::{Match, PLAYER, Scenery, colour};
 use crate::place::{self, Place, Shared};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
@@ -262,7 +262,9 @@ impl Stage {
             // Under the finger nothing turns away.
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
-            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
+            let his = |id: &&TileId| {
+                state.tiles[**id].side.is_some_and(|side| colour(state, side) + 1 == marks.side)
+            };
             let takes = marks.reach.iter().filter(|id| !his(id)).map(|id| self.places[*id]);
             let all = [unit].into_iter().chain(takes).collect();
             self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
@@ -766,6 +768,18 @@ impl Stage {
         self.control.fly(to);
     }
 
+    /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
+    /// was before the rivals moved. A match that opens has it there at once.
+    pub fn land(&mut self, id: TileId, [x, y]: [i32; 2]) {
+        let (opens, zoom) = (self.untouched, self.left.unwrap_or(self.rests()).zoom);
+        self.taken();
+        self.control.fly(View { zoom, ..self.heads() });
+        self.bring(id, [x, y, x + 1, y + 1]);
+        if opens {
+            self.control.jump(self.heads());
+        }
+    }
+
     /// The view it comes to rest at.
     pub fn heads(&self) -> View {
         self.control.heads()
@@ -830,7 +844,7 @@ pub(crate) fn stand(state: &State, id: TileId) -> Stand {
     let pose = |acted| if acted && tile.side == Some(state.side) { Pose::Done } else { Pose::Ready };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
     // A unit shows the colour of its tile; it always stands on land of its own side.
-    Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
+    Stand { kind, side: tile.side.map_or(0, |side| colour(state, side) + 1), unit }
 }
 
 /// How a level lies when it opens.
