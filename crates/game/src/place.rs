@@ -89,7 +89,6 @@ pub(crate) struct Shared {
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
     /// `Game::tester`.
-    #[expect(dead_code, reason = "the test menu of #885 reads it")]
     pub tester: bool,
     /// How often something came from outside: who keeps what the save says looks again.
     pub came: u32,
