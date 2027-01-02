@@ -1,58 +1,56 @@
-// An operator: a plug that looks around on its braided cord, over the exchange it was pulled out of. Between two ferrules the wire is bare, and the voice runs in it.
-// After photos of old exchanges: a brass plug with its rings and a dark barrel, a desk with plugs that wait in brass eyes, rows of sockets, cords from one to another. Materials as in ../story.mjs, 16 is always lit
-const {hypot,abs,max,min,sin,cos,atan2,sqrt,PI,round}=Math;
-export const solid=({cap,box,cylX,cylY,add})=>{
-const c01=v=>max(0,min(1,v)),K=31,TOP=[-.06,.84,0],NECK=[-.62,-.98,.10];
-// the plug lies along u, its cord behind it at 0. Out of its own room and into it: x and y move it, roll lifts its tip, yaw turns it
-const out=([x,y,z],s)=>{const p=s?.yaw||0,r=s?.roll||0;[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];return[x*cos(p)+z*sin(p)+TOP[0]+(s?.x||0),y+TOP[1]+(s?.y||0),-x*sin(p)+z*cos(p)+TOP[2]]};
-const into=(x,y,z,s)=>{const p=s?.yaw||0,r=s?.roll||0;x-=TOP[0]+(s?.x||0);y-=TOP[1]+(s?.y||0);z-=TOP[2];const X=x*cos(p)-z*sin(p),Z=x*sin(p)+z*cos(p);return[X*cos(r)+y*sin(r),-X*sin(r)+y*cos(r),Z]};
-// a soft curve through points, with how far along it each is, and the room it takes
+// An operator: an old telephone that stands like a candlestick, on the shoulders of a uniform. The stem is its neck, the black cup one speaks into is its face, and there the voice stands. The cords of an exchange lie over its chest like braid, a plug at each end.
+// After photos: a foot, a stem with rings, a cup on a housing of brass that tilts, the receiver on its hook with a cord in its braid. Materials as in ../story.mjs
+const {hypot,abs,max,min,sin,cos,atan2,PI,round,pow}=Math;
+const NECK=-.95,JOINT=.42,MOUTH=.52,c01=v=>max(0,min(1,v)),mix=(a,b,t)=>a+(b-a)*c01(t);
+// the stem turns and leans on its foot, and the cup nods at the top of it
+const turn=(x,y,z,s)=>{const p=s?.yaw||0,r=s?.roll||0,X=x*cos(p)-z*sin(p);y-=NECK;return[X*cos(r)+y*sin(r),-X*sin(r)+y*cos(r)+NECK,x*sin(p)+z*cos(p)]};
+const nods=(x,y,z,s)=>{const q=s?.nod||0;y-=JOINT;return[x,y*cos(q)+z*sin(q)+JOINT,-y*sin(q)+z*cos(q)]};
+const out=([x,y,z],s)=>{const p=s?.yaw||0,q=s?.nod||0,r=s?.roll||0;y-=JOINT;[y,z]=[y*cos(q)-z*sin(q)+JOINT-NECK,y*sin(q)+z*cos(q)];[x,y]=[x*cos(r)-y*sin(r),x*sin(r)+y*cos(r)];return[x*cos(p)+z*sin(p),y+NECK,-x*sin(p)+z*cos(p)]};
+// a soft curve through points, with how far along it each is, in pieces with the room that each takes
 const curve=P=>{const at=[P[0]],far=[0];for(let i=0;i+1<P.length;i++){const[a,b,c,d]=[-1,0,1,2].map(k=>P[max(0,min(P.length-1,i+k))]);for(let k=1;k<=4;k++){const t=k/4;at.push([0,1,2].map(q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t**3)));const[e,f]=at.slice(-2);far.push(far.at(-1)+hypot(f[0]-e[0],f[1]-e[1],f[2]-e[2]))}}
-  return{at,far,lo:[0,1,2].map(q=>min(...at.map(p=>p[q]))),hi:[0,1,2].map(q=>max(...at.map(p=>p[q])))}};
-// a part that is farther away than its shadow reaches is only the box it stands in
-const away=(s,d)=>d>.3&&(add(s,d,0),true);
-// counted once for each pose
-const kept=new Map(),once=(key,make)=>{if(!kept.has(key))kept.set(key,make());return kept.get(key)};
+  const room=l=>({lo:[0,1,2].map(q=>min(...l.map(p=>p[q]))),hi:[0,1,2].map(q=>max(...l.map(p=>p[q])))});return{at,far,...room(at),parts:P.slice(1).map((_,i)=>room(at.slice(i*4,i*4+5)))}};
+const outside=(x,y,z,{lo,hi})=>hypot(max(lo[0]-x,0,x-hi[0]),max(lo[1]-y,0,y-hi[1]),max(lo[2]-z,0,z-hi[2]));
+const BRAID=[[[-1.02,-1.62,.10],[-.72,-2.02,.50],[-.22,-2.10,.72],[.12,-1.72,.66]],[[-1.06,-1.68,.06],[-.80,-2.28,.46],[-.16,-2.42,.74],[.30,-1.86,.66]]].map(curve);
+// the cord hangs from the foot of the receiver: counted once for each height of it
+const kept=new Map(),tail=h=>{if(!kept.has(h))kept.set(h,curve([[-.62,-.56+h,.0],[-.80,-.84+h*.5,.10],[-.56,-1.02,.26],[-.30,-1.04,.30]]));return kept.get(h)};
+export const solid=({sm,el,cap,box,cylX,cylY,rot,add})=>{
+const cylZ=(x,y,z,r,h,e)=>cylX(z,x,y,r,h,e);
+// a part that is farther away than its shadow reaches is only the room it stands in
+const far=(s,d)=>d>.3&&(add(s,d,0),true);
 // a cord in its braid: one dark thread runs around it
-const cord=(s,x,y,z,{at,far,lo,hi},r)=>{const o=(v,q)=>max(lo[q]-v,0,v-hi[q]);if(away(s,hypot(o(x,0),o(y,1),o(z,2))-r))return;let d=9,n=0;for(let i=0;i+1<at.length;i++){const q=cap(x,y,z,at[i],at[i+1],r);if(q<d){d=q;n=i}}
-  if(d>=s.d)return;if(d>.03)return add(s,d,1);const a=at[n],e=[0,1,2].map(q=>at[n+1][q]-a[q]),L=hypot(...e),h=c01(((x-a[0])*e[0]+(y-a[1])*e[1]+(z-a[2])*e[2])/L/L),v=((x-a[0]-e[0]*h)*e[1]-(y-a[1]-e[1]*h)*e[0])/L;
-  add(s,d,(((far[n]+L*h)/(r*3.2)+atan2(v,z-a[2]-e[2]*h)/(2*PI))%1+1)%1<.26?4:1)};
-const socket=(s,x,y,z,r)=>{const q=hypot(x,y);add(s,max(abs(q-r*.78)-r*.30,abs(z)-.035),1);add(s,max(q-r*.5,abs(z)-.02),10)};
-// a plug from its boot at 0 to its tip at 1.56: a barrel with grooves, a flange, sleeve, ring and tip, dark between them
-function pin(s,u,v,w){const q=hypot(v,w);add(s,max(q-.10-.14*c01((u+.02)/.20),abs(u-.08)-.10)*.85,4);
-  add(s,cylX(u-.46,v,w,.345,.29,.07),12);for(const k of[.25,.32,.60,.67])add(s,cylX(u-k,v,w,.352,.015,.004),7);
-  add(s,cylX(u-.79,v,w,.29,.045,.02),15);add(s,cylX(u-.85,v,w,.19,.03,.01),7);
-  add(s,cylX(u-.99,v,w,.20,.12,.015),15);add(s,cylX(u-1.135,v,w,.18,.03,.005),7);add(s,cylX(u-1.215,v,w,.20,.05,.015),15);add(s,cylX(u-1.29,v,w,.155,.03,.005),7);
-  const t=u-1.30,R=t<.10?.12+.08*sin(c01(t/.10)*PI/2):.20*sqrt(max(0,1-((t-.10)/.18)**2));add(s,max(q-R,-t,t-.28)*.7,15)}
-function plug(s,u,v,w){if(away(s,hypot(max(abs(u-.12)-1.48,0),max(hypot(v,w)-.36,0))))return;pin(s,u,v,w);
-  // two ferrules. The bare wire between them is the wave
-  add(s,cylX(u+.02,v,w,.15,.045,.02),1);add(s,cylX(u+1.28,v,w,.15,.06,.02),1)}
-function desk(s,x,y,z){if(away(s,box(x,y+.66,z-.05,1.63,.62,.58,0)))return;add(s,cylY(x-NECK[0],y+1.0,z-NECK[2],.21,.05,.02),15);add(s,cylY(x-NECK[0],y+.96,z-NECK[2],.15,.05,.01),7);
-  // two that wait, sunk in their eyes up to the barrel
-  for(const[k,h]of[[.60,.06],[1.14,-.06]]){const B=1.9;{const e={d:9,m:0};pin(e,(y+1.06-h)*B,(x-k)*B,(z+.28)*B);add(s,e.d/B,e.m)}add(s,cylY(x-k,y+1.01,z+.28,.24,.035,.01),15)}
-  // one lamp: the line is busy
-  add(s,cylY(x+1.22,y+1.0,z-.20,.12,.05,.02),7);add(s,hypot(x+1.22,y+.95,z-.20)-.095,8);
-  add(s,box(x,y+1.10,z-.06,1.60,.055,.56,.02),1);add(s,box(x,y+1.19,z-.03,1.52,.04,.50,.01),7)}
-function board(s,x,y,z){if(away(s,box(x,y+2.2,z-.1,1.50,1.0,.78,0)))return;
-  add(s,box(x,y+2.2,z,1.48,1.0,.46,.03),13);for(const sx of[-1,1])add(s,box(x-sx*1.40,y+2.2,z-.45,.08,.98,.035,.01),1);
-  add(s,box(x,y+1.34,z-.455,1.28,.045,.02,.005),1);const k=max(-3,min(3,round(x/.38)));add(s,max(abs(x-k*.38)-.05,abs(y+1.34)-.014,abs(z-.475)-.01),7);socket(s,x-k*.38,y+1.58,z-.46,.14);
-  // cords from a socket to another, never to the right one
-  for(const{a,b,c}of once('board',()=>[[-3,1,.50],[-1,3,.38]].map(([i,j,d])=>({a:i*.38,b:j*.38,c:curve([[i*.38,-1.58,.64],[i*.38+.03,-1.58-d*.62,.72],[(i+j)*.19,-1.58-d*1.12,.74],[j*.38-.03,-1.58-d*.62,.72],[j*.38,-1.58,.64]])}))))
-   {cord(s,x,y,z,c,.058);for(const e of[a,b]){add(s,cap(x,y,z,[e,-1.58,.5],[e,-1.58,.66],.11),15);add(s,max(hypot(x-e,y+1.58)-.118,abs(z-.56)-.02),7)}}}
-return{yaw:.36,pit:.07,K,CX:54,CY:57,plane:0,waves:[{half:19,amp:17,seed:3,on:'air'}],
- mid:st=>[out([-.95,0,0],st),out([-.33,0,0],st)],
- w3:p=>{const i=round((p[0]-TOP[0]+.64)*K);return abs(i)<20&&abs((p[1]-TOP[1])*K)<=17*(1-abs(i)/20)**.7*abs(sin((i+3)*.9+1.3)*sin((i+3)*.31+.4))*1.3+.6},
- f(x,y,z,st){const s={d:9,m:0};plug(s,...into(x,y,z,st));
-  cord(s,x,y,z,once(JSON.stringify(st),()=>{const b=out([-1.50,-.05,0],st);return curve([out([-1.30,0,0],st),b,[b[0]-.10+(NECK[0]-b[0])*.06,b[1]*.62+NECK[1]*.38,.02],[NECK[0]-.30,NECK[1]+.58,.12],[NECK[0]-.02,NECK[1]+.20,NECK[2]-.02],NECK])}),.112);
-  desk(s,x,y,z);board(s,x,y,z);return s}}};
+const cord=(s,x,y,z,c,r,m,t)=>{if(far(s,outside(x,y,z,c)-r))return;const{at,far:along,parts}=c;let d=9,n=0;
+  parts.forEach((p,j)=>{if(outside(x,y,z,p)-r<d)for(let i=j*4;i<j*4+4;i++){const q=cap(x,y,z,at[i],at[i+1],r);if(q<d){d=q;n=i}}});
+  if(d>=s.d)return;if(d>.03||!t)return add(s,d,m);const a=at[n],e=[0,1,2].map(q=>at[n+1][q]-a[q]),L=hypot(...e),h=c01(((x-a[0])*e[0]+(y-a[1])*e[1]+(z-a[2])*e[2])/L/L),v=((x-a[0]-e[0]*h)*e[1]-(y-a[1]-e[1]*h)*e[0])/L;
+  add(s,d,(((along[n]+L*h)/(r*3.2)+atan2(v,z-a[2]-e[2]*h)/(2*PI))%1+1)%1<.26?t:m)};
+// a uniform: a stand collar, buttons, a piece on each shoulder, the cords with their plugs
+function body(s,x,y,z){if(far(s,y+1.05))return;const X=abs(x),r=hypot(x,z*1.05);
+  let t=cap(X,y,z,[.15,-1.72,-.10],[1.06,-1.97,-.10],.34,.36);t=sm(t,el(x,y+2.90,z+.02,1.18,1.30,.72),.3);add(s,t,3);
+  add(s,max(abs(r-.52-.16*(-1.25-y))-.05,abs(y+1.42)-.17),3);add(s,max(abs(r-.50)-.065,abs(y+1.25)-.032),1);
+  for(let k=0;k<4;k++)add(s,max(t-.05,hypot(x-.20,y+1.78+k*.19)-.05,-z),1);add(s,max(t-.03,abs(x-.34)-.016,-z),7);
+  {const[a,b]=rot(X-1.0,y+1.60,.26);add(s,box(a,b,z+.08,.32,.05,.20,.03),1);add(s,cylX(a+.16,b-.05,z+.08,.05,.02,.01),7)}
+  for(const c of BRAID){cord(s,x,y,z,c,.058,1,4);const e=c.at.at(-1);if(hypot(x-e[0],y-e[1],z-e[2])>.8)continue;add(s,cap(x,y,z,e,[e[0]+.05,e[1]+.20,e[2]-.03],.085),15);add(s,cap(x,y,z,[e[0]+.05,e[1]+.20,e[2]-.03],[e[0]+.075,e[1]+.33,e[2]-.06],.045),1);add(s,max(hypot(x-e[0]-.02,y-e[1]-.09,z-e[2])-.095,abs(y-e[1]-.09)-.016),7)}}
+// the foot and the stem with its rings
+function stand(s,x,y,z){const r=hypot(x,z),k=c01((-.62-y)/.42);if(far(s,hypot(max(r-.62,0),max(abs(y+.40)-.86,0))))return;
+  add(s,cylY(x,y+1.16,z,.62,.07,.03),13);add(s,cylY(x,y+1.06,z,.56,.03,.01),1);add(s,max(r-.145-.34*k*k,abs(y+.48)-.58)*.8,13);add(s,cylY(x,y-.18,z,.145,.24,.02),13);for(const h of[-.62,-.02,.05])add(s,cylY(x,y-h,z,.20,.03,.01),1)}
+// the cup: a housing of brass, a black funnel with a pale lip
+function cup(s,x,y,z){const[v,w]=rot(y-MOUTH,z-.06,.06),q=hypot(x,v),t=c01((w-.16)/.42),R=.34+.36*pow(t,1.3);
+  add(s,el(x,v,w+.16,.44,.44,.34),12);add(s,cylZ(x,v,w-.06,.50,.07,.02),1);add(s,cylZ(x,v,w-.15,.40,.04,.01),7);add(s,max(abs(q-R)*.72-.03,w-.60,.16-w),13);add(s,hypot(q-.70,w-.59)-.045,1);add(s,max(q-.64,abs(w-.50)-.02),2)}
+// the hook at its side, and the receiver: up is how far it has hopped, tip how askew
+function receiver(s,x,y,z,up,tip){add(s,cap(x,y,z,[-.10,.16,0],[-.50,.20,0],.045),1);add(s,cap(x,y,z,[-.50,.20,-.12],[-.50,.20,.14],.045),1);cord(s,x,y,z,tail(up),.05,1,4);
+  const[u,h]=rot(x+.62,y-up,tip),q=hypot(u,z),t=c01((h+.62)/.96),k=c01((h-.24)/.24);if(far(s,hypot(max(q-.3,0),max(abs(h+.07)-.60,0))))return;
+  add(s,max(q-mix(.13,.10,t),abs(h+.10)-.52)*.9,13);add(s,max(q-.10-.17*pow(k,1.4),abs(h-.34)-.13)*.85,13);add(s,cylY(u,h-.48,z,.29,.045,.02),13);add(s,cylY(u,h-.43,z,.295,.016,.005),1);add(s,cylY(u,h+.60,z,.16,.05,.02),1);add(s,cylY(u,h+.20,z,.135,.016,.005),1)}
+return{yaw:.42,pit:.06,K:32,CX:53,CY:51,waves:[{half:19,amp:13,seed:3,on:'glass'}],
+ mid:st=>[out([-.3,MOUTH,.58],st),out([.3,MOUTH,.58],st)],
+ w3:p=>{const i=round(p[0]*32);return abs((p[1]-MOUTH)*32)<=13*max(0,1-abs(i)/20)**.7*abs(sin((i+3)*.9+1.3)*sin((i+3)*.31+.4))*1.3+.6},
+ f(x,y,z,st){const s={d:9,m:0};body(s,x,y,z);[x,y,z]=turn(x,y,z,st);stand(s,x,y,z);receiver(s,x,y,z,st?.up||0,st?.tip||0);cup(s,...nods(x,y,z,st));return s}}};
 const five=(k,o)=>[-2,-1,0,1,2].map(y=>({yaw:y*k,...o})),m=(i,loop)=>({in:i,loop});
-export const air='everywhere';
-export const calm=[...five(.08),...five(.08,{x:.08,roll:.06,y:.03})];
+// five turns, the receiver on its hook and a hop higher
+export const calm=[...five(.08),...five(.08,{nod:-.05,up:.07,tip:.05})];
 export const moods={
- glad:m({y:.08,roll:.12},[.16,.21,.26,.31,.36].map((roll,i)=>({y:.12,x:-.06,roll,yaw:-.16+i*.08}))),
- low:m({y:-.38,roll:-.14},[{y:-.72,roll:-.28,x:-.04,yaw:-.05},{y:-.76,roll:-.31,x:-.04},{y:-.72,roll:-.28,x:-.04,yaw:.05}]),
- think:m({roll:.14,yaw:-.12},[{y:.04,roll:.30,yaw:-.34},{y:.04,roll:.26,yaw:-.28},{y:.04,roll:.30,yaw:-.22}]),
- surprise:m({x:-.10,y:.12,roll:.08},[{x:-.12,y:.30,roll:.16},{x:-.10,y:.22,roll:.13}]),
- worry:m({x:-.06,y:-.18,yaw:-.10},[{x:-.12,y:-.36,roll:-.04,yaw:-.24},{x:-.07,y:-.33,roll:-.07,yaw:-.18}]),
- angry:m({y:-.20,roll:-.08},[{x:.10,y:-.42,roll:-.16,yaw:-.05},{x:.14,y:-.46,roll:-.19},{x:.10,y:-.42,roll:-.16,yaw:.05}]),
- alarm:m({y:.06},[-2,-1,0,1,2].map(y=>({y:.10-abs(y)*.03,yaw:y*.13,roll:y*.05})))};
+ glad:m({nod:-.12,up:.05},[-.10,-.05,0,.05,.10].map((roll,i)=>({nod:-.24,roll,up:i%2?.16:.06,tip:i%2?-.12:.08}))),
+ low:m({nod:.18},[{nod:.40,yaw:-.05,roll:.02},{nod:.44,roll:.02},{nod:.40,yaw:.05,roll:.02}]),
+ think:m({roll:.06,yaw:-.08},[{roll:.13,yaw:-.22,nod:-.10},{roll:.11,yaw:-.18,nod:-.10},{roll:.13,yaw:-.14,nod:-.06}]),
+ surprise:m({nod:-.14,up:.12},[{nod:-.30,up:.30,tip:-.30},{nod:-.26,up:.24,tip:-.20}]),
+ worry:m({nod:.10,yaw:-.06},[{nod:.20,yaw:-.16,roll:-.06,tip:.06},{nod:.20,yaw:-.12,roll:-.05,tip:-.06}]),
+ angry:m({nod:.12,roll:-.02},[{nod:.26,yaw:-.05,roll:-.05,up:.04},{nod:.30,roll:-.05},{nod:.26,yaw:.05,roll:-.05,up:.04}]),
+ alarm:m({nod:-.05,up:.06},[-2,-1,0,1,2].map((y,i)=>({yaw:y*.13,nod:-.08,up:i%2?.14:.04,tip:i%2?-.16:.16})))};

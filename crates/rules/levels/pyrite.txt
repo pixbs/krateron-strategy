@@ -1,0 +1,173 @@
+# Pyrite, the empty map. The form of the lines: `map.txt`. All three planets have the same land: a lake in the middle,
+# the neck north of it, the moor south of it, a half island west and east, the landing at the south rim.
+checked
+star two 15
+say loss hood low
+
+level 66
+gives salvage
+coins 1
+par 6
+say start hood worried
+say start ring thinking
+say start hood glad
+say start ring low
+say start hood calm
+say start ring calm
+say midway hood worried
+say midway ring angry
+say midway hood low
+say win hood glad
+say win ring angry
+say win hood thinking
+say win hood glad
+say win ring calm
+say again hood worried
+say hardstart hood worried
+say hardstart ring low
+say visit hood calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage
+learnt red rank2
+learnt blue salvage
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 0 4
+rival blue short hostility 40
+race blue saucer keep
+ground moor
+colours violet
+north
+land 78-80 84 87 138-140 144 147 151-152 156 161-162 165 167-169 198-201 203 205 208 212-217 219 221 227 240 247 250
+red 80 84 168 169 215 165 227
+blue 139-140 201 205 208 240
+base 169 205
+drill 215
+panels 165
+spires 212-213
+red rank1 80 168 227 84
+blue rank1 140
+when round 3 give blue 151 152 156 161
+when round 3 blue rank1 156 161
+hard learnt blue rank2 salvage
+hard blue rank1 140 201
+hard stock blue 14 8
+hard when round 2 give blue 151 152 156 161
+hard when round 2 blue rank1 161
+hard when round 4 blue rank1 198 203
+hard par 6
+
+level 67
+after 66
+coins 2
+par 6
+say start hood glad
+say start ring calm
+say start hood calm
+say start hood angry
+say start ring thinking
+say start ring calm
+say midway ring thinking
+say midway hood glad
+say win hood glad
+say win ring calm
+say win hood low
+say win ring thinking
+say win hood calm
+say again hood thinking
+say hardstart hood worried
+say hardstart ring calm
+say visit hood calm
+planet 5
+allow unit
+skills red rank2 panels drill salvage
+skills blue rank2
+learnt red rank2 salvage
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 1 8
+rival blue short hostility 40
+race blue saucer keep
+ground moor
+colours violet
+north
+land 78-80 84 87 138-140 144 147 151-152 156 161-162 165 167-169 198-201 203 205 208 212-217 219 221 227 240 247 250
+red 138-139 205 208 240
+blue 80 84 87 140 167-169 215 221 227
+base 167 205 221
+drill 169 215
+panels 80 140 227
+spires 212-213
+red rank2 139
+red rank1 208
+blue rank1 84 168
+when base 221 falls ore red 4
+hard blue rank1 169 140
+hard blue rank2 215
+hard par 7
+
+level 68
+after 67
+coins 2
+par 8
+say start hood calm
+say start ring calm
+say start hood thinking
+say start ring thinking
+say start hood glad
+say midway hood glad
+say midway ring low
+say midway hood calm
+say midway ring thinking
+say midway hood surprised
+say win ring glad
+say win hood surprised
+say win ring calm
+say win hood worried
+say win ring calm
+say win hood low
+say win ring angry
+say win hood glad
+say again hood calm
+say hardstart hood worried
+say hardstart ring thinking
+say visit hood calm
+planet 5
+allow unit
+fog
+skills red rank2 panels drill salvage
+skills blue rank2
+learnt red rank2 salvage
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+stock red 8 8
+stock blue 1 8
+rival blue short hostility 40
+race blue saucer keep
+ground moor
+colours violet
+north
+land 78-80 84 87 138-140 144 147 151-152 156 161-162 165 167-169 198-201 203 205 208 212-217 219 221 227 240 247 250
+red 151-152 156 198
+blue 80 84 168-169 227 139-140 201 205 240
+base 198 169 205
+drill 227 240
+panels 84 139
+spires 212-213
+red rank1 151 156
+blue rank1 80 168 140 201
+when base 169 falls ore red 8
+hard blue 78 147 247 250 144 80 168 214 215 217
+hard base 198 250 214
+hard panels 147 217
+hard drill 78 215
+hard blue rank1 247 144 168
+hard stock blue 0 8
+hard when base 250 falls ore red 8
+hard par 8
