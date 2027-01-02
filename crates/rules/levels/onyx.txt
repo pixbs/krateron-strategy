@@ -1,0 +1,210 @@
+# Onyx, the knight who guards all planets a little. The form of the lines: `map.txt`.
+checked
+star hole 15
+
+say loss knight glad
+
+level 75
+coins 2
+par 8
+say start knight calm
+say start ring thinking
+say start knight thinking
+say start hood glad
+say start knight calm
+say start ring calm
+say start ring thinking tower
+say claim knight calm
+say midway knight calm
+say midway ring thinking
+say win ring calm
+say win knight thinking
+say win hood calm
+say win knight glad
+say win knight calm
+say again knight calm
+say hardstart knight calm
+say hardstart ring low
+say visit knight calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage barter
+learnt red rank2
+learnt blue salvage barter
+spread 0
+goal land 70 turns 3
+stock red 10 8
+stock blue 0 4
+rival blue random hostility 40
+race blue keep fortress
+ground lava
+colours brass
+land 1-3 5-9 11 15 16 19 22-24 26 29 30 32 33 36 45 46 48 49 52 55 56 58 59 62 65 66 68 69
+red 1-3 6 7 19 22
+blue 26 32 36 46 55 59 62 68
+base 2 32 46 55 68
+tower 26 36 59 62
+red rank1 1 3 6
+red rank2 7
+when land 40 ore blue 4
+hard blue 26 32 33 36 46 49 52 55 59 62 68 69
+hard blue rank1 33 49 52 69
+hard stock blue 3 8
+hard rival blue short hostility 50
+hard stock red 12 8
+hard par 8
+
+level 76
+after 75
+coins 2
+par 5
+say start knight glad
+say start hood thinking
+say start knight calm
+say start ring calm
+say midway knight calm
+say midway hood glad
+say midway knight thinking
+say win ring calm
+say win knight thinking
+say win knight glad
+say win hood thinking
+say win knight calm
+say again knight glad
+say hardstart knight calm
+say hardstart ring low
+say visit knight calm
+planet 4
+allow nothing
+spread 0
+goal land 60 turns 2
+stock red 0 8
+stock blue 0 8
+rival blue short hostility 40
+race blue keep fortress
+ground lava
+colours brass
+land 1-3 9-13 16 17 20 21 23 25 26 29 32 35 36 39 45 46 55 58-62 65 68 148
+red 25 26 29 35 36 39 45
+blue 1-3 58-62 65 148
+base 39 148
+tower 1-3
+red rank1 25 29 45
+red rank2 35
+blue rank1 58 60 61 65
+when round 4 energy red 4
+when round 4 energy blue 4
+hard red rank1 29 45
+hard red rank2 25 35
+hard blue rank1 58 59 60 65
+hard blue rank2 61
+hard rival blue short hostility 40
+hard goal land 55 turns 2
+hard par 4
+
+level 77
+after 75
+coins 2
+par 10
+say start knight glad
+say start hood surprised
+say start knight glad
+say start ring thinking tower
+say midway knight thinking
+say midway ring glad
+say midway hood glad
+say win ring calm
+say win knight low
+say win hood calm
+say win knight surprised
+say again knight calm
+say hardstart knight glad
+say hardstart ring thinking
+say visit knight calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage barter
+learnt red rank2
+learnt blue rank2 salvage barter
+spread 0
+goal land 60 turns 3
+stock red 14 8
+stock blue 0 4
+rival blue short hostility 40
+race blue keep fortress
+ground lava
+colours brass
+land 1 3 5-17 19-24 29 32 45-48 55 58 65 66 68 70
+red 9-14 46 47
+blue 1 3 16 17 19-23
+base 12 21
+tower 1 3
+panels 17
+red rank1 10 13
+red rank2 9
+blue rank1 20 23
+when round 6 clear 3
+hard rival blue short hostility 50
+hard red rank2 9 11
+hard when round 7 clear 3
+hard par 10
+
+level 78
+after 76 77
+gives barter
+coins 3
+par 5
+say start knight low
+say start hood glad
+say start ring calm
+say start knight calm
+say midway knight surprised
+say midway ring surprised
+say midway knight glad
+say midway ring thinking
+say win knight low
+say win ring calm
+say win knight surprised
+say win ring calm
+say win knight glad
+say win knight calm
+say win hood thinking
+say win knight thinking
+say again knight calm
+say hardstart knight glad
+say hardstart ring thinking
+say visit knight calm
+planet 2
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage barter
+learnt red rank2
+learnt blue rank2 salvage barter
+spread 0
+goal land 66 turns 3
+stock red 4 5
+stock blue 4 6
+rival blue greedy hostility 60
+race blue keep fortress
+ground lava
+colours ash
+land 0-8 11 15-21 34
+red 3 5 15
+blue 7 11 16
+base 3 7
+red rank1 5 15
+blue rank1 11 16
+when land 40 colours brass
+when land 40 tower 1 4 6
+hard goal land 60 turns 3
+hard stock red 8 8
+hard blue 6 7 11 16
+hard tower 6
+hard blue rank1 16
+hard blue rank2 11
+hard rival blue greedy hostility 60
+hard colours brass
+hard when land 40 tower 1 4
+hard par 6

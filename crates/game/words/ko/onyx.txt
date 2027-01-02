@@ -1,0 +1,87 @@
+# Onyx, 오닉스, the last system of Lost things. The Knight: 저, 하십시오 to everybody, Hood too. No word for "you", 여러분 where
+# it must be. His vow is 맹세했습니다. To his guards 해라: 치워라. He never admits to have forgotten.
+galaxy.onyx: 오닉스
+galaxy.onyx.loss.1.knight: 버텼습니다. 조금은. 부디 다시 와 주십시오.
+
+planet.75: 맹세
+planet.75.card: 작은 초소 네 곳에 탑 하나씩.|기사가 조금씩 지킨다.
+planet.75.start.1.knight: 멈추십시오. 이 별은 제가 지킵니다. 별 하나를 온 마음으로 지키기로 맹세했습니다.
+planet.75.start.2.ring: 이 별입니까?
+planet.75.start.3.knight: 거의 확실합니다. 둥근 별이었습니다. 그래서 전부 지킵니다. 조금씩.
+planet.75.start.4.hood: 어느 별인지 잊어버렸네.
+planet.75.start.5.knight: 잊은 것이 아닙니다. 만전을 기하는 중입니다.
+planet.75.start.6.ring: 맹세한 기사는 자기 별이 함락되면 가슴이 아프다지요. 이 별부터 차지해 보겠습니다.
+planet.75.start.7.ring: 작은 초소 넷에 기지도 넷이에요. 기사는 전기 4를 광석 1로 바꿔요. 한 곳씩 가죠.
+planet.75.claim.1.knight: 대단히 무례하십니다. 계속하십시오.
+planet.75.midway.1.knight: 광석이 모자라 부엌의 온기와 바꿨습니다. 오늘 저녁은 찬밥입니다.
+planet.75.midway.2.ring: 전기를 광석으로 바꿨어요. 초소에서 새 유닛이 나올 거예요.
+planet.75.win.1.ring: 이 별은 우리 겁니다. 뭔가 느껴지십니까?
+planet.75.win.2.knight: 잠시만요. 아니군요. 아무 느낌도 없습니다. 조금 시장할 뿐입니다.
+planet.75.win.3.hood: 그럼 이 별이 아니네.
+planet.75.win.4.knight: 이 별이 아니군요. 정말 다행입니다. 그토록 허술하게 지켰으니 말입니다.
+planet.75.win.5.knight: 이제 둘 남았습니다. 남은 힘을 다해 지키겠습니다. 매번 줄어듭니다만.
+planet.75.again.1.knight: 멈추십시오. 아, 오셨군요. 여기서는 아프지 않았습니다. 지나가십시오. 조금만.
+planet.75.hardstart.1.knight: 만일을 위해 이 별에만 한 번 더 맹세했습니다. 이제는 진심이어야 합니다.
+planet.75.hardstart.2.ring: 이번에는 초소마다 광석이 더 많아요. 쓰기도 더 잘 써요.
+planet.75.visit.1.knight: 여기서는 아프지 않았습니다.|그래도 들러서 지킵니다.
+
+planet.76: 마상 시합
+planet.76.card: 마상 시합에는 규칙이 있다.|유닛은 넷씩, 더 사지 못한다.
+planet.76.start.1.knight: 이 별은 옛 규칙대로 지킵니다. 마상 시합입니다. 저도 넷, 여러분도 넷.
+planet.76.start.2.hood: 다섯 번째를 데려오면?
+planet.76.start.3.knight: 아무도 그러지 않습니다. 불공정하니까요. 그것도 맹세했습니다. 아마도.
+planet.76.start.4.ring: 양쪽 다 유닛을 못 사고 랭크도 못 올려요. 하나도 잃지 마세요. 탑 셋이 두 길을 갈라요.
+planet.76.midway.1.knight: 멈추십시오. 전반전이 끝났습니다. 관례대로 양쪽 다 먹습니다. 전기 4씩입니다.
+planet.76.midway.2.hood: 이 관례 마음에 드네. 또 없어?
+planet.76.midway.3.knight: 후드 쓴 분에 관한 것도 있습니다. 지금은 떠오르지 않습니다. 운이 좋으십니다.
+planet.76.win.1.ring: 시합장은 우리 겁니다. 뭔가 느껴지십니까?
+planet.76.win.2.knight: 뜨끔했습니다. 아니군요. 녹이 슨 것뿐입니다. 아무 느낌도 없습니다.
+planet.76.win.3.knight: 공정한 시합이었고, 제 별도 아니었습니다. 더 바랄 것이 없습니다.
+planet.76.win.4.hood: 그럼 누구 별인데?
+planet.76.win.5.knight: 누가 찾으러 올 때까지 제가 지키겠습니다.
+planet.76.again.1.knight: 다시 한 판입니까? 규칙은 그대로입니다. 찾아봤습니다.
+planet.76.hardstart.1.knight: 규칙을 다시 읽었습니다. 주최 측은 다섯입니다. 송구하지만 그렇게 적혀 있습니다.
+planet.76.hardstart.2.ring: 그럼 다섯 대 넷이네요. 대신 우리 쪽 둘은 랭크 2예요.
+planet.76.visit.1.knight: 아직 찾으러 온 이가 없습니다.|풀은 제가 깎고 있습니다.
+
+planet.77: 긴 불침번
+planet.77.card: 탑 둘이 북쪽 길을 막는다.|기사는 잘 잊는다. 기다리자.
+planet.77.start.1.knight: 여기는 못 지나가십니다. 탑이 둘, 빈틈은 없습니다. 모든 것을 생각해 두었습니다.
+planet.77.start.2.hood: 탑이 둘이나? 그럼 이 별이 맞나 보네.
+planet.77.start.3.knight: 저도 막 그 생각을 했습니다. 이 별일 수밖에 없습니다.
+planet.77.start.4.ring: 랭크 1과 2는 탑에 막혀요. 남쪽을 잡고 기다리죠. 지킬 별은 많은데 머리는 하나예요.
+planet.77.midway.1.knight: 저 탑은 무엇이냐? 모르는 탑이다. 경비병, 치워라.
+planet.77.midway.2.ring: 기사가 자기 탑을 치웠어요. 북쪽 길이 열렸어요.
+planet.77.midway.3.hood: 이 양반, 별을 거칠수록 더 마음에 드네.
+planet.77.win.1.ring: 이 별은 우리 겁니다. 뭔가 느껴지십니까?
+planet.77.win.2.knight: 아무 느낌도 없습니다. 그토록 잘 지켰는데. 탑이 둘이나 있었습니다.
+planet.77.win.3.hood: 하나야. 하나는 네가 치우라고 했잖아.
+planet.77.win.4.knight: 제가요? 그렇다면 옳은 일이었습니다. 저는 그른 일을 안 합니다. 맹세했습니다.
+planet.77.again.1.knight: 다시 탑이 둘입니다. 세어 보았습니다. 가끔 저 대신 세어 주십시오.
+planet.77.hardstart.1.knight: 탑마다 어디에 쓰는지 적어 두었습니다. 이제 빠뜨릴 일이 없습니다.
+planet.77.hardstart.2.ring: 분필로 적었어요. 기사의 기억보다는 오래가지만, 영원하지는 않아요.
+planet.77.visit.1.knight: 탑 하나는 아직 서 있습니다.|어디에 쓰는지 적혀 있습니다.
+
+planet.78: 달
+planet.78.card: 탑도 없고 지키는 이도 드문|그냥 달. 가는 길에 들르자.
+# 우물, a well, in place of the bridge: 다리 is a leg too, and right after "it did not hurt" it would be read so.
+planet.78.start.1.knight: 마지막 별까지 한 번도 아프지 않았습니다. 제가 맹세한 것은 우물이었나 봅니다.
+planet.78.start.2.hood: 그래도 어느 우물인지는 모를걸.
+planet.78.start.3.ring: 이제 여기엔 이 달만 남았어요. 가는 길에 차지하고, 우물을 찾아보죠.
+planet.78.start.4.knight: 저 달 말입니까? 얼마든지요. 탑도 없습니다. 조용한 곳이라 경비병도 둘뿐입니다.
+planet.78.midway.1.knight: 아. 여기. 가슴이 아픕니다. 하지만 이것은 달입니다.
+planet.78.midway.2.ring: 먼지가 떨어지니 놋쇠예요. 기사의 별은 다 그래요. 이것도 그중 하나예요. 작은 별.
+planet.78.midway.3.knight: 내 별이다. 찾았다. 경비병! 내 탑을 전부 여기에, 온 마음으로!
+planet.78.midway.4.ring: 누구 땅인지 안 보고 탑을 세웠어요. 탑은 그 칸의 주인을 지켜요.
+planet.78.win.1.knight: 함락됐습니다. 하나뿐인 그 별이. 제가 지키는 동안에.
+planet.78.win.2.ring: 함락된 게 아닙니다. 이웃이 생긴 겁니다. 땅은 우리가 맡고, 경비는 맡기겠습니다.
+planet.78.win.3.knight: 별 하나만 말입니까? 온전히? 조금씩이 아니라요?
+planet.78.win.4.ring: 온전히 지키십시오.
+planet.78.win.5.knight: 정말 다행입니다. 나머지는 일이 너무 많았습니다.
+planet.78.win.6.knight: 기사는 빚을 갚습니다. 광석 대신 교환 기술을 드립니다. 전기 4가 광석 1이 됩니다.
+planet.78.win.7.hood: 그래서 어느 별이었다고?
+planet.78.win.8.knight: 이 별입니다. 거의 확실합니다.
+planet.78.again.1.knight: 멈추십시오. 이 별은 제가 지킵니다. 바로 이 별입니다. 적어 두었습니다.
+planet.78.hardstart.1.knight: 약속대로 온전히 지킵니다. 조금 지나쳤을지도 모릅니다. 시험해 주시겠습니까?
+planet.78.hardstart.2.ring: 처음부터 탑 옆에 가장 좋은 유닛이 있어요. 이렇게 열심히 지킨 적은 없어요.
+planet.78.visit.1.knight: 별 하나를 온전히 지킵니다.|작아서 날마다 한 바퀴 돕니다.
