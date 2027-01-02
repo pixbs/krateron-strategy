@@ -581,7 +581,7 @@ end.favour: Favore fatto: {who}
 end.favours favours=one: {favours} favore fatto
 end.favours: {favours} favori fatti
 
-favour.cut-off: Prendi una casella che taglia fuori un'unità rivale. Ti risparmi uno scontro.
+favour.cut-off: Prendi una casella che tagli fuori un'unità rivale. Ti risparmi uno scontro.
 favour.cut-off.thanks: È bastata una casella. Nessuno ha dovuto combattere.
 favour.base-first: Prendi una base prima di prendere un'unità. Nessuno deve accorgersene.
 favour.base-first.thanks: Dentro e fuori. Quasi non me ne accorgevo neanch'io.
@@ -609,11 +609,11 @@ favour.rank-three: Promuovete un'unità al grado 3. Il libro dice che sono molto
 favour.rank-three.thanks: È già passata? Ho alzato lo sguardo tardi. Pazienza.
 favour.spare-one: Due rivali: vincete senza mai entrare nella terra di uno dei due. Gli ho giurato pace.
 favour.spare-one.thanks: La pace è salva. Con quale dei due, ne sono quasi certo.
-favour.six-fed: Sfama sei unità insieme, e nessuna si deve spegnere. Qui nessuno va via a pancia vuota.
+favour.six-fed: Sfama sei unità insieme, e che nessuna si spenga. Qui nessuno va via a pancia vuota.
 favour.six-fed.thanks: Sei, e tutte sazie. Ancora magre, però. Siediti.
-favour.stay-put: Attenzione. Un'unità resta sulla sua casella dal primo turno alla vittoria.
+favour.stay-put: Attenzione. Vincete, e lasciate un'unità sulla sua casella dall'inizio alla fine.
 favour.stay-put.thanks: Le ho detto due volte di andarsene. È rimasta. Molto bene.
-favour.second-base: Qui è il vostro pilota. Prossima fermata: una vostra seconda base, oltre l'acqua.
+favour.second-base: Vi parla il vostro pilota. Prossima fermata: la vostra seconda base, oltre l'acqua.
 favour.second-base.thanks: Una seconda base. Ora sono in rotta per tutte e due.
 favour.equal-build: Vincete con tanti pannelli quante trivelle, almeno due per tipo. Così è in bolla.
 favour.equal-build.thanks: Tanti pannelli quante trivelle. Finalmente è in bolla.

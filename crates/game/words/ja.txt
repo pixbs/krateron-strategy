@@ -548,7 +548,7 @@ said.favour-done: ひとつ達成
 end.favour: {who}の頼みごと
 end.favours: 頼みごと{favours}件
 favour.cut-off: 相手のユニットを1回の動きで分断しよう。戦わずにすむ。
-favour.cut-off.thanks: 1マスで片づいた。誰も戦っていない。
+favour.cut-off.thanks: 1マスで片づいた。誰も戦わずにすんだ。
 favour.base-first: 相手のユニットを取る前に、基地を取ってよ。誰にも気づかれずにね。
 favour.base-first.thanks: 入って、出て、おしまい。ぼくでさえ見逃しかけたよ。
 favour.four-drills: 命令：ドリルを建てる。4つになるまで、繰り返す。
@@ -577,15 +577,15 @@ favour.spare-one: 相手はふたり。片方の土地には一度も入らず�
 favour.spare-one.thanks: 和平は守られました。どちらとの和平か、ほぼ確信しています。
 favour.six-fed: ユニットを6体そろえて、明かりはひとつも消さないで。誰も腹ぺこじゃ帰さないよ。
 favour.six-fed.thanks: 6体、みんな満腹。まだやせてるねえ。さあ、座った座った。
-favour.stay-put: ご注意ください。1体のユニットを、試合中ずっと動かさないでください。
+favour.stay-put: ご注意ください。1体のユニットを最初から一度も動かさずに、勝ってください。
 favour.stay-put.thanks: 離れるよう、二度お伝えしました。離れませんでした。たいへん結構です。
-favour.second-base: 機長です。次の目的地は水の向こう、皆さまのふたつ目の基地です。
+favour.second-base: 機長です。次の目的地は水の向こう。そこに、ふたつ目の基地を置いてください。
 favour.second-base.thanks: ふたつ目の基地です。ただ今、両方に向けて、予定どおり飛行中です。
 favour.equal-build: パネルとドリルを同じ数、各2つ以上で勝ってください。それで水平です。
 favour.equal-build.thanks: パネル1枚に、ドリル1台。ようやく水平です。
 favour.take-none: 相手のユニットを1体も取らずに勝ってくれ。あいつらに何かあったら困る。
 favour.take-none.thanks: かすり傷ひとつない。安全な、いい仕事だ。
-favour.again-twice: 1ターンに2回「再行動」をお願いします。いい動きは、もう一度聞きたいものです。
+favour.again-twice: 1ターンに2回「再行動」をお願いします。いいところは、もう一度聞きたいものです。
 favour.again-twice.thanks: 1ターンに2回。すてきです。2回目のテイクを残しました。
 favour.late-attack: しっ。5ターン目になるまで相手の土地に入らず、勝ってください。鳥が寝ています。
 favour.late-attack.thanks: 誰も起きず、誰にも聞かれず。ありがとうございます。小声で失礼します。
@@ -593,7 +593,7 @@ favour.every-rival: 相手はふたり以上。全員からユニットを1体�
 favour.every-rival.thanks: 全員につながりました。先方は「番号違いです」とのことです。
 favour.high-tower: 高い塔を建ててください。私の本では、灯台と呼んでいます。
 favour.high-tower.thanks: これが、そうですか。本の中のほうが大きいですね。
-favour.spare-spires: ご注意ください。とがった岩をひとつも壊さずに勝ってください。とても勇敢です。
+favour.spare-spires: ご注意ください。とがった岩をひとつも壊さずに勝ってください。どなたも、とても勇敢です。
 favour.spare-spires.thanks: とがった岩の皆さま、ご注意ください。全員ご無事です。数えました。二度。
 favour.three-quarters: 土地の4分の3を押さえて勝ってください。滑走路は長いほうが好きです。
 favour.three-quarters.thanks: 広さは十分でした。すべて使い切りました。計画どおりです。

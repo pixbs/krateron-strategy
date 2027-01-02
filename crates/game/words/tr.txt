@@ -572,17 +572,17 @@ favour.no-tower: Hiç kule kurmadan kazan. Oluyor mu, görmek istiyorum.
 favour.no-tower.thanks: Oluyormuş. Başından beri söylüyordum. Kimseye sorma.
 favour.rank-three: Bir birimi 3. rütbeye yükseltin. Kitap çok iri olduklarını yazıyor.
 favour.rank-three.thanks: Geçti mi? Başımı geç kaldırdım. Zararı yok.
-favour.spare-one: İki rakibe karşı kazanın, birinin toprağına hiç girmeden. Ona barış için ant içtim.
-favour.spare-one.thanks: Barış korundu. Hangisiyle, neredeyse eminim.
+favour.spare-one: İki rakibe karşı kazanın, birinin toprağına hiç girmeden. Ona barış yemini ettim.
+favour.spare-one.thanks: Barış korundu. Hangisiyle olduğundan neredeyse eminim.
 favour.six-fed: Aynı anda altı birimin olsun, hiçbiri sönmesin. Bu sofradan kimse aç kalkmaz.
 favour.six-fed.thanks: Altı tane, hepsi tok. Hâlâ pek zayıflar. Otur bakalım.
-favour.stay-put: Dikkat. Bir birim, maçın başından sonuna kadar karosunda kalsın.
-favour.stay-put.thanks: İki kez ayrılmasını söyledim. Kaldı. Çok güzel.
-favour.second-base: Pilotunuz konuşuyor. Sıradaki durak: suyun ötesinde ikinci üssünüz.
+favour.stay-put: Dikkat. Bir biriminizi maç boyunca karosundan hiç ayırmadan kazanın.
+favour.stay-put.thanks: Ayrılmasını iki kez söyledim. Kaldı. Çok güzel.
+favour.second-base: Pilotunuz konuşuyor. Sıradaki durak: suyun ötesinde kuracağınız ikinci üs.
 favour.second-base.thanks: İkinci üs. Şu an ikisine birden yol alıyoruz, tam rotada.
 favour.equal-build: Eşit sayıda panel ve matkapla kazanın, en az ikişer tane. Terazi o zaman dengede.
 favour.equal-build.thanks: Her panele bir matkap. Terazi nihayet dengede.
-favour.take-none: Rakibin tek birimini bile almadan kazan. Onlara bir şey olmasın.
+favour.take-none: Rakipten tek birim bile almadan kazan. Onlara bir şey olmasın.
 favour.take-none.thanks: Üstlerinde tek çizik yok. Sağlam iş.
 favour.again-twice: Bir turda iki kez Ek hamle kullanın. Güzel hamlenin tekrarı da güzeldir.
 favour.again-twice.thanks: Bir turda iki kez. Ne hoş. İkinci kaydı sakladım.

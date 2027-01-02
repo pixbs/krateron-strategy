@@ -596,7 +596,7 @@ favour.two-bases.thanks: Dois carimbos, muito bem. Lemos o formulário daqui a q
 favour.one-hunter: Tarefa para uma unidade: tomar três unidades rivais. Motivo: erva daninha.
 favour.one-hunter.thanks: Ervas daninhas removidas: três. Unidades usadas: uma. Bom.
 favour.sweep-land: Vençam sem nenhuma agulha na sua terra. Aprecia-se uma vista limpa.
-favour.sweep-land.thanks: Nem uma agulha. Quase se pode olhar para isso.
+favour.sweep-land.thanks: Nem uma agulha. Quase dá gosto de ver.
 favour.two-units: Vença sem nunca ter mais de duas unidades. Cada uma come.
 favour.two-units.thanks: Duas bastaram. Não conte para as outras.
 favour.three-taken: Pergunta 30. Poderiam tomar três unidades ou edifícios num só turno?
@@ -607,13 +607,13 @@ favour.no-tower: Tenta vencer sem nenhuma torre. Quero ver se dá.
 favour.no-tower.thanks: Dá, sim. Eu sempre disse. Só não pergunta a ninguém.
 favour.rank-three: Promovam uma unidade à patente 3. O livro diz que elas são muito grandes.
 favour.rank-three.thanks: Já passou? Levantei os olhos tarde demais. Não faz mal.
-favour.spare-one: Vençam dois rivais sem entrar nunca na terra de um deles. A esse eu jurei paz.
+favour.spare-one: Vençam dois rivais sem nunca entrar na terra de um deles. A esse eu jurei paz.
 favour.spare-one.thanks: A paz foi mantida. Com qual deles, tenho quase certeza.
 favour.six-fed: Tenha seis unidades ao mesmo tempo, sem que nenhuma se apague. Ninguém sai com fome.
 favour.six-fed.thanks: Seis, e todas bem alimentadas. Ainda estão magras. Sente-se.
-favour.stay-put: Atenção. Uma unidade deve ficar na mesma casa a partida inteira.
+favour.stay-put: Atenção. Vençam com uma unidade que fique na mesma casa a partida inteira.
 favour.stay-put.thanks: Mandei que ela saísse, duas vezes. Ela ficou. Muito bem.
-favour.second-base: Aqui fala o seu piloto. Próxima parada: uma segunda base, do outro lado da água.
+favour.second-base: Aqui quem fala é o seu piloto. Próxima parada: uma segunda base, do outro lado da água.
 favour.second-base.thanks: Uma segunda base. Agora estou na rota das duas.
 favour.equal-build: Vençam com painéis e brocas em número igual, no mínimo dois de cada. Aí fica nivelado.
 favour.equal-build.thanks: Painéis e brocas, um para um. Enfim, nivelado.
@@ -636,7 +636,7 @@ favour.spare-buildings.thanks: O jantar deles continuou quente. É assim que se 
 favour.three-rivals: Vença três rivais. A mesa está posta para quatro.
 favour.three-rivals.thanks: Quatro à mesa. Três saíram cedo. Sobra mais para você.
 favour.exact-tiles: Vençam com o número exato de casas que o objetivo pede. Nem uma a mais.
-favour.exact-tiles.thanks: Um momento. Conto de novo. Nem uma a mais. Obrigado.
+favour.exact-tiles.thanks: Um momento. Vou contar de novo. Nem uma a mais. Obrigado.
 favour.idle-turn: Vençam, mas passem um turno inteiro sem fazer nada. Estou gravando o silêncio.
 favour.idle-turn.thanks: Que beleza. Um turno inteiro de nada. A minha melhor gravação.
 favour.all-raised: Vença com duas unidades ou mais, nenhuma de patente 1. Patente 1 é leve demais.

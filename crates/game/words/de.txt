@@ -606,18 +606,18 @@ favour.play-on.thanks: Antwort gefunden. Es war schon vor zwei Zügen genug. Gut
 favour.no-tower: Gewinne ohne einen einzigen Turm. Ich will sehen, ob das geht.
 favour.no-tower.thanks: Es geht. Habe ich immer gesagt. Frag bloß niemanden.
 favour.rank-three: Befördern Sie eine Einheit auf Rang 3. Laut Buch sind die sehr groß.
-favour.rank-three.thanks: Kam sie schon vorbei? Ich habe zu spät aufgesehen. Macht nichts.
-favour.spare-one: Zwei Gegner: Siegen Sie, ohne je das Land des einen zu betreten. Ich schwor ihm Frieden.
+favour.rank-three.thanks: Ist sie schon vorbei? Ich habe zu spät aufgesehen. Macht nichts.
+favour.spare-one: Zwei Gegner: Gewinnen Sie, ohne je das Land des einen zu betreten. Ich schwor ihm Frieden.
 favour.spare-one.thanks: Der Friede hielt. Mit wem, da bin ich mir fast sicher.
-favour.six-fed: Hab sechs Einheiten auf einmal, und keine erlischt. Hier geht niemand hungrig weg.
+favour.six-fed: Mach sechs Einheiten auf einmal satt, und keine darf erlöschen. Hier geht niemand hungrig weg.
 favour.six-fed.thanks: Sechs, und alle satt. Dünn sind sie immer noch. Setz dich.
-favour.stay-put: Achtung. Eine Einheit bleibt vom ersten Zug bis zum Sieg auf ihrem Feld.
+favour.stay-put: Achtung. Gewinnen Sie, und lassen Sie eine Einheit von Anfang bis Ende auf ihrem Feld.
 favour.stay-put.thanks: Ich habe sie zweimal zum Gehen aufgefordert. Sie blieb. Sehr gut.
-favour.second-base: Hier spricht Ihr Pilot. Nächster Halt: Ihre zweite Basis, hinter dem Wasser.
+favour.second-base: Hier spricht Ihr Pilot. Nächster Halt: Ihre zweite Basis, jenseits des Wassers.
 favour.second-base.thanks: Eine zweite Basis. Jetzt bin ich auf Kurs zu beiden.
 favour.equal-build: Gewinnen Sie mit gleich vielen Solarzellen und Bohrern, je mindestens zwei. Das ist im Lot.
 favour.equal-build.thanks: So viele Solarzellen wie Bohrer. Endlich ist es im Lot.
-favour.take-none: Gewinne, ohne eine Einheit der Gegner zu nehmen. Ihnen darf nichts passieren.
+favour.take-none: Gewinne, ohne eine Einheit der Gegner zu nehmen. Es darf ihnen nichts passieren.
 favour.take-none.thanks: Kein Kratzer an ihnen. Das ist sichere Arbeit.
 favour.again-twice: Zweimal „Nochmal ziehen“ in einem Zug, bitte. Was gut klingt, darf wiederkommen.
 favour.again-twice.thanks: Zweimal in einem Zug. Wie schön. Ich habe die zweite Aufnahme behalten.
@@ -630,8 +630,8 @@ favour.high-tower.thanks: So sieht das also aus. Im Buch ist er größer.
 favour.spare-spires: Achtung. Gewinnen Sie, ohne eine Felsnadel zu räumen. Jede ist sehr tapfer.
 favour.spare-spires.thanks: Achtung, Felsnadeln. Es sind alle in Sicherheit. Ich habe gezählt. Zweimal.
 favour.three-quarters: Gewinnen Sie mit drei Vierteln des Landes. Ich mag lange Landebahnen.
-favour.three-quarters.thanks: Viel Platz. Ich habe ihn ganz gebraucht. Mit Absicht.
-favour.spare-buildings: Siegen Sie, ohne Solarzellen oder Bohrer der Gegner zu betreten. Ein Ritter schont Küchen.
+favour.three-quarters.thanks: Viel Platz. Ich habe ihn bis zum Ende genutzt. Mit Absicht.
+favour.spare-buildings: Gewinnen Sie, ohne Solarzellen oder Bohrer der Gegner zu betreten. Ein Ritter schont Küchen.
 favour.spare-buildings.thanks: Das Essen der Gegner blieb warm. So siegt man. Glaube ich.
 favour.three-rivals: Gewinne gegen drei Gegner. Der Tisch ist für vier gedeckt.
 favour.three-rivals.thanks: Vier an einem Tisch. Drei sind früh gegangen. Mehr für dich.
@@ -640,7 +640,7 @@ favour.exact-tiles.thanks: Einen Moment. Ich zähle nach. Keins zu viel. Danke.
 favour.idle-turn: Gewinnen Sie, und tun Sie einen ganzen Zug lang nichts. Ich nehme die Stille auf.
 favour.idle-turn.thanks: Wie schön. Einen ganzen Zug lang nichts. Meine beste Aufnahme.
 favour.all-raised: Gewinne mit mindestens zwei Einheiten, keine davon Rang 1. Rang 1 ist zu leicht.
-favour.all-raised.thanks: Alle schön schwer. Ich habe jede gewogen. Sicher.
+favour.all-raised.thanks: Alle schön schwer. Ich habe jede gewogen. Sichere Arbeit.
 
 # WHO SPEAKS
 who.ring: Ring

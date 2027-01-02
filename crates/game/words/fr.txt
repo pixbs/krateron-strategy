@@ -653,7 +653,7 @@ favour.two-units: Gagne sans jamais avoir plus de deux unités. Chacune mange.
 favour.two-units.thanks: Deux ont suffi. Ne le dis pas aux autres.
 favour.three-taken: Question 30. Pouvez-vous prendre trois unités ou édifices en un seul tour ?
 favour.three-taken.thanks: Trois en un seul tour. Le carnet est presque plein.
-favour.play-on: But atteint. Ne pas encore gagner. Continuer deux tours. Motif : pas de réponse.
+favour.play-on: But atteint. Ne pas gagner tout de suite. Continuer deux tours. Motif : pas de réponse.
 favour.play-on.thanks: Réponse trouvée. Cela suffisait déjà il y a deux tours. Bien.
 favour.no-tower: Gagne sans un seul bastion. Je veux voir si c’est possible.
 favour.no-tower.thanks: C’est possible. Je l’ai toujours dit. Ne demande à personne.
@@ -663,9 +663,9 @@ favour.spare-one: Deux rivaux : gagnez sans jamais entrer sur les terres de l�
 favour.spare-one.thanks: La paix a été tenue. Avec lequel, j’en suis presque sûr.
 favour.six-fed: Nourris six unités à la fois, sans qu’une seule s’éteigne. Ici, personne ne part affamé.
 favour.six-fed.thanks: Six, et toutes nourries. Encore bien maigres. Assieds-toi.
-favour.stay-put: Attention. Une unité reste sur sa case du premier tour à la victoire.
+favour.stay-put: Attention. Gagnez, et laissez une unité sur sa case du premier au dernier tour.
 favour.stay-put.thanks: Je lui ai dit de partir, deux fois. Elle est restée. Très bien.
-favour.second-base: Ici votre pilote. Prochain arrêt : une deuxième base à vous, de l’autre côté de l’eau.
+favour.second-base: Ici votre pilote. Prochain arrêt : votre deuxième base, de l’autre côté de l’eau.
 favour.second-base.thanks: Une deuxième base. Je fais maintenant route vers les deux.
 favour.equal-build: Gagnez avec autant de panneaux que de foreuses, deux de chaque au moins. C’est de niveau.
 favour.equal-build.thanks: Autant de panneaux que de foreuses. C’est enfin de niveau.

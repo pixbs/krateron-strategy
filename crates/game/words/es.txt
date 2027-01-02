@@ -653,14 +653,14 @@ favour.no-tower.thanks: Se puede. Siempre lo dije. No preguntes a nadie.
 favour.rank-three: Ascienda una unidad al rango 3. Según el libro, son muy grandes.
 favour.rank-three.thanks: ¿Ya pasó? Levanté la vista tarde. No importa.
 favour.spare-one: Con dos rivales, gane sin pisar nunca el territorio de uno de ellos. Le juré la paz.
-favour.spare-one.thanks: La paz se mantuvo. Con cuál de ellos, estoy casi seguro.
+favour.spare-one.thanks: La paz se mantuvo. Con cuál de ellos, de eso estoy casi seguro.
 favour.six-fed: Ten seis unidades a la vez, y que no se apague ninguna. De aquí nadie se va con hambre.
 favour.six-fed.thanks: Seis, y todas bien comidas. Siguen flacas. Siéntate.
-favour.stay-put: Atención. Una unidad se queda en su casilla desde el primer turno hasta la victoria.
+favour.stay-put: Atención. Ganen, y dejen una unidad en su casilla de principio a fin.
 favour.stay-put.thanks: Le dije dos veces que se fuera. Se quedó. Muy bien.
 favour.second-base: Les habla su piloto. Próxima parada: una segunda base propia, al otro lado del agua.
 favour.second-base.thanks: Una segunda base. Ahora voy rumbo a las dos.
-favour.equal-build: Gane con tantos paneles como taladros, mínimo dos de cada. Así queda nivelado.
+favour.equal-build: Gane con tantos paneles como taladros, al menos dos de cada uno. Así queda nivelado.
 favour.equal-build.thanks: Tantos paneles como taladros. Por fin está nivelado.
 favour.take-none: Gana sin tomar ninguna unidad rival. Que no les pase nada.
 favour.take-none.thanks: Ni un rasguño. Eso es un trabajo seguro.

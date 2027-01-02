@@ -575,17 +575,17 @@ favour.no-tower: Menang tanpa menara. Aku mau lihat, bisa atau tidak.
 favour.no-tower.thanks: Ternyata bisa. Dari dulu aku sudah bilang. Jangan tanya siapa-siapa.
 favour.rank-three: Naikkan satu unit ke pangkat 3. Kata buku saya, mereka besar sekali.
 favour.rank-three.thanks: Sudah lewat, ya? Saya terlambat menengok. Tidak apa-apa.
-favour.spare-one: Dua lawan: menanglah tanpa pernah masuk lahan salah satunya. Saya sudah bersumpah damai.
+favour.spare-one: Dua lawan: menanglah tanpa pernah masuk lahan salah satunya. Saya bersumpah damai dengannya.
 favour.spare-one.thanks: Damai terjaga. Dengan yang mana, saya hampir yakin.
 favour.six-fed: Kumpulkan enam unit sekaligus, jangan ada yang padam. Tak ada yang pulang lapar.
 favour.six-fed.thanks: Enam, semuanya kenyang. Masih kurus-kurus. Ayo duduk.
-favour.stay-put: Perhatian. Satu unit harus tetap di petaknya dari awal sampai akhir laga.
+favour.stay-put: Perhatian. Menanglah, tapi satu unit harus tetap di petaknya dari awal sampai akhir.
 favour.stay-put.thanks: Sudah saya suruh pergi, dua kali. Ia tetap di situ. Bagus sekali.
-favour.second-base: Ini pilot Anda. Pemberhentian berikutnya: markas kedua Anda di seberang air.
+favour.second-base: Ini pilot Anda. Pemberhentian berikutnya: seberang air. Dirikan markas kedua di sana.
 favour.second-base.thanks: Markas kedua. Sekarang saya menuju keduanya, tepat di jalur.
 favour.equal-build: Menanglah dengan panel sebanyak bor, masing-masing minimal dua. Itu baru rata.
 favour.equal-build.thanks: Panel dan bor, satu banding satu. Akhirnya rata juga.
-favour.take-none: Menang tanpa merebut satu pun unit mereka. Jangan sampai mereka kenapa-kenapa.
+favour.take-none: Menang tanpa merebut satu unit lawan pun. Jangan sampai mereka kenapa-kenapa.
 favour.take-none.thanks: Tak ada yang tergores. Itu baru kerja yang aman.
 favour.again-twice: Gunakan Jalan lagi dua kali dalam satu giliran. Langkah yang bagus boleh diputar ulang.
 favour.again-twice.thanks: Dua kali dalam satu giliran. Indah. Rekaman kedua saya simpan.
@@ -596,7 +596,7 @@ favour.every-rival.thanks: Anda sudah tersambung ke semuanya. Kata mereka: salah
 favour.high-tower: Bangun satu menara tinggi. Buku saya menyebutnya mercusuar.
 favour.high-tower.thanks: Oh, itu rupanya. Di buku lebih besar.
 favour.spare-spires: Perhatian. Menanglah tanpa membersihkan satu karang pun. Mereka sangat berani.
-favour.spare-spires.thanks: Perhatian, karang. Kalian semua aman. Sudah saya hitung. Dua kali.
+favour.spare-spires.thanks: Perhatian, karang. Anda semua aman. Sudah saya hitung. Dua kali.
 favour.three-quarters: Menanglah dengan menguasai tiga perempat lahan. Saya suka landasan panjang.
 favour.three-quarters.thanks: Tempatnya luas. Semuanya saya pakai. Sengaja.
 favour.spare-buildings: Menanglah tanpa memasuki panel atau bor lawan. Ksatria tidak mengusik dapur.
