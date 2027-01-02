@@ -492,18 +492,29 @@ impl Globe {
         heads.into_iter().filter_map(figure).collect()
     }
 
-    /// The lowest pixel of these tiles, with a cliff down to the sea, and of the units there, in a view that is not drawn
-    /// yet. None if one is turned away.
-    pub fn lowest(&self, view: View, frame: Frame, tiles: &[usize]) -> Option<i32> {
-        let camera = Camera::new(view, self.planet.radius, frame, None);
-        let low = |id: &usize| {
-            let corners = self.world.tiles[*id].outline.iter();
-            let ground = corners.map(|[x, y]| Some(self.pixel_in(&camera, *id, [*x, *y, SEA])?[1]));
-            let low = ground.collect::<Option<Vec<i32>>>()?;
-            let unit = self.world.sites[*id].unit.map(|unit| self.squad(&camera, *id, unit.rank));
-            low.into_iter().chain(unit.into_iter().flatten().map(|[.., foot]| foot)).max()
-        };
-        tiles.iter().map(low).collect::<Option<Vec<i32>>>()?.into_iter().max()
+    /// The first of these views in which these tiles, what is built there and the units on them lie above a row of pixels,
+    /// and none of them is turned away.
+    pub fn above(
+        &self,
+        mut views: impl Iterator<Item = View>,
+        frame: Frame,
+        tiles: &[usize],
+        row: i32,
+    ) -> Option<View> {
+        let mesh = &self.ground.mesh;
+        let faces = mesh.faces.iter().filter(|f| f.only != Only::Near && tiles.contains(&f.tile.into()));
+        let points = faces.flat_map(|f| &mesh.points[f.first as usize..][..f.count.into()]);
+        let points: Vec<Vec3> = points.map(|point| point.at).collect();
+        views.find(|view| {
+            let camera = Camera::new(*view, self.planet.radius, frame, None);
+            let stands = |id: &usize| {
+                let unit = self.world.sites[*id].unit;
+                let squad = unit.map_or(Vec::new(), |unit| self.squad(&camera, *id, unit.rank));
+                self.up(*id).dot(camera.toward) >= FACING && squad.iter().all(|[.., foot]| *foot < row)
+            };
+            let high = |at: &Vec3| camera.height as f32 - camera.place(*at).y < row as f32;
+            tiles.iter().all(stands) && points.iter().all(high)
+        })
     }
 
     /// The direction of a tile.

@@ -909,11 +909,10 @@ impl Stage {
 
     fn farther(&self, room: Room, plate: i32) -> f64 {
         let opens = Control::new(View::default(), radius(self.n) as f32, room.frame).upright(self.middle, 0.);
-        let view = |south: f64| View { lat: opens.lat - south, ..opens };
-        let low = |south: f64| self.globe.lowest(view(south), room.frame, &self.own);
         // Not over the pole. Where nothing helps it lies as on a phone.
         let most = (opens.lat + 89.).max(0.) as i32;
-        (0..=most).map(f64::from).find(|south| low(*south).is_some_and(|low| low < plate)).unwrap_or(0.)
+        let views = (0..=most).map(|south| View { lat: opens.lat - f64::from(south), ..opens });
+        self.globe.above(views, room.frame, &self.own, plate).map_or(0., |view| opens.lat - view.lat)
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -1608,9 +1607,13 @@ mod tests {
                 (stage.south, stage.room) = (None, None);
                 stage.clears(room, || Some(plate));
                 stage.control.fit(room.frame);
-                let low = stage.globe.lowest(stage.opens(0.), room.frame, &stage.own);
-                let case = format!("planet {}: {low:?}, and the plate at {plate}", level.id);
-                assert!(!stage.own.is_empty() && low.is_some_and(|low| low < plate), "{case}");
+                let case = format!("planet {}, the plate at {plate}, {:?}", level.id, stage.south);
+                let opens = std::iter::once(stage.opens(0.));
+                let above = stage.globe.above(opens, room.frame, &stage.own, plate);
+                assert!(!stage.own.is_empty() && above.is_some(), "{case}");
+                if stage.south.unwrap().1 > 0. {
+                    println!("SOUTH {} {} {plate} {}", level.id, level.north, stage.south.unwrap().1);
+                }
                 // Those turn farthest, and the picture says the same.
                 for id in stage.own.clone().into_iter().filter(|_| level.north) {
                     stage.step(0., room, true);
