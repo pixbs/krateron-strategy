@@ -502,6 +502,14 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose. | First steps |
 | Hold out | Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free. | the first planet with `goal hold` |
 
+## The logbook
+
+In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the guide does. Nothing in it can be lost or has to be done.
+
+- **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
+- **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
+- A new figure is there by itself as soon as a level lets it speak, and a test asks for its lines: `logbook.<figure>.1` for the first meeting, more once more of its story is over. A new people comes with its things in the store.
+
 ## Free play
 
 A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `tabs::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
