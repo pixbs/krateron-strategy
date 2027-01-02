@@ -19,6 +19,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Ticket => ticket(note),
         Who::Harp => harp(note),
         Who::Kettle => kettle(note),
+        Who::Lamp => lamp(note),
         Who::Cage => cage(note),
     }
 }
@@ -288,6 +289,26 @@ fn kettle(note: u8) -> Vec<f64> {
     tape
 }
 
+/// A mantle lamp: a low hum that swells and goes, and the gas under it. 110 to 495 Hz in the one scale. The last note is
+/// the lens as it clicks on.
+fn lamp(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.16);
+        for (at, pitch) in [(0.03, 1480.0), (0.075, 1110.0)] {
+            tone(&mut tape, at, 0.05, |_| pitch, |t| (t / 0.001).min(1.0) * fade(t / 0.007));
+            hiss(&mut tape, at, 0.01, -1.0, |t| 0.5 * fade(t / 0.002));
+        }
+        return tape;
+    }
+    const LONG: f64 = 0.2;
+    let mut tape = tape(LONG);
+    let step = usize::from(note);
+    let pitch = 110.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    let swell = |t: f64| sine(0.5 * t / LONG);
+    for (ratio, share) in [(1.0, 1.0), (1.012, 0.4), (2.0, 0.5), (3.0, 0.14), (4.0, 0.09)] {
+        tone(&mut tape, 0.0, LONG, |_| pitch * ratio, |t| share * swell(t));
+    }
+    hiss(&mut tape, 0.0, LONG, 1.0, |t| 0.08 * swell(t));
 /// Thin wire, touched in a whisper: a breath, a tone that beats, one above it that does not fit, and an echo. 412 to
 /// 1980 Hz in the one scale.
 fn cage(note: u8) -> Vec<f64> {

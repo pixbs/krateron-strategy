@@ -2,6 +2,8 @@
 
 use crate::ask::{enter, order, range, touches};
 use crate::base::{root, settle};
+use crate::fog::look;
+use crate::midway::happen;
 use crate::skill::{HARVEST, SALVAGE, Skill, again, barter, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
@@ -122,6 +124,10 @@ pub enum Event {
     Won {
         side: Side,
     },
+    /// What the level lets happen, by its place in `State::midway`. All behind it comes of it.
+    Midway {
+        nth: usize,
+    },
 }
 
 /// Why a command is not legal. The first that fits, in the order of `tests/golden/README.md`.
@@ -135,6 +141,8 @@ pub enum Refusal {
     /// The unit has its move still.
     NotActed,
     OutOfRange,
+    /// The side does not see this tile: R-FOG-03.
+    Unseen,
     Occupied,
     /// No unit stands on a base or a tower of its own side.
     NoRoom,
@@ -164,9 +172,21 @@ pub enum Refusal {
 
 /// The new state and what happened.
 pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
+    let (mut next, events) = act(state, command)?;
+    look(&mut next, (command == Command::End).then_some(state.side));
+    Ok((next, events))
+}
+
+fn act(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     if state.winner.is_some() {
         return Err(Refusal::GameOver);
     }
+    let (mut next, mut events) = obey(state, command)?;
+    happen(&mut next, &mut events);
+    Ok((next, events))
+}
+
+fn obey(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     match command {
         Command::Move { from, to } => walk(state, from, to),
         Command::Learn(base, skill) => learn(state, base, skill),
@@ -268,7 +288,7 @@ fn walk(state: &State, from: TileId, to: TileId) -> Result<(State, Vec<Event>), 
 }
 
 /// All that happens once a unit is on its tile, whether it came or was bought there.
-fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
+pub(crate) fn arrive(state: &mut State, to: TileId, side: Side, events: &mut Vec<Event>) {
     let tile = &mut state.tiles[to];
     let (before, cover) = (tile.side, tile.cover);
     let claims = before != Some(side);

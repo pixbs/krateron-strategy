@@ -1753,21 +1753,6 @@ n.........n
 nnnnnnnnnnn
 ...........
 
-困 11 13
-...........
-nnnnnnnnnnn
-n.........n
-n....n....n
-n....n....n
-n.nnnnnnn.n
-n...nnn...n
-n..n.n.n..n
-n.n..n..n.n
-n....n....n
-n.........n
-nnnnnnnnnnn
-...........
-
 图 11 13
 ...........
 nnnnnnnnnnn
@@ -3178,6 +3163,21 @@ nn..nnnnnnn
 nn..nn...nn
 ...........
 
+提 11 13
+...........
+.n..nnnnnn.
+.n..n....n.
+nnn.nnnnnn.
+.n..n....n.
+.n..nnnnnn.
+.nn........
+nn.nnnnnnnn
+.n..nn.nn..
+.n..nn.nnnn
+.n..n.nnn..
+nn.n....nnn
+...........
+
 撤 11 13
 ...........
 .n...n..n..
@@ -4046,6 +4046,21 @@ nnnnnnnnnnn
 ...n...n...
 ..n.....n..
 nn.......nn
+...........
+
+灯 11 13
+...........
+..n..nnnnnn
+..n.....nn.
+n.n.....nn.
+n.nn....nn.
+n.n.....nn.
+..n.....nn.
+..n.....nn.
+..n.....nn.
+.n.n....nn.
+.n.n....nn.
+n.....nnnn.
 ...........
 
 点 11 13
@@ -5143,6 +5158,21 @@ nn.nn...nnn
 .n.nnn..nnn
 ...........
 
+访 11 13
+...........
+n.....n....
+.n.....n...
+...nnnnnnnn
+.....nn....
+nn...nn....
+.n...nnnnnn
+.n...nn..nn
+.n...nn..nn
+.n..n....nn
+.nn.n....nn
+.n.n...nn..
+...........
+
 试 11 13
 ...........
 n.....nn.n.
@@ -5951,21 +5981,6 @@ n.n...n....
 nnn..n.n.n.
 n...nn..n.n
 n..n.nnnn.n
-...........
-
-难 11 13
-...........
-......n.nn.
-nnnn..n.nn.
-...n.nnnnnn
-n..nnnn.nn.
-.n.n.nnnnnn
-.n.n.nn.nn.
-..n..nn.nn.
-..n..nnnnnn
-.n.n.nn.nn.
-.n.n.nn.nn.
-n....nnnnnn
 ...........
 
 面 11 13

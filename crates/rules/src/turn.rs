@@ -4,6 +4,8 @@ use std::cmp::Reverse;
 
 use crate::act::Event;
 use crate::board::neighbours;
+use crate::fog::look;
+use crate::midway::happen;
 use crate::skill::{Skill, knows};
 use crate::state::{Cover, Goal, Realm, Side, State, Store, TileId, Unit, living, realms};
 use crate::tie::{shut_in, tie};
@@ -47,7 +49,10 @@ pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
 
 /// The end of a turn of red that does not take the win: R-VIC-05.
 pub fn go_on(state: &State) -> (State, Vec<Event>) {
-    finish(state, true)
+    let (mut next, mut events) = finish(state, true);
+    happen(&mut next, &mut events);
+    look(&mut next, Some(state.side));
+    (next, events)
 }
 
 /// All land is red, in a level that started with two sides or more: R-VIC-06.
