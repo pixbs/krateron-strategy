@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Das macht eine Niederlage. Ich habe sie aufgeschrieb
 
 planet.125: Die Zählung
 planet.125.card: Die anderen zählen Felsnadeln.|Ihr Ring sagt, er ist Ring.
-planet.125.start.1.other: Bis jetzt 4.212 Felsnadeln. Jede, in die wir hineinlaufen, bringt 2 Erz. Bitte fass keine an. Sie sind gezählt.
+planet.125.start.1.other: Bis jetzt 4.212 Felsnadeln. Jede, in die wir hineinlaufen, bringt uns 2 Erz. Bitte fass keine an. Sie sind gezählt.
 planet.125.start.2.ring: Sie zählen eine Felsnadel, indem sie hineinlaufen. Dann ist sie weg. Also stimmt die Zahl nie.
 planet.125.start.3.other: Sie stimmt jedes Mal. Einen Moment lang.
 planet.125.start.4.ring: Die Arbeit kam von mir, also beenden wir sie. Räum den Felsgürtel, ehe sie ihn zählen, und bau Solarzellen. Gepflegtes Land bleibt frei.

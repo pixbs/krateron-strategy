@@ -333,6 +333,7 @@ goal.turns-left left=0: Hai resistito.
 goal.turns-left left=one: Ne resta {left}.
 goal.turns-left: Ne restano {left}.
 wave.text: Arriva qui al prossimo turno. Se c'è già qualcosa sulla casella, non arriva.
+asleep.text: Dorme qui. Se c'è già qualcosa sulla casella, non si sveglia.
 
 lost.name: Le tue perdite
 lost.all: {list}.
@@ -488,7 +489,7 @@ end.held turns=1: I {side} hanno tenuto {wanted} caselle su {land}.
 end.last-base: Turno {turn}: il grado {rank} ha preso la tua ultima base.|Non restava una casella per un'altra.
 end.stuck: Nessuno poteva più prendere una casella. Così hai perso.
 advice.starved: Alle tue unità mancava energia. Fai i conti prima di comprare.
-advice.base: Hanno superato il grado 1. Tieni un grado 2 accanto alla base, o attacca prima tu.
+advice.base: Tieni un grado 2 accanto alla base, o attacca prima tu.
 advice.units: Avevano più unità. Ognuna prende una casella a turno.
 advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.

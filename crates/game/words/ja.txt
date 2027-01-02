@@ -313,6 +313,7 @@ goal.hold-out: 基地を{turns}ターン守りきれば勝ち。
 goal.turns-left left=0: 守りきった。
 goal.turns-left: あと{left}ターン。
 wave.text: 次のターンにここへ来る。先にユニットか建物があれば来ない。
+asleep.text: ここで寝ている。別のユニットか建物があれば起きない。
 
 # One plate, read from top to bottom: 失ったもの / ユニット1体と土地2マス。青のランク2に取られた。
 lost.name: 損失
@@ -456,7 +457,7 @@ end.held turns=1: {side}が{land}マス中{wanted}マスを押さえた。
 end.last-base: {turn}ターン目、ランク{rank}に最後の基地を取られた。|新しい基地を作る空き地もなかった。
 end.stuck: もう誰もマスを取れなかった。それで負けになった。
 advice.starved: 電力が足りず、ユニットの明かりが消えた。買う前に電力を確かめよう。
-advice.base: ランク1では止められなかった。基地の隣にランク2を置くか、先に攻めよう。
+advice.base: 基地の隣にランク2を置くか、先に攻めよう。
 advice.units: 相手のほうがユニットが多かった。ユニットが多いほど、多くのマスを取れる。
 advice.ore: 鉱石を使わずにいた。倉庫の中では、何も生まない。
 advice.faster: 相手のほうが速かった。星全体を見て、空いている側から取ろう。

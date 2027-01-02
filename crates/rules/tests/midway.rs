@@ -87,6 +87,20 @@ fn a_wave_is_known_a_round_before_and_a_unit_keeps_it_out() {
 }
 
 #[test]
+fn who_sleeps_is_known_from_the_start_and_a_unit_on_the_tile_keeps_him_out() {
+    let end = |state: &State| apply(state, Command::End).unwrap().0;
+    let text = PLACE.replace("when round 2", "when land 90 or round 2");
+    let first = read_levels(&text).unwrap().remove(0).first;
+    assert_eq!(sleepers(&place()), [], "a surprise stays one");
+    assert_eq!(sleepers(&first), [(2, BLUE, Rank::One)]);
+    let mut held = first.clone();
+    held.tiles[2].unit = first.tiles[3].unit;
+    assert_eq!(sleepers(&held), []);
+    let awake = end(&end(&first));
+    assert_eq!((sleepers(&awake), awake.tiles[2].unit.is_some()), (vec![], true));
+}
+
+#[test]
 fn who_still_has_a_base_after_so_many_rounds_wins() {
     let text = PLACE.replace("goal land 100 turns 9", "goal hold 3");
     let level = read_levels(&text).unwrap().remove(0);

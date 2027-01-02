@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Laku berapa?
 planet.66.midway.3.hood: Empat ratus. Petanya sama semua. Jadi menggambarnya tak makan waktu.
 planet.66.win.1.hood: Mereka sudah tenang. Kujanjikan peta kedua. Tempat menggambarnya lebih luas.
 planet.66.win.2.ring: Bijih mereka harus kamu kembalikan.
-planet.66.win.3.hood: Begitu aku ingat di mana tempat aman itu. Tapi lihat yang mereka tinggalkan. Bor, panel. Tak ada yang mau.
+planet.66.win.3.hood: Begitu aku ingat di mana tempat aman itu. Tapi aku belajar sesuatu dari mereka. Bor, panel: kalau dibongkar, semuanya jadi bijih.
 planet.66.win.4.hood: Kunamai ini Jarahan. Satunya 2 bijih. Buat kamu saja. Aku cuma minta bagian sedikit.
 planet.66.win.5.ring: Dia tak dapat bagian. Jarahan ini milikmu: 2 bijih untuk tiap bor, petak panel atau menara yang kamu rebut.
 planet.66.again.1.hood: Mereka lagi. Bilang saja aku bukan yang itu. Yang pakai tudung kan banyak.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Persis sama dengan yang tadi. Rawa, danau, jalur sempit.
 planet.67.start.3.hood: Makanya satu peta cukup untuk semuanya. Aku ini hemat.
 planet.67.start.4.hood: Pembeli di sini menarik garis lurus di petanya, lalu membangunnya. Yang lewat harus bayar tol, katanya ini jalan ke markasku.
 planet.67.start.5.ring: Enam bangunan berderet melintasi rawa, bor dan panel. Garisnya lurus masuk ke danau.
-planet.67.start.6.ring: Kamu sudah punya Jarahan: tiap bangunan yang kamu rebut memberi 2 bijih. Rebut garis itu, petak demi petak. Pasti balik modal.
+planet.67.start.6.ring: Kamu sudah punya Jarahan: tiap bangunan di garis itu memberi 2 bijih. Rebut petak demi petak. Pasti balik modal.
 planet.67.midway.1.ring: Di sini garisnya berhenti di tepi air. Lanjutannya ada di seberang.
 planet.67.midway.2.hood: Mereka menunggu danaunya kering. Lihat, kotak tolnya ditinggal. 4 bijih.
 planet.67.win.1.hood: Garisnya hilang. Sekarang tak ada lagi yang mengira markasku di dalam danau.

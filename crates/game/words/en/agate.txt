@@ -22,7 +22,7 @@ planet.116.start.1.cage: You can look only where your land is. So take land. The
 # The boardwalk: a single row of planks over the water. It creaks. "The ones behind it": the watchers, who sleep.
 planet.116.start.2.cage: And not over the boardwalk. It creaks. The ones behind it wake at once.
 # To the player: the two ways to the wide land in the west.
-planet.116.start.3.ring: The boardwalk is the short way, and it wakes a second rival. The long way round the lake wakes nobody.
+planet.116.start.3.ring: The boardwalk, the tile west of us, is the short way, and it wakes a second rival. The long way round the lake wakes nobody.
 # He has found a feather. He guards the bird and knows nothing about it.
 planet.116.midway.1.cage: A feather. It never loses feathers. So it was in a hurry. Or it is not its feather.
 # The player has stepped onto the boardwalk.

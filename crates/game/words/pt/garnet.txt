@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Uma derrota até agora. Já anotei. Volte, e a conta
 
 planet.125: Contagem
 planet.125.card: A outra metade conta agulhas.|O anel deles diz que é Anel.
-planet.125.start.1.other: 4.212 agulhas até agora. Cada uma em que pisamos rende 2 de minério. Por favor, não toque em nenhuma. Estão contadas.
+planet.125.start.1.other: 4.212 agulhas até agora. Cada uma em que pisamos nos rende 2 de minério. Por favor, não toque em nenhuma. Estão contadas.
 planet.125.start.2.ring: Eles contam uma agulha pisando nela. Depois ela some. Então o número nunca está certo.
 planet.125.start.3.other: Está certo todas as vezes. Por um instante.
 planet.125.start.4.ring: A ideia foi minha, então acabamos com isso. Limpe o cinturão de agulhas antes deles e construa painéis. Em terra cuidada nada nasce.

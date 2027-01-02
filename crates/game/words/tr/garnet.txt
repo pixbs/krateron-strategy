@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Bir yenilgi. Yazdım. Yine gel, saymaya devam edelim
 
 planet.125: Sayım
 planet.125.card: Öteki yarı sivri kaya sayar.|Çemberleri “Ben Çember” diyor.
-planet.125.start.1.other: Şimdilik 4.212 sivri kaya. İçine girdiğimiz her kaya 2 cevher. Lütfen hiçbirine dokunma. Hepsi sayıldı.
+planet.125.start.1.other: Şimdilik 4.212 sivri kaya. İçine girdiğimiz her kaya bize 2 cevher. Lütfen hiçbirine dokunma. Hepsi sayıldı.
 planet.125.start.2.ring: Sivri kayayı içine girerek sayıyorlar. Sonra kaya yok oluyor. Yani sayı hiç tutmuyor.
 planet.125.start.3.other: Her seferinde tutuyor. Bir anlığına.
 planet.125.start.4.ring: Bu işi onlara ben verdim, biz bitirelim. Onlar saymadan kuşaktaki kayaları temizle, panel kur. Bakımlı toprakta sivri kaya büyümez.

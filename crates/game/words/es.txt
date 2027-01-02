@@ -367,6 +367,7 @@ goal.turns-left left=0: Aguantaste hasta el final.
 goal.turns-left left=one: Queda {left}.
 goal.turns-left: Quedan {left}.
 wave.text: Llega aquí el próximo turno. Si ya hay algo en la casilla, no viene.
+asleep.text: Está durmiendo aquí. Si ya hay algo en la casilla, no despierta.
 
 # What is lost is always feminine: una unidad, una casilla, una base.
 lost.name: Tus pérdidas
@@ -530,7 +531,7 @@ end.held turns=1: {side} controlaron {wanted} de {land} casillas.
 end.last-base: Turno {turn}: un rango {rank} tomó tu última base.|No quedaba casilla libre para otra.
 end.stuck: Ya nadie podía tomar una casilla. Por eso has perdido.
 advice.starved: Tus unidades se quedaron sin energía. Mira cuánta tienes antes de comprar.
-advice.base: Pasaron por encima de tus rangos 1. Deja un rango 2 junto a la base, o ataca antes.
+advice.base: Deja un rango 2 junto a la base, o ataca antes.
 advice.units: Tenían más unidades. Cada una toma una casilla por turno.
 advice.ore: Guardaste tu mineral. En la reserva no sirve de nada.
 advice.faster: Fueron más rápidos. Mira todo el planeta y toma primero el lado vacío.

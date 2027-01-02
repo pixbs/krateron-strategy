@@ -4,14 +4,14 @@ galaxy.onyx: Onyx
 galaxy.onyx.loss.1.knight: Ha aguantado. Un poco. Inténtenlo otra vez, por favor.
 
 planet.75: El juramento
-planet.75.card: Cuatro puestos, cuatro torres.|Lo protege todo un poco.
+planet.75.card: Bases altas, torres pequeñas|detrás. Un poco protegidas.
 planet.75.start.1.knight: Alto. Este planeta está bajo mi protección. Juré proteger un planeta, con todo mi corazón.
 planet.75.start.2.ring: ¿Este?
 planet.75.start.3.knight: Estoy casi seguro. Era redondo. Así que los protejo todos. Un poco.
 planet.75.start.4.hood: Se te olvidó cuál.
 planet.75.start.5.knight: No se me ha olvidado nada. Soy meticuloso.
 planet.75.start.6.ring: Un caballero que ha jurado lo siente en el pecho cuando cae su planeta. Le quitamos este, y saldrá de dudas.
-planet.75.start.7.ring: Cuatro puestos pequeños, cada uno con su propia base. Y él cambia 4 de energía por 1 de mineral. Ve de uno en uno.
+planet.75.start.7.ring: Las cuatro puntas altas son sus bases; detrás están las torres pequeñas. Él cambia 4 de energía por 1 de mineral. Ve puesto por puesto.
 planet.75.claim.1.knight: Qué falta de modales. Continúen, por favor.
 planet.75.midway.1.knight: Me faltaba mineral. Lo he pagado con el calor de mis cocinas. Esta noche se cena frío.
 planet.75.midway.2.ring: Ha convertido energía en mineral. Prepárate: saldrán unidades nuevas de sus puestos.

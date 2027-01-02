@@ -14,7 +14,7 @@ planet.93.claim.1.ring: 탑은 없고 지름길은 있고. 요새답지 않네�
 planet.93.midway.1.commander: 죄송합니다. 보고만 있을 수 없었습니다. 지름길에 탑 셋을 돌려보냈습니다. 작은 탑입니다.
 planet.93.midway.2.ring: 공격해 달라고 하신 건 사령관님입니다. 이제 지름길이 막혔습니다.
 planet.93.midway.3.commander: 진짜 공격 말입니다. 막는 이가 없으면 그냥 산책입니다.
-planet.93.win.1.commander: 들어오셨군요. 그런데 그분은 막지도 않으셨습니다. 명령 한마디 없었습니다.
+planet.93.win.1.commander: 들어오셨군요. 그런데 그분은 손가락 하나 움직이지 않으셨습니다. 명령 한마디 없었습니다.
 planet.93.win.2.lady: 저는 제 집에서 소리 지르지 않는답니다.
 planet.93.win.3.commander: 제 집입니다.
 planet.93.win.4.lady: 그랬지요. 그런데 댁의 병사들이 제 테라스에 있더군요. 줄 맞춰서요. 누가 손 좀 쓰셔야겠네요.

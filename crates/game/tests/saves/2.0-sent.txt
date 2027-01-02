@@ -1,0 +1,257 @@
+played 0
+rules 13
+map 2
+open 31
+heard claim claim34 dear did-bases did-drag did-energy did-land did-rank2 did-skills did-unit energy hold ore poor rival skill start100 start100120 start100121 start100122 start100123 start102 start103 start104 start105 start106 start107 start108 start109 start110 start111 start112 start113 start114 start115 start116 start117 start118 start119 start120 start121 start122 start123 start124 start125 start126 start127 start128 start129 start130 start131 start132 start31 start32 start33 start34 start35 start36 start37 start38 start39 start40 start41 start42 start43 start44 start45 start46 start47 start48 start49 start50 start51 start52 start53 start54 start55 start56 start58 start59 start60 start61 start62 start63 start64 start65 start66 start67 start68 start71 start72 start73 start75 start76 start77 start78 start80 start81 start82 start83 start84 start85 start86 start87 start88 start89 start90 start91 start92 start93 start94 start95 start96 start97 start98 start99
+found rank2 rank3 panels crossing again drill harvest deep tower high gate walk ram landing bright ember gardener salvage barter callup free size6 rivals3 sharp3 hold fog end
+bought colours-deep 12
+bought fortress-buildings 10
+bought fortress-planet 4
+bought fortress-units 6
+bought keep-buildings 10
+bought keep-planet 4
+bought keep-units 6
+bought saucer-buildings 10
+bought saucer-planet 4
+bought saucer-units 6
+bought shell-buildings 10
+bought shell-planet 4
+bought shell-units 6
+bought tether-buildings 10
+bought tether-planet 4
+bought tether-units 6
+done base cut fog hold land late learn5 moved skill three whole
+count free 2
+count spires 458
+favour base-first thanked
+favour build-nothing thanked
+favour cut-off thanked
+favour lose-base thanked
+favour no-tower thanked
+favour one-hunter thanked
+favour play-on thanked
+favour rank-three thanked
+favour second-base thanked
+favour six-drills thanked
+favour spare-one 0
+favour stay-put 0
+favour sweep-land thanked
+favour three-bases thanked
+favour three-taken thanked
+favour two-units 0
+days 20886
+week 2983 0
+best 31 88
+best 32 90
+best 33 100
+best 34 100
+best 35 61
+best 36 68
+best 37 10
+best 38 92
+best 39 25
+best 40 92
+best 41 19
+best 42 88
+best 43 97
+best 44 100
+best 45 48
+best 46 74
+best 47 100
+best 48 100
+best 49 100
+best 50 10
+best 51 88
+best 52 90
+best 53 75
+best 54 57
+best 55 57
+best 56 24
+best 58 78
+best 59 81
+best 60 94
+best 61 85
+best 62 80
+best 63 100
+best 64 97
+best 65 88
+best 66 100
+best 67 85
+best 68 81
+best 71 80
+best 72 41
+best 73 88
+best 75 100
+best 76 77
+best 77 10
+best 78 90
+best 80 100
+best 81 17
+best 82 85
+best 83 68
+best 84 100
+best 85 72
+best 86 93
+best 87 90
+best 88 100
+best 89 71
+best 90 10
+best 91 71
+best 92 97
+best 93 100
+best 94 18
+best 95 71
+best 96 10
+best 97 92
+best 98 100
+best 99 85
+best 100 41
+best 102 100
+best 103 94
+best 104 93
+best 105 40
+best 106 87
+best 107 10
+best 108 10
+best 109 97
+best 110 56
+best 111 10
+best 112 72
+best 113 100
+best 114 95
+best 115 97
+best 116 95
+best 117 10
+best 118 90
+best 119 43
+best 120 53
+best 121 72
+best 122 10
+best 123 10
+best 124 10
+best 125 88
+best 126 74
+best 127 100
+best 128 10
+best 129 100
+best 130 82
+best 131 34
+best 132 10
+best 100120 100
+best 100121 100
+best 100122 97
+best 100123 100
+hard 35 56
+hard 42 91
+hard 49 100
+hard 56 92
+hard 63 86
+hard 77 54
+hard 84 81
+hard 91 69
+hard 98 94
+hard 105 39
+hard 112 78
+hard 119 84
+hard 126 70
+swift 33 34 35 42 43 44 46 47 48 49 58 59 60 61 63 64 66 67 73 75 80 83 84 88 89 92 93 95 98 99 102 105 106 109 112 113 115 119 121 126 127 129 100120 100121 100122 100123
+intact 31 32 33 34 38 42 44 47 48 49 51 52 53 54 63 66 75 78 80 84 86 87 88 93 97 98 102 103 104 113 114 116 127 129 100120 100121 100123
+sky 10
+won 31
+planet 2
+sides red blue
+allow unit
+skills red
+spread 0
+goal land 60 turns 1
+turn 4 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 1
+earned 5 0 0 4
+streak 1 0 0 0
+since 5
+land 0 2-4 6 8-9 11-12 15-16 18-19 21
+red 0 3 6 8-9 11 15-16 18-19
+blue 2 4 21
+base 0@0 2@0
+red rank1 3@0! 16@1! 19@4!
+blue rank1 4@1!
+store 0 1 28
+store 2 3 17
+.
+won 46
+planet 6
+sides red yellow green blue
+allow unit
+skills red rank2 rank3 panels crossing again drill harvest deep tower high gate walk ram landing bright ember gardener salvage barter callup
+skills yellow panels crossing again
+skills green drill harvest deep
+skills blue rank2 rank3
+learnt red rank2 drill walk salvage barter
+learnt yellow panels crossing again
+learnt green drill harvest deep
+learnt blue rank2 rank3
+spread 10
+goal land 60 turns 3
+when land 30
+when land 45
+happened 0
+turn 15 blue
+random -718505767
+winner red
+taken 2 0 0 9
+lost 2 5 12 1
+earned 80 8 71 15
+streak 0 0 0 3
+since 15
+land 1-5 8-11 13-17 22 24-26 29 31-32 34-35 38-40 42-44 46-47 50-52 55-58 60-69 71-73 76-78 81 85 91-104 106-109 112-115 117-125 128-130 133-136 138-147 313-315 318 320
+red 4-5 8 10-11 13-17 22 25-26 44 46 91-102 133
+blue 2-3 24 29 31-32 34-35 38-39 42 47 50-52 55-58 60-69 71-73 76-78 81 85 103-104 106-109 112 115 117-125 129-130 134-136 138-147 313-315 318 320
+base 13@14 138@0
+drill 96
+spires 1 8-9 35 39-40 43 97 100
+red rank1 5@14! 26@0! 44@12! 46@14! 133@12!
+red rank2 95@0!
+blue rank1 58@0! 104@0!
+blue rank2 71@0! 72@0! 73@0! 103@0!
+store 13 6 153
+store 138 6 532
+.
+won 58
+planet 3
+sides red blue
+allow unit
+skills red rank2 rank3 panels drill harvest deep tower high
+skills blue rank2
+learnt red rank2
+spread 5
+goal hold 8
+wave 3 blue rank1 16 10
+wave 5 blue rank1 3 37
+wave 6 blue rank2 10
+wave 7 blue rank1 13 16
+when round 5
+happened 0 1 4 2 3
+turn 8 red
+random 1831565813
+winner red
+taken 5 0 0 1
+lost 4 0 0 9
+earned 10 0 0 11
+streak 0 0 0 0
+since 8
+land 0-1 3-7 10-14 16-22 28 37 40
+red 1 3-7 12-14 16 22 28
+blue 10-11 17-21
+base 4@0 21@0
+panels 17-19
+tower 20
+red rank1 16@6
+red rank2 3@5
+blue rank1 19@6
+blue rank2 11@5!
+store 4 3 75
+store 21 3 73
+.

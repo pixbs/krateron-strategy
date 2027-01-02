@@ -323,6 +323,7 @@ goal.turns-left left=0: Du hast durchgehalten.
 goal.turns-left left=one: Noch {left} Zug.
 goal.turns-left: Noch {left} Züge.
 wave.text: Kommt im nächsten Zug hierher, außer es steht dann schon etwas da.
+asleep.text: Schläft hier. Wacht nicht auf, wenn hier schon etwas steht.
 
 # "Deine Verluste: 1 Einheit und 2 Felder. Das war Rang 2 von Blau."
 lost.name: Deine Verluste
@@ -484,7 +485,7 @@ end.held turns=1: {side} hielt {wanted} von {land} Feldern.
 end.last-base: Zug {turn}: Rang {rank} nahm deine letzte Basis.|Für eine neue war kein Feld mehr frei.
 end.stuck: Niemand konnte mehr ein Feld nehmen. Damit hast du verloren.
 advice.starved: Deine Einheiten sind erloschen. Rechne die Energie nach, bevor du kaufst.
-advice.base: Der Gegner kam an Rang 1 vorbei. Lass einen Rang 2 bei der Basis, oder schlag zuerst zu.
+advice.base: Lass einen Rang 2 bei der Basis, oder schlag zuerst zu.
 advice.units: Der Gegner hatte mehr Einheiten. Jede nimmt 1 Feld pro Zug.
 advice.ore: Du hast dein Erz gespart. Im Lager nützt es nichts.
 advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nimm zuerst die leere Seite.

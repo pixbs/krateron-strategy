@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: To jedna przegrana. Zapisałem. Wróć, a policzymy 
 
 planet.125: Liczenie
 planet.125.card: Druga połowa liczy iglice.|U nich też jest Pierścień.
-planet.125.start.1.other: Na razie 4212 iglic. Za każdą, w którą wejdziemy, są 2 rudy. Proszę, żadnej nie dotykaj. Są policzone.
+planet.125.start.1.other: Na razie 4212 iglic. Za każdą, w którą wejdziemy, mamy 2 rudy. Proszę, żadnej nie dotykaj. Są policzone.
 planet.125.start.2.ring: Liczą iglicę, wchodząc w nią. I już jej nie ma. Więc liczba nigdy się nie zgadza.
 planet.125.start.3.other: Zgadza się za każdym razem. Przez chwilę.
 planet.125.start.4.ring: Tę pracę mają ode mnie, więc my ją skończymy. Skrusz pas iglic, zanim go policzą, i zbuduj panele. Na zadbanej ziemi iglice nie rosną.

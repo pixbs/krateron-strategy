@@ -58,6 +58,7 @@ planet.110.start.1.commander: 第四問。壁はどこまで近くてよいか�
 planet.110.start.2.hood: でも、ぼくたち、何も言わないよ。
 planet.110.start.3.commander: ええ。だからこそ、実に興味深いのです。
 planet.110.start.4.ring: 壁は4ターン目と7ターン目の始めに、とがった岩の間に立つ。味方のいるマスには築けない。
+planet.110.start.5.ring: 塔破りと長歩きは、もう使える。ランク2でも塔を取れるし、自分の土地では全員6マス歩ける。
 planet.110.midway.1.commander: ふたつ目の壁です。近すぎますか。でしたら、おっしゃってくださいますね。
 planet.110.midway2.1.hood: ストップ。ストップ！どうして誰も記録しないの？
 planet.110.midway2.2.commander: 恐れ入りますが、あなたではありません。物静かな方に伺っております。

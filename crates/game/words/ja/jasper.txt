@@ -14,7 +14,7 @@ planet.93.claim.1.ring: 塔はなく、近道まである。要塞らしくな�
 planet.93.midway.1.commander: お許しを。見ていられませんでした。近道に、塔を三つ戻しました。ほんの小さいのを。
 planet.93.midway.2.ring: 攻めてほしいとおっしゃったのは、そちらです。もう近道は通れません。
 planet.93.midway.3.commander: 本物の攻撃を、です。守りのない所を攻めても、ただの散歩です。
-planet.93.win.1.commander: お入りになりましたね。あの方は守りもせず、号令ひとつかけませんでした。
+planet.93.win.1.commander: お入りになりましたね。あの方は何もなさらず、号令ひとつかけませんでした。
 planet.93.win.2.lady: 自分の家で大声など、はしたないですわ。
 planet.93.win.3.commander: 我々の家です。
 planet.93.win.4.lady: でしたわね。ところで、お宅の兵がわたくしのテラスに。整列して。どなたか、何とかなさって。

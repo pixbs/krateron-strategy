@@ -311,6 +311,7 @@ goal.hold-out: 守住基地{turns}回合就贏。
 goal.turns-left left=0: 守住了。
 goal.turns-left: 還剩{left}回合。
 wave.text: 下回合會來到這裡。要是這裡已經有小隊或建築，就來不了。
+asleep.text: 正在這裡睡覺。要是這裡有別的小隊或建築，就不會醒。
 
 # What rivals took since the last turn.
 lost.name: 你的損失
@@ -452,7 +453,7 @@ end.held turns=1: {side}佔領了{wanted}/{land}格。
 end.last-base: 第{turn}回合：{rank}級小隊拿下你最後一座基地。|沒有空地可建新基地了。
 end.stuck: 誰也佔不了新的格子了。所以你輸了。
 advice.starved: 小隊能量不足，熄滅了。買小隊前先算好能量。
-advice.base: 他們越過了你的1級小隊。在基地旁邊留一支2級小隊，或是先下手為強。
+advice.base: 在基地旁邊留一支2級小隊，或是先下手為強。
 advice.units: 他們的小隊比較多。每支每回合都能拿下一格。
 advice.ore: 礦石放著不花，一點用都沒有。
 advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開始佔。

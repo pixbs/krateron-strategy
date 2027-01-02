@@ -10,7 +10,7 @@ galaxy.garnet.loss.1.other: Satu kekalahan. Sudah kucatat. Datanglah lagi, kita 
 
 planet.125: Hitungan
 planet.125.card: Separuh lain sibuk berhitung.|Cincin mereka mengaku Cincin.
-planet.125.start.1.other: Sejauh ini 4.212 karang. Tiap karang yang kami masuki memberi 2 bijih. Tolong jangan sentuh satu pun. Semua sudah dihitung.
+planet.125.start.1.other: Sejauh ini 4.212 karang. Tiap karang yang kami masuki memberi kami 2 bijih. Tolong jangan sentuh satu pun. Semua sudah dihitung.
 planet.125.start.2.ring: Mereka menghitung karang dengan memasukinya. Lalu karangnya hilang. Jadi angkanya tak pernah tepat.
 planet.125.start.3.other: Tiap kali tepat. Untuk sesaat.
 planet.125.start.4.ring: Pekerjaan ini dariku, jadi kita yang mengakhirinya. Bersihkan sabuk karang duluan, bangun panel. Di lahan terawat karang tak tumbuh.

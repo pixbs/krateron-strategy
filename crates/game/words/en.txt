@@ -427,6 +427,8 @@ goal.turns-left: {left} to go.
 # Under the name "Blue, rank 1": this unit is not there yet, it arrives by itself when the next turn begins. If a unit or
 # a building stands on the tile by then, it stays away.
 wave.text: Comes here next turn. Not if something stands here.
+# The same name: this unit sleeps on the tile until something wakes it, and a unit or a building there keeps it away.
+asleep.text: Asleep here. Does not wake if something stands here.
 
 # The plate at the start of a turn, when rivals took something. Under the name first what is gone, then who took it,
 # then what else happened: "1 unit and 2 tiles. Blue's rank 2 took them."
@@ -611,7 +613,7 @@ end.last-base: Turn {turn}: rank {rank} took your last base.|No free tile was le
 end.stuck: Nobody could take a tile any more. So you have lost.
 # And what to do better.
 advice.starved: Your units starved. Count the energy before you buy.
-advice.base: They came past rank 1. Keep a rank 2 beside the base, or strike first.
+advice.base: Keep a rank 2 beside the base, or strike first.
 advice.units: They had more units. Each one takes a tile a turn.
 advice.ore: You kept your ore. In the store it does nothing.
 advice.faster: They were faster. Look at the whole planet and take the empty side first.

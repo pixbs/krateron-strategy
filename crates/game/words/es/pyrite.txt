@@ -15,7 +15,7 @@ planet.66.midway.2.ring: ¿Cuántos?
 planet.66.midway.3.hood: Cuatrocientos. Siempre es el mismo mapa. Así tuve que dibujar mucho menos.
 planet.66.win.1.hood: Ya se calmaron. Les prometí un segundo mapa. Con más espacio para dibujar.
 planet.66.win.2.ring: Les vas a devolver su mineral.
-planet.66.win.3.hood: En cuanto me acuerde de cuál era el lugar seguro. Pero mira lo que dejaron. Taladros, paneles. Eso no lo quiere nadie.
+planet.66.win.3.hood: En cuanto me acuerde de cuál era el lugar seguro. Pero aprendí algo de ellos. Taladros, paneles: por piezas, todo vale mineral.
 planet.66.win.4.hood: Lo llamo Chatarra. 2 de mineral por pieza. Te la regalo. Yo solo me quedo una pequeña parte.
 planet.66.win.5.ring: Él no se queda nada. La Chatarra es tuya: 2 de mineral por cada taladro, torre o casilla de paneles que tomes.
 planet.66.again.1.hood: Otra vez ellos. Diles que soy otro. Capuchas hay muchas.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Es idéntico al anterior. Páramo, lago, istmo. Todos lo
 planet.67.start.3.hood: Por eso basta un solo mapa para todos. A mí no me gusta derrochar.
 planet.67.start.4.hood: Estos clientes trazaron una línea recta en su mapa y la construyeron. Ahora cobran peaje. ¡Por ir a mi base!
 planet.67.start.5.ring: Seis edificios en fila a través del páramo, taladros y paneles. La línea va directa al lago.
-planet.67.start.6.ring: Ya tienes la Chatarra: cada edificio que tomas da 2 de mineral. Desmonta la línea. Se paga sola.
+planet.67.start.6.ring: Ya tienes la Chatarra: cada uno de esos edificios que tomas da 2 de mineral. Desmonta la línea. Se paga sola.
 planet.67.midway.1.ring: Aquí la línea se detiene en el agua. Sigue en la otra orilla.
 planet.67.midway.2.hood: Están esperando a que se seque el lago. Mira, dejaron la caja del peaje. 4 de mineral.
 planet.67.win.1.hood: La línea ya no está. Ahora nadie creerá que mi base está en el fondo de un lago.

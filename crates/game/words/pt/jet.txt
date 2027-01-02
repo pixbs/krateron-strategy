@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Sem barulho, por favor. O caminho até a minha escada pa
 planet.54.start.2.hood: Dormindo? Desde quando?
 planet.54.start.3.lamp: Eles começam a trabalhar quando o dia clareia. Esperam há noventa anos. Muito leais.
 planet.54.start.4.lamp: Se vocês tomarem dois quintos do planeta, eles acordam. Se demorarem demais, também. Já aconteceu uma vez. Ficaram de péssimo humor.
-planet.54.start.5.ring: Dois quintos são 14 casas. Escolha bem quais. Depois disso eles vêm atrás de nós, de três lugares ao mesmo tempo.
+planet.54.start.5.ring: Dois quintos são 14 casas. No começo do turno 12 eles acordam de todo jeito, então não espere. Aí vêm de três lugares ao mesmo tempo.
 planet.54.midway.1.lamp: Pronto. Vocês acordaram a turma do dia.
 planet.54.midway.2.hood: Estão perguntando se já é de manhã. Alguém conta para eles?
 planet.54.midway.3.ring: Não é, e eles estão de péssimo humor. Defenda o que tomamos.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: E quantas manhãs teve?
 planet.54.win.3.lamp: Duas. Dizem que esta foi pior.
 planet.54.again.1.lamp: Sem barulho. A turma do dia acabou de pegar no sono de novo.
 planet.54.hardstart.1.lamp: A turma do dia agora tem o sono leve. Sempre fica um de vigia.
-planet.54.hardstart.2.ring: Então um quarto do planeta já basta para eles acordarem: 9 casas, não 14. E, se demorarmos demais, desta vez eles acordam mais cedo.
+planet.54.hardstart.2.ring: Então um quarto do planeta já basta para eles acordarem: 9 casas, não 14. E no começo do turno 10 eles acordam de todo jeito.
 planet.54.visit.1.lamp: Ainda falam daquela manhã.|Dormindo.
 
 planet.55: Escada

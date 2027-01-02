@@ -285,11 +285,19 @@ fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
 
 /// The units of a wave that stand there when the next round begins, as it is now: R-MID-09.
 pub fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
-    let next = |(nth, one): &(usize, &Midway)| {
-        one.when == When::Wave(state.turn + 2) && !state.happened.contains(nth)
-    };
-    let waves = state.midway.iter().enumerate().filter(next).flat_map(|(_, one)| &one.then);
-    let units = waves.filter_map(|then| match then {
+    units(state, |one| one.when == When::Wave(state.turn + 2))
+}
+
+/// The units that wake with so much land or a round, whichever is first, as it is now: R-MID-10.
+pub fn sleepers(state: &State) -> Vec<(TileId, Side, Rank)> {
+    units(state, |one| matches!((one.when, one.or), (When::Land(_), Some(When::Round(_)))))
+}
+
+/// The units that are still to come with these, where there is room for them.
+fn units(state: &State, which: impl Fn(&Midway) -> bool) -> Vec<(TileId, Side, Rank)> {
+    let to_come = |(nth, one): &(usize, &Midway)| which(one) && !state.happened.contains(nth);
+    let then = state.midway.iter().enumerate().filter(to_come).flat_map(|(_, one)| &one.then);
+    let units = then.filter_map(|then| match then {
         Then::Units(side, rank, tiles) => Some(tiles.iter().map(|at| (*at, *side, *rank))),
         _ => None,
     });

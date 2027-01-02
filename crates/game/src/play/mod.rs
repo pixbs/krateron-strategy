@@ -274,7 +274,9 @@ impl Play {
         // The first price that climbs is told, once in a save.
         let heard = &mut shared.save.heard;
         let climbs = || line::climbs(game, command).filter(|_| heard.insert("dear".into()));
+        // That it can be won now is more than what this brought.
         let words = line::brought(game, command, &events).or_else(climbs);
+        let words = words.filter(|_| self.teach.offer(game).is_none());
         self.line.answer(words.map(|words| (words, true)));
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
@@ -500,6 +502,12 @@ impl Play {
         let Some(stage) = &self.stage else { return false };
         stage.under(spot).is_some_and(|tap| tap.tile.is_none())
             && stage.circle().is_some_and(|circle| Bar::hits(circle, spot))
+    }
+
+    /// Whether a unit or a sign is seen there, before the sky: at the rim a target lies over the bar.
+    fn hangs(&self, shared: &Shared, tap: Tap) -> bool {
+        let (Some(game), Some(stage)) = (&shared.save.playing, &self.stage) else { return false };
+        means(game, stage, &self.hand, &self.teach, tap).is_some()
     }
 
     /// The bar of land, where a finger finds it: in its middle, or as near to it as nothing stands before it.
@@ -989,7 +997,7 @@ impl Place for Play {
                 }
                 if let (Some(watch), Some(stage)) = (&mut self.watch, &mut self.stage) {
                     watch.touch(stage, input, tap);
-                } else if tap.is_some_and(|tap| self.on_bar(tap.spot)) {
+                } else if tap.is_some_and(|tap| self.on_bar(tap.spot) && !self.hangs(shared, tap)) {
                     // The goal says itself in words.
                     self.line.answer(shared.save.playing.as_ref().map(|game| (line::goal(game), true)));
                     shared.output.sounds.push(Sound::Tap);

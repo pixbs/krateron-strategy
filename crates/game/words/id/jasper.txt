@@ -14,7 +14,7 @@ planet.93.claim.1.ring: Tak ada menara, dan ada jalan pendek ke dalam. Ini tak m
 planet.93.midway.1.commander: Maafkan saya. Saya tidak tega melihatnya. Tiga menara sudah saya kirim kembali, ke jalan pendek. Yang kecil-kecil.
 planet.93.midway.2.ring: Anda sendiri yang meminta kami menyerang. Sekarang jalan pendeknya tertutup.
 planet.93.midway.3.commander: Serangan sungguhan. Kalau tidak ada yang melawan, itu cuma jalan-jalan.
-planet.93.win.1.commander: Anda sudah di dalam. Dan dia sama sekali tidak melawan. Satu perintah pun tidak ada.
+planet.93.win.1.commander: Anda sudah di dalam. Dan dia hanya duduk diam. Satu perintah pun tidak ada.
 planet.93.win.2.lady: Di rumah sendiri orang tidak berteriak-teriak.
 planet.93.win.3.commander: Itu rumah saya.
 planet.93.win.4.lady: Dulu. Omong-omong, prajurit Anda berdiri di teras saya. Berbaris. Mohon ada yang mengurusnya.

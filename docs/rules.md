@@ -164,7 +164,7 @@ Only in a level that has it. Each side has its own.
 
 | Id | Rule |
 |---|---|
-| R-MID-01 | A level may let something happen between its start and its end: `docs/play.md`, "A level as text". Each once in a match. It is looked at after every command, the end of a turn too, in the order of the level's file, and once more after each thing that happened. Not once somebody has won. It is part of the match: undo takes it back, replaying brings it again. Nobody is told before, no rival either. |
+| R-MID-01 | A level may let something happen between its start and its end: `docs/play.md`, "A level as text". Each once in a match. It is looked at after every command, the end of a turn too, in the order of the level's file, and once more after each thing that happened. Not once somebody has won. It is part of the match: undo takes it back, replaying brings it again. Nobody is told before, no rival either, but for R-MID-09 and R-MID-10. |
 | R-MID-02 | When: a round begins, after all of R-TURN-02 and before its first turn. Red has so many percent of the land. The base that stands on a tile from the start is taken (R-CAP-01), by whomever; one that gives way to another (R-CAP-04) has not fallen. A tile is red's. |
 | R-MID-03 | What happens at one moment comes in this order: what is cleared, units, land, spires, towers, then ore and energy. |
 | R-MID-04 | Cleared: panels, drills, towers and spires are gone, units and bases stay. Spires and towers come only onto an empty tile without a unit, a tower only onto land of a side. |
@@ -173,6 +173,7 @@ Only in a level that has it. Each side has its own.
 | R-MID-07 | Ore and energy go to the base of the side's largest realm, of two alike that with the lowest tile. They are not earned (R-STAT-01). |
 | R-MID-08 | A rival may have no land at the start, if he gets some midway. Until then he has no turn and counts as one who has a base: nobody wins because he is not there (R-VIC-01). |
 | R-MID-09 | A wave, units that come with a round, is known a round before: where a unit would stand if the next round began now. What stands on the tile first keeps it out (R-MID-05). |
+| R-MID-10 | Units that come with so much land or a round, whichever is first, sleep there until then: they are known from the start, in fog where the tile is in sight. What stands on the tile first keeps them out too. |
 
 ## Winning
 

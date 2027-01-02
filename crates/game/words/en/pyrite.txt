@@ -27,7 +27,7 @@ planet.66.midway.3.hood: Four hundred. It is always the same map. That saved a l
 planet.66.win.1.hood: They have calmed down. I promised them a second map. With more room to draw.
 planet.66.win.2.ring: You will pay them back.
 # "Where safe is": he takes "somewhere safe" for the name of a place. Keep the word of start.5.
-planet.66.win.3.hood: As soon as I know where safe is. But look what they left. Drills, panels. Nobody wants those.
+planet.66.win.3.hood: As soon as I know where safe is. But I learned something from them. Drills, panels: in pieces all of it is worth ore.
 # "Salvage": the name of the skill, as in skill.salvage. "A small share": a cut for himself.
 planet.66.win.4.hood: I call it Salvage. 2 ore a piece. You may have it. I take only a small share.
 # To Hood first, then to the player. "Salvage" as in skill.salvage.
@@ -51,7 +51,7 @@ planet.67.start.4.hood: These buyers drew a straight line on theirs and built it
 # Two things: a row of buildings, and it goes on into the water as if no lake were there.
 planet.67.start.5.ring: Six buildings in a row across the moor, drills and panels. The line runs straight into the lake.
 # To the player. "It pays for itself": what it brings is what it costs.
-planet.67.start.6.ring: You know Salvage now: each building you take is 2 ore. Take the line apart. It pays for itself.
+planet.67.start.6.ring: You know Salvage now: each of these buildings you take is 2 ore. Take the line apart. It pays for itself.
 planet.67.midway.1.ring: Here the line stops at the water. It goes on at the far shore.
 # "Toll box": the box with what was paid on the road.
 planet.67.midway.2.hood: They are waiting for the lake to dry. Look, they left the toll box. 4 ore.

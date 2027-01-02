@@ -54,6 +54,11 @@ pub(crate) fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
     rules::coming(state).into_iter().filter(|(at, ..)| has(state, *at) == Seen::Now).collect()
 }
 
+/// The units that sleep, where the player sees: R-MID-10.
+pub(crate) fn sleepers(state: &State) -> Vec<(TileId, Side, Rank)> {
+    rules::sleepers(state).into_iter().filter(|(at, ..)| has(state, *at) == Seen::Now).collect()
+}
+
 /// What the player sees of all that happens from this state on.
 pub(crate) fn shown(before: &State, events: Vec<Event>) -> Vec<Event> {
     if before.fog.is_none() {

@@ -39,7 +39,7 @@ planet.130.again.1.pilot: Mówi kapitan. Nigdzie nie odlecieliśmy. Krateron jes
 planet.130.hardstart.1.lamp: Przepraszam za ciemność. Znalazła się jeszcze jedna książka. Drogę chyba już Państwo znają.
 planet.130.visit.1.lamp: Trzy światła są Państwa.|Ja czytam przy czwartym.
 
-planet.131: Przeprowadzka
+planet.131: Zamiana domów
 planet.131.card: Dziś wszyscy zmieniają domy.|Twój dostanie sąsiad.
 planet.131.start.1.kettle: Siadajcie, siadajcie. Wszyscy czekają tu na Krateron. A raz w roku każdy zmienia dom, i to akurat dziś. Zupy?
 planet.131.start.2.level: Dzień dobry. Mierzę planety. Krateron ma już policzone pola. Czy wolno policzyć je jeszcze raz, od środka? Nikt nie powiedział „nie”.

@@ -316,6 +316,7 @@ goal.hold-out: 기지를 {turns}턴 동안 지키면 이긴다.
 goal.turns-left left=0: 끝까지 지켰다.
 goal.turns-left: {left}턴 남았다.
 wave.text: 다음 턴에 여기로 온다. 이미 유닛이나 건물이 있으면 못 온다.
+asleep.text: 여기서 자고 있다. 다른 유닛이나 건물이 있으면 깨지 않는다.
 
 lost.name: 손실
 lost.all: {list}.
@@ -466,7 +467,7 @@ end.held turns=1: {side}이 {land}칸 중 {wanted}칸을 차지했다.
 end.last-base: {turn}턴째, 랭크 {rank} 유닛에게 마지막 기지를 빼앗겼다.|새 기지를 세울 빈 칸이 없었다.
 end.stuck: 더는 아무도 칸을 차지할 수 없었다. 그래서 졌다.
 advice.starved: 전기가 모자라 유닛의 불이 꺼졌다. 사기 전에 전기를 세어 보자.
-advice.base: 랭크 1로는 못 막았다. 기지 옆에 랭크 2를 두거나, 먼저 치자.
+advice.base: 기지 옆에 랭크 2를 두거나, 먼저 치자.
 advice.units: 상대 유닛이 더 많았다. 유닛마다 턴당 한 칸씩 차지한다.
 advice.ore: 광석을 쌓아 두기만 했다. 쓰지 않으면 소용없다.
 advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 차지하자.

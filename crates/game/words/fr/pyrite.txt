@@ -15,7 +15,7 @@ planet.66.midway.2.ring: Combien ?
 planet.66.midway.3.hood: Quatre cents. C’est toujours la même carte. Ça fait beaucoup de dessin en moins.
 planet.66.win.1.hood: Ils se sont calmés. Je leur ai promis une deuxième carte. Avec plus de place pour dessiner.
 planet.66.win.2.ring: Tu vas les rembourser.
-planet.66.win.3.hood: Dès que je saurai où est ce lieu sûr. Mais regarde ce qu’ils ont laissé. Des foreuses, des panneaux. Personne n’en veut.
+planet.66.win.3.hood: Dès que je saurai où est ce lieu sûr. Mais ils m’ont appris une chose. Foreuses, panneaux : en pièces, tout vaut du minerai.
 planet.66.win.4.hood: J’appelle ça la Ferraille. 2 de minerai pièce. Je te la laisse. Je ne prends qu’une petite part.
 planet.66.win.5.ring: Il ne prend aucune part. La Ferraille est à toi : 2 de minerai pour chaque foreuse, bastion ou case de panneaux que tu prends.
 planet.66.again.1.hood: Encore eux. Dis-leur que ce n’est pas moi. Des capuches, il y en a beaucoup.
@@ -30,7 +30,7 @@ planet.67.start.2.ring: Elle est exactement comme l’autre. Lande, lac, isthme.
 planet.67.start.3.hood: C’est pour ça qu’une seule carte suffit. Je ne gaspille pas, moi.
 planet.67.start.4.hood: Ces clients ont tracé une ligne droite sur leur carte, et ils l’ont construite. Ils ont mis un péage. Sur la route de ma base !
 planet.67.start.5.ring: Six édifices à la file à travers la lande, des foreuses et des panneaux. La ligne va tout droit dans le lac.
-planet.67.start.6.ring: Tu as la Ferraille, maintenant : chaque édifice que tu prends rapporte 2 de minerai. Démonte la ligne. Ça se paie tout seul.
+planet.67.start.6.ring: Tu as la Ferraille, maintenant : chacun de ces édifices que tu prends rapporte 2 de minerai. Démonte la ligne. Ça se paie tout seul.
 planet.67.midway.1.ring: Ici, la ligne s’arrête au bord de l’eau. Elle reprend sur l’autre rive.
 planet.67.midway.2.hood: Ils attendent que le lac s’assèche. Regarde, ils ont laissé la caisse du péage. 4 de minerai.
 planet.67.win.1.hood: La ligne a disparu. Maintenant, personne ne croira plus que ma base est au fond d’un lac.

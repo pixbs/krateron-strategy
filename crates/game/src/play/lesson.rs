@@ -286,7 +286,7 @@ struct Now {
     leads: Leads,
     /// The last turn in which it could be done.
     turn: u32,
-    /// Nobody is hungry any more, or no skill can be paid: the plate goes at once, and is back with an undo.
+    /// It cannot be done just now, for want of ore or of a place: the plate goes at once, and is back with an undo.
     fed: bool,
     scene: Shown,
     /// The planet has not turned yet for it.
@@ -315,7 +315,7 @@ impl Lessons {
         if let Some(now) = &mut self.now {
             let leads = now.lesson.leads(game);
             now.leads = leads.unwrap_or_default();
-            now.fed = matches!(now.lesson, Lesson::Energy | Lesson::Skills) && leads.is_none();
+            now.fed = leads.is_none();
             if leads.is_some() {
                 now.turn = turn;
             }

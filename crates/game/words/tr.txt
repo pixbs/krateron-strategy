@@ -302,6 +302,7 @@ goal.hold-out: Bir üssünü {turns} tur ayakta tut.
 goal.turns-left left=0: Dayandın.
 goal.turns-left: {left} tur kaldı.
 wave.text: Sonraki tur buraya gelir. Karo doluysa gelmez.
+asleep.text: Burada uyuyor. Karo doluysa uyanmaz.
 
 # The plate at the start of a turn, when rivals took something: "1 birim ve 2 karo. Mavi, 2. rütbe birimle aldı."
 lost.name: Kayıpların
@@ -448,7 +449,7 @@ end.held turns=1: {side}, {land} karodan {wanted} tanesini elinde tuttu.
 end.last-base: {turn}. tur: {rank}. rütbe birim son üssünü aldı.|Yenisi için boş karo kalmadı.
 end.stuck: Artık kimse karo alamıyordu. Bu yüzden kaybettin.
 advice.starved: Birimlerin aç kaldı. Yenisini almadan önce enerjiyi say.
-advice.base: 1. rütbe birimlerini aşıp geldiler. Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
+advice.base: Üssün yanında 2. rütbe bir birim tut ya da ilk sen vur.
 advice.units: Rakibin birimi daha çoktu. Her birim turda bir karo alır.
 advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
