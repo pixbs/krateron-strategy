@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. A vista.
 
 planet.52: Vizinhos novos
 planet.52.card: Ela chegou aqui primeiro.|Você também gosta daqui.
-planet.52.start.1.ring: Uma galáxia nova. Parece vazia, e aqui é um bom lugar para a nossa base.
+planet.52.start.1.ring: Um novo sistema solar. Parece vazio, e aqui é um bom lugar para a nossa base.
 planet.52.start.2.lady: Com licença. O que é isso?
 planet.52.start.3.ring: A nossa base. Acabamos de chegar.
 planet.52.start.4.lady: É preta. Tem quinas. E está tapando a minha vista.

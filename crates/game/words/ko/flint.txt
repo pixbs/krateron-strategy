@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: 아, 이제야 전망이 트이는군요.
 
 planet.52: 새 이웃
 planet.52.card: 저쪽이 먼저 살고 있었다.|그래도 여기가 마음에 든다.
-planet.52.start.1.ring: 새 은하예요. 비어 있는 것 같고, 기지를 두기 좋은 자리예요.
+planet.52.start.1.ring: 새 행성계예요. 비어 있는 것 같고, 기지를 두기 좋은 자리예요.
 planet.52.start.2.lady: 실례지만, 저게 뭐죠?
 planet.52.start.3.ring: 우리 기지입니다. 방금 도착했습니다.
 planet.52.start.4.lady: 까맣고, 각지고. 게다가 제 전망 한가운데 서 있군요.

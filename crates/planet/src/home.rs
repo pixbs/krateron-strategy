@@ -129,17 +129,6 @@ fn scale(tones: [u32; 8]) -> Palette {
     palette
 }
 
-/// The names the game says until #883 is done.
-#[allow(non_upper_case_globals)]
-impl Home {
-    pub const Ice: Home = Home::ICE;
-    pub const Pearl: Home = Home::PEARL;
-    pub const Moss: Home = Home::MOSS;
-    pub const Lava: Home = Home::LAVA;
-    pub const Sand: Home = Home::SAND;
-    pub const Moor: Home = Home::MOOR;
-}
-
 /// Pairs in which words or a side are hard to see. No level names them.
 const UNREAD: [(Ground, Colours); 6] = [
     // on olive
