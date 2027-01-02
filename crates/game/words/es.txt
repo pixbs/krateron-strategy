@@ -80,6 +80,7 @@ key.easier: Más fácil +{ore}
 key.hard: Segunda visita
 key.language: Idioma
 key.guide: Guía
+key.logbook: Bitácora
 key.title: Krateron
 key.play: Jugar
 key.free: Juego libre
@@ -135,7 +136,8 @@ key.motion: Animación
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Seguir
+key.follow: Seguir rivales
+key.north: Norte arriba
 key.talks-once: Diálogos una vez
 key.talks-every: Diálogos cada vez
 key.unhear: Oír de nuevo
@@ -481,10 +483,14 @@ gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
 gift.sharp: Astucia 3
+gift.hold: Aguantar
+gift.end: Todos
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
 gift-text.sharp: Los rivales más astutos en juego libre.
+gift-text.hold: Un nuevo objetivo en juego libre.
+gift-text.end: Unidades y edificios de todos los pueblos, en la tienda.
 
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
@@ -627,6 +633,32 @@ guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya,
 guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
 guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede avanzar, pierdes.
 guide.hold-out: A veces basta con mantener una base en pie hasta que acabe el último turno. La barra que rodea el planeta muestra cuántos llevas. Si una casilla marcada está vacía, el próximo turno llega una unidad rival.
+
+# THE LOGBOOK.
+logbook.title: Bitácora
+logbook.nobody: Todavía no se conocen.
+logbook.nowhere: Todavía no has estado ahí.
+logbook.ring.1: Yo llevo la cuenta. Tú te llevas los planetas.
+logbook.ring.2: El basalto vuelve a ser un solo pueblo. Veamos quién más anda por ahí.
+logbook.ring.3: Capucha viaja con nosotros. A mí nadie me preguntó.
+logbook.ring.4: Todos querían algo de ti. Yo llevé la lista.
+logbook.hood.1: No me mires. Tú, como si nada.
+logbook.hood.2: Nunca dijiste que no. Y aquí me tienes.
+logbook.hood.3: En mi versión, casi todo lo hice yo.
+logbook.machine.1: Plantar. Regar. Cosechar. Almacén lleno.
+logbook.machine.2: Una luz encendida. Alguien puede volver a casa.
+logbook.officer.1: Su permiso, por favor.
+logbook.officer.2: Su formulario está casi bien. Para «casi» hay otro formulario.
+logbook.lady.1: Se vería mejor sin ustedes.
+logbook.lady.2: Un poco a la izquierda. Ahí. Una se acostumbra a ustedes.
+logbook.commander.1: ¿Han visto nuestras murallas? Tómense su tiempo, por favor.
+logbook.commander.2: Página dos de noventa. ¿Qué torre le gustó más?
+logbook.basalt: No construyen: elevan la roca y la mantienen nivelada.
+logbook.keep: Lo esconden todo, hasta lo que nadie busca.
+logbook.saucer: Las máquinas siguen con su trabajo, aunque no hay nadie en casa.
+logbook.tether: Sellan formularios, y hay un formulario para el sello.
+logbook.shell: Mantienen la vista despejada, y tú estás en medio.
+logbook.fortress: Llevan cien años levantando murallas, a ver si viene alguien.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo

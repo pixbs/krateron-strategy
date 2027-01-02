@@ -126,6 +126,7 @@ key.sound: 音效
 key.music: 音樂
 key.language: 語言
 key.guide: 說明
+key.logbook: 日誌
 key.again: 重來
 key.map: 地圖
 key.give-up: 放棄
@@ -133,7 +134,8 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 鏡頭跟隨
+key.follow: 跟隨對手
+key.north: 北方朝上
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
@@ -406,10 +408,14 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3個對手
 gift.sharp: 聰明對手
+gift.hold: 堅守
+gift.end: 大家
 gift-text.free: 沒有名字的星球。
 gift-text.size-6: 自由模式裡有大小6的星球。
 gift-text.rivals-3: 自由模式裡可以有第三個對手。
 gift-text.sharp: 自由模式裡有最聰明的對手。
+gift-text.hold: 自由模式裡有新的目標。
+gift-text.end: 商店裡有大家的小隊和建築。
 
 # The end of a match.
 end.name: {planet}|是{side}的了
@@ -544,6 +550,32 @@ guide.bases: 2級小隊可以拿下基地。失去基地或被切斷的土地，
 guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級和2級小隊進不來。高塔讓任何小隊都進不來，每回合要3點能量。能量用完，就什麼都擋不了。
 guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
 guide.hold-out: 有的星球，守得住就贏：到最後一回合結束，還剩一座基地就行。守了幾回合，看星球周圍的進度條。有標記的格子，下回合對手的小隊會過來。那裡先有小隊或建築，它就來不了。
+
+# The logbook.
+logbook.title: 日誌
+logbook.nobody: 你們還沒見過面。
+logbook.nowhere: 你還沒去過那裡。
+logbook.ring.1: 數數交給我，星球交給你。
+logbook.ring.2: 玄武岩的族人又是一家人了。現在去看看，外面還有誰。
+logbook.ring.3: 兜帽現在跟著我們了。沒有人問過我。
+logbook.ring.4: 他們每個都有事找你。我列了一張清單。
+logbook.hood.1: 不要看我。自然一點。
+logbook.hood.2: 你又沒說不行。所以我就來啦。
+logbook.hood.3: 在我講的故事裡，大部分都是我做的喔。
+logbook.machine.1: 播種。澆水。收成。倉庫已滿。
+logbook.machine.2: 一盞燈，亮著。可能有人回家。
+logbook.officer.1: 請出示通行證。
+logbook.officer.2: 您的表格幾乎正確。「幾乎正確」，請另填一張表格。
+logbook.lady.1: 您要是不在，能看到的會更多。
+logbook.lady.2: 往左一點。對。看著看著，也就習慣您了。
+logbook.commander.1: 我們的城牆，您看過了嗎？請慢慢看。
+logbook.commander.2: 第二頁，一共九十頁。您最喜歡哪一座哨塔？
+logbook.basalt: 他們不蓋房子，只讓岩石升起來，再弄得平平整整。
+logbook.keep: 他們什麼都藏，連沒人要找的東西也藏。
+logbook.saucer: 主人早就不在了，機器還在繼續工作。
+logbook.tether: 他們在表格上蓋章，蓋章也要填表格。
+logbook.shell: 他們把風景打理得整整齊齊，而你就站在正中間。
+logbook.fortress: 他們蓋了一百年的城牆，一直希望有客人來。
 
 who.ring: 小環
 who.hood: 兜帽

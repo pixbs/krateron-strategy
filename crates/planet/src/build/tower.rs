@@ -257,7 +257,7 @@ fn unlit(maker: &mut Maker) {
 /// or a flat spot, so that it stays in one piece at any size.
 fn far(draw: &mut Sketch, race: Race, high: bool, wired: bool) {
     match race {
-        Race::Basalt => far_eye(draw, high),
+        Race::Basalt | Race::Every => far_eye(draw, high),
         Race::Shell => far_swirl(draw, high),
         Race::Saucer => far_block(draw, high),
         Race::Keep => far_blade(draw, high),
