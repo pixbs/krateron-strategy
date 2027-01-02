@@ -69,10 +69,17 @@ key.galaxy: Galaksi
 key.page-before: Sebelumnya
 key.next-page: Lanjut
 key.find: Cari
-key.size: Ukuran
-key.rivals: Lawan
-key.sharp: Tangguh
 key.new: Baru
+key.small: Kecil
+key.middle: Sedang
+key.large: Besar
+key.land: Lahan {percent}%
+key.ground: Medan
+key.colours: Warna
+seat.sharp: Tangguh {sharp}
+seat.person: Pemain
+seat.none: Kosong
+seat.ai: AI
 key.unit: Unit
 key.rank-up: Naikkan
 key.panels: Panel
@@ -110,7 +117,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Ikuti
+key.follow: Ikuti lawan
+key.north: Utara di atas
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -405,10 +413,12 @@ gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match
 end.name: {planet}|direbut {side}
@@ -518,8 +528,6 @@ store.short: Kurang {coins} koin
 store.price: {coins} koin
 
 # FREE PLAY
-free.planet: Planet {number}
-free.number: Nomor ini selalu memberi planet yang sama.
 free.size: Ukurannya dulu.
 free.rivals: Lalu jumlah lawan.
 free.sharp: Lalu seberapa tangguh lawanmu.
@@ -590,6 +598,8 @@ who.lamp: Lentera
 who.bellows: Ububan
 who.level: Waterpas
 who.needle: Jarum
+who.cage: Sangkar
+who.plug: Colokan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
@@ -657,9 +667,6 @@ said.gives: memberi {gift}
 said.coins: Koin, {now}
 said.page-before: Halaman sebelumnya
 said.next-page: Halaman berikutnya
-said.size: Ukuran {size}
-said.rivals: Lawan {rivals}
-said.sharp: Ketangguhan {sharp}
 said.number: Nomor {number}
 
 # The web page

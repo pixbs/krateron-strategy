@@ -82,13 +82,20 @@ key.galaxy: 은하
 key.page-before: 이전
 key.next-page: 다음
 key.find: 찾기
-key.size: 크기
 # How many.
-key.rivals: 상대 수
 # How cleverly they play.
-key.sharp: 똑똑함
 # Another planet.
 key.new: 새 별
+key.small: 작음
+key.middle: 중간
+key.large: 큼
+key.land: 땅 {percent}%
+key.ground: 지형
+key.colours: 색상
+seat.sharp: 똑똑함 {sharp}
+seat.person: 사람
+seat.none: 없음
+seat.ai: AI
 key.unit: 유닛
 key.panels: 패널
 key.drill: 드릴
@@ -133,7 +140,8 @@ key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
-key.follow: 따라가기
+key.follow: 상대 따라가기
+key.north: 북쪽을 위로
 key.talks-once: 대화 한 번만
 key.talks-every: 대화 매번
 key.unhear: 다시 듣기
@@ -412,10 +420,12 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
 end.name: {planet},|{side}이 차지
@@ -525,8 +535,6 @@ store.short: 코인 {coins}개 부족
 store.price: 코인 {coins}개
 
 # FREE PLAY
-free.planet: 별 {number}
-free.number: 번호가 같으면 별도 같다.
 free.size: 첫 숫자는 별의 크기.
 free.rivals: 다음 숫자는 상대 수.
 free.sharp: 다음 숫자는 상대의 똑똑함.
@@ -597,6 +605,8 @@ who.lamp: 랜턴
 who.bellows: 풀무
 who.level: 수평계
 who.needle: 바늘
+who.cage: 새장
+who.plug: 플러그
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}
@@ -664,9 +674,6 @@ said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개
 said.page-before: 이전 쪽
 said.next-page: 다음 쪽
-said.size: 크기 {size}
-said.rivals: 상대 수 {rivals}
-said.sharp: 똑똑함 {sharp}
 said.number: 번호 {number}
 
 # The web page

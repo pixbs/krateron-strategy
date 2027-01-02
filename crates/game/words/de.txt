@@ -84,10 +84,17 @@ key.galaxy: Galaxie
 key.page-before: Vorige
 key.next-page: Nächste
 key.find: Suchen
-key.size: Größe
-key.rivals: Gegner
-key.sharp: Schläue
 key.new: Neu
+key.small: Klein
+key.middle: Mittel
+key.large: Groß
+key.land: Land {percent} %
+key.ground: Boden
+key.colours: Farben
+seat.sharp: Schläue {sharp}
+seat.person: Mensch
+seat.none: Niemand
+seat.ai: KI
 key.unit: Einheit
 key.rank-up: Befördern
 key.panels: Solar
@@ -125,7 +132,8 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Folgen
+key.follow: Gegnern folgen
+key.north: Norden oben
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
@@ -429,10 +437,12 @@ gift.free: Frei
 gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
 gift.sharp: Schlau
+gift.end: Alle
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
 gift-text.sharp: Die schlausten Gegner im freien Spiel.
+gift-text.end: Einheiten und Gebäude aller Völker, im Shop.
 
 # THE END of a match
 end.name: {planet}|gehört {side}
@@ -549,8 +559,6 @@ store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze
 store.price: {coins} Münzen
 
-free.planet: Planet {number}
-free.number: Diese Nummer ergibt immer diesen Planeten.
 free.size: Zuerst seine Größe.
 free.rivals: Dann, wie viele Gegner.
 free.sharp: Dann, wie schlau sie sind.
@@ -621,6 +629,8 @@ who.lamp: Laterne
 who.bellows: Blasebalg
 who.level: Wasserwaage
 who.needle: Nadel
+who.cage: Käfig
+who.plug: Stecker
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -695,9 +705,6 @@ said.gives: gibt {gift}
 said.coins: Münzen, {now}
 said.page-before: Vorige Seite
 said.next-page: Nächste Seite
-said.size: Größe {size}
-said.rivals: Gegner {rivals}
-said.sharp: Schläue {sharp}
 said.number: Nummer {number}
 
 # The web page

@@ -93,11 +93,12 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 |---|---|
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
-| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
+| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow rivals off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
 | All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
 | The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
+| North up, in the settings, off at first | North comes up again by itself, also under the finger, whose ground stays. Near a pole it waits until the finger has gone, so a drag goes over it without a stop. Two fingers zoom and do not twist. Off: what was turned stays so |
 | Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
@@ -238,6 +239,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
 - **Colours**: the twelve sets that are no race's are for sale one by one, each once the solar system is won that shows it first. Those of a race come with its planet. The ground is chosen with the planet of a race, the colours apart, so they mix. Pairs that no level may have are refused here too: "Not on this ground".
+- **The last look, Everybody**, costs nothing: it comes with the win of Krateron, units and buildings apart, and has a shelf of its own. The three of a squad are of three peoples, and each kind of building is that of another one: base stealth keep, panels white shell, drill saucer, tower tether, high tower desert fortress. `Race::Every` and `Dress::Every` in `crates/planet/src/build/world.rs`.
 - **What can be earned and what it costs.** A planet gives 2 coins with its hard win, a few give 3. All of them buy about two thirds of everything, and a test counts that from the map: `the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them`.
 
 | Solar systems | Coins | Put up for sale | Cost |
@@ -344,6 +346,7 @@ All lines of 1.1 stay, these are new:
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `fog` | it lies in fog, for the player and for the rivals: `docs/rules.md`, "Fog". No word stands behind it |
 | `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
+| `like 102` | its rivals choose as they do on planet 102: who plays the same there and here sees the same. No line: as on no other planet |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave`. `hard when never`: nothing happens |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
@@ -506,30 +509,32 @@ In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the
 
 ## Free play
 
-A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device. The stolen base opens it with size 4 and 5, one or two rivals, sharp 1 and 2. The garden, The terrace and The best view give the rest. Who had it in 1.1 keeps all of it.
+A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `tabs::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
-- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
+- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 four sides sit close: whoever begins wins 40 % there, the other three 13 to 30 %. It is allowed all the same, as on every size.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
-- Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it.
-- Every number stands on ice, until a planet of another race is bought and chosen in the store: then every new match stands on that one. Free play has no key for it. The number does not hold it: the same number stays the same match.
+- Red has the look he has chosen. **Three places stand against him**, yellow, green and blue, each with a seat of its own: a rival as sharp as chosen, each for itself, a person, or nobody, at least one is somebody: `Seat`, `Table` in `crates/game/src/match_.rs`. As many as sit there is the second digit of the number; who sits where changes the names of the sides, never the land. Units and buildings of each place are chosen apart and cost nothing. 60, 80 or 40 percent of the land win. The save keeps all of it for the next planet.
+- A kept match keeps its seats, its looks and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it, until something of it is changed.
+- Every number stands on ice, until the store has sold a planet of another race or a set of colours. Then ground and colours are chosen here too, and can be mixed, but for pairs that do not go together: `Home::is_refused`. Such a ground comes in its own colours. The number does not hold them: the same number stays the same land.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
-60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+60 planets of each kind (bot, 2027-01-02). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
-| 4, 2 | 59 to 71 | 56, 43 % | 100, 100, 66 % | 14, 17, 20 |
-| 4, 3 | 60 to 72 | 30, 40, 28 % | 100, 71, 31 % | 16, 26, 24 |
-| 5, 2 | 90 to 110 | 51, 40 % | 100, 100, 50 % | 18, 21, 21 |
-| 5, 3 | 90 to 111 | 51, 23, 21 % | 100, 98, 41 % | 19, 32, 30 |
-| 5, 4 | 90 to 112 | 26, 11, 15, 15 % | 100, 76, 20 % | 21, 38, 38 |
-| 6, 2 | 131 to 159 | 51, 36 % | 100, 96, 63 % | 22, 23, 25 |
-| 6, 3 | 130 to 160 | 40, 25, 25 % | 98, 88, 31 % | 24, 27, 38 |
-| 6, 4 | 131 to 161 | 13, 20, 20, 20 % | 98, 85, 23 % | 27, 39, **48** |
+| 4, 2 | 59 to 71 | 61, 38 % | 100, 90, 68 % | 13, 20, 22 |
+| 4, 3 | 60 to 72 | 35, 30, 31 % | 100, 71, 31 % | 15, 28, 27 |
+| 4, 4 | 59 to 73 | 40, 16, 30, 13 % | 100, 60, 30 % | 15, 27, 27 |
+| 5, 2 | 90 to 110 | 60, 40 % | 100, 100, 56 % | 18, 23, 22 |
+| 5, 3 | 90 to 111 | 26, 33, 40 % | 100, 85, 33 % | 19, 32, 35 |
+| 5, 4 | 90 to 112 | 20, 20, 30, 10 % | 100, 68, 40 % | 20, 40, 35 |
+| 6, 2 | 131 to 159 | 71, 28 % | 100, 98, 55 % | 21, 26, 26 |
+| 6, 3 | 130 to 160 | 48, 33, 15 % | 98, 100, 33 % | 23, 34, 34 |
+| 6, 4 | 131 to 161 | 23, 15, 20, 13 % | 100, 80, 23 % | 26, **50**, 43 |
 
-**In bold: 3 turns over the limit of 45.**
+**In bold: 5 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
@@ -537,7 +542,6 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
 
-- Red has three places against it, of yellow, green and blue. At each sits a rival as sharp as chosen, each for itself, a person, or nobody: `Seat`. As many as the number of the planet says; who sits where changes only the names of the sides, never the land.
 - **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the land of that side comes into the middle of what the plate leaves of the planet, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
 - Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
 - What was lost since the own turn is told to the one who lost it.

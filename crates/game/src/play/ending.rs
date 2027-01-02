@@ -9,11 +9,12 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, motion, shape, text};
 use planet::Frame as Free;
 use planet::build::marks::Marks;
-use planet::build::world::Race;
+use planet::build::world::{Looks, Race};
 use rules::{
     Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, weekly,
 };
 
+use super::everybody::Everybody;
 use super::figure::{self, Turns};
 use super::hud::Zones;
 use super::stage::{Room, Stage};
@@ -68,7 +69,6 @@ enum Item {
     /// Another free planet.
     Other,
     Map,
-    Title,
     /// The leaderboard of the week.
     Board(Service),
     /// The page of what the planet gives.
@@ -114,7 +114,7 @@ pub(crate) struct Ending {
     /// `Level::id`.
     level: u32,
     hard: bool,
-    /// How it begins again where several people played.
+    /// How it begins again in free play.
     again: Option<Terms>,
     won: bool,
     state: State,
@@ -124,6 +124,8 @@ pub(crate) struct Ending {
     says: Vec<Page>,
     said: usize,
     turns: Turns,
+    /// After the last planet of the game: the last picture.
+    everybody: Option<Everybody>,
     /// From left to right, the last one is the next step.
     items: Vec<Item>,
     /// Whether the planet has been told.
@@ -153,7 +155,7 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
     sheet.sprite(name).expect("the file has this sprite")
 }
 
-/// By the word in `Level::gives`. The end gives nothing to use.
+/// By the word in `Level::gives`. The end gives the last look.
 pub(crate) fn gift(word: &str) -> Option<Gift> {
     let thing = |sheet, stands, name, line| Some(Gift { stands: sprite(sheet, stands), name, line });
     if let Ok(skill) = word.parse() {
@@ -177,6 +179,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
         "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
         "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
+        "end" => thing(Sheet::Units, "unit-1", word!("gift.end"), word!("gift-text.end")),
         _ => None,
     }
 }
@@ -184,6 +187,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
 /// The sign of what a planet gives, in one tone.
 pub(crate) fn flat(word: &str) -> &'static str {
     match word {
+        "end" => "key-rank-1",
         "rank2" => "key-rank-2",
         "rank3" | "sharp3" => "key-rank-3",
         "panels" => "panels",
@@ -489,6 +493,7 @@ impl Ending {
             says: Vec::new(),
             said: 0,
             turns: Turns::default(),
+            everybody: None,
             items: Vec::new(),
             told: false,
             seconds: 0.0,
@@ -516,11 +521,13 @@ impl Ending {
             shared.output.sounds.push(Sound::Win);
             return Some(new);
         }
+        let again = (level.id >= FREE).then(|| game.terms().clone());
         if winner != PLAYER {
             shared.output.sounds.push(Sound::Loss);
-            return Some(Self::lost(&level, game, winner));
+            return Some(Self { again, ..Self::lost(&level, game, winner) });
         }
-        let (state, own) = (game.state().clone(), game.scenery().looks[PLAYER as usize].buildings);
+        let (state, looks) = (game.state().clone(), game.scenery().looks);
+        let own = looks[PLAYER as usize].buildings;
         let known = match shared.save.unheard {
             Some(_) if level.id < FREE => !shared.save.heard.insert(format!("win{}", level.id)),
             _ => shared.save.has_played(&level),
@@ -538,7 +545,10 @@ impl Ending {
         let more = ring_tells(shared);
         shared.output.save = Some(shared.save.to_string());
         shared.output.sounds.push(Sound::Win);
-        let mut new = Self::won(&level, state, win, hard, brought);
+        let mut new = Self { again, ..Self::won(&level, state, win, hard, brought) };
+        if level.gives.as_deref() == Some("end") {
+            new.everybody = Everybody::of(&new.state, &new.says, looks);
+        }
         new.says.extend(more);
         Some(new)
     }
@@ -615,7 +625,7 @@ impl Ending {
         // Again is hard already after a hard one.
         items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
         items.extend((level.id >= FREE).then_some(Item::Other));
-        items.push(if win.gives == Some("end") { Item::Title } else { Item::Map });
+        items.push(Item::Map);
         let says =
             if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
@@ -685,6 +695,11 @@ impl Ending {
     /// Whether somebody is there and speaks. Then there is neither paper nor key.
     fn speaks(&self) -> bool {
         self.said < self.says.len()
+    }
+
+    /// The last picture of the game stands there alone.
+    fn rests(&self) -> Option<&Everybody> {
+        self.everybody.as_ref().filter(|all| all.is_there((self.said, self.says.len())))
     }
 
     fn keys(&self, zones: &Zones) -> Vec<[i32; 4]> {
@@ -804,7 +819,11 @@ impl Ending {
             below: below.into(),
             point: zones.points.into(),
         };
-        Room { x: x - width / 2, y: 0, frame }
+        let room = Room { x: x - width / 2, y: 0, frame };
+        match &self.everybody {
+            Some(all) if !self.speaks() => all.room(room, zones, self.ms / WAIT),
+            _ => room,
+        }
     }
 
     /// Degrees a second the planet turns by itself: slowly where its land is. 0 from the first touch on.
@@ -818,6 +837,7 @@ impl Ending {
     /// Goes on by some seconds. True if there is a new picture.
     pub fn step(&mut self, seconds: f64, shared: &mut Shared, stage: &mut Stage) -> bool {
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        stage.keep_north(shared.save.settings.north);
         let beat = |seconds: f64| (seconds / BEAT) as u64;
         let before = beat(self.seconds);
         self.seconds += seconds;
@@ -825,7 +845,7 @@ impl Ending {
         let mut fresh = !still && before != beat(self.seconds) || self.ms <= paper.ends();
         if self.speaks() {
             fresh |= self.turns.step(&mut shared.output, seconds, still, &self.says[self.said]);
-        } else {
+        } else if self.rests().is_none() {
             self.ms += if still { f64::INFINITY } else { seconds * 1000.0 };
             let (count, _) = paper.comes(self.ms);
             let new = self.lines[self.heard..count.max(self.heard)].iter().rev();
@@ -839,6 +859,10 @@ impl Ending {
             stage.home();
             self.told = true;
         }
+        if let Some(all) = &mut self.everybody {
+            let told = (self.said, self.says.len());
+            fresh |= all.step(seconds, told, &self.state, stage, &mut shared.output.sounds, still);
+        }
         self.part += self.rolls(still, stage) * seconds;
         if self.part >= 1.0 {
             // By whole degrees: so there are no more pictures than there is to see.
@@ -851,12 +875,16 @@ impl Ending {
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
         let still = shared.still;
-        let prints = !self.speaks() && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
+        let prints = !self.speaks()
+            && self.rests().is_none()
+            && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
         let speaks = if self.speaks() { self.turns.next(still) } else { None };
         let beat = (!still).then(|| BEAT - self.seconds % BEAT);
         let rolls = Some(self.rolls(still, stage)).filter(|rolls| *rolls > 0.0);
         let rolls = rolls.map(|rolls| (1.0 - self.part) / rolls);
-        let prints = prints.then_some(1.0 / 60.0);
+        // While the lights go on and the last picture stands each picture is another one.
+        let lights = !still && self.everybody.as_ref().is_some_and(|all| all.runs(self.said));
+        let prints = (prints || lights).then_some(1.0 / 60.0);
         [stage.next(), prints, speaks, beat, rolls].into_iter().flatten().reduce(f64::min)
     }
 
@@ -864,9 +892,15 @@ impl Ending {
     pub fn draw(&mut self, picture: &mut Picture, stage: &Stage, zones: &Zones, still: bool) {
         let seconds = if still { 0.0 } else { self.seconds };
         ball::sky(picture, seconds, |x, y| stage.is_sky([x, y]));
+        if let Some(all) = self.everybody.as_ref().filter(|_| !self.speaks()) {
+            all.draw_trails(picture, zones, seconds, |x, y| stage.is_sky([x, y]));
+        }
         if self.speaks() {
             self.turns.draw(picture, zones, (&self.says, self.said), still);
             return;
+        }
+        if let Some(all) = self.rests() {
+            return all.draw(picture, zones, still);
         }
         self.print(picture, zones);
         let last = self.items.len() - 1;
@@ -921,7 +955,7 @@ impl Ending {
 
     /// What can be tapped. Nothing as long as somebody speaks.
     fn items(&self, zones: &Zones) -> Vec<(Item, column::Place)> {
-        if self.speaks() {
+        if self.speaks() || self.rests().is_some() {
             return Vec::new();
         }
         let places = self.keys(zones).into_iter().map(|place| column::finger(place, zones.points));
@@ -971,13 +1005,19 @@ impl Ending {
                 }
                 return Ended::Held;
             }
-            if self.ms <= self.paper(zones).ends() {
+            if self.rests().is_none() && self.ms <= self.paper(zones).ends() {
                 // The first tap shows all at once. On a key it does nothing else.
                 self.ms = f64::MAX;
                 if !matches!(input, Input::Press { x, y, .. } if under(x, y).is_none()) {
                     return Ended::Held;
                 }
             }
+        }
+        if self.rests().is_some()
+            && let Some(all) = &mut self.everybody
+        {
+            // All else is for the planet.
+            return if all.input(input, zones) { Ended::Held } else { Ended::Past };
         }
         match input {
             Input::Press { id, x, y } => {
@@ -1032,7 +1072,6 @@ impl Ending {
         shared.output.sounds.push(Sound::Tap);
         let begun = match item {
             Item::Map => false,
-            Item::Title => return Ended::Go(Go::Title),
             Item::Board(_) => {
                 return shared.open_week().map_or(Ended::Held, Ended::Go);
             }
@@ -1041,10 +1080,13 @@ impl Ending {
                 let next = rules::Free::of(self.level);
                 let next = next.map(|free| rules::Free { planet: (free.planet + 1) % 10_000, ..free });
                 shared.set_free(next);
-                next.is_some_and(|next| begin(shared, next.number(), false, false))
+                let next = next.zip(self.again.take());
+                next.is_some_and(|(next, terms)| begin_with(shared, next.number(), terms))
             }
             Item::Hard { .. } => begin(shared, self.level, true, false),
-            Item::Again if let Some(terms) = self.again.take() => begin_with(shared, self.level, terms),
+            Item::Again | Item::Easier if let Some(terms) = self.again.take() => {
+                begin_with(shared, self.level, Terms { easier: item == Item::Easier, ..terms })
+            }
             Item::Again | Item::Easier => begin(shared, self.level, self.hard, item == Item::Easier),
         };
         if begun { Ended::Begun } else { Ended::Go(Go::Map) }
@@ -1069,6 +1111,9 @@ impl Ending {
         if self.speaks() {
             return sheet::controls(zones, &self.says[self.said..]);
         }
+        if let Some(all) = self.rests() {
+            return all.controls(zones);
+        }
         let items = self.items(zones).into_iter();
         items.map(|(item, place)| Control { name: item.name(), place, on: true }).collect()
     }
@@ -1090,7 +1135,6 @@ impl Item {
             Item::Again => ("again", word!("key.again")),
             Item::Easier => return ("again", word!("key.easier", ore = EASIER)),
             Item::Hard { .. } => ("visit", word!("key.hard")),
-            Item::Title => ("play", word!("key.title")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),
             Item::Board(service) => (service.board(), word!("key.leaderboards")),
@@ -1208,6 +1252,14 @@ fn quick(level: &Level, gives: Option<&'static str>) -> Ending {
     Ending::won(level, level.first.clone(), win, false, brought)
 }
 
+/// The last planet of the game, with so much of the talk over.
+fn everybody(said: usize) -> Ending {
+    let last = quick(planets().last().expect("the map has planets"), Some("end"));
+    let machine = (Figure::Machine, Mood::Glad, story::line("planet.39.win.3.machine"));
+    let last = self::said(last, "win", &[machine]);
+    Ending { everybody: Everybody::of(&last.state, &last.says, Looks::default()), said, ..last }
+}
+
 fn lost(id: u32) -> Ending {
     let level = find(planets(), id).expect("a planet of the map");
     let game = idle(level);
@@ -1270,6 +1322,9 @@ pub(crate) const SCENES: &[Scene] = &[
         Shown::scene(|| quick(&rules::Free::of(4_110_007).expect("a free planet").level(), None))
     }),
     ("win-last", || Shown::scene(|| quick(planets().last().expect("the map has planets"), Some("end")))),
+    // All lights go on, and the last picture.
+    ("win-lights", || Shown::scene(|| everybody(0))),
+    ("win-everybody", || Shown::scene(|| everybody(1))),
     ("win-talk", || {
         Shown::scene(|| {
             let ring = (Figure::Ring, Mood::Glad, story::line("planet.31.win.1.ring"));
@@ -1547,7 +1602,31 @@ mod tests {
             assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
             ending.step(1.0, &mut shared, &mut Stage::new(&level.first));
         }
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
+    }
+
+    #[test]
+    fn the_last_picture_stands_there_alone_until_a_tap() {
+        let mut shared = Shared::new(None);
+        shared.screen = PHONE;
+        let (mut ending, zones) = (everybody(0), Zones::new(&PHONE));
+        let mut stage = Stage::new(&ending.state);
+        ending.step(30., &mut shared, &mut stage);
+        assert!(ending.rests().is_none(), "the line that turns the lights on is not over");
+        ending.input(&mut shared, Input::Key(Key::Accept));
+        let alone =
+            |ending: &Ending| ending.controls(&zones).iter().map(|one| one.name.clone()).collect::<Vec<_>>();
+        assert_eq!(alone(&ending), ["Next"]);
+        let hand = |ending: &mut Ending, shared: &mut Shared, to: f32| {
+            ending.input(shared, Input::Press { id: 1, x: 300., y: 800. });
+            ending.input(shared, Input::Move { id: 1, x: to, y: 800. });
+            ending.input(shared, Input::Release { id: 1, x: to, y: 800. });
+        };
+        hand(&mut ending, &mut shared, 600.);
+        assert!(ending.rests().is_some(), "a drag turns the planet");
+        hand(&mut ending, &mut shared, 300.);
+        ending.step(30., &mut shared, &mut stage);
+        assert_eq!(alone(&ending).last().unwrap(), "Map");
     }
 
     #[test]

@@ -78,10 +78,17 @@ key.galaxy: 银河
 key.page-before: 上一页
 key.next-page: 下一页
 key.find: 查找
-key.size: 大小
-key.rivals: 对手
-key.sharp: 智力
 key.new: 换一颗
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 占地{percent}%
+key.ground: 地表
+key.colours: 颜色
+seat.sharp: 智力{sharp}
+seat.person: 玩家
+seat.none: 无
+seat.ai: AI
 key.unit: 小队
 key.panels: 光能板
 key.drill: 钻机
@@ -125,7 +132,8 @@ key.motion: 动画
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
-key.follow: 镜头跟随
+key.follow: 跟随对手
+key.north: 北方朝上
 key.talks-once: 对话 只一次
 key.talks-every: 对话 每次
 key.unhear: 重听对话
@@ -398,10 +406,12 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
 gift.sharp: 聪明对手
+gift.end: 大家
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
 gift-text.sharp: 自由模式里有最聪明的对手。
+gift-text.end: 商店里有大家的小队和建筑。
 
 # The end of a match.
 end.name: {planet}|归{side}了
@@ -510,8 +520,6 @@ store.short: 还差{coins}枚金币
 store.price: {coins}枚金币
 
 # Free play.
-free.planet: 星球{number}
-free.number: 编号相同，星球就相同。
 free.size: 先选星球大小。
 free.rivals: 再选几个对手。
 free.sharp: 再选对手的智力。
@@ -581,6 +589,8 @@ who.lamp: 提灯
 who.bellows: 风箱
 who.level: 水平尺
 who.needle: 唱针
+who.cage: 鸟笼
+who.plug: 插头
 
 # Screen reader.
 said.unit: {rank}级小队
@@ -648,9 +658,6 @@ said.gives: 给{gift}
 said.coins: 金币，{now}枚
 said.page-before: 上一页
 said.next-page: 下一页
-said.size: 大小{size}
-said.rivals: {rivals}个对手
-said.sharp: 智力{sharp}
 said.number: 号码{number}
 
 page.name: Krateron

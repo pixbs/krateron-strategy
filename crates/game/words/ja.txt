@@ -83,13 +83,20 @@ key.galaxy: 銀河
 key.page-before: 前へ
 key.next-page: 次へ
 key.find: 探す
-key.size: サイズ
 # How many.
-key.rivals: 相手の数
 # How cleverly they play.
-key.sharp: 賢さ
 # Another planet.
 key.new: 別の星
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 土地{percent}%
+key.ground: 地表
+key.colours: 星の色
+seat.sharp: 賢さ{sharp}
+seat.person: 人間
+seat.none: なし
+seat.ai: CPU
 key.unit: ユニット
 key.panels: パネル
 key.drill: ドリル
@@ -133,7 +140,8 @@ key.motion: 動き
 key.speed-1: 速さ1
 key.speed-2: 速さ2
 key.speed-3: 速さ3
-key.follow: カメラ 追従
+key.follow: 相手を 追う
+key.north: 北を上に
 key.talks-once: 会話 1回だけ
 key.talks-every: 会話 毎回
 key.unhear: 聞き直す
@@ -403,10 +411,12 @@ gift.free: 自由対戦
 gift.size-6: サイズ6
 gift.rivals-3: 相手3人
 gift.sharp: 賢い相手
+gift.end: みんな
 gift-text.free: 名前のない星で遊べる。
 gift-text.size-6: 自由対戦でサイズ6が選べる。
 gift-text.rivals-3: 自由対戦で3人目の相手が選べる。
 gift-text.sharp: 自由対戦でいちばん賢い相手が選べる。
+gift-text.end: ストアでみんなのユニットと建物が選べる。
 
 # THE END
 end.name: {planet}は|{side}の手に
@@ -516,8 +526,6 @@ store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
 
 # FREE PLAY
-free.planet: 星{number}
-free.number: この番号なら、いつも同じ星になる。
 free.size: まず星のサイズを入力。
 free.rivals: 次は相手の数を入力。
 free.sharp: 次は相手の賢さを入力。
@@ -588,6 +596,8 @@ who.lamp: ランタン
 who.bellows: ふいご
 who.level: 水準器
 who.needle: 針
+who.cage: 鳥かご
+who.plug: プラグ
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
@@ -655,9 +665,6 @@ said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚
 said.page-before: 前のページ
 said.next-page: 次のページ
-said.size: サイズ{size}
-said.rivals: 相手の数{rivals}
-said.sharp: 賢さ{sharp}
 said.number: 番号{number}
 
 # The web page

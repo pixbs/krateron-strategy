@@ -69,10 +69,17 @@ key.galaxy: Galaksi
 key.page-before: Önceki
 key.next-page: Sonraki
 key.find: Bul
-key.size: Boyut
-key.rivals: Rakip
-key.sharp: Kurnazlık
 key.new: Yeni
+key.small: Küçük
+key.middle: Orta
+key.large: Büyük
+key.land: Hedef %{percent}
+key.ground: Zemin
+key.colours: Renkler
+seat.sharp: Kurnaz {sharp}
+seat.person: Oyuncu
+seat.none: Boş
+seat.ai: Bilgisayar
 key.unit: Birim
 key.rank-up: Yükselt
 key.panels: Panel
@@ -110,7 +117,8 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
-key.follow: Takip
+key.follow: Rakibi izle
+key.north: Kuzey üstte
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -394,10 +402,12 @@ gift.free: Serbest
 gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
+gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
+gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
 # THE END of a match
 end.name: {planet}:|{side} kazandı
@@ -516,8 +526,6 @@ store.short: {coins} jeton eksik
 store.price: {coins} jeton
 
 # FREE PLAY
-free.planet: Gezegen {number}
-free.number: Bu numara hep aynı gezegeni açar.
 free.size: Önce boyutu.
 free.rivals: Sonra kaç rakip olduğu.
 free.sharp: Sonra rakiplerin kurnazlığı.
@@ -588,6 +596,8 @@ who.lamp: Fener
 who.bellows: Körük
 who.level: Su terazisi
 who.needle: İğne
+who.cage: Kafes
+who.plug: Fiş
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe
@@ -655,9 +665,6 @@ said.gives: {gift} verir
 said.coins: Jeton, {now}
 said.page-before: Önceki sayfa
 said.next-page: Sonraki sayfa
-said.size: Boyut {size}
-said.rivals: Rakip {rivals}
-said.sharp: Kurnazlık {sharp}
 said.number: Numara {number}
 
 # The web page

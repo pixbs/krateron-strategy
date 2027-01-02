@@ -70,10 +70,17 @@ key.galaxy: Галактика
 key.page-before: Раньше
 key.next-page: Дальше
 key.find: Найти
-key.size: Размер
-key.rivals: Соперники
-key.sharp: Хитрость
 key.new: Новая
+key.small: Малая
+key.middle: Средняя
+key.large: Большая
+key.land: Цель {percent}%
+key.ground: Грунт
+key.colours: Цвета
+seat.sharp: Хитрый {sharp}
+seat.person: Человек
+seat.none: Никто
+seat.ai: ИИ
 key.unit: Отряд
 key.rank-up: Повысить
 key.panels: Панели
@@ -111,7 +118,8 @@ key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.follow: Следить
+key.follow: Следить за ходом
+key.north: Север сверху
 key.talks-once: Диалоги один раз
 key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
@@ -483,10 +491,12 @@ gift.free: Свобод~ная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
+gift.end: Все
 gift-text.free: Планеты без имени.
 gift-text.size-6: Размер 6 в свободной игре.
 gift-text.rivals-3: Третий соперник в свободной игре.
 gift-text.sharp: Самые хитрые соперники в свободной игре.
+gift-text.end: Отряды и здания всех народов, в магазине.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
 end.name: {planet}:|{side}
@@ -629,8 +639,6 @@ store.price coins=few: {coins} монеты
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: Под этим номером всегда одна и та же планета.
 free.size: Сначала её размер.
 free.rivals: Потом сколько соперников.
 free.sharp: Дальше — хитрость соперников.
@@ -701,6 +709,8 @@ who.lamp: Фонарь
 who.bellows: Мехи
 who.level: Ватерпас
 who.needle: Игла
+who.cage: Клетка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
@@ -772,9 +782,6 @@ said.gives: даёт: {gift}
 said.coins: Монеты, {now}
 said.page-before: Предыдущая страница
 said.next-page: Следующая страница
-said.size: Размер {size}
-said.rivals: Соперники {rivals}
-said.sharp: Хитрость {sharp}
 said.number: Номер {number}
 
 # The web page.

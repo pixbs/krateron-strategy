@@ -22,7 +22,7 @@ impl Song {
     /// Against a first rival with these units.
     pub(crate) fn of(units: Dress) -> Self {
         match units {
-            Dress::Basalt => Self::Thaw,
+            Dress::Basalt | Dress::Every => Self::Thaw,
             Dress::Keep => Self::Cloak,
             Dress::Saucer => Self::Routine,
             Dress::Tether => Self::Hold,

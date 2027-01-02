@@ -86,10 +86,17 @@ key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
 key.find: Cerca
-key.size: Misura
-key.rivals: Rivali
-key.sharp: Astuzia
 key.new: A caso
+key.small: Piccolo
+key.middle: Medio
+key.large: Grande
+key.land: Terra {percent}%
+key.ground: Suolo
+key.colours: Colori
+seat.sharp: Astuzia {sharp}
+seat.person: Persona
+seat.none: Nessuno
+seat.ai: IA
 key.unit: Unità
 key.rank-up: Promuovi
 key.panels: Pannelli
@@ -128,7 +135,8 @@ key.motion: Effetti
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Segui
+key.follow: Segui i rivali
+key.north: Nord in alto
 key.talks-once: Dialoghi una volta
 key.talks-every: Dialoghi ogni volta
 key.unhear: Riascolta
@@ -434,10 +442,12 @@ gift.free: Libero
 gift.size-6: Misura 6
 gift.rivals-3: 3 rivali
 gift.sharp: Astuzia
+gift.end: Tutti
 gift-text.free: Pianeti senza nome.
 gift-text.size-6: Misura 6 nel gioco libero.
 gift-text.rivals-3: Un terzo rivale nel gioco libero.
 gift-text.sharp: I rivali più astuti nel gioco libero.
+gift-text.end: Unità ed edifici di tutti i popoli, nel negozio.
 
 end.name: {planet}|è in mano ai {side}
 end.name side=red: {planet}|è in mano tua
@@ -551,8 +561,6 @@ store.short: Mancano {coins} monete
 store.price coins=one: {coins} moneta
 store.price: {coins} monete
 
-free.planet: Pianeta {number}
-free.number: Con questo numero ritrovi sempre lo stesso pianeta.
 free.size: Prima la misura.
 free.rivals: Poi quanti rivali.
 free.sharp: Poi la loro astuzia.
@@ -620,6 +628,8 @@ who.lamp: Lanterna
 who.bellows: Mantice
 who.level: Livella
 who.needle: Puntina
+who.cage: Gabbia
+who.plug: Spinotto
 
 said.unit: unità, grado {rank}
 said.free: libera
@@ -690,9 +700,6 @@ said.gives: dà {gift}
 said.coins: Monete, {now}
 said.page-before: Pagina precedente
 said.next-page: Pagina successiva
-said.size: Misura {size}
-said.rivals: Rivali {rivals}
-said.sharp: Astuzia {sharp}
 said.number: Numero {number}
 
 page.name: Krateron

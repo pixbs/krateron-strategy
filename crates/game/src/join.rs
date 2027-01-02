@@ -34,7 +34,7 @@ impl Save {
         }
         // What this device wears may not be bought any more.
         for ware in &WARES {
-            if self.uses(ware.skin) && !self.bought.contains_key(ware.name) {
+            if self.uses(ware.skin) && !self.owns(ware) {
                 self.choose(match ware.skin {
                     Skin::Units(_) => Skin::Units(Dress::default()),
                     Skin::Buildings(_) => Skin::Buildings(Race::default()),
