@@ -35,20 +35,20 @@ planet.97.visit.1.officer: Not your house. But you are|the tenant. Both are in o
 
 planet.98: Opening hours
 # "His shutter": a tower of Blue in the one door between both halves.
-planet.98.card: One door, and his shutter in|it. Open from round 4 to 6.
-# Opening hours, as on the door of an office, but in rounds.
-planet.98.start.1.ticket: Counter 3, keys and houses. We are closed. Opening hours are round 4 to round 6.
+planet.98.card: One door, and his shutter in|it. Open from turn 4 to 6.
+# Opening hours, as on the door of an office, but in turns. The word for a turn as in `said.turn`.
+planet.98.start.1.ticket: Counter 3, keys and houses. We are closed. Opening hours are turn 4 to turn 6.
 planet.98.start.2.hood: You are standing right there.
 planet.98.start.3.ticket: We are closed. Staff may pass the shutter. Visitors wait before it.
 # To the player. "Hold": defend it.
-planet.98.start.4.ring: His tower shuts the only door. His units walk through it, ours do not. Hold our half until round 4.
+planet.98.start.4.ring: His tower shuts the only door. His units walk through it, ours do not. Hold our half until turn 4.
 # He calls a number, as in an office. Number 1 is the player.
 planet.98.midway.1.ticket: Counter 3 is open. Number 1, please.
-planet.98.midway.2.ring: The shutter is up. In round 7 it comes down again, if that tile is free.
+planet.98.midway.2.ring: The shutter is up. In turn 7 it comes down again, if that tile is free.
 # "Put a foot in the door": meant as it is said, and as the saying where the language has it.
 planet.98.midway.3.hood: I always put a foot in the door.
-# On the second visit, in place of the two lines above: it is open for one round only.
-planet.98.midway.2.hood: One round. My foot is in the door already.
+# On the second visit, in place of the two lines above: it is open for one turn only.
+planet.98.midway.2.hood: One turn. My foot is in the door already.
 planet.98.midway2.1.ticket: Closing time. The shutter comes down, unless something stands in the door. That would be against the rules.
 planet.98.midway2.2.ring: There is no such rule. I have read them all.
 planet.98.midway3.1.ticket: The shutter is stuck. It stays up. There is a form for repairs. We have sent for the form.
@@ -58,9 +58,9 @@ planet.98.win.3.ticket: Then please take a number. We are at number 12.
 # The number that the officer gave them at The last gate was 9,214.
 planet.98.win.4.hood: I have one. From your last gate. It is a little higher.
 planet.98.again.1.ticket: Counter 3. We are closed. You know the hours.
-planet.98.hardstart.1.ticket: New opening hours: round 5. Only round 5. We are short of staff.
+planet.98.hardstart.1.ticket: New opening hours: turn 5. Only turn 5. We are short of staff.
 # "The staff": the units of Blue.
-planet.98.hardstart.2.ring: One round. And the staff that is left has learnt Rank 2.
+planet.98.hardstart.2.ring: One turn. And the staff that is left has learnt Rank 2.
 planet.98.visit.1.ticket: The shutter is still stuck.|The form is on its way.
 
 planet.99: Please try your key

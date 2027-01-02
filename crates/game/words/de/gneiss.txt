@@ -24,15 +24,15 @@ planet.97.hardstart.2.ring: Er fängt mit mehr Land an und mit einem dritten Tor
 planet.97.visit.1.officer: Nicht Ihr Haus. Aber Sie sind|Mieter. Beides ist in Ordnung.
 
 planet.98: Öffnungszeiten
-planet.98.card: Eine Tür mit seinem Rollladen.|Offen von Runde 4 bis 6.
-planet.98.start.1.ticket: Schalter 3, Schlüssel und Häuser. Wir haben geschlossen. Geöffnet ist von Runde 4 bis Runde 6.
+planet.98.card: Eine Tür mit seinem Rollladen.|Offen von Zug 4 bis 6.
+planet.98.start.1.ticket: Schalter 3, Schlüssel und Häuser. Wir haben geschlossen. Geöffnet ist von Zug 4 bis Zug 6.
 planet.98.start.2.hood: Du stehst doch da.
 planet.98.start.3.ticket: Wir haben geschlossen. Das Personal darf durch den Rollladen. Besucher warten bitte davor.
-planet.98.start.4.ring: Sein Turm versperrt die einzige Tür. Seine Einheiten kommen durch, unsere nicht. Halte unsere Hälfte bis Runde 4.
+planet.98.start.4.ring: Sein Turm versperrt die einzige Tür. Seine Einheiten kommen durch, unsere nicht. Halte unsere Hälfte bis Zug 4.
 planet.98.midway.1.ticket: Schalter 3 hat geöffnet. Nummer 1, bitte.
-planet.98.midway.2.ring: Der Rollladen ist oben. In Runde 7 kommt er wieder herunter, wenn das Feld dann frei ist.
+planet.98.midway.2.ring: Der Rollladen ist oben. In Zug 7 kommt er wieder herunter, wenn das Feld dann frei ist.
 planet.98.midway.3.hood: Ich habe immer gern einen Fuß in der Tür.
-planet.98.midway.2.hood: Eine Runde. Mein Fuß ist schon in der Tür.
+planet.98.midway.2.hood: Ein Zug. Mein Fuß ist schon in der Tür.
 planet.98.midway2.1.ticket: Wir schließen. Der Rollladen kommt herunter, außer es steht etwas in der Tür. Das wäre gegen die Vorschrift.
 planet.98.midway2.2.ring: So eine Vorschrift gibt es nicht. Ich habe alle gelesen.
 planet.98.midway3.1.ticket: Der Rollladen klemmt. Er bleibt oben. Für Reparaturen gibt es ein Formular. Das Formular ist angefordert.
@@ -41,8 +41,8 @@ planet.98.win.2.ring: Ja.
 planet.98.win.3.ticket: Dann ziehen Sie bitte eine Nummer. Wir sind bei Nummer 12.
 planet.98.win.4.hood: Ich habe schon eine. Von eurem letzten Tor. Sie ist ein bisschen höher.
 planet.98.again.1.ticket: Schalter 3. Wir haben geschlossen. Die Öffnungs~zeiten kennen Sie ja.
-planet.98.hardstart.1.ticket: Neue Öffnungs~zeiten: Runde 5. Nur Runde 5. Wir sind unterbesetzt.
-planet.98.hardstart.2.ring: Eine einzige Runde. Und das Personal, das noch da ist, hat Rang 2 gelernt.
+planet.98.hardstart.1.ticket: Neue Öffnungs~zeiten: Zug 5. Nur Zug 5. Wir sind unterbesetzt.
+planet.98.hardstart.2.ring: Ein einziger Zug. Und das Personal, das noch da ist, hat Rang 2 gelernt.
 planet.98.visit.1.ticket: Der Rollladen klemmt noch.|Das Formular ist unterwegs.
 
 planet.99: Schlüsselprobe

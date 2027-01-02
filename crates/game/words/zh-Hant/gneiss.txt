@@ -8,7 +8,7 @@ planet.97.start.1.officer: 歡迎蒞臨鑰匙櫃檯。請出示您的表格。
 planet.97.start.2.ring: 我們只有這一張。在最後一道門，您說過這張表格不對。
 planet.97.start.3.officer: 在那裡不對，在這裡對。這是您的鑰匙。今年是換屋年，您分到一座沙丘要塞。
 planet.97.start.4.hood: 可是這座要塞在苔原上耶。而且已經有主了啦。
-planet.97.start.5.officer: 對方的表格也有效。依表格60-3：佔地60%，守住3回合，就是住戶。只有住戶能退屋。
+planet.97.start.5.officer: 對方的表格也有效。依表格60-3，佔地60%守住3回合，就是住戶。只有住戶能退房。
 planet.97.claim.1.ring: 開不了門的鑰匙，總能開點別的。有一格蘑菇單獨長著，鎖就在那裡。
 planet.97.rival.1.ring: 他的哨塔就是通道。他的小隊一步就能從一座哨塔走到另一座。兩座都要盯住。
 planet.97.midway.1.officer: 鑰匙對上了。不是這間房子，是2號櫃檯的小金庫。
@@ -17,8 +17,8 @@ planet.97.midway.3.officer: 請不要告訴2號櫃檯。
 planet.97.midway.1.hood: 小金庫空了啦。裡面只剩一張收據。
 planet.97.win.1.officer: 您現在是住戶了。可以登記「房子不對」了。
 planet.97.win.2.ring: 房子不對。
-planet.97.win.3.officer: 已登記。請到接下來的星球再試試鑰匙。今年的鑰匙，都有點對不上。
-planet.97.again.1.officer: 您好。您登記的「房子不對」還在處理中。請在房子裡稍候。
+planet.97.win.3.officer: 已登記。請到下幾顆星球再試試鑰匙。今年的鑰匙，都有點對不上。
+planet.97.again.1.officer: 您好。您登記的「房子不對」還在處理中。請在房子裡等候。
 planet.97.hardstart.1.officer: 這間房子又多出第三張表格。是本櫃的，日期比您的早。
 planet.97.hardstart.2.ring: 他一開始佔的地更多，通道也多了一座。小金庫已經被2號櫃檯搬空了。
 planet.97.visit.1.officer: 房子不是您的，住戶是您。|兩樣都沒有問題。
@@ -27,15 +27,15 @@ planet.98: 服務時間
 planet.98.card: 只有一道門，鐵門拉下來了。|第4到第6回合才開。
 planet.98.start.1.ticket: 3號櫃檯，辦理鑰匙和房子。暫停服務。服務時間是第4到第6回合。
 planet.98.start.2.hood: 你明明就在櫃檯裡啊。
-planet.98.start.3.ticket: 暫停服務。鐵門只有辦事員能過。其他各位，請在門外稍候。
-planet.98.start.4.ring: 唯一的門被他的哨塔擋著。他的小隊能過，我們不能。守住我們這半邊，等到第4回合。
+planet.98.start.3.ticket: 暫停服務。鐵門只有辦事員能過。其他各位，請在門外等候。
+planet.98.start.4.ring: 唯一的門被他的哨塔擋著。他的小隊能過，我們不能。守住這半邊，等到第4回合。
 planet.98.midway.1.ticket: 3號櫃檯開始服務。來賓1號，請到3號櫃檯。
-planet.98.midway.2.ring: 鐵門升起來了。如果門口那一格空著，第7回合它又會拉下來。
+planet.98.midway.2.ring: 鐵門升起來了。要是門口那一格空著，第7回合它又會拉下來。
 planet.98.midway.3.hood: 有門的地方，我都要插一腳嘛。
 planet.98.midway.2.hood: 就一回合喔？我的腳早就插進去了。
 planet.98.midway2.1.ticket: 服務時間結束。鐵門即將拉下，除非有誰站在門口。那是不合規定的。
 planet.98.midway2.2.ring: 沒有這條規定。所有規定我都看過。
-planet.98.midway3.1.ticket: 鐵門卡住了，拉不下來。修門要填表格。這張表格，還得填另一張表格才拿得到。
+planet.98.midway3.1.ticket: 鐵門卡住了，拉不下來。修門要填表格。本櫃已經去要表格了。
 planet.98.win.1.ticket: 櫃檯歸您，您就是住戶了。房子是一座冰上要塞。要登記「房子不對」嗎？
 planet.98.win.2.ring: 要。
 planet.98.win.3.ticket: 那麼，請先取號。現在辦到12號。
@@ -43,14 +43,14 @@ planet.98.win.4.hood: 我有號碼啊，最後一道門給的。就是大了一�
 planet.98.again.1.ticket: 3號櫃檯。暫停服務。服務時間，您是知道的。
 planet.98.hardstart.1.ticket: 新的服務時間：第5回合。只有第5回合。人手不足。
 planet.98.hardstart.2.ring: 只開一回合。而且留下來的辦事員，已經學會2級小隊了。
-planet.98.visit.1.ticket: 鐵門還卡著。|表格已經在路上了。
+planet.98.visit.1.ticket: 鐵門還卡著。|表格也還在路上。
 
 planet.99: 請試試鑰匙
 planet.99.card: 門本來就開著。|他還是要你試試鑰匙。
-planet.99.start.1.officer: 這是一座濕地要塞。也許就是這間。依規定，您必須試一下鑰匙。
+planet.99.start.1.officer: 這是一座濕地要塞。也許就是這間。依規定，您一定得試一下鑰匙。
 planet.99.start.2.ring: 正門開著。要鑰匙做什麼？
 planet.99.start.3.officer: 沒用鑰匙就開著的門，不合規定。鎖就是那邊的歪樹。請。
-planet.99.start.4.ring: 表格上寫著，鑰匙只能用一次：鎖上正門，打開後門。他的小隊都在正門。選好時機。
+planet.99.start.4.ring: 表格上寫著，鑰匙只能用一次：鎖上正門，打開後門。他的小隊在正門。選好時機。
 planet.99.midway.1.officer: 對上了。正門已鎖，後門已開。一把鑰匙兩道鎖，這樣省鑰匙。
 planet.99.midway.2.hood: 我們就站在正門口耶。
 planet.99.midway.3.officer: 那麼，請繞道。
@@ -66,14 +66,14 @@ planet.99.visit.1.officer: 正門已鎖，後門已開。|都登記好了。
 
 planet.100: 對的鑰匙
 planet.100.card: 一座沙丘上的要塞，|最後一把鑰匙。
-planet.100.start.1.officer: 這是最後一把鑰匙。如果還不對，就沒有鑰匙了。這種情況有表格可以填。
+planet.100.start.1.officer: 這是最後一把鑰匙。要是還不對，就沒有鑰匙了。這種情況有表格可以填。
 planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年還是第一次。
-planet.100.start.3.officer: 這裡也是1號櫃檯。本櫃今年分到的，就是這間房子。本櫃已經通知自己搬走。
+planet.100.start.3.officer: 這裡也是1號櫃檯。本櫃今年分到的就是這間房子，已經通知自己搬走。
 planet.100.start.4.hood: 然後呢？
 planet.100.start.5.officer: 本櫃還沒有回信。
 planet.100.claim.1.ring: 三座哨塔擋住了他的牆，沒有缺口。鎖就是那塊單獨立著的岩石。拿下那一格。
 planet.100.midway.1.officer: 這是總鎖，只有第一把鑰匙能開。從各位第一次蒞臨太空站那天起，它就不見了。
-planet.100.midway.2.hood: 是這把嗎？它亮晶晶的嘛。我本來要放回去的啦。
+planet.100.midway.2.hood: 是這把嗎？誰叫它亮閃閃的嘛。我本來要放回去的啦。
 planet.100.midway.3.ring: 兜帽。
 planet.100.win.1.officer: 少了一把鑰匙。依規定，鉤子不能空著。所以每把鑰匙，都往左移了一個鉤子。
 planet.100.win.2.ring: 所以每把鑰匙，開的都是別家的門。整整一年。
@@ -83,7 +83,7 @@ planet.100.win.5.ring: 什麼時候結束？
 planet.100.win.6.officer: 明天中午。
 planet.100.win.7.hood: 小環，數到十。
 planet.100.win.8.ring: 我從1號櫃檯就開始數了。現在數到9214。
-planet.100.win.9.officer: 「通道」您可以一直使用。小隊能從您的一座哨塔走到另一座。沒有哪張表格能收回它。
+planet.100.win.9.officer: 「通道」您可以一直使用，小隊能在您的哨塔之間走動。沒有哪張表格能收回它。
 planet.100.again.1.officer: 您好。請把手放在看得見的地方。不是說您，是說那位兜帽。
 planet.100.hardstart.1.officer: 又少了一把鑰匙。不是第一把，是第二把。
 planet.100.hardstart.2.hood: 不是我啦。我一直跟你們在一起耶。

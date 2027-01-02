@@ -70,19 +70,19 @@ Card: The wrong form is right here. / It gets you a key. To what?
 
 ### 98. Opening hours, free
 
-Card: One door, and his shutter in / it. Open from round 4 to 6.
+Card: One door, and his shutter in / it. Open from turn 4 to 6.
 
 | When | Who | Words |
 |---|---|---|
-| start | Ticket, calm | Counter 3, keys and houses. We are closed. Opening hours are round 4 to round 6. |
+| start | Ticket, calm | Counter 3, keys and houses. We are closed. Opening hours are turn 4 to turn 6. |
 | start | Hood, calm | You are standing right there. |
 | start | Ticket, calm | We are closed. Staff may pass the shutter. Visitors wait before it. |
-| start | Ring, thinking | His tower shuts the only door. His units walk through it, ours do not. Hold our half until round 4. |
+| start | Ring, thinking | His tower shuts the only door. His units walk through it, ours do not. Hold our half until turn 4. |
 | midway | Ticket, calm | Counter 3 is open. Number 1, please. |
-| midway | Ring, calm | The shutter is up. In round 7 it comes down again, if that tile is free. |
+| midway | Ring, calm | The shutter is up. In turn 7 it comes down again, if that tile is free. |
 | midway | Hood, glad | I always put a foot in the door. |
 | midway hard | Ticket, calm | Counter 3 is open. Number 1, please. |
-| midway hard | Hood, glad | One round. My foot is in the door already. |
+| midway hard | Hood, glad | One turn. My foot is in the door already. |
 | midway2 | Ticket, calm | Closing time. The shutter comes down, unless something stands in the door. That would be against the rules. |
 | midway2 | Ring, calm | There is no such rule. I have read them all. |
 | midway3 | Ticket, low | The shutter is stuck. It stays up. There is a form for repairs. We have sent for the form. |
@@ -91,8 +91,8 @@ Card: One door, and his shutter in / it. Open from round 4 to 6.
 | win | Ticket, calm | Then please take a number. We are at number 12. |
 | win | Hood, glad | I have one. From your last gate. It is a little higher. |
 | again | Ticket, calm | Counter 3. We are closed. You know the hours. |
-| hardstart | Ticket, calm | New opening hours: round 5. Only round 5. We are short of staff. |
-| hardstart | Ring, low | One round. And the staff that is left has learnt Rank 2. |
+| hardstart | Ticket, calm | New opening hours: turn 5. Only turn 5. We are short of staff. |
+| hardstart | Ring, low | One turn. And the staff that is left has learnt Rank 2. |
 | visit | Ticket | The shutter is still stuck. / The form is on its way. |
 
 ### 99. Please try your key, free

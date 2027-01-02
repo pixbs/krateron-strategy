@@ -24,15 +24,15 @@ planet.97.hardstart.2.ring: Ma teraz więcej ziemi i trzecią bramę. A kasetkę
 planet.97.visit.1.officer: Dom nie ten, ale najem ważny.|Jedno i drugie się zgadza.
 
 planet.98: Godziny urzędowania
-planet.98.card: Jedne drzwi, a w nich roleta.|Otwarte od rundy 4 do 6.
-planet.98.start.1.ticket: Okienko 3, klucze i domy. Nieczynne. Godziny urzędowania: od rundy 4 do rundy 6.
+planet.98.card: Jedne drzwi, a w nich roleta.|Otwarte od tury 4 do 6.
+planet.98.start.1.ticket: Okienko 3, klucze i domy. Nieczynne. Godziny urzędowania: od tury 4 do tury 6.
 planet.98.start.2.hood: Przecież tu stoisz.
 planet.98.start.3.ticket: Nieczynne. Personel przechodzi pod roletą. Petenci czekają przed nią.
-planet.98.start.4.ring: Jego wieża zamyka jedyne drzwi. Jego oddziały przez nią przechodzą, nasze nie. Broń naszej połowy do rundy 4.
+planet.98.start.4.ring: Jego wieża zamyka jedyne drzwi. Jego oddziały przez nią przechodzą, nasze nie. Broń naszej połowy do tury 4.
 planet.98.midway.1.ticket: Okienko 3 czynne. Numer 1, proszę.
-planet.98.midway.2.ring: Roleta jest w górze. W rundzie 7 znów opadnie, jeśli to pole będzie wolne.
+planet.98.midway.2.ring: Roleta jest w górze. W turze 7 znów opadnie, jeśli to pole będzie wolne.
 planet.98.midway.3.hood: Ja zawsze wsadzam nogę w drzwi.
-planet.98.midway.2.hood: Jedna runda. Moja noga już jest w drzwiach.
+planet.98.midway.2.hood: Jedna tura. Moja noga już jest w drzwiach.
 planet.98.midway2.1.ticket: Koniec urzędowania. Roleta opada, chyba że coś stoi w drzwiach. To byłoby niezgodne z regulaminem.
 planet.98.midway2.2.ring: Nie ma takiego punktu. Przeczytałem cały regulamin.
 planet.98.midway3.1.ticket: Roleta się zacięła. Zostaje w górze. Na naprawę jest formularz. Posłaliśmy po formularz.
@@ -41,8 +41,8 @@ planet.98.win.2.ring: Tak.
 planet.98.win.3.ticket: To proszę pobrać numerek. Teraz obsługujemy numer 12.
 planet.98.win.4.hood: Mam numerek. Z twojej ostatniej bramy. Jest trochę wyższy.
 planet.98.again.1.ticket: Okienko 3. Nieczynne. Godziny Państwo znają.
-planet.98.hardstart.1.ticket: Nowe godziny urzędowania: runda 5. Tylko runda 5. Mamy braki kadrowe.
-planet.98.hardstart.2.ring: Jedna runda. A personel, który został, odblokował rangę 2.
+planet.98.hardstart.1.ticket: Nowe godziny urzędowania: tura 5. Tylko tura 5. Mamy braki kadrowe.
+planet.98.hardstart.2.ring: Jedna tura. A personel, który został, odblokował rangę 2.
 planet.98.visit.1.ticket: Roleta nadal się nie rusza.|Formularz jest w drodze.
 
 planet.99: Proszę użyć klucza
