@@ -24,16 +24,16 @@ The two counters are one joke told from both sides, so either may come first. A 
 
 All other words stand below. At the counters `ticket` speaks, on 51 and 35 `officer`.
 
-| Planet | Hard, the second time |
-|---|---|
-| 51 | Two more units stand on the line, and Blue plays greedy. Red starts with 5 ore more |
-| 36 | Each desk has two units. Red starts with 1 ore more, Blue with 1 |
-| 37 | Blue has Rank 2. Red starts with 2 ore more |
-| 35 | Two units of rank 3, and Blue starts with 2 ore more |
+| Planet | Why there is trouble again | Hard, the second time |
+|---|---|---|
+| 51 | The line has a written rule now, and two more guards | Two more units stand on the line, and Blue plays greedy. Red starts with 5 ore more |
+| 36 | Two pens are missing. Each desk has a second officer, who watches the pen | Each desk has two units. Red starts with 1 ore more, Blue with 1 |
+| 37 | To take a counter one needs the new form, and gets it at this counter. Who wrote it was promoted | Blue has Rank 2. Red starts with 2 ore more |
+| 35 | No form closes a gate, so two of rank 3 stand in it | Two units of rank 3, and Blue starts with 2 ore more |
 
 ## The words
 
-Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. Behind a name stands the mood.
+Who the figures are and how each of them talks: `docs/story.md`. `before`: when the match opens. `match`: once, at the moment that fits. `after`: at the win. `again`: before a planet that was won, in place of `before`. `hardstart`: before the second visit, in place of `before`. `visit`: on its card once it is won, two rows with " / " between them. Behind a name stands the mood.
 
 ### 11. The arrival, entrance
 | When | Who | Words |
@@ -46,6 +46,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Officer, surprised | You cannot just walk in here. |
 | after | Ring, calm | We just did. |
 | after | Officer, calm | Then please go to a counter. Any counter. |
+| again | Officer, calm | Welcome back to the station. Your permit, please. Walking in last time was not one. |
+| hardstart | Officer, calm | Welcome back. Since your arrival the line has a rule. And two more guards. |
+| hardstart | Ring, calm | What is the rule? |
+| hardstart | Officer, calm | Please wait behind the line. It was always the rule. Now it is written down. |
+| visit | Officer | Your arrival is on file. / Under: did not wait. |
 
 ### 12. Counter 1, free
 | When | Who | Words |
@@ -57,6 +62,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Hood, glad | I took a pen. |
 | after | Ring, angry | Put it back. |
 | after | Hood, low | Both pens? |
+| again | Officer, calm | This is counter 1. Your stamp is good for one visit. This is a second visit. |
+| hardstart | Officer, calm | This is counter 1. Since your visit two pens are missing. Each desk has two officers now. |
+| hardstart | Officer, calm | One stamps. One watches the pen. |
+| hardstart | Hood, low | It was a very good pen. |
+| visit | Officer | Counter 1 is two pens short. / The form for it needs a pen. |
 
 ### 13. Counter 2, free
 | When | Who | Words |
@@ -67,6 +77,11 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Officer, surprised | You took the whole counter. There is no form for that. |
 | after | Hood, glad | Then make one. |
 | after | Officer, glad | A new form. I have waited years for this. |
+| again | Officer, thinking | This is counter 2. You again. Did counter 1 send you this time? |
+| hardstart | Officer, calm | This is counter 2. To take a counter you now need the new form. You get it at this counter. |
+| hardstart | Hood, thinking | So we take the counter to get the form to take the counter. |
+| hardstart | Officer, glad | Correct. The officers who wrote it were promoted. They have Rank 2 now. |
+| visit | Officer | New form: Counter was taken. / Used once so far. Thank you. |
 
 ### 14. The last gate, final
 | When | Who | Words |
@@ -81,6 +96,10 @@ Who the figures are and how each of them talks: `docs/story.md`. `before`: when 
 | after | Ring, angry | I do not breathe. |
 | after | Officer, calm | You get the right one at counter 1. |
 | after | Ring, calm | The gate is open. Lead us through, before there is another form. |
+| again | Officer, calm | The last gate again. You are number 9,215 now. Please wait for your number. |
+| hardstart | Officer, calm | There is no form for closing a gate. So two officers of rank 3 stand in it. That is nearly closed. |
+| hardstart | Ring, angry | Two of rank 3, and he has more ore to feed them. Each still eats 2 energy and 1 ore a turn. |
+| visit | Officer | The gate stands open. There / is no form for closing it. |
 
 ### After a loss, on every planet
 | When | Who | Words |

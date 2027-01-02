@@ -12,6 +12,11 @@ planet.31.rival.1.ring: Anche i Blu prendono terra. Tieni 9 caselle su 14 prima 
 planet.31.warn.1.ring: A loro manca poco. Prendigli della terra, subito.
 planet.31.win.1.ring: Il primo pianeta è di nuovo nostro. Da ora in poi puoi imparare il Grado 2.
 planet.31.win.2.ring: Ne mancano due. Adesso sanno che stiamo arrivando.
+planet.31.again.1.ring: Ancora il primo pianeta. Sai già dove toccare.
+planet.31.hardstart.1.ring: Bene, eccoti. Stavolta ci sono già anche loro.
+planet.31.hardstart.2.ring: Qualcuno, qui, è tornato alla luce blu. Dicono che il rosso non gli donava.
+planet.31.hardstart.3.ring: Partono con più terra e un'unità in più. Noi abbiamo portato più minerale.
+planet.31.visit.1.ring: Luci di nuovo tutte rosse.|Una lampeggia blu. Abitudine.
 
 planet.32: Cancello chiuso
 planet.32.card: Trivella blu davanti al cancello.|Sotto il ghiaccio, pannelli solari.
@@ -29,6 +34,10 @@ planet.32.hold.2.ring: Tienila ancora per {turns} turni e vinci.
 planet.32.founds.1.ring: Nessuno ha costruito quella base. Una terra senza base ne riceve una da sola. Anche la tua.
 planet.32.win.1.ring: Sotto questo ghiaccio dormivano pannelli solari. Ognuno sfama due unità. Portali con te.
 planet.32.win.2.ring: Alcune unità dei Blu sono passate con noi. Sono stanche di questa lite.
+planet.32.again.1.ring: Di nuovo il cancello. È chiuso come la prima volta. Il Grado 2 lo apre ancora.
+planet.32.hardstart.1.ring: Le unità passate con noi si sono riposate. Sono tornate dai Blu, e si sono portate via la nostra trivella.
+planet.32.hardstart.2.ring: Quindi il cancello è di nuovo chiuso, e abbiamo pochissimo minerale. Ma il Grado 2 lo conosci dall'inizio.
+planet.32.visit.1.ring: Chi è passato con noi dorme|dove dormivano i pannelli.
 
 planet.33: L'altro capo
 planet.33.card: Qui c'è il capo dei Blu.|Cade la sua base, o la tua.
@@ -40,3 +49,8 @@ planet.33.poor.1.ring: Hai energia in più, e poco minerale. Una trivella cambia
 planet.33.win.1.ring: Il basalto è di nuovo un popolo solo. La trivella è tua.
 planet.33.win.2.ring: Il capo dei Blu ha chiesto un lavoro. Gli ho detto: «Conta le guglie di roccia».
 planet.33.win.3.ring: Un messaggio. Di un certo Cappuccio. Dice che è urgente, e molto triste.
+planet.33.again.1.ring: Al tuo arrivo il capo dei Blu ha alzato lo sguardo e ha perso il conto. Dice che è colpa tua.
+planet.33.hardstart.1.ring: Il capo dei Blu non conta più le guglie di roccia. Dice che gli crescono alle spalle.
+planet.33.hardstart.2.ring: Adesso rivuole il lavoro di prima. Conosce il Grado 2, e una delle sue unità è già di grado 2.
+planet.33.hardstart.3.ring: Stavolta devi tenere abbastanza terra per 3 turni.
+planet.33.visit.1.ring: Il capo dei Blu conta ancora.|Ma le guglie sono più veloci.

@@ -450,9 +450,9 @@ week.ready: 今天的機會還在
 week.is-open: 有一局沒打完
 week.best: 你本週的最高分：{score}
 week.last: 你上週的最高分：{score}
-week.new: 大家同玩一顆星球
+week.new: 流浪星球，大家玩的是同一顆
 week.a-day: 每天一次機會。取最高分數。
-week.ends: {days}天後結束。
+week.ends: 再過{days}天，它就飄遠了。
 week.next: {hours}小時後可再試一次。
 week.open ago=0: 今天的這局還沒打完。
 week.open ago=1: 昨天的那局還沒打完。
@@ -545,6 +545,7 @@ who.pilot: 飛行員
 who.kettle: 水壺
 who.lamp: 提燈
 who.bellows: 風箱
+who.level: 水平尺
 
 # Screen reader.
 said.unit: {rank}級小隊

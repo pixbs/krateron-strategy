@@ -454,9 +454,9 @@ week.ready: 挑戦できる
 week.is-open: 挑戦の途中
 week.best: 今週の自己ベスト：{score}
 week.last: 先週の自己ベスト：{score}
-week.new: みんな同じ星
+week.new: みんな同じ、はぐれ星
 week.a-day: 挑戦は1日1回。最高スコアが有効。
-week.ends: 残り{days}日。
+week.ends: あと{days}日で去っていく。
 week.next: 次の挑戦は{hours}時間後。
 week.open ago=0: 今日の挑戦がまだ途中。
 week.open ago=1: 昨日の挑戦がまだ途中。
@@ -550,6 +550,7 @@ who.pilot: パイロット
 who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
+who.level: 水準器
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
