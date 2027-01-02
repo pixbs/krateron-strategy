@@ -46,6 +46,7 @@ pub enum Who {
     Kettle,
     Lamp,
     Bellows,
+    Level,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -159,7 +160,7 @@ struct Figure {
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
 /// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
-static FIGURES: [Figure; Who::Bellows as usize + 1] = [
+static FIGURES: [Figure; Who::Level as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
@@ -355,6 +356,20 @@ static FIGURES: [Figure; Who::Bellows as usize + 1] = [
         ink: Tone::Snow,
         wave: bellows_wave,
         moves: bellows_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
+        rest: 2,
+        half: 44,
+        high: 13.0,
+        bend: 6.0,
+        seed: 0,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: level_wave,
+        moves: level_moves,
     },
 ];
 
@@ -613,6 +628,27 @@ fn bellows_moves(play: &mut Play, now: &Now) -> usize {
     }
     let stroke = if now.speech.loud.is_some() { 0.24 } else { 0.7 };
     swing(now.seconds / stroke, 3) * 5 + five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2)
+}
+
+/// A rule: one column of three is a mark, every fifth a long one. They rise by quarters, from the middle to both ends
+/// alike.
+fn level_wave(q: f64, t: f64) -> f64 {
+    let column = (q * 2.0).abs();
+    if column % 3.0 != 0.0 {
+        return 0.0;
+    }
+    let runs = (column * 0.25 - t * 6.0).sin().abs() * (0.65 + 0.35 * (column * 0.1 + t * 2.3).sin().abs());
+    (runs * 4.0).ceil() / 4.0 * if column % 15.0 == 0.0 { 1.0 } else { 0.7 }
+}
+
+/// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
+fn level_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
+    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

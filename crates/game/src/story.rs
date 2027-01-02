@@ -4,7 +4,7 @@
 use planet::build::world::Race;
 use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
-use crate::play::{figure, line};
+use crate::play::line;
 use crate::tabs;
 use crate::week;
 use crate::words::{self, Value, word};
@@ -67,10 +67,10 @@ pub(crate) fn card(level: &Level, own: Race) -> String {
     words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
 }
 
-/// What the map says of a planet that was won, by who lives there. None: its card stays.
+/// What the map says of a planet that was won, by who lives there: as long as a card, so no name stands before it.
+/// None: its card stays.
 pub(crate) fn visit(level: &Level, own: Race) -> Option<String> {
-    let page = pages(level, "visit", own, Vec::new()).into_iter().next()?;
-    Some(word!("said.speaks", who = figure::name(page.who), words = page.words.as_str()))
+    Some(pages(level, "visit", own, Vec::new()).into_iter().next()?.words)
 }
 
 /// What is said on a level at a moment, each with its name in the file.

@@ -15,6 +15,14 @@ planet.40.start.2.ring: A tower guards its tile and those beside it. Look for a 
 planet.40.claim.1.commander: Wonderful. Write that down.
 planet.40.win.1.commander: Page one is full. Could you do it again, but slower?
 planet.40.win.2.ring: No.
+# His soldier with the notepad wrote the first attack down, and page one was full.
+planet.40.again.1.commander: Again? Wonderful. Slower this time, please. He has a new page.
+# "He": the one with the notepad.
+planet.40.hardstart.1.commander: You came back. Just as before, please. He has trained. He writes twice as fast now.
+# "Sharper": more cleverly. "Notepads": dry, for why he has so little ore.
+planet.40.hardstart.2.ring: They trained more than writing. The commander plays sharper and can learn Rank 2. But his ore went on notepads.
+# "Page one": the notes of the player's first attack. "The gap": where the player got through his wall.
+planet.40.visit.1.commander: We read page one each evening.|The gap is my favourite part.
 
 planet.44: The back door
 planet.44.card: Walls guard the wide way in.|Nobody guards the thin one.
@@ -26,6 +34,14 @@ planet.44.falls.1.commander: Is that allowed?
 planet.44.win.1.commander: A hundred years of walls. And all of them at the front.
 planet.44.win.2.ring: Now you know where the next one has to go.
 planet.44.win.3.commander: Work for another hundred years. Thank you.
+# At the first visit he asked, as his base fell: "Is that allowed?"
+planet.44.again.1.commander: The back door again. I have asked in the meantime. It is allowed. What a pity.
+# After the first win he had work for another hundred years: a wall at the back.
+planet.44.hardstart.1.commander: Not the back door again. The new wall there is one stone high. We need ninety-nine more years.
+# To his guests, very polite.
+planet.44.hardstart.2.commander: Until then our best stand in the door themselves. They have Rank 2. Please do not push.
+planet.44.hardstart.3.ring: A wall that walks, with Rank 2. And there is less ore here for both of us.
+planet.44.visit.1.commander: The wall at the back is begun.|One stone. There is no hurry.
 
 planet.41: The heart
 planet.41.card: High towers eat energy.|Panels and land feed them.
@@ -44,3 +60,13 @@ planet.41.win.5.commander: Which wall did you like best?
 planet.41.win.6.hood: Not a word. That is normal.
 # To the soldier with the notepad.
 planet.41.win.7.commander: Speechless. Write that down.
+# At the first visit he asked whether the player had slept well: he wanted it to be fair.
+planet.41.again.1.commander: The heart, once more. Did you sleep well? I did not. I was looking forward to this.
+# After the first win he had ninety pages of questions, and got an answer to none.
+planet.41.hardstart.1.commander: You are back. There are eighty-nine pages of questions left. Or would you rather attack again?
+# Hood, for the player, who says nothing.
+planet.41.hardstart.2.hood: Not a word. That means attack.
+# "Fair": his word from the first visit.
+planet.41.hardstart.3.commander: Splendid. We know Rank 2 now, so I have left some ore at your door. I want this to be fair.
+# His one question was which wall the player liked best. The answer was silence, and he had it written down.
+planet.41.visit.1.commander: We have framed your answer.|It is a very clean page.

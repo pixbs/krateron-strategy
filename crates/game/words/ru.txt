@@ -561,11 +561,11 @@ week.ready: Есть новая попытка
 week.is-open: Попытка ещё идёт
 week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
-week.new: Одна планета для всех
+week.new: Блуждающая планета, одна на всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Конец через {days} день.
-week.ends days=few: Конец через {days} дня.
-week.ends: Конец через {days} дней.
+week.ends days=one: Исчезнет через {days} день.
+week.ends days=few: Исчезнет через {days} дня.
+week.ends: Исчезнет через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.
@@ -667,6 +667,7 @@ who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
+who.level: Ватерпас
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

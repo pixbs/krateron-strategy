@@ -18,6 +18,10 @@ say win hood glad
 say win hood low
 say win ring thinking
 say win hood calm
+say again hood calm
+say hardstart hood worried
+say hardstart hood glad
+say visit hood glad
 planet 3
 allow unit
 skills red rank2 panels drill
@@ -53,6 +57,11 @@ say start
 say claim hood glad
 say win ring glad
 say win hood thinking
+say again hood glad
+say hardstart hood worried
+say hardstart hood low
+say hardstart ring thinking
+say visit hood calm
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -88,6 +97,10 @@ say claim hood worried
 say win hood glad
 say win hood thinking
 say win ring calm
+say again hood glad
+say hardstart hood low
+say hardstart hood angry
+say visit hood thinking
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -131,6 +144,11 @@ say win hood glad
 say win ring calm
 say win hood thinking
 say win hood glad
+say again hood glad
+say hardstart hood glad
+say hardstart ring angry
+say hardstart hood worried
+say visit hood low
 planet 4
 allow unit
 skills red rank2 panels drill

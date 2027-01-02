@@ -21,6 +21,10 @@ say start ring thinking tower
 say claim commander glad
 say win commander glad
 say win ring calm
+say again commander glad
+say hardstart commander glad
+say hardstart ring thinking
+say visit commander glad
 planet 4
 allow unit
 skills red rank2 panels drill
@@ -55,6 +59,11 @@ say falls commander surprised
 say win commander low
 say win ring calm
 say win commander glad
+say again commander surprised
+say hardstart commander worried
+say hardstart commander calm
+say hardstart ring calm
+say visit commander calm
 planet 5
 allow unit
 skills red rank2 panels drill
@@ -96,6 +105,11 @@ say win ring calm
 say win commander thinking
 say win hood calm
 say win commander glad
+say again commander glad
+say hardstart commander glad
+say hardstart hood calm
+say hardstart commander glad
+say visit commander glad
 planet 4
 allow unit
 skills red rank2 panels drill
