@@ -306,7 +306,7 @@ All lines of 1.1 stay, these are new:
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
-| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. Rules, prices and rivals are the same for all |
+| `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
@@ -319,7 +319,7 @@ All lines of 1.1 stay, these are new:
 A race is how the base, the drills, the panels, the towers and the units of a side look. Nothing else: rules, prices, what a unit can do and what a rival does are the same for all.
 
 - Red is basalt until he buys another look. His units and his buildings are chosen apart. A new match shows what is chosen, and so does the near planet on the map. A match that runs keeps its look.
-- A planet's file gives the rivals theirs, free play by its number.
+- A planet's file gives the rivals theirs, units and buildings apart where it says two, free play by its number.
 - The side is told by its colour and the cuts of its border, never by its race. Two sides may have the same one.
 - What is taken gets the look of its new side at once, on the same place. A unit keeps its clothes on any land.
 - The store shows a drill and panels as basalt has them.
@@ -340,7 +340,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 | Against the white shell | Even |
 | Against the desert fortress | Welcome |
 
-- The race of the first rival counts, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
+- The units of the first rival count, in free play too. The song stays in the pause, at the end, and in the guide and the settings opened from the match.
 - Music and sound have a key each in the settings: one off leaves the other. Off: nothing of the music is loaded. A save from before the key has the music as its sound.
 
 ## The language
