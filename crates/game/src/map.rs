@@ -470,7 +470,7 @@ impl Map {
         self
     }
 
-    /// The weekly planet is near. As long as it is closed its sun, and how it opens.
+    /// The weekly planet is near. As long as it is closed its galaxy, and how it opens.
     pub fn week(shared: &Shared) -> Self {
         let new = Self { flight: None, dusk: None, ..Self::new(shared) };
         if let Some(gate) = &new.free_gate {
@@ -686,6 +686,7 @@ impl Map {
             }
         };
         (space.lands, space.here) = (self.free.lands(zones), cloud_of(self.galaxy));
+        space.days = self.week.days;
         space
     }
 
@@ -1477,7 +1478,7 @@ impl Map {
         if self.free_gate.is_none() && radius > space::SMALL && is_seen(at, radius as i32) {
             self.near.draw(picture, planets().len(), at, radius, zones);
         }
-        let week = space.seen(&camera, space.weekly(self.time));
+        let week = space.seen(&camera, space.weekly(space.here));
         let is_week = self.at == At::Week;
         let radius = space.size(self.hand) * zoom;
         let at = space.seen(&camera, space.planet(self.hand, self.time));
@@ -1509,6 +1510,11 @@ impl Map {
 
     /// An open galaxy has the colours of its first planet, one that is near has its own.
     fn tint(&self, picture: &mut Picture, space: &Space) {
+        // The weekly planet passes close to suns: on the way there and back none of them is open.
+        let week = space.stand(At::Week, self.time);
+        if self.at == At::Week || self.flight.is_some_and(|flight| flight.from == week) {
+            return;
+        }
         let camera = self.camera(space);
         let first = || space.opened(&camera, self.time).and_then(|galaxy| within(galaxy).next());
         if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
@@ -2451,6 +2457,7 @@ mod tests {
     const LOW: Screen = Screen { width: 2796, height: 1290, density: 3., covered: [0., 59., 21., 59.] };
     const WINDOW: Screen = Screen { width: 585, height: 745, density: 1., covered: [0.; 4] };
     const SCREENS: [Screen; 6] = [PHONE, SMALL, TABLET, DESKTOP, LOW, WINDOW];
+    include!("search.rs");
 
     #[test]
     fn a_scene_shows_the_coins_of_its_own_save() {
