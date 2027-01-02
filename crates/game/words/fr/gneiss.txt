@@ -8,7 +8,7 @@ planet.97.start.1.officer: Bienvenue au bureau des clés. Votre formulaire, je v
 planet.97.start.2.ring: Nous n’avons que celui-ci. À votre dernière porte, vous avez dit que ce n’était pas le bon.
 planet.97.start.3.officer: Pour la porte, en effet. Ici, c’est le bon. Votre clé : une forteresse dans les dunes, pour l’année de l’échange.
 planet.97.start.4.hood: Ça, c’est une forteresse dans la mousse. Et il y a quelqu’un dedans.
-planet.97.start.5.officer: Avec un formulaire valable. Voyez le formulaire 60-3 : 60 pour cent pendant 3 tours, et l’on est locataire. Seul un locataire peut rendre.
+planet.97.start.5.officer: En règle, lui aussi. Donc, formulaire 60-3 : qui tient 60 pour cent pendant 3 tours est locataire. Seul un locataire peut la rendre.
 planet.97.claim.1.ring: Une clé qui n’ouvre aucune porte ouvre forcément autre chose. Ici, une case a une serrure : les champignons isolés.
 planet.97.rival.1.ring: Ses bastions sont des portails. Une de ses unités passe de l’un à l’autre en un seul coup. Surveille les deux.
 planet.97.midway.1.officer: Votre clé fonctionne. Pas pour la maison. Pour la caisse du guichet 2.
@@ -50,8 +50,8 @@ planet.99.card: La porte est ouverte. Il faut|quand même essayer la clé.
 planet.99.start.1.officer: Une forteresse dans la tourbière. C’est peut-être la bonne. L’essai de la clé est obligatoire.
 planet.99.start.2.ring: La porte d’entrée est ouverte. Pourquoi nous faudrait-il une clé ?
 planet.99.start.3.officer: Une porte ouverte sans clé n’est pas en règle. La serrure, c’est cet arbre tordu. Je vous en prie.
-planet.99.start.4.ring: J’ai lu le formulaire. La clé ferme la porte d’entrée et ouvre celle de derrière, une seule fois. Ses unités sont devant. Choisis le moment.
-planet.99.midway.1.officer: Elle fonctionne. Devant, c’est fermé, derrière, c’est ouvert. Une clé, deux serrures. Nous économisons les clés.
+planet.99.start.4.ring: Selon le formulaire, la clé ferme l’entrée et ouvre la porte de derrière, une seule fois. Ses unités sont devant. Choisis le moment.
+planet.99.midway.1.officer: Elle fonctionne. L’entrée est fermée, l’arrière est ouvert. Une clé, deux serrures. Nous économisons sur les clés.
 planet.99.midway.2.hood: On était devant.
 planet.99.midway.3.officer: Alors veuillez faire le tour.
 planet.99.win.1.officer: Vous voilà locataires. Est-ce la bonne maison ?
@@ -83,7 +83,7 @@ planet.100.win.5.ring: Et quand finit-elle ?
 planet.100.win.6.officer: Demain à midi.
 planet.100.win.7.hood: Anneau. Compte jusqu’à dix.
 planet.100.win.8.ring: J’ai commencé au premier guichet. J’en suis à 9 214.
-planet.100.win.9.officer: Vous gardez les portails : une unité passe d’un de vos bastions à un autre. Cela s’appelle Portail. Aucun formulaire ne vous l’enlève.
+planet.100.win.9.officer: Vous gardez les portails : une unité passe d’un de vos bastions à un autre. Cela s’appelle Portail. Aucun formulaire ne vous l’enlèvera.
 planet.100.again.1.officer: Bonjour. Veuillez garder les mains bien en vue. Pas vous. Le monsieur à la cape.
 planet.100.hardstart.1.officer: Il manque encore une clé. Pas la première. La deuxième.
 planet.100.hardstart.2.hood: Ce n’est pas moi. J’étais avec vous tout le temps.

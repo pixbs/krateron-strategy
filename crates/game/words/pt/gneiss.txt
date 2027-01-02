@@ -25,7 +25,7 @@ planet.97.visit.1.officer: O imóvel não é seu. O contrato|é. Está tudo em o
 
 planet.98: Expediente
 planet.98.card: Só uma porta, e ela tem grade.|Abre do turno 4 ao turno 6.
-planet.98.start.1.ticket: Guichê 3, chaves e imóveis. Estamos fechados. O atendimento é do turno 4 ao turno 6.
+planet.98.start.1.ticket: Guichê 3, chaves e imóveis. Estamos fechados. O expediente vai do turno 4 ao turno 6.
 planet.98.start.2.hood: Mas você está aí na minha frente.
 planet.98.start.3.ticket: Estamos fechados. Funcionários podem passar pela grade. O público aguarda do lado de fora.
 planet.98.start.4.ring: A torre dele fecha a única porta. As unidades dele passam por ela, as nossas não. Segure a nossa metade até o turno 4.
@@ -46,7 +46,7 @@ planet.98.hardstart.2.ring: Um turno só. E o pessoal que sobrou aprendeu Patent
 planet.98.visit.1.ticket: A grade continua emperrada.|O formulário está a caminho.
 
 planet.99: Favor testar a chave
-planet.99.card: A porta está aberta. Mas ele|faz questão de testar a chave.
+planet.99.card: A porta está aberta. Mas ele|faz questão do teste da chave.
 planet.99.start.1.officer: Uma fortaleza no brejo. Talvez seja esta. O teste da chave é obrigatório.
 planet.99.start.2.ring: A porta da frente está aberta. Para que uma chave?
 planet.99.start.3.officer: Porta aberta sem chave é uma irregularidade. A fechadura é aquela árvore torta. Por favor.

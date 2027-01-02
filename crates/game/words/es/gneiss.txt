@@ -8,8 +8,8 @@ planet.97.start.1.officer: Bienvenidos a la oficina de llaves. Su formulario, po
 planet.97.start.2.ring: Solo tenemos este. En la última puerta nos dijeron que no era el correcto.
 planet.97.start.3.officer: Para la puerta, no. Aquí, sí. Su llave: una fortaleza en las dunas, para el año del intercambio.
 planet.97.start.4.hood: Esto es una fortaleza en el musgo. Y hay alguien dentro.
-planet.97.start.5.officer: Con un formulario válido. Rige entonces el formulario 60-3: con el 60 por ciento durante 3 turnos se es inquilino, y solo así se devuelve.
-planet.97.claim.1.ring: Una llave que no abre ninguna puerta abre otra cosa. Aquí hay una casilla con cerradura: los hongos que crecen solos.
+planet.97.start.5.officer: Con papeles en regla. Formulario 60-3: quien tenga el 60 por ciento durante 3 turnos es inquilino. Solo un inquilino puede devolverla.
+planet.97.claim.1.ring: Una llave que no abre ninguna puerta abre otra cosa. Aquí una casilla tiene cerradura: la de los hongos solitarios.
 planet.97.rival.1.ring: Las torres azules son portales. Una unidad azul pasa de una torre a la otra en una sola jugada. Vigila las dos.
 planet.97.midway.1.officer: Su llave funciona. No en la casa. En la caja de la ventanilla 2.
 planet.97.midway.2.hood: Ocho de mineral.

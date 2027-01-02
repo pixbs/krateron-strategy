@@ -8,7 +8,7 @@ planet.97.start.1.officer: Selamat datang di kantor kunci. Tolong formulirnya.
 planet.97.start.2.ring: Kami cuma punya yang ini. Di gerbang terakhir, Anda bilang formulirnya salah.
 planet.97.start.3.officer: Untuk gerbang, memang salah. Di sini benar. Ini kunci Anda: benteng di bukit pasir, untuk tahun tukar rumah.
 planet.97.start.4.hood: Ini benteng di tengah lumut. Dan ada penghuninya.
-planet.97.start.5.officer: Formulirnya sah. Berlaku formulir 60-3: 60 persen lahan selama 3 giliran, jadilah penyewa. Hanya penyewa boleh mengembalikan rumah.
+planet.97.start.5.officer: Formulirnya sah. Berlaku formulir 60-3: pemegang 60 persen lahan selama 3 giliran adalah penyewa. Hanya dia boleh mengembalikan rumah.
 planet.97.claim.1.ring: Kunci yang tidak cocok di pintu mana pun pasti cocok di tempat lain. Satu petak di sini bergembok: jamur yang berdiri sendiri.
 planet.97.rival.1.ring: Menaranya itu gerbang. Unitnya bisa pindah dari menara yang satu ke yang lain dalam sekali jalan. Awasi dua-duanya.
 planet.97.midway.1.officer: Kunci Anda cocok. Bukan untuk rumahnya. Untuk kotak uang loket 2.
