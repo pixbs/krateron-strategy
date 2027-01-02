@@ -442,11 +442,13 @@ gift.free: Libero
 gift.size-6: Misura 6
 gift.rivals-3: 3 rivali
 gift.sharp: Astuzia
+gift.hold: Resistere
 gift.end: Tutti
 gift-text.free: Pianeti senza nome.
 gift-text.size-6: Misura 6 nel gioco libero.
 gift-text.rivals-3: Un terzo rivale nel gioco libero.
 gift-text.sharp: I rivali più astuti nel gioco libero.
+gift-text.hold: Un nuovo obiettivo nel gioco libero.
 gift-text.end: Unità ed edifici di tutti i popoli, nel negozio.
 
 end.name: {planet}|è in mano ai {side}
