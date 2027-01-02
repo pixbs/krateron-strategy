@@ -778,7 +778,7 @@ favour.spare-one.thanks: Peace was kept. With which one, I am almost sure.
 favour.six-fed: Have six units at once, and let none go dark. Nobody leaves hungry.
 favour.six-fed.thanks: Six, and all fed. They are still thin. Sit down.
 # Siren, in warnings, to everybody at once. One unit never moves, from the first turn to the win.
-favour.stay-put: Attention. One unit stays on its tile the whole match.
+favour.stay-put: Attention. Win with one unit that never leaves its tile.
 favour.stay-put.thanks: I told it to leave, twice. It stayed. Very good.
 # Pilot, from the cockpit. With the skill Crossing: a second base of one's own on land behind water.
 favour.second-base: This is your pilot. Next stop: a second base over water.
@@ -820,7 +820,7 @@ favour.exact-tiles.thanks: One moment. I count again. Not one too many. Thank yo
 favour.idle-turn: Win, and do nothing for one whole turn. I am recording the quiet.
 favour.idle-turn.thanks: Lovely. A whole turn of nothing. My best take.
 # Bellows. At the win two own units or more stand, each of rank 2 or 3. He weighs everything.
-favour.all-raised: End with two units or more, none of rank 1. Rank 1 is too light.
+favour.all-raised: Win with two units or more, none of rank 1. Rank 1 is too light.
 favour.all-raised.thanks: Heavy, all of them. I weighed each one. Safe.
 
 # WHO SPEAKS, over his words.

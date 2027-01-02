@@ -625,6 +625,75 @@ guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
 guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
 
+# FAVOURS. Who speaks formally says «Państwo» or «proszę». Latarnia and Czajnik show no gender of their own.
+key.favours: Przysługi
+key.other-favour: Inna
+said.favour-done: jedna wyświadczona
+end.favour: Przysługa: {who}
+end.favours: {favours} przysług
+end.favours favours=one: {favours} przysługa
+end.favours favours=few: {favours} przysługi
+favour.cut-off: Jednym ruchem odetnij oddział rywala. Obejdzie się bez walki.
+favour.cut-off.thanks: Starczyło jedno pole. Nikt nie musiał walczyć.
+favour.base-first: Najpierw weź cudzą bazę, a oddziały dopiero potem. I żeby nikt nie zauważył.
+favour.base-first.thanks: Raz, dwa i po wszystkim. Nawet ja prawie nic nie widziałem.
+favour.four-drills: Rozkaz: zbudować świder. Powtarzać, aż będą cztery świdry.
+favour.four-drills.thanks: Znaleziono cztery świdry. Magazyn pełny. Wyrzucić.
+favour.lose-base: Strać bazę i mimo to wygraj. Do skradzionej od razu ktoś przyleci.
+favour.lose-base.thanks: „Skradziona” to za dużo powiedziane. Mów, że to była chwila nieuwagi.
+favour.early-attack: Pytanie 12. Czy mogliby Państwo napaść na rywala najpóźniej w trzeciej turze?
+favour.early-attack.thanks: Zdążyli Państwo do trzeciej tury. Cudownie. Zapisać to.
+favour.two-bases: Proszę wziąć dwie bazy w jednej grze. Potrzebne są dwie pieczątki.
+favour.two-bases.thanks: Dwie pieczątki, bardzo dobrze. Formularz przeczytamy za czterdzieści lat.
+favour.one-hunter: Zadanie dla jednego oddziału: wziąć trzy oddziały rywali. Powód: chwasty.
+favour.one-hunter.thanks: Usunięte chwasty: trzy. Pracownicy: jeden. Dobrze.
+favour.sweep-land: Proszę wygrać bez ani jednej iglicy na swojej ziemi. Miło mieć czysty widok.
+favour.sweep-land.thanks: Ani jednej iglicy. Prawie da się na to patrzeć.
+favour.two-units: Wygraj, mając cały czas najwyżej dwa oddziały. Każdy chce jeść.
+favour.two-units.thanks: Dwa starczyły. Tylko nie mów reszcie.
+favour.three-taken: Pytanie 30. Czy mogliby Państwo wziąć w jednej turze trzy oddziały lub budynki?
+favour.three-taken.thanks: Trzy w jednej turze. Notes jest już całkiem pełny.
+favour.play-on: Po osiągnięciu celu nie wygrywać. Kontynuować dwie tury. Powód: brak odpowiedzi.
+favour.play-on.thanks: Znaleziono odpowiedź. Wystarczyło już dwie tury temu. Dobrze.
+favour.no-tower: Wygraj bez żadnej wieży. Chcę zobaczyć, czy się da.
+favour.no-tower.thanks: Da się. Od początku to mówiłem. Tylko nikogo nie pytaj.
+favour.rank-three: Proszę awansować oddział do rangi 3. Według książki takie są bardzo duże.
+favour.rank-three.thanks: Już przeszedł? Podnoszę wzrok, a tu nikogo. Nic nie szkodzi.
+favour.spare-one: Proszę wygrać z dwoma rywalami i nigdy nie wejść na ziemię jednego. Przysiągłem mu pokój.
+favour.spare-one.thanks: Pokój utrzymany. Z którym z nich, tego jestem prawie pewien.
+favour.six-fed: Miej naraz sześć oddziałów i niech żaden nie zgaśnie. Nikt nie wychodzi głodny.
+favour.six-fed.thanks: Sześć i wszystkie najedzone. Dalej są chude. Siadaj.
+favour.stay-put: Uwaga. Niech jeden oddział przez całą grę nie rusza się ze swojego pola.
+favour.stay-put.thanks: Kazałam mu odejść. Dwa razy. Został. Bardzo dobrze.
+favour.second-base: Mówi Państwa pilot. Następny przystanek: druga własna baza, za wodą.
+favour.second-base.thanks: Druga baza. Teraz jestem na kursie do obu.
+favour.equal-build: Proszę wygrać, mając tyle paneli, ile świdrów, co najmniej po dwa. Wtedy jest w poziomie.
+favour.equal-build.thanks: Panele i świdry, jeden do jednego. Nareszcie w poziomie.
+favour.take-none: Wygraj, nie biorąc ani jednego oddziału rywali. Nic im się nie może stać.
+favour.take-none.thanks: Ani draśnięcia. To jest bezpieczna robota.
+favour.again-twice: Poproszę „Drugi ruch” dwa razy w jednej turze. Dobry ruch warto powtórzyć.
+favour.again-twice.thanks: Dwa razy w jednej turze. Pięknie. Zostawiam drugie nagranie.
+favour.late-attack: Psst. Proszę wygrać, a na ziemię rywali wejść najwcześniej w turze 5. Ptak śpi.
+favour.late-attack.thanks: Nikt się nie obudził. Nikt nie pytał. Dziękuję. Szeptem.
+favour.every-rival: Przy dwóch rywalach lub więcej proszę wziąć oddział każdego z nich. Łączę wszystkich.
+favour.every-rival.thanks: Mają Państwo połączenie ze wszystkimi. Mówią, że to pomyłka.
+favour.high-tower: Proszę zbudować wysoką wieżę. Moja książka nazywa to latarnią morską.
+favour.high-tower.thanks: A więc tak wygląda. W książce jest większa.
+favour.spare-spires: Uwaga. Proszę wygrać i nie skruszyć ani jednej iglicy. Są bardzo dzielne.
+favour.spare-spires.thanks: Uwaga, iglice. Wszystkie są bezpieczne. Liczyłam. Dwa razy.
+favour.three-quarters: Proszę wygrać, mając trzy czwarte ziemi. Lubię długi pas startowy.
+favour.three-quarters.thanks: Mnóstwo miejsca. Wykorzystałem całe. Celowo.
+favour.spare-buildings: Proszę wygrać i nie brać rywalom paneli ani świdrów. Rycerz oszczędza kuchnie.
+favour.spare-buildings.thanks: Ich obiad nie wystygł. Tak się wygrywa. Chyba.
+favour.three-rivals: Wygraj z trzema rywalami. Stół jest nakryty dla czworga.
+favour.three-rivals.thanks: Czworo przy jednym stole. Troje wyszło wcześniej. Więcej dla ciebie.
+favour.exact-tiles: Proszę wygrać, mając dokładnie tyle pól, ile wymaga cel. Ani jednego więcej.
+favour.exact-tiles.thanks: Chwileczkę. Liczę jeszcze raz. Ani jednego za dużo. Dziękuję.
+favour.idle-turn: Proszę wygrać, a przez jedną całą turę nie robić nic. Nagrywam ciszę.
+favour.idle-turn.thanks: Pięknie. Cała tura niczego. Moje najlepsze nagranie.
+favour.all-raised: Wygraj, mając co najmniej dwa oddziały i żadnego rangi 1. Ranga 1 jest za lekka.
+favour.all-raised.thanks: Ciężkie, wszystkie co do jednego. Każdy zważyłem. Bezpieczne.
+
 # WHO SPEAKS
 who.ring: Pierścień
 who.hood: Kaptur

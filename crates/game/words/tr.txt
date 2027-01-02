@@ -534,6 +534,75 @@ guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rü
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Kimse ilerleyemezse kaybedersin.
 guide.hold-out: Bazı gezegenlerde dayanman gerekir: son tur bitene kadar bir üssünü ayakta tut. Gezegenin çevresindeki çubuk geçen turları gösterir. İşaretli karoya sonraki tur bir rakip birim gelir. Karo doluysa gelmez.
 
+# FAVOURS
+# A favour is a "rica". "Rakipten" and "rakip" stand where "birim almak" alone would mean to buy one.
+# Kettle and Bellows say "sen". Lamp, Siren, Pilot, Knight, Level, Needle, Cage and Plug say "siz".
+key.favours: Ricalar
+key.other-favour: Başka rica
+said.favour-done: biri tamam
+end.favour: Rica: {who}
+end.favours: {favours} rica
+favour.cut-off: Tek hamleyle bir rakip birimin bağlantısını kes. Dövüşmeye gerek kalmaz.
+favour.cut-off.thanks: Bir karo yetti. Kimse dövüşmek zorunda kalmadı.
+favour.base-first: Rakipten daha bir birim bile almadan bir üs al. Kimse fark etmesin.
+favour.base-first.thanks: Girdin, çıktın. Az kalsın ben bile görmüyordum.
+favour.four-drills: Emir: Matkap kur. Dört matkap olana kadar tekrarla.
+favour.four-drills.thanks: Dört matkap bulundu. Depo dolu. Dök.
+favour.lose-base: Bir üssünü kaybet, yine de kazan. Çalınmış üssü görmeye herkes gelir.
+favour.lose-base.thanks: Çalındı demek ağır olur. Bir an başka yere baktım, dersin.
+favour.early-attack: 12. soru. En geç üçüncü turunuzda saldırabilir misiniz?
+favour.early-attack.thanks: Üçüncü tur bitmeden. Harika. Yaz bunu.
+favour.two-bases: Lütfen bir maçta iki üs ele geçirin. Bize iki damga gerekiyor.
+favour.two-bases.thanks: İki damga, çok güzel. Formunuzu kırk yıl sonra okuyacağız.
+favour.one-hunter: Tek birime görev: Üç rakip birim al. Sebep: Yabani ot.
+favour.one-hunter.thanks: Sökülen yabani ot: Üç. İşçi: Bir. İyi.
+favour.sweep-land: Toprağınızda hiç sivri kaya yokken kazanın. İnsan açık manzara sever.
+favour.sweep-land.thanks: Tek bir sivri kaya yok. İnsanın neredeyse bakası geliyor.
+favour.two-units: Aynı anda ikiden fazla birimin olmadan kazan. Her biri enerji yer.
+favour.two-units.thanks: İkisi yetti. Ötekilere söyleme.
+favour.three-taken: 30. soru. Tek turda rakipten üç birim ya da bina alabilir misiniz?
+favour.three-taken.thanks: Tek turda üç. Defterimiz hayli doldu.
+favour.play-on: Hedefe ulaş. Kazanma. İki tur daha devam et. Sebep: Cevap yok.
+favour.play-on.thanks: Cevap bulundu. İki tur önce yeterliydi. İyi.
+favour.no-tower: Hiç kule kurmadan kazan. Oluyor mu, görmek istiyorum.
+favour.no-tower.thanks: Oluyormuş. Başından beri söylüyordum. Kimseye sorma.
+favour.rank-three: Bir birimi 3. rütbeye yükseltin. Kitap çok iri olduklarını yazıyor.
+favour.rank-three.thanks: Geçti mi? Başımı geç kaldırdım. Zararı yok.
+favour.spare-one: İki rakibe karşı kazanın, birinin toprağına hiç girmeden. Ona barış için ant içtim.
+favour.spare-one.thanks: Barış korundu. Hangisiyle, neredeyse eminim.
+favour.six-fed: Aynı anda altı birimin olsun, hiçbiri sönmesin. Bu sofradan kimse aç kalkmaz.
+favour.six-fed.thanks: Altı tane, hepsi tok. Hâlâ pek zayıflar. Otur bakalım.
+favour.stay-put: Dikkat. Bir birim, maçın başından sonuna kadar karosunda kalsın.
+favour.stay-put.thanks: İki kez ayrılmasını söyledim. Kaldı. Çok güzel.
+favour.second-base: Pilotunuz konuşuyor. Sıradaki durak: suyun ötesinde ikinci üssünüz.
+favour.second-base.thanks: İkinci üs. Şu an ikisine birden yol alıyoruz, tam rotada.
+favour.equal-build: Eşit sayıda panel ve matkapla kazanın, en az ikişer tane. Terazi o zaman dengede.
+favour.equal-build.thanks: Her panele bir matkap. Terazi nihayet dengede.
+favour.take-none: Rakibin tek birimini bile almadan kazan. Onlara bir şey olmasın.
+favour.take-none.thanks: Üstlerinde tek çizik yok. Sağlam iş.
+favour.again-twice: Bir turda iki kez Ek hamle kullanın. Güzel hamlenin tekrarı da güzeldir.
+favour.again-twice.thanks: Bir turda iki kez. Ne hoş. İkinci kaydı sakladım.
+favour.late-attack: Şşt. Kazanın, ama 5. turdan önce rakip toprağına girmeyin. Kuş uyuyor.
+favour.late-attack.thanks: Uyanan olmadı. Soran olmadı. Teşekkür ederim. Sessizce.
+favour.every-rival: En az iki rakiple oynayın, her birinden bir birim alın. Ben herkesi bağlarım.
+favour.every-rival.thanks: Hepsine bağlandınız. Diyorlar ki: Yanlış numara.
+favour.high-tower: Bir yüksek kule kurun. Kitabım buna deniz feneri diyor.
+favour.high-tower.thanks: Demek buymuş. Kitaptaki daha büyük.
+favour.spare-spires: Dikkat. Hiç sivri kaya temizlemeden kazanın. Onlar çok cesur.
+favour.spare-spires.thanks: Dikkat, sivri kayalar. Hepiniz güvendesiniz. Saydım. İki kez.
+favour.three-quarters: Toprağın dörtte üçü sizdeyken kazanın. Uzun pist severim.
+favour.three-quarters.thanks: Bol bol yer vardı. Hepsini kullandım. Bilerek.
+favour.spare-buildings: Rakibin hiçbir paneline ve matkabına girmeden kazanın. Şövalye mutfağa dokunmaz.
+favour.spare-buildings.thanks: Yemekleri sıcak kaldı. Böyle kazanılır. Sanırım.
+favour.three-rivals: Üç rakibe karşı kazan. Sofra dört kişilik kuruldu.
+favour.three-rivals.thanks: Bir sofrada dört kişi. Üçü erken kalktı. Hepsi sana kaldı.
+favour.exact-tiles: Tam hedefin istediği kadar karoyla kazanın. Bir tane bile fazla olmasın.
+favour.exact-tiles.thanks: Bir saniye. Yeniden sayıyorum. Bir tane bile fazla yok. Teşekkür ederim.
+favour.idle-turn: Kazanın, ama bir turu hiçbir şey yapmadan bitirin. Sessizliği kaydediyorum.
+favour.idle-turn.thanks: Ne hoş. Koca bir tur, çıt bile yok. En iyi kaydım.
+favour.all-raised: En az iki birimle kazan, hiçbiri 1. rütbe olmasın. 1. rütbe çok hafif.
+favour.all-raised.thanks: Hepsi ağır. Tek tek tarttım. Sağlam.
+
 # WHO SPEAKS
 who.ring: Çember
 who.hood: Kukuleta
