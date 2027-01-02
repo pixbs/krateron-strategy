@@ -24,7 +24,7 @@ say midway kettle glad
 say midway ring thinking
 say midway hood glad
 say midway2 kettle worried
-say midway2 ring calm
+say midway2 ring calm base
 say midway3 kettle alarm
 say midway3 hood low
 say win kettle surprised

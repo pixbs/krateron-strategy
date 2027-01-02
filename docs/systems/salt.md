@@ -54,7 +54,7 @@ Card: Our people went in for a meal. / They are still at the table.
 | midway | Ring, thinking | She gave us 10 energy. We did not order that. |
 | midway | Hood, glad | I did. |
 | midway2 | Kettle, worried | Not that one! He has not finished. |
-| midway2 | Ring, calm | The kitchen gives 2 less now. Look at the table: when her turn ends, somebody gets up. |
+| midway2 | Ring, calm `base` | The kitchen gives 2 less now. Look at the table: when her turn ends, somebody gets up. |
 | midway3 | Kettle, alarm | That was for the second helping! |
 | midway3 | Hood, low | There was a second helping? |
 | win | Kettle, surprised | They are getting up. Was something wrong with the soup? |
