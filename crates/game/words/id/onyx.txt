@@ -4,7 +4,7 @@ galaxy.onyx: Oniks
 galaxy.onyx.loss.1.knight: Bertahan juga. Sedikit. Silakan coba lagi.
 
 planet.75: Sumpah ksatria
-planet.75.card: Empat markas tinggi di depan|menara kecil. Dijaga sedikit.
+planet.75.card: Empat markas tinggi di depan|menara kecil. Dijaga seadanya.
 planet.75.start.1.knight: Berhenti. Planet ini dalam penjagaan saya. Saya bersumpah menjaga satu planet dengan sepenuh hati.
 planet.75.start.2.ring: Planet yang ini?
 planet.75.start.3.knight: Saya hampir yakin. Bentuknya bulat. Jadi semuanya saya jaga. Sedikit-sedikit.

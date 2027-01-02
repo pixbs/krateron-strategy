@@ -58,7 +58,7 @@ planet.110.start.1.commander: Pytanie czwarte. Jak blisko może stać mur? Oto p
 planet.110.start.2.hood: Ale my nigdy nic nie mówimy.
 planet.110.start.3.commander: No właśnie. Dlatego to takie ciekawe.
 planet.110.start.4.ring: Mury pojawiają się z początkiem twoich tur 4 i 7, między iglicami. Tam, gdzie stoi nasz oddział, komendant nic nie zbuduje.
-planet.110.start.5.ring: Tutaj znasz już Taran i Daleki marsz. Nasz oddział rangi 2 wchodzi w wieże, a na naszej ziemi każdy oddział idzie 6 pól.
+planet.110.start.5.ring: Tutaj znasz już Taran i Daleki marsz. Nasz oddział rangi 2 bierze też wieże, a na naszej ziemi każdy oddział idzie 6 pól.
 planet.110.midway.1.commander: Drugi mur. Nie za blisko? Powiedzieliby Państwo, prawda?
 planet.110.midway2.1.hood: Stop. Stop! Czemu nikt tego nie zapisuje?
 planet.110.midway2.2.commander: Proszę wybaczyć, nie pana pytam. Pytam tę cichą osobę.

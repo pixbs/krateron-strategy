@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Tolong pelan-pelan. Jalan ke tangga saya melewati sif si
 planet.54.start.2.hood: Tidur? Sejak kapan?
 planet.54.start.3.lamp: Mereka mulai bekerja kalau hari sudah terang. Sudah sembilan puluh tahun mereka menunggu. Setia sekali.
 planet.54.start.4.lamp: Kalau dua perlima planet ini Anda rebut, mereka bangun. Kalau Anda terlalu lama, juga. Dulu pernah sekali. Waktu itu mereka jengkel.
-planet.54.start.5.ring: Dua perlima itu 14 petak. Jangan menunggu: di awal giliran ke-12 mereka toh bangun. Lalu mereka menyerang dari tiga tempat sekaligus.
+planet.54.start.5.ring: Dua perlima itu 14 petak. Jangan menunggu: di awal giliran ke-12 mereka bangun juga, lalu menyerang dari tiga tempat sekaligus.
 planet.54.midway.1.lamp: Nah, mereka jadi bangun gara-gara Anda.
 planet.54.midway.2.hood: Mereka bertanya apa ini sudah pagi. Ada yang mau menjawab?
 planet.54.midway.3.ring: Belum, dan mereka jengkel. Pertahankan yang sudah kita rebut.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Memangnya ada berapa pagi?
 planet.54.win.3.lamp: Dua. Kata mereka, yang ini lebih buruk.
 planet.54.again.1.lamp: Pelan-pelan. Mereka baru saja tidur lagi.
 planet.54.hardstart.1.lamp: Sekarang mereka mudah terbangun. Selalu ada satu yang berjaga.
-planet.54.hardstart.2.ring: Berarti seperempat planet saja sudah membangunkan mereka: 9 petak, bukan 14. Dan di awal giliran ke-10 mereka toh bangun.
+planet.54.hardstart.2.ring: Berarti seperempat planet saja sudah cukup untuk membangunkan mereka: 9 petak, bukan 14. Dan di awal giliran ke-10 mereka bangun juga.
 planet.54.visit.1.lamp: Mereka masih membicarakan|pagi itu. Sambil tidur.
 
 planet.55: Tangga
