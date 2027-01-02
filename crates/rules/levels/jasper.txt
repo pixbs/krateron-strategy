@@ -1,4 +1,5 @@
 # Jasper, the neighbours. The form of the lines: `map.txt`.
+checked
 star two 10
 
 say loss commander glad
