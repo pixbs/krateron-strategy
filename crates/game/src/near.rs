@@ -106,7 +106,9 @@ impl Near {
                 return true;
             }
             Input::Move { id, .. } | Input::Release { id, .. } | Input::Cancel { id } => is_known(&id),
-            Input::Wheel { .. } | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down) => true,
+            Input::Wheel { .. }
+            | Input::Slide { .. }
+            | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down | Key::Whole) => true,
             _ => false,
         };
         if let Input::Release { id, .. } | Input::Cancel { id } = input {
@@ -272,6 +274,40 @@ mod tests {
             self.place.stands().unwrap().ground(spot).expect("the planet lies there")
         }
 
+        fn press(&mut self, id: u32, [x, y]: [f32; 2]) {
+            self.place.input(&mut self.shared, Input::Press { id, x, y });
+            self.wait(0.04);
+        }
+
+        fn lift(&mut self, id: u32, [x, y]: [f32; 2]) {
+            self.place.input(&mut self.shared, Input::Release { id, x, y });
+            self.wait(0.04);
+        }
+
+        /// Both fingers go round this place, from so far and at this angle to there.
+        fn twist(&mut self, [x, y]: [f32; 2], from: [f32; 2], to: [f32; 2]) {
+            let at = |part: f32, side: f32| {
+                let [far, angle] = [0, 1].map(|i| from[i] + (to[i] - from[i]) * part);
+                [x + far * angle.cos() * side, y - far * angle.sin() * side]
+            };
+            self.press(1, at(0., 1.));
+            self.press(2, at(0., -1.));
+            for i in 1..=15 {
+                for (id, side) in [(1, 1.), (2, -1.)] {
+                    let [x, y] = at(i as f32 / 15., side);
+                    self.place.input(&mut self.shared, Input::Move { id, x, y });
+                }
+                self.wait(0.04);
+            }
+            self.lift(1, at(1., 1.));
+            self.lift(2, at(1., -1.));
+        }
+
+        fn view(&mut self) -> View {
+            self.wait(1.);
+            self.place.stands().unwrap().view()
+        }
+
         fn drag(&mut self, [x, y]: [f32; 2], [right, down]: [f32; 2]) {
             self.place.input(&mut self.shared, Input::Press { id: 1, x, y });
             for i in 1..=10 {
@@ -294,6 +330,84 @@ mod tests {
             hand.drag(AT, [80., 60.]);
             let off = (hand.ground([AT[0] + 80., AT[1] + 60.]) - held).length();
             assert!(off < 1.5, "{scene}: {off} pixels off");
+        }
+    }
+
+    #[test]
+    fn a_match_and_a_planet_of_the_map_know_every_gesture() {
+        for scene in ["goal", "space-won"] {
+            let tap = |hand: &mut Hand| {
+                hand.press(1, AT);
+                hand.lift(1, AT);
+            };
+            let mut twice = Hand::of(scene);
+            tap(&mut twice);
+            tap(&mut twice);
+            let near = twice.view().zoom;
+            assert!(near > 0.4, "{scene}, a double tap: {near}");
+            let aside = [AT[0] + 120., AT[1]];
+            twice.press(1, AT);
+            twice.press(2, aside);
+            twice.lift(1, AT);
+            twice.lift(2, aside);
+            let out = twice.view().zoom;
+            assert!(out < near - 0.3, "{scene}, a tap of two fingers: {near} to {out}");
+
+            let mut slide = Hand::of(scene);
+            tap(&mut slide);
+            slide.drag(AT, [0., 300.]);
+            slide.lift(1, [AT[0], AT[1] + 300.]);
+            assert!(slide.view().zoom > 0.6, "{scene}, a slide after a tap: {:?}", slide.view());
+
+            let mut pinch = Hand::of(scene);
+            pinch.twist(AT, [60., 0.], [140., 0.]);
+            let view = pinch.view();
+            assert!(view.zoom > 0.4 && view.roll.abs() < 10., "{scene}, a pinch: {view:?}");
+
+            let mut twist = Hand::of(scene);
+            twist.twist(AT, [100., 0.], [100., 1.5]);
+            let view = twist.view();
+            assert!(view.zoom < 0.1 && view.roll.abs() > 45., "{scene}, a twist: {view:?}");
+        }
+    }
+
+    #[test]
+    fn a_trackpad_turns_the_planet_and_a_wheel_zooms() {
+        for scene in ALL {
+            let mut hand = Hand::of(scene);
+            let before = hand.view();
+            let middle = |hand: &mut Hand, [right, down]: [i32; 2]| {
+                let stage = hand.place.stands().unwrap();
+                let [x, y, _] = stage.circle().unwrap().map(|at| at as i32);
+                stage.ground((x + right, y + down)).unwrap()
+            };
+            let held = middle(&mut hand, [0, 0]);
+            for _ in 0..10 {
+                hand.place.input(&mut hand.shared, Input::Slide { right: 3., down: 4.5 });
+                hand.wait(0.04);
+            }
+            let view = hand.view();
+            // The ground in the middle goes along: 30 and 45 points, a pixel has one and a half.
+            let off = (middle(&mut hand, [20, 30]) - held).length();
+            assert!(view.zoom == before.zoom && off < 5., "{scene}: {off}, {view:?}");
+            hand.place.input(&mut hand.shared, Input::Wheel { x: AT[0], y: AT[1], notches: 3. });
+            assert!(hand.view().zoom > before.zoom + 0.4, "{scene}");
+        }
+    }
+
+    #[test]
+    fn until_the_first_touch_it_turns_by_itself() {
+        for scene in &ALL[1..] {
+            let mut hand = Hand::of(scene);
+            // The finger that led here lifts, and a phone is turned.
+            hand.place.input(&mut hand.shared, Input::Release { id: 1, x: 390., y: 1400. });
+            hand.place.input(&mut hand.shared, Input::Screen(PHONE));
+            let before = hand.view().lon;
+            assert!((hand.view().lon - before).abs() > 1., "{scene}");
+            hand.press(1, AT);
+            hand.lift(1, AT);
+            let touched = hand.view();
+            assert_eq!(hand.view(), touched, "{scene}");
         }
     }
 

@@ -34,10 +34,11 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Siren => (word!("who.siren"), Some(Who::Siren)),
         Figure::Knight => (word!("who.knight"), Some(Who::Knight)),
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
+        Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
     }
 }
 
-pub(super) fn name(who: Figure) -> &'static str {
+pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
