@@ -31,6 +31,9 @@
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
+#   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
+#                                     home of the first rival that is not basalt decides
+#   colours sand                      its colours, by the same words. No line: the same
 #   when round 5 spires 12 14         something happens midway, once in a match. When:
 #                                       round 5           this round begins, 2 or later
 #                                       land 40           red has 40 % of the land or more
@@ -47,7 +50,7 @@
 #                                       ore red 5         into the store of the largest realm
 #                                       energy red 5      there too
 #                                       fog off
-#                                       colours ash       of the whole planet
+#                                       colours ash       of the whole planet, by the words above
 #                                       nothing           somebody only speaks
 #   say midway machine calm           what is said then: `midway` with the first `when` of the planet, `midway2` with the
 #                                     second, `midway3` with the third. The planet turns to the place first

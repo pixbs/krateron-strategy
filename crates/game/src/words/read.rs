@@ -97,6 +97,12 @@ pub fn read(file: &str) -> Result<Vec<(usize, Line<'_>)>, (usize, String)> {
     Ok(lines)
 }
 
+/// A file without its comments and free lines: all that a game needs.
+pub fn bare(file: &str) -> String {
+    let says = |line: &&str| !line.is_empty() && !line.starts_with('#');
+    file.lines().filter(says).flat_map(|line| [line, "\n"]).collect()
+}
+
 /// The form of a counted word: `one`, `few`, or nothing for all the rest.
 /// Whole numbers by <https://raw.githubusercontent.com/unicode-org/cldr/main/common/supplemental/plurals.xml>.
 pub fn form(language: &str, number: u64) -> &'static str {

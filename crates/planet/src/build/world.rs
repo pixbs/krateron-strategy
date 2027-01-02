@@ -229,7 +229,7 @@ impl World {
             sites,
             zones: Vec::new(),
             blanket: Blanket::Snow,
-            home: Home::Ice,
+            home: Home::ICE,
         };
         world.vary();
         world.join();
@@ -331,7 +331,7 @@ impl World {
             up: small(t.ground.up),
             mid: small(mul(t.ground.up, self.radius + self.level(t.id))),
             owner: self.sites[t.id].side,
-            wood: self.home != Home::Ice && self.sites[t.id].kind == Kind::Spires,
+            wood: self.home.ground != crate::Ground::Ice && self.sites[t.id].kind == Kind::Spires,
         };
         Planet {
             home: self.home,
