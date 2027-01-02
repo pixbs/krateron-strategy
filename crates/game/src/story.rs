@@ -2,7 +2,7 @@
 //! and when.
 
 use planet::build::world::Race;
-use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
+use rules::{Cloud, Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
 
 use crate::free;
 use crate::play::line;
@@ -39,8 +39,14 @@ pub(crate) fn planet(id: u32) -> &'static str {
     words::seen(&format!("planet.{id}")).unwrap_or_default()
 }
 
-pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
-    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
+/// What the player calls a galaxy.
+pub(crate) fn cloud(cloud: &Cloud) -> &'static str {
+    words::seen(&format!("cloud.{}", cloud.id)).unwrap_or_default()
+}
+
+/// What he calls a solar system.
+pub(crate) fn galaxy(galaxy: &'static Galaxy) -> &'static str {
+    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or(&galaxy.id)
 }
 
 /// One line by its name in the file, for the scenes.

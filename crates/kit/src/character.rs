@@ -30,6 +30,8 @@ pub enum Who {
     Kettle,
     Lamp,
     Bellows,
+    Level,
+    Needle,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -143,7 +145,7 @@ struct Figure {
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
 /// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
-static FIGURES: [Figure; Who::Bellows as usize + 1] = [
+static FIGURES: [Figure; Who::Needle as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
@@ -339,6 +341,34 @@ static FIGURES: [Figure; Who::Bellows as usize + 1] = [
         ink: Tone::Snow,
         wave: bellows_wave,
         moves: bellows_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
+        rest: 2,
+        half: 44,
+        high: 13.0,
+        bend: 6.0,
+        seed: 0,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: level_wave,
+        moves: level_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
+        rest: 6,
+        half: 50,
+        high: 20.0,
+        bend: 12.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: needle_wave,
+        moves: needle_moves,
     },
 ];
 
@@ -597,6 +627,53 @@ fn bellows_moves(play: &mut Play, now: &Now) -> usize {
     }
     let stroke = if now.speech.loud.is_some() { 0.24 } else { 0.7 };
     swing(now.seconds / stroke, 3) * 5 + five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2)
+}
+
+/// A rule: one column of three is a mark, every fifth a long one. They rise by quarters, from the middle to both ends
+/// alike.
+fn level_wave(q: f64, t: f64) -> f64 {
+    let column = (q * 2.0).abs();
+    if column % 3.0 != 0.0 {
+        return 0.0;
+    }
+    let runs = (column * 0.25 - t * 6.0).sin().abs() * (0.65 + 0.35 * (column * 0.1 + t * 2.3).sin().abs());
+    (runs * 4.0).ceil() / 4.0 * if column % 15.0 == 0.0 { 1.0 } else { 0.7 }
+}
+
+/// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
+fn level_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
+    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
+}
+
+/// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps
+/// back and runs the same way again.
+fn needle_wave(q: f64, t: f64) -> f64 {
+    let line = q + (t * 15.0 - (t / 2.0).floor() * 9.0).floor();
+    let (note, past) = ((line / 9.0).floor(), (line / 9.0).rem_euclid(1.0));
+    let thread = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    thread * (0.1 + 0.9 * (1.0 - past).powf(1.4) * (0.4 + 0.6 * chance(note * 2.7)))
+}
+
+/// The record turns without end, and the head sways over its needle: five turns × three of the label.
+fn needle_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let every = match now.mood {
+        Mood::Low => 5,
+        _ if speaks => 2,
+        _ => 3,
+    };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let sways = match now.mood {
+        Mood::Glad => (now.seconds / if speaks { 0.4 } else { 1.2 }) as usize % 2,
+        Mood::Low => 0,
+        _ => five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.3),
+    };
+    sways * 3 + play.turn % 3
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

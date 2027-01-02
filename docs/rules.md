@@ -156,7 +156,7 @@ Only in a level that has it. Each side has its own.
 | R-FOG-02 | A tile was never seen, or seen before, or is in sight. In sight: the side sees all that happens there, in the turns of others too. Seen before: it knows the ground, whose it was and what was built there when it was last in sight, and no units. |
 | R-FOG-03 | No unit goes to a tile that its side does not have in sight, and none is bought there. |
 | R-FOG-04 | A rival's tower that guards a tile in sight is known, also where it stands out of sight. So a side always knows why it cannot enter. |
-| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What others have learnt and what they have in store is known to nobody, but for the store of a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
+| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What another side has learnt is known once one has seen land or a unit of it, what it has in store only from a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
 | R-FOG-06 | Who wins is checked with all land, seen or not. The bar shows what the player knows of each side, and how much land was never seen. |
 | R-FOG-07 | The match over, the fog is gone. |
 
@@ -193,7 +193,7 @@ Only in a level that has it. Each side has its own.
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 | R-STAT-05 | Coins buy a look: the units, the buildings or the planet of another race, or a set of colours for the own planet, each once its solar system is won. What can be spent is counted too: the coins less what was paid. A price that changes later changes nothing that was bought. The last look costs nothing, it comes with the win of Krateron. No look changes a rule, a price in a match or what a rival does. |
 | R-STAT-06 | Score of a try on the weekly planet that was won: as R-STAT-03, but turns under `par` add as large a part of 50 as they are of `par`, cut toward zero. So it can be over 100. A lost try has 0. |
-| R-STAT-07 | A planet of the campaign has four lights: it was won, it was won in `par` turns at most, it was won with no own unit lost, it was won hard. Each can come from another win, the second and third from a hard one too, and none goes out again. |
+| R-STAT-07 | The save counts two more things for each planet of the campaign: that it was won in `par` turns at most, and that it was won with no own unit lost. Each can come from another win, a hard one too, and none is lost again. No screen shows them. |
 
 ## What a level can set
 

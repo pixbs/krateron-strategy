@@ -41,7 +41,6 @@ const COMES: f64 = -40.;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Item {
     Guide,
-    Free,
     Play,
 }
 
@@ -53,8 +52,6 @@ pub(crate) struct Title {
     map: Map,
     /// The campaign is done: twice as many trails.
     done: bool,
-    /// Free play was given.
-    free: bool,
     /// Where the star leads.
     to: Go,
     /// Milliseconds since it stands here, and since it began to leave.
@@ -101,7 +98,6 @@ impl Title {
             near,
             map,
             done: given.contains(&"end"),
-            free: given.contains(&"free"),
             to,
             time: 0.,
             leaves: None,
@@ -126,11 +122,10 @@ impl Title {
             return Vec::new();
         }
         let key = |sign, word| Cap { sign, word, room: ALONE, ms: self.sky * 1000., ..Cap::default() };
-        let mut keys = vec![(Item::Guide, key("guide", word!("key.guide")))];
-        if self.free {
-            keys.push((Item::Free, key("free", word!("key.free"))));
-        }
-        keys.push((Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }));
+        let keys = [
+            (Item::Guide, key("guide", word!("key.guide"))),
+            (Item::Play, Cap { form: Form::Star, state: State::Next, ..key("", word!("key.play")) }),
+        ];
         let main = places(zones, Main::Outside(keys.len() as i32), Row::None, &Told::default()).main;
         keys.into_iter().zip(main).map(|((item, key), place)| (item, key, place)).collect()
     }
@@ -145,7 +140,6 @@ impl Title {
         shared.output.sounds.push(Sound::Tap);
         match item {
             Item::Guide => self.go = Some(Go::Guide(None)),
-            Item::Free => self.go = Some(Go::Free),
             Item::Play => self.leaves = Some(0.),
         }
     }
@@ -402,14 +396,11 @@ mod tests {
     }
 
     #[test]
-    fn its_keys_lead_to_the_guide_and_to_free_play_once_it_was_given() {
+    fn its_key_leads_to_the_guide() {
         let (mut shared, mut title, mut picture) = begin(&won());
         assert_eq!(title.controls(&shared).len(), 2);
-        title.free = true;
-        for (control, go) in [(0, Go::Guide(None)), (1, Go::Free)] {
-            title.press(&mut shared, control);
-            assert_eq!(title.frame(&mut shared, FRAME, &mut picture).go, Some(go));
-        }
+        title.press(&mut shared, 0);
+        assert_eq!(title.frame(&mut shared, FRAME, &mut picture).go, Some(Go::Guide(None)));
         assert_eq!(title.frame(&mut shared, FRAME, &mut picture).go, None);
     }
 
