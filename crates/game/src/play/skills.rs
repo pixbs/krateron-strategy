@@ -75,7 +75,16 @@ pub(crate) fn drawing(skill: Skill) -> &'static str {
         Skill::Deep => "deep",
         Skill::Tower => "tower",
         Skill::High => "high-tower",
-        _ => unreachable!("no level lists it yet: {skill}"),
+        Skill::Gate => "gate",
+        Skill::Walk => "walk",
+        Skill::Ram => "ram",
+        Skill::Landing => "landing",
+        Skill::Bright => "bright",
+        Skill::Ember => "ember",
+        Skill::Gardener => "gardener",
+        Skill::Salvage => "salvage",
+        Skill::Barter => "barter",
+        Skill::Callup => "callup",
     }
 }
 
@@ -92,7 +101,16 @@ pub(crate) fn name(skill: Skill) -> Named {
         Skill::Deep => named!("skill.deep-drill"),
         Skill::Tower => named!("skill.tower"),
         Skill::High => named!("skill.high-tower"),
-        _ => unreachable!("no level lists it yet: {skill}"),
+        Skill::Gate => named!("skill.gate"),
+        Skill::Walk => named!("skill.long-walk"),
+        Skill::Ram => named!("skill.ram"),
+        Skill::Landing => named!("skill.landing"),
+        Skill::Bright => named!("skill.bright-panels"),
+        Skill::Ember => named!("skill.ember"),
+        Skill::Gardener => named!("skill.gardener"),
+        Skill::Salvage => named!("skill.salvage"),
+        Skill::Barter => named!("skill.barter"),
+        Skill::Callup => named!("skill.call-up"),
     }
 }
 
@@ -109,7 +127,16 @@ pub(crate) fn line(skill: Skill) -> &'static str {
         Skill::Deep => word!("skill-text.deep-drill"),
         Skill::Tower => word!("skill-text.tower"),
         Skill::High => word!("skill-text.high-tower"),
-        _ => unreachable!("no level lists it yet: {skill}"),
+        Skill::Gate => word!("skill-text.gate"),
+        Skill::Walk => word!("skill-text.long-walk"),
+        Skill::Ram => word!("skill-text.ram"),
+        Skill::Landing => word!("skill-text.landing"),
+        Skill::Bright => word!("skill-text.bright-panels"),
+        Skill::Ember => word!("skill-text.ember"),
+        Skill::Gardener => word!("skill-text.gardener"),
+        Skill::Salvage => word!("skill-text.salvage"),
+        Skill::Barter => word!("skill-text.barter"),
+        Skill::Callup => word!("skill-text.call-up"),
     }
 }
 
