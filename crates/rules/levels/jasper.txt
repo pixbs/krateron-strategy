@@ -1,0 +1,248 @@
+# Jasper, the neighbours. The form of the lines: `map.txt`.
+checked
+star two 10
+
+say loss commander glad
+
+level 93
+coins 2
+par 8
+say start commander calm
+say start ring calm
+say start lady calm
+say start commander calm
+say start commander worried
+say claim ring thinking
+say midway commander worried
+say midway ring surprised
+say midway commander calm
+say win commander glad
+say win lady calm
+say win commander low
+say win lady calm
+say again commander low
+say hardstart commander worried
+say hardstart ring low
+say visit lady glad
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+race blue fortress shell
+ground sand
+colours rust
+spread 5
+goal land 55 turns 3
+stock red 6 8
+stock blue 6 8
+rival blue random hostility 30
+land 0-10 15-16 19-20 22 24 61 60 148 62 59 147 149 56 57 54 52 53 143 51 160 18 100 34 98 17
+red 148 61 60 62 59
+blue 2 1 6 7 3 22 19 5 15 10 20 0 8 4 24
+base 148 2
+red rank1 60 61
+blue rank1 1 7 22 10
+when round 4 give blue 8 4 24
+when round 4 tower 8 4 24
+hard when round 2 give blue 8 4 24
+hard when round 2 tower 8 4 24
+hard learnt blue rank2
+hard blue rank1 7 10
+hard blue rank2 1 22
+hard rival blue random hostility 80
+hard stock red 7 8
+hard par 11
+
+level 94
+after 93
+coins 2
+par 7
+say start ring calm
+say start commander calm
+say start hood thinking
+say start commander glad
+say start ring thinking
+say midway lady thinking
+say midway lady calm
+say midway hood surprised
+say midway lady calm
+say win lady glad
+say win commander low
+say win lady thinking
+say win commander glad
+say again commander glad
+say hardstart commander calm
+say hardstart ring low
+say visit commander glad
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage barter callup
+learnt red rank2
+learnt blue salvage barter callup
+race blue shell fortress
+ground pearl
+colours rust
+spread 5
+goal land 60 turns 3
+stock red 10 10
+stock blue 1 2
+rival blue short hostility 20
+land 0-4 5-8 61 15 19 22 24 60 45 9-11 65 46 12 13 68 66 29 16 20 23 58 17 18 21 32 34 51 55 100
+red 17 18 21 32 34 51 55 100
+blue 0-4 5-8 61 15 19 22 24 60 9-11
+base 18 10
+panels 9 11
+red rank1 17 21
+red rank2 32 55
+blue rank1 0-4 5-8 61 15 19 22 24 60
+when land 40 blue rank1 46 12 13 68 66
+hard blue 0-4 5-8 61 15 19 22 24 60 9-11 45 65 12
+hard blue rank1 1 3 5-8 61 15 19 22 24 60 45 65 12
+hard blue rank2 0 2 4
+hard rival blue short hostility 80
+hard stock red 12 10
+hard stock blue 0 2
+hard red rank2 32 55 21 17
+hard red rank1
+hard par 6
+
+level 95
+after 93
+coins 2
+say start commander worried
+say start commander calm
+say start hood surprised
+say start commander glad
+say start ring calm
+say start ring thinking
+say rival lady calm
+say midway commander glad
+say midway commander worried
+say midway ring thinking
+say win commander glad
+say win lady calm
+say win commander surprised
+say win lady calm
+say win hood thinking
+say again lady calm
+say hardstart commander worried
+say hardstart ring low
+say visit lady calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 salvage barter callup
+learnt red rank2
+learnt blue rank2 salvage barter callup
+race red fortress
+race blue shell fortress
+ground sand
+colours rust
+spread 0
+goal hold 10
+stock red 7 6
+stock blue 4 6
+rival blue short hostility 80
+land 0-11 15-16 19-20 22-24 12-14 68 46 70 17 21 18 55 32 34
+red 2 1 6 7 3 22 19 0 11 23 9 16 4
+blue 14 12 13 70 18 17 21 34
+base 2 12 21
+tower 11 23 13 17
+high 0
+drill 1
+red rank1 6 19 3
+blue rank1 14 70 18 34
+wave 3 blue rank1 9 16 46 32
+wave 5 blue rank1 5 15 4
+wave 5 blue rank2 10 20
+wave 7 blue rank2 9 16 4
+wave 7 blue rank3 46 32
+wave 9 blue rank2 5 15 8 24
+wave 9 blue rank3 46 32 4
+when round 6 energy red 9
+hard goal hold 12
+hard stock red 8 7
+hard stock blue 6 8
+hard wave 3 blue rank1 9 16 46 32 4 68
+hard wave 5 blue rank1 5 15 4 46 32
+hard wave 5 blue rank2 10 20
+hard wave 7 blue rank2 9 16 4 8 24
+hard wave 7 blue rank3 46 32
+hard wave 9 blue rank2 5 15 10 20 8
+hard wave 9 blue rank3 46 32 4
+hard wave 11 blue rank3 9 16
+hard wave 11 blue rank2 46 32 4
+
+level 96
+after 94 95
+gives callup
+coins 2
+par 11
+say start lady calm
+say start commander calm
+say start commander worried
+say start lady calm
+say start ring thinking
+say midway commander angry
+say midway commander calm
+say midway2 lady angry
+say midway2 lady calm
+say win ring calm
+say win lady low
+say win commander low
+say win hood thinking
+say win commander calm
+say win lady thinking
+say win commander glad
+say win ring glad
+say win hood glad
+say win lady calm
+say again commander glad
+say hardstart lady calm
+say hardstart commander calm
+say hardstart ring low
+say visit commander glad
+planet 5
+allow unit
+skills red rank2 panels drill
+skills yellow rank2
+skills green rank2 salvage barter callup
+learnt red rank2
+learnt green salvage barter callup
+race yellow fortress shell
+race green shell fortress
+ground sand
+colours rust
+spread 5
+goal land 50 turns 3
+stock red 7 10
+stock yellow 2 8
+rival yellow short hostility 40
+stock green 2 8
+rival green short hostility 40
+land 0-2 5-19 21-24 26-36 41 45 48 66-68 88-92 96 97 224 223 226 225 51 56 100 85 86
+red 224 5 91 90 92 89 223 226
+yellow 12 11 7 8 13 16 15 14 9 67 68 18 19 17
+green 27 22 26 30 31 28 23 41 45 48 24 29 32 21
+base 224 12 27
+tower 14 9
+red rank1 91 90 5
+yellow rank1 7 16 13
+green rank1 26 30 31 28 23 22 21 32
+when tile 12 taken yellow rank1 66 67 68 18 19 11
+when tile 27 taken tower 45 24
+hard learnt yellow rank2
+hard learnt green rank2 salvage barter callup
+hard yellow 12 11 7 8 13 16 15 14 9 67 68 18 19 17 66 6 100 10
+hard green 27 22 26 30 31 28 23 41 45 48 24 29 32 21 34 85 33 0
+hard stock red 12 10
+hard rival yellow short hostility 60
+hard rival green short hostility 60
+hard stock yellow 0 6
+hard stock green 0 6
+hard red rank2 5
+hard red rank1 91 90
+hard goal land 54 turns 3
+hard par 11

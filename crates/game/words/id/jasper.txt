@@ -1,0 +1,99 @@
+# The neighbours. "Dia" is he and she: a talk names Nyonya or Komandan first. The Lady says "saya": "kami" is the two of
+# them, or the player's side.
+galaxy.jasper: Jasper
+galaxy.jasper.loss.1.commander: Percobaan yang bagus. Besok datang lagi, ya. Kami berdua pasti masih bertengkar.
+
+planet.93: Benteng terbuka
+planet.93.card: Nyonya tinggal di benteng|Komandan. Menaranya dibuang.
+planet.93.start.1.commander: Selamat pagi. Kuncinya tertukar. Sekarang saya tinggal di cangkang putih, dan Nyonya di benteng saya.
+planet.93.start.2.ring: Kalau begitu, tukar kembali saja.
+planet.93.start.3.lady: Tentu saja tidak.
+planet.93.start.4.commander: Sama sekali tidak. Tapi menara-menara saya dia singkirkan. Katanya menghalangi pemandangan.
+planet.93.start.5.commander: Sudikah Anda menyerang benteng itu? Harus ada yang menunjukkan padanya apa gunanya tembok.
+planet.93.claim.1.ring: Tak ada menara, dan ada jalan pendek ke dalam. Ini tak mirip benteng. Masuklah sebelum ada yang membetulkannya.
+planet.93.midway.1.commander: Maafkan saya. Saya tidak tega melihatnya. Tiga menara sudah saya kirim kembali, ke jalan pendek. Yang kecil-kecil.
+planet.93.midway.2.ring: Anda sendiri yang meminta kami menyerang. Sekarang jalan pendeknya tertutup.
+planet.93.midway.3.commander: Serangan sungguhan. Kalau tidak ada yang melawan, itu cuma jalan-jalan.
+planet.93.win.1.commander: Anda sudah di dalam. Dan dia sama sekali tidak melawan. Satu perintah pun tidak ada.
+planet.93.win.2.lady: Di rumah sendiri orang tidak berteriak-teriak.
+planet.93.win.3.commander: Itu rumah saya.
+planet.93.win.4.lady: Dulu. Omong-omong, prajurit Anda berdiri di teras saya. Berbaris. Mohon ada yang mengurusnya.
+planet.93.again.1.commander: Selamat pagi. Tiga menara saya masih berdiri. Nyonya menggantungkan sesuatu di situ. Jangan beri tahu saya apa.
+planet.93.hardstart.1.commander: Tidur saya tidak nyenyak. Jadi kali ini menaranya langsung saya kirim.
+planet.93.hardstart.2.ring: Jalan pendek sudah tertutup sejak giliran 2. Dan dua unit Nyonya sekarang pangkat 2.
+planet.93.visit.1.lady: Menaranya saya beri tirai.|Komandan jangan sampai tahu.
+
+# Rows of soldiers.
+planet.94: Barisan prajurit
+planet.94.card: Lima belas prajurit Komandan|di teras Nyonya. Berbaris.
+planet.94.start.1.ring: Ada surat dari Nyonya. “Prajurit Komandan berdiri di teras saya. Berbaris. Mohon disingkirkan. Hormat kami.”
+planet.94.start.2.commander: Rumah tanpa satu tembok pun. Jadi saya rekrut semua orang. Merekalah temboknya.
+planet.94.start.3.hood: Semua orang itu berapa?
+planet.94.start.4.commander: Lima belas. Besok tambah lagi.
+planet.94.start.5.ring: Harga unitnya paling tinggi 4 bijih. Semuanya pangkat 1: tak bisa merebut unit. Tapi tiap petak yang kosong mereka rebut.
+planet.94.midway.1.lady: Tunggu. Tiga baris. Teras itu pantasnya empat. Sakit mata melihatnya.
+planet.94.midway.2.lady: Saya sudah meminta Komandan menambah satu baris lagi.
+planet.94.midway.3.hood: Malah ditambah? Kami sedang menyingkirkan mereka.
+planet.94.midway.4.lady: Saya tahu. Tapi tiga baris lebih parah daripada empat.
+planet.94.win.1.lady: Terasnya kosong. Pemandangannya juga kosong lagi. Sempurna.
+planet.94.win.2.commander: Padahal mereka berdiri begitu rapi. Anda lihat barisannya?
+planet.94.win.3.lady: Saya lihat. Barisannya lurus.
+planet.94.win.4.commander: Lurus. Dia bilang lurus. Catat itu.
+# "Apel pagi" is the morning muster of soldiers, in rows.
+planet.94.again.1.commander: Selamat pagi. Anda tepat waktu untuk apel pagi. Silakan berdiri di samping. Barisannya sudah pas sekali.
+planet.94.hardstart.1.commander: Pasukan cadangan sudah saya panggil. Cadangannya cadangan juga.
+planet.94.hardstart.2.ring: Sekarang delapan belas. Tiga di antaranya pangkat 2, dan yang itu bisa merebut unit.
+planet.94.visit.1.commander: Barisannya lengkap lagi.|Nyonya melirik. Saya lihat.
+
+planet.95: Rindu rumah
+planet.95.card: Prajurit Komandan rindu rumah.|Jaga bentengnya 10 giliran.
+planet.95.start.1.commander: Selamat pagi. Prajurit saya rindu rumah. Mereka ingin kembali ke benteng. Malam ini juga.
+planet.95.start.2.commander: Saya tidak. Sudikah Anda menjaganya dari mereka? Sepuluh giliran saja, lalu mereka menyerah.
+planet.95.start.3.hood: Waktu itu kamu malah minta kami menyerangnya.
+planet.95.start.4.commander: Betul. Dan benteng itu jatuh, temboknya tidak dijaga siapa pun. Sekarang saya ingin melihatnya bertahan. Sekali dalam seratus tahun.
+planet.95.start.5.ring: Satu markas harus bertahan 10 giliran. Menaranya milik kita: dua menahan pangkat 1 dan 2, yang tinggi menahan semua selama ada energi.
+planet.95.start.6.ring: Jaga juga tiga petak di depan celahnya. Kalau mereka menguasai sebagian besar lahan selama 3 giliran, mereka juga menang.
+# What a maid says at the door.
+planet.95.rival.1.lady: Nyonya sedang tidak di rumah. Kalau mereka bertanya: Nyonya sedang tidak di rumah.
+planet.95.midway.1.commander: Jadi begini rupanya kalau benteng bertahan. Luar biasa. Seratus tahun, dan tidak ada yang datang melihatnya.
+planet.95.midway.2.commander: Menara tinggi Anda tadi berkedip. Sudah saya kirimi energi. Tembok jangan sampai padam.
+planet.95.midway.3.ring: Dia membantu siapa pun yang ada di balik temboknya.
+planet.95.win.1.commander: Mereka menyerah. Sekarang mereka duduk di pasir sambil bernyanyi.
+planet.95.win.2.lady: Mereka boleh datang tiap hari Minggu. Lewat gerbang, satu per satu.
+planet.95.win.3.commander: Anda mengizinkan mereka masuk?
+# "Berhati batu" is to have no heart, "kepala batu" is stubborn, and the Commander has a head of stone.
+planet.95.win.4.lady: Saya tidak berhati batu.
+planet.95.win.5.hood: Kalau dia, kepala batu.
+planet.95.again.1.lady: Ini bukan hari Minggu. Tapi untuk Anda, Nyonya ada di rumah.
+planet.95.hardstart.1.commander: Mereka berkirim surat ke kampung. Sekarang pasukan cadangan ikut datang.
+planet.95.hardstart.2.ring: Kali ini 12 giliran, dan tiap gelombang lebih besar.
+# Shoes stay at the door: what a good guest does here.
+planet.95.visit.1.lady: Tiap Minggu, satu per satu.|Sepatunya dilepas di pintu.
+
+planet.96: Tetangga sebelah
+planet.96.card: Dua tetangga, dan kamu di|tengah. Keduanya minta tolong.
+planet.96.start.1.lady: Komandan membangun tembok di teras saya. Tembok rendah. Katanya itu bangku.
+# A house has windows in its "tembok" too: here it is the wall of a fortress.
+planet.96.start.2.commander: Nyonya membuat jendela di tembok luar saya. Jendela. Di tembok benteng.
+planet.96.start.3.commander: Sudikah Anda mengurus Nyonya?
+planet.96.start.4.lady: Saya baru saja mau meminta hal yang sama. Tolong urus Komandan.
+planet.96.start.5.ring: Keduanya meminta, dan keduanya akan menonton. Apa pun yang kamu lakukan pada yang satu, yang lain pasti berkomentar.
+planet.96.midway.1.commander: Itu rumah seorang nyonya. Ke rumah seorang nyonya, orang tidak masuk begitu saja.
+planet.96.midway.2.commander: Saya minta Anda mengurusnya. Bukan menyerbunya. Enam prajurit sudah saya rekrut untuknya.
+planet.96.midway2.1.lady: Seorang prajurit tua menunggu tamu selama seratus tahun. Dan Anda bahkan tidak mengetuk pintu.
+planet.96.midway2.2.lady: Saya sudah mendirikan dua menara untuknya. Dia tidak akan mengaku, tapi tidurnya jadi lebih nyenyak.
+planet.96.win.1.ring: Kedua rumah sudah terbuka. Sekarang mau tukar kembali?
+planet.96.win.2.lady: Tidak. Dari balik temboknya tidak terlihat apa-apa sama sekali. Sempurna.
+planet.96.win.3.commander: Tidak. Tanpa tembok, ada yang datang. Setiap hari. Saya cuma tidak enak mengatakannya.
+planet.96.win.4.hood: Lalu kenapa kalian mengeluh?
+planet.96.win.5.commander: Pindah rumah, ya mengeluh. Memang begitu adatnya.
+planet.96.win.6.lady: Jendela di temboknya menghadap bangku di teras saya. Orang bisa duduk di situ. Pukul empat.
+planet.96.win.7.commander: Sekarang saya bisa melihat siapa yang datang. Tidak perlu pasukan. Ambillah rekrutan saya: harga unit baru paling tinggi 4 bijih.
+planet.96.win.8.ring: Itu keahlian Rekrutan. Sekarang kamu bisa mempelajarinya.
+planet.96.win.9.hood: Pukul empat aku datang.
+planet.96.win.10.lady: Anda tidak diundang.
+planet.96.again.1.commander: Selamat siang. Anda datang terlalu awal. Bangkunya kosong sampai pukul empat. Silakan duduk.
+planet.96.hardstart.1.lady: Kami bertengkar. Soal tinggi bangkunya.
+planet.96.hardstart.2.commander: Itu tembok.
+planet.96.hardstart.3.ring: Jadi keduanya bersenjata lagi, dan keduanya mulai dengan lahan lebih luas.
+planet.96.visit.1.commander: Pukul empat kami di jendela.|Andalah pemandangannya.
