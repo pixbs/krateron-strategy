@@ -251,89 +251,89 @@ sky.she-sits.win.1.kettle: One whole bowl, sitting down. It was thin and a littl
 sky.one-bed-short.name.1: One bed short
 sky.one-bed-short.name.2: The level plate
 sky.one-bed-short.card: One bed is missing at home.|Level looks for level ground.
-sky.one-bed-short.start.1.ring: Good day. We are one bed short at home, and a bed must stand level. These plates are: I need most of them, to find the most level one.
-sky.one-bed-short.win.1.ring: I found the most level plate. I lay down on the bed to check it. It is level. I slept. That was not planned.
+sky.one-bed-short.start.1.level: Good day. We are one bed short at home, and a bed must stand level. These plates are: I need most of them, to find the most level one.
+sky.one-bed-short.win.1.level: I found the most level plate. I lay down on the bed to check it. It is level. I slept. That was not planned.
 
 sky.the-bubble.name.1: The heavy side
 sky.the-bubble.name.2: The leaning house
 sky.the-bubble.card: The house at home leans.|So does Level's bubble.
-sky.the-bubble.start.1.ring: Good day. At home all sit on one side, so the house leans, and my bubble with it. I need weight for the other side: much ore, each turn.
-sky.the-bubble.win.1.ring: The bubble stands in the middle. One moment. They have all come over to look at it. Now it leans the other way.
+sky.the-bubble.start.1.level: Good day. At home all sit on one side, so the house leans, and my bubble with it. I need weight for the other side: much ore, each turn.
+sky.the-bubble.win.1.level: The bubble stands in the middle. One moment. They have all come over to look at it. Now it leans the other way.
 
 sky.no-remainder.name.1: No remainder
 sky.no-remainder.name.2: An even planet
 sky.no-remainder.card: Level wants an even planet.|One owner, nothing left over.
-sky.no-remainder.start.1.ring: Good day. A shared planet never comes out even, and one with one owner always does. Would you take all of it, down to the last base?
-sky.no-remainder.win.1.ring: One owner, no remainder. Even. One moment. They ask if they may come back. Then it is odd again. I have said yes.
+sky.no-remainder.start.1.level: Good day. A shared planet never comes out even, and one with one owner always does. Would you take all of it, down to the last base?
+sky.no-remainder.win.1.level: One owner, no remainder. Even. One moment. They ask if they may come back. Then it is odd again. I have said yes.
 
 sky.until-morning.name.1: Until morning
 sky.until-morning.name.2: Soft steps
 sky.until-morning.card: Needle records a whole night.|If the base falls, it jumps.
-sky.until-morning.start.1.ring: Recording: a night on the black plates, take one. Not a sound, please. If the base falls, the needle jumps, and I begin again.
-sky.until-morning.win.1.ring: Lovely. I have the whole night, and somebody creeping round the base until morning. Very soft steps. I keep them in.
+sky.until-morning.start.1.needle: Recording: a night on the black plates, take one. Not a sound, please. If the base falls, the needle jumps, and I begin again.
+sky.until-morning.win.1.needle: Lovely. I have the whole night, and somebody creeping round the base until morning. Very soft steps. I keep them in.
 
 sky.the-chord.name.1: One long note
 sky.the-chord.name.2: The humming ice
 sky.the-chord.card: One panel hums. Many hum a|chord. Needle wants it.
-sky.the-chord.start.1.ring: Softly, please. One panel hums thinly, but many on ice make a chord. I want it on record, and a chord wants much energy, every turn.
-sky.the-chord.win.1.ring: There. The whole planet hums one note. It is a little flat. I would not change it.
+sky.the-chord.start.1.needle: Softly, please. One panel hums thinly, but many on ice make a chord. I want it on record, and a chord wants much energy, every turn.
+sky.the-chord.win.1.needle: There. The whole planet hums one note. It is a little flat. I would not change it.
 
 sky.silence-on-sand.name.1: Silence on sand
 sky.silence-on-sand.name.2: A quiet dune
 sky.silence-on-sand.card: Needle has your silence on|ice. He wants it on sand.
-sky.silence-on-sand.start.1.ring: I have your silence on ice, and it is my best record. Now I would like it on sand. Take most of this planet, or the others talk into it.
-sky.silence-on-sand.win.1.ring: Take one. Lovely. On sand your silence is a little warmer. I thought it would be. Nobody else will hear the difference.
+sky.silence-on-sand.start.1.needle: I have your silence on ice, and it is my best record. Now I would like it on sand. Take most of this planet, or the others talk into it.
+sky.silence-on-sand.win.1.needle: Take one. Lovely. On sand your silence is a little warmer. I thought it would be. Nobody else will hear the difference.
 
 sky.the-railing.name.1: The railing
 sky.the-railing.name.2: Mind the ice
 sky.the-railing.card: All ice, and people slip.|Bellows has a long railing.
-sky.the-railing.start.1.ring: All ice here, and people slip. I made a railing for home, too long: it goes round most of a planet. Take that much, and I put it up.
-sky.the-railing.win.1.ring: It is up. Nobody can slip off the planet now. Do not laugh. Has anybody ever checked?
+sky.the-railing.start.1.bellows: All ice here, and people slip. I made a railing for home, too long: it goes round most of a planet. Take that much, and I put it up.
+sky.the-railing.win.1.bellows: It is up. Nobody can slip off the planet now. Do not laugh. Has anybody ever checked?
 
 sky.six-hooks.name.1: Six hooks
 sky.six-hooks.name.2: The hot plate
 sky.six-hooks.card: Six hooks at home, and many|coats. Bellows forges more.
-sky.six-hooks.start.1.ring: At home the coats lie on the floor: we have six hooks. These plates are hot enough to forge on. I need only ore, a good deal each turn.
-sky.six-hooks.win.1.ring: Hooks for all. Each one holds an anvil. I tried. The wall came down. The hook is fine. Safe.
+sky.six-hooks.start.1.bellows: At home the coats lie on the floor: we have six hooks. These plates are hot enough to forge on. I need only ore, a good deal each turn.
+sky.six-hooks.win.1.bellows: Hooks for all. Each one holds an anvil. I tried. The wall came down. The hook is fine. Safe.
 
 sky.weighs-nothing.name.1: Light as a leaf
 sky.weighs-nothing.name.2: Up and away
 sky.weighs-nothing.card: Bellows made heavy things.|Now he wants a light one.
-sky.weighs-nothing.start.1.ring: I have only made heavy things. Now I want one that weighs nothing. The forge must be very hot for it: energy, a great deal each turn.
-sky.weighs-nothing.win.1.ring: It weighed nothing. The wind here took it out of my hand at once. Gone. So it worked. And nobody stood under it. Safe.
+sky.weighs-nothing.start.1.bellows: I have only made heavy things. Now I want one that weighs nothing. The forge must be very hot for it: energy, a great deal each turn.
+sky.weighs-nothing.win.1.bellows: It weighed nothing. The wind here took it out of my hand at once. Gone. So it worked. And nobody stood under it. Safe.
 
 sky.still-water.name.1: The still water
 sky.still-water.name.2: Nobody looks
 sky.still-water.card: Cage's bird likes the water.|Nobody is to look at it.
-sky.still-water.start.1.ring: Psst. The bird likes to see itself in this still water, and nobody else may look. Most of the planet, please, and your people look away.
-sky.still-water.win.1.ring: It looked into the water for an hour. I heard it turn round twice. Then it sang. I think it likes what it saw.
+sky.still-water.start.1.cage: Psst. The bird likes to see itself in this still water, and nobody else may look. Most of the planet, please, and your people look away.
+sky.still-water.win.1.cage: It looked into the water for an hour. I heard it turn round twice. Then it sang. I think it likes what it saw.
 
 sky.it-sleeps.name.1: Do not look up
 sky.it-sleeps.name.2: A warm roof
 sky.it-sleeps.card: The bird sleeps on your base.|Cage asks: do not look up.
-sky.it-sleeps.start.1.ring: Psst. It sleeps on the roof of your base, where the plates are warm. Keep the base standing until it wakes, and do not look up.
-sky.it-sleeps.win.1.ring: It slept to the end and flew off rested. Nobody saw it: the people here only looked at you. You bear that so well. It never could.
+sky.it-sleeps.start.1.cage: Psst. It sleeps on the roof of your base, where the plates are warm. Keep the base standing until it wakes, and do not look up.
+sky.it-sleeps.win.1.cage: It slept to the end and flew off rested. Nobody saw it: the people here only looked at you. You bear that so well. It never could.
 
 sky.small-bell.name.1: A small bell
 sky.small-bell.name.2: By ear
 sky.small-bell.card: Cage may not look at the bird.|He wants a bell on the door.
-sky.small-bell.start.1.ring: Psst. I may not look when it comes in, so I would like to hear it: a small bell on the door. It takes many tries and much ore each turn.
-sky.small-bell.win.1.ring: The bell rang in the night. Once. I did not look. I have never been so glad of a noise.
+sky.small-bell.start.1.cage: Psst. I may not look when it comes in, so I would like to hear it: a small bell on the door. It takes many tries and much ore each turn.
+sky.small-bell.win.1.cage: The bell rang in the night. Once. I did not look. I have never been so glad of a noise.
 
 sky.never-calls.name.1: The long cord
 sky.never-calls.name.2: Poles in the wind
 sky.never-calls.card: Your other half never calls.|Plug lays them a line.
-sky.never-calls.start.1.ring: Your other half lives here and never calls home. They say there is no line. I lay one now, across most of this planet: take that much.
-sky.never-calls.win.1.ring: You are through. The line stands. They say they will call next week. I said: you are calling now. It rings.
+sky.never-calls.start.1.plug: Your other half lives here and never calls home. They say there is no line. I lay one now, across most of this planet: take that much.
+sky.never-calls.win.1.plug: You are through. The line stands. They say they will call next week. I said: you are calling now. It rings.
 
 sky.new-socket.name.1: No number yet
 sky.new-socket.name.2: A new socket
 sky.new-socket.card: The people here hide. Plug|wants them on the line.
-sky.new-socket.start.1.ring: The people here are on no line and say they like it so. They are wrong. A new socket wants current: panels, and much energy each turn.
-sky.new-socket.win.1.ring: They are through. They say: who gave you this number? I said: you are welcome. One moment. They have more to say.
+sky.new-socket.start.1.plug: The people here are on no line and say they like it so. They are wrong. A new socket wants current: panels, and much energy each turn.
+sky.new-socket.win.1.plug: They are through. They say: who gave you this number? I said: you are welcome. One moment. They have more to say.
 
 sky.a-call-for-plug.name.1: A call for Plug
 sky.a-call-for-plug.name.2: Please hold
 sky.a-call-for-plug.card: Somebody will call Plug back.|The officers pick up first.
-sky.a-call-for-plug.start.1.ring: Somebody will call me back, they say: me. The officers here pick up every call on their land. Take most of it, so that it rings with me.
-sky.a-call-for-plug.win.1.ring: It rang, and it was for me. They say they had the wrong number. I kept them on for an hour. They will call again: I have their number.
+sky.a-call-for-plug.start.1.plug: Somebody will call me back, they say: me. The officers here pick up every call on their land. Take most of it, so that it rings with me.
+sky.a-call-for-plug.win.1.plug: It rang, and it was for me. They say they had the wrong number. I kept them on for an hour. They will call again: I have their number.

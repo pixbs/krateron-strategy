@@ -287,6 +287,10 @@ goal.you-make-energy: 現在{energy}點。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下對手的每一格土地。
 goal.left: 還剩{tiles}格。
+goal.hold-out: 守住基地{turns}回合就贏。
+goal.turns-left left=0: 守住了。
+goal.turns-left: 還剩{left}回合。
+wave.text: 下回合會來到這裡。要是這裡已經有小隊或建築，就來不了。
 
 # What rivals took since the last turn.
 lost.name: 你的損失
@@ -495,6 +499,7 @@ guide-name.skills: 技能
 guide-name.bases: 基地
 guide-name.towers: 塔
 guide-name.win: 輸贏
+guide-name.hold-out: 堅守
 guide.land: 小隊每回合可以拿下一格，只能拿緊鄰自己土地的格子。在自己的土地上，一次最多走4格。
 guide.ore: 基地每回合產出1塊礦石，鑽機給2塊。同樣的東西，你有越多，下一個就越貴。
 guide.units: 1級，一條線：可以拿下空著的土地，對手的也行。2級，兩條線：可以拿下1級小隊、鑽機和基地。3級還能拿下哨塔和所有小隊。
@@ -503,6 +508,7 @@ guide.skills: 攻下一顆星球，就解鎖它的技能。每一局還是要花
 guide.bases: 2級小隊可以拿下基地。失去基地或被切斷的土地，會在沒有小隊的格子上冒出一座。沒地方冒，就全部失去，小隊也一樣。
 guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級和2級小隊進不來。高塔讓任何小隊都進不來，每回合要3點能量。能量用完，就什麼都擋不了。
 guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
+guide.hold-out: 有的星球，守得住就贏：到最後一回合結束，還剩一座基地就行。守了幾回合，看星球周圍的進度條。有標記的格子，下回合對手的小隊會過來。那裡先有小隊或建築，它就來不了。
 
 who.ring: 小環
 who.hood: 兜帽
@@ -550,6 +556,7 @@ said.goal-land: 目標：{wanted}格土地，目前有{own}格。要守{turns}�
 said.goal-land turns=1: 目標：{wanted}格土地，目前有{own}格
 said.goal-ore: 目標：一回合多賺{wanted}塊礦石
 said.goal-energy: 目標：一回合多賺{wanted}點能量
+said.goal-hold-out: 目標：守住基地{turns}回合，還剩{left}回合
 said.can-win: 你可以獲勝了
 said.has-it: {side}已學會
 said.costs: {ore}塊礦石
