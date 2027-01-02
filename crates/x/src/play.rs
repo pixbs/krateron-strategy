@@ -685,6 +685,8 @@ fn kind(place: Place) -> (u32, u32, u32) {
         Aim::Energy => (size.max(5), rivals.min(2), sharp),
         Aim::Hold if sharp == 3 => (size, 2, 2),
         _ if place.wish().fog => (size, rivals, 2),
+        // Of four sides none gets its share of land often enough.
+        Aim::Land => (size, rivals.min(2), sharp),
         _ => (size, rivals, sharp),
     }
 }
