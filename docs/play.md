@@ -125,7 +125,11 @@ A base is found after 4 turns on size 4, 3 in the best tenth, by units that only
 Four galaxies, each has six solar systems, each of them three to five planets. So far Home is written, with 21 planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
 - One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
-- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a solar system that one.
+- From the title the next planet is near: two taps to its match. Map after a match shows its sun, and after a win that opens a solar system that one.
+- **After a win the star is the next planet**, `follows` in `crates/game/src/play/ending.rs`. One flight leads there and its talk begins: over the sun, or out to all suns where it has another one. Was it the last planet of a galaxy, the flight goes out to this galaxy first and then over to the new one. A touch ends the flight, and one stays at the planet.
+  - Next is the next open planet of this solar system that was not won, then one before it, then the first open one of the solar system that opened last: the one with the longest way to it, of several the first.
+  - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
+  - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
 - Free play and the weekly planet stand in every galaxy at the same place, and are the same everywhere.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
@@ -504,7 +508,8 @@ In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the
 
 - **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
 - **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
-- A new figure is there by itself as soon as a level lets it speak, and a test asks for its lines: `logbook.<figure>.1` for the first meeting, more once more of its story is over. A new people comes with its things in the store.
+- **Planets**: the last page. Each galaxy the map shows, with how many of its planets are won and a dot for each planet, red once it is won, apart by solar system. Ring stands behind it: it keeps the count. A new galaxy is there by itself.
+- All figures have their first line already, also those whose planets are not on the map yet: a figure is there by itself as soon as a level lets it speak. A new `Figure` does not build without its line, `logbook.<figure>.1` in all languages and its place in `lines`. More lines once more of its story is over. A new people comes with its things in the store.
 
 ## Free play
 
