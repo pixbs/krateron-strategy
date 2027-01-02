@@ -655,17 +655,21 @@ impl Place for Favours {
     }
 }
 
-/// A scene: so many planets are won, and the first of these favours are done.
-fn shown(won: usize, done: usize) -> Box<dyn Place> {
+/// A scene: this page after so many planets, and the first of these favours are done.
+fn shown(won: usize, done: usize, page: usize) -> Box<dyn Place> {
     let mut shared = crate::map::shown(won, 0);
     for favour in shared.save.favours().into_iter().take(done) {
         shared.save.do_favours(&[favour.id]);
     }
-    let new = Favours::new(&shared);
+    let new = Favours { page, ..Favours::new(&shared) };
     with(Box::new(new), move |save| *save = Save::read(&shared.save.to_string(), &[]))
 }
 
-pub(crate) const SCENES: &[Scene] = &[("favours", || shown(7, 0)), ("favours-done", || shown(7, 1))];
+pub(crate) const SCENES: &[Scene] = &[
+    ("favours", || shown(7, 0, 0)),
+    ("favours-hood", || shown(7, 0, 2)),
+    ("favours-done", || shown(7, 1, 0)),
+];
 
 #[cfg(test)]
 mod tests {
@@ -718,7 +722,7 @@ green 10 27 28",
         (
             "lose-base",
             2,
-            "base 4 21|red rank2 3|blue rank2 2",
+            "base 4 21|blue 2 19 21|red rank2 3|blue rank2 2",
             "on, move 2 4, end, move 3 5, end",
             "on, end, move 3 5, end",
         ),
@@ -802,8 +806,8 @@ green 10 27 28",
 
     /// The match after these commands, written as in a save, by a player to whom all favours are open.
     fn played(level: &Level, commands: &str) -> Save {
-        let commands = commands.replace(", ", "\n");
-        Save::read(&format!("map 2\nrules 13\nmatch 900\n{commands}\n.\n"), std::slice::from_ref(level))
+        let commands: String = commands.split_terminator(", ").map(|command| format!("{command}\n")).collect();
+        Save::read(&format!("map 2\nrules 13\nmatch 900\n{commands}.\n"), std::slice::from_ref(level))
     }
 
     #[test]
@@ -918,6 +922,6 @@ green 10 27 28",
             game.input(Input::Control(at.expect("it has a key")));
             game.frame(0.);
         }
-        assert!(game.said().starts_with("Favours\nMachine, 1 of 3\nOrder: build drill."), "{}", game.said());
+        assert!(game.said().starts_with("Favours\nRing, 1 of 3\nWin, and never have"), "{}", game.said());
     }
 }
