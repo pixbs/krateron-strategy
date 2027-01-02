@@ -253,13 +253,11 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, sky: &mut S
                 continue;
             }
             let tile = &sight.tiles[l.tile()];
-            // most pixels are such that nothing in `straighten` looks at them, on a roof those to the right of its edge
-            let left = looks.cells[i - 1];
-            let roof = (left.is & (TOP | OPEN) == TOP) & (left.number == l.number);
-            let calm = (l.is & (NEAR | LOOSE) == NEAR)
-                & ((l.is & (TOP | OPEN) != TOP) | roof)
-                & (ink & EDGE == 0)
-                & ((ink & TONE != GLACIER) | (l.is & (WAY | LIT) != 0));
+            // most pixels are such that nothing in `straighten` looks at them
+            let calm = l.is & (NEAR | LOOSE) == NEAR
+                && l.is & (TOP | OPEN) != TOP
+                && ink & EDGE == 0
+                && (ink & TONE != GLACIER || l.is & (WAY | LIT) != 0);
             let mut c = if calm { ink & TONE } else { straighten(looks, inked, i, ground) };
             if !tile.day && !l.is_figure() {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier

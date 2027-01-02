@@ -34,8 +34,6 @@ pub struct ShadowMap {
     scale: f32,
     /// The lower left cell, counted from the middle of the planet.
     from: [f32; 2],
-    /// Of the face that is thrown right now.
-    corners: Vec<Corner>,
     right: Vec3,
     up: Vec3,
     sun: Vec3,
@@ -63,6 +61,16 @@ impl Window {
 
     fn holds(&self, other: &Self) -> bool {
         (0..2).all(|i| self.from[i] <= other.from[i] && other.to[i] <= self.to[i])
+    }
+
+    /// Whether a shape with these corners may cover a cell that is kept.
+    fn meets(&self, corners: &[Corner]) -> bool {
+        let meets = |i: usize, at: fn(&Corner) -> f32| {
+            // a cell of room, for a corner lies on a finer grid than a number
+            let (from, to) = (self.from[i] as f32 - 1., self.to[i] as f32 + 1.);
+            corners.iter().any(|c| at(c) > from) && corners.iter().any(|c| at(c) < to)
+        };
+        meets(0, |c| c.x) && meets(1, |c| c.y)
     }
 
     /// The nearest cell that is kept, with so many of them side by side.
@@ -212,7 +220,6 @@ impl ShadowMap {
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
         let faces = |run: &Run| mesh.faces[run.first..][..run.count].iter();
-        let mut corners = std::mem::take(&mut self.corners);
         for (face, run) in runs.flat_map(|run| faces(run).map(move |face| (face, run))) {
             let figure = run.figure;
             let material = &sight.scene.planet.materials[usize::from(face.material)];
@@ -224,26 +231,23 @@ impl ShadowMap {
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
             let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
-            corners.clear();
-            corners.extend(points.iter().map(|p| self.corner(place(p))));
             let all = within[run.tile];
-            // a cell of room, for a corner lies on a finer grid than a number
-            let beside = |i: usize, at: fn(&Corner) -> f32| {
-                corners.iter().all(|c| at(c) < from[i] - 1.) || corners.iter().all(|c| at(c) > to[i] + 1.)
-            };
-            if !all && (beside(0, |c| c.x) || beside(1, |c| c.y)) {
+            if let (true, [a, b, c, d]) = (figure || face.shut, points) {
+                let corners = [a, b, c, d].map(|p| self.corner(place(p)));
+                if all || self.window.meets(&corners) {
+                    quad(self.width, self.height, corners, self.window.fill(all, &mut self.cells));
+                }
                 continue;
             }
-            if let (true, &[a, b, c, d]) = (figure || face.shut, &corners[..]) {
-                quad(self.width, self.height, [a, b, c, d], self.window.fill(all, &mut self.cells));
-                continue;
-            }
-            for next in corners[1..].windows(2) {
-                let three = [corners[0], next[0], next[1]];
-                triangle(self.width, self.height, three, self.window.fill(all, &mut self.cells));
+            let (first, mut last) = (self.corner(place(&points[0])), self.corner(place(&points[1])));
+            for point in &points[2..] {
+                let corners = [first, last, self.corner(place(point))];
+                if all || self.window.meets(&corners) {
+                    triangle(self.width, self.height, corners, self.window.fill(all, &mut self.cells));
+                }
+                last = corners[2];
             }
         }
-        self.corners = corners;
         for head in mesh.heads.iter().filter(|head| moves && throws[usize::from(head.tile)]) {
             self.round(sight, head);
         }
