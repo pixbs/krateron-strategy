@@ -307,6 +307,12 @@ goal.take-all-others: Weź wszystkie pola rywali.
 goal.left: Zostało {tiles} pól.
 goal.left tiles=one: Zostało {tiles} pole.
 goal.left tiles=few: Zostały {tiles} pola.
+goal.hold-out turns=one: Utrzymaj bazę przez {turns} turę.
+goal.hold-out turns=few: Utrzymaj bazę przez {turns} tury.
+goal.hold-out: Utrzymaj bazę przez {turns} tur.
+goal.turns-left left=0: Baza przetrwała.
+goal.turns-left: Do końca jeszcze {left}.
+wave.text: Zjawi się tu w następnej turze, chyba że coś tu stoi.
 
 # The plate at the start of a turn: „1 oddział i 2 pola. Zadał je oddział niebieskich rangi 2.”
 # The sides always come in this order: blue, green, yellow.
@@ -558,6 +564,26 @@ key.store: Sklep
 store.units: Oddziały
 store.buildings: Budynki
 store.planet: Planeta
+store.colours: Kolory
+colours.ice: Lód
+colours.pearl: Perła
+colours.moss: Mech
+colours.lava: Lawa
+colours.sand: Piasek
+colours.moor: Bagno
+colours.deep: Szafir
+colours.ash: Popiół
+colours.ink: Atrament
+colours.violet: Fiołek
+colours.rust: Rdza
+colours.brass: Mosiądz
+colours.copper: Miedź
+colours.rose: Róża
+colours.bone: Kość
+colours.mint: Mięta
+colours.ember: Żar
+colours.garnet: Bordo
+store.unfit: Nie pasuje do tego podłoża
 store.buy: Kup
 store.use: Użyj
 store.in-use: W użyciu
@@ -588,6 +614,7 @@ guide-name.skills: Zdolności
 guide-name.bases: Bazy
 guide-name.towers: Wieże
 guide-name.win: Wygrana
+guide-name.hold-out: Przetrwanie
 guide.land: Oddział zajmuje jedno pole na turę, obok twojej ziemi. Po drodze przechodzi do 4 twoich pól.
 guide.ore: Baza daje 1 rudę na turę, świder 2. Im więcej czegoś masz, tym więcej kosztuje następne.
 guide.units: Oddział rangi 1, jedna kreska, bierze pustą ziemię, też cudzą. Rangi 2, dwie kreski, bierze oddziały rangi 1, świdry i bazy. Rangi 3 bierze też wieże i każdy oddział.
@@ -596,6 +623,7 @@ guide.skills: Zdobyta planeta daje zdolność na zawsze. W grze odblokowujesz j�
 guide.bases: Oddział rangi 2 może wziąć bazę. Ziemia bez bazy albo odcięta stawia nową tam, gdzie nie stoi oddział. Gdy nie ma gdzie, przepada cała, z oddziałami.
 guide.towers: Wieża strzeże swojego pola i twoich pól obok: oddziały rangi 1 i 2 nie wejdą. Wysoka zatrzymuje każdego za 3 energii na turę. Bez energii nie zatrzyma nikogo.
 guide.win: Trzymaj ziemię aż do znacznika na pasku, zwykle przez 3 tury, albo zabierz rywalom wszystkie bazy. Wtedy wygraj albo graj dalej. Rywal wygrywa tak samo. Gdy nikt nie ruszy dalej, przegrywasz.
+guide.hold-out: Czasem trzeba przetrwać: utrzymaj bazę do końca ostatniej tury. Pasek wokół planety pokazuje, ile minęło. Na polu ze znakiem w następnej turze zjawi się oddział rywala, chyba że coś tam stoi.
 
 # WHO SPEAKS
 who.ring: Pierścień
@@ -649,6 +677,7 @@ said.goal-ore: Cel: {wanted} rudy więcej w jednej turze
 said.goal-ore wanted=1: Cel: {wanted} ruda więcej w jednej turze
 said.goal-energy: Cel: {wanted} energii więcej w jednej turze
 said.goal-energy wanted=1: Cel: {wanted} energia więcej w jednej turze
+said.goal-hold-out: Cel: utrzymać bazę, tury do końca: {left} z {turns}
 said.can-win: Możesz wygrać
 said.has-it: {side} ją znają
 said.costs: {ore} rudy

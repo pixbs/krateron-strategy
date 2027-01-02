@@ -17,7 +17,7 @@ pub const HIGH_EATS: i32 = 3;
 /// Ore a running drill gives a turn: R-ECO-04.
 pub const DRILL_GIVES: i32 = 2;
 
-/// Percent of the land and own turns in a row, for a rival where the goal is ore or energy: R-VIC-03.
+/// Percent of the land and own turns in a row, for a rival where the goal is no land: R-VIC-03.
 pub const RIVAL_WINS: (u32, u32) = (60, 3);
 
 /// Ore a running drill of this side gives a turn: R-SKL-10.
@@ -192,7 +192,7 @@ fn grow(state: &mut State, events: &mut Vec<Event>) {
     }
 }
 
-/// R-VIC-01 to R-VIC-03, for the side that ends its turn. `events` are those of this turn.
+/// R-VIC-01 to R-VIC-03 and R-VIC-09, for the side that ends its turn. `events` are those of this turn.
 fn winner(state: &mut State, events: &[Event]) -> Option<Side> {
     let side = state.side;
     let living = living(state);
@@ -228,6 +228,7 @@ fn winner(state: &mut State, events: &[Event]) -> Option<Side> {
         Goal::Land { .. } => false,
         Goal::Energy(more) => lit && change.energy >= more,
         Goal::Ore(more) => lit && change.ore >= more,
+        Goal::Hold(rounds) => side == Side::Red && living.contains(&side) && state.turn >= rounds,
     };
     met.then_some(side)
 }

@@ -299,6 +299,11 @@ goal.take-all: Nimm {side} jedes Feld ab.
 goal.take-all-others: Nimm den anderen jedes Feld ab.
 goal.left: Noch {tiles} Felder.
 goal.left tiles=1: Noch {tiles} Feld.
+goal.hold-out: Halte eine Basis {turns} Züge lang.
+goal.turns-left left=0: Du hast durchgehalten.
+goal.turns-left left=one: Noch {left} Zug.
+goal.turns-left: Noch {left} Züge.
+wave.text: Kommt im nächsten Zug hierher, außer es steht dann schon etwas da.
 
 # "Deine Verluste: 1 Einheit und 2 Felder. Das war Rang 2 von Blau."
 lost.name: Deine Verluste
@@ -506,6 +511,26 @@ key.store: Shop
 store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
+store.colours: Farben
+colours.ice: Eis
+colours.pearl: Perlmutt
+colours.moss: Moos
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Tiefblau
+colours.ash: Asche
+colours.ink: Tinte
+colours.violet: Violett
+colours.rust: Rost
+colours.brass: Messing
+colours.copper: Kupfer
+colours.rose: Rose
+colours.bone: Knochen
+colours.mint: Minze
+colours.ember: Glut
+colours.garnet: Granatrot
+store.unfit: Passt nicht zu diesem Boden
 store.buy: Kaufen
 store.use: Wählen
 store.in-use: Gewählt
@@ -533,6 +558,7 @@ guide-name.skills: Techniken
 guide-name.bases: Basen
 guide-name.towers: Türme
 guide-name.win: Sieg und Niederlage
+guide-name.hold-out: Durchhalten
 guide.land: Eine Einheit nimmt 1 Feld pro Zug, direkt neben deinem Land. Vorher geht sie bis zu 4 Felder durch dein eigenes.
 guide.ore: Deine Basis gibt 1 Erz pro Zug, ein Bohrer 2. Alles kostet mehr, je mehr du davon hast.
 guide.units: Rang 1, ein Strich, nimmt leeres Land, auch vom Gegner. Rang 2, zwei Striche, nimmt Rang 1, Bohrer und Basen. Rang 3 nimmt auch Türme und jede Einheit.
@@ -541,6 +567,7 @@ guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer 
 guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
 guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hält er niemanden auf.
 guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt. Kommt keiner weiter, verlierst du.
+guide.hold-out: Manchmal reicht es, eine Basis bis zum Schluss zu halten. Der Balken um den Planeten zeigt, wie viele Züge vorbei sind. Ist ein markiertes Feld leer, kommt dort nächsten Zug eine Einheit der Gegner.
 
 # WHO SPEAKS
 who.ring: Ring
@@ -598,6 +625,7 @@ said.goal-land: Ziel: {own} von {wanted} Feldern, {held} von {turns} Zügen geha
 said.goal-land turns=1: Ziel: {own} von {wanted} Feldern
 said.goal-ore: Ziel: {wanted} Erz mehr in einem Zug
 said.goal-energy: Ziel: {wanted} Energie mehr in einem Zug
+said.goal-hold-out: Ziel: Halte eine Basis {turns} Züge lang, noch {left}
 said.can-win: Du kannst gewinnen
 said.has-it: {side} kann es
 said.costs: {ore} Erz
