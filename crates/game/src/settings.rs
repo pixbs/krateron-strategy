@@ -83,24 +83,20 @@ const KEYS: [Seat; 10] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
-    (Item::Rival, Group::Picture, [[1, 1], [0, 6]]),
-    (Item::Follow, Group::Picture, [[1, 3], [0, 8]]),
-    (Item::Language, Group::Words, [[2, 0], [1, 1]]),
-    (Item::Talks, Group::Words, [[2, 2], [1, 3]]),
-    (Item::Unhear, Group::Words, [[2, 4], [1, 5]]),
-    (Item::Anew, Group::Game, [[3, 1], [1, 9]]),
-    (Item::Privacy, Group::About, [[3, 3], [1, 11]]),
+    (Item::Follow, Group::Picture, [[0, 6], [0, 6]]),
+    (Item::Language, Group::Words, [[1, 1], [1, 1]]),
+    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
+    (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
+    (Item::Rival, Group::Game, [[2, 0], [0, 10]]),
+    (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
+    (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
 ];
 
 /// The same on a device with a [`Service`].
 fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
-    let [before @ .., _, _] = KEYS;
-    let more = [
-        (Item::Service(service), Group::Game, [[3, 0], [1, 9]]),
-        (Item::Anew, Group::Game, [[3, 2], [1, 11]]),
-        (Item::Privacy, Group::About, [[3, 4], [0, 12]]),
-    ];
+    let [before @ .., privacy] = KEYS;
+    let more = [(Item::Service(service), Group::About, [[2, 4], [1, 9]]), privacy];
     before.into_iter().chain(more).collect()
 }
 
@@ -295,8 +291,7 @@ impl Plan {
 
         let head = |group: Group| {
             let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
-            let [line, left] = own().min()?;
-            let [_, right] = own().filter(|[row, _]| *row == line).max()?;
+            let ([line, left], [_, right]) = (own().min()?, own().max()?);
             Some((group.head(), [(x(left) + x(right)) / 2, y(line)]))
         };
         let key = |(item, _, [line, half]): (Item, Group, Cell)| {
@@ -614,14 +609,21 @@ mod tests {
             game.frame(0.02).save.unwrap_or_default()
         };
         let mut lines = ["sound on", "music on", "motion system", "rival 1", "follow on"];
-        let changed = ["sound off", "music off", "motion off", "rival 2", "follow off"];
-        for (at, words) in changed.into_iter().enumerate() {
-            press(Key::Next);
+        // So many keys further on, and its line.
+        let changed = [
+            (1, 0, "sound off"),
+            (1, 1, "music off"),
+            (1, 2, "motion off"),
+            (1, 4, "follow off"),
+            (4, 3, "rival 2"),
+        ];
+        for (on, at, words) in changed {
+            (0..on).for_each(|_| _ = press(Key::Next));
             lines[at] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
-        for words in ["follow on", "follow off"] {
-            lines[4] = words;
+        for words in ["rival 3", "rival 1"] {
+            lines[3] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
     }
@@ -749,11 +751,11 @@ mod tests {
                 "Sound on",
                 "Music on",
                 "Motion off",
-                "Speed 1",
                 "Follow on",
                 "Language",
                 "Talks once",
                 word!("said.unheard"),
+                "Speed 1",
                 "Start anew",
                 "Privacy policy",
                 "Back",
