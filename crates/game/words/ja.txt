@@ -527,6 +527,7 @@ who.knight: 騎士
 who.pilot: パイロット
 who.kettle: やかん
 who.lamp: ランタン
+who.bellows: ふいご
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

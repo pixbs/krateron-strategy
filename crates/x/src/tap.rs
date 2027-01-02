@@ -10,6 +10,8 @@ use crate::{Outcome, planet, png, root, screen};
 const ENLARGE: usize = 2;
 /// Who waits longer than this has nothing to wait for but the line of help.
 const CALM: f64 = 1.;
+/// And nobody waits longer than this: the light of a high tower never stands still.
+const LONGEST: f64 = 30.;
 
 pub fn run(words: &[&str]) -> Outcome {
     let Some((level, rest)) = words.split_first() else {
@@ -138,10 +140,11 @@ impl Hand {
 
     /// Until it is the player's turn and nothing moves.
     fn rest(&mut self) {
-        let mut next = Some(0.);
-        while let Some(seconds) = next.filter(|seconds| *seconds < CALM) {
-            let output: Output = self.game.frame(seconds.max(0.02));
-            next = output.next;
+        let (mut next, mut passed) = (Some(0.), 0.);
+        while let Some(seconds) = next.filter(|seconds| *seconds < CALM && passed < LONGEST) {
+            let step = seconds.max(0.02);
+            let output: Output = self.game.frame(step);
+            (next, passed) = (output.next, passed + step);
         }
     }
 

@@ -522,6 +522,7 @@ who.knight: 騎士
 who.pilot: 飛行員
 who.kettle: 水壺
 who.lamp: 提燈
+who.bellows: 風箱
 
 # Screen reader.
 said.unit: {rank}級小隊

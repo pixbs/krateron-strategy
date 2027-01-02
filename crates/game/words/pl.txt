@@ -615,6 +615,7 @@ who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
+who.bellows: Miech
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

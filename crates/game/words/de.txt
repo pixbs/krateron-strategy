@@ -560,6 +560,7 @@ who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
 who.lamp: Laterne
+who.bellows: Blasebalg
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

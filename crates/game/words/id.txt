@@ -529,6 +529,7 @@ who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
+who.bellows: Ububan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
