@@ -4,11 +4,11 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::Path;
 
-use game::{Game, Input, Screen, languages};
+use game::{Control, Game, Input, Screen, languages};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone};
 
-use crate::{Outcome, draw, png, root, screen};
+use crate::{Outcome, drawn, planet, png, root, screen};
 
 /// The achievements and the two leaderboards, 64 pixels each, as text: `badges.py` beside it draws them.
 const BADGES: &str = "art/source/achievements/look/badges.txt";
@@ -21,29 +21,11 @@ const HIGH: i32 = 270;
 const WEEK: (&str, Screen) =
     ("planet-3", Screen { width: 420, height: 240, density: 1.0, covered: [0.0; 4] });
 
-/// The nine of iPhone and iPad.
-const NINE: &[&str] = &[
-    "title",
-    "talk-lamp",
-    "fight",
-    "fog-lava",
-    "home-saucer",
-    "space-galaxies",
-    "free-two",
-    "skills-all",
-    "home-fortress",
-];
+/// The nine of iPhone and iPad. A number is a planet of the map: [`shown`].
+const NINE: &[&str] =
+    &["title", "53 1", "fight", "fog-lava", "80", "galaxy-done", "free-two", "skills-all", "80 1"];
 /// The eight of Google Play, for phones and for tablets.
-const EIGHT: &[&str] = &[
-    "fight",
-    "talk-lamp",
-    "fog-lava",
-    "home-saucer",
-    "space-galaxies",
-    "free-two",
-    "skills-all",
-    "home-fortress",
-];
+const EIGHT: &[&str] = &["fight", "53 1", "fog-lava", "80", "galaxy-done", "free-two", "skills-all", "80 1"];
 /// The pages of both stores: a folder for each, Apple's name for a screen, our size, its scenes in the order they stand
 /// there. iPhone Duo has one set for both of its displays.
 const PAGE: [(&str, &str, &str, &[&str]); 6] = [
@@ -53,9 +35,9 @@ const PAGE: [(&str, &str, &str, &[&str]); 6] = [
         "page",
         "APP_IPHONE_DUO",
         "duo-open",
-        &["title", "talk-lamp", "fight", "fog-lava", "space-galaxies", "free-two", "skills-all"],
+        &["title", "53 1", "fight", "fog-lava", "galaxy-done", "free-two", "skills-all"],
     ),
-    ("page", "APP_IPHONE_DUO", "duo-closed", &["home-saucer", "home-fortress", "home-tether"]),
+    ("page", "APP_IPHONE_DUO", "duo-closed", &["80", "80 1", "home-saucer"]),
     ("google-play", "phone", "play", EIGHT),
     ("google-play", "tablet", "play-wide", EIGHT),
 ];
@@ -68,18 +50,49 @@ pub fn page(only: Option<&str>) -> Outcome {
         fs::remove_dir_all(store).map_err(|why| why.to_string())?;
     }
     for language in languages().filter(|language| only.is_none_or(|only| only == *language)) {
-        game::speak(language);
         for (at, (store, place, size, scenes)) in PAGE.into_iter().enumerate() {
             let screen = screen(size)?;
             for (i, scene) in scenes.iter().enumerate() {
-                let bytes = draw(scene, screen, screen.scale() as usize)?;
-                let name = format!("{}{:02}-{scene}", at + 1, i + 1);
+                let mut game = shown(scene, language)?;
+                let bytes = drawn(&mut game, screen, screen.scale() as usize);
+                let name = format!("{}{:02}-{}", at + 1, i + 1, scene.replace(' ', "-"));
                 save(&stores.join(store).join(language).join(place), &name, &bytes)?;
             }
         }
         println!("{language}: {}", PAGE.iter().map(|(.., scenes)| scenes.len()).sum::<usize>());
     }
     Ok(())
+}
+
+/// A scene by its name, or a planet of the map by its number, once its first talk is over. `53 1`: after one line of
+/// it, when the second one speaks.
+fn shown(scene: &str, language: &str) -> Result<Game, String> {
+    game::speak(language);
+    if !scene.starts_with(|letter: char| letter.is_ascii_digit()) {
+        return Game::scene(scene).ok_or(format!("no such scene: {scene}"));
+    }
+    let (number, lines) = scene.split_once(' ').unwrap_or((scene, ""));
+    let level = planet(number).ok_or(format!("no such planet: {scene}"))?;
+    let all = level.says.iter().filter(|say| say.moment == "start").count();
+    let mut game = Game::level(level, false);
+    game.input(Input::Still(true));
+    game.frame(0.0);
+    for _ in 0..lines.parse().unwrap_or(all) {
+        // While somebody speaks the first key is the one that goes on.
+        let key = game.controls().into_iter().next().ok_or(format!("no key: {scene}"))?;
+        press(&mut game, &key);
+    }
+    Ok(game)
+}
+
+fn press(game: &mut Game, key: &Control) {
+    let scale = game.scale() as f32;
+    let [x, y] = [0, 1].map(|i| (key.place[i] + key.place[i + 2] / 2) as f32 * scale);
+    game.input(Input::Press { id: 1, x, y });
+    game.frame(0.05);
+    game.input(Input::Release { id: 1, x, y });
+    game.frame(0.0);
+    game.frame(0.0);
 }
 
 pub fn run() -> Outcome {
@@ -213,13 +226,7 @@ fn space() -> Result<Picture, String> {
     game.input(Input::Screen(Screen { width: 1000, height: 550, density: 1.0, covered: [0.0; 4] }));
     game.frame(0.0);
     let play = game.controls().into_iter().find(|control| control.name == "Play").ok_or("no key Play")?;
-    let scale = game.scale() as f32;
-    let [x, y] = [0, 1].map(|i| (play.place[i] + play.place[i + 2] / 2) as f32 * scale);
-    game.input(Input::Press { id: 1, x, y });
-    game.frame(0.05);
-    game.input(Input::Release { id: 1, x, y });
-    game.frame(0.0);
-    game.frame(0.0);
+    press(&mut game, &play);
     Ok(game.picture().clone())
 }
 
@@ -230,4 +237,16 @@ fn cut(from: &Picture, [x, y]: [i32; 2]) -> Picture {
         picture.set(i, j, from.at(x - WIDE / 2 + i, y - HIGH / 2 + j).unwrap_or(Tone::Night));
     }
     picture
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_picture_of_the_pages_can_be_drawn() {
+        for scene in PAGE.iter().flat_map(|(.., scenes)| *scenes) {
+            assert!(shown(scene, "en").is_ok(), "{scene}");
+        }
+    }
 }
