@@ -267,7 +267,7 @@ fn land(state: &mut State, at: TileId, side: Side, rank: Rank, events: &mut Vec<
     if !is_bare || needs(state, at, side).is_none_or(|needs| needs > rank) {
         return;
     }
-    state.tiles[at].unit = Some(Unit { side, rank, born: state.turn, acted: false });
+    state.tiles[at].unit = Some(Unit { side, rank, born: state.turn, acted: false, ember: false });
     arrive(state, at, side, events);
     events.push(Event::Made { at, what: Purchase::Unit, side });
     for raised in [Rank::Two, Rank::Three].into_iter().filter(|raised| *raised <= rank) {
