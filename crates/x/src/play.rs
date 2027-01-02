@@ -786,11 +786,11 @@ fn play_towers(planets: u32) {
 }
 
 /// A greedy side that can learn a skill more against two that cannot: `docs/more.md`, "The new ten". All have the first
-/// ten and the skills before it in its chain. Each planet is played once more where nobody can learn it: if the side did not
-/// learn it both are one match. And a third time where the side has it from the start, for nothing: what it is worth.
+/// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
+/// side did not learn it both are mostly one match.
 fn play_each(planets: u32, named: Option<Skill>) {
     println!(
-        "skill     size  learnt, in turn  won with, without, as a gift  only with, only without  open with, without  turns"
+        "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
     );
     for skill in Skill::ALL
         .into_iter()
@@ -808,29 +808,26 @@ fn play_each(planets: u32, named: Option<Skill>) {
                 level.first.skills = without.clone();
                 let plain = duel(&level, planet, |_| true);
                 level.first.own_skills[own as usize] = Some(with.clone());
-                let with = duel(&level, planet, |_| true);
-                level.first.learnt[own as usize] = vec![skill];
-                (own, with, plain, duel(&level, planet, |_| true).winner == Some(own))
+                (own, duel(&level, planet, |_| true), plain)
             });
             let count = |fits: &dyn Fn(Side, &Duel, &Duel) -> bool| {
-                let fitting = pairs.iter().filter(|(own, with, without, _)| fits(*own, with, without));
+                let fitting = pairs.iter().filter(|(own, with, without)| fits(*own, with, without));
                 fitting.count() * 100 / pairs.len()
             };
             let won = |own: Side, duel: &Duel| duel.winner == Some(own);
             let mut turns: Vec<u32> =
-                pairs.iter().filter_map(|(_, with, ..)| with.winner.map(|_| with.turns)).collect();
+                pairs.iter().filter_map(|(_, with, _)| with.winner.map(|_| with.turns)).collect();
             turns.sort_unstable();
             let mut learnt: Vec<u32> =
-                pairs.iter().filter_map(|(own, with, ..)| with.turn_of(*own, skill)).collect();
+                pairs.iter().filter_map(|(own, with, _)| with.turn_of(*own, skill)).collect();
             learnt.sort_unstable();
             println!(
-                "{:<9} {size:>4}  {:>4} %, {:>7}  {:>6} %, {:>5} %, {:>7} %  {:>7} %, {:>10} %  {:>7} %, {:>5} %  {:>5}",
+                "{:<9} {size:>4}  {:>4} %, {:>7}  {:>6} %, {:>5} %  {:>7} %, {:>10} %  {:>7} %, {:>5} %  {:>5}",
                 skill.to_string(),
                 learnt.len() * 100 / pairs.len(),
                 middle(&learnt).unwrap_or(0),
                 count(&|own, with, _| won(own, with)),
                 count(&|own, _, without| won(own, without)),
-                pairs.iter().filter(|(.., gift)| *gift).count() * 100 / pairs.len(),
                 count(&|own, with, without| won(own, with) && !won(own, without)),
                 count(&|own, with, without| won(own, without) && !won(own, with)),
                 count(&|_, with, _| with.winner.is_none()),
