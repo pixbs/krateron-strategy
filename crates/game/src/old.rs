@@ -17,6 +17,11 @@ fn state(text: &str) -> State {
     Save::read(&format!("map 2\nwon 31\n{text}.\n"), &[]).won.remove(&31).unwrap()
 }
 
+/// Free play has more skills now, by the word of 2.0.
+fn plain(state: &State) -> String {
+    state.to_string().lines().filter(|line| !line.starts_with("skills ")).map(|line| format!("{line}\n")).collect()
+}
+
 #[test]
 fn what_1_5_kept_opens() {
     let folder = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/old");
@@ -34,9 +39,13 @@ fn what_1_5_kept_opens() {
                 println!("{name}: NO MATCH");
                 wrong += 1;
             }
-            Some(game) if *game.state() != before => {
+            Some(game) if plain(game.state()) != plain(&before) => {
                 println!("{name}: another state, {} commands kept, turn {} not {}", game.kept().len(), game.state().turn, before.turn);
-                if wrong < 3 {
+                if wrong < 60 {
+                    let (now, was) = (plain(game.state()), plain(&before));
+                    now.lines().zip(was.lines()).filter(|(now, was)| now != was).take(4).for_each(|(now, was)| println!("   now {now}\n   was {was}"));
+                }
+                if false {
                     println!("{}\n--- was\n{before}", game.state());
                 }
                 wrong += 1;
