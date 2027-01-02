@@ -1432,7 +1432,7 @@ impl Map {
 
     /// An open galaxy has the colours of its planets.
     fn tint(&self, picture: &mut Picture, space: &Space) {
-        let planet = space.opened(&self.camera(space)).and_then(|galaxy| within(galaxy).next());
+        let planet = space.opened(&self.camera(space), self.time).and_then(|galaxy| within(galaxy).next());
         if let Some(planet) = planet {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
