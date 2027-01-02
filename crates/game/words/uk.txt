@@ -111,6 +111,7 @@ key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Стежити
 key.talks-once: Діалоги один раз
 key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги
@@ -474,6 +475,8 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
