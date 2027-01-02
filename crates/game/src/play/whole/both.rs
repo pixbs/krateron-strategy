@@ -233,3 +233,31 @@ fn both_e() {
         println!("WRITES AGAIN {name} {}", game.progress().is_some());
     }
 }
+
+const KEPT: [&str; 2] = ["2.0-sent.txt", "1.5-sent.txt"];
+
+/// Only the lands of a few planets, one in fog and one where one holds out among them.
+#[test]
+#[ignore]
+fn both_t() {
+    for name in NAMES {
+        let mut save = Save::read(&get(&format!("a-{name}.txt")), &[]);
+        let with = |word: &str| save.won.iter().find(|(_, state)| state.to_string().contains(word)).map(|(id, _)| *id);
+        let stay = [Some(31), Some(46), with("\nfog\n"), with("goal hold")];
+        println!("STAY {stay:?}");
+        save.won.retain(|id, _| stay.contains(&Some(*id)));
+        put(&format!("t-{name}.txt"), &save.sent());
+    }
+    put(KEPT[0], &get("t-sky10.txt"));
+}
+
+#[test]
+#[ignore]
+fn both_g() {
+    let [new, old] = KEPT.map(|name| Save::read(&get(name), &[]));
+    let mut both = Save::read(&get(KEPT[0]), &[]);
+    both.join(Save::read(&get(KEPT[1]), &[]));
+    println!("KEPT coins {} {}, sky {} {}, same {}", new.coins(), old.coins(), new.sky, old.sky, both.progress() == old.progress());
+    lacks(&new, &old).iter().for_each(|what| println!("  LOST {what}"));
+    lacks(&old, &new).iter().for_each(|what| println!("  MORE {what}"));
+}

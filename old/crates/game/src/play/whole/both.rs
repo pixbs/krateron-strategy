@@ -198,3 +198,22 @@ fn both_d() {
         put(&format!("e-{name}.txt"), &now.map_or(get(&format!("d-{name}.txt")), |now| now.text));
     }
 }
+
+#[test]
+#[ignore]
+fn both_f() {
+    speak("en");
+    let mut kept = campaign(PHONE, &[31, 32]);
+    for name in NAMES {
+        let mut game = Game::new(Some(&kept));
+        game.join(&get(&format!("t-{name}.txt")));
+        kept = game.shared.save.to_string();
+    }
+    let mut shared = Shared::new(Some(&kept));
+    for id in [31, 33, 47] {
+        assert!(!shared.save.hard.contains_key(&id) && win(&mut shared, id, true), "{id}");
+    }
+    let kept = Shared::new(Some(&shared.save.to_string())).save;
+    println!("OWN coins {} of which hard {}", kept.coins(), kept.hard.len());
+    put("1.5-sent.txt", &kept.sent());
+}
