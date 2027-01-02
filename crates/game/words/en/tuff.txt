@@ -17,6 +17,18 @@ planet.31.rival.1.ring: Blue takes land too. Hold 9 of 14 tiles before they do.
 planet.31.warn.1.ring: They have almost enough. Take land from them, now.
 planet.31.win.1.ring: The first planet is back. From now on you can learn Rank 2.
 planet.31.win.2.ring: Two to go. Now they know that we are coming.
+# The three below, on every planet of the game. `again`: one line before a match on a planet that was won, in place
+# of `start`. `hardstart`: a talk before the second visit, which is harder: why there is trouble again. `visit`: on the
+# map, in place of the card, once the planet is won: two rows of 30 letters, `|` between them, by who lives there.
+# On Tuff nobody lives but our own people, so Ring says it.
+planet.31.again.1.ring: The first planet, once more. You know where to tap.
+# The first words of the game were "Good, you are awake." "They": the blue half, who were slow the first time.
+planet.31.hardstart.1.ring: Good, you are awake. This time, so are they.
+# Each side has a light in its colour, the player's is red. They talk of it as of a coat that does not suit one.
+planet.31.hardstart.2.ring: Some here went back to the blue light. They say red did not suit them.
+planet.31.hardstart.3.ring: They start with more land and one unit more. We brought more ore.
+# All who live here are of the player's side again. One of them still shows the old colour now and then.
+planet.31.visit.1.ring: All lights here are red again.|One blinks blue. Out of habit.
 
 planet.32: The closed gate
 planet.32.card: Their drill shuts the gate.|Panels sleep under the ice.
@@ -39,6 +51,14 @@ planet.32.founds.1.ring: Nobody built that base. Land without one founds it by i
 # "Feed two": panels give 2 energy, a rank 1 eats 1. "Take them with you": the skill stays with the player.
 planet.32.win.1.ring: Panels slept under this ice. They feed two. Take them with you.
 planet.32.win.2.ring: Some of their units came over to us. They are tired of this.
+# As dry as he is: nothing has changed.
+planet.32.again.1.ring: The gate again. It is as closed as the first time. Rank 2 still opens it.
+# After the first win he said: "Some of their units came over to us. They are tired of this." Now they are not tired
+# any more. "Our drill": the player started with one here, and does not now.
+planet.32.hardstart.1.ring: The units that came over to us have rested. They went back, and took our drill along.
+planet.32.hardstart.2.ring: So the gate is shut again, and we have hardly any ore. But you know Rank 2 from the start.
+# "Those who came over": the tired units of Blue. Panels were found asleep under the ice here.
+planet.32.visit.1.ring: Those who came over sleep|where the panels slept.
 
 planet.33: The other leader
 planet.33.card: Their leader has a base here.|Take it, or lose yours.
@@ -52,3 +72,12 @@ planet.33.win.1.ring: Basalt is one people again. The drill is yours.
 planet.33.win.2.ring: Their leader asked for work. I said: count the spires.
 # "Urgent, and very sad" are Hood's own words, told flat.
 planet.33.win.3.ring: A message. Somebody called Hood. He says it is urgent, and very sad.
+# After the first win Ring gave their leader work: to count the spires, which grow back. "Lost count": he has to
+# start again, and blames the player.
+planet.33.again.1.ring: Their leader looked up when you came, and lost count. He says that is your fault.
+# He says it as if the spires did it on purpose.
+planet.33.hardstart.1.ring: Their leader gave up counting the spires. He says they grow behind his back.
+# "His old work": to lead the other half.
+planet.33.hardstart.2.ring: Now he wants his old work back. He knows Rank 2, and one of his units has rank 2 already.
+planet.33.hardstart.3.ring: This time the land has to be held for 3 turns.
+planet.33.visit.1.ring: Their leader counts spires.|They grow faster than he can.

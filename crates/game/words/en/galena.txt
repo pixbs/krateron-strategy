@@ -20,6 +20,14 @@ planet.38.claim.1.machine: Plant. Water. Weed found. Many weeds found.
 planet.38.win.1.machine: Field is gone. Go to field. Field is gone. Go to field.
 planet.38.win.2.ring: It will say that until somebody stops it.
 planet.38.win.3.hood: It called me a weed.
+# The machine reports to itself. At the first visit it said: "Unknown thing on field 12. It is a weed. Remove weed."
+# The thing is Hood. Now it knows him: "known", and "the" weed.
+planet.38.again.1.machine: Known thing on field 12. It is the weed. Remove weed.
+# Its reasoning, flat and wrong: the field was lost because there was too little of it. "Plant": it plants spires.
+planet.38.hardstart.1.machine: Field was lost. Reason: too little field. New order: plant twice as fast.
+planet.38.hardstart.2.ring: Its spires spread twice as fast now. And both of us start with less ore.
+# The weed is Hood. The machine has no feeling, and keeps him a place all the same: the form of an order.
+planet.38.visit.1.machine: Weed was here. Weed is gone.|Keep place for weed.
 
 planet.39: The workshop
 planet.39.card: It breaks what it repairs.|Make 12 ore a turn to win.
@@ -31,6 +39,14 @@ planet.39.claim.1.machine: Broken part found. Broken part found. Broken part fou
 planet.39.win.1.machine: No part found. Search. No part found. Search.
 planet.39.win.2.hood: My cloak has a hole.
 planet.39.win.3.machine: Broken part found.
+# At the first visit: "No broken part found. Break part." "Known thing": the player's party. "On it": on that thing.
+planet.39.again.1.machine: Known thing found. No broken part on it. Break part.
+# It has to repair, so it breaks things first. Now its own repairs are too good to break.
+planet.39.hardstart.1.machine: All parts repaired. Break part. Part is repaired too well. Send rank 2 to break part.
+planet.39.hardstart.2.ring: It has Rank 2 now. And this time we need 15 ore a turn to win.
+# After the first win Hood said that his cloak has a hole, and the machine was glad: "Broken part found." It has
+# mended the cloak, and now it wants a hole again.
+planet.39.visit.1.machine: Hole in cloak repaired.|No hole found. Make hole.
 
 planet.50: The main building
 planet.50.card: All orders come from here.|Take it, and they will listen.
@@ -51,3 +67,13 @@ planet.50.win.4.machine: Field off. Workshop off. Lights off.
 planet.50.win.5.machine: One light stays on. Reason: somebody may come home.
 # Hood is moved and hides it. A robot does not cry.
 planet.50.win.6.hood: There is something in my visor. Do not look at me.
+# Said once the machines were switched off and left one light on: "Reason: somebody may come home." It reports, as
+# proud as a thing without feeling can be, that it kept the light on.
+planet.50.again.1.machine: Somebody is at the door. It is known. Report: the light was on the whole time.
+# A chain of orders to itself. "Eats": a thing that needs energy eats it.
+planet.50.hardstart.1.machine: One light stays on. Light eats energy. Panels give energy. Order: guard panels.
+planet.50.hardstart.2.ring: It has put a tower by two of its panels. Rank 1 does not get in there now.
+# At the end of the first visit he said: "There is something in my visor. Do not look at me." He is moved and hides it.
+planet.50.hardstart.3.hood: A tower, for one small light. There is something in my visor again.
+# "Nobody came": none of the people it waits for. "Reason: same": somebody may come home.
+planet.50.visit.1.machine: One light is on. Nobody came.|Light stays on. Reason: same.
