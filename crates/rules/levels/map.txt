@@ -90,6 +90,6 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
-cloud far after 4 of home
+cloud far after home
 
 galaxy garnet
