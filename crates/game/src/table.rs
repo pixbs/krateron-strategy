@@ -1301,7 +1301,6 @@ impl Place for Setup {
                         // Above the sun it goes the other way.
                         let way = if spot.1 < plan.sun[1] { 1. } else { -1. };
                         self.ring[0] += way * gone[0] / plan.reach[0].max(1.) / TAU * RING as f64;
-                        self.ring[1] = self.ring[0];
                         self.at = (self.ring[0].round() as i64).rem_euclid(RING as i64) as usize;
                     }
                     Drags::Lever => {
@@ -1318,7 +1317,11 @@ impl Place for Setup {
                 let is_tap = !finger.drags && matches!(input, Input::Release { .. });
                 match drags {
                     Drags::Ring if finger.drags => {
-                        self.ring[1] = self.ring[0].round();
+                        // A short swipe already brings the next one.
+                        let far = self.ring[0] - self.ring[1];
+                        if far.abs() > 0.12 {
+                            self.ring[1] += far.signum() * far.abs().round().max(1.);
+                        }
                         self.comes();
                         shared.output.sounds.push(Sound::Choose);
                     }
