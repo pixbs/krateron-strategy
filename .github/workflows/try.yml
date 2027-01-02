@@ -74,7 +74,7 @@ jobs:
           refuse() { echo "::error::refused: $1"; echo "Refused: $1" >> "$GITHUB_STEP_SUMMARY"; exit 2; }
           touch target/start
           IFS=';' read -r -d '' -a asked <<< "$RUN" || true
-          split() { local list; list="$(xargs -n 1 printf '%s\n' <<< "$1")" && mapfile -t words <<< "$list"; }
+          split() { local list; list="$(xargs -n 1 bash -c 'printf "%s\n" "$1"' - <<< "$1")" && mapfile -t words <<< "$list"; }
           some=
           for one in "${asked[@]}"; do
             split "$one" || refuse "$one"
