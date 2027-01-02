@@ -447,6 +447,16 @@ skill.harvest: Harvest
 skill.deep-drill: Deep drill
 skill.tower: Tower
 skill.high-tower: High tower
+skill.gate: Gate
+skill.long-walk: Long walk
+skill.ram: Ram
+skill.landing: Landing
+skill.bright-panels: Bright panels
+skill.ember: Ember
+skill.gardener: Gardener
+skill.salvage: Salvage
+skill.barter: Barter
+skill.call-up: Call-up
 # What each one does.
 skill-text.rank-2: Raise a unit. It takes rank 1, drills and bases.
 skill-text.rank-3: It takes everything, and eats 1 ore a turn.
@@ -458,6 +468,16 @@ skill-text.harvest: Clearing spires pays 2 ore.
 skill-text.deep-drill: Each drill gives 3 ore instead of 2.
 skill-text.tower: Stops rank 1 and 2, on its tile and beside it.
 skill-text.high-tower: Raise a tower. It stops all, while you have energy.
+skill-text.gate: A unit walks from one own tower to another in one move.
+skill-text.long-walk: Units walk 6 tiles through own land, not 4.
+skill-text.ram: Rank 2 walks into towers.
+skill-text.landing: A unit bought onto new land can still move.
+skill-text.bright-panels: Panels give 3 energy, not 2.
+skill-text.ember: A unit without energy lasts one turn more.
+skill-text.gardener: No spires grow on your land.
+skill-text.salvage: Each drill, panels or tower you take pays 2 ore.
+skill-text.barter: 4 energy become 1 ore.
+skill-text.call-up: A unit never costs more than 4 ore.
 # Under them: why it cannot be learnt now.
 skill.learnt: Learnt.
 skill.you-have: You have {ore}.
