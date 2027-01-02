@@ -74,6 +74,7 @@ key.small: Küçük
 key.middle: Orta
 key.large: Büyük
 key.land: Hedef %{percent}
+key.hold-out: Dayanmak
 key.ground: Zemin
 key.colours: Renkler
 seat.sharp: Kurnaz {sharp}
@@ -222,7 +223,7 @@ base.gives-both: Her tur 1 cevher ve 1 enerji verir.
 base.gives-ore: Her tur 1 cevher verir.
 base.seat: Toprağının merkezi.
 base.units: Birimler buradan çıkar.
-base.new-unit: Yeni birim kendi toprağında hemen yürür. Dışarı çıkarsa hamlesi biter.
+base.new-unit: Yeni birim kendi toprağında yürüyebilir. Yeni toprağa koyarsan hamlesini yapmış olur.
 base.lands: Yeni birim kendi toprağında da dışarıda da hemen yürür.
 panels.text: Her tur {energy} enerji verir.
 drill.text: Her tur 3 enerjiyi {ore} cevhere çevirir.
@@ -257,28 +258,32 @@ turn.name: Sıra: {side}
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor
-starves.text: Bu turun sonunda {units} birim söner.
+starves.text: {units} birim bu turdan sonra söner ve yok olur.
 # The name of a plate has room for some 19 letters: what happens then stands in the text.
 wins.name: {side}: {turns} tur kaldı
 wins.text: Sonra kazanırlar. Öyle çok toprak al ki hepsini geri alamasınlar.
 can-win.name: Kazanabilirsin
-can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna.
+can-win.text: Şimdi kazan ya da bütün gezegen senin olana dek oyna. Fazla turlar puanını düşürmez.
 hold.name: Toprak yeter
 hold.text: {turns} tur daha tut, sonra kazanırsın.
 cut.name: Toprağın bölündü
 cut.text: Her parçanın kendi üssü ve deposu var. Onları birleştir.
+joins.name: Toprağın birleşti
+joins.text: Tek üs yeter: öbürü artık yok. Depoları da birleşti.
+wakes.name: Matkabın yine çalışıyor
+wakes.text: Her tur {energy} enerjiyi {ore} cevhere çevirir.
 stuck.name: Kimse ilerleyemiyor
 stuck.text: Bu turdan sonra kaybedersin.
 stuck.open: Bir birimi geri çek, oyun devam etsin.
 rival.lost-base: {side} bir üs yitirdi
-rival.lost-base-text ore=0: Yeni bir üs kurdular.
-rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
+rival.lost-base-text ore=0: Tek bir boş karoları bile varsa yenisini kurarlar.
+rival.lost-base-text: Cevherlerinin bir kısmı senin. Tek bir boş karoları bile varsa yeni bir üs kurarlar.
 rival.lost-base-fog: Yeni bir üs kurdularsa sisin içindedir.
 rival.cut: {side} ikiye bölündü
-rival.cut-energy: Yeni üs onlara fazladan 1 cevher verir. Ama oradaki birimleri aç kalırsa işine gelir.
+rival.cut-energy: Artık her parçanın kendi üssü var. Enerjinin yetmediği yerde birimler söner ve yok olur.
 rival.cut-ore: Senin için kötü: yeni üs onlara fazladan 1 cevher verir.
 rival.lost-units: {side} {units} birim yitirdi
-rival.lost-units-text: Bağlantıları kesildi, üs için yer yoktu.
+rival.lost-units-text: Bağlantıları kesildi, üs için boş karo kalmadı.
 
 # What wins.
 goal.name: Hedef
@@ -306,10 +311,10 @@ lost.bases: {bases} üs
 lost.took: {side}, {rank}. rütbe birimle aldı.
 lost.took-two: {side} {rank}., {other} {other_rank}. rütbe birimle aldı.
 lost.took-many: {units} birim birden aldı.
-lost.cut: {side}, {rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
-lost.cut-two: {side} {rank}., {other} {other_rank}. rütbe birimle bağlantını kesti. Üsse yer kalmadı.
-lost.cut-many: {units} birim bağlantını kesti. Üsse yer kalmadı.
-lost.cut-some: {units} birimin bağlantısı kesildi. Üsse yer kalmadı.
+lost.cut: {side}, {rank}. rütbe birimle bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-two: {side} {rank}., {other} {other_rank}. rütbe birimle bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-many: {units} birim bağlantını kesti. Üs için boş karo kalmadı.
+lost.cut-some: {units} birimin bağlantısı kesildi. Üs için boş karo kalmadı.
 lost.dark: Enerjileri yoktu.
 lost.dark count=1: Enerjisi yoktu.
 lost.dark-some: {units} birimin enerjisi yoktu.
@@ -323,7 +328,7 @@ since.it-took-unit: Senin {lost}. rütbeden bir birimini aldı.
 since.it-took-both: Senden aldı: {lost}. rütbeden bir birim ve {thing}.
 since.base: Üssün düştü. Burada yenisi duruyor.
 since.dark: Biriminin enerjisi yoktu.
-since.cut-off: Biriminin bağlantısı kesildi, üs için yer yoktu.
+since.cut-off: Biriminin bağlantısı kesildi, üs için boş karo kalmadı.
 since.land: Bir tur önce senindi.
 
 # LESSONS: four rows of about 22 letters.
@@ -334,7 +339,7 @@ lesson-name.skills: Beceriler
 lesson-name.bases: Üsler
 lesson.land: Birim turda bir karo alır. Ona dokun, sonra parlak bir karoya.
 lesson.unit: Üssün cevherle birim satar. Her biri turda bir karo alır.
-lesson.energy: Birimler enerji yer, toprak enerji verir. Toprak al, yoksa bir birim söner.
+lesson.energy: Birimler onu yer, toprak verir. Toprak al, yoksa bir birim söner ve yok olur.
 lesson.skills: Cevherle bir beceri öğren. Bu gezegen bitene dek kalır.
 lesson.bases: 2. rütbe birim üsse girer. Cevherinin dörtte biri senin olur.
 lesson.rank-2: Bir birimi yükselt. 2. rütbe olur: 1. rütbe birimi, matkabı ve üssü alır.
@@ -523,6 +528,7 @@ store.unfit: Bu zemine uymuyor
 store.buy: Satın al
 store.use: Kullan
 store.in-use: Kullanımda
+store.free: Serbest oyun için
 store.yours: Sende var
 store.short: {coins} jeton eksik
 store.price: {coins} jeton
@@ -554,6 +560,75 @@ guide.bases: 2. rütbe birim üs alabilir. Üssünü yitiren ya da bölünen top
 guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Kimse ilerleyemezse kaybedersin.
 guide.hold-out: Bazı gezegenlerde dayanman gerekir: son tur bitene kadar bir üssünü ayakta tut. Gezegenin çevresindeki çubuk geçen turları gösterir. İşaretli karoya sonraki tur bir rakip birim gelir. Karo doluysa gelmez.
+
+# FAVOURS
+# A favour is a "rica". "Rakipten" and "rakip" stand where "birim almak" alone would mean to buy one.
+# Kettle and Bellows say "sen". Lamp, Siren, Pilot, Knight, Level, Needle, Cage and Plug say "siz".
+key.favours: Ricalar
+key.other-favour: Başka rica
+said.favour-done: biri tamam
+end.favour: Rica: {who}
+end.favours: {favours} rica
+favour.cut-off: Tek hamleyle iki rakip birimin üssüyle bağlantısını kes. Seni iki dövüşten kurtarır.
+favour.cut-off.thanks: Bir karo yetti. Kimse dövüşmek zorunda kalmadı.
+favour.base-first: Rakipten daha bir birim bile almadan bir üs al. Kimse fark etmesin.
+favour.base-first.thanks: Girdin, çıktın. Az kalsın ben bile görmüyordum.
+favour.six-drills: Emir: Matkap kur. Altı matkap olana kadar tekrarla.
+favour.six-drills.thanks: Altı matkap bulundu. Depo dolu. Dök.
+favour.lose-base: Bir üssünü kaybet, yine de kazan. Çalınmış üssü görmeye herkes gelir.
+favour.lose-base.thanks: Çalındı demek ağır olur. Bir an başka yere baktım, dersin.
+favour.build-nothing: 12. soru. Hiç bina kurmadan kazanabilir misiniz? Bunu hep denemek istemişimdir.
+favour.build-nothing.thanks: Tek bir bina bile yok. Biz ise yüz yıldır duvar örüyoruz.
+favour.three-bases: Lütfen bir maçta üç üs ele geçirin. Bize üç damga gerekiyor.
+favour.three-bases.thanks: Üç damga, çok güzel. Formunuzu kırk yıl sonra okuyacağız.
+favour.one-hunter: Tek birime görev: Üç rakip birim al. Sebep: Yabani ot.
+favour.one-hunter.thanks: Sökülen yabani ot: Üç. İşçi: Bir. İyi.
+favour.sweep-land: Toprağınızda hiç sivri kaya yokken kazanın. İnsan açık manzara sever.
+favour.sweep-land.thanks: Tek bir sivri kaya yok. İnsanın neredeyse bakası geliyor.
+favour.two-units: Aynı anda ikiden fazla birimin olmadan kazan. Her biri enerji yer.
+favour.two-units.thanks: İkisi yetti. Ötekilere söyleme.
+favour.three-taken: 30. soru. Tek turda rakipten üç birim ya da bina alabilir misiniz?
+favour.three-taken.thanks: Tek turda üç. Defterimiz hayli doldu.
+favour.play-on: Hedefe ulaş. Kazanma. İki tur daha devam et. Sebep: Cevap yok.
+favour.play-on.thanks: Cevap bulundu. İki tur önce yeterliydi. İyi.
+favour.no-tower: Hiç kule kurmadan kazan. Oluyor mu, görmek istiyorum.
+favour.no-tower.thanks: Oluyormuş. Başından beri söylüyordum. Kimseye sorma.
+favour.rank-three: Bir birimi 3. rütbeye yükseltin. Kitap çok iri olduklarını yazıyor.
+favour.rank-three.thanks: Geçti mi? Başımı geç kaldırdım. Zararı yok.
+favour.spare-one: İki rakibe karşı kazanın, birinin toprağına hiç girmeden. Ona barış yemini ettim.
+favour.spare-one.thanks: Barış korundu. Hangisiyle olduğundan neredeyse eminim.
+favour.ten-fed: Aynı anda on tane birimin olsun, hiçbiri sönmesin. Bu sofradan kimse aç kalkmaz.
+favour.ten-fed.thanks: On tane, hepsi tok. Hâlâ pek zayıflar. Otur bakalım.
+favour.stay-put: Dikkat. Bir biriminizi maç boyunca karosundan hiç ayırmadan kazanın.
+favour.stay-put.thanks: Ayrılmasını iki kez söyledim. Kaldı. Çok güzel.
+favour.second-base: Pilotunuz konuşuyor. Sıradaki durak: suyun ötesinde kuracağınız ikinci üs.
+favour.second-base.thanks: İkinci üs. Şu an ikisine birden yol alıyoruz, tam rotada.
+favour.equal-build: Eşit sayıda panel ve matkapla kazanın, en az ikişer tane. Terazi o zaman dengede.
+favour.equal-build.thanks: Her panele bir matkap. Terazi nihayet dengede.
+favour.take-none: Rakipten tek birim bile almadan kazan. Onlara bir şey olmasın.
+favour.take-none.thanks: Üstlerinde tek çizik yok. Sağlam iş.
+favour.again-twice: Bir turda iki kez Ek hamle kullanın. Güzel hamlenin tekrarı da güzeldir.
+favour.again-twice.thanks: Bir turda iki kez. Ne hoş. İkinci kaydı sakladım.
+favour.late-attack: Şşt. Kazanın, ama 8. turdan önce rakip toprağına girmeyin. Kuş uyuyor.
+favour.late-attack.thanks: Uyanan olmadı. Soran olmadı. Teşekkür ederim. Sessizce.
+favour.two-lines: Aynı turda iki ayrı rakipten birer birim alın. Sizi ikisine birden bağlıyorum.
+favour.two-lines.thanks: İkisine birden bağlandınız. Diyorlar ki: Yanlış numara.
+favour.high-tower: Bir yüksek kule kurun. Kitabım buna deniz feneri diyor.
+favour.high-tower.thanks: Demek buymuş. Kitaptaki daha büyük.
+favour.spare-spires: Dikkat. Hiç sivri kaya temizlemeden kazanın. Onlar çok cesur.
+favour.spare-spires.thanks: Dikkat, sivri kayalar. Hepiniz güvendesiniz. Saydım. İki kez.
+favour.three-quarters: Toprağın dörtte üçü sizdeyken kazanın. Uzun pist severim.
+favour.three-quarters.thanks: Bol bol yer vardı. Hepsini kullandım. Bilerek.
+favour.spare-buildings: Rakibin hiçbir paneline ve matkabına girmeden kazanın. Şövalye mutfağa dokunmaz.
+favour.spare-buildings.thanks: Yemekleri sıcak kaldı. Böyle kazanılır. Sanırım.
+favour.three-rivals: Üç rakibe karşı kazan. Sofra dört kişilik kuruldu.
+favour.three-rivals.thanks: Bir sofrada dört kişi. Üçü erken kalktı. Hepsi sana kaldı.
+favour.exact-tiles: Tam hedefin istediği kadar karoyla kazanın. Bir tane bile fazla olmasın.
+favour.exact-tiles.thanks: Bir saniye. Yeniden sayıyorum. Bir tane bile fazla yok. Teşekkür ederim.
+favour.idle-turn: Kazanın, ama bir turu hiçbir şey yapmadan bitirin. Sessizliği kaydediyorum.
+favour.idle-turn.thanks: Ne hoş. Koca bir tur, çıt bile yok. En iyi kaydım.
+favour.all-raised: En az iki birimle kazan, hiçbiri 1. rütbe olmasın. 1. rütbe çok hafif.
+favour.all-raised.thanks: Hepsi ağır. Tek tek tarttım. Sağlam.
 
 # THE LOGBOOK: three rows at most.
 logbook.title: Seyir defteri
