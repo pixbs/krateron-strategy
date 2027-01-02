@@ -462,6 +462,9 @@ impl Stage {
                 let (x, y) = place(x, y);
                 Input::Wheel { x, y, notches }
             }
+            Input::Slide { right, down } => {
+                Input::Slide { right: right / zones.points, down: down / zones.points }
+            }
             other => other,
         };
         self.tap(input)
@@ -501,6 +504,10 @@ impl Stage {
                 self.taken();
                 let (x, y) = to(x, y);
                 self.control.wheel(x, y, notches);
+            }
+            Input::Slide { right, down } => {
+                self.taken();
+                self.control.slide(right.into(), down.into());
             }
             Input::Key(key) => {
                 self.taken();

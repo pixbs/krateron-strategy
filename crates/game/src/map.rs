@@ -1679,9 +1679,10 @@ impl Place for Map {
                 let item = self.under(&zones, zones.pixel(x, y));
                 self.over = item.filter(|item| !is_thing(item));
             }
-            Input::Wheel { notches, .. } if self.flight.is_none() => {
-                let item = if notches > 0. { Item::In } else { Item::Out };
-                if self.items().contains(&item) {
+            // From sun to sun a trackpad leads as a wheel does.
+            Input::Wheel { notches: up, .. } | Input::Slide { down: up, .. } if self.flight.is_none() => {
+                let item = if up > 0. { Item::In } else { Item::Out };
+                if up != 0. && self.items().contains(&item) {
                     self.tap(item, &zones, shared);
                 }
             }
