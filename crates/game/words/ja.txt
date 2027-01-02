@@ -6,7 +6,7 @@
 #   Ring リング          a ring, as of a planet     Hood ずきん       the cloth hood. Not フード: that is food first
 #   Machine 機械          Officer 係員, at a counter too             Lady 貴婦人       Commander 司令官
 #   Siren サイレン        the one that warns     Knight 騎士         Pilot パイロット
-# Galaxies: the six rocks by their Japanese names, all in kanji.
+# Solar systems: the six rocks by their Japanese names, all in kanji.
 #   Tuff 凝灰岩          Obsidian 黒曜石            Galena 方鉛鉱
 #   Amber 琥珀            Flint 火打石                Granite 花崗岩
 # Things: one word each.
@@ -19,7 +19,7 @@
 #   tile マス             land 土地, empty 空き地. No second word for the land of a side
 #   turn ターン          rival 相手, counted ひとり. Not 敵: a rival is a neighbour  leader リーダー
 #   a price climbs 値が上がる. Never 高くなる: 高い is the height of the tower
-#   planet 星             galaxy 銀河                 free play 自由対戦
+#   planet 星             galaxy 銀河, solar system 星系                 free play 自由対戦
 #   people 仲間, once 玄武岩の民     the people who left the machines 住人
 #   troop 部隊: only Hood's      counter 窓口          stamp ハンコ          form 用紙
 #   the line of panels and of the waiting room (51) 線         the two gates: 門 at home, ゲート at the station
@@ -79,7 +79,7 @@ key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
-key.galaxies: 銀河
+key.galaxy: 銀河
 key.page-before: 前へ
 key.next-page: 次へ
 key.find: 探す
@@ -438,8 +438,8 @@ advice.ore: 鉱石を使わずにいた。倉庫の中では、何も生まな�
 advice.faster: 相手のほうが速かった。星全体を見て、空いている側から取ろう。
 
 # THE MAP
-map.galaxies: 銀河
-map.tap-galaxy: 獲得した星 {won}/{all}。銀河をタップ。
+map.tap-system: 獲得した星 {won}/{all}。星系をタップ。
+map.swipe: 獲得した星 {won}/{all}。スワイプでほかの銀河へ。
 map.tap-planet: 獲得した星 {won}/{all}。星をタップ。
 map.closed: まだ行けない
 map.win-first: 先に{planets}で勝とう。
@@ -449,6 +449,11 @@ map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得済み
 map.you-get: 報酬
+cloud.home: ふるさと
+cloud.lost: なくし物
+cloud.swapped: 入れ替わった家
+cloud.far: やけに遠い所
+cloud.sky: 果てしない空
 
 # THE WEEKLY PLANET
 week.name: 日曜の星
@@ -554,6 +559,7 @@ who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
 who.level: 水準器
+who.needle: 針
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}
