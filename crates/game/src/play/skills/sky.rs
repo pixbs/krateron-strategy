@@ -36,7 +36,7 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], turn: f64) -> Layout 
     let deep = (tall - 32.0 - high).min(high);
     let rest = ((tall - 32.0 - high - deep) / 2.0).max(0.0);
     let y = top + 17 + (high + rest) as i32;
-    let planet = (high * 0.2).clamp(13.0, 27.0);
+    let planet = (high * 0.2).clamp(13.0, 40.0);
     let radius = ((high - planet - 11.0) / 5.0).clamp(11.0, 17.0) as i32;
     let first = planet + f64::from(radius) + if low { 4.0 } else { 7.0 };
     let spot = |id: usize| {
@@ -59,7 +59,7 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], turn: f64) -> Layout 
             x + (sin * out * round + cos * beside).round() as i32,
             y - (cos * out - sin * beside).round() as i32,
         ];
-        let small = if low && even.abs() > 1.6 * APART { 7 } else { radius.min(12) };
+        let small = if low && even.abs() > 1.6 * APART { 7 } else { radius.min(if high > 170.0 { 14 } else { 12 }) };
         let radius = small + (f64::from(radius - small) * near).round() as i32;
         let wide = text::width(node.name(), false);
         let before = low && node.tier == 2;
