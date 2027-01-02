@@ -290,6 +290,8 @@ impl Plan {
             () if zones.upright => (4, 58, 68),
             () => (5, 54, 64),
         };
+        // Upright a name may be wider than a fourth of the picture.
+        let across = if zones.upright && name > (zones.width - 6) / across { across - 1 } else { across };
         let wide = wide.max(name + 6).min((zones.width - 6) / across);
         let few = count <= 6;
         let rows = if few { rows(count, 3, 3) } else { rows(count, across as usize, across as usize - 1) };
@@ -872,7 +874,13 @@ impl Store {
             Cap { word, form: Form::Star, state, touch: touch(Item::Star), ms, ..Cap::default() }
                 .draw(picture, plan.star);
         } else if let Some(gate) = self.gate(save) {
-            let (room, low) = if zones.upright { (plan.star[2], 13) } else { (100, 9) };
+            // Lying the other key stands beside these words.
+            let beside = plan.back[0] + plan.back[2] / 2 + (text::width(word, false) / 2).max(20) + 4;
+            let (room, low) = match zones.upright {
+                true => (plan.star[2], 13),
+                false if self.inside => ((zones.width - 6 - beside).min(100), 9),
+                false => (100, 9),
+            };
             let [x, y, width, height] = plan.star;
             let rows = text::split(&gate, room, false);
             let top = y + height - low - (rows.len() as i32 - 1) * SECOND;
