@@ -12,7 +12,7 @@ pub fn long(file: &str) -> String {
         |name: &str| lines.iter().find(|(_, line)| line.name == name).and_then(|(_, line)| line.room());
     let on_key = |head: &str| {
         let name = head.split(' ').next().filter(|name| Line::is_on_key(name))?;
-        Some(room(name).map_or(i32::MAX, |(room, _)| room))
+        Some(room(name).unwrap_or((i32::MAX, 1)))
     };
     let line = |line: &str| match line.split_once(": ").filter(|_| !line.starts_with('#')) {
         Some((name, text)) => {
@@ -26,8 +26,9 @@ pub fn long(file: &str) -> String {
     file.lines().map(line).collect()
 }
 
-fn fits(text: &str, room: i32) -> bool {
-    let (first, second) = text::whole(text, room);
+fn fits(text: &str, (room, rows): (i32, usize)) -> bool {
+    let text = Line::filled(text);
+    let (first, second) = if rows == 1 { (&*text, None) } else { text::whole(&text, room) };
     [Some(first), second].into_iter().flatten().all(|row| width(row, false) <= room)
 }
 
@@ -40,7 +41,7 @@ struct Part {
 
 /// `on_key`: the room a key has for it. Its words stay whole, as in every language, so they are not joined and grow no
 /// further than that.
-fn stretched(text: &str, on_key: Option<i32>) -> String {
+fn stretched(text: &str, on_key: Option<(i32, usize)>) -> String {
     let mut parts: Vec<Part> = Vec::new();
     let mut joined = false;
     for word in text.split(' ') {

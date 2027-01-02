@@ -59,7 +59,7 @@ pub fn weekly(week: u32) -> Level {
 pub struct Free {
     /// 4 to 6.
     pub size: u32,
-    /// 1 to 3, on the smallest planet 1 or 2.
+    /// 1 to 3.
     pub rivals: u32,
     /// 1 to 3.
     pub sharp: u32,
@@ -68,11 +68,10 @@ pub struct Free {
 }
 
 impl Free {
-    /// The digits a number can go on with. Four sides are too close to each other on the smallest planet.
+    /// The digits a number can go on with.
     pub fn digits(typed: &[u32]) -> std::ops::RangeInclusive<u32> {
         match typed {
             [] => 4..=6,
-            [4] => 1..=2,
             [_] | [_, _] => 1..=3,
             _ => 0..=9,
         }
@@ -330,10 +329,10 @@ mod tests {
 
     #[test]
     fn a_number_is_read_as_it_is_written() {
-        for number in [4_110_000, 4_239_999, 5_230_471, 6_330_001] {
+        for number in [4_110_000, 4_239_999, 4_310_000, 5_230_471, 6_330_001] {
             assert_eq!(Free::of(number).unwrap().number(), number);
         }
-        for number in [18, 3_110_000, 4_310_000, 5_010_000, 5_140_000, 7_110_000, u32::MAX] {
+        for number in [18, 3_110_000, 5_010_000, 5_140_000, 7_110_000, u32::MAX] {
             assert_eq!(Free::of(number), None, "{number}");
         }
     }
