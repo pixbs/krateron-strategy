@@ -1191,7 +1191,7 @@ impl Map {
 
     /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun, but for
     /// the two that are no galaxies. At rest the next cloud has only its own name, at the edge.
-    fn names_out(&self, space: &Space, camera: &Camera) -> Vec<Label> {
+    fn names_out(&self, zones: &Zones, space: &Space, camera: &Camera) -> Vec<Label> {
         let (at, rests) = (cloud_of(self.galaxy), self.pull == 0. && self.flight.is_none());
         let (mut names, mut stay) = (Vec::new(), Vec::new());
         for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud)) {
@@ -1202,7 +1202,11 @@ impl Map {
                 let (first, second) = text::broken(story::cloud(&clouds()[cloud]), NARROW, false);
                 let rows = [Some(first), second].into_iter().flatten().map(|row| (row.to_owned(), NIGHT[1]));
                 if cloud == at + 1 {
-                    names.push(Label::new(rows.collect(), [x, y], 14, false, space.window));
+                    let mut label = Label::new(rows.collect(), [x, y], 14, false, space.window);
+                    // Upright it stands beside the coins.
+                    let [left, _, wide, _] = purse(zones, self.coins);
+                    label.place[0] = label.place[0].max(if zones.upright { left + wide + 5 } else { 2 });
+                    names.push(label);
                 }
                 continue;
             }
@@ -1671,7 +1675,7 @@ impl Map {
         let far = space.stand(At::Cloud(0), 0.).zoom * 1.1;
         let is_out = matches!(self.at, At::Cloud(_)) && space.is_out(&camera);
         if is_out {
-            self.names_out(space, &camera).iter().for_each(|label| label.draw(picture));
+            self.names_out(zones, space, &camera).iter().for_each(|label| label.draw(picture));
         } else if self.flight.is_none_or(|flight| flight.over && camera.zoom < far) {
             if self.flight.is_none() {
                 self.draw_corners(picture, space, &camera);
