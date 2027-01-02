@@ -6,7 +6,7 @@ say loss knight glad
 
 level 75
 coins 2
-par 8
+par 7
 say start knight calm
 say start ring thinking
 say start knight thinking
@@ -34,7 +34,7 @@ learnt red rank2
 learnt blue salvage barter
 spread 0
 goal land 70 turns 3
-stock red 10 8
+stock red 8 8
 stock blue 0 4
 rival blue random hostility 40
 race blue keep fortress
@@ -45,15 +45,15 @@ red 1-3 6 7 19 22
 blue 29 34 45 47 51 58 65 70
 base 2 29 45 58 65
 tower 34 47 51 70
-red rank1 1 3 6
+red rank1 1 3
 red rank2 7
-when land 40 ore blue 4
+when land 40 ore blue 6
 hard blue 29 30 34 45 47 48 51 56 58 65 66 70
 hard blue rank1 30 48 56 66
 hard stock blue 3 8
 hard rival blue short hostility 50
-hard stock red 12 8
-hard par 8
+hard stock red 10 8
+hard par 10
 
 level 76
 after 75
