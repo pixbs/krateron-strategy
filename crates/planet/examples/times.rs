@@ -366,7 +366,7 @@ fn fog() {
                 globe.veil(Veil::new(cloth, tiles));
                 (cloth, globe, [f64::MAX; 2])
             });
-            for beat in 0..120_u8 {
+            for beat in 0..50_u8 {
                 for (_, globe, best) in &mut globes {
                     for (k, best) in best.iter_mut().enumerate() {
                         let view = |aside: f64| View { lon: aside, lat: -5., zoom };

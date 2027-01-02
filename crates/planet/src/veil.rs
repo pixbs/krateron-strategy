@@ -45,11 +45,11 @@ pub struct Veil {
 
 /// What the clouds do over a tile.
 #[derive(Clone, Debug)]
-enum Around {
-    /// Nothing near it is hidden, or all is.
-    All(bool),
-    /// They end near it: the directions of the tile and of those beside it, their numbers, and whether each is hidden.
-    Edge(Vec<(Vec3, usize, bool)>),
+struct Around {
+    /// They end near it.
+    edge: bool,
+    /// The directions of the tile and of those beside it, their numbers, and whether each is hidden.
+    tiles: Vec<(Vec3, usize, bool)>,
 }
 
 /// Units above the ground where they float: what stands higher looks out of them.
@@ -114,14 +114,13 @@ impl Veil {
         let near = |id: usize| world.tiles[id].beside.iter().copied().chain([id]);
         let around = |id: usize| {
             let own = hidden(&id);
-            if near(id).flat_map(near).all(|other| hidden(&other) == own) {
-                return Around::All(own);
-            }
+            let edge = near(id).flat_map(near).any(|other| hidden(&other) != own);
             let up = |id: usize| {
                 let [x, y, z] = world.tiles[id].ground.up;
                 Vec3::new(x as f32, y as f32, z as f32)
             };
-            Around::Edge([id].into_iter().chain(near(id).filter(|k| *k != id)).map(|k| (up(k), k, hidden(&k))).collect())
+            let all = [id].into_iter().chain(near(id).filter(|k| *k != id));
+            Around { edge, tiles: all.map(|k| (up(k), k, hidden(&k))).collect() }
         };
         self.around = (0..world.tiles.len()).map(around).collect();
     }
@@ -148,15 +147,16 @@ impl Veil {
 
     /// How much of what lies around a place is hidden, 0 to 1. `near`: a tile close to it.
     fn hidden(&self, up: Vec3, near: usize, radius: f32) -> f32 {
-        let list = match &self.around[near] {
-            Around::All(hidden) => return f32::from(u8::from(*hidden)),
-            Around::Edge(list) => list,
-        };
-        let nearest = list.iter().max_by(|a, b| a.0.dot(up).total_cmp(&b.0.dot(up))).map_or(near, |tile| tile.1);
-        let list = match &self.around[nearest] {
-            Around::All(hidden) => return f32::from(u8::from(*hidden)),
-            Around::Edge(list) => list,
-        };
+        // near the rim of the planet a cloud may float over another tile than the one behind it
+        let mut tile = near;
+        for _ in 0..4 {
+            let list = &self.around[tile].tiles;
+            let next = list.iter().max_by(|a, b| a.0.dot(up).total_cmp(&b.0.dot(up))).map_or(tile, |tile| tile.1);
+            if std::mem::replace(&mut tile, next) == next {
+                break;
+            }
+        }
+        let list = &self.around[tile].tiles;
         let (mut all, mut dark) = (1e-6, 0.);
         for (tile, _, hidden) in list {
             let away = (up - *tile) * (radius / REACH);
@@ -168,11 +168,12 @@ impl Veil {
     }
 
     pub(crate) fn draw(&mut self, sight: &Sight, looks: &Field<Look>, out: &mut Field<u8>) {
-        self.covered.clear();
+        let mut covered = std::mem::take(&mut self.covered);
+        covered.clear();
         if self.cloth == Cloth::Off || self.tiles.iter().all(|known| *known == Known::Seen) {
             return;
         }
-        self.covered.resize(looks.cells.len(), false);
+        covered.resize(looks.cells.len(), false);
         let (camera, time, style) = (sight.camera, sight.scene.time, sight.scene.planet.home.style());
         let [thin, body, bright] = Self::tones(sight.scene.planet.home).map(|tone| tone as u8);
         let noise = noise();
@@ -180,15 +181,44 @@ impl Veil {
         let black = sight.scene.planet.home == Home::Lava;
         let radius = sight.radius + HIGH;
         let (half, middle) = (camera.width as f32 * 0.5, camera.height as f32 * 0.5 + camera.shift);
+        let up = |x: f32, y: f32| {
+            let ray = camera.right * (x + 0.5 - half) + camera.up * (y + 0.5 - middle) - camera.toward * camera.focal;
+            meet(camera.eye, radius, ray.unit()).0
+        };
         let height = |p: Vec3| at(noise, [p.x + time * 1.1, p.y + time * 0.25, p.z - time * 0.5]);
         // smaller than the clouds, and faster: their edge boils
         let limit = |p: Vec3| {
             let grain = at(noise, [p.x * 1.7 + time * 2.3, p.y * 1.7 - time * 1.2, p.z * 1.7 + time * 0.8]);
             EDGE[0] + (EDGE[1] - EDGE[0]) * smooth(0.34, 0.66, grain)
         };
+        // how deep a place lies in a cloud, below 0 outside, and how high the cloud is there
+        let cloud = |up: Vec3, tile: usize| {
+            let p = up * radius;
+            let inside = match self.hidden(up, tile, sight.radius) {
+                part if part <= 0. => -1.,
+                part if part >= 1. => 1.,
+                part => part - limit(p),
+            };
+            (inside, height(p) + 0.3 * inside.clamp(0., 0.4))
+        };
+        // Clouds are large: they are found on a net of a few pixels, and only where one is wanted. Each knot holds how deep
+        // it lies, here and a little towards the sun, how much higher it is here, how high, and the sun.
+        let step = if camera.near { 4 } else { 2 };
+        let wide = looks.width / step + 2;
+        let mut net = vec![[f32::NAN; 5]; (wide * (looks.height / step + 2)) as usize];
+        let knot = |net: &mut Vec<[f32; 5]>, x: i32, y: i32, tile: usize| {
+            let knot = &mut net[(y * wide + x) as usize];
+            if knot[0].is_nan() {
+                let up = up((x * step) as f32, (y * step) as f32);
+                let (here, now) = cloud(up, tile);
+                let (there, before) = cloud((up * radius + camera.sun * SLOPE).unit(), tile);
+                *knot = [here, there, now - before, now, up.dot(camera.sun)];
+            }
+            *knot
+        };
         for y in 0..looks.height {
             let from = looks.at(0, y);
-            let line = camera.up * (y as f32 + 0.5 - middle) - camera.toward * camera.focal;
+            let (row, v) = (y / step, (y % step) as f32 / step as f32);
             for x in 0..looks.width {
                 let i = from + x as usize;
                 let look = looks.cells[i];
@@ -196,50 +226,43 @@ impl Veil {
                     continue;
                 }
                 let (tile, own) = (look.tile(), self.hides(look.tile()));
-                let edge = match &self.around[tile] {
-                    Around::All(_) => false,
-                    Around::Edge(_) => true,
-                };
-                let haze = black && self.tiles[tile] == Known::Before && look.way() == 0;
-                if !own && !edge && !haze {
-                    continue;
-                }
-                let up = meet(camera.eye, radius, (line + camera.right * (x as f32 + 0.5 - half)).unit()).0;
-                let p = up * radius;
-                let sunny = p + camera.sun * SLOPE;
+                let edge = self.around[tile].edge;
+                let ground = look.way() == 0 && look.high().abs() < 0.6;
                 // what stands on a seen tile looks out of the clouds
-                let low = own || !look.is_figure() && look.high() < HIGH;
-                let [here, there] = if edge && low {
-                    [(up, p), (sunny.unit(), sunny)].map(|(up, p)| match self.hidden(up, tile, sight.radius) {
-                        part if part <= 0. => -1.,
-                        part if part >= 1. => 1.,
-                        part => part - limit(p),
-                    })
-                } else {
-                    [if own { 1. } else { -1. }; 2]
-                };
-                if own || here > 0. {
-                    // they get lower towards their edge, and that catches the light
-                    let high = |p: Vec3, inside: f32| height(p) + 0.3 * inside.clamp(0., 0.4);
-                    let (now, before) = (high(p, here), high(sunny, there));
-                    out.cells[i] = if here > 0.5 && now < 0.34 + 0.12 {
-                        thin
-                    } else if up.dot(camera.sun) > sight.dusk && now - before > 0.012 {
-                        bright
-                    } else {
-                        body
-                    };
-                    self.covered[i] = true;
-                } else if there > 0. && look.way() == 0 && out.cells[i] == style.land as u8 && look.high().abs() < 0.6 {
-                    out.cells[i] = style.shade as u8;
-                } else if haze
-                    && out.cells[i] == Colour::Night as u8
-                    && at(noise, [p.x * 0.35 + time * 0.9, p.y * 2.1, p.z * 0.35]) > 0.52
-                {
-                    out.cells[i] = Colour::Steel as u8;
+                if own || edge && !look.is_figure() && look.high() < HIGH {
+                    let (column, u) = (x / step, (x % step) as f32 / step as f32);
+                    let [a, b, c, d] =
+                        [(0, 0), (1, 0), (0, 1), (1, 1)].map(|(i, j)| knot(&mut net, column + i, row + j, tile));
+                    let parts = [(1. - u) * (1. - v), u * (1. - v), (1. - u) * v, u * v];
+                    let [here, there, rises, now, sun]: [f32; 5] = std::array::from_fn(|k| {
+                        a[k] * parts[0] + b[k] * parts[1] + c[k] * parts[2] + d[k] * parts[3]
+                    });
+                    if own || here > 0. {
+                        // they get lower towards their edge, and that catches the light
+                        out.cells[i] = if here > 0.5 && now < 0.46 {
+                            thin
+                        } else if sun > sight.dusk && rises > 0.012 {
+                            bright
+                        } else {
+                            body
+                        };
+                        covered[i] = true;
+                        continue;
+                    }
+                    if there > 0. && ground && out.cells[i] == style.land as u8 {
+                        out.cells[i] = style.shade as u8;
+                        continue;
+                    }
+                }
+                if black && ground && self.tiles[tile] == Known::Before && out.cells[i] == Colour::Night as u8 {
+                    let p = up(x as f32, y as f32) * radius;
+                    if at(noise, [p.x * 0.35 + time * 0.9, p.y * 2.1, p.z * 0.35]) > 0.52 {
+                        out.cells[i] = Colour::Steel as u8;
+                    }
                 }
             }
         }
+        self.covered = covered;
     }
 
     /// A lid over hidden water: steps would tell it from land.
