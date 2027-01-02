@@ -238,6 +238,9 @@ guarded.tower: 旁边有哨塔。
 guarded.high-tower: 旁边有高塔。
 guarded.needs: 要{rank}级小队才行。
 guarded.never: 它有能量时，谁也进不去。
+fog.name: 迷雾
+fog.text: 你还没到过这里。迷雾散去前，小队进不去。
+fog.before: 这是你上次看到的样子。再次看到这里之前，小队进不去。
 guarded.nobody: 进不去
 missed.name: 这里放不了
 missed.text: 什么也没买。
@@ -269,6 +272,7 @@ stuck.open: 让一支小队远离对手，就能继续。
 rival.lost-base: {side}丢了基地
 rival.lost-base-text ore=0: 他们有了一座新基地。
 rival.lost-base-text: 好事：一部分矿石归你了。他们有了一座新基地。
+rival.lost-base-fog: 就算他们有了新基地，也藏在迷雾里。
 rival.cut: {side}被切成两块
 rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是能量不足，对你就是好事。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
@@ -447,9 +451,9 @@ week.ready: 今天的机会还在
 week.is-open: 有一局没打完
 week.best: 你本周的最高分：{score}
 week.last: 你上周的最高分：{score}
-week.new: 大家同玩一颗星球
+week.new: 流浪星球，大家玩的是同一颗
 week.a-day: 每天一次机会。取最高得分。
-week.ends: {days}天后结束。
+week.ends: 再过{days}天，它就飘远了。
 week.next: {hours}小时后可再试一次。
 week.open ago=0: 今天的这局还没打完。
 week.open ago=1: 昨天的那局还没打完。
@@ -542,6 +546,8 @@ who.pilot: 飞行员
 who.kettle: 水壶
 who.lamp: 提灯
 who.bellows: 风箱
+who.level: 水平尺
+who.needle: 唱针
 
 # Screen reader.
 said.unit: {rank}级小队

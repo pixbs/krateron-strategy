@@ -13,6 +13,11 @@ planet.52.start.6.ring: 她的地细细长长，绕了你一圈。从中间切�
 planet.52.win.1.lady: 它还在。
 planet.52.win.2.hood: 还长大了呢。
 planet.52.win.3.lady: 我们会给您写信的。字一定很漂亮。
+planet.52.again.1.lady: 打扰一下。又是那个。我好不容易才看不见它了。
+planet.52.hardstart.1.lady: 我们给您写了信，亲笔写的。没有回音，一个字也没有。
+planet.52.hardstart.2.ring: 这很正常。收您信的那位，从来没说过一个字。
+planet.52.hardstart.3.lady: 那我们就把话说明白些。为此，我们学会了“2级小队”。
+planet.52.visit.1.lady: 您还在。我们一直|往别处看。很累的。
 
 planet.42: 花园
 planet.42.card bought=1: 你的基地遮住了她的花园。|她从两边来。
@@ -27,6 +32,11 @@ planet.42.win.1.lady: 您从我的花园里走过去了。
 planet.42.win.2.hood: 我走的是小路。
 planet.42.win.3.lady: 那里没有小路。
 planet.42.win.4.hood: 现在有了。
+planet.42.again.1.lady: 您又来我的花园了。现在是四点。当然是四点。
+planet.42.hardstart.1.lady: 有了您那条小路以后，长椅该摆在路的哪一边，黄方和绿方又谈不拢了。
+planet.42.hardstart.2.lady: 为了争这个，两边都学会了“2级小队”，矿石全花光了。这回也请您别看。
+planet.42.hardstart.3.ring: 他们有2级小队，没有矿石。这次我们要占住更多的土地。
+planet.42.visit.1.lady: 我的花园里有了一条小路。|我们把它修直了。
 
 planet.43: 露台
 planet.43.card: 她就喜欢这里空空荡荡。|现在多了个你。
@@ -38,6 +48,11 @@ planet.43.win.1.lady bought=1: 在夕阳里，您的基地几乎……
 planet.43.win.1.lady: 在夕阳里，您的石柱几乎……
 planet.43.win.2.ring: 几乎什么？
 planet.43.win.3.lady: 没什么。您请回吧。
+planet.43.again.1.lady: 又是您。前阵子从这里望出去，什么都没有。多好啊。
+planet.43.hardstart.1.lady: 有人说，我每到傍晚就坐在这里，朝您那边看。没有的事。
+planet.43.hardstart.2.lady: 为证清白，黄方和绿方各派一支2级小队。到了傍晚，您就搬走了。
+planet.43.hardstart.3.ring: 他们开局各有一支2级小队，我们一支也没有。这次要占住一半土地。
+planet.43.visit.1.lady: 椅子现在朝着您那边。|是风吹的。
 
 planet.45: 最美的风景
 planet.45.card: 这里的风景最美。拿下它，|她就得跟你谈。
@@ -55,3 +70,8 @@ planet.45.win.5.lady: 您看。您的石柱不再挡着风景了。它就是风�
 planet.45.win.6.hood: 那我站哪儿？
 planet.45.win.7.lady bought=1: 基地后面。
 planet.45.win.7.lady: 石柱后面。
+planet.45.again.1.lady: 您来了。请往左一点。上次您站得正好。
+planet.45.hardstart.1.lady: 我请了位客人来看风景。是蓝方。蓝方觉得，您站得太靠左了。
+planet.45.hardstart.2.lady: 黄方和绿方各有各的看法。现在三家把您往三个方向挪。真是太不整齐了。
+planet.45.hardstart.3.ring: 第三个对手就在中间。这次要占住更多的土地，还得守住3回合。
+planet.45.visit.1.lady: 现在有客人来，我就请他们看您。|请别动。

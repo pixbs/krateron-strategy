@@ -232,6 +232,9 @@ guarded.tower: Yanında bir kule var.
 guarded.high-tower: Yanında bir yüksek kule var.
 guarded.needs: {rank}. rütbe birim gerekir.
 guarded.never: Enerjisi varken kimse giremez.
+fog.name: Sis
+fog.text: Buraya hiç gelmedin. Sis dağılmadan hiçbir birim giremez.
+fog.before: Son gördüğünde böyleydi. Sen burayı yeniden görmeden hiçbir birim giremez.
 guarded.nobody: Girilmez
 missed.name: Orası olmaz
 missed.text: Hiçbir şey satın alınmadı.
@@ -261,6 +264,7 @@ stuck.open: Bir birimi geri çek, oyun devam etsin.
 rival.lost-base: {side} bir üs yitirdi
 rival.lost-base-text ore=0: Yeni bir üs kurdular.
 rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
+rival.lost-base-fog: Yeni bir üs kurdularsa sisin içindedir.
 rival.cut: {side} ikiye bölündü
 rival.cut-energy: Yeni üs onlara fazladan 1 cevher verir. Ama oradaki birimleri aç kalırsa işine gelir.
 rival.cut-ore: Senin için kötü: yeni üs onlara fazladan 1 cevher verir.
@@ -448,10 +452,10 @@ week.ready: Bugünkü deneme hazır
 week.is-open: Bir deneme sürüyor
 week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
-week.new: Herkese aynı gezegen
+week.new: Gezgin bir gezegen, herkese aynı
 week.a-day: Günde tek deneme. En iyi puan geçerli.
-week.ends days=one: {days} gün sonra bitiyor.
-week.ends: {days} gün sonra bitiyor.
+week.ends days=one: {days} gün sonra gidiyor.
+week.ends: {days} gün sonra gidiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
 week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.
@@ -548,6 +552,8 @@ who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
 who.bellows: Körük
+who.level: Su terazisi
+who.needle: İğne
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

@@ -156,7 +156,7 @@ Only in a level that has it. Each side has its own.
 | R-FOG-02 | A tile was never seen, or seen before, or is in sight. In sight: the side sees all that happens there, in the turns of others too. Seen before: it knows the ground, whose it was and what was built there when it was last in sight, and no units. |
 | R-FOG-03 | No unit goes to a tile that its side does not have in sight, and none is bought there. |
 | R-FOG-04 | A rival's tower that guards a tile in sight is known, also where it stands out of sight. So a side always knows why it cannot enter. |
-| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What others have learnt and what they have in store is known to nobody, but for the store of a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
+| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What another side has learnt is known once one has seen land or a unit of it, what it has in store only from a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
 | R-FOG-06 | Who wins is checked with all land, seen or not. The bar shows what the player knows of each side, and how much land was never seen. |
 | R-FOG-07 | The match over, the fog is gone. |
 

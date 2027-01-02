@@ -13,6 +13,10 @@ planet.40.start.2.ring: 탑은 제 칸과 옆 칸을 지켜요. 빈틈을 찾아
 planet.40.claim.1.commander: 훌륭합니다. 받아 적어라.
 planet.40.win.1.commander: 첫 장이 다 찼습니다. 한 번 더 해 주시겠습니까? 이번엔 천천히.
 planet.40.win.2.ring: 사양합니다.
+planet.40.again.1.commander: 또 오셨습니까? 훌륭합니다. 이번엔 부디 천천히. 새 장을 펴 두었습니다.
+planet.40.hardstart.1.commander: 돌아오셨군요. 그때처럼 해 주십시오. 수첩 병사도 훈련해 두 배 빨리 적습니다.
+planet.40.hardstart.2.ring: 사령관도 똑똑해졌고 랭크 2도 배울 수 있어요. 대신 광석은 수첩 사느라 썼어요.
+planet.40.visit.1.commander: 저녁마다 첫 장을 읽습니다.|틈 대목이 제일 좋습니다.
 
 planet.44: 뒷문
 planet.44.card: 넓은 길은 성벽이 지킨다.|좁은 길은 아무도 안 지킨다.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: 그래도 되는 겁니까?
 planet.44.win.1.commander: 백 년 쌓은 성벽입니다. 그런데 전부 앞쪽에 있습니다.
 planet.44.win.2.ring: 다음 성벽은 어디에 쌓으셔야 할지 아시겠지요.
 planet.44.win.3.commander: 백 년 치 일이 또 생겼습니다. 감사합니다.
+planet.44.again.1.commander: 또 뒷문이군요. 그사이 알아봤습니다. 그래도 된답니다. 아쉽습니다.
+planet.44.hardstart.1.commander: 뒷문만은 참아 주십시오. 새 성벽은 아직 돌 하나 높이입니다. 99년 남았습니다.
+planet.44.hardstart.2.commander: 그때까지 정예가 직접 문에 섭니다. 랭크 2입니다. 밀지 말아 주십시오.
+planet.44.hardstart.3.ring: 걸어 다니는 성벽이네요. 그것도 랭크 2. 광석은 양쪽 다 줄었어요.
+planet.44.visit.1.commander: 뒤쪽 성벽을 쌓기 시작했습니다.|돌 하나. 급할 것 없습니다.
 
 planet.41: 심장부
 planet.41.card: 높은 탑은 전기를 먹는다.|패널과 땅이 먹여 살린다.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: 질문은 하나만 받겠습니다. 성벽을 뚫은 분�
 planet.41.win.5.commander: 어느 성벽이 가장 마음에 드셨습니까?
 planet.41.win.6.hood: 말이 없지. 원래 그래.
 planet.41.win.7.commander: 할 말을 잃음. 받아 적어라.
+planet.41.again.1.commander: 또 심장부군요. 잠은 잘 주무셨습니까? 저희는 설레서 한숨도 못 잤습니다.
+planet.41.hardstart.1.commander: 돌아오셨군요. 질문이 여든아홉 장 남았습니다. 아니면 또 공격하시겠습니까?
+planet.41.hardstart.2.hood: 말이 없지. 공격하겠다는 뜻이야.
+planet.41.hardstart.3.commander: 훌륭합니다. 저희는 랭크 2가 있으니, 공정하게 광석을 문 앞에 놓아 드렸습니다.
+planet.41.visit.1.commander: 주신 답을 액자에 넣었습니다.|아주 깨끗한 장입니다.

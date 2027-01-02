@@ -13,6 +13,10 @@ planet.40.start.2.ring: Kule, kendi karosunu ve yanındakileri korur. Bir gedik 
 planet.40.claim.1.commander: Harika. Yaz bunu.
 planet.40.win.1.commander: Birinci sayfa doldu. Bir daha yapar mısınız, ama daha yavaş?
 planet.40.win.2.ring: Hayır.
+planet.40.again.1.commander: Yine mi? Harika. Bu sefer daha yavaş, lütfen. Defterde yeni sayfa açıldı.
+planet.40.hardstart.1.commander: Geri geldiniz. Yine aynısı olsun, lütfen. Defterli olan çalıştı. Artık iki kat hızlı yazıyor.
+planet.40.hardstart.2.ring: Yalnızca yazı çalışmamışlar. Komutan daha kurnaz oynuyor, 2. rütbeyi de öğrenebilir. Ama cevheri defterlere gitmiş.
+planet.40.visit.1.commander: Her akşam birinci sayfayı|okuruz. Gediğe bayılıyorum.
 
 planet.44: Arka kapı
 planet.44.card: Geniş girişi duvarlar koruyor.|Dar olanı koruyan yok.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: Buna izin var mı?
 planet.44.win.1.commander: Yüz yıllık duvar. Hepsi de ön tarafta.
 planet.44.win.2.ring: Sıradakini nereye öreceğinizi artık biliyorsunuz.
 planet.44.win.3.commander: Yüz yıllık iş daha çıktı. Teşekkür ederim.
+planet.44.again.1.commander: Yine arka kapı. Bu arada sordum. İzin varmış. Ne yazık.
+planet.44.hardstart.1.commander: Yine mi arka kapı? Oradaki yeni duvar bir taş boyunda. Bize doksan dokuz yıl daha lazım.
+planet.44.hardstart.2.commander: O zamana dek kapıda duvar yerine en iyi askerlerimiz duruyor. 2. rütbeyi biliyorlar. Lütfen itmeyin.
+planet.44.hardstart.3.ring: Yürüyen bir duvar, üstelik 2. rütbeyi biliyor. Burada iki tarafa da daha az cevher var.
+planet.44.visit.1.commander: Arkadaki duvara başladık.|Bir taş. Acelemiz yok.
 
 planet.41: Kalenin kalbi
 planet.41.card: Yüksek kuleler enerji yer.|Onları panel ve toprak besler.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Tek soru hakkınız var. Onu da duvarlarınızı alana sor
 planet.41.win.5.commander: En çok hangi duvarı beğendiniz?
 planet.41.win.6.hood: Tek kelime etmiyor. Normaldir.
 planet.41.win.7.commander: Nutku tutuldu. Yaz bunu.
+planet.41.again.1.commander: Kalenin kalbi, bir kez daha. İyi uyudunuz mu? Ben uyuyamadım. Bugünü iple çekiyordum.
+planet.41.hardstart.1.commander: Geri geldiniz. Seksen dokuz sayfa soru kaldı. Yoksa yine saldırmayı mı yeğlersiniz?
+planet.41.hardstart.2.hood: Tek kelime etmiyor. Saldırı demek bu.
+planet.41.hardstart.3.commander: Çok güzel. Artık 2. rütbeyi biliyoruz, o yüzden kapınıza biraz cevher bıraktım. Adil bir dövüş olsun istiyorum.
+planet.41.visit.1.commander: Cevabınızı çerçevelettik.|Tertemiz bir sayfa.

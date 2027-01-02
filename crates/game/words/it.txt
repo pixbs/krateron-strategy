@@ -259,6 +259,9 @@ guarded.tower: Accanto c'è una torre.
 guarded.high-tower: Accanto c'è un torrione.
 guarded.needs: Serve il grado {rank}.
 guarded.never: Finché ha energia, non entra nessuno.
+fog.name: Nebbia
+fog.text: Nessuno è mai stato qui. Nessuna unità entra finché non si dirada.
+fog.before: Era così l'ultima volta. Nessuno entra finché non rivedi la casella.
 guarded.nobody: Nessuno
 missed.name: Lì no
 missed.text: Non hai comprato nulla.
@@ -290,6 +293,7 @@ stuck.open: Ritira un'unità e si continua.
 rival.lost-base: I {side} hanno perso una base
 rival.lost-base-text ore=0: Ne fondano un'altra.
 rival.lost-base-text: Bene: parte del minerale è tua. Ne fondano un'altra.
+rival.lost-base-fog: Se ne hanno una nuova, è nella nebbia.
 rival.cut: I {side} sono divisi in due
 rival.cut-energy: 1 di minerale in più per loro. Bene se lì le loro unità restano senza energia.
 rival.cut-ore: Male per te: la nuova base dà loro 1 di minerale in più.
@@ -483,10 +487,10 @@ week.ready: Il tentativo di oggi è pronto
 week.is-open: Tentativo in corso
 week.best: Il tuo record di questa settimana: {score}
 week.last: Il tuo record della settimana scorsa: {score}
-week.new: Lo stesso pianeta per tutti
+week.new: Un pianeta errante, lo stesso per tutti
 week.a-day: Un tentativo al giorno. Conta il punteggio migliore.
-week.ends days=one: Finisce tra {days} giorno.
-week.ends: Finisce tra {days} giorni.
+week.ends days=one: Tra {days} giorno se ne va.
+week.ends: Tra {days} giorni se ne va.
 week.next hours=one: Prossimo tentativo tra {hours} ora.
 week.next: Prossimo tentativo tra {hours} ore.
 week.open ago=0: Il tentativo di oggi è ancora aperto.
@@ -582,6 +586,8 @@ who.pilot: Pilota
 who.kettle: Bollitore
 who.lamp: Lanterna
 who.bellows: Mantice
+who.level: Livella
+who.needle: Puntina
 
 said.unit: unità, grado {rank}
 said.free: libera

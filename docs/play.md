@@ -103,6 +103,22 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
 
+## A planet in fog
+
+Only where a level says `fog`: a few planets, for one story each. The rules: `docs/rules.md`, "Fog".
+
+| Moment | The player sees |
+|---|---|
+| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither |
+| A unit goes out | No cloud moves before the turn ends. Then all that is new opens at once |
+| A tap on clouds | The plate: you have not been here yet, no unit goes in before it clears. What can be reached is bright only where one sees |
+| A tile seen before | A step darker, as it was seen last, no units. The plate says so |
+| The rival's turn | Only what happens in sight is shown, and the planet turns only there. A unit comes out of the clouds on its last steps. What he learns is told only once one has met him. Is there nothing to see, his turn takes one second |
+| A base is taken | If its new place is not seen, the plate says that it is in the fog |
+| The end | The clouds are gone |
+
+A base is found after 4 turns on size 4, 3 in the best tenth, by units that only walk towards the clouds: `cargo x play fog` (as of 2027-01-02, 60 free planets).
+
 ## The map
 
 Six galaxies, 21 planets. Picture: [phone](interface/map-phone.png), [desktop](interface/map-desktop.png). The names of the galaxies are placeholders, their stories stand in `docs/systems`.
@@ -364,9 +380,9 @@ say midway2 ring thinking
 | Moment, `say` | When |
 |---|---|
 | `midway`, `midway2`, `midway3` | with the first, the second and the third `when` of the planet. The planet turns to the place first |
-| `again` | in place of `start` on a planet that was won. None: `start` |
+| `again` | in place of `start` on a planet that was won, once. None: `start`. Who has Talks at every visit, or asked for all talks anew and has not heard the first one since, hears `start` |
 | `hardstart` | in place of `start` on the second visit, which is hard: why there is trouble again. No `hard` before it. None: `start` |
-| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters |
+| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters. No name stands before it: a row is as long as the room on a lying phone |
 
 - New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.

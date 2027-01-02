@@ -241,6 +241,9 @@ guarded.tower: Рядом стоит башня.
 guarded.high-tower: Рядом стоит высокая башня.
 guarded.needs: Нужен отряд ранга {rank}.
 guarded.never: Никто не войдёт, пока у неё есть энергия.
+fog.name: Туман
+fog.text: Твоих здесь ещё не было. Отряд не войдёт, пока туман не рассеется.
+fog.before: Это последнее, что было видно. Отряд не войдёт, пока снова не станет видно.
 guarded.nobody: Никто
 missed.name: Не сюда
 missed.text: Ничего не куплено.
@@ -284,6 +287,7 @@ stuck.open: Отведи отряд назад, и игра продолжитс
 rival.lost-base: {side} потеряли базу
 rival.lost-base-text ore=0: Они ставят новую базу.
 rival.lost-base-text: Хорошо: часть их руды твоя. Они ставят новую базу.
+rival.lost-base-fog: Если у них есть новая, то она в тумане.
 rival.cut: {side} разрезаны надвое
 rival.cut-energy: У них на 1 руду больше. Хорошо, если их отряды там погаснут.
 rival.cut-ore: Для тебя это плохо: новая база даёт им ещё 1 руду.
@@ -554,11 +558,11 @@ week.ready: Есть новая попытка
 week.is-open: Попытка ещё идёт
 week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
-week.new: Одна планета для всех
+week.new: Блуждающая планета, одна на всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Конец через {days} день.
-week.ends days=few: Конец через {days} дня.
-week.ends: Конец через {days} дней.
+week.ends days=one: Исчезнет через {days} день.
+week.ends days=few: Исчезнет через {days} дня.
+week.ends: Исчезнет через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.
@@ -662,6 +666,8 @@ who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
+who.level: Ватерпас
+who.needle: Игла
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}
