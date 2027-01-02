@@ -79,6 +79,8 @@ key.middle: Middle
 key.large: Large
 # So much of the land wins the match: 40, 60 or 80 percent. `Goal` is as good. Each tap is the next one. Room: 59 pixels.
 key.land: Land {percent}%
+# The goal to hold out: one has won once a base still stands after 20 turns. A prize of a planet. Room: 59 pixels.
+key.hold-out: Hold out
 # What the planet is made of: ice, moss, sand. Each tap is the next one, the planet above shows it. Room: 60 pixels.
 key.ground: Ground
 # The colours of the planet, in the same way. Room: 60 pixels.
@@ -970,7 +972,7 @@ who.knight: Knight
 who.pilot: Pilot
 # The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
 who.kettle: Kettle
-# The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
+# The lantern on top of a lighthouse, and its keeper: a robot in a sou'wester with the lens of a lighthouse for a face. He.
 who.lamp: Lamp
 # The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
 who.bellows: Bellows

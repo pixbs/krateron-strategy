@@ -85,6 +85,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 佔地{percent}%
+key.hold-out: 堅守
 key.ground: 地表
 key.colours: 顏色
 seat.sharp: 智力{sharp}

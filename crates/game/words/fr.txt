@@ -94,6 +94,7 @@ key.small: Petite
 key.middle: Moyenne
 key.large: Grande
 key.land: But {percent} %
+key.hold-out: Tenir bon
 key.ground: Sol
 key.colours: Couleurs
 seat.sharp: Ruse {sharp}

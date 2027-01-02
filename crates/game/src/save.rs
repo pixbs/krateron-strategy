@@ -7,7 +7,7 @@ use std::fmt::{self, Write as _};
 
 use planet::build::world::{Dress, Look, Race};
 use planet::{Colours, Home};
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Goal, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
 use crate::favours::Stand;
@@ -679,7 +679,7 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
                 }
                 terms.seats = Some(seats);
             }
-            "land" => terms.land = Some(words.next()?.parse().ok().filter(|land| (1..=100).contains(land))?),
+            "land" => terms.goal = Some(read_goal(words.next()?)?),
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -733,13 +733,30 @@ fn look(Look { buildings, units }: Look) -> String {
     format!(" {}/{}", buildings.name(), units.name())
 }
 
-/// What stands behind `table`: who sits there, the land that wins, and three looks.
+/// A share of the land, `80`, or so many rounds to hold out, `hold-12`.
+fn read_goal(word: &str) -> Option<Goal> {
+    if let Some(rounds) = word.strip_prefix("hold-") {
+        return rounds.parse().ok().filter(|rounds| *rounds > 0).map(Goal::Hold);
+    }
+    let percent = word.parse().ok().filter(|percent| (1..=100).contains(percent))?;
+    Some(Goal::Land { percent, turns: 3 })
+}
+
+fn goal(goal: Goal) -> String {
+    match goal {
+        Goal::Land { percent, .. } => percent.to_string(),
+        Goal::Hold(rounds) => format!("hold-{rounds}"),
+        Goal::Energy(_) | Goal::Ore(_) => unreachable!("no table asks for it"),
+    }
+}
+
+/// What stands behind `table`: who sits there, what wins, and three looks.
 fn read_table(line: &str) -> Option<Table> {
     let mut words = line.split(' ');
     let seats = read_seats(words.next()?).filter(|seats| seats.iter().any(|seat| *seat != Seat::Nobody))?;
-    let land = words.next()?.parse().ok().filter(|land| (1..=100).contains(land))?;
+    let goal = read_goal(words.next()?)?;
     let looks: Vec<Look> = words.take(3).filter_map(read_look).collect();
-    Some(Table { seats, looks: looks.try_into().ok()?, land })
+    Some(Table { seats, looks: looks.try_into().ok()?, goal })
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -848,9 +865,9 @@ impl fmt::Display for Save {
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
-        let Table { seats, looks, land } = self.table;
+        let Table { seats, looks, goal } = self.table;
         let looks = looks.map(look).concat();
-        writeln!(f, "table {} {land}{looks}", self::seats(seats))?;
+        writeln!(f, "table {} {}{looks}", self::seats(seats), self::goal(goal))?;
         if self.outside {
             writeln!(f, "outside")?;
         }
@@ -892,14 +909,14 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { seats, land, hard, easier, found, scenery } = game.terms();
+    let Terms { seats, goal, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
     if let Some(seats) = seats {
         write!(f, " seats {}", self::seats(*seats))?;
     }
-    if let Some(land) = land {
-        write!(f, " land {land}")?;
+    if let Some(goal) = goal {
+        write!(f, " land {}", self::goal(*goal))?;
     }
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {

@@ -74,6 +74,7 @@ key.small: Küçük
 key.middle: Orta
 key.large: Büyük
 key.land: Hedef %{percent}
+key.hold-out: Dayanmak
 key.ground: Zemin
 key.colours: Renkler
 seat.sharp: Kurnaz {sharp}

@@ -91,6 +91,7 @@ key.small: Pequeno
 key.middle: Médio
 key.large: Grande
 key.land: Terra {percent}%
+key.hold-out: Aguentar
 key.ground: Terreno
 key.colours: Cores
 seat.sharp: Astúcia {sharp}

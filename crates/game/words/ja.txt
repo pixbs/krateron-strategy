@@ -91,6 +91,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 土地{percent}%
+key.hold-out: 守りきる
 key.ground: 地表
 key.colours: 星の色
 seat.sharp: 賢さ{sharp}

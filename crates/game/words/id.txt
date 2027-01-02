@@ -74,6 +74,7 @@ key.small: Kecil
 key.middle: Sedang
 key.large: Besar
 key.land: Lahan {percent}%
+key.hold-out: Bertahan
 key.ground: Medan
 key.colours: Warna
 seat.sharp: Tangguh {sharp}

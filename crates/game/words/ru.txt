@@ -75,6 +75,7 @@ key.small: Малая
 key.middle: Средняя
 key.large: Большая
 key.land: Цель {percent}%
+key.hold-out: Выстоять
 key.ground: Грунт
 key.colours: Цвета
 seat.sharp: Хитрый {sharp}
