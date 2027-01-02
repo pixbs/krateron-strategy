@@ -51,7 +51,7 @@ const PLANET: Free = Free { size: 5, rivals: 2, sharp: 1, planet: 471 };
 fn three(change: impl FnOnce(&mut State)) -> Match {
     let mut level = PLANET.level();
     change(&mut level.first);
-    let seats = vec![Seat::Person, Seat::Rival(1), Seat::Person];
+    let seats = Some([Seat::Rival(1), Seat::Person, Seat::Nobody]);
     Match::with(&level, Terms { seats, scenery: scenery(&level), ..Terms::default() })
 }
 
@@ -121,7 +121,7 @@ mod tests {
     #[test]
     fn a_second_tap_on_end_turn_is_none_of_the_next_person() {
         let level = PLANET.level();
-        let seats = vec![Seat::Person, Seat::Person, Seat::Rival(1)];
+        let seats = Some([Seat::Person, Seat::Rival(1), Seat::Nobody]);
         let mut table =
             table(Match::with(&level, Terms { seats, scenery: scenery(&level), ..Terms::default() }));
         end(&mut table);

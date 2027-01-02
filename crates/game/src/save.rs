@@ -575,15 +575,16 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
             "easier" => terms.easier = true,
             "seats" => {
                 let seat = |word: &str| match word {
+                    "nobody" => Some(Seat::Nobody),
                     "person" => Some(Seat::Person),
                     _ => word.parse().ok().filter(|sharp| (1..=3).contains(sharp)).map(Seat::Rival),
                 };
-                terms.seats = words.next()?.split('/').map(seat).collect::<Option<_>>()?;
-                // One for each side, and somebody has to play.
-                let sides = Free::of(id)?.rivals as usize + 1;
-                if terms.seats.len() != sides || !terms.seats.contains(&Seat::Person) {
+                let seats: Vec<Seat> = words.next()?.split('/').map(seat).collect::<Option<_>>()?;
+                let taken = seats.iter().filter(|seat| **seat != Seat::Nobody).count();
+                if taken != Free::of(id)?.rivals as usize {
                     return None;
                 }
+                terms.seats = Some(seats.try_into().ok()?);
             }
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
@@ -750,12 +751,13 @@ fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
     let Terms { seats, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
-    if !seats.is_empty() {
-        let seat = |seat: &Seat| match seat {
+    if let Some(seats) = seats {
+        let seat = |seat| match seat {
+            Seat::Nobody => "nobody".into(),
             Seat::Person => "person".into(),
             Seat::Rival(sharp) => sharp.to_string(),
         };
-        write!(f, " seats {}", seats.iter().map(seat).collect::<Vec<_>>().join("/"))?;
+        write!(f, " seats {}", seats.map(seat).join("/"))?;
     }
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {

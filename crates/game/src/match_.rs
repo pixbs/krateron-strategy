@@ -38,9 +38,10 @@ impl Scenery {
     }
 }
 
-/// Who plays a side of free play.
+/// Who sits at one of the three places for rivals in free play: that of yellow, of green and of blue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Seat {
+    Nobody,
     Person,
     /// As sharp as this: 1 to 3.
     Rival(u32),
@@ -49,8 +50,8 @@ pub(crate) enum Seat {
 /// How a match begins, besides its level.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub(crate) struct Terms {
-    /// Who plays each side, in turn order. Empty: as the level says.
-    pub seats: Vec<Seat>,
+    /// Who plays against red, as many as the number of the planet says. None: as the level says.
+    pub seats: Option<[Seat; 3]>,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -203,7 +204,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    begin_with(shared, number, Terms { seats: Vec::new(), hard, easier, found, scenery })
+    begin_with(shared, number, Terms { seats: None, hard, easier, found, scenery })
 }
 
 /// The same, where it is known how it begins.
@@ -267,15 +268,17 @@ impl Match {
     pub(crate) fn with(level: &Level, terms: Terms) -> Match {
         let Level { rivals, first, .. } = played(level, terms.hard);
         let (mut state, mut rivals) = (first.clone(), rivals.clone());
-        if !terms.seats.is_empty() {
-            let seats = || first.sides.iter().copied().zip(&terms.seats);
-            let person = |(side, seat): (Side, &Seat)| (*seat == Seat::Person).then_some(side);
-            state.people = seats().filter_map(person).collect();
-            let rival = |(side, seat): (Side, &Seat)| match *seat {
-                Seat::Person => None,
-                Seat::Rival(sharp) => Some(rules::rival(side, sharp)),
-            };
-            rivals = seats().filter_map(rival).collect();
+        if let Some(seats) = terms.seats {
+            rivals.clear();
+            let seats = Side::ALL[1..].iter().copied().zip(seats);
+            for (place, (side, seat)) in (1..).zip(seats.filter(|(_, seat)| *seat != Seat::Nobody)) {
+                // The land is the same whoever sits there, only the names of its sides change.
+                state.swap(state.sides[place], side);
+                match seat {
+                    Seat::Rival(sharp) => rivals.push(rules::rival(side, sharp)),
+                    _ => state.people.push(side),
+                }
+            }
         }
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;
@@ -690,7 +693,7 @@ mod tests {
     /// Two people, and a bot between them as sharp as this.
     fn three(sharp: u32) -> Save {
         let level = Free { size: 4, rivals: 2, sharp: 1, planet: 7 }.level();
-        let seats = vec![Seat::Person, Seat::Rival(sharp), Seat::Person];
+        let seats = Some([Seat::Rival(sharp), Seat::Person, Seat::Nobody]);
         let game = Match::with(&level, Terms { seats, scenery: scenery(&level), ..Terms::default() });
         Save { playing: Some(game), ..Save::default() }
     }
@@ -795,14 +798,17 @@ mod tests {
     #[test]
     fn two_rivals_of_a_match_play_at_different_levels() {
         let level = Free { size: 5, rivals: 2, sharp: 2, planet: 471 }.level();
-        let seats = vec![Seat::Person, Seat::Rival(1), Seat::Rival(3)];
+        let seats = Some([Seat::Rival(1), Seat::Nobody, Seat::Rival(3)]);
         let game = Match::with(&level, Terms { seats, ..Terms::default() });
         let text = Save { playing: Some(game), ..Save::default() }.to_string();
-        assert!(text.contains(&format!("match {} seats person/1/3\n", level.id)), "{text}");
+        assert!(text.contains(&format!("match {} seats 1/nobody/3\n", level.id)), "{text}");
         let game = Save::read(&text, &[]).playing.unwrap();
         let logics: Vec<_> = game.rivals.iter().map(|rival| (rival.side, rival.logic)).collect();
-        assert_eq!(logics, [(Side::Yellow, Logic::Random), (Side::Green, Logic::Greedy)]);
-        for seats in ["person/1", "1/2/3", "person/4/1", "person/1/"] {
+        assert_eq!(logics, [(Side::Yellow, Logic::Random), (Side::Blue, Logic::Greedy)]);
+        let land = |state: &State| state.tiles.iter().map(|tile| (tile.land, tile.cover)).collect::<Vec<_>>();
+        assert_eq!(land(game.state()), land(&level.first));
+        assert_eq!(game.state().sides, [Side::Red, Side::Yellow, Side::Blue]);
+        for seats in ["1/2", "1/2/3", "person/4/nobody", "nobody/1/nobody", "1/2/"] {
             let text = format!("match {} seats {seats}\n.\n", level.id);
             assert!(Save::read(&text, &[]).playing.is_none(), "{seats}");
         }
