@@ -154,7 +154,7 @@ hard par 9
 
 level 56
 after 54 55
-gives free
+gives fog
 coins 2
 par 10
 say start lamp calm

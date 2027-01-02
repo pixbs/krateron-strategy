@@ -395,7 +395,7 @@ fn a_mistake_on_the_map_names_file_and_line() {
     );
     assert_eq!(
         with("gives gold"),
-        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, end"
+        "tuff.txt, line 16: a planet gives a skill or one of: free, size6, rivals3, sharp3, fog, end"
     );
     assert_eq!(
         with("say never"),
