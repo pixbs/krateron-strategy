@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 
 use rules::{
-    Cover, DRILL_EATS, Rank, Realm, STEPS, Side, Skill, State, Store, Tile, TileId, drill_gives, guard,
-    income, needs, neighbours, realm,
+    Cover, DRILL_EATS, Purchase, Rank, Realm, Side, Skill, State, Store, Tile, TileId, drill_gives, guard,
+    needs, neighbours, price_in, realm, steps, yields,
 };
 
 pub(crate) const ORE: i64 = 10;
@@ -26,8 +26,8 @@ const ALONE: i64 = OPEN_BASE / 2;
 const RIVAL_BASE: i64 = 30 * ORE;
 /// Each step too far from any land to claim.
 const IDLE_STEP: i64 = ORE;
-/// Steps for a unit that finds no land to claim, because all of it is guarded.
-const SHUT: u32 = STEPS + 5;
+/// So many steps more than a walk for a unit that finds no land to claim, because all of it is guarded.
+const SHUT: u32 = 5;
 /// What a rival can enter next turn, beside a base: a drill, panels, a neck that holds the land together.
 const OPEN_DRILL: i64 = 8 * ORE;
 const OPEN_PANELS: i64 = 4 * ORE;
@@ -106,7 +106,7 @@ fn cut_off(state: &State, side: Side, at: TileId, threats: &[Option<Rank>]) -> b
 fn answers(state: &State, realm: &Realm, base: TileId, store: Store, threats: &[Option<Rank>]) -> bool {
     let own = |at: TileId| state.tiles[at].side == Some(realm.side);
     let unit = |at: TileId| state.tiles[at].unit.is_some_and(|unit| unit.side == realm.side);
-    let pays = store.ore > realm.tiles.iter().filter(|&&at| unit(at)).count() as i32;
+    let pays = store.ore >= price_in(state, realm, Purchase::Unit);
     neighbours(state.n, base).iter().filter(|&&at| threats[at] > Some(Rank::One)).all(|&at| {
         let foreign = |near: &&TileId| state.tiles[**near].side.is_some_and(|side| side != realm.side);
         let mut from = neighbours(state.n, at).iter().filter(foreign);
@@ -117,7 +117,7 @@ fn answers(state: &State, realm: &Realm, base: TileId, store: Store, threats: &[
             return !near.is_empty();
         }
         let mut start = 0;
-        for _ in 0..STEPS {
+        for _ in 0..steps(state, realm.side) {
             let end = near.len();
             for i in start..end {
                 for &next in neighbours(state.n, near[i]) {
@@ -142,6 +142,7 @@ pub(crate) fn cut(state: &State, side: Side, hostility: u32) -> i64 {
 
 /// What the units lose that stand too far from land to claim.
 fn idle(state: &State, side: Side) -> i64 {
+    let walk = steps(state, side);
     let guards = guards(state, side);
     // Without a tower the way to land is the same for every rank.
     let all = border(state, side, |_| true);
@@ -150,10 +151,10 @@ fn idle(state: &State, side: Side) -> i64 {
     let far = state.tiles.iter().enumerate().map(|(at, tile)| {
         let Some(own) = tile.unit.filter(|u| u.side == side) else { return 0 };
         let steps = match &ways {
-            Some(ways) => ways[own.rank as usize - 1][at].or(all[at].map(|_| SHUT)),
+            Some(ways) => ways[own.rank as usize - 1][at].or(all[at].map(|_| walk + SHUT)),
             None => all[at],
         };
-        i64::from(steps.unwrap_or(0).saturating_sub(STEPS))
+        i64::from(steps.unwrap_or(0).saturating_sub(walk))
     });
     IDLE_STEP * far.sum::<i64>()
 }
@@ -164,7 +165,7 @@ fn next_turn(state: &State, realm: &Realm, store: Store) -> i64 {
     let mut drills = 0;
     for &at in &realm.tiles {
         let tile = state.tiles[at];
-        change += income(tile.cover);
+        change += yields(state, realm.side, tile.cover);
         drills += i32::from(tile.cover == Cover::Drill);
         if let Some(own) = tile.unit.filter(|u| u.side == realm.side) {
             change -= own.rank.upkeep();
@@ -234,12 +235,14 @@ fn neck(state: &State, side: Side, at: TileId) -> bool {
     own.len() > pairs.sum::<usize>() + 1
 }
 
-/// How strongly each tile of the others is guarded.
+/// How strongly each tile of the others is guarded, for units of this side.
 fn guards(state: &State, side: Side) -> Vec<Option<Rank>> {
+    let ram = state.learnt[side as usize].contains(&Skill::Ram);
     let mut guards = vec![None; state.tiles.len()];
     for (at, tile) in state.tiles.iter().enumerate() {
         let Some(owner) = tile.side.filter(|&owner| owner != side) else { continue };
         let Some(rank) = guard(state, at, owner) else { continue };
+        let rank = if ram && rank == Rank::Two { Rank::One } else { rank };
         for &near in neighbours(state.n, at).iter().chain([&at]) {
             if state.tiles[near].side == Some(owner) {
                 guards[near] = guards[near].max(Some(rank));
@@ -294,13 +297,14 @@ pub(crate) fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
     for (start, tile) in state.tiles.iter().enumerate() {
         let Some(rival) = tile.unit.filter(|u| u.side != side) else { continue };
         let crosses = state.learnt[rival.side as usize].contains(&Skill::Crossing);
+        let walk = steps(state, rival.side);
         let mut seen = vec![false; state.tiles.len()];
         seen[start] = true;
         let mut queue = VecDeque::from([(start, 0)]);
         while let Some((at, walked)) = queue.pop_front() {
             for &near in neighbours(state.n, at) {
                 if state.tiles[near].side == Some(rival.side) {
-                    if !seen[near] && walked < STEPS {
+                    if !seen[near] && walked < walk {
                         seen[near] = true;
                         queue.push_back((near, walked + 1));
                     }
@@ -325,8 +329,7 @@ pub(crate) fn threats(state: &State, side: Side) -> Vec<Option<Rank>> {
     }
     for (&base, store) in &state.stores {
         let Some(rival) = realm(state, base).filter(|realm| realm.side != side) else { continue };
-        let units = rival.tiles.iter().filter(|&&at| state.tiles[at].unit.is_some()).count();
-        if store.ore <= units as i32 {
+        if store.ore < price_in(state, &rival, Purchase::Unit) {
             continue;
         }
         for &to in rival.tiles.iter().flat_map(|&at| neighbours(state.n, at)) {
