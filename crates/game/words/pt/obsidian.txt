@@ -13,6 +13,10 @@ planet.47.win.1.hood: Você sabe mesmo. A vaga é sua.
 planet.47.win.2.hood: Ladrões roubaram a minha base. A minha linda base. Nunca mais dormi.
 planet.47.win.3.ring: E quando foi isso?
 planet.47.win.4.hood: Hoje de manhã.
+planet.47.again.1.hood: Psiu. Você de novo. Não acena. A gente nunca se viu.
+planet.47.hardstart.1.hood: Psiu. A minha tropa quer outra luta. Desde a primeira, ela treina todo dia.
+planet.47.hardstart.2.hood: Uma unidade já é patente 2. Que orgulho. Quer dizer: cuidado.
+planet.47.visit.1.hood: A tropa perguntou quem é você.|Eu disse: aprendeu comigo.
 
 planet.34: Mirante
 planet.34.card: Do meio se veem todos os caminhos.|E no meio está o Azul.
@@ -22,6 +26,11 @@ planet.34.start.3.ring: Todos os caminhos se cruzam no meio. A patente 2 expulsa
 planet.34.claim.1.hood: Não é a sua primeira vez, pelo visto.
 planet.34.win.1.ring: Muito bem. Deste lado, o caminho até a base dele está livre.
 planet.34.win.2.hood: Me lembra de nunca roubar nada de você.
+planet.34.again.1.hood: Agora não é mesmo a sua primeira vez. Eu sei. Eu estava olhando.
+planet.34.hardstart.1.hood: Os ladrões voltaram para o mirante. E sabem direitinho como você fez da outra vez.
+planet.34.hardstart.2.hood: Pode ser que eu tenha contado a história algumas vezes. Em voz alta. É uma ótima história.
+planet.34.hardstart.3.ring: Desta vez há uma patente 2 no meio. Patente 2 não toma patente 2. Tome a terra que alimenta essa unidade.
+planet.34.visit.1.hood: Ninguém me vê aqui em cima.|Até acenei, para ter certeza.
 
 planet.48: Planeta sossegado
 planet.48.card: Aqui se vence com energia: 13|por turno, antes que o Azul domine.
@@ -33,6 +42,10 @@ planet.48.claim.1.hood: Mais baixo. É o planeta sossegado.
 planet.48.win.1.hood: Escuta. Que sossego.
 planet.48.win.2.hood: Eu tinha esquecido como isso é chato.
 planet.48.win.3.ring: Você está um passo mais perto da base dele.
+planet.48.again.1.hood: Você voltou. Que bom. O sossego já estava fazendo barulho.
+planet.48.hardstart.1.hood: Aqui está tão sossegado que dá para ouvir as agulhas crescendo. Agora crescem no dobro da velocidade.
+planet.48.hardstart.2.hood: E os ladrões voltaram, com mais minério. Dizem que vieram pelo sossego. O sossego é meu.
+planet.48.visit.1.hood: Que sossego. Dá para pensar.|Até agora, nada. Mas baixinho.
 
 planet.49: Base roubada
 planet.49.card: Retome a base dele. A torre|protege a base, não a porta.
@@ -50,3 +63,8 @@ planet.49.win.7.hood: E você se saiu tão bem. Me leva junto?
 planet.49.win.8.ring: Isso não sou eu que decido. Quem nos guia é você.
 planet.49.win.9.hood: Você não diz nada.
 planet.49.win.10.hood: Então não é um não. Vou buscar a minha capa.
+planet.49.again.1.hood: Uma visita! A mesma da última vez. Conta do mesmo jeito. Cuidado com a porta, por favor.
+planet.49.hardstart.1.hood: Boa notícia. Roubaram a minha base de novo. Pedi para a minha tropa, e ela adorou ajudar.
+planet.49.hardstart.2.ring: Você pediu para a sua tropa roubar a sua base.
+planet.49.hardstart.3.hood: Uma base roubada recebe visitas. Mas a tropa levou a sério. Aprendeu a Patente 3.
+planet.49.visit.1.hood: Hoje também ninguém roubou.|Deixei a porta aberta. Nada.

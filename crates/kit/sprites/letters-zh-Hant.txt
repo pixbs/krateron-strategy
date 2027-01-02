@@ -2128,6 +2128,21 @@ n.n.n.n.n.n
 .nn..n..nnn
 ...........
 
+尺 11 13
+...........
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+.nnn.......
+.nn.n......
+.nn..n.....
+.n....n....
+.n.....nn..
+n........nn
+...........
+
 局 11 13
 ...........
 nnnnnnnnnn.
@@ -2305,6 +2320,21 @@ n.n.n.nn.nn
 .nnnnnnnnn.
 .nn..nn..n.
 .nn..nn.nn.
+.....nn....
+...........
+
+平 11 13
+...........
+.nnnnnnnnn.
+.....nn....
+.n...nn..n.
+..n..nn.n..
+.....nn....
+nnnnnnnnnnn
+.....nn....
+.....nn....
+.....nn....
+.....nn....
 .....nn....
 ...........
 
@@ -3026,6 +3056,21 @@ n....n.n.n.
 ...n....n..
 ..n.n..n.n.
 nn...nn...n
+...........
+
+散 11 13
+...........
+.n.n...nn..
+nnnnn..nn..
+.n.n...nnnn
+nnnnn.n..n.
+.....n.n.n.
+.nnnn..n.n.
+.n.nn..n.n.
+.nnnn..n.n.
+.n.nn...n..
+.nnnn..n.n.
+n..nn.n...n
 ...........
 
 整 11 13
@@ -3836,6 +3881,36 @@ n...n.nnn..
 .n..n.n..n.
 n...n.nn.n.
 n..n..n...n
+...........
+
+流 11 13
+...........
+n.....n....
+.n.nnnnnnnn
+.....n.....
+n...n....n.
+.n.nnnnnn.n
+...........
+...nn.nn.n.
+.n.nn.nn.n.
+.n.nn.nn.n.
+n..nn.nn.n.
+n..n..nn.nn
+...........
+
+浪 11 13
+...........
+.n....n....
+..n.nnnnnn.
+....n....n.
+n...nnnnnn.
+.n..n....n.
+....nnnnnn.
+....n.nn..n
+.n..n.nn.n.
+.n..n...n..
+n...n.n..n.
+n...nn....n
 ...........
 
 涉 11 13
@@ -5203,6 +5278,21 @@ nnnnnnnnnn.
 nnnnnnnnnnn
 ...........
 
+藏 11 13
+...........
+..nn...nn..
+nnnnn.nnnnn
+..nn...nn..
+........n.n
+n.nnnnnnnnn
+n.n.n.n.n..
+nnn.nnnnn.n
+..n.n..nn.n
+nnn.nnnn.n.
+n.n.n.n..n.
+n.n.nnnnn.n
+...........
+
 號 11 13
 ...........
 nnnn...nnnn
@@ -5784,6 +5874,21 @@ nnn.nnnnnnn
 n...n.n..n.
 .n..n..nn..
 .n.n.nn..nn
+n.n........
+n..nnnnnnnn
+...........
+
+迷 11 13
+...........
+n......n...
+.n..n..n..n
+.....n.n.n.
+nn.....n...
+.n.nnnnnnnn
+.n....nnn..
+n....n.n.n.
+.n.nn..n..n
+.n.....n...
 n.n........
 n..nnnnnnnn
 ...........
@@ -6418,6 +6523,21 @@ nn.nn.nn..n
 nn.nn.nn.nn
 ...........
 
+霧 11 13
+...........
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+n.nn.n.nn.n
+.....n.....
+.nnnn...nnn
+...n..nn..n
+nnnnnn.n.n.
+.n.n.nnnnnn
+n..nn..n..n
+..nn..n..nn
+...........
+
 青 11 13
 ...........
 .....nn....
@@ -6551,6 +6671,21 @@ nn.nnnnn.n.
 nn...n...n.
 nn...n.n.nn
 n.nnnnn.n.n
+...........
+
+飄 11 13
+...........
+nnnnnnnnnn.
+.n.n.n...n.
+nnnnnnnnnn.
+n.n.nn.n.n.
+nnnnnnnnnn.
+.....n.n.n.
+.nnn.n.n.n.
+.....nnnnn.
+nnnnnn.n.n.
+..nn.n.n.nn
+n.n.n.nnn.n
 ...........
 
 飛 11 13

@@ -239,6 +239,9 @@ guarded.tower: Obok stoi wieża.
 guarded.high-tower: Obok stoi wysoka wieża.
 guarded.needs: Trzeba oddziału rangi {rank}.
 guarded.never: Nikt nie wejdzie, póki wieża ma energię.
+fog.name: Mgła
+fog.text: Twoich tu nie było. Oddział nie wejdzie, póki mgła nie opadnie.
+fog.before: To ostatnie, co było widać. Oddział nie wejdzie, zanim znów to zobaczysz.
 guarded.nobody: Nikt
 missed.name: Nie tutaj
 missed.text: Nic nie kupiono.
@@ -281,6 +284,7 @@ stuck.open: Cofnij oddział, a gra potoczy się dalej.
 rival.lost-base: {side} stracili bazę
 rival.lost-base-text ore=0: Stawiają nową bazę.
 rival.lost-base-text: Dobrze: część ich rudy jest twoja. Stawiają nową bazę.
+rival.lost-base-fog: Jeśli mają nową, to stoi we mgle.
 rival.cut: {side} rozcięci na dwoje
 rival.cut-energy: Mają o 1 rudę więcej. Dobrze, jeśli ich oddziały tam zgasną.
 rival.cut-ore: Dla ciebie to źle: nowa baza daje im 1 rudę więcej.
@@ -531,11 +535,11 @@ week.ready: Dzisiejsza próba czeka
 week.is-open: Próba wciąż trwa
 week.best: Twój rekord tego tygodnia: {score}
 week.last: Twój rekord zeszłego tygodnia: {score}
-week.new: Ta sama planeta dla wszystkich
+week.new: Wędrowiec, ten sam dla wszystkich
 week.a-day: Jedna próba dziennie. Liczy się najlepszy wynik.
-week.ends days=one: Koniec za {days} dzień.
-week.ends days=few: Koniec za {days} dni.
-week.ends: Koniec za {days} dni.
+week.ends days=one: Zniknie za {days} dzień.
+week.ends days=few: Zniknie za {days} dni.
+week.ends: Zniknie za {days} dni.
 week.next hours=one: Następna próba za {hours} godzinę.
 week.next hours=few: Następna próba za {hours} godziny.
 week.next: Następna próba za {hours} godzin.
@@ -639,6 +643,7 @@ who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
+who.level: Poziomica
 who.plug: Wtyczka
 
 # SCREEN READER
