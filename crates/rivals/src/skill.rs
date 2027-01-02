@@ -78,12 +78,11 @@ fn worth(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     next.learnt[side as usize].push(skill);
     let value = |state| value(state, side, rival.hostility);
     let own = opens(state, rival, base, skill) + value(&next) - value(state) - i64::from(price) * ORE * EVEN;
-    // In the three new chains the first is mostly the way to the next ones.
-    let (chain, place) = skill.place();
-    let after = Skill::CHAINS[chain]
-        .get(place + 1)
-        .filter(|after| !Skill::FIRST.contains(&skill) && learnable(state, side).contains(after));
-    own + after.map_or(0, |after| worth(&next, rival, base, *after).max(0))
+    // Salvage is mostly the way to Barter.
+    if skill == Skill::Salvage && learnable(state, side).contains(&Skill::Barter) {
+        return own + worth(&next, rival, base, Skill::Barter).max(0);
+    }
+    own
 }
 
 /// Energy that nobody needs for ore. None while more of it goes than comes, or where a unit would go dark for it.
@@ -251,7 +250,8 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             let store = state.stores.get(&base).map_or(0, |store| store.energy);
             let next = forecast(state).state.stores.get(&base).map_or(0, |store| store.energy);
             let energy = i64::from(next.max(0)) + TURNS * i64::from((next - store).max(0));
-            energy / i64::from(BARTER) * ORE * EVEN
+            // A third of it: who counted more saved for it too early, and lost.
+            energy / i64::from(3 * BARTER) * ORE * EVEN
         }
         Skill::Callup => {
             let now = price(state, Purchase::Unit, base).unwrap_or(0);
@@ -262,7 +262,7 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
     }
 }
 
-/// What new units take with the move they still have, one each second turn.
+/// What the next new unit takes with the move it still has.
 fn lands(state: &State, rival: Rival, base: TileId) -> i64 {
     let Some(realm) = realm(state, base) else { return 0 };
     let mut state = state.clone();
@@ -273,7 +273,7 @@ fn lands(state: &State, rival: Rival, base: TileId) -> i64 {
     });
     let Some((now, at, next)) = bought.max_by_key(|(value, ..)| *value) else { return 0 };
     let moves = reach(&next, at).into_iter().map(|to| Command::Move { from: at, to });
-    best(&next, rival, moves, now) * TURNS / 2
+    best(&next, rival, moves, now)
 }
 
 /// How many towers a rival thinks of before it learns to build them.
