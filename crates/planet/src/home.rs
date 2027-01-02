@@ -38,6 +38,11 @@ impl Ground {
     pub fn named(word: &str) -> Option<Ground> {
         Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, ground)| *ground)
     }
+
+    /// In the colours that are its own.
+    pub fn home(self) -> Home {
+        Home::ALL[self as usize].1
+    }
 }
 
 /// The eight tones that belong to no side.
@@ -105,6 +110,10 @@ impl Colours {
 
     pub fn named(word: &str) -> Option<Colours> {
         Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, colours)| *colours)
+    }
+
+    pub fn name(self) -> &'static str {
+        Self::ALL[self as usize].0
     }
 
     pub fn palette(self) -> Palette {
@@ -267,16 +276,13 @@ impl Home {
     /// `moss`, or `moss/sand` where the colours are not its own.
     pub fn named(word: &str) -> Option<Home> {
         let (ground, colours) = word.split_once('/').unwrap_or((word, word));
-        let own = Self::ALL[Ground::named(ground)? as usize].1;
+        let own = Ground::named(ground)?.home();
         Some(Home { colours: Colours::named(colours).unwrap_or(own.colours), ..own })
     }
 
     pub fn name(self) -> String {
         let (name, own) = Self::ALL[self.ground as usize];
-        match Colours::ALL[self.colours as usize].0 {
-            _ if self == own => name.into(),
-            colours => format!("{name}/{colours}"),
-        }
+        if self == own { name.into() } else { format!("{name}/{}", self.colours.name()) }
     }
 
     pub fn style(self) -> Style {

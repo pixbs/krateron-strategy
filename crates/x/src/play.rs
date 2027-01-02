@@ -968,10 +968,10 @@ fn good(state: &State, mind: &mut Mind) -> Command {
 }
 
 /// The good bot where ore or energy a turn wins: takes land, keeps few units, saves, and builds all that is missing
-/// in one turn. None where land wins.
+/// in one turn. None where land or time wins.
 fn for_goal(state: &State) -> Option<Command> {
     let (build, skill): (fn(TileId) -> Command, Skill) = match state.goal {
-        Goal::Land { .. } => return None,
+        Goal::Land { .. } | Goal::Hold(_) => return None,
         Goal::Ore(_) => (Command::Drill, Skill::Drill),
         Goal::Energy(_) => (Command::Panels, Skill::Panels),
     };
@@ -1152,6 +1152,19 @@ mod tests {
             faults("goal ore 1000\nstock blue 90 90\nblue rank3 37-40\nrival blue greedy hostility 90");
         assert!(nobody.is_empty(), "{nobody:?}");
         assert_eq!(good, ["wins 60 % too few"]);
+    }
+
+    /// Blue is stronger: who does nothing does not last, who plays does.
+    #[test]
+    fn to_hold_out_is_measured_too() {
+        let text = "level 1\nplanet 2\nland 0-41\nallow unit rank2\nred 0-9\nblue 36-41\nbase 0 41
+            red rank1 1 6\nblue rank2 36 38\nstock red 9 20\nstock blue 12 20\ngoal hold 9
+            wave 5 blue rank1 12 22\nrival blue greedy hostility 90";
+        let level = read_levels(text).unwrap().remove(0);
+        let played = measure(&level, &rows("flint", false)[..2], 8, None);
+        assert_eq!(played[0].won.len(), 0, "{:?}", played[0]);
+        assert!(played[1].won.len() > 2, "{:?}", played[1]);
+        assert!(played[1].won.iter().all(|turns| *turns <= 10), "{:?}", played[1]);
     }
 
     /// Blue cannot be beaten there, only the goal wins.

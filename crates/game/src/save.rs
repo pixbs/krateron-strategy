@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 
-use planet::Home;
 use planet::build::world::{Dress, Look, Race};
+use planet::{Colours, Home};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
@@ -243,6 +243,9 @@ impl Save {
                 save.choose(ware.skin);
             }
         }
+        let mixed =
+            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
+        save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         let is_known =
@@ -470,7 +473,19 @@ impl Save {
             Skin::Units(units) => self.look.units = units,
             Skin::Buildings(buildings) => self.look.buildings = buildings,
             Skin::Planet(home) => self.home = home,
+            Skin::Colours(colours) => self.home.colours = colours,
         }
+    }
+
+    /// Those of ice are there for nothing, those of a race come with its planet.
+    pub fn has_colours(&self, colours: Colours) -> bool {
+        let gives = |ware: &&Ware| match ware.skin {
+            Skin::Planet(home) => home.colours == colours,
+            Skin::Colours(one) => one == colours,
+            _ => false,
+        };
+        colours == Colours::default()
+            || WARES.iter().filter(gives).any(|ware| self.bought.contains_key(ware.name))
     }
 
     /// Whether it is the one that is chosen.
@@ -478,7 +493,8 @@ impl Save {
         match skin {
             Skin::Units(units) => self.look.units == units,
             Skin::Buildings(buildings) => self.look.buildings == buildings,
-            Skin::Planet(home) => self.home == home,
+            Skin::Planet(home) => self.home.ground == home.ground,
+            Skin::Colours(colours) => self.home.colours == colours,
         }
     }
 
@@ -775,8 +791,11 @@ impl fmt::Display for Save {
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;
         }
-        let chosen = WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| ware.name);
-        write_list(f, "chosen", chosen)?;
+        let is_colours = |ware: &&Ware| matches!(ware.skin, Skin::Colours(_));
+        let chosen = WARES.iter().filter(|ware| !is_colours(ware) && self.uses(ware.skin));
+        let mixed =
+            (self.home != self.home.ground.home()).then(|| format!("colours-{}", self.home.colours.name()));
+        write_list(f, "chosen", chosen.map(|ware| ware.name.to_owned()).chain(mixed))?;
         f.write_str(&self.progress())?;
         for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
             game.iter().try_for_each(|game| write_match(f, key, game))?;
@@ -846,7 +865,6 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use planet::Colours;
     use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18
@@ -989,8 +1007,16 @@ mod tests {
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
-            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+            assert!(read.uses(ware.skin), "{}", ware.name);
+            let is_later = matches!(ware.skin, Skin::Colours(_));
+            assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
+        let mix =
+            |more: &str| read(&format!("chosen saucer-planet colours-lava\nbought saucer-planet 4\n{more}"));
+        let mixed = mix("bought keep-planet 4\n");
+        assert_eq!(mixed.home, Home { colours: Colours::Lava, ..Home::MOSS });
+        assert_eq!(Save::read(&mixed.to_string(), &[]).home, mixed.home);
+        assert_eq!(mix("").home, Home::MOSS, "the colours of a planet that was not bought");
     }
 
     #[test]
