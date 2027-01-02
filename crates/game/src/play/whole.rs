@@ -95,7 +95,8 @@ impl Table {
 
     /// The taps for a command, and what the rules say it does.
     fn give(&mut self, command: Command) {
-        let wanted = apply(self.game().state(), command).expect("the bot gives legal commands").0;
+        // Not as the player knows it: in fog a step shows more than the rules can tell from what he knew.
+        let wanted = apply(self.game().truth(), command).expect("the bot gives legal commands").0;
         match command {
             Command::Move { from, to } => {
                 self.choose(Chosen::Unit(from));
@@ -127,7 +128,7 @@ impl Table {
             Command::End => return self.end(),
         }
         if self.runs() {
-            assert!(*self.game().state() == wanted, "{command:?} is done");
+            assert!(*self.game().truth() == wanted, "{command:?} is done");
         }
     }
 }
