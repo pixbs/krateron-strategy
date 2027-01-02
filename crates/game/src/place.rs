@@ -542,8 +542,8 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
                     let lines = lines.max((count + 3) / 4);
                     (count + lines - 1) / lines
                 }
-                // In pairs, if they fit one above the other.
-                () if low - 125 - (count - 1) / 2 * 54 >= 2 => 2,
+                // In pairs, if they fit one above the other. On the map a head stands above them.
+                () if low - 125 - (count - 1) / 2 * 54 >= if in_match { 2 } else { 18 } => 2,
                 // A match keeps the planet in the middle, the map can move.
                 () if in_match && low - 125 - (count - 1) / 3 * 54 >= 2 => 3,
                 () => 4,
