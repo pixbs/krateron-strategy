@@ -87,7 +87,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
 | Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | puffs that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))`, its last 12 lines at both ends thinner |
-| Needle | 25 | 11 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
+| Needle | 25 | 10 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 

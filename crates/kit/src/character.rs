@@ -296,7 +296,7 @@ static FIGURES: [Figure; 12] = [
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
         rest: 6,
         half: 50,
-        high: 22.0,
+        high: 20.0,
         bend: 12.0,
         seed: 3,
         upright: false,
