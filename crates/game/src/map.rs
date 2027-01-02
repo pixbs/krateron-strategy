@@ -1437,9 +1437,7 @@ impl Map {
                 // A planet has no orbit there, so its name can stand on the same line.
                 let line = [Beside::Right, Beside::Left].into_iter().filter(|_| galaxy == week);
                 let places = steps.chain(line);
-                let others = rooms
-                    .iter()
-                    .filter(|room| **room > ALONE || turn == 2 || galaxy == week && **room > BARE);
+                let others = rooms.iter().filter(|room| **room > ALONE || turn == 2 || galaxy == week);
                 let others = others.flat_map(|&room| places.clone().map(move |beside| (room, beside)));
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;
