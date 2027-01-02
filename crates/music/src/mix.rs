@@ -47,7 +47,7 @@ impl Parts {
     }
 
     /// The samples of one round, those of both sides counted.
-    pub(crate) fn count(&self) -> usize {
+    pub(crate) fn samples(&self) -> usize {
         2 * self.list.count
     }
 

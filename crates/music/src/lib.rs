@@ -26,7 +26,7 @@ pub const SONGS: [(&str, &[u8]); 7] = [
 /// None if the list is none.
 pub fn song(list: &[u8]) -> Option<Vec<i16>> {
     let parts = Parts::new(list::List::read(list)?);
-    let mut song = Vec::with_capacity(parts.count());
+    let mut song = Vec::with_capacity(parts.samples());
     parts.for_each(|part| song.extend(part));
     Some(song)
 }
