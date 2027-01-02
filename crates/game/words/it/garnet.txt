@@ -1,0 +1,79 @@
+# Garnet in Italian. What a line means: en/garnet.txt.
+# The belt is "fascia", tended is "curata", to walk into a spire is "andare addosso".
+galaxy.garnet: Granato
+galaxy.garnet.begin.1.ring: Metà del popolo seguiva un altro capo. Poi lui mi ha chiesto lavoro. Gli ho detto: «Conta le guglie di roccia». Vediamo a che punto è.
+galaxy.garnet.begin.2.other: Bene, eccoti. Io sono Anello. Lo aiuto a guidare il nostro popolo. Contiamo guglie.
+galaxy.garnet.begin.3.ring: Io sono Anello.
+galaxy.garnet.begin.4.other: È quello che ho detto.
+galaxy.garnet.begin.5.hood: Ce ne sono due. Perché ce ne sono due?
+galaxy.garnet.loss.1.other: Siamo a una sconfitta. L'ho annotata. Torna, e continuiamo a contare.
+
+planet.125: Conteggio
+planet.125.card: L'altra metà conta guglie.|Anche il loro anello è Anello.
+planet.125.start.1.other: Finora 4.212 guglie. Ognuna a cui andiamo addosso rende 2 di minerale. Per favore, non toccarle. Sono contate.
+planet.125.start.2.ring: Contano una guglia andandole addosso. Poi non c'è più. Quindi il numero non è mai giusto.
+planet.125.start.3.other: È giusto ogni volta. Per un momento.
+planet.125.start.4.ring: L'idea era mia, quindi ora li fermiamo. Abbatti prima tu la fascia di guglie e costruisci pannelli. Su terra curata non cresce niente.
+planet.125.midway.1.other: 4.260. La fascia è ricresciuta. Ricominciamo dall'inizio. Non ci dispiace. È lavoro.
+planet.125.win.1.other: Hai costruito sul nostro conteggio. Mancano 31 guglie. Ho annotato chi è stato.
+planet.125.win.2.ring: Terra curata non fa guglie. È la cosa più antica che sappiamo.
+planet.125.win.3.other: Lo so. Te l'ho insegnato io.
+planet.125.win.4.hood: Di' qualcosa che direbbe solo il nostro Anello.
+planet.125.win.5.ring: Cappuccio. Qualunque cosa tu abbia preso, rimettila a posto.
+planet.125.win.6.other: Cappuccio. Qualunque cosa tu abbia preso, rimettila a posto.
+planet.125.win.7.hood: Tutte e due le penne, allora.
+planet.125.again.1.other: Rieccoti. 4.212. Bene. Abbiamo appena ricominciato.
+planet.125.hardstart.1.other: Abbiamo imparato da te. Ora costruiamo su ogni casella che abbiamo contato. È ordinato, e per prenderlo ci vuole tempo.
+planet.125.visit.1.other: 4.212. O 4.213. Vieni a|vedere. Non toccare niente.
+
+planet.126: Riconteggio
+planet.126.card: Il gemello di Conteggio.|Stavolta conti tu.
+planet.126.start.1.other: È di nuovo lo stesso pianeta.
+planet.126.start.2.ring: È il suo gemello. Nessuno sa distinguerli. Quindi nessuno sa quale dei due avete contato.
+planet.126.start.3.other: Allora contiamo anche questo. I miei dicono che la tua parte sembrava più facile. Quindi ora loro stanno lì a costruire, e tu conti.
+planet.126.start.4.ring: E sia. Qui hai già l'abilità Cava: ogni guglia a cui vai addosso rende 2 di minerale. Arrivaci prima dei loro pannelli.
+planet.126.midway.1.other: Conti bene. Ecco la paga, come per tutti noi. Non spenderla in unità.
+planet.126.midway.2.ring: Spendila in unità.
+planet.126.win.1.other: Fatto. 4.212, come l'altro. Quindi sono gemelli. L'avevo detto.
+planet.126.win.2.ring: L'avevo detto.
+planet.126.win.3.other: Sai guidare un popolo. Il mio capo starebbe ancora spiegando come si fa.
+planet.126.win.4.hood: Non li distinguo più. Farò quello che non dice nessuno dei due.
+planet.126.again.1.other: Questo è contato. O forse era l'altro. Siediti. Li rifacciamo tutti e due, per sicurezza.
+planet.126.hardstart.1.other: Il conteggio era sbagliato di una. I miei dicono che era dalla tua parte. Mezza fascia l'hanno già coperta di pannelli.
+planet.126.visit.1.other: Contato. A meno che non fosse|l'altro. Vieni ad aiutare.
+
+planet.127: Sinistra e destra
+planet.127.card: Il loro popolo si è diviso.|Gemelli. Tienili alla pari.
+planet.127.start.1.other: Metà del popolo segue un altro capo, adesso.
+planet.127.start.2.ring: Questa frase l'ho già detta io.
+planet.127.start.3.other: Non erano d'accordo su dove cominciare. Quindi una metà conta da sinistra, e l'altra da destra.
+planet.127.start.4.ring: Gemelli. Se uno cade, l'altro prende tutto quello che aveva e diventa grande il doppio. Tienili alla pari: prendi terra a chi è avanti.
+planet.127.midway.1.other: Si sono incontrati nel nord selvaggio, e hanno perso il conto tutti e due. Lì è ricresciuto tutto. Ognuno dà la colpa all'altro.
+planet.127.win.1.other: Sinistra: 2.106. Destra: 2.106. Ognuna dice che l'altra ha copiato.
+planet.127.win.2.hood: Gemelli.
+planet.127.win.3.ring: Hai preso in parti uguali da tutti e due. Nessuno può dire che siamo di parte.
+planet.127.win.4.other: Stavo per dirlo io.
+planet.127.again.1.other: Sinistra e destra contano ancora una contro l'altra. Ti chiedono di rimetterti in mezzo. Proprio in mezzo.
+planet.127.hardstart.1.other: Hanno fatto pace. Ora tutte e due le metà contano da sinistra. Verso di te.
+planet.127.visit.1.other: Sinistra 2.106. Destra 2.106.|Ancora non si parlano.
+
+planet.128: Una metà di troppo
+planet.128.card: Tre metà, un solo centro.|La terza tira a indovinare.
+planet.128.start.1.other: Se n'è andata una terza metà. Non conta, tira a indovinare. Circa quattromila, dice.
+planet.128.start.2.ring: Non esiste una terza metà.
+planet.128.start.3.other: Dillo a lei. Tutte e tre vogliono il centro. Lì ci sono le ultime guglie, e chi le conta decide il numero.
+planet.128.start.4.ring: Anche qui hai l'abilità Cava. Se vai proprio al centro, ricrescono tutte le guglie, per tutti. Quindi prendilo per ultimo.
+planet.128.start.5.other: Prendilo per primo.
+planet.128.midway.1.other: Il centro è ricresciuto. Siamo di nuovo a 4.213. Si erano appena messi d'accordo su un numero.
+planet.128.win.1.other: Il centro è contato: 4.212. La terza metà dice: circa quattromila, come dicevamo. Quindi hanno ragione tutti, e hanno smesso.
+planet.128.win.2.other: Porta con te i colori del nostro ghiaccio, per il tuo negozio. Rosso granato. Otto toni. Li ho contati.
+planet.128.win.3.ring: Era il mio piano.
+planet.128.win.4.other: Era il mio piano.
+planet.128.win.5.hood: C'era un piano?
+planet.128.win.6.other: Da me il capo parla tutto il giorno. Da te non dice mai una parola. Faresti cambio?
+planet.128.win.7.ring: No.
+planet.128.win.8.other: No. Nemmeno io.
+planet.128.win.9.hood: Adesso vanno d'accordo. È peggio.
+planet.128.again.1.other: Sempre 4.212, e hanno ragione tutti. Si annoiano. Chiedono se puoi portare un'altra guglia.
+planet.128.hardstart.1.other: È cresciuta una guglia. 4.213. La terza metà dice che sono sempre circa quattromila. Le altre due dicono di no.
+planet.128.visit.1.other: Circa quattromila. Hanno tutti|ragione. Non piantare niente.

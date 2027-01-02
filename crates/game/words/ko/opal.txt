@@ -1,0 +1,101 @@
+# White shell, the white period
+galaxy.opal: 오팔
+galaxy.opal.loss.1.lady: 아, 다시 하얗군요. 마음이 다 편안하네요.
+
+planet.88: 초대장
+planet.88.card: 귀부인이 남의 집을 칠한다.|그러고는 어떠냐고 묻는다.
+planet.88.start.1.lady: 어서 오세요. 댁의 검은 기둥이 저를 예술가로 만들었답니다. 이 집이 첫 작품이에요.
+planet.88.start.2.ring: 귀부인의 집이 아니에요. 집주인들은 올해 내내 집을 비웠고, 저쪽은 열쇠만 맡았어요.
+planet.88.start.3.lady: 온통 초록이었답니다. 이제 막 바로잡기 시작했어요. 어떠세요?
+planet.88.start.4.hood: 한마디도 없네. 원래 그래.
+planet.88.start.5.lady: 아, 하양이 모자라다고요. 맞는 말씀이에요. 댁의 땅도 칠해 드리겠어요.
+planet.88.rival.1.ring: 버섯은 빈 땅에도 우리 땅에도 퍼져요. 귀부인의 땅엔 안 자라요. "정원사"를 배웠거든요.
+planet.88.rival.2.ring: 버섯이 난 칸은 아무도 못 먹여 살려요. 우리 땅을 치우거나, 저쪽 땅을 빼앗으세요.
+planet.88.midway.1.lady: 댁의 땅 말이에요. 온통 버섯이더군요. 차마 볼 수가 없어서 치우게 했답니다.
+planet.88.midway.2.ring: 귀부인이 우리 밭을 매 줬어요. 땅이 다시 우리를 먹여 살려요. 좋아하는 티는 내지 마세요.
+planet.88.win.1.lady: 초록을 그대로 남기셨군요. 전부 다.
+planet.88.win.2.lady: 그러고도 설명 한마디 없이. 작품이 말하게 두시는군요. 이해해요.
+planet.88.win.3.ring: 귀부인 눈에는 예술가로 보이나 봐요.
+planet.88.win.4.hood: 예술가 맞아. 틀린 말 한마디도 안 했잖아.
+planet.88.again.1.lady: 또 보러 오셨군요. 달라진 건 없어요. 완성한 작품에는 손대지 않는 법이랍니다.
+planet.88.hardstart.1.lady: 안 계신 동안 댁의 땅을 청소해 뒀답니다. 땅이 많이 지쳐 보이더군요.
+planet.88.hardstart.2.ring: 청소한 값으로 우리 땅을 절반이나 가져갔어요. 게다가 이제는 욕심까지 부려요.
+planet.88.visit.1.lady: 아직도 초록이에요. 남들에겐|일부러 그랬다고 한답니다.
+
+planet.89: 조금만 왼쪽으로
+planet.89.card: 기지가 그림 한가운데 있다.|귀부인이 옮겨 달란다.
+planet.89.start.1.lady: 이 집엔 흠이 딱 하나 있답니다. 댁의 기지요. 그림 한가운데 서 있잖아요.
+planet.89.start.2.lady: 조금만 왼쪽이면 좋겠어요. 저희가 옮겨 드리죠.
+planet.89.start.3.ring: 기지는 못 옮겨요. 빼앗길 뿐이에요. 그러면 우리 땅 빈 칸에 새로 서고, 광석은 줄어요.
+planet.89.start.4.ring: 두 문으로 랭크 2가 와요. 랭크 2끼리는 못 이겨요. 우리 유닛 둘도 제자리에서 랭크 2로 올리세요.
+planet.89.midway.1.lady: 조금만 왼쪽으로. 더. 그만. 거기요.
+planet.89.midway.2.hood: 진짜 이게 더 낫네.
+planet.89.midway.3.ring: 후드.
+planet.89.win.1.lady: 이제 그림 전체가 여러분 거군요. 제목은 "초록 속의 기지"로 하겠어요.
+planet.89.win.2.ring: 그냥 기지입니다.
+planet.89.win.3.lady: 제목은 설명하지 않는 법이랍니다.
+planet.89.again.1.lady: 댁의 기지는 그 자리 그대로예요. 대신 의자를 돌려놓았답니다.
+planet.89.hardstart.1.lady: 다시 생각해 봤답니다. 역시 조금만 오른쪽으로.
+planet.89.hardstart.2.ring: 이번엔 문 세 개로 랭크 2 셋이 와요. 우리 유닛은 둘이에요.
+planet.89.visit.1.lady: "초록 속의 기지". 요즘|제일 화제인 작품이랍니다.
+
+planet.90: 집지기
+planet.90.card: 귀부인 쪽 유닛이 많다.|그 뒤에서 누가 심고 있다.
+planet.90.start.1.lady: 여기는 거의 끝났답니다. 현관에서 저 건너 물가까지, 온통 하양이에요. 보셔도 좋아요.
+planet.90.start.2.ring: 이러면 주인도 제집을 못 알아봐요. 한구석은 초록으로 남기죠. 그런데 저쪽은 수도 많고 땅도 넉넉해요.
+planet.90.start.3.hood: 그럼 어떡해?
+planet.90.start.4.ring: 빈 땅이 있을 때 차지해 두죠. 이 집은 귀부인 생각만큼 비어 있지 않아요.
+planet.90.midway.1.lady: 제 하얀 구석에 누가 심어 놨어요. 하룻밤 새에. 줄까지 맞춰서.
+planet.90.midway.2.ring: 이 집 기계가 아직 남아 있어요. 귀부인의 정원사들은 저절로 자라는 건 막아도, 누가 심은 건 못 막아요.
+planet.90.midway.3.ring: 기계는 3턴마다 심어요. 그때마다 저쪽 드릴이 멈춰요. 광석도, 새 유닛도 없어요. 그때를 노리세요.
+planet.90.midway2.1.lady: 또! 편지까지 보냈는데 말이에요. 아름다운 글씨로요.
+planet.90.midway2.2.ring: 기계는 글을 못 읽습니다.
+planet.90.midway3.1.lady: 이제는 테라스에까지 심었군요.
+planet.90.midway3.2.hood: 난 쟤 마음에 들어. 여기서 일하는 건 쟤뿐이잖아.
+planet.90.win.1.lady: 현관에서 저 건너 물가까지, 온통 초록이에요.
+planet.90.win.2.lady: 밤에 일하고, 아무에게도 묻지 않고, 서명도 하지 않아요. 배울 점이 있군요.
+planet.90.win.3.hood: 마음에 들었네.
+planet.90.win.4.lady: 그런 말은 한 적 없답니다.
+planet.90.again.1.lady: 또 심었답니다. 이제 편지는 그만 쓰기로 했어요.
+planet.90.hardstart.1.lady: 그 기계의 스위치를 찾았답니다. 이제 못 심어요.
+planet.90.hardstart.2.ring: 그건 착각이에요. 그래도 심는 건 줄었어요. 4턴마다, 절반씩만 심어요.
+planet.90.visit.1.lady: 기계가 버섯을 놓고 갔어요.|버리지는 않았답니다.
+
+planet.91: 페인트 주의
+planet.91.card: 별 뒤쪽을 하얗게 칠한다.|3턴이면 다 마른다.
+planet.91.start.1.lady: 마침 잘 오셨어요. 오늘은 뒤쪽을 칠한답니다. 전부 다, 붓질 한 번에.
+planet.91.start.2.hood: 전부 다?
+planet.91.start.3.lady: 별을 반만 칠하는 법은 없답니다. 아무것도 만지지 마세요. 아직 안 말랐을 테니까요.
+planet.91.start.4.ring: 집주인들은 집을 비워서 안 된다는 말도 못 해요. 그러니 우리가 만지죠.
+planet.91.midway.1.lady: 자, 저 건너 물가까지 하양이에요. 3턴이면 말라요. 그다음엔 계속 이대로예요.
+planet.91.midway.2.ring: 뒤쪽이 저쪽 땅이 됐어요. 이대로 3턴이면 저쪽이 이겨요. 거긴 아직 저쪽 유닛이 없어요. 되찾으세요.
+planet.91.win.1.lady: 발자국이군요. 뒤쪽 전체에. 마르지도 않았는데.
+planet.91.win.2.hood: 내 거 아니야.
+planet.91.win.3.lady: 지금 서 계신 데까지 이어져 있답니다.
+planet.91.win.4.hood: 난 뒤로 걸었거든.
+planet.91.again.1.lady: 이제 말랐답니다. 밟으셔도 돼요. 그래도 안 밟으시면 더 좋겠어요.
+planet.91.hardstart.1.lady: 한 번 더 칠한답니다. 이번엔 아무도 못 밟아요. 보초를 세워 뒀거든요.
+planet.91.hardstart.2.ring: 뒤쪽이 하얘질 때 저쪽 유닛 넷이 거기 서 있어요. 게다가 2턴이면 말라요.
+planet.91.visit.1.lady: 발자국은 그대로 두었어요.|액자를 둘러 주었답니다.
+
+planet.92: 하얀 집
+planet.92.card: 온통 하얗다. 서명은 내일.|불 하나가 켜져 있다.
+planet.92.start.1.lady: 마지막 집이에요. 북쪽 끝에서 남쪽 끝까지 하양이랍니다. 내일 서명을 넣을 거예요.
+planet.92.start.2.ring: 이 집엔 아직 불 하나가 켜져 있어요. 누가 집에 돌아올지도 몰라서 켜 둔 거예요.
+planet.92.start.3.lady: 도무지 꺼지질 않더군요. 그래서 그 둘레로 칠했답니다.
+planet.92.start.4.ring: 저쪽은 몇 칸 더 얻고 3턴만 지키면 이겨요. 빼앗긴 땅은 되찾으세요. 6턴째에 한 해가 끝나요.
+planet.92.midway.1.ring: 그 불빛이에요. 주인들이 집에 왔어요.
+planet.92.midway.2.lady: 일찍들 오셨군요. 아직 완성이 안 됐답니다. 밖에서 기다려 주세요.
+planet.92.midway.3.ring: 주인들 눈엔 귀부인이 안 보여요. 하얀 밭이 보일 뿐이에요. 그래서 심는 거예요.
+planet.92.win.1.lady: 초록이군요. 제 하양을 뚫고. 사방에서.
+planet.92.win.2.lady: 하양 위의 초록. 이런 건 한 번도 본 적이 없어요.
+planet.92.win.3.lady: 저의 "초록 시대"랍니다. 오늘 시작됐지요. 다 계획한 일이에요.
+planet.92.win.4.ring: 어련하시겠습니까.
+planet.92.win.5.lady: 저희 정원사들은 제 땅에 풀 한 포기 못 나게 했답니다. 이제 필요 없어요. 데려가세요.
+planet.92.win.6.ring: 그게 바로 "정원사"예요. 우리 땅엔 버섯도 뾰족바위도 안 자라요. 이제부터 배울 수 있어요.
+planet.92.win.7.hood: 그럼 초록 시대엔 난 어디 서?
+planet.92.win.8.lady: 버섯 뒤에요.
+planet.92.again.1.lady: "초록 시대"를 보러 오셨군요. 어디에나 있답니다. 못 보고 지나칠 수가 없지요.
+planet.92.hardstart.1.lady: 두 번째 "하양 시대"랍니다. 집주인들은 또 집을 비웠어요. 제가 부탁드렸거든요.
+planet.92.hardstart.2.ring: 이번엔 주인들이 늦게, 8턴째에 와요. 게다가 저쪽은 땅을 조금만 더 얻으면 돼요.
+planet.92.visit.1.lady: 하양 위의 초록. 어떻게|떠올렸냐고들 묻는답니다.
