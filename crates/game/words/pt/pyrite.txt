@@ -28,7 +28,7 @@ planet.67.card: Um brejo, um lago, um istmo.|Alguém traçou uma linha reta.
 planet.67.start.1.hood: Um planeta novo. Completamente diferente. Olha, aqui o lago fica à esquerda.
 planet.67.start.2.ring: Ele é igual ao último. Brejo, lago, istmo. Todo planeta deste sol é assim.
 planet.67.start.3.hood: Por isso o mesmo mapa serve para todos. Eu detesto desperdício.
-planet.67.start.4.hood: Estes clientes traçaram uma linha reta no mapa deles e a construíram. E cobram pedágio, pelo caminho até a minha base.
+planet.67.start.4.hood: Estes clientes traçaram uma linha reta no mapa deles e a construíram. Agora cobram pedágio. Pelo caminho até a minha base!
 planet.67.start.5.ring: Seis edifícios em fila pelo brejo, brocas e painéis. A linha entra direto no lago.
 planet.67.start.6.ring: Você já tem a Sucata: cada edifício que tomar rende 2 de minério. Desmonte essa linha. Ela se paga sozinha.
 planet.67.midway.1.ring: Aqui a linha para na água. E continua na outra margem.

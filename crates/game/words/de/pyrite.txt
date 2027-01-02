@@ -9,7 +9,7 @@ planet.66.start.2.ring: Kunden? Was hast du ihnen denn verkauft?
 planet.66.start.3.hood: Eine Karte zu meiner Basis. Niemand besucht sie. Also mache ich es den Leuten leicht.
 planet.66.start.4.ring: Diese Karte ist leer, Kapuze. Deine Kunden wollen ihr Erz zurück.
 planet.66.start.5.hood: Sie ist leer, damit man sie selbst zeichnen kann. Und das Erz habe ich gut weggelegt. An einen sicheren Ort.
-planet.66.start.6.ring: Also bedienen sie sich selbst: Nehmen sie uns einen Bohrer oder ein Feld Solarzellen, bringt ihnen das 2 Erz.
+planet.66.start.6.ring: Also bedienen sie sich selbst: Für jeden Bohrer und jedes Feld Solarzellen, das sie uns nehmen, bekommen sie 2 Erz.
 planet.66.midway.1.hood: Da kommen noch mehr. Das ist das Boot aus dem Süden. Ich habe sehr viele Karten verkauft.
 planet.66.midway.2.ring: Wie viele?
 planet.66.midway.3.hood: Vierhundert. Es ist immer dieselbe Karte. Das hat mir viel Zeichnen erspart.
@@ -17,7 +17,7 @@ planet.66.win.1.hood: Sie haben sich beruhigt. Ich habe ihnen eine zweite Karte 
 planet.66.win.2.ring: Du gibst ihnen ihr Erz zurück.
 planet.66.win.3.hood: Sobald mir einfällt, wo der sichere Ort war. Aber sieh mal, was sie dagelassen haben. Bohrer, Solarzellen. Die will ja niemand.
 planet.66.win.4.hood: Ich nenne das Bergung. 2 Erz pro Stück. Das kannst du haben. Ich nehme nur einen kleinen Anteil.
-planet.66.win.5.ring: Er bekommt keinen Anteil. Bergung gehört dir: 2 Erz für jeden Bohrer, jeden Turm und jedes Feld Solarzellen, die du nimmst.
+planet.66.win.5.ring: Er bekommt keinen Anteil. Die Bergung gehört dir: 2 Erz für jeden Bohrer, jeden Turm und jedes Feld Solarzellen, die du nimmst.
 planet.66.again.1.hood: Die schon wieder. Sag ihnen, ich bin jemand anders. Es gibt viele Kapuzen.
 planet.66.hardstart.1.hood: Sie haben auf der Karte das Kleingedruckte gesucht. Es gibt keins. Jetzt sind sie doppelt so wütend.
 planet.66.hardstart.2.ring: Ein zweites Boot landet schon früh. Und sie haben eigens dafür Erz gespart.
@@ -28,9 +28,9 @@ planet.67.card: Heide, See, eine Landenge.|Sie zogen eine gerade Linie.
 planet.67.start.1.hood: Ein neuer Planet. Ganz anders als der letzte. Sieh mal, hier ist der See links.
 planet.67.start.2.ring: Er sieht genauso aus wie der letzte. Heide, See, Landenge. Bei dieser Sonne sehen alle Planeten so aus.
 planet.67.start.3.hood: Darum reicht ja auch eine Karte für alle. Ich bin eben sparsam.
-planet.67.start.4.hood: Diese Kunden haben auf ihre Karte eine gerade Linie gezogen und sie gebaut. Jetzt verlangen sie Maut. Für den Weg zu meiner Basis.
+planet.67.start.4.hood: Diese Kunden haben auf ihrer Karte eine gerade Linie gezogen und sie gebaut. Jetzt verlangen sie Maut. Für den Weg zu meiner Basis.
 planet.67.start.5.ring: Sechs Gebäude in einer Reihe quer durch die Heide, Bohrer und Solarzellen. Die Linie führt geradewegs in den See.
-planet.67.start.6.ring: Du kennst jetzt Bergung: Jedes Gebäude, das du nimmst, bringt 2 Erz. Nimm die Linie auseinander. Das macht sich bezahlt.
+planet.67.start.6.ring: Die Bergung hast du jetzt: Jedes Gebäude, das du nimmst, bringt 2 Erz. Nimm die Linie auseinander. Das macht sich bezahlt.
 planet.67.midway.1.ring: Hier endet die Linie am Wasser. Am anderen Ufer geht sie weiter.
 planet.67.midway.2.hood: Sie warten, bis der See austrocknet. Sieh mal, sie haben die Mautkasse dagelassen. 4 Erz.
 planet.67.win.1.hood: Die Linie ist weg. Jetzt denkt niemand mehr, dass meine Basis in einem See liegt.
@@ -40,7 +40,7 @@ planet.67.win.4.ring: Du hast überhaupt nichts gezeichnet, Kapuze. Wo ist die K
 planet.67.win.5.hood: In meiner Druckerei. An der Wand. Sie ist sehr genau.
 planet.67.again.1.hood: Ist die Linie wieder da? Nein. Ich sehe jetzt überall Linien.
 planet.67.hardstart.1.hood: Sie haben die Linie neu gezogen. Und jetzt steht jemand darauf, damit sie bleibt.
-planet.67.hardstart.2.ring: Auf jedem zweiten Gebäude steht eine Einheit. Erst Rang 2, dann die Linie.
+planet.67.hardstart.2.ring: Auf jedem zweiten Gebäude steht eine Einheit. Bring erst eine von unseren auf Rang 2, dann nimm dir die Linie vor.
 planet.67.visit.1.hood: Keine Linie mehr. Sie laufen|im Kreis. Es ist ein Anfang.
 
 planet.68: Die Druckerei
@@ -57,7 +57,7 @@ planet.68.midway.4.ring: Du hast den Nebel gezeichnet. Und was ist das für ein 
 planet.68.midway.5.hood: Die Kasse. Das ist also der sichere Ort. 8 Erz. Ich wusste doch, dass ich es irgendwo hingelegt habe.
 planet.68.win.1.ring: Sieh dir den Planeten an. Eine rote Linie durch den Nebel, vom Ufer bis zur Druckerei.
 planet.68.win.2.hood: Das ist eine Karte. Du hast eine Karte gezeichnet. Auf meinem Planeten.
-planet.68.win.3.ring: Du hast ihnen nur Papier verkauft. Für dich gekämpft und den Weg gezeichnet hat jemand anders.
+planet.68.win.3.ring: Du hast nur Papier verkauft, Kapuze. Den Weg hat gezeichnet, wer für dich kämpft.
 planet.68.win.4.hood: Dann können sie mich jetzt finden. Alle vierhundert. Ich habe einen einzigen Stuhl.
 planet.68.win.5.ring: Und du hast ihr Erz wieder. Gib es ihnen zurück.
 planet.68.win.6.hood: Alles?

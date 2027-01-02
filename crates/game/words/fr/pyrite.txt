@@ -40,7 +40,7 @@ planet.67.win.4.ring: Toi, tu n’as rien dessiné du tout, Capuche. Où est la 
 planet.67.win.5.hood: Dans mon imprimerie. Au mur. Elle est très exacte.
 planet.67.again.1.hood: La ligne est revenue ? Non. Je vois des lignes partout, maintenant.
 planet.67.hardstart.1.hood: Ils ont retracé la ligne. Et maintenant, il y a quelqu’un dessus, pour qu’elle reste.
-planet.67.hardstart.2.ring: Un édifice sur deux est gardé par une unité. D’abord un rang 2, ensuite la ligne.
+planet.67.hardstart.2.ring: Un édifice sur deux est gardé par une unité. Fais d’abord passer une des nôtres au rang 2, puis occupe-toi de la ligne.
 planet.67.visit.1.hood: Plus de ligne. Ils tournent|en rond. C’est un début.
 
 planet.68: L’imprimerie
@@ -57,13 +57,13 @@ planet.68.midway.4.ring: Tu as dessiné le brouillard. Et cette boîte sous la f
 planet.68.midway.5.hood: La caisse. C’était donc ça, le lieu sûr. 8 de minerai. Je savais bien que je l’avais mis quelque part.
 planet.68.win.1.ring: Regarde la planète. Une seule ligne rouge à travers le brouillard, du rivage à l’imprimerie.
 planet.68.win.2.hood: C’est une carte. Tu as dessiné une carte. Sur ma planète.
-planet.68.win.3.ring: Toi, tu leur as vendu du papier. Le chemin, c’est la personne qui se bat pour toi qui l’a tracé.
-planet.68.win.4.hood: Alors maintenant, ils peuvent me trouver. Tous les quatre cents. Et je n’ai qu’une chaise.
+planet.68.win.3.ring: Toi, Capuche, tu leur as vendu du papier. Le chemin a été tracé par la personne qui se bat pour toi.
+planet.68.win.4.hood: Alors maintenant, ils peuvent me trouver. Les quatre cents au complet. Et je n’ai qu’une chaise.
 planet.68.win.5.ring: Et tu as retrouvé leur minerai. Rends-le.
 planet.68.win.6.hood: Tout ?
 planet.68.win.7.ring: Tout.
 planet.68.win.8.hood: Alors la visite guidée est gratuite. La chaise, c’est 1 de minerai.
 planet.68.again.1.hood: Tu connais le chemin. Je marche derrière toi. Comme toujours.
-planet.68.hardstart.1.hood: Ma troupe a déplacé les presses. Elle dit que la lumière est meilleure là-bas. C’est du brouillard.
+planet.68.hardstart.1.hood: Ma troupe a déplacé les presses. Elle dit que la lumière est meilleure là-bas. Là-bas aussi, c’est le brouillard.
 planet.68.hardstart.2.ring: Le terrain, tu le connais. Où ils sont maintenant, personne ne le sait.
 planet.68.visit.1.hood: Du monde tous les jours. Ma|chaise est prise. J’attends.

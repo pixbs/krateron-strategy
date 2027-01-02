@@ -20,7 +20,7 @@ planet.66.win.4.hood: Lo llamo Chatarra. 2 de mineral por pieza. Te la regalo. Y
 planet.66.win.5.ring: Él no se queda nada. La Chatarra es tuya: 2 de mineral por cada taladro, torre o casilla de paneles que tomes.
 planet.66.again.1.hood: Otra vez ellos. Diles que soy otro. Capuchas hay muchas.
 planet.66.hardstart.1.hood: Buscaron la letra pequeña en el mapa. No tiene. Ahora están el doble de molestos.
-planet.66.hardstart.2.ring: Otro barco llega muy pronto. Y han ahorrado mineral para la ocasión.
+planet.66.hardstart.2.ring: Esta vez llega otro barco, y llega temprano. Y ahorraron mineral para la ocasión.
 planet.66.visit.1.hood: Mis mejores clientes. También|compraron el segundo mapa.
 
 planet.67: La línea recta
@@ -40,7 +40,7 @@ planet.67.win.4.ring: Tú no has dibujado nada de nada, Capucha. ¿Dónde está 
 planet.67.win.5.hood: En mi imprenta. En la pared. Es muy exacto.
 planet.67.again.1.hood: ¿Volvió la línea? No. Ahora veo líneas por todas partes.
 planet.67.hardstart.1.hood: Volvieron a trazar la línea. Y ahora hay alguien encima, para que no se vaya.
-planet.67.hardstart.2.ring: En uno de cada dos edificios hay una unidad. Primero un rango 2, después la línea.
+planet.67.hardstart.2.ring: En uno de cada dos edificios hay una unidad. Primero sube una de las nuestras a rango 2, después ocúpate de la línea.
 planet.67.visit.1.hood: La línea ya no está. Andan en|círculos. Por algo se empieza.
 
 planet.68: La imprenta

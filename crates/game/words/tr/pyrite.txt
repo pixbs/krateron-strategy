@@ -10,12 +10,12 @@ planet.66.start.3.hood: Üssüme giden yolun haritasını. Kimse uğramıyor. Be
 planet.66.start.4.ring: Bu harita bomboş, Kukuleta. Cevherlerini geri istiyorlar.
 planet.66.start.5.hood: Herkes kendi çizsin diye boş. Cevheri de kaldırdım. Güvenli bir yere.
 planet.66.start.6.ring: Onlar da alacaklarını kendileri topluyor: bizden aldıkları her matkap ve her panel onlara 2 cevher kazandırıyor.
-planet.66.midway.1.hood: Daha da geliyorlar. Bu, güneyden gelen tekne. Epey harita satmıştım.
+planet.66.midway.1.hood: Devamı da geliyor. Bu, güneyden gelen tekne. Epey harita satmıştım.
 planet.66.midway.2.ring: Kaç tane?
 planet.66.midway.3.hood: Dört yüz. Hepsi aynı harita. Çizmesi hiç uzun sürmedi.
 planet.66.win.1.hood: Sakinleştiler. Onlara ikinci bir harita sözü verdim. Çizecek yeri daha bol.
 planet.66.win.2.ring: Cevherlerini geri vereceksin.
-planet.66.win.3.hood: Güvenli bir yerin neresi olduğunu hatırlar hatırlamaz. Ama bak, neler bırakmışlar. Matkap, panel. Bunları kimse istemez.
+planet.66.win.3.hood: O güvenli yerin neresi olduğunu hatırlar hatırlamaz. Ama bak, neler bırakmışlar. Matkap, panel. Bunları kimse istemez.
 planet.66.win.4.hood: Ben buna Ganimet diyorum. Tanesi 2 cevher. Senin olsun. Ben yalnızca küçük bir pay alırım.
 planet.66.win.5.ring: Ona pay yok. Ganimet senin: aldığın her matkap, panel ve kule 2 cevher kazandırır.
 planet.66.again.1.hood: Yine onlar. Söyle onlara, ben o değilim. Etrafta bir sürü kukuleta var.
@@ -54,7 +54,7 @@ planet.68.midway.1.hood: Matbaam. İşte orada, duvarda: ilk harita. Bütün kop
 planet.68.midway.2.ring: Bu da boş.
 planet.68.midway.3.hood: Boş değil. Gerçeğiyle birebir aynı. Burada, bu pencerenin önünde çizdim. Ne gördüysem o.
 planet.68.midway.4.ring: Sisi çizmişsin. Peki pencerenin altındaki bu kutu ne?
-planet.68.midway.5.hood: Kasa. Demek güvenli bir yer burasıymış. 8 cevher. Bir yere koyduğumu biliyordum.
+planet.68.midway.5.hood: Kasa. Demek o güvenli yer burasıymış. 8 cevher. Bir yere koyduğumu biliyordum.
 planet.68.win.1.ring: Gezegene bak. Sisin içinde tek bir kırmızı çizgi, karaya çıktığımız yerden senin kapına kadar.
 planet.68.win.2.hood: Bu bir harita. Sen harita çizdin. Benim gezegenimde.
 planet.68.win.3.ring: Sen onlara kâğıt sattın. Yolu, senin için dövüşen çizdi.

@@ -2,7 +2,6 @@
 # the neck north of it, the moor south of it, a half island west and east, the landing at the south rim.
 checked
 star two 15
-
 say loss hood low
 
 level 66
@@ -35,32 +34,31 @@ learnt red rank2
 learnt blue salvage
 spread 0
 goal land 60 turns 3
-stock red 10 8
+stock red 8 8
 stock blue 0 4
-rival blue short hostility 20
+rival blue short hostility 40
 race blue saucer keep
 ground moor
 colours violet
 north
 land 78-80 84 87 138-140 144 147 151-152 156 161-162 165 167-169 198-201 203 205 208 212-217 219 221 227 240 247 250
-red 80 84 168 169 215 227 79
+red 80 84 168 169 215 165 227
 blue 139-140 201 205 208 240
 base 169 205
 drill 215
-panels 79
+panels 165
 spires 212-213
-red rank1 80 168 79
+red rank1 80 168 227 84
 blue rank1 140
-when round 3 give blue 151 152 156
-when round 3 blue rank1 152 156
+when round 3 give blue 151 152 156 161
+when round 3 blue rank1 156 161
 hard learnt blue rank2 salvage
 hard blue rank1 140 201
-hard stock blue 10 8
-hard when round 2 give blue 151 152 156
-hard when round 2 blue rank1 156
+hard stock blue 14 8
+hard when round 2 give blue 151 152 156 161
+hard when round 2 blue rank1 161
 hard when round 4 blue rank1 198 203
-hard stock red 8 8
-hard par 7
+hard par 6
 
 level 67
 after 66

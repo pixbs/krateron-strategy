@@ -16,7 +16,7 @@ planet.66.midway.3.hood: Czterysta. To ciągle ta sama mapa. Oszczędziłem sobi
 planet.66.win.1.hood: Uspokoili się. Obiecałem im drugą mapę. Będzie na niej więcej miejsca do rysowania.
 planet.66.win.2.ring: Oddasz im rudę.
 planet.66.win.3.hood: Jak tylko się dowiem, gdzie jest to bezpieczne miejsce. Ale patrz, co zostawili. Świdry, panele. Nikt tego nie chce.
-planet.66.win.4.hood: Nazywam to Odzysk. 2 rudy od sztuki. Weź to sobie. Dla mnie tylko drobna prowizja.
+planet.66.win.4.hood: Nazywam to Odzyskiem. 2 rudy od sztuki. Weź to sobie. Dla mnie tylko drobna prowizja.
 planet.66.win.5.ring: Żadnej prowizji. Odzysk jest twój: 2 rudy za każdy świder, każdą wieżę i każde pole paneli, które weźmiesz.
 planet.66.again.1.hood: Znowu oni. Powiedz im, że to nie ja. Mało to kapturów na świecie?
 planet.66.hardstart.1.hood: Szukali na mapie drobnego druku. Nie ma go tam. Teraz są podwójnie źli.
@@ -32,7 +32,7 @@ planet.67.start.4.hood: Ci klienci narysowali na swojej mapie prostą linię i j
 planet.67.start.5.ring: Sześć budynków w rzędzie przez bagno, świdry i panele. Linia wchodzi prosto w jezioro.
 planet.67.start.6.ring: Masz już Odzysk: każdy wzięty budynek to 2 rudy. Rozbierz tę linię. Sama na siebie zarobi.
 planet.67.midway.1.ring: Tu linia urywa się przy wodzie. Na drugim brzegu biegnie dalej.
-planet.67.midway.2.hood: Czekają, aż jezioro wyschnie. Patrz, zostawili utarg za przejście. 4 rudy.
+planet.67.midway.2.hood: Czekają, aż jezioro wyschnie. Patrz, zostawili opłaty za przejście. 4 rudy.
 planet.67.win.1.hood: Linii już nie ma. Teraz nikt nie pomyśli, że moja baza leży w jeziorze.
 planet.67.win.2.ring: Sami narysowali tę linię i przeszli ją do końca. Byli z niej dumni.
 planet.67.win.3.hood: To była dobra linia. Bardzo prosta. Ja bym takiej nie narysował.
@@ -56,7 +56,7 @@ planet.68.midway.3.hood: Nie jest pusta. Jest dokładna. Rysowałem ją tutaj, p
 planet.68.midway.4.ring: Narysowałeś mgłę. A co to za skrzynka pod oknem?
 planet.68.midway.5.hood: Kasa. Czyli to tu jest to bezpieczne miejsce. 8 rudy. Wiedziałem, że gdzieś ją schowałem.
 planet.68.win.1.ring: Spójrz na planetę. Jedna czerwona linia przez mgłę, od brzegu aż po drzwi drukarni.
-planet.68.win.2.hood: Przecież to mapa. Twoja mapa. Na mojej planecie.
+planet.68.win.2.hood: Przecież to mapa. Narysowana przez ciebie. Na mojej planecie.
 planet.68.win.3.ring: Ty sprzedawałeś papier. A drogę narysował ten, kto za ciebie walczy.
 planet.68.win.4.hood: Czyli teraz do mnie trafią. Wszyscy. Czterystu. A ja mam jedno krzesło.
 planet.68.win.5.ring: A ich ruda się znalazła. Oddaj im ją.

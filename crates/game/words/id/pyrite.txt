@@ -37,7 +37,7 @@ planet.67.win.1.hood: Garisnya hilang. Sekarang tak ada lagi yang mengira markas
 planet.67.win.2.ring: Garis itu mereka tarik sendiri, lalu mereka ikuti sampai ujung. Mereka bangga sekali.
 planet.67.win.3.hood: Garisnya bagus. Lurus sekali. Aku tak akan bisa menggambarnya.
 planet.67.win.4.ring: Kamu memang tak menggambar apa-apa, Tudung. Semua peta ini disalin dari mana?
-planet.67.win.5.hood: Dari peta pertama. Ada di dinding percetakanku. Persis seperti aslinya.
+planet.67.win.5.hood: Dari peta pertama. Ada di dinding percetakanku. Akurat sekali.
 planet.67.again.1.hood: Garisnya muncul lagi? Tidak. Sekarang di mana-mana aku melihat garis.
 planet.67.hardstart.1.hood: Garisnya mereka tarik lagi. Kali ini ada yang berdiri di atasnya, supaya tak terhapus.
 planet.67.hardstart.2.ring: Di tiap dua bangunan ada satu unit yang berjaga. Naikkan dulu satu unit ke pangkat 2, baru rebut garisnya.
@@ -52,7 +52,7 @@ planet.68.start.4.ring: Rawanya sama, danaunya sama, jalurnya sama. Lahan ini su
 planet.68.start.5.hood: Diam saja. Berarti setuju.
 planet.68.midway.1.hood: Percetakanku. Dan itu, di dinding: peta pertama. Semua salinan dibuat dari situ.
 planet.68.midway.2.ring: Yang ini juga kosong.
-planet.68.midway.3.hood: Itu bukan kosong. Itu persis seperti aslinya. Kugambar di sini, di jendela ini. Memang begitu yang kulihat.
+planet.68.midway.3.hood: Itu bukan kosong. Itu akurat. Kugambar di sini, di jendela ini. Memang begitu yang kulihat.
 planet.68.midway.4.ring: Kamu menggambar kabut. Lalu kotak di bawah jendela ini apa?
 planet.68.midway.5.hood: Kotak kasir. Jadi di sini tempat aman itu. 8 bijih. Benar, kan, kusimpan di suatu tempat.
 planet.68.win.1.ring: Lihat planetnya. Satu garis merah menembus kabut, dari tempat kita mendarat sampai ke pintumu.
