@@ -424,6 +424,8 @@ skill.learnt: Já aprendida.
 skill.you-have: Você tem {ore}.
 skill.learn-first: Aprenda {skill} primeiro.
 skill.win-planet: Vença {planet} para ganhar.
+skill.has-it: {side} já tem.
+skill.have-it: Eles já têm.
 
 gift.free: Livre
 gift.size-6: Tamanho 6
@@ -556,6 +558,7 @@ who.siren: Sirene
 who.knight: Cavaleiro
 who.pilot: Piloto
 who.kettle: Chaleira
+who.lamp: Farol
 
 said.unit: unidade, patente {rank}
 said.free: livre

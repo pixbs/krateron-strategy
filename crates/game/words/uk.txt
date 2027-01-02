@@ -481,6 +481,8 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
@@ -641,6 +643,7 @@ who.siren: Сирена
 who.knight: Лицар
 who.pilot: Пілот
 who.kettle: Чайник
+who.lamp: Ліхтар
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

@@ -464,6 +464,8 @@ skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
 skill.win-planet: Para conseguirla, gana: {planet}.
+skill.has-it: {side} ya la tienen.
+skill.have-it: Ya la tienen.
 
 gift.free: Libre
 gift.size-6: Tamaño 6
@@ -601,6 +603,7 @@ who.siren: Sirena
 who.knight: Caballero
 who.pilot: Piloto
 who.kettle: Tetera
+who.lamp: Farol
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}

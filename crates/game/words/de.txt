@@ -418,6 +418,8 @@ skill.learnt: Gelernt.
 skill.you-have: Du hast {ore}.
 skill.learn-first: Lerne erst {skill}.
 skill.win-planet: Gewinne dafür: {planet}.
+skill.has-it: {side} kann es.
+skill.have-it: Sie können es.
 
 gift.free: Frei
 gift.size-6: Größe 6
@@ -556,6 +558,7 @@ who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
+who.lamp: Laterne
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

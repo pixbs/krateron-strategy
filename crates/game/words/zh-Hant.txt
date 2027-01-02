@@ -390,6 +390,8 @@ skill.learnt: 學會了。
 skill.you-have: 你有{ore}塊。
 skill.learn-first: 要先學會{skill}。
 skill.win-planet: 攻下「{planet}」就能得到。
+skill.has-it: {side}學會了。
+skill.have-it: 他們學會了。
 
 gift.free: 自由模式
 gift.size-6: 大小6
@@ -518,6 +520,7 @@ who.siren: 警笛
 who.knight: 騎士
 who.pilot: 飛行員
 who.kettle: 水壺
+who.lamp: 提燈
 
 # Screen reader.
 said.unit: {rank}級小隊

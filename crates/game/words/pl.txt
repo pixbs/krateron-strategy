@@ -461,6 +461,8 @@ skill.learnt: Odblokowana.
 skill.you-have: Masz {ore}.
 skill.learn-first: Najpierw odblokuj: {skill}.
 skill.win-planet: Nagroda za planetę „{planet}”.
+skill.has-it: {side} już ją znają.
+skill.have-it: Już ją znają.
 
 gift.free: Wolna gra
 gift.size-6: Rozmiar 6
@@ -611,6 +613,7 @@ who.siren: Syrena
 who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
+who.lamp: Latarnia
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

@@ -4,6 +4,7 @@ use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use crate::board::neighbours;
+use crate::fog::Fog;
 use crate::midway::Midway;
 use crate::random::Random;
 use crate::skill::Skill;
@@ -182,6 +183,8 @@ pub struct State {
     pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,
+    /// None: all of it is to be seen.
+    pub fog: Option<Fog>,
 }
 
 impl State {
@@ -214,6 +217,7 @@ impl State {
             shut: _,
             winner,
             random: _,
+            fog,
         } = self;
         for tile in tiles {
             tile.swap(one, other);
@@ -228,6 +232,9 @@ impl State {
         lost.swap(one, other);
         earned.swap(one, other);
         streak.swap(one, other);
+        if let Some(fog) = fog {
+            fog.swap(Side::ALL[one], Side::ALL[other]);
+        }
     }
 }
 
