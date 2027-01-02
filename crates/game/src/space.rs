@@ -164,7 +164,7 @@ pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
 }
 
 /// How many have to be won one after the other before each of them.
-pub(crate) fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
+fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
     let mut ranks = vec![0; all.len()];
     for _ in all {
         for (i, one) in all.iter().enumerate() {
