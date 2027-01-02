@@ -81,19 +81,19 @@ pub(crate) struct Camera {
     pub zoom: f64,
 }
 
-/// A way from where one stands now. `over`: to another galaxy, out until its cloud is seen, over, and down.
+/// A way from where one stands now. `over`: out until this is seen, over, and down.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Flight {
     pub from: Camera,
     pub to: At,
     pub ms: f64,
-    pub over: bool,
+    pub over: Option<At>,
 }
 
 impl Flight {
     pub fn long(&self) -> f64 {
         match self.to {
-            _ if self.over => 1500.,
+            _ if self.over.is_some() => 1500.,
             // On from a finger that has let go.
             At::Cloud(_) if self.from.zoom < 0.5 => 450.,
             At::Planet(_) | At::Free | At::Week => 700.,
@@ -152,7 +152,7 @@ pub(crate) fn within(galaxy: usize) -> impl Iterator<Item = usize> {
 }
 
 /// How many have to be won one after the other before each of them.
-fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
+pub(crate) fn ranks<T>(all: &[T], opens: impl Fn(&T, &T) -> bool) -> Vec<usize> {
     let mut ranks = vec![0; all.len()];
     for _ in all {
         for (i, one) in all.iter().enumerate() {
@@ -322,7 +322,7 @@ impl Space {
             self.suns.extend((0..count).map(|i| spot(FORMS[form][(i * last + steps / 2) / steps])));
             let own = match form {
                 // Where a window is low they have no room below each other, or above the second sun.
-                0 if is_low => [[-0.38, -up], [0.38, -up]],
+                0 if is_low => [[-0.45, -up], [0.45, -up]],
                 1 if is_low => [[-0.1, 0.52], OWN[form][1]],
                 2 if is_low => [OWN[form][0], [0.15, 1.]],
                 _ => OWN[form],
@@ -448,28 +448,22 @@ impl Space {
         let (from, to) = (flight.from, self.stand(flight.to, seconds));
         let time = (flight.ms / flight.long()).clamp(0., 1.);
         let way = |k: f64| [0, 1].map(|i| mix(from.at[i], to.at[i], k));
-        if flight.over && !matches!(flight.to, At::Cloud(_)) {
+        if let Some(over) = flight.over.filter(|_| !matches!(flight.to, At::Cloud(_))) {
+            let top = self.stand(over, seconds);
             let out = soft(time.min(1. - time) / 0.36);
             let (over, k) = (way(soft((time - 0.3) / 0.4)), out.powi(6));
             let near = if time < 0.5 { from.zoom } else { to.zoom };
-            let all = self.over(flight);
-            let at = [0, 1].map(|i| mix(over[i], all[i], k));
-            return Camera { at, zoom: near * (self.all.zoom / near).powf(out) };
+            let at = [0, 1].map(|i| mix(over[i], top.at[i], k));
+            return Camera { at, zoom: near * (top.zoom / near).powf(out) };
         }
         // From cloud to cloud it goes on from the finger.
-        let is_pulled = !flight.over && (from.zoom / to.zoom - 1.).abs() < 1e-6;
+        let is_pulled = flight.over.is_none() && (from.zoom / to.zoom - 1.).abs() < 1e-6;
         let part = if is_pulled { 1. - (1. - time).powi(3) } else { soft(time) };
         let zoom = from.zoom * (to.zoom / from.zoom).powf(part);
         // What one flies to goes straight to the middle, however fast it grows.
         let whole = 1. / to.zoom - 1. / from.zoom;
         let part = if whole.abs() < 1e-6 { part } else { (1. / zoom - 1. / from.zoom) / whole };
         Camera { at: way(part), zoom }
-    }
-
-    /// The middle of the cloud over which a flight to another galaxy leads.
-    fn over(&self, flight: &Flight) -> [f64; 2] {
-        let cloud = if let At::Sun(galaxy) = flight.to { cloud_of(galaxy) } else { 0 };
-        self.stand(At::Cloud(cloud), 0.).at
     }
 
     /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer, nor
@@ -940,9 +934,13 @@ mod tests {
                 let orbits = within(galaxy).flat_map(|planet| space.orbit(planet));
                 assert!(orbits.fold(f64::MAX, f64::min) > rings, "an orbit lies in the rings of {galaxy}");
             }
-            for (to, over) in
-                [(At::Cloud(0), false), (At::Planet(5), false), (At::Sun(4), true), (At::Free, false)]
-            {
+            for (to, over) in [
+                (At::Cloud(0), None),
+                (At::Planet(5), None),
+                (At::Planet(5), Some(At::Sun(1))),
+                (At::Sun(4), Some(At::Cloud(0))),
+                (At::Free, None),
+            ] {
                 let from = space.stand(At::Sun(1), 9.);
                 let flight = |ms| space.flies(&Flight { from, to, ms, over }, 9.);
                 for (ms, camera) in [(0., from), (f64::MAX, space.stand(to, 9.))] {

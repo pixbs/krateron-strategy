@@ -582,6 +582,7 @@ logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
 logbook.tether: Mereka mengecap formulir. Untuk capnya ada formulir juga.
 logbook.shell: Mereka mau pemandangan bersih. Kamu ada di tengahnya.
 logbook.fortress: Seratus tahun mereka membangun tembok, sambil menanti tamu.
+logbook.planets: Planet
 
 # WHO SPEAKS
 who.ring: Cincin
