@@ -19,8 +19,10 @@ on:
           - page --send
           - page --withdraw
           - page --review
+          - testers
+          - testers --send
       version:
-        description: The version, for page only
+        description: The version, for page and testers only
         type: string
 
 permissions: {}
@@ -82,4 +84,5 @@ jobs:
             state) node scripts/stores/page.mjs ;;
             games) node scripts/stores/games.mjs apple $flag ;;
             page) node scripts/stores/page.mjs "$VERSION" $flag ;;
+            testers) node scripts/stores/testers.mjs "$VERSION" $flag ;;
           esac
