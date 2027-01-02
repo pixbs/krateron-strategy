@@ -13,8 +13,8 @@ pub(super) const LOW: i32 = 104;
 /// From the left edge to the middle of the planet.
 const LEFT: i32 = 4;
 /// From the edge of the planet to the first trail, without the hexagon on it, and from the last one to the edge.
-const AFTER: i32 = 18;
-const EDGE: i32 = 7;
+const AFTER: i32 = 20;
+const EDGE: i32 = 13;
 
 /// Where the planet, the trails and the skills stand.
 pub(super) struct Sky {
@@ -35,7 +35,7 @@ impl Sky {
         let many = Skill::CHAINS.len() as i32;
         // So that the one in hand, which is larger, does not touch those beside it.
         let radius = ((width - 62) / (2 * many + 1)).min((height - 8) / 7).clamp(10, 15);
-        let ground = (height / 4).clamp(24, 38);
+        let ground = (height / 4).clamp(24, 40);
         let first = ground + AFTER + radius;
         let apart = f64::from(width - LEFT - EDGE - radius - first) / f64::from(many - 1);
         Self {
@@ -59,9 +59,7 @@ impl Sky {
         let (chain, tier) = skill.place();
         let step = f64::from(self.radius) * 0.7;
         let wide = f64::from(self.half - self.radius - 4) - step;
-        // The lowest one of the first trail does not leave the picture.
-        let inside = f64::from(self.radius + 6);
-        let near = ((self.first * self.first - inside * inside).sqrt() - step).min(wide);
+        let near = (self.first * 0.62).min(wide);
         let row = near + (wide - near) * chain as f64 / (Skill::CHAINS.len() as f64 - 1.0);
         let down = row * (1.0 - tier as f64) + if chain.is_multiple_of(2) { step } else { -step };
         down.round() as i32

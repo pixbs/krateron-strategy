@@ -156,6 +156,8 @@ key.motion: Motion
 key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
+# Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
+key.follow: Follow
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -641,6 +643,32 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Dark red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
@@ -702,6 +730,8 @@ who.pilot: Pilot
 who.kettle: Kettle
 # The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
 who.lamp: Lamp
+# The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
+who.bellows: Bellows
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".

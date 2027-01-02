@@ -135,3 +135,20 @@ fn land_and_a_fallen_base_let_something_happen_too() {
     let (over, events) = midway(&wins, Command::End);
     assert_eq!((over.winner, events), (Some(RED), Vec::new()));
 }
+
+#[test]
+fn a_rival_without_land_comes_midway_and_nobody_has_won_before() {
+    let text = "level 1\nplanet 2\nland 0-15\nspread 0\nallow unit\nred 0-1 3\nbase 0\nred rank1 3\n\
+                rival blue still hostility 0\ngoal land 100 turns 9\nwhen land 50 or round 3 give blue 12 13\n";
+    let mut state = read_levels(text).unwrap().remove(0).first;
+    for turn in 1..3 {
+        state = apply(&state, Command::End).unwrap().0;
+        assert_eq!((state.turn, state.side, state.winner), (turn, RED, None));
+    }
+    assert_eq!(living(&state), [RED, BLUE]);
+    state = apply(&state, Command::End).unwrap().0;
+    assert_eq!((state.side, state.winner), (BLUE, None));
+    // Without that line he has to have a base.
+    let wrong = read_levels(&text.replace("give blue 12 13", "spires 12")).unwrap_err().to_string();
+    assert!(wrong.ends_with("this level has no base for Blue"), "{wrong}");
+}

@@ -14,6 +14,8 @@ use crate::text::{RANKS, entry, name_of_rank, name_of_side, named, number, side}
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Midway {
     pub when: When,
+    /// Or this, if it comes first.
+    pub or: Option<When>,
     /// Nothing: somebody only speaks.
     pub then: Vec<Then>,
 }
@@ -71,16 +73,28 @@ impl Then {
 
 /// `round 5 spires 12 14`, behind `when`. Lines with the same moment are one.
 pub(crate) fn read_when(state: &mut State, words: &[&str]) -> Result<(), String> {
-    let (when, then) = match words {
-        ["round", round, then @ ..] => (When::Round(number(round)?), then),
-        ["land", percent, then @ ..] => (When::Land(number(percent)?), then),
-        ["base", at, "falls", then @ ..] => (When::Falls(number(at)?), then),
-        ["tile", at, "taken", then @ ..] => (When::Taken(number(at)?), then),
-        _ => return Err("it happens when `round 5`, `land 40`, `base 31 falls` or `tile 12 taken`".into()),
+    if words == ["never"] {
+        return Ok(());
+    }
+    let (when, then) = moment(words)?;
+    let (or, then) = match then {
+        ["or", rest @ ..] => moment(rest).map(|(or, then)| (Some(or), then))?,
+        _ => (None, then),
     };
     let then = if then.is_empty() { None } else { Some(read_then(state, then)?) };
-    add(state, when, then);
+    add(state, (when, or), then);
     Ok(())
+}
+
+/// When something happens, and the words behind that.
+fn moment<'a, 'b>(words: &'a [&'b str]) -> Result<(When, &'a [&'b str]), String> {
+    Ok(match words {
+        ["round", round, rest @ ..] => (When::Round(number(round)?), rest),
+        ["land", percent, rest @ ..] => (When::Land(number(percent)?), rest),
+        ["base", at, "falls", rest @ ..] => (When::Falls(number(at)?), rest),
+        ["tile", at, "taken", rest @ ..] => (When::Taken(number(at)?), rest),
+        _ => return Err("it happens when `round 5`, `land 40`, `base 31 falls` or `tile 12 taken`".into()),
+    })
 }
 
 /// `4 blue rank1 12 14`, behind `wave`.
@@ -91,15 +105,15 @@ pub(crate) fn read_wave(state: &mut State, words: &[&str]) -> Result<(), String>
     if !matches!(then, Then::Units(..)) {
         return Err(wrong());
     }
-    add(state, When::Wave(round), Some(then));
+    add(state, (When::Wave(round), None), Some(then));
     Ok(())
 }
 
-fn add(state: &mut State, when: When, then: Option<Then>) {
+fn add(state: &mut State, (when, or): (When, Option<When>), then: Option<Then>) {
     let midway = Arc::make_mut(&mut state.midway);
-    match midway.iter_mut().find(|one| one.when == when) {
+    match midway.iter_mut().find(|one| (one.when, one.or) == (when, or)) {
         Some(one) => one.then.extend(then),
-        None => midway.push(Midway { when, then: then.into_iter().collect() }),
+        None => midway.push(Midway { when, or, then: then.into_iter().collect() }),
     }
 }
 
@@ -133,22 +147,26 @@ fn read_then(state: &State, words: &[&str]) -> Result<Then, String> {
 
 /// What no single line can know: a level is read in any order.
 pub(crate) fn check(state: &State) -> Result<(), String> {
-    for Midway { when, then } in state.midway.iter() {
-        let tile = |at: &TileId| state.tiles.get(*at).filter(|tile| tile.land);
-        match when {
-            When::Round(round) | When::Wave(round) if *round < 2 => {
-                return Err("the first round is the start: what happens midway begins with round 2".into());
+    let tile = |at: &TileId| state.tiles.get(*at).filter(|tile| tile.land);
+    for Midway { when, or, then } in state.midway.iter() {
+        for when in [when].into_iter().chain(or) {
+            match when {
+                When::Round(round) | When::Wave(round) if *round < 2 => {
+                    return Err(
+                        "the first round is the start: what happens midway begins with round 2".into()
+                    );
+                }
+                When::Land(percent) if !(1..=100).contains(percent) => {
+                    return Err(format!("`when land {percent}`: percent of the land"));
+                }
+                When::Falls(at) if tile(at).is_none_or(|tile| tile.cover != Cover::Base) => {
+                    return Err(format!("`when base {at} falls`: no base stands there at the start"));
+                }
+                When::Taken(at) if tile(at).is_none_or(|tile| tile.side == Some(Side::Red)) => {
+                    return Err(format!("`when tile {at} taken`: red cannot take it"));
+                }
+                _ => {}
             }
-            When::Land(percent) if !(1..=100).contains(percent) => {
-                return Err(format!("`when land {percent}`: percent of the land"));
-            }
-            When::Falls(at) if tile(at).is_none_or(|tile| tile.cover != Cover::Base) => {
-                return Err(format!("`when base {at} falls`: no base stands there at the start"));
-            }
-            When::Taken(at) if tile(at).is_none_or(|tile| tile.side == Some(Side::Red)) => {
-                return Err(format!("`when tile {at} taken`: red cannot take it"));
-            }
-            _ => {}
         }
         if let Some(at) = then.iter().flat_map(Then::tiles).find(|at| tile(at).is_none()) {
             return Err(format!("`{when}`: tile {at} is not land"));
@@ -168,7 +186,7 @@ pub(crate) fn happen(state: &mut State, events: &mut Vec<Event>) {
     }
     let all = Arc::clone(&state.midway);
     while state.winner.is_none()
-        && let Some(nth) = all.iter().enumerate().position(|(nth, one)| is_due(state, nth, one.when, events))
+        && let Some(nth) = all.iter().enumerate().position(|(nth, one)| is_due(state, nth, one, events))
     {
         state.happened.push(nth);
         events.push(Event::Midway { nth });
@@ -185,8 +203,8 @@ pub(crate) fn happen(state: &mut State, events: &mut Vec<Event>) {
     }
 }
 
-fn is_due(state: &State, nth: usize, when: When, events: &[Event]) -> bool {
-    let due = || match when {
+fn is_due(state: &State, nth: usize, one: &Midway, events: &[Event]) -> bool {
+    let due = |when: When| match when {
         When::Round(round) | When::Wave(round) => state.turn + 1 >= round,
         When::Land(percent) => {
             let land = state.tiles.iter().filter(|tile| tile.land).count();
@@ -196,7 +214,7 @@ fn is_due(state: &State, nth: usize, when: When, events: &[Event]) -> bool {
         When::Falls(base) => events.iter().any(|e| matches!(e, Event::BaseTaken { at, .. } if *at == base)),
         When::Taken(at) => state.tiles[at].side == Some(Side::Red),
     };
-    !state.happened.contains(&nth) && due()
+    !state.happened.contains(&nth) && (due(one.when) || one.or.is_some_and(due))
 }
 
 /// The colours that the planet has taken on midway, if it has.
@@ -208,10 +226,18 @@ pub fn colours(state: &State) -> Option<&str> {
 /// Whether a round is still to come in which the planet changes by itself: until then nobody is stuck, R-VIC-07.
 pub(crate) fn waits(state: &State) -> bool {
     let to_come = |(nth, one): (usize, &Midway)| {
-        let by_itself = matches!(one.when, When::Round(_) | When::Wave(_));
+        let round = |when: When| matches!(when, When::Round(_) | When::Wave(_));
+        let by_itself = round(one.when) || one.or.is_some_and(round);
         by_itself && one.then.iter().any(|then| !then.tiles().is_empty()) && !state.happened.contains(&nth)
     };
     state.midway.iter().enumerate().any(to_come)
+}
+
+/// Whether this side is still to get its first land: until then it needs no base, R-MID-08. Who had one has earned ore.
+pub(crate) fn comes(state: &State, side: Side) -> bool {
+    let gets = |then: &Then| matches!(then, Then::Give(to, _) if *to == side);
+    let to_come = |(nth, one): (usize, &Midway)| !state.happened.contains(&nth) && one.then.iter().any(gets);
+    state.earned[side as usize] == 0 && state.midway.iter().enumerate().any(to_come)
 }
 
 fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
@@ -257,7 +283,11 @@ fn bring(state: &mut State, then: &Then, events: &mut Vec<Event>) {
     }
 }
 
+<<<<<<< HEAD
 /// The units of a wave that stand there when the next round begins, as it is now: R-MID-08.
+=======
+/// The units of a wave that stand there when the next round begins, as it is now: R-MID-09.
+>>>>>>> origin/main
 pub fn coming(state: &State) -> Vec<(TileId, Side, Rank)> {
     let next = |(nth, one): &(usize, &Midway)| {
         one.when == When::Wave(state.turn + 2) && !state.happened.contains(nth)
@@ -327,9 +357,10 @@ impl fmt::Display for Then {
 
 impl fmt::Display for Midway {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        let or = self.or.map_or(String::new(), |or| or.to_string().replace("when", " or"));
         if self.then.is_empty() {
-            writeln!(f, "{}", self.when)?;
+            writeln!(f, "{}{or}", self.when)?;
         }
-        self.then.iter().try_for_each(|then| writeln!(f, "{} {then}", self.when))
+        self.then.iter().try_for_each(|then| writeln!(f, "{}{or} {then}", self.when))
     }
 }

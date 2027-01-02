@@ -109,6 +109,7 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Ikuti
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -479,6 +480,26 @@ key.store: Toko
 store.units: Unit
 store.buildings: Gedung
 store.planet: Planet
+store.colours: Warna
+colours.ice: Es
+colours.pearl: Mutiara
+colours.moss: Lumut
+colours.lava: Lava
+colours.sand: Pasir
+colours.moor: Rawa
+colours.deep: Safir
+colours.ash: Abu
+colours.ink: Tinta
+colours.violet: Violet
+colours.rust: Karat
+colours.brass: Kuningan
+colours.copper: Tembaga
+colours.rose: Mawar
+colours.bone: Tulang
+colours.mint: Mint
+colours.ember: Bara
+colours.garnet: Delima
+store.unfit: Tak cocok dengan tanah ini
 store.buy: Beli
 store.use: Pakai
 store.in-use: Dipakai
@@ -529,6 +550,7 @@ who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
+who.bellows: Ububan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

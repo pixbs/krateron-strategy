@@ -110,6 +110,7 @@ key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Следить
 key.talks-once: Диалоги один раз
 key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
@@ -586,6 +587,26 @@ key.store: Магазин
 store.units: Отряды
 store.buildings: Здания
 store.planet: Планета
+store.colours: Цвета
+colours.ice: Лёд
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Песок
+colours.moor: Болото
+colours.deep: Сапфир
+colours.ash: Пепел
+colours.ink: Чернила
+colours.violet: Фиалка
+colours.rust: Ржавчина
+colours.brass: Латунь
+colours.copper: Медь
+colours.rose: Роза
+colours.bone: Кость
+colours.mint: Мята
+colours.ember: Уголёк
+colours.garnet: Гранатовый
+store.unfit: Не для этого грунта
 store.buy: Купить
 store.use: Выбрать
 store.in-use: Выбрано
@@ -640,6 +661,7 @@ who.knight: Рыцарь
 who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
+who.bellows: Мехи
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

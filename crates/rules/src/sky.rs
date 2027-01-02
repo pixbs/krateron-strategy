@@ -202,6 +202,8 @@ impl Place {
         if (self.galaxy, self.system) == (0, 0) {
             more += "say begin ring calm\nsay begin hood thinking\n";
         }
+        // Until all of them are drawn.
+        let who = if level::FIGURES.iter().any(|(known, _)| known == who) { who } else { &"ring" };
         more += &format!("say start {who} {before}\nsay win {who} {after}\n");
         // One coin for a system.
         let is_last = self.planet + 1 == PLANETS;

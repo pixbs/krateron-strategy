@@ -132,6 +132,7 @@ key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
+key.follow: 따라가기
 key.talks-once: 대화 한 번만
 key.talks-every: 대화 매번
 key.unhear: 다시 듣기
@@ -486,6 +487,26 @@ key.store: 상점
 store.units: 유닛
 store.buildings: 건물
 store.planet: 별
+store.colours: 색상
+colours.ice: 얼음
+colours.pearl: 진주
+colours.moss: 이끼
+colours.lava: 용암
+colours.sand: 모래
+colours.moor: 습지
+colours.deep: 청금석
+colours.ash: 화산재
+colours.ink: 먹물
+colours.violet: 자수정
+colours.rust: 붉은 녹
+colours.brass: 황동
+colours.copper: 구리
+colours.rose: 장미
+colours.bone: 뼈
+colours.mint: 민트
+colours.ember: 불씨
+colours.garnet: 석류빛
+store.unfit: 지금 지형과 안 어울림
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
@@ -536,6 +557,7 @@ who.knight: 기사
 who.pilot: 조종사
 who.kettle: 주전자
 who.lamp: 랜턴
+who.bellows: 풀무
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

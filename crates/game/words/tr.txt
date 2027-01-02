@@ -109,6 +109,7 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
+key.follow: Takip
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -476,6 +477,26 @@ key.store: Mağaza
 store.units: Birimler
 store.buildings: Binalar
 store.planet: Gezegen
+store.colours: Renkler
+colours.ice: Buz
+colours.pearl: Sedef
+colours.moss: Yosun
+colours.lava: Lav
+colours.sand: Kum
+colours.moor: Bataklık
+colours.deep: Safir
+colours.ash: Kül
+colours.ink: Mürekkep
+colours.violet: Menekşe
+colours.rust: Pas
+colours.brass: Pirinç
+colours.copper: Bakır
+colours.rose: Gül
+colours.bone: Kemik
+colours.mint: Nane
+colours.ember: Kor
+colours.garnet: Bordo
+store.unfit: Bu zemine uymuyor
 store.buy: Satın al
 store.use: Kullan
 store.in-use: Kullanımda
@@ -526,6 +547,7 @@ who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
+who.bellows: Körük
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

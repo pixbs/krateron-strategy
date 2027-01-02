@@ -53,7 +53,7 @@ const LADDER: [(u32, u32, u32); 10] = [
 /// first look at each and of the one that is taken.
 const GALAXIES: u32 = 16;
 const TRIED: u32 = 60;
-const LOOKS: [u32; 2] = [6, 40];
+const LOOKS: [u32; 2] = [4, 30];
 /// A map that the good bot wins sooner is no match.
 const SOON: u32 = 10;
 /// A rival that weighs its own gain and the loss of others alike.
@@ -294,8 +294,10 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
-        "sky" if rest == ["find"] => {
-            find_sky();
+        // `sky find 2 5`: for the galaxies 2, 3 and 4 alone.
+        "sky" if rest.first() == Some(&"find") => {
+            let number = |at: usize| rest.get(at).and_then(|word| word.parse().ok());
+            find_sky(number(1).unwrap_or(0)..number(2).unwrap_or(GALAXIES));
             Ok(())
         }
         "sky" => play_sky(games.unwrap_or(LOOKS[1])),
@@ -613,7 +615,7 @@ fn step(place: Place) -> usize {
 
 /// The good bot and who does nothing on a planet of the open sky, and what is wrong with it.
 fn on_sky(level: &Level, games: u32) -> (Played, Vec<String>) {
-    let good = Played::of(shared(games, None, |game| one_game(level, Bot::Good, seed(level.id, game), MOST)));
+    let good = Played::of(shared(games, None, |game| one_game(level, Bot::Good, seed(level.id, game), OPEN)));
     let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
     let mut faults = Vec::new();
     // Of a few matches one more or less says little.
@@ -646,9 +648,9 @@ fn amounts(aim: Aim, size: u32) -> Vec<u32> {
 }
 
 /// Looks for a map for each planet of the open sky and prints `levels/sky-maps.txt`.
-fn find_sky() {
+fn find_sky(galaxies: std::ops::Range<u32>) {
     let phone = screen("phone").expect("a phone is known");
-    for place in (0..GALAXIES).flat_map(Place::all) {
+    for place in galaxies.flat_map(Place::all) {
         let (size, rivals, sharp) = LADDER[step(place)];
         let mut random = Random((place.id().wrapping_mul(0x9e37_79b9)) as i32);
         let all: Vec<u32> = (0..10_000).collect();

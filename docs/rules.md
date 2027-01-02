@@ -171,7 +171,8 @@ Only in a level that has it. Each side has its own.
 | R-MID-05 | A unit comes as if it was bought there, without a price: its tile is its side's, with all that follows (R-UNIT-10). Not where a unit or anything built stands, nor where a tower keeps its rank out. Spires are no hindrance. It has its move. |
 | R-MID-06 | Land changes its side with what stands on it, tile by tile in the order of the level, as if it was claimed: realms are cut, join, or found a base (R-CAP-02 to R-CAP-05), a base falls. A tile with a unit stays. |
 | R-MID-07 | Ore and energy go to the base of the side's largest realm, of two alike that with the lowest tile. They are not earned (R-STAT-01). |
-| R-MID-08 | A wave, units that come with a round, is known a round before: where a unit would stand if the next round began now. What stands on the tile first keeps it out (R-MID-05). |
+| R-MID-08 | A rival may have no land at the start, if he gets some midway. Until then he has no turn and counts as one who has a base: nobody wins because he is not there (R-VIC-01). |
+| R-MID-09 | A wave, units that come with a round, is known a round before: where a unit would stand if the next round began now. What stands on the tile first keeps it out (R-MID-05). |
 
 ## Winning
 
@@ -190,7 +191,7 @@ Only in a level that has it. Each side has its own.
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
 | R-STAT-03 | Score of a match that was won: 100, less a part of 50 for the turns over the level's `par`: as large a part as they are of `par`, cut toward zero. So twice as many turns take 50. −3 for each own unit lost, those gone dark and those cut off (R-CAP-02) too, −10 for each own base lost. 10 at least. Turns after the one that ended with the goal met for the first time do not count, units and bases lost count to the end. The turn in which R-VIC-06 wins counts. |
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
-| R-STAT-05 | Coins buy a look: the units, the buildings or the planet of another race, each once its solar system is won. What can be spent is counted too: the coins less what was paid. A price that changes later changes nothing that was bought. No look changes a rule, a price in a match or what a rival does. |
+| R-STAT-05 | Coins buy a look: the units, the buildings or the planet of another race, or a set of colours for the own planet, each once its solar system is won. What can be spent is counted too: the coins less what was paid. A price that changes later changes nothing that was bought. No look changes a rule, a price in a match or what a rival does. |
 | R-STAT-06 | Score of a try on the weekly planet that was won: as R-STAT-03, but turns under `par` add as large a part of 50 as they are of `par`, cut toward zero. So it can be over 100. A lost try has 0. |
 | R-STAT-07 | A planet of the campaign has four lights: it was won, it was won in `par` turns at most, it was won with no own unit lost, it was won hard. Each can come from another win, the second and third from a hard one too, and none goes out again. |
 

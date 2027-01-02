@@ -110,6 +110,7 @@ key.motion: Animacje
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Śledzenie
 key.talks-once: Dialogi jeden raz
 key.talks-every: Dialogi zawsze
 key.unhear: Dialogi od nowa
@@ -563,6 +564,26 @@ key.store: Sklep
 store.units: Oddziały
 store.buildings: Budynki
 store.planet: Planeta
+store.colours: Kolory
+colours.ice: Lód
+colours.pearl: Perła
+colours.moss: Mech
+colours.lava: Lawa
+colours.sand: Piasek
+colours.moor: Bagno
+colours.deep: Szafir
+colours.ash: Popiół
+colours.ink: Atrament
+colours.violet: Fiołek
+colours.rust: Rdza
+colours.brass: Mosiądz
+colours.copper: Miedź
+colours.rose: Róża
+colours.bone: Kość
+colours.mint: Mięta
+colours.ember: Żar
+colours.garnet: Bordo
+store.unfit: Nie pasuje do tego podłoża
 store.buy: Kup
 store.use: Użyj
 store.in-use: W użyciu
@@ -617,6 +638,7 @@ who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
+who.bellows: Miech
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

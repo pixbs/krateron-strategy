@@ -8,7 +8,7 @@ use std::sync::OnceLock;
 
 use crate::ask::needs;
 use crate::fog::Fog;
-use crate::midway::{When, check};
+use crate::midway::{When, check, comes};
 use crate::random::Random;
 use crate::skill::Skill;
 use crate::state::{Cover, Goal, Side, State, Store, TileId};
@@ -82,9 +82,11 @@ pub enum Figure {
     Kettle,
     /// The keeper of a lighthouse.
     Lamp,
+    /// The smith.
+    Bellows,
 }
 
-const FIGURES: &[(&str, Figure)] = &[
+pub(crate) const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
     ("other", Figure::Other),
     ("hood", Figure::Hood),
@@ -98,6 +100,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("pilot", Figure::Pilot),
     ("kettle", Figure::Kettle),
     ("lamp", Figure::Lamp),
+    ("bellows", Figure::Bellows),
 ];
 
 impl fmt::Display for Figure {
@@ -591,7 +594,7 @@ fn fill(state: &mut State, stock: [Store; 4]) -> Result<(), String> {
         }
     }
     let has_base = |side| state.stores.keys().any(|&at| state.tiles[at].side == Some(side));
-    match state.sides.iter().find(|&&side| !has_base(side)) {
+    match state.sides.iter().find(|&&side| !has_base(side) && !comes(state, side)) {
         Some(side) => return Err(format!("this level has no base for {side:?}")),
         None if state.fog.is_some() => Fog::lay(state),
         None => {}
