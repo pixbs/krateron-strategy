@@ -239,7 +239,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interface/win-desktop.png). The rules: `docs/rules.md`, R-STAT-03 and 04.
 
 - **Score**: 100, less 3 for each unit lost, 10 for each base lost, and for turns over the good number a part of 50: twice as many take 50. Never below 10. Who meets the goal and plays on pays for no turn after that one, but for each unit and base he still loses. 100 is for a planet played really well, a first win is worth 60 to 90. The three rows are shown, and the ring says of the one that took most: "In 9 turns it is worth more." Or: "With no unit lost", "With no base lost". The best is kept and stands on the card of the map.
-- **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. Each is given once.
+- **Coins**: 1 for a planet, 2 for 42 to 45. **Hard** gives 1 more. 46 in all. A favour gives 1: "Favours". Each is given once.
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
 - **Colours**: the twelve sets that are no race's are for sale one by one, each once the solar system is won that shows it first. Those of a race come with its planet. The ground is chosen with the planet of a race, the colours apart, so they mix. Pairs that no level may have are refused here too: "Not on this ground".
@@ -258,7 +258,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 
 ## Achievements
 
-32 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
+55 of them, the same on every device. The game finds out what was achieved and tells its shell, which hands it to the stores. No screen of the game shows them: two keys in the pause of the map open those of the phone. The list is `crates/game/achievements.txt`: id, points, steps, in the order players see them.
 
 | Id | Name | What one does | Points | Steps | From |
 |---|---|---|---|---|---|
@@ -272,10 +272,30 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `amber` | Next in line | Win Amber | 20 | | save |
 | `flint` | Good neighbours | Win Flint | 20 | | save |
 | `granite` | Walls tested | Win Granite | 30 | | save |
+| `jet` | Light reading | Win Jet | 10 | | save |
+| `slate` | You were warned | Win Slate | 10 | | save |
+| `mica` | It is not lost | Win Mica | 10 | | save |
+| `pyrite` | Satisfied customers | Win Pyrite | 10 | | save |
+| `pumice` | On course | Win Pumice | 10 | | save |
+| `onyx` | Almost sure | Win Onyx | 20 | | save |
+| `salt` | Just a little more | Win Salt | 10 | | save |
+| `chalk` | One too many | Win Chalk | 10 | | save |
+| `opal` | No comment | Win Opal | 10 | | save |
+| `jasper` | Nothing to complain about | Win Jasper | 10 | | save |
+| `gneiss` | All in order | Win Gneiss | 10 | | save |
+| `quartz` | Good morning again | Win Quartz | 20 | | save |
+| `marble` | Page two of ninety | Win Marble | 10 | | save |
+| `clay` | Nothing can happen | Win Clay | 10 | | save |
+| `agate` | Not a sound | Win Agate | 10 | | save |
+| `coral` | Please hold the line | Win Coral | 10 | | save |
+| `garnet` | The real one | Win Garnet | 10 | | save |
+| `krateron` | Promised to everybody | Win Krateron | 30 | | save |
 | `planets21` | Twenty-one | Win 21 planets | 50 | 21 | save |
-| `hard1` | Once more | Win a planet on hard | 15 | | save |
-| `hard10` | Sharper | Win 10 planets on hard | 30 | 10 | save |
-| `hard21` | Sharpest | Win 21 planets on hard | 50 | 21 | save |
+| `planets50` | Fifty | Win 50 planets | 25 | 50 | save |
+| `planets75` | Seventy-five | Win 75 planets | 35 | 75 | save |
+| `hard1` | Once more | Win a planet on a second visit | 15 | | save |
+| `hard10` | Sharper | Win 10 planets on a second visit | 30 | 10 | save |
+| `hard21` | Sharpest | Win 21 planets on a second visit | 50 | 21 | save |
 | `full1` | Nothing to add | Score 100 on a planet | 15 | | save |
 | `full10` | To the point | Score 100 on 10 planets | 40 | 10 | save |
 | `coins30` | Small change | Earn 30 coins | 20 | 30 | save |
@@ -288,6 +308,9 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `moved` | Moved house | Win after your base was taken | 15 | | match |
 | `learn5` | Fast learner | Learn 5 skills in one match | 15 | | match |
 | `spires50` | Count the spires | Clear 50 spires | 20 | 50 | match |
+| `hold` | Still here | Win a planet by holding out | 10 | | match |
+| `fog` | Out of the clouds | Win a planet in fog | 10 | | match |
+| `favour` | Much obliged | Do somebody a favour | 10 | | match |
 | `free1` | New ground | Win a planet in free play | 10 | | match |
 | `free10` | Far from home | Win 10 planets in free play | 25 | 10 | match |
 | `rivals3` | Three against one | Win in free play against three rivals | 20 | | match |
@@ -298,6 +321,8 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **From the save**: counted each time from the wins, the skills, the coins and what was bought. So who comes from an older version has them at once. 46 is not on the map and counts for its coins only. Coins that were spent count too.
 - **From the match**: noted in the save when the turn or the match ends, for Undo can take a turn back. `done` holds the ids, `count spires 12` and `count free 3` what goes on over many matches. A match that is opened again is played again from its commands, and that notes nothing.
 - A unit that falls with its land counts for `cut` and for `three`. A rival held enough land when one of his turns ended with the share the planet asks for. `whole`, `land`, `late` and `moved` can be won in free play too, and Easier counts like any other win.
+- `hold` and `fog` ask what the planet was at its start. Fog that went away midway counts. Both can be won in free play and in the weekly planet too.
+- `favour` is noted in `done` when a favour is done. The name of an achievement carries the joke of its solar system, never its end.
 - `week1` and `week5` count the weeks whose best score is over 0. A win there counts for `free1` and `free10` too.
 - **Told** in `Output::achieved`, once after the start, then when it has changed: all that has begun, one a line with how far it is, `first 1`, `planets21 14`. Then `score 1312`: the best scores of all planets of the map, normal and hard, added. A first start tells nothing.
 - Each line says how far it is and not how much came, so a store can get it twice and counts it once. After a new start the game counts from nothing: what is told then is lower than what a store has, and changes nothing there.
@@ -452,6 +477,7 @@ A player with two devices has two saves. The game makes one of them that has the
 | Best score of a planet, normal and hard, best of a week | the higher one |
 | A planet as it was won | the one with the better score, else with fewer turns |
 | Heard, found, opened, achieved, the days of the weekly planet | both together |
+| Favours | the one that is farther: asked, done, thanked. What is done on one is done |
 | Bought | both together, each at the lower price. Were the same coins spent twice, both things stay, 0 coins are left, and new coins first pay what is missing |
 | `count` | the higher number, not the sum: joined twice it is the same |
 | `played`, the seconds | the higher number. They alone are no reason to write |
@@ -553,6 +579,38 @@ Up to four people play on one device, with and without rivals between them. `cra
 - The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
 - The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
 - A person without a base has no more turns. Once no person has one, the match is over.
+
+## Favours
+
+Small things to do on the way, each asked by a figure the player has met. `crates/game/favours.txt` has the list, `crates/game/src/favours.rs` the rest. No clock, no day, no row of days, and nothing is lost by waiting.
+
+- **Three stand open at a time.** Who asks has spoken on a planet that is won. So the first one comes with The other leader, all three with The meeting, and a figure of a later galaxy asks as soon as its planets are there: nothing has to be added for it. Some wait for what they need: a tower, free play, three rivals.
+- **One line in the voice of the figure**, and it alone tells what to do: `Win without a tower. I want to see if it can be done.` What says win counts at the win. All else counts once the turn in which it was done is over, and a loss takes nothing away.
+- All of it in one match: on any planet, on a second visit, in free play, on the weekly planet. Not where several people play: nobody knows whose deed it is.
+- **Done**: the receipt says it, a coin is paid. The figure says thanks in one line, then the next one takes its place.
+- **Another**: this one goes, another one comes. It comes again when all others were asked. The key is there only if there is another one.
+- What was asked stays, whoever is met meanwhile. Two that follow each other in the list are played in another way.
+- Nothing that fills a number, nothing that takes more than one match, nothing that is done by the way in most matches.
+- A new one: a line in `favours.txt`, its two lines of words in all languages, a case in `each_has_been_done_once`.
+
+| Who | Asks for |
+|---|---|
+| Ring | two units cut off by one move. Never more than two units |
+| Hood | a base before any unit. A lost base and still a win. No tower |
+| Machine | six drills. One unit that takes three. Two turns more after the goal |
+| Officer | three bases |
+| Lady | no spires on the own land |
+| Commander | a win with nothing built. Three units or buildings in one turn |
+| Lamp | a unit of rank 3. A high tower |
+| Siren | a unit that never leaves its tile. All spires stay |
+| Pilot | a second base over water. Three quarters of the land |
+| Knight | the land of one of two rivals is never entered. Nor are panels and drills |
+| Kettle | ten units, all fed. A win against three rivals |
+| Level | as many panels as drills. Exactly the tiles the goal asks for |
+| Needle | Move again twice in a turn. A turn of nothing |
+| Bellows | no unit taken. No unit of rank 1 at the end |
+| Cage | no land of a rival before turn 8 |
+| Plug | units of two rivals in one turn |
 
 ## The weekly planet
 

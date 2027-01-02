@@ -10,6 +10,7 @@ use planet::{Colours, Home};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
+use crate::favours::Stand;
 use crate::free::scenery;
 use crate::languages;
 use crate::match_::{Match, PLAYER, Scenery, Seat, Table, Terms, find, played};
@@ -59,6 +60,8 @@ pub struct Save {
     /// What was achieved in a match, by its id, and what is counted over all of them.
     pub done: BTreeSet<String>,
     pub counts: BTreeMap<String, u32>,
+    /// How far each favour is, by its id, one of a later version too.
+    pub favours: BTreeMap<String, Stand>,
     /// What the player has chosen for his side, and the planet for free play.
     pub look: Look,
     pub home: Home,
@@ -158,6 +161,7 @@ impl Default for Save {
             bought: BTreeMap::new(),
             done: BTreeSet::new(),
             counts: BTreeMap::new(),
+            favours: BTreeMap::new(),
             look: Look::default(),
             home: Home::default(),
             round: 0,
@@ -235,6 +239,10 @@ impl Save {
                 ("bought", _) if let Some(paid) = named_number(value) => save.bought.extend([paid]),
                 ("done", _) => save.done = value.split_whitespace().map(String::from).collect(),
                 ("count", _) if let Some(count) = named_number(value) => save.counts.extend([count]),
+                ("favour", _) if let Some((id, stand)) = favour(value) => {
+                    let known = save.favours.entry(id).or_insert(stand);
+                    *known = stand.max(*known);
+                }
                 ("chosen", _) => chosen = value,
                 ("days", _) => save.days = value.split(' ').filter_map(|day| day.parse().ok()).collect(),
                 ("week", _) if let Some(week) = pair(value) => save.weeks.extend([week]),
@@ -559,8 +567,10 @@ impl Save {
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
     pub fn win(&mut self, level: &Level) -> Option<Win> {
         self.note();
+        // Before the win brings others.
+        self.ask_favours();
         let game = self.playing.take_if(|game| game.winner() == Some(PLAYER))?;
-        self.note_win(&game);
+        self.note_win(&game, level);
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {
@@ -618,6 +628,12 @@ fn named(ware: &str) -> Option<&'static Ware> {
 fn named_number(value: &str) -> Option<(String, u32)> {
     let (name, number) = value.split_once(' ')?;
     Some((name.into(), number.parse().ok()?))
+}
+
+/// A favour and how far it is.
+fn favour(value: &str) -> Option<(String, Stand)> {
+    let (id, stand) = value.split_once(' ')?;
+    Some((id.into(), stand.parse().ok()?))
 }
 
 /// The planet that waits for a later galaxy, and its coins.
@@ -806,6 +822,7 @@ impl Save {
         self.bought.iter().try_for_each(|(ware, price)| writeln!(f, "bought {ware} {price}"))?;
         write_list(f, "done", &self.done)?;
         self.counts.iter().try_for_each(|(what, times)| writeln!(f, "count {what} {times}"))?;
+        self.favours.iter().try_for_each(|(id, stand)| writeln!(f, "favour {id} {stand}"))?;
         write_list(f, "days", &self.days)?;
         for (key, list) in [("week", &self.weeks), ("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;

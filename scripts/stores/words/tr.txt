@@ -7,25 +7,65 @@ base.text: Bir üs al
 whole.name: Herkes burada
 whole.text: Hiç birim yitirmeden bir gezegen kazan
 tuff.name: Yeniden bir arada
-tuff.text: Tüf galaksisini kazan
+tuff.text: Tüf güneş sistemini kazan
 obsidian.name: Kukuleta için bir iyilik
-obsidian.text: Obsidyen galaksisini kazan
+obsidian.text: Obsidyen güneş sistemini kazan
 galena.name: Kapatıldı
-galena.text: Galen galaksisini kazan
+galena.text: Galen güneş sistemini kazan
 amber.name: Sıradaki gelsin
-amber.text: Kehribar galaksisini kazan
+amber.text: Kehribar güneş sistemini kazan
 flint.name: İyi komşular
-flint.text: Sileks galaksisini kazan
+flint.text: Sileks güneş sistemini kazan
 granite.name: Duvarlar denendi
-granite.text: Granit galaksisini kazan
+granite.text: Granit güneş sistemini kazan
+jet.name: Okuma lambası
+jet.text: Oltu taşı güneş sistemini kazan
+slate.name: Uyarılmıştınız
+slate.text: Kayrak güneş sistemini kazan
+mica.name: Kayıp sayılmaz
+mica.text: Mika güneş sistemini kazan
+pyrite.name: Memnun müşteriler
+pyrite.text: Pirit güneş sistemini kazan
+pumice.name: Tam rotasında
+pumice.text: Ponza güneş sistemini kazan
+onyx.name: Neredeyse eminim
+onyx.text: Oniks güneş sistemini kazan
+salt.name: Bir kaşık daha
+salt.text: Tuz güneş sistemini kazan
+chalk.name: Bir karo fazla
+chalk.text: Tebeşir güneş sistemini kazan
+opal.name: Yorum yok
+opal.text: Opal güneş sistemini kazan
+jasper.name: Hiç şikâyetimiz yok
+jasper.text: Jasper güneş sistemini kazan
+gneiss.name: Evraklar tamam
+gneiss.text: Gnays güneş sistemini kazan
+quartz.name: Yine günaydın
+quartz.text: Kuvars güneş sistemini kazan
+marble.name: Doksan sayfanın ikincisi
+marble.text: Mermer güneş sistemini kazan
+clay.name: Bir şey olmaz
+clay.text: Kil güneş sistemini kazan
+agate.name: Çıt çıkmasın
+agate.text: Akik güneş sistemini kazan
+coral.name: Lütfen hatta kalın
+coral.text: Mercan güneş sistemini kazan
+garnet.name: Asıl Çember benim
+garnet.text: Granat güneş sistemini kazan
+krateron.name: Herkese söz verildi
+krateron.text: Krateron güneş sistemini kazan
 planets21.name: Yirmi bir
 planets21.text: 21 gezegen kazan
+planets50.name: Elli
+planets50.text: 50 gezegen kazan
+planets75.name: Yetmiş beş
+planets75.text: 75 gezegen kazan
 hard1.name: Bir daha
-hard1.text: Zor modda bir gezegen kazan
+hard1.text: İkinci ziyarette bir gezegen kazan
 hard10.name: Daha çetin
-hard10.text: Zor modda 10 gezegen kazan
+hard10.text: İkinci ziyarette 10 gezegen kazan
 hard21.name: En çetini
-hard21.text: Zor modda 21 gezegen kazan
+hard21.text: İkinci ziyarette 21 gezegen kazan
 full1.name: Eklenecek bir şey yok
 full1.text: Bir gezegende 100 puan al
 full10.name: Tam puan
@@ -50,6 +90,12 @@ learn5.name: Çabuk kapıyor
 learn5.text: Bir maçta 5 beceri öğren
 spires50.name: Sivri kayaları say
 spires50.text: 50 sivri kaya temizle
+hold.name: Hâlâ buradayız
+hold.text: Son tura kadar dayanarak bir gezegen kazan
+fog.name: Hava açılıyor
+fog.text: Sisli bir gezegen kazan
+favour.name: Eksik olmayın
+favour.text: Birine bir iyilik yap
 free1.name: Yeni topraklar
 free1.text: Serbest oyunda bir gezegen kazan
 free10.name: Evden uzakta
@@ -64,7 +110,7 @@ week5.name: Müdavim
 week5.text: Haftalık gezegeni 5 ayrı haftada kazan
 
 board.score.name: Puan
-board.score.text: Bütün gezegenlerdeki en iyi puanların toplamı, normal ve zor
+board.score.text: Bütün gezegenlerdeki en iyi puanların toplamı, ilk ve ikinci ziyaret
 board.week.name: Haftalık gezegen
 board.week.text: Bu haftaki en iyi denemen. Az tur ve az kayıp daha çok puan getirir
 challenge.week.name: Haftalık gezegen
