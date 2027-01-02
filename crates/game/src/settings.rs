@@ -547,6 +547,7 @@ pub(crate) const SCENES: &[Scene] = &[
             music: false,
             motion: Some(false),
             rival: 3,
+            follow: false,
             language: None,
             retold: true,
             service: None,
