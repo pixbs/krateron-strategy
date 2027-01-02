@@ -88,6 +88,7 @@ pub enum Figure {
     Level,
     Needle,
     Cage,
+    Plug,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -108,6 +109,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("level", Figure::Level),
     ("needle", Figure::Needle),
     ("cage", Figure::Cage),
+    ("plug", Figure::Plug),
 ];
 
 impl FromStr for Figure {

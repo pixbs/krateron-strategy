@@ -30,6 +30,7 @@ mod space;
 mod speed;
 mod store;
 mod story;
+mod tabs;
 mod test;
 mod title;
 mod trails;
