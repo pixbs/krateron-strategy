@@ -23,7 +23,7 @@ n 4, land 34. A ring of land around one round lake. The lake is three tiles wide
 
 What is the same on all five, and meant to be learnt:
 
-- Blue is the troop: short, can learn Rank 2, two units, no ore. It wakes on the two tiles in the middle of the east shore. Red wakes on the west shore with three units and 4 to 7 ore. Won by 60 % for 3 turns. Its hostility is 10 on 102 and 40 on 103 and 105, 30 and greedy on 106: that changes nothing in the morning, only how it answers once Red is near.
+- Blue is the troop: short, can learn Rank 2, two units, no ore. It wakes on the two tiles in the middle of the east shore. Red wakes on the west shore with three units and 3 to 9 ore. Won by 60 % for 3 turns. Its hostility is 10 on 102 and 40 on 103 and 105; on 104 it plays greedy with 0, on 106 greedy with 30. That changes nothing in the morning, only how it answers once Red is near.
 - `like 102`: the troop chooses each day as on 102. Who does the same as the day before sees the same answer.
 - Noon: in round 4 two units of the troop stand on the two ends of the east shore, the same two tiles each day. Who walks past an end before noon is cut off there, with all that stands behind it. Not where something stands: who stands there at noon keeps them out. An end is three turns away, so he who knows it can be there. On 103 and 106 noon brings 3 ore too, so that a base that was taken by a rush gets an answer.
 - Each win ends with Needle's first words, cut off before the evening: the day begins again.
