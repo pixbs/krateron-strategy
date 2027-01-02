@@ -1727,7 +1727,8 @@ impl Place for Map {
             self.rest = 1. / BEATS[usize::from(self.is_near())];
         }
         let next = match () {
-            () if moves || painted => Some(0.),
+            // What is painted ahead has time until the next beat.
+            () if moves || still && painted => Some(0.),
             () => (!still).then_some(self.rest.max(0.001)),
         };
         let lands = (self.at == At::Free && self.flight.is_none()).then_some(Go::Free);
@@ -2258,24 +2259,25 @@ mod tests {
     }
 
     #[test]
-    fn aaa_measure() {
-        let mut told = String::new();
-        for galaxy in 0..galaxies().len() {
-            let (mut map, mut shared, mut picture) = begin(shown(planets().len(), 0), PHONE, far);
-            (0..120).for_each(|_| _ = map.frame(&mut shared, 1. / 60., &mut picture));
-            map.tap(Item::Galaxy(galaxy), &Zones::new(&PHONE), &mut shared);
-            let mut took: Vec<(u128, usize, usize)> = (0..100)
-                .map(|i| {
-                    let (known, began) = (map.grounds.len(), std::time::Instant::now());
-                    map.frame(&mut shared, 1. / 60., &mut picture);
-                    (began.elapsed().as_micros(), i, map.grounds.len() - known)
-                })
-                .collect();
-            took.sort_unstable();
-            took.reverse();
-            told += &format!("{galaxy}: {:?}\n", &took[..8]);
+    fn on_a_flight_no_planet_is_painted_for_the_first_time() {
+        let mut all = begin(shown(planets().len(), 0), PHONE, far);
+        let frame =
+            |(map, shared, picture): &mut (Map, Shared, Picture)| _ = map.frame(shared, 0.02, picture);
+        let known = |map: &Map| (0..planets().len()).filter(|planet| map.near.knows(*planet)).count();
+        tap(&mut all, Item::Galaxy(0));
+        let before = known(&all.0);
+        frame(&mut all);
+        while all.0.flight.is_some() {
+            assert_eq!(known(&all.0), before, "after {:?}", all.0.flight);
+            frame(&mut all);
         }
-        panic!("{told}");
+        wait(&mut all);
+        assert!(within(0).all(|planet| all.0.near.knows(planet)));
+        // One that was never seen is painted before the flight to it sets off.
+        all.0.near.forget();
+        tap(&mut all, Item::Planet(0));
+        frame(&mut all);
+        assert!(all.0.near.knows(0) && all.0.flight.is_some_and(|flight| flight.ms == 0.));
     }
 
     /// With all scores, all around the sun, and with all that is closed.
