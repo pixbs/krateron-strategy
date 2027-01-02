@@ -12,32 +12,32 @@ Far out, the last system, and the end of the game. Planets 129 to 132 and 46, `k
 | The end | Nobody has to leave. The machine switches all lights on: everybody came home. Hood: "So it is not a no" |
 | Who speaks | All of them. 129: Officer, Lady, Commander, Machine. 130: Pilot, Siren, Lamp, Knight. 131: Kettle, Level, Needle. 132: Plug, Bellows, Cage, the other Ring (`other`, over its words stands Ring). 46: Lady, Officer, Machine, Commander. Ring and Hood on all five |
 | Who was never met | A figure whose system was left out speaks all the same. Each says in its line who it is and what it asked for |
-| The look | One planet in the look of each galaxy, the last one is home. 129, Home: each side one people in its own houses, on the moor of the Officer: it is his line. 130, Lost things: black plates in deep blue, `fog dark`. 131, Swapped houses: each side the units of one people in the houses of another, moss in copper, the garden of Kettle's inn. 132, Far out: the largest planet, ice in garnet red: it looks like home, and the red is wrong. 46: ice and basalt in the colours of home |
-| It gives | The end, and the last look, on 46 |
-| Order | 129 to 132 in any order, all four open 46 |
-| Red has for certain | Rank 2, Panels, Drill, Ram. No planet needs more |
+| The look | One planet in the look of each galaxy, the last one is home. 129, Home: each side one people in its own houses, on the moor of the Officer: it is his line. 130, Lost things: black plates in deep blue, in fog. 131, Swapped houses: each side the units of one people in the houses of another, moss in copper, the garden of Kettle's inn. 132, Far out: the largest planet, ice in garnet red: it looks like home, and the red is wrong. 46: ice and basalt in the colours of home |
+| It gives | The end, on 46: the last picture, and the last look, Everybody: the three of a squad are of three peoples, and each kind of building is that of another one |
+| Order | 129, then 130 to 132 in any order, all three open 46 |
+| Red has for certain | Rank 2, Panels, Drill, Ram. No planet needs more. On 129 Ram is learnt at the start |
 
 ## The planets
 
-Numbers are a first guess, the bots measure them. 46 is built and measured: only the look of its rivals and its words are new.
+The bots have measured them: `cargo x play krateron`. 46 was built before, and its map is as it was. Its stores are new, and its rivals think less far: with the old ones the good bot won one match in four.
 
 | Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway |
 |---|---|---|---|---|---|---|
-| 129 The line | A line. Four lands lie one behind the other, and Red is the last. Each side touches only the one before it and the one behind. Go through them one at a time, and look back | n 6, some 80 land, moor. Four lands of twenty tiles in a row, a neck of two tiles between each pair. From the front: Blue, Yellow, Green, Red | Red: three units, one of rank 2, 8 ore. Blue (tether, the Officer), Yellow (white shell, the Lady), Green (saucer, the Machine): three units and 6 ore each, Rank 2, play short, hostility 40 | 40 % for 3 turns | Red stands in its neck and waits its turn. Those in front grow into each other, and the winner comes back down the line | `when land 30`: the two tiles of the front neck are Blue's, each with a tower: a barrier of the Commander |
-| 130 Three lights | Fog, and Red begins in three places: three small lands far apart, each with a base and a store of its own. Find each other. Midway the fog goes, and then the others see the thin places too | n 6, some 78 land, black plates, `fog dark`. Red's three lands of four tiles lie south, west and east. Yellow in the middle, Blue in the north behind three towers | Red: a unit and 4 ore in each land. Yellow (the Pilot's people): five units that wander, plays random, hostility 20. Blue (the Knight's guard): two units, Rank 2, plays short, hostility 30 | 50 % for 3 turns | The three lands fall one by one before they meet | `when land 30`: `fog off` |
-| 131 Moving day | The swap. When round 5 begins each side's outpost goes to the next side, with all that is built on it: Red's to Yellow, Yellow's to Green, Green's to Blue, Blue's to Red. So build at home, take the units off the outpost, and leave whole what Blue builds on his | n 6, some 84 land, moss. Four homes of fifteen tiles around a pond, and between each two of them an outpost of six tiles | Red, Yellow, Green, Blue: a base at home, two units, 6 ore, and on the outpost a unit and a tile of panels. All three play short, hostility 40, can learn Rank 2 | 40 % for 3 turns | Red builds on its outpost and breaks Blue's. At round 5 it gives away the good one and gets the broken one | `when round 5`: the four outposts change sides. `when land 30`: 6 energy for Red |
-| 132 The presents | Three presents that nobody asked for, and each is a load. Round 3: an armour, a unit of rank 3 for Red that eats 2 energy and 1 ore a turn. Round 5: a second home, six tiles that found a base, on the far side of the planet. Round 7: twelve spires, on the free tiles around Red's first base | n 7, some 110 land, ice. The largest planet there is. Four bases far apart | Red: three units, 8 ore. Yellow (tether in houses of the keep, the customers of Bellows), Green (white shell in houses of the tether, the watchers), Blue (basalt, the other half): three units and 8 ore each, Rank 2, play short, hostility 40 | 35 % for 3 turns | Red feeds the armour, guards the far home and weeds the spires, and takes no land | `when round 3`, `when round 5`, `when round 7`: the three presents |
-| 46 Krateron (final) | As it is built: four sides, and each rival has a chain of its own. Yellow: Panels, Crossing, Again. Green: Drill, Harvest, Deep drill. Blue: Rank 2, Rank 3, and 31 ore | `krateron.txt` as it is: n 6, 85 land, ice | Green's chain is what Galena gave and Blue's is what Amber gave. So Green is the saucer of the Machine, Blue the tether of the Officer, Yellow the white shell of the Lady: the three neighbours one met first | 60 % for 3 turns | As built | `when land 30` and `when land 45`: somebody only speaks |
+| 129 The line | A line that winds. Four lanes lie one above the other with water between them, and each is open to the next one at one end only. Red is the last. Each side touches only the one before it and the one behind. Go through them one at a time, and look back | n 6, 68 land, moor. Seen from the side on which the rows of tiles are straight, so the lanes are. A neck of two tiles between each pair. From the front: Blue, Yellow, Green, Red | Red: three units, one of rank 2, 12 ore, Ram. Green (saucer, the Machine): plays random, half mindless as it is. Yellow (white shell, the Lady), Blue (tether, the Officer): play short, hostility 40. Three units and 6 ore each, all can learn Rank 2 | 55 % for 3 turns | Red stands in its neck and waits its turn. Those in front grow into each other, and the winner comes back down the line | `when land 40`: the two tiles of the front neck are Blue's, each with a tower: a barrier of the Commander |
+| 130 Three lights | Fog, and Red begins in three places: three small lands far apart, each with a base and a store of its own. Find each other: lands that join share one store. Midway the fog goes, and then the others see the thin places too | n 6, 65 land, black plates, `fog`. A cross: Red's three lands of three tiles at its west, south and east end, Blue at the north end behind three towers, Yellow in the middle | Red: a unit and 1 ore in each land. Yellow (the Pilot's people): five units that wander, plays random, hostility 20. Blue (the Knight's guard): two units, 14 ore, Rank 2, plays greedy, hostility 40 | 60 % for 3 turns | The three lands fall one by one before they meet | `when land 40`: `fog off` |
+| 131 Moving day | The swap. Four sides sit around a pond, and each has a home and beside it a house. When round 5 begins each house goes to the next side, with all that is built on it: Red's to Yellow, Yellow's to Green, Green's to Blue, Blue's to Red. The houses are not alike. Red gives away a garden with three tiles of panels and gets three drills, so it leaves them whole. The new house is joined to the new owner by one door and lies wide open to the old one, who wants to go back | n 6, 66 land, moss. A wreath around the pond, and four walls of water run from the pond outwards, each with a door at its outer end: a wheel with four arms. North the attic full of spires, Yellow's. West the garden, Red's. South the workshop, Blue's. East an empty house, Green's | Red, Yellow, Green, Blue: a base at home, two units, 6 ore. All three play short, hostility 40, and can learn Rank 2. Blue has the three drills, and so four rich turns | 45 % for 3 turns | Red breaks the drills while they are Blue's, or does not hold them against him after the change | `when round 5`: the four houses change sides. `when land 35`: 6 energy for Red |
+| 132 The presents | Red sits in the middle, and the three camps lie around it. Three presents that nobody asked for, and each is a load. Round 2: an armour, a unit of rank 3 for Red that eats 2 energy and 1 ore a turn. Round 4: a second home, six tiles that found a base, on the far side of the planet at the end of a long line of single tiles. Round 6: twelve spires on the free tiles around Red's first base | n 7, 91 land, ice. The largest planet there is. A round land in the middle, all of it Red's, three round camps that touch it, and a line that runs out between two of them and around the ball: a balloon on a string | Red: three units, one of rank 2, 11 ore. Yellow (tether in houses of the keep, the customers of Bellows), Green (white shell in houses of the tether, the watchers): play greedy. Blue (basalt, the other half): plays short. Three units and 6 ore each, hostility 40, can learn Rank 2 | 50 % for 3 turns | Red feeds the armour, guards the far home and weeds the spires, and takes no land | `when round 2`, `when round 4`, `when round 6`: the three presents |
+| 46 Krateron (final) | Four sides, and each rival has a chain of its own. Yellow: Panels, Crossing, Again. Green: Drill, Harvest, Deep drill. Blue: Rank 2, Rank 3, and the most ore. Blue is the one who wins if nobody stops him, and the other two are in his way too | `krateron.txt` as it is: n 6, 85 land, ice | Green's chain is what Galena gave and Blue's is what Amber gave. So Green is the saucer of the Machine, Blue the tether of the Officer, Yellow the white shell of the Lady: the three neighbours one met first. Red 12 ore, Blue 17, plays greedy, hostility 50. Yellow and Green 5, play random, hostility 20 | 60 % for 3 turns | Red waits, and Blue comes with rank 2 before turn 12 | `when land 30` and `when land 45`: somebody only speaks |
 
 ## The second visit
 
 | Planet | Why there is trouble again | What is other on the map |
 |---|---|---|
-| 129 | The line was formed again, there were complaints about pushing | A barrier stands on each neck from the start |
-| 130 | He found another book | The fog stays to the end |
-| 131 | The keys were mixed up once more | A second swap when round 8 begins, the other way round |
-| 132 | The presents were too small | Two units of rank 3, eighteen spires, and the far home comes without a unit |
-| 46 | A form has turned up: the planet goes to who holds it for five turns | As built: 60 % for 5 turns, Blue starts with 42 ore, Yellow and Green with 1 |
+| 129 | The line was formed again, there were complaints about pushing | A barrier of towers stands on each neck from the start, each that of the side behind it. The Machine is wide awake, Yellow and Blue have Rank 2 |
+| 130 | He found another book | The fog stays to the end, and both rivals start with more |
+| 131 | The keys were mixed up once more | When round 8 begins all houses go back again. Red has 12 ore |
+| 132 | The presents were too small | Two units of rank 3, more spires, and the far home comes without a unit. Red has only the tiles around its base, the camps have 10 ore |
+| 46 | A form has turned up: the planet goes to who holds it for five turns | 60 % for 5 turns, Blue starts with 26 ore, Yellow and Green with 1 |
 
 ## The words
 
@@ -61,7 +61,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Ring, angry | We live there. |
 | start | Officer, calm | Then you will know the way when your number is called. |
 | start | Ring, thinking | One behind the other, and each side touches only its neighbours. Go through them one at a time. |
-| midway | Commander, glad | Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought page three. |
+| midway | Commander, glad | Good morning. A barrier, so that nobody pushes in. You have the ram with you? Good. I brought my questions, page three. |
 | win | Officer, surprised | You are at the front. That is not how a line works. |
 | win | Lady, calm | Krateron was promised to us. One asked for the view, and nobody said no. |
 | win | Officer, calm | To us as well. Silence counts as a yes. It is on the form. |
@@ -96,9 +96,10 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 |---|---|---|
 | card | | Today all change houses. / Yours goes to the next one. |
 | start | Kettle, glad | Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup? |
-| start | Level, calm | Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no. |
-| start | Ring, thinking | They camp on our way home. When round 5 begins, each outpost goes to the next side, with all that is built on it. Build at home. |
-| midway | Kettle, glad | Keys, everybody. Each outpost goes to the next house. No pushing. There is soup after. |
+| start | Level, calm | Good day. I survey. I counted the tiles of Krateron, and I asked if I may count them once more from inside. Nobody said no. |
+| start | Ring, thinking | They camp on our way home. When turn 5 begins, the house beside each home goes to the next side, with all that is built on it. |
+| start | Ring, calm | Our garden goes to Yellow. Take the units out of it in time. Blue's three drills come to us. Leave them whole. |
+| midway | Kettle, glad | Keys, everybody. Each house goes to the next guest. No pushing. There is soup after. |
 | midway2 | Kettle, calm | Soup for the ones in front. You are thin. My guests are always too full to leave. You will see. |
 | win | Needle, calm | Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no. |
 | win | Hood, worried | It is stuck. |
@@ -115,8 +116,8 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | card | | Everybody has a present. / None is what it looks like. |
 | start | Plug, glad | You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question. |
 | start | Hood, thinking | They want the planet. These are not presents. |
-| start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. Hold 35 of 100 tiles. |
-| midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. It still eats. |
+| start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. |
+| midway | Bellows, glad | My present. An armour. I made it lighter, a little. Nothing can happen to who is in it. The armour still eats. |
 | midway2 | Plug, glad | My present. A second home, with a line to it. It is on the far side of the planet. You are through. |
 | midway3 | Other, calm | My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them. |
 | win | Cage, low | I have no present. Only a question. My bird may be on Krateron. I asked if I may wait there and not look. Nobody said no. |
@@ -137,7 +138,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Lady, calm | A little to the left. They stood in the view. |
 | start | Officer, calm | Your number has not been called. Please wait outside your planet. |
 | start | Machine, calm | Light found. Home found. Plant. Water. Plant. |
-| start | Ring, calm | Three of them live here now, and the Officer has the most ore. Hold 60 of 100 tiles. It is your home. Take your time. |
+| start | Ring, calm | Three of them live here now, and the Officer has the most ore. It is your home. Take your time. |
 | midway | Commander, glad | Good morning. You attack your own home. May I watch? Do not mind the one with the notepad. |
 | midway2 | Machine, calm | Question to the people: is it home? No answer. Go on. |
 | win | Ring, glad | Home. All of it is ours again. |

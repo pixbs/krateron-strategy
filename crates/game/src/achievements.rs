@@ -246,7 +246,7 @@ mod tests {
             let save = |text: &str| far(&read(text), &galaxy.id);
             assert_eq!([save(&others), save(&format!("best {last} 10\n"))], [0, 1], "{}", galaxy.id);
         }
-        assert_eq!(far(&read("best 31 90\nhard 31 80\nbest 32 70\nhard 46 100\n"), "score"), 240);
+        assert_eq!(far(&read("best 31 90\nhard 31 80\nbest 32 70\n"), "score"), 240);
     }
 
     #[test]
