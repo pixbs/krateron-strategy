@@ -4,7 +4,8 @@ It stops with a list when a picture is cut where it should not be: README.md, "N
 
 The parts: tiles, units and signs from crates/kit/sprites. The hexagon is that of crates/kit/src/shape.rs, a thing
 stands out of it as in `looks_out` of crates/game/src/map.rs. The characters are carved from their solids by
-figure.mjs. planet-1 to 3 are planets of the scene `map`, phone, cut from its look picture at a third of its size."""
+figure.mjs. planet-1 to 3 are planets of the scene `map`, phone, cut from its look picture at a third of its size.
+clouds is cut from that of the scene `fog-before`, phone."""
 import json, math, os, re, subprocess, sys
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -77,6 +78,24 @@ def sprite(rows, x, y, paint=None):
 def tile(rows, paint=None):
     """As map.rs places it: the front corner of the tile two thirds down the hexagon. What is too high comes down."""
     return sprite(rows, X - len(rows[0]) // 2, max(1, Y + round(R * 2 / 3) - len(rows)), paint or {"o": "r"}), set()
+
+
+def in_clouds(rows):
+    """The same under the clouds of a planet in fog: the largest piece of them in clouds.png goes over it."""
+    im = Image.open(HERE / "clouds.png").convert("RGB")
+    left = {(x, y): NAME[im.getpixel((x, y))] for x in range(N) for y in range(N)}
+    left = {q: tone for q, tone in left.items() if tone in "fp"}
+    pieces = []
+    while left:
+        piece, ends = {}, [next(iter(left))]
+        while ends:
+            x, y = ends.pop()
+            if (x, y) in left:
+                piece[x, y] = left.pop((x, y))
+                ends += (x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)
+        pieces.append(piece)
+    layer, ends = tile(rows)
+    return {**layer, **max(pieces, key=len)}, ends
 
 
 def over_land(*signs, land="plain"):
@@ -182,6 +201,16 @@ def compose(layer, ends, face, mark=None, how="out", chin=None):
         faults.append("stands out and is cut right below")
     if ends & shown:
         faults.append("its own picture ends inside")
+    # The stem of an aerial is night over night: a light that hangs there alone would look like a fault.
+    light = {q for q in shown if q not in window and q[1] < CORNER and layer[q] != "n" and p[q[1]][q[0]] == "n"}
+    while light:
+        piece, near = set(), {next(iter(light))}
+        while near:
+            piece |= near
+            light -= near
+            near = {q for q in light if any(abs(q[0] - x) < 2 and abs(q[1] - y) < 2 for x, y in near)}
+        if len(piece) < 5 and not any(abs(x - i) < 2 and abs(y - j) < 2 for x, y in piece for i, j in hexagon(X, Y, R)):
+            shown -= piece
     for q in shown:
         p[q[1]][q[0]] = layer[q]
     if mark:
@@ -210,26 +239,26 @@ ALL = [
     ("flint", "Good neighbours", "g", lambda: person("harp", "glad"), None, True),
     ("granite", "Walls tested", "g", lambda: person("hat", "glad"), None, True),
     ("jet", "Light reading", "g", lambda: person("lamp", "calm"), None, True),
-    ("slate", "You were warned", "g", lambda: person("siren", "alarm"), None, True),
+    ("slate", "You were warned", "g", lambda: person("siren", "alarm", 0), None, True),
     ("mica", "It is not lost", "g", lambda: person("lid", "think"), None, True),
-    ("pyrite", "Satisfied customers", "g", lambda: person("hood", "think"), None, True),
-    ("pumice", "On course", "g", lambda: person("pilot", "glad"), None, True),
-    ("onyx", "Almost sure", "g", lambda: person("knight", "think"), None, True),
+    ("pyrite", "Satisfied customers", "g", lambda: person("hood", "worry", 1), None, True),
+    ("pumice", "On course", "g", lambda: person("pilot", "calm", 0), None, True),
+    ("onyx", "Almost sure", "g", lambda: person("knight", "worry"), None, True),
     ("salt", "Just a little more", "g", lambda: person("kettle", "glad"), None, True),
     ("chalk", "One too many", "g", lambda: person("level", "calm"), None, True),
-    ("opal", "No comment", "g", lambda: person("harp", "think"), None, True),
+    ("opal", "No comment", "g", lambda: person("harp", "surprise"), None, True),
     ("jasper", "Nothing to complain about", "g", lambda: person("hat", "calm", 0), None, True),
-    ("gneiss", "All in order", "g", lambda: person("cap", "glad"), None, True),
+    ("gneiss", "All in order", "g", lambda: person("ticket", "glad", 1), None, True),
     ("quartz", "Good morning again", "g", lambda: person("needle", "surprise"), None, True),
-    ("marble", "Page two of ninety", "g", lambda: person("hat", "think"), None, True),
+    ("marble", "Page two of ninety", "g", lambda: person("hat", "think", 1), None, True),
     ("clay", "Nothing can happen", "g", lambda: person("bellows", "calm"), None, True),
     ("agate", "Not a sound", "g", lambda: person("cage", "worry"), None, True),
     ("coral", "Please hold the line", "g", lambda: person("plug", "calm"), None, True),
     ("garnet", "The real one", "g", lambda: person("other", "angry"), None, True),
-    ("krateron", "Promised to everybody", "g", lambda: person("ring", "calm"), None, True),
+    ("krateron", "Promised to everybody", "n", lambda: planets((2, 0, 0)), "base", False),
     ("planets21", "Twenty-one", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), None, False),
-    ("planets50", "Fifty", "n", lambda: planets((2, -7, -9), (3, 7, -8), (3, -8, 5), (1, 6, 7)), None, False),
-    ("planets75", "Seventy-five", "n", lambda: planets((2, 0, -12), (3, -11, -3), (2, 11, -2), (3, 6, 9), (1, -6, 9)), None, False),
+    ("planets50", "Fifty", "n", lambda: planets((1, -6, -5), (2, 6, 5)), "galaxy", False),
+    ("planets75", "Seventy-five", "n", lambda: planets((3, -7, -4), (2, 7, -4), (1, 0, 7)), "galaxies", False),
     ("hard1", "Once more", "n", lambda: planets((2, 0, 0)), "hard", False),
     ("hard10", "Sharper", "n", lambda: planets((3, -6, -5), (2, 6, 5)), "hard", False),
     ("hard21", "Sharpest", "n", lambda: planets((2, -7, -4), (3, 7, -4), (1, 0, 7)), "hard", False),
@@ -245,9 +274,9 @@ ALL = [
     ("moved", "Moved house", "g", lambda: person("hood", "low"), None, True),
     ("learn5", "Fast learner", "g", lambda: tile(FIGURES["skill-again"]), None, True),
     ("spires50", "Count the spires", "g", lambda: tile(FIGURES["skill-harvest"]), None, True),
-    ("hold", "Still here", "g", lambda: tile(TILES["tower"]), None, True),
-    ("fog", "Out of the clouds", "g", lambda: tile(TILES["land"]), None, True),
-    ("favour", "Much obliged", "g", lambda: person("hood", "glad", 0), None, True),
+    ("hold", "Still here", "g", lambda: tile(FIGURES["tower"]), None, True),
+    ("fog", "Out of the clouds", "g", lambda: in_clouds(UNITS["unit-1"]), None, True),
+    ("favour", "Much obliged", "g", lambda: person("lid", "glad", 0), None, True),
     ("free1", "New ground", "n", lambda: planets((3, 0, 0)), "free", False),
     ("free10", "Far from home", "n", lambda: planets((1, -6, -5), (3, 6, 5)), "free", False),
     ("rivals3", "Three against one", "g", lambda: over_land(("rank-1", "y", -22, -26), ("rank-1", "e", 0, -26), ("rank-1", B, -22, -4), ("rank-1", "r", 0, -4)), None, True),

@@ -1,8 +1,8 @@
 # The pictures of the achievements
 
-32 achievements, one picture each. Both stores show it small, Apple in a circle, and grey before it is achieved.
+55 achievements, one picture each. Both stores show it small, Apple in a circle, and grey before it is achieved.
 
-![all 32](look/sheet.png)
+![all of them](look/sheet.png)
 
 `python -I badges.py` draws them: `look/badges/<id>.png`, 64 × 64, and the sheet. It needs Node for the characters. A store gets each one enlarged to 1024 or 512, pixel by pixel, never smoothed: "For the stores" below.
 
@@ -12,7 +12,7 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 
 | | |
 |---|---|
-| Grid | 64 × 64. One pixel is one pixel of the game: the same size in all 32 |
+| Grid | 64 × 64. One pixel is one pixel of the game: the same size in all of them |
 | Frame | a white hexagon on its point, as the tiles: middle at 32, 34, radius 29. From the outside in: 2 of snow, 1 of night, then the face |
 | Around it | night |
 | Face | glacier for what is on a planet and for a character, as in a talk. Night for what is in space |
@@ -33,11 +33,11 @@ Nothing is drawn for an achievement. A picture is put together from what the gam
 
 | The achievement is about | Shows | From |
 |---|---|---|
-| the last win of a galaxy, or a turn of its story | who speaks for it, in the mood of that moment | `figure.mjs`: any character of `../characters`, any mood, from any side |
+| the last win of a galaxy, or a turn of its story | who speaks for it, in the mood of that moment | `figure.mjs`: any character of `../characters`, any mood, from any side. Where somebody has several, each shows another mood from another side |
 | something built or learnt | the picture the game gives for it on "You have" | `tiles.txt`, `figures.txt`, `units.txt` |
 | units, taken or met | their signs over a tile, in the colour of their side, with the sign the game uses for it | `signs-big.txt`, `signs.txt` |
 | planets won | planets of the map, red where the land is the player's: one, two or three | `planet-1.png` to `planet-3.png` |
-| the same in another way of playing | the same planets, and a small key of the game at the lower right: the skull for hard, the disc for free play, the turning arrow for the week | `signs.txt` |
+| the same in another way of playing | the same planets, and a small key of the game at the lower right: the skull for a second visit, the disc for free play, the turning arrow for the week, the keys of the map for 50 and 75, the house for the planet that is home | `signs.txt` |
 
 ## Never
 
@@ -59,15 +59,16 @@ What an achievement is, its id, points and words stand elsewhere: `docs/play.md`
 
 1. Say in one line what the player did. The picture shows that. Its kind: the table above.
 2. A part the game does not have: it is drawn for the game first, in an issue of its own.
-3. One line in `ALL` of `badges.py`: id, English name, face (`g` glacier, `n` night), the thing, the small key (`hard`, `free`, `again` or `None`), may it stand out.
+3. One line in `ALL` of `badges.py`: id, English name, face (`g` glacier, `n` night), the thing, the small key (any of `signs.txt`, or `None`), may it stand out.
 4. `python -I badges.py`. It stops and names a cut: the thing is changed, never the check.
 5. Look at `look/sheet.png`, large, at 60 points and in grey. Like another one: change it.
-6. Its line in "The 32" below, and the number 32 wherever this file says it.
+6. Its line in "All of them" below, and the number at the top of this file.
 
 | The thing | Draws | Takes |
 |---|---|---|
 | `tile(rows, paint)` | a tile, a unit or a picture of "You have" on its place | rows of `TILES`, `UNITS`, `FIGURES`. `paint`: the tone of the side, red if left out |
 | `over_land(signs, land=)` | signs over a tile, or alone on night | each sign: name, tone, right, down. A small sign: `-` before its name |
+| `in_clouds(rows)` | a tile as above, clouds of a planet in fog before it | rows as above |
 | `planets(spots)` | planets of the map, won | each spot: number of the planet, right, down |
 | `person(name, mood, yaw)` | a character, as near as its head stays whole | names and moods: `../characters/moods.mjs`. `yaw` 0: from the front. Left out: as in a talk |
 
@@ -77,14 +78,14 @@ What an achievement is, its id, points and words stand elsewhere: `docs/play.md`
 
 | Picture | Shows | Size |
 |---|---|---|
-| the 32 | as above | Apple 1024: 16 screen pixels for one. Google 512: 8 for one |
-| `board.score` | three planets, as Twenty-one, and the key of the leaderboards at the lower right, the sign `podium` | as the 32 at Google. Apple shows only the middle of a leaderboard, 1024 × 624: there 9 for one, night around it |
+| the achievements | as above | Apple 1024: 16 screen pixels for one. Google 512: 8 for one |
+| `board.score` | three planets, as Twenty-one, and the key of the leaderboards at the lower right, the sign `podium` | as the achievements at Google. Apple shows only the middle of a leaderboard, 1024 × 624: there 9 for one, night around it |
 | `board.week` | one planet and the same key | as `board.score` |
-| `week` | the planet of level 3, near, as the game draws it, in the white hexagon with the turning arrow of the week. Around it the space of the map with its stars | 3840 × 2160 for Apple alone, 8 for one. Hexagon, lines and key three times those of the 32. All of it in the middle 2930 × 1534, which Apple always shows |
+| `week` | the planet of level 3, near, as the game draws it, in the white hexagon with the turning arrow of the week. Around it the space of the map with its stars | 3840 × 2160 for Apple alone, 8 for one. Hexagon, lines and key three times those of the achievements. All of it in the middle 2930 × 1534, which Apple always shows |
 
-- The two leaderboards stand in `BOARDS` of `badges.py`, a line as one of the 32, with the key `podium`.
+- The two leaderboards stand in `BOARDS` of `badges.py`, a line as one of them, with the key `podium`.
 - `week` is put together in `crates/x/src/pictures.rs`, from two pictures the game draws: a planet alone, and space when Play is tapped on the map.
-- A leaderboard and the wide picture follow "The rule" and "Never" as the 32 do.
+- A leaderboard and the wide picture follow "The rule" and "Never" as the achievements do.
 
 ## Decided by the owner
 
@@ -101,7 +102,7 @@ As of 2026-12-31. Not changed without the owner.
 | A mood can be read, a character can be shown from any side | a mood that did not show, one side only |
 | Nothing is cut in a way that looks like a fault | a shoulder with a straight edge, a head cut by the frame |
 
-## The 32
+## All of them
 
 | Id | Name | Shows |
 |---|---|---|
@@ -115,7 +116,27 @@ As of 2026-12-31. Not changed without the owner.
 | `amber` | Next in line | the Officer at his counter, calm |
 | `flint` | Good neighbours | the Lady, glad |
 | `granite` | Walls tested | the Commander, glad |
+| `jet` | Light reading | Lamp, calm, the wave on the page |
+| `slate` | You were warned | Siren from the front, alarm |
+| `mica` | It is not lost | the Machine, thinking |
+| `pyrite` | Satisfied customers | Hood looks away, worried |
+| `pumice` | On course | the Pilot from the front |
+| `onyx` | Almost sure | the Knight, worried |
+| `salt` | Just a little more | Kettle, glad |
+| `chalk` | One too many | Level, calm |
+| `opal` | No comment | the Lady, surprised |
+| `jasper` | Nothing to complain about | the Commander from the front |
+| `gneiss` | All in order | the Officer at his counter, from the side, glad |
+| `quartz` | Good morning again | Needle, surprised |
+| `marble` | Page two of ninety | the Commander from the side, thinking |
+| `clay` | Nothing can happen | Bellows, calm |
+| `agate` | Not a sound | Cage, worried |
+| `coral` | Please hold the line | Plug, calm |
+| `garnet` | The real one | the other Ring, angry |
+| `krateron` | Promised to everybody | one planet, the house |
 | `planets21` | Twenty-one | three planets |
+| `planets50` | Fifty | two planets, the key of a galaxy |
+| `planets75` | Seventy-five | three planets, the key of all galaxies |
 | `hard1` | Once more | one planet, the skull |
 | `hard10` | Sharper | two planets, the skull |
 | `hard21` | Sharpest | three planets, the skull |
@@ -131,6 +152,9 @@ As of 2026-12-31. Not changed without the owner.
 | `moved` | Moved house | Hood, low |
 | `learn5` | Fast learner | the picture of Again |
 | `spires50` | Count the spires | the picture of Harvest |
+| `hold` | Still here | the picture of Tower |
+| `fog` | Out of the clouds | a squad of rank 1 on its tile, clouds before it |
+| `favour` | Much obliged | the Machine from the front, glad: it bows |
 | `free1` | New ground | one planet, the disc of free play |
 | `free10` | Far from home | two planets, the disc of free play |
 | `rivals3` | Three against one | four units, yellow, green, blue and red |
@@ -142,9 +166,10 @@ As of 2026-12-31. Not changed without the owner.
 
 | File | Holds |
 |---|---|
-| `badges.py` | the frame, the things, the check, the table of the 32 and of the two leaderboards |
+| `badges.py` | the frame, the things, the check, the table of all achievements and of the two leaderboards |
 | `figure.mjs` | a character from its solid as rows of tones: `BIG=0.625 node figure.mjs hood mood=glad yaw=0` |
-| `map.png` | the look picture of the scene `map`, phone, of 2026-12-29, at the size of the game. The map of today draws another one: the 32 are approved, so this one stays |
+| `map.png` | the look picture of the scene `map`, phone, of 2026-12-29, at the size of the game. The map of today draws another one: those drawn from it are approved, so this one stays |
 | `planet-1.png` to `planet-3.png` | planets cut out of `map.png` |
+| `clouds.png` | clouds of a planet in fog, cut out of the look picture of the scene `fog-before`, phone, of 2027-01-02 |
 | `planets.py` | cuts them again, the same to the pixel: `python -I planets.py`. Holds the middle of each planet |
-| `look/` | made. `look/badges.txt`: all 34 as letters of tones, for `cargo x pictures` |
+| `look/` | made. `look/badges.txt`: all of them and the two leaderboards as letters of tones, for `cargo x pictures` |

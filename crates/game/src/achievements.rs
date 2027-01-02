@@ -247,7 +247,7 @@ mod tests {
         let told = game.frame(0.1).achieved.unwrap();
         assert_eq!(
             told,
-            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\ncoins30 19\nskills8 8\n"
+            "first 1\ntuff 1\namber 1\nflint 1\ngranite 1\nplanets21 15\nplanets50 15\nplanets75 15\ncoins30 19\nskills8 8\n"
         );
         assert_eq!(game.frame(0.1).achieved, None, "once");
         assert_eq!(Game::new(None).frame(0.1).achieved, None);
@@ -462,7 +462,7 @@ mod tests {
         assert_eq!(shared.save.achieved(), "");
         assert_eq!(Game::new(Some(&shared.save.to_string())).frame(0.1).achieved, None);
         let save = won(shared.save, &planets()[0], 3);
-        assert_eq!(save.achieved(), "first 1\nplanets21 1\ncoins30 1\nskills8 1\nscore 91\n");
+        assert_eq!(save.achieved(), "first 1\nplanets21 1\nplanets50 1\nplanets75 1\ncoins30 1\nskills8 1\nscore 91\n");
     }
 
     #[test]
