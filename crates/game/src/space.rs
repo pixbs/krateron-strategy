@@ -18,8 +18,9 @@ const REACH: f64 = 22.;
 const BELT: usize = 26;
 /// The planet of free play is one of these spots up to this radius.
 pub(crate) const SMALL: f64 = 10.;
-/// Where four solar systems stand, as the open sky has them: the first one, two beside each other, the last one.
-const FOUR: [usize; 4] = [0, 2, 4, 5];
+/// Where the four solar systems of a galaxy of the open sky stand, by the places of the first cloud. The next one has
+/// another form.
+const FORMS: [[usize; 4]; 3] = [[0, 2, 4, 5], [0, 1, 2, 5], [0, 3, 4, 5]];
 /// The star of a galaxy, and its radius where there is room for it.
 fn star(galaxy: usize) -> (Star, f64) {
     let (star, radius) = galaxies()[galaxy].star;
@@ -263,7 +264,8 @@ impl Space {
         self.hubs = (0..clouds().len()).map(hub).collect();
         for (cloud, [x, y]) in clouds().iter().zip(&self.hubs).skip(1) {
             for place in 0..cloud.galaxies.len() {
-                let place = if cloud.galaxies.len() == FOUR.len() { FOUR[place] } else { place };
+                let form = sky::of_cloud(&cloud.id).map(|one| FORMS[one as usize % FORMS.len()]);
+                let place = form.map_or(place, |form| form[place]);
                 let [right, down] = self.suns[place];
                 self.suns.push([x + right, y + down]);
             }
@@ -401,6 +403,13 @@ impl Space {
     fn over(&self, flight: &Flight) -> [f64; 2] {
         let cloud = if let At::Sun(galaxy) = flight.to { cloud_of(galaxy) } else { 0 };
         self.stand(At::Cloud(cloud), 0.).at
+    }
+
+    /// The cloud that is seen, or is nearest.
+    pub fn below(&self, camera: &Camera) -> usize {
+        let k = usize::from(self.upright);
+        let far = |cloud: &usize| (self.all.at[k] + self.hubs[*cloud][k] - camera.at[k]).abs();
+        (0..self.hubs.len()).min_by(|a, b| far(a).total_cmp(&far(b))).unwrap_or(0)
     }
 
     /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer.

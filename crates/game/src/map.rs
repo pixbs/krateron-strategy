@@ -1433,10 +1433,17 @@ impl Map {
         }
     }
 
-    /// An open galaxy has the colours of its planets.
+    /// An open galaxy has the colours of its planets. A cloud of the open sky has those of its first galaxy: so one
+    /// sees which one it is.
     fn tint(&self, picture: &mut Picture, space: &Space) {
-        let planet = space.opened(&self.camera(space)).and_then(|galaxy| within(galaxy).next());
-        if let Some(planet) = planet {
+        let camera = self.camera(space);
+        let far = || {
+            let cloud = &clouds()[space.below(&camera)];
+            let is_own = matches!(self.at, At::Free | At::Week);
+            sky::of_cloud(&cloud.id).filter(|_| !is_own).map(|_| cloud.galaxies.start)
+        };
+        let galaxy = space.opened(&camera).or_else(far);
+        if let Some(planet) = galaxy.and_then(|galaxy| within(galaxy).next()) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
@@ -1521,14 +1528,19 @@ impl Map {
             row(words, text + i as i32 * ROW, false, quiet);
         }
         let score = world.score.map(|score| score.to_string());
-        let (coin, coins) = (zones.sign("coin"), world.level.coins as i32 + 1);
+        // In the open sky a second visit gives none.
+        let hard = i32::from(world.level.id < sky::SKY);
+        let (coin, coins) = (zones.sign("coin"), world.level.coins as i32 + hard);
+        if coins == 0 && score.is_none() {
+            return;
+        }
         let step = coin.width + 2;
         let wide = coins * step - 2 + score.as_ref().map_or(0, |score| 5 + text::width(score, false));
         let (left, y) = (column - wide / 2, y + 24);
         picture.fill(left - 2, y - 1, wide + 4, coin.height + 2, Tone::Night);
         for i in 0..coins {
             // The last one is that of hard.
-            let given = world.stands >= if i + 1 == coins { Stands::Hard } else { Stands::Won };
+            let given = world.stands >= if i + hard == coins { Stands::Hard } else { Stands::Won };
             let sign = zones.sign(if given { "coin" } else { "coin-none" });
             let ink = (!given).then_some(quiet);
             sign.draw(picture, left + i * step, y, Paint { ink, ..Paint::default() });
@@ -2098,13 +2110,18 @@ fn farther(cloud: usize, count: usize) -> Box<dyn Place> {
     settings::once(place, |shared| shared.now = week::SHOWN)
 }
 
-/// All is won that is made by hand, so many galaxies of the open sky, and so many planets of the next one. `at`: where
-/// one stands, by the first planet of that one.
-fn far(sky: u32, won: usize, at: impl FnOnce(usize) -> At) -> Box<dyn Place> {
+/// All is won that is made by hand, so many galaxies of the open sky, and so many planets of the next one.
+fn far_out(sky: u32, won: usize) -> Shared {
     let mut shared = shown(rules::planets().len(), 0);
     shared.save.sky = sky;
     shared.save.best.extend(sky::Place::all(sky).take(won).map(|place| (place.id(), 88)));
     shared.save.reach();
+    shared
+}
+
+/// The same as a scene. `at`: where one stands, by the first planet of that galaxy.
+fn open_sky(sky: u32, won: usize, at: impl FnOnce(usize) -> At) -> Box<dyn Place> {
+    let shared = far_out(sky, won);
     let first = planets().len() - (sky::SYSTEMS * sky::PLANETS) as usize;
     settings::once(rests(at(first), shared), |shared| shared.now = week::SHOWN)
 }
@@ -2247,13 +2264,13 @@ pub(crate) const SCENES: &[Scene] = &[
     ("galaxy-third", || farther(2, 14)),
     ("galaxy-last", || farther(3, usize::MAX)),
     // The open sky: its first galaxies, a sun and a planet there.
-    ("sky", || far(0, 0, |_| At::Cloud(clouds().len() - 1))),
-    ("sky-second", || far(1, 7, |_| At::Cloud(clouds().len() - 1))),
-    ("sky-third", || far(2, 11, |_| At::Cloud(clouds().len() - 1))),
-    ("sky-sun", || far(1, 3, |first| At::Sun(of(first) + 1))),
-    ("sky-sun-first", || far(0, 1, |first| At::Sun(of(first)))),
-    ("sky-planet", || far(0, 0, At::Planet)),
-    ("sky-won", || far(2, 4, |first| At::Planet(first + 3))),
+    ("sky", || open_sky(0, 0, |_| At::Cloud(clouds().len() - 1))),
+    ("sky-second", || open_sky(1, 7, |_| At::Cloud(clouds().len() - 1))),
+    ("sky-third", || open_sky(2, 11, |_| At::Cloud(clouds().len() - 1))),
+    ("sky-sun", || open_sky(1, 3, |first| At::Sun(of(first) + 1))),
+    ("sky-sun-first", || open_sky(0, 1, |first| At::Sun(of(first)))),
+    ("sky-planet", || open_sky(0, 0, At::Planet)),
+    ("sky-won", || open_sky(2, 4, |first| At::Planet(first + 3))),
     // A finger pulls.
     ("galaxy-swipe", || {
         let won = (0..14.min(galaxies().len())).flat_map(within).count();
@@ -2740,10 +2757,14 @@ mod tests {
 
     /// With so many planets won, and with all.
     fn names_apart_at(places: Vec<At>, won: usize) {
+        let all = SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, won)]);
+        names_apart_in(all.map(|(screen, won)| (screen, won, shown(won, 0))).collect(), places);
+    }
+
+    fn names_apart_in(all: Vec<(Screen, usize, Shared)>, places: Vec<At>) {
         let mut faults = std::collections::BTreeMap::new();
-        for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, won)])
-        {
-            let (mut map, ..) = begin(shown(won, 0), screen, far);
+        for (screen, won, shared) in all {
+            let (mut map, ..) = begin(shared, screen, far);
             let zones = Zones::new(&screen);
             let all = places.iter().copied();
             for (at, turn) in all.flat_map(|at| (0..150).step_by(3).map(move |turn| (at, turn))) {
@@ -2802,6 +2823,22 @@ mod tests {
     #[test]
     fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate() {
         crate::words::in_widest(names_apart);
+    }
+
+    /// Each form of the open sky, and the suns of one galaxy.
+    fn sky_apart() {
+        for sky in 0..3 {
+            let all = SCREENS.map(|screen| (screen, sky as usize, far_out(sky, 2)));
+            let cloud = clouds().len() - 1;
+            let suns = clouds()[cloud].galaxies.clone().map(At::Sun);
+            names_apart_in(all.into(), suns.chain([At::Cloud(cloud)]).collect());
+        }
+        rules::sky::reach(0);
+    }
+
+    #[test]
+    fn no_name_lies_over_another_in_the_open_sky() {
+        crate::words::in_widest(sky_apart);
     }
 
     fn clouds_apart() {
