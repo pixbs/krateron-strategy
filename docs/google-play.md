@@ -45,6 +45,19 @@ All from `.look`, drawn by the game. Which ones, in which order: `PAGE` in `crat
 | Banner, 1024 x 500 | `cargo x look title-done banner 2`, then `magick .look/title-done-banner.png -crop 1024x500+92+0 +repage PNG24:.look/banner.png` |
 | Icon, 512 x 512 | `magick shell/ios/Krateron/Assets.xcassets/AppIcon.appiconset/icon.png -filter point -resize 512x512 PNG32:.look/icon-512.png` |
 
+`cargo x pictures page` does not make the banner. The one on the page is of 30 December 2026.
+
+## How they get onto the page
+
+By hand in the Play Console, as learnt with 2.0.0 on 2 January 2027.
+
+1. **The texts**: "Import a file", then compare each language with `.look/stores/google-play.json`. The import can change letters: it made "partida" out of the Italian "partita".
+2. **Pack the pictures**, the pixels stay the same, 1.8 MB become 44 KB: `magick in.png -strip -define png:compression-level=9 -define png:compression-filter=0 PNG24:out.png`
+3. **Name them** so that they can be searched: `v2-<language>-phone-1.png`.
+4. **Upload** 8 files at most at once: of 16 only 8 arrive. They attach themselves to the section that is open, in any order.
+5. **Put them in order**: remove all in that section, tick 1 to 8 in order, "Attach to listing", "Save as draft".
+6. **At the end** "Next", "Save", then the publishing overview.
+
 ## The forms
 
 | Form | Answer | Why |
