@@ -597,6 +597,7 @@ mod tests {
         save.days = (20_000..23_650).collect();
         save.weeks = (2_900..3_420).map(|week| (week, 100)).collect();
         let size = save.progress().len();
-        assert!(size < 100_000, "{size}");
+        // iCloud has 1 MB for all values, Google 3 MB for a save.
+        assert!(size < 250_000, "{size}");
     }
 }
