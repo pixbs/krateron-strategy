@@ -139,7 +139,8 @@ key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
-key.follow: 따라가기
+key.follow: 상대 따라가기
+key.north: 북쪽을 위로
 key.talks-once: 대화 한 번만
 key.talks-every: 대화 매번
 key.unhear: 다시 듣기
