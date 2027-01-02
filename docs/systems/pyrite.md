@@ -61,7 +61,7 @@ The first row is the same on all three, as the map is.
 | start | Hood, glad | A map to my base. Nobody visits it. So I made it easy to find. |
 | start | Ring, low | This map is empty, Hood. They want their ore back. |
 | start | Hood, calm | It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe. |
-| start | Ring, calm | They take it back in kind: 2 ore for each drill and each panels of ours that they take. |
+| start | Ring, calm | They take it back in kind: 2 ore for each drill and each tile of panels of ours that they take. |
 | midway | Hood, worried | More of them. That is the boat from the south. I sold a great many maps. |
 | midway | Ring, angry | How many? |
 | midway | Hood, low | Four hundred. It is always the same map. That saved a lot of drawing. |

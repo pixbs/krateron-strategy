@@ -17,7 +17,7 @@ planet.66.start.4.ring: This map is empty, Hood. They want their ore back.
 # "Put away": he says it is safe. He has forgotten where. This "somewhere safe" comes back on all three planets.
 planet.66.start.5.hood: It is empty so that you can draw it yourself. And the ore is put away. Somewhere safe.
 # "Take it back in kind": things in place of ore. To the player, whose drills and panels they take.
-planet.66.start.6.ring: They take it back in kind: 2 ore for each drill and each panels of ours that they take.
+planet.66.start.6.ring: They take it back in kind: 2 ore for each drill and each tile of panels of ours that they take.
 # A boat with more customers lands.
 planet.66.midway.1.hood: More of them. That is the boat from the south. I sold a great many maps.
 planet.66.midway.2.ring: How many?
