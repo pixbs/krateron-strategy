@@ -434,7 +434,9 @@ macro_rules! campaigns {
             fn all_others() {
                 std::thread::scope(|scope| {
                     for galaxy in &rules::galaxies()[6..] {
-                        scope.spawn(|| campaign($size, &galaxy.planets));
+                        // So a fault says where it is.
+                        let thread = std::thread::Builder::new().name(galaxy.id.clone());
+                        thread.spawn_scoped(scope, || campaign($size, &galaxy.planets)).unwrap();
                     }
                 });
             }

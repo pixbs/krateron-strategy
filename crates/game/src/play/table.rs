@@ -2,6 +2,7 @@
 
 use rules::{Cover, Level, Logic, Rank, Rival, campaign, neighbours};
 
+use super::rival::places;
 use super::*;
 use crate::Screen;
 
@@ -88,7 +89,7 @@ impl Table {
         self.frame();
         let (before, heard) =
             (self.shared.save.playing.as_ref().map(Match::kept).map(<[_]>::len), self.heard.len());
-        let first = self.shared.save.playing.as_ref().map(|game| game.state().clone());
+        let first = self.shared.save.playing.as_ref().map(|game| game.truth().clone());
         self.play.input(&mut self.shared, Input::Release { id: 1, x, y });
         self.wait();
         self.taps += 1;
@@ -176,13 +177,27 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
         if next.winner.is_some() && i + 1 < commands.len() {
             (next, events) = rules::go_on(&state);
         }
+        // In fog only what is in sight is heard.
+        let mut events = fog::shown(&state, events);
+        // What the level lets happen comes after all else, in the turn of the player.
+        let midway = events.iter().position(|e| matches!(e, Event::Midway { .. }));
+        let comes = midway.map_or(Vec::new(), |at| events.split_off(at));
         let any = |found: fn(&Event) -> bool| events.iter().any(found);
         let dark = any(|e| matches!(e, Event::Dark { .. }));
         let fallen = any(|e| matches!(e, Event::Fell { units, .. } if !units.is_empty()));
         let grown = any(|e| matches!(e, Event::Spread { .. }));
         let count = if side == PLAYER { &mut *claims } else { &mut rival };
         let (mut now, mut learnt) = (Vec::new(), false);
+        let is_hidden = side != PLAYER && state.fog.is_some();
         match command {
+            // What he learns is told only if the player has met him.
+            Command::Learn(_, skill) if is_hidden => {
+                learnt = fog::known(&next).learnt[side as usize].contains(&skill);
+            }
+            _ if is_hidden => {
+                now = told(&events, count);
+                learnt = !places(&events).is_empty();
+            }
             Command::Move { to, .. } => {
                 let tile = state.tiles[to];
                 let foreign = tile.side != Some(side);
@@ -239,12 +254,43 @@ fn sounds(mut state: State, commands: &[Command], claims: &mut usize) -> Vec<Str
                 heard.push("turn".into());
             }
         }
+        if next.side == PLAYER {
+            heard.append(&mut told(&comes, claims));
+        }
         state = next;
     }
     if state.winner.is_some_and(|side| side != PLAYER) {
         heard.push("loss".into());
     }
     heard
+}
+
+/// How events sound that no command of the player tells: what happens midway, and what is seen of a rival in fog.
+fn told(events: &[Event], claims: &mut usize) -> Vec<String> {
+    let any = |found: fn(&Event) -> bool| events.iter().any(found);
+    let taken = any(|e| match e {
+        Event::Cleared { cover, .. } => {
+            matches!(cover, Cover::Panels | Cover::Drill | Cover::Tower | Cover::High)
+        }
+        Event::Fell { units, .. } => !units.is_empty(),
+        Event::Taken { .. } => true,
+        _ => false,
+    });
+    let claimed = any(|e| matches!(e, Event::Claimed { .. }));
+    let base = any(|e| matches!(e, Event::BaseTaken { .. }));
+    let claim = format!("claim-{}", *claims % 5 + 1);
+    *claims += usize::from(claimed);
+    // One picture has two sounds at most.
+    let all = [
+        (base, "base-taken"),
+        (taken && !base, "take"),
+        (any(|e| matches!(e, Event::Dark { .. })), "dark"),
+        (any(|e| matches!(e, Event::Ranked { .. })), "rank"),
+        (any(|e| matches!(e, Event::Made { .. })), "build"),
+        (claimed, claim.as_str()),
+        (!claimed && any(|e| matches!(e, Event::Moved { .. })), "step"),
+    ];
+    all.iter().filter(|(due, _)| *due).map(|(_, name)| (*name).to_owned()).take(2).collect()
 }
 
 fn steps(state: &State, from: TileId, there: &dyn Fn(&TileId) -> bool) -> usize {
