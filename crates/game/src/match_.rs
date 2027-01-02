@@ -282,7 +282,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    begin_with(shared, number, Terms { seats: None, land: None, hard, easier, found, scenery })
+    begin_with(shared, number, Terms { seats: None, goal: None, hard, easier, found, scenery })
 }
 
 /// The same, where it is known how it begins.
