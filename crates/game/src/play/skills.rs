@@ -768,8 +768,7 @@ impl Tree {
         motion::flap(picture, [x - radius, y - radius, 2 * radius, 2 * radius], ms, |picture| {
             if chosen {
                 shape::hexagon(picture, [x, y], radius + 2, [Tone::Night, Tone::Snow]);
-                let border = if state == State::Learnt { face } else { Tone::Night };
-                shape::hexagon(picture, [x, y], radius, [face, border]);
+                shape::hexagon(picture, [x, y], radius, [face, Tone::Night]);
             } else {
                 shape::hexagon(picture, [x, y], radius, [face, border]);
             }

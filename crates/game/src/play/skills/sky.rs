@@ -33,7 +33,8 @@ pub(super) struct Sky {
 impl Sky {
     pub fn new([left, top, width, height]: Place) -> Self {
         let many = Skill::CHAINS.len() as i32;
-        let radius = ((width - 50) / (2 * many + 1)).min((height - 8) / 7).clamp(10, 15);
+        // So that the one in hand, which is larger, does not touch those beside it.
+        let radius = ((width - 62) / (2 * many + 1)).min((height - 8) / 7).clamp(10, 15);
         let ground = (height / 4).clamp(24, 44);
         let first = ground + AFTER + radius;
         let apart = f64::from(width - LEFT - EDGE - radius - first) / f64::from(many - 1);
