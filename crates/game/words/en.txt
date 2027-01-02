@@ -972,7 +972,7 @@ who.knight: Knight
 who.pilot: Pilot
 # The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
 who.kettle: Kettle
-# The lantern on top of a lighthouse, and its keeper: he looks like a lantern with six panes. He.
+# The lantern on top of a lighthouse, and its keeper: a robot in a sou'wester with the lens of a lighthouse for a face. He.
 who.lamp: Lamp
 # The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
 who.bellows: Bellows
