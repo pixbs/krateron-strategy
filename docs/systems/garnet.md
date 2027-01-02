@@ -46,7 +46,7 @@ Numbers are a first guess, the bots measure them.
 
 | When | Who, mood | Words |
 |---|---|---|
-| begin | Ring, calm | After Tuff their leader asked for work. I said: count the spires. Let us see how far he is. |
+| begin | Ring, calm | Half of our people once followed another leader. Then he asked me for work. I said: count the spires. Let us see how far he is. |
 | begin | Other, calm | Good, you are awake. I am Ring. I help him lead our people. We count spires. |
 | begin | Ring, calm | I am Ring. |
 | begin | Other, calm | That is what I said. |
@@ -67,8 +67,8 @@ Numbers are a first guess, the bots measure them.
 | win | Ring, calm | What is tended grows no spires. It is the oldest thing we know. |
 | win | Other, calm | I know. I taught it to you. |
 | win | Hood, thinking | Say something only our Ring would say. |
-| win | Ring, angry | Put it back. |
-| win | Other, angry | Put it back. |
+| win | Ring, angry | Hood. Whatever you took, put it back. |
+| win | Other, angry | Hood. Whatever you took, put it back. |
 | win | Hood, low | Both pens, then. |
 | again | Other, calm | You are back. 4,212. Good. We have just started again. |
 | hardstart | Other, calm | We learnt from you. Now we build on each tile we have counted. It is tidy, and slow to take. |
@@ -81,8 +81,8 @@ Numbers are a first guess, the bots measure them.
 | card | | The twin of The count. / This time you count. |
 | start | Other, calm | This is the same planet again. |
 | start | Ring, calm | It is its twin. Nobody can tell them apart. So nobody knows which of the two you counted. |
-| start | Other, calm | Then we count this one too. My people want to try your side. You sit on ours, and count. |
-| start | Ring, thinking | You know Harvest here: a spire you walk into is 2 ore. Walk into them before they build there. |
+| start | Other, calm | Then we count this one too. My people say your side looked easier. So they sit there and build, and you count. |
+| start | Ring, thinking | So be it. You know Harvest here: a spire you walk into is 2 ore. Walk into them before their panels stand there. |
 | midway | Other, calm | You count well. Here is the pay, as for all of us. Do not spend it on units. |
 | midway | Ring, calm | Spend it on units. |
 | win | Other, calm | Done. 4,212, the same as the other one. So they are twins. I said so. |
@@ -101,7 +101,7 @@ Numbers are a first guess, the bots measure them.
 | start | Other, calm | Half of our people follow another leader now. |
 | start | Ring, calm | I have said that sentence before. |
 | start | Other, calm | They could not agree where to begin. So one half counts from the left, and one from the right. |
-| start | Ring, thinking | Twins. If one of them falls, the other takes all it had. Take from the one that is ahead. |
+| start | Ring, thinking | Twins. If one falls, the other takes all it had and is twice as large. Keep them even: take from the one that is ahead. |
 | midway | Other, calm | They met in the wild north, and both lost count. It has grown over again. They blame each other. |
 | win | Other, calm | Left has 2,106. Right has 2,106. Each says that the other one copied. |
 | win | Hood, glad | Twins. |
@@ -121,12 +121,12 @@ Numbers are a first guess, the bots measure them.
 | start | Other, calm | Tell them that. All three want the middle. One spire too many stands there, and it cannot be shared. |
 | start | Ring, thinking | Who holds the middle has three neighbours. Take it last. |
 | start | Other, calm | Take it first. |
-| midway | Other, calm | The middle has grown again. 4,213. 4,219. They cannot guess that fast. |
+| midway | Other, calm | The middle has grown again. That is 4,213 once more. They had just agreed on a number. |
 | win | Other, calm | Somebody walked into the odd one. 4,212. It divides by four now. They have stopped. |
+| win | Other, calm | Take the colours of our ice with you, for your store. Garnet red. Eight tones. I counted. |
 | win | Ring, calm | That was my plan. |
 | win | Other, calm | That was my plan. |
 | win | Hood, thinking | There was a plan? |
-| win | Other, calm | Take our red with you. Garnet. The store has its colours now. I have counted them: eight. |
 | win | Other, thinking | Mine talks all day. Yours never says a word. Would you trade? |
 | win | Ring, calm | No. |
 | win | Other, calm | No. Neither would I. |

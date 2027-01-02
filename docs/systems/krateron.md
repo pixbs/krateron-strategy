@@ -67,7 +67,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | win | Officer, calm | To us as well. Silence counts as a yes. It is on the form. |
 | win | Machine, calm | Question to the planet: is it home? No answer. Wait in line. |
 | win | Ring, thinking | You all asked the one who leads us. That one has never said a word. |
-| win | Hood, glad | So it was not a no. I know how that goes. |
+| win | Hood, glad | So it was not a no. That is how I joined. |
 | again | Officer, calm | You again. Your number was called while you were away. Please take a new one. |
 | hardstart | Officer, calm | The line was formed again. There were complaints about pushing. You are last, and there are barriers. |
 | visit | Officer | Number 9,216, please. / Nobody? Next. |
@@ -77,9 +77,9 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | When | Who, mood | Words |
 |---|---|---|
 | card | | Fog. Your people are in it, / in three places. Find them. |
-| start | Pilot, calm | Krateron? Straight ahead. I am not lost. I asked if I may land there, and nobody said no. |
+| start | Pilot, calm | Krateron? Straight ahead. I am not lost. We camp here for now. I asked if I may land there, and nobody said no. |
 | start | Siren, alarm | Danger! Somebody is in the fog! In three places! |
-| start | Ring, calm | That is us. Our people wait in here in three places, each with a base of its own. Find the other two. |
+| start | Ring, calm | That is us. Our people came to meet us and lost each other in the fog: three places, three bases. Find the other two. |
 | midway | Lamp, calm | Is it dark? I brought a book for the wait. One moment. There. Now I have lost my place. |
 | win | Knight, calm | Halt. I swore to guard one planet. I asked if it was yours. Nobody said no. So I guard it now. |
 | win | Ring, calm | From whom? |
@@ -95,11 +95,11 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | When | Who, mood | Words |
 |---|---|---|
 | card | | Today all change houses. / Yours goes to the next one. |
-| start | Kettle, glad | Sit down, sit down. Once a year everybody changes houses, and it is today. There is soup until then. |
+| start | Kettle, glad | Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup? |
 | start | Level, calm | Good day. I survey. I counted Krateron, and I asked if I may count it once more from inside. Nobody said no. |
-| start | Ring, thinking | When round 5 begins, each outpost goes to the next side, with all that is built on it. Ours too. Build at home. |
-| midway | Kettle, glad | Keys, everybody. One house on. No. The other way. There. |
-| midway2 | Kettle, calm | Soup for the ones in front. You are thin. Nobody has ever left my table, and I do not know why. |
+| start | Ring, thinking | They camp on our way home. When round 5 begins, each outpost goes to the next side, with all that is built on it. Build at home. |
+| midway | Kettle, glad | Keys, everybody. Each outpost goes to the next house. No pushing. There is soup after. |
+| midway2 | Kettle, calm | Soup for the ones in front. You are thin. My guests are always too full to leave. You will see. |
 | win | Needle, calm | Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no. |
 | win | Hood, worried | It is stuck. |
 | win | Ring, calm | It is right, three times. Nobody did say no. |
@@ -113,9 +113,9 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | When | Who, mood | Words |
 |---|---|---|
 | card | | Everybody has a present. / None is what it looks like. |
-| start | Plug, glad | You are through. They say: welcome home. Everybody here has a present for you, and a small question. |
+| start | Plug, glad | You are through. They say: welcome, you are nearly home. Everybody here has a present for you, and a small question. |
 | start | Hood, thinking | They want the planet. These are not presents. |
-| start | Ring, calm | Three will come. Each one is a load. Hold 35 of 100 tiles, on the largest planet there is. |
+| start | Ring, calm | Their camps lie all round us. Three presents will come, and each one is a load. Hold 35 of 100 tiles. |
 | midway | Bellows, glad | My present. The heaviest armour I ever made. Nothing can happen to who is in it. It eats a little. |
 | midway2 | Plug, glad | My present. A second home, with a line to it. It is on the far side of the planet. You are through. |
 | midway3 | Other, calm | My present. Twelve spires for the tiles around your base. They are counted. Please do not walk into them. |
@@ -123,7 +123,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | win | Bellows, calm | I asked if the planet wants armour. All of it. Nobody said no. |
 | win | Other, calm | I am Ring. So it is mine to lead. I asked nobody. It is obvious. |
 | win | Ring, calm | It is not. |
-| win | Hood, low | Everybody asked. Nobody asked me. |
+| win | Hood, low | A whole planet, and not one present for me. |
 | again | Plug, glad | They say: welcome home again. There are more presents. I said you cannot wait. |
 | hardstart | Plug, calm | They say the presents were too small. These are larger. I said you are delighted. |
 | visit | Plug | The presents are still here. / Nobody took them back. |
@@ -137,7 +137,7 @@ Numbers are a first guess, the bots measure them. 46 is built and measured: only
 | start | Lady, calm | A little to the left. They stood in the view. |
 | start | Officer, calm | Your number has not been called. Please wait outside your planet. |
 | start | Machine, calm | Light found. Home found. Plant. Water. Plant. |
-| start | Ring, calm | Three of them live here now, and Blue is rich. Hold 60 of 100 tiles. It is your home. Take your time. |
+| start | Ring, calm | Three of them live here now, and the Officer has the most ore. Hold 60 of 100 tiles. It is your home. Take your time. |
 | midway | Commander, glad | Good morning. You attack your own home. May I watch? I have page three with me. |
 | midway2 | Machine, calm | Question to the people: is it home? No answer. Go on. |
 | win | Ring, glad | Home. All of it is ours again. |

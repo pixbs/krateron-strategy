@@ -53,7 +53,7 @@ Numbers are a first guess, the bots measure them.
 | When | Who, mood | Words |
 |---|---|---|
 | card | | They ordered a statue. / You are it. Stand still. |
-| start | Plug, glad | You are through. They say: at last. The statue is two weeks late, and the garden is full of guests. |
+| start | Plug, glad | You are through. They say: at last, come down. The statue is two weeks late, and the garden is full of guests. |
 | start | Ring, calm | We are not a statue. This is a wrong number. |
 | start | Plug, calm | There are no wrong numbers. There are only wrong people. They say: stand in the middle and do not move. |
 | start | Ring, thinking | Then we stand. Keep a base standing for 10 rounds. Two crowds come to look. Let them meet each other. |
@@ -76,8 +76,8 @@ Numbers are a first guess, the bots measure them.
 | start | Plug, calm | They say the price is 12 ore a turn. And there is a second party. There always is. |
 | start | Ring, thinking | They will show us land, piece by piece. Build drills on it, and panels to feed them. 12 ore a turn. |
 | midway | Plug, calm | They say: this is the field. It is yours to look at. Mind the weeds. |
-| midway | Hood, low | I was a weed once. |
-| midway2 | Plug, calm | They say: the workshop goes to the other party. The main building is not for sale. A light is on in there. |
+| midway | Hood, thinking | The weeds are the field. |
+| midway2 | Plug, calm | They say: the workshop goes to the other party. The main building is not for sale. A light is on, in case the owner comes. |
 | win | Plug, glad | 12 ore a turn. They say: sold. The planet is yours. Sign here. |
 | win | Ring, worried | We do not want a planet. We want to call home. |
 | win | Plug, thinking | Then you should not have come to the viewing. |
@@ -120,7 +120,7 @@ Numbers are a first guess, the bots measure them.
 | win | Plug, glad | All lines are free. For the first time. It is so quiet in here. |
 | win | Plug, calm | Now. You wanted to call home. One moment. I connect. |
 | win | Ring, glad | At last. |
-| win | Plug, calm | You are through. It is the right number, I looked twice. Speak, please. Not the ring. The one who leads. |
+| win | Plug, calm | You are through. It is the right number, I looked twice. Speak, please. Not the ring. The call is for the one who leads. |
 | win | Hood, low | Oh no. |
 | win | Plug, thinking | Hello? Caller? I hear nothing. Nobody there. |
 | win | Plug, calm | Wrong number. |

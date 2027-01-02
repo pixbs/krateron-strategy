@@ -49,7 +49,7 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 |---|---|---|
 | begin | Commander, glad | Good morning. There you are. We built walls for a hundred years, and you were the first to come. |
 | begin | Commander, calm | I still have questions. This is page two of ninety, and you never say a word. |
-| begin | Commander, thinking | So each question is a wall now, and each wall stands on your way. What you do to it is your answer. |
+| begin | Commander, thinking | So each question is a wall now, and it stands on your way far out. What you do to it is your answer. |
 | begin | Hood, low | Ninety pages. I had hoped for a short visit. |
 | loss | Commander, calm | That was not an answer yet. Shall we say tomorrow, same wall? |
 
@@ -97,7 +97,7 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 | card | | Two companies, a wall each. / Both want to be attacked. |
 | start | Commander, calm | Question three. Which of my companies holds a wall better? The first stands left, the second right. |
 | start | Commander, worried | They do not get on. Each says that its wall is the one you liked best. |
-| start | Ring, thinking | Two rivals, and they take land from each other too. That will not last. Use it. |
+| start | Ring, thinking | Two rivals, and they take land from each other too. That quarrel will not last. Use it. |
 | midway | Commander, low | They agree on one thing at last. A wall between them. That makes three. |
 | midway | Hood, worried | And now both of them are looking at us. |
 | win | Commander, glad | Answer three: the second company. No, the first. You went through both. Write down both. |
@@ -132,11 +132,11 @@ Numbers are a first guess, the bots measure them. Blue is the Commander everywhe
 | start | Commander, glad | The last question on this page. Is there a wall that nobody can pass? Here are five, all the way round. |
 | start | Commander, calm | No gap and no back door this time. We have learnt from you. |
 | start | Hood, worried | All the way round what? |
-| start | Ring, calm | Round us. We are inside, and the land is outside. Take the ram and go out, wall by wall. |
-| midway | Commander, calm | You are halfway out. The one with the notepad has a desk inside now. Do not mind him. |
+| start | Ring, calm | Round us. They built it while we landed. We are inside, the land is outside. Take the ram, wall by wall. |
+| midway | Commander, calm | You are halfway out. My man with the notepad has a desk inside now. Do not mind him. |
 | win | Commander, thinking | Five walls, five answers. It is the same answer each time. Through. |
 | win | Commander, low | So there is no wall that you like. |
-| win | Ring, calm | They were good walls. But you said that nobody ever came. Where is the way in? |
+| win | Ring, calm | They were good walls. But for a hundred years nobody came. Where is the way in? |
 | win | Commander, surprised | The way in? There is none. That was the whole idea. |
 | win | Hood, calm | A door is nice. People knock on a door. |
 | win | Commander, glad | A door. A hundred years, and nobody thought of a door. Write that down. |

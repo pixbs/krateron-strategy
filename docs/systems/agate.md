@@ -59,14 +59,15 @@ Numbers are a first guess, the bots measure them.
 | When | Who, mood | Words |
 |---|---|---|
 | card | | The rarest bird is out. / Look for it. Quietly. |
-| start | Cage, low | We look where your light is. The watchers here believe it sleeps. Please leave them that. |
+| start | Cage, low | You can look only where your land is. So take land. The watchers here believe the bird sleeps. Leave them that. |
 | start | Cage, worried | And not over the boardwalk. It creaks. The ones behind it wake at once. |
 | start | Ring, thinking | The boardwalk is the short way, and it wakes a second rival. The long way round the lake wakes nobody. |
 | midway | Cage, alarm | The boardwalk! I said it creaks. Now they are up, and they will ask after the bird. |
 | midway | Hood, low | I walked on my toes. |
 | midway2 | Cage, thinking | A feather. It never loses feathers. So it was in a hurry. Or it is not its feather. |
 | win | Cage, low | It is not on this planet. But you look well. And quietly. Mostly. |
-| win | Ring, glad | Its tracks show how it lands: on strange ground, and on at once. Our new units can do that now. Landing. |
+| win | Cage, calm | Take this. How to land on strange ground and go on at once. I wrote it down for the bird. It never read it. |
+| win | Ring, glad | Landing. A unit bought onto strange land still moves. You have it from the next planet on. |
 | win | Cage, worried | It may be on the next planet. Or on the one after. It likes to travel, I am told. |
 | again | Cage, low | You again. Good. Quietly. It is still out, and they still think it sleeps. |
 | hardstart | Cage, worried | Somebody talked. The ones behind the boardwalk sleep with one eye open now. |
@@ -76,16 +77,16 @@ Numbers are a first guess, the bots measure them.
 
 | When | Who, mood | Words |
 |---|---|---|
-| card | | Small tracks in the sand. / Five plates. Be there first. |
-| start | Cage, low | Tracks in the sand. Small ones. They lead from rock to rock, over all five plates. |
-| start | Cage, worried | The people here read tracks. They say you are standing on them. Please stand somewhere else. |
-| start | Ring, calm | You know Landing here. A unit bought onto strange land still moves. Be first on the middle plate. |
-| midway | Cage, thinking | The rock. Tracks all round it. They go north. Or they come from there. I cannot tell, with feet. |
+| card | | Small tracks in the sand. / Five lands. Be there first. |
+| start | Cage, low | Tracks in the sand. Small ones. They lead from rock to rock, over five small lands in a row. |
+| start | Cage, worried | The people here read tracks. They say you are standing on them, and they want you off the sand. |
+| start | Ring, calm | You know Landing here. A unit bought onto strange land still moves. Be first on the land in the middle. |
+| midway | Cage, thinking | The rock. Tracks all round it. They go north. Or they come from there. I know cages, not feet. |
 | win | Cage, low | The tracks end at the sea. So it flew. It can fly. That much I knew. |
 | win | Hood, thinking | What does it look like, your bird? |
 | win | Cage, calm | Nobody has seen it twice. And the first time one is too surprised to look. |
 | again | Cage, low | The wind took the tracks. There are new ones now. Yours, I think. |
-| hardstart | Cage, worried | The track readers are cross. You walked over their best ones. This time they stand on the middle plate. |
+| hardstart | Cage, worried | The track readers are cross. You walked over their best ones. This time they stand in the middle first. |
 | visit | Cage | New tracks every morning. / Still only yours. |
 
 ### 118. Mist
@@ -111,9 +112,9 @@ Numbers are a first guess, the bots measure them.
 | When | Who, mood | Words |
 |---|---|---|
 | card | | A small white planet. Four / parties look. No room to hide. |
-| start | Cage, low | A small planet, all white. It could not hide here. Four search parties cannot either. |
+| start | Cage, low | A small planet, all white. Nothing to hide behind. Four search parties will find that out too. |
 | start | Hood, thinking | What colour is the bird? |
-| start | Cage, low | White. |
+| start | Cage, low | White. They say. |
 | start | Ring, thinking | Four sides on very little land. Every tile is a border. Who strikes first has two others at its back. |
 | midway | Cage, alarm | There! No. That is Hood. |
 | midway | Hood, glad | I stood still. In this light I am almost white. |

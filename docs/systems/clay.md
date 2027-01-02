@@ -54,8 +54,8 @@ Numbers are a first guess, the bots measure them.
 |---|---|---|
 | card | | Hood wants an armour. / First the land to feed it. |
 | start | Bellows, calm | Mind the heat. I make armour. Each one is heavier than the last, and nothing can happen to who wears it. |
-| start | Hood, glad | I want one. |
-| start | Bellows, thinking | Armour eats. Show me land that can feed it, and I make you the first one. |
+| start | Hood, glad | I want one. A safe one. |
+| start | Bellows, thinking | Armour eats. My customers hold the land here. Show me that you can feed one, and I make you the first. |
 | start | Ring, thinking | His customers wear rank 3. They take any unit, and we cannot take them. Step aside, and take the land they leave. |
 | midway | Bellows, glad | Your land can carry it now. Here is the first one. It is the lightest I ever made. I am not proud of it. |
 | midway | Hood, worried | And mine? |
@@ -74,10 +74,10 @@ Numbers are a first guess, the bots measure them.
 | card | | All your units wear armour. / It eats more than you have. |
 | start | Bellows, glad | I worked all night. All your units wear the heavy one now. No, do not thank me. |
 | start | Hood, low | I cannot feel my legs. That means it is safe, yes? |
-| start | Ring, worried | A rank 3 eats 2 energy and 1 ore a turn. We have three, and land for one. Take land, and take it fast. |
-| midway | Bellows, worried | They look pale in there. Here is heat from the forge. It is the last I can spare. |
+| start | Ring, worried | A rank 3 eats 2 energy and 1 ore a turn. We have three, and land for one. The ones in light armour hold the rest. Take it, fast. |
+| midway | Bellows, worried | Your units look pale in there. Here is heat from the forge. It is the last I can spare. |
 | win | Bellows, glad | They are fed, and nothing happened to them. I said so. |
-| win | Ring, calm | They took half a planet to stay fed. |
+| win | Ring, calm | Our units took half a planet to stay fed. |
 | win | Bellows, thinking | Yes. The heavy ones eat. And the forge was hotter last week. They take all the heat I have. |
 | again | Bellows, glad | Still in the heavy one? Good. Sit down. No. You cannot. Then stand, it is safer. |
 | hardstart | Bellows, glad | I made it heavier while you were away. All of them. They eat a little more now. |
@@ -93,7 +93,7 @@ Numbers are a first guess, the bots measure them.
 | start | Ring, thinking | They stand on most of this planet, and in 3 turns that wins. Nobody takes a rank 3. Take the tiles between them. |
 | midway | Bellows, low | Listen. No hammer. The forge is going out. I cannot leave it, and none of them can come to it. |
 | win | Bellows, low | Their lights are out. That is the armour, it saves energy. They are fine in there. I think. |
-| win | Hood, low | Mine is on. I cannot see it, but I asked. |
+| win | Hood, low | Mine is on. I cannot see it. Bellows says so. |
 | win | Ring, calm | We have the land. Now we get you out. Where does one open this? |
 | win | Bellows, thinking | At the forge, when it is hot. I welded it shut. For safety. |
 | again | Bellows, calm | They still stand. Not one has moved, not one has complained. Try one on while you are here. |
@@ -107,16 +107,16 @@ Numbers are a first guess, the bots measure them.
 | card | | The forge is cold, and Hood / is stuck in his armour. |
 | start | Bellows, low | The forge is cold. I blow, but nobody can walk over to feed it. They are all much too safe. |
 | start | Hood, worried | Ring. I would like to come out now. Please. |
-| start | Ring, calm | His forge lies in the middle, under the glass. Take it, and it is lit. Then it needs 14 energy a turn to stay so. |
+| start | Ring, calm | His forge lies in the middle, under spires of glass. Take it, and it is lit. Heat opens the armour. |
+| start | Ring, thinking | Then it needs 14 energy a turn to stay lit. The ones in light armour want the same land. |
 | midway | Bellows, glad | It burns! Do you hear that? The armour opens. Three are out already. They want to help. They are so fast. |
-| win | Bellows, glad | It burns, and it will keep burning. All of them are out. |
+| win | Bellows, glad | It burns, and it will keep burning. All of them are out. Take the glow with you: ember, for your store. |
 | win | Hood, glad | I can feel my legs. I have missed them both. |
 | win | Bellows, worried | One of them fell over at once. Something has happened to him. After all these years. |
 | win | Ring, calm | He is laughing. |
 | win | Bellows, thinking | So he is. Nothing ever happened to them in there. I thought that was the good part. |
 | win | Hood, calm | Nothing happened to me for three planets. It was terrible. |
 | win | Bellows, calm | I will make the next one lighter. A little. Do not tell anybody. |
-| win | Ring, glad | He gives us the glow of his forge. Ember. The store has the colours from now on. |
 | again | Bellows, glad | It still burns. They come by on their own legs to get warm. I make hooks for coats now. They weigh nothing. |
 | hardstart | Bellows, low | One of them asked for the old armour back. Then all of them did. The forge is cold again. |
 | visit | Bellows | Still burning. Come and / get warm. Mind the heat. |
