@@ -7,7 +7,7 @@
 #   Hood 후드            the hood of a coat. Not 두건: that is a kerchief, or worn at a funeral
 #   Machine 기계          Officer 담당자, at a counter too      Lady 귀부인        Commander 사령관
 #   Siren 사이렌          the one that warns     Knight 기사         Pilot 조종사
-# Galaxies: the six rocks by their Korean names.
+# Solar systems: the six rocks by their Korean names.
 #   Tuff 응회암          Obsidian 흑요석            Galena 방연석
 #   Amber 호박석          Flint 부싯돌                Granite 화강암
 # Things: one word each.
@@ -19,7 +19,7 @@
 #   ore 광석              energy 전기                 store 창고            skill 기술, learn 배우다
 #   tile 칸               land 땅, empty 빈 땅        turn 턴               rival 상대
 #   leader 대장: only the one of the other half. Nobody calls the player so
-#   planet 별             galaxy 은하                 free play 자유 대전
+#   planet 별             galaxy 은하, solar system 행성계                 free play 자유 대전
 #   people 우리, once 겨레       the people who left the machines 주민
 #   troop 부대: only Hood's      counter 창구          stamp 도장            form 양식
 #   the line of panels and of the waiting room (51) 선         the two gates: 문 at home, 관문 at the station
@@ -78,7 +78,7 @@ key.hard: 두 번째 방문
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
-key.galaxies: 은하
+key.galaxy: 은하
 key.page-before: 이전
 key.next-page: 다음
 key.find: 찾기
@@ -448,8 +448,8 @@ advice.ore: 광석을 쌓아 두기만 했다. 쓰지 않으면 소용없다.
 advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 차지하자.
 
 # THE MAP
-map.galaxies: 은하
-map.tap-galaxy: 내 별 {won}/{all}. 은하를 누르자.
+map.tap-system: 내 별 {won}/{all}. 행성계를 누르자.
+map.swipe: 내 별 {won}/{all}. 밀면 다른 은하로 간다.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
 map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.
@@ -459,6 +459,11 @@ map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
 map.you-have: 받은 보상
 map.you-get: 보상
+cloud.home: 고향
+cloud.lost: 잃어버린 것들
+cloud.swapped: 뒤바뀐 집
+cloud.far: 유난히 먼 곳
+cloud.sky: 끝없는 하늘
 
 # THE WEEKLY PLANET
 week.name: 이번 주의 별

@@ -8,7 +8,7 @@
 #   Lady       Señora                Commander  Comandante
 #   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
 #
 # One word for one thing:
@@ -83,7 +83,7 @@ key.guide: Guía
 key.title: Krateron
 key.play: Jugar
 key.free: Juego libre
-key.galaxies: Galaxias
+key.galaxy: Galaxia
 key.page-before: Anterior
 key.next-page: Siguiente
 key.find: Buscar
@@ -511,8 +511,8 @@ advice.ore: Guardaste tu mineral. En la reserva no sirve de nada.
 advice.faster: Fueron más rápidos. Mira todo el planeta y toma primero el lado vacío.
 
 # THE MAP.
-map.galaxies: Galaxias
-map.tap-galaxy: Tienes {won} de {all} planetas. Toca una galaxia.
+map.tap-system: Tienes {won} de {all} planetas. Toca un sistema solar.
+map.swipe: Tienes {won} de {all} planetas. Desliza a otras galaxias.
 map.tap-planet: Tienes {won} de {all} planetas. Toca un planeta.
 map.closed: Cerrado
 map.win-first: Gana antes: {planets}.
@@ -522,6 +522,11 @@ map.win: Gana {galaxy}
 map.win-of: Gana {needs} de {all}
 map.you-have: Tienes
 map.you-get: Consigues
+cloud.home: Hogar
+cloud.lost: Cosas perdidas
+cloud.swapped: Casas trocadas
+cloud.far: Lejísimos
+cloud.sky: Cielo abierto
 
 # THE WEEKLY PLANET
 week.name: Planeta semanal
@@ -698,7 +703,7 @@ said.speaks: {who}: {words}
 said.count: {what}: {less}.
 said.score: Puntos {score}.
 said.points: Puntos {score}
-# A planet or a galaxy: he or she.
+# A planet, a solar system or a galaxy: he or she.
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado

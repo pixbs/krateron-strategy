@@ -8,9 +8,9 @@
 #   Lady       Madame                Commander  Commandant
 #   Siren      Sirène, `elle`        Knight     Chevalier          Pilot  Pilote
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuf, Obsidian, Galène (galena), Ambre, Silex (flint), Granit. `Obsidienne` is the word, and 7 pixels too wide:
-#   on the map of galaxies three closed ones say `Gagne Obsidienne` side by side. Take it when the map gives room.
+#   on the map of a galaxy three closed ones say `Gagne Obsidienne` side by side. Take it when the map gives room.
 #
 # One word for one thing:
 #   base            base (f)               panels         panneaux (m)
@@ -84,7 +84,7 @@ key.guide: Guide
 key.title: Krateron
 key.play: Jouer
 key.free: Jeu libre
-key.galaxies: Galaxies
+key.galaxy: Galaxie
 key.page-before: Précédent
 key.next-page: Suivant
 key.find: Chercher
@@ -516,9 +516,10 @@ advice.ore: Tu as gardé ton minerai. En réserve, il ne sert à rien.
 advice.faster: Ils ont été plus rapides. Regarde toute la planète et prends d’abord le côté vide.
 
 # THE MAP.
-map.galaxies: Galaxies
-map.tap-galaxy: {won} planètes sur {all} sont à toi. Touche une galaxie.
-map.tap-galaxy won=one: {won} planète sur {all} est à toi. Touche une galaxie.
+map.tap-system: Tu as {won} planètes sur {all}. Touche un système solaire.
+map.tap-system won=one: Tu as {won} planète sur {all}. Touche un système solaire.
+map.swipe: Tu as {won} planètes sur {all}. Glisse vers d’autres galaxies.
+map.swipe won=one: Tu as {won} planète sur {all}. Glisse vers d’autres galaxies.
 map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
 map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
 map.closed: Fermée
@@ -529,6 +530,11 @@ map.win: Gagne {galaxy}
 map.win-of: Gagnes-en {needs} sur {all}
 map.you-have: Tu as
 map.you-get: À gagner
+cloud.home: Chez nous
+cloud.lost: Objets perdus
+cloud.swapped: Troc de toits
+cloud.far: Tout là-bas
+cloud.sky: Ciel ouvert
 
 # THE WEEKLY PLANET
 week.name: Planète hebdo
