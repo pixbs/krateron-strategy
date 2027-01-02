@@ -1312,7 +1312,7 @@ mod tests {
         let quick = faults("");
         assert!(quick.iter().any(|fault| fault.ends_with("turns, 10 at least")), "{quick:?}");
         assert_eq!(faults("raid"), Vec::<String>::new());
-        assert_eq!(faults("tower 36"), Vec::<String>::new());
+        assert_eq!(faults("blue 33\ntower 33"), Vec::<String>::new());
     }
 
     /// Blue cannot be beaten there, only the goal wins.
