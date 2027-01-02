@@ -135,7 +135,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 10] = [
+static FIGURES: &[Figure] = &[
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
