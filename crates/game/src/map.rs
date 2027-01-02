@@ -2252,6 +2252,27 @@ mod tests {
         }
     }
 
+    #[test]
+    fn aaa_measure() {
+        let mut told = String::new();
+        for galaxy in 0..galaxies().len() {
+            let (mut map, mut shared, mut picture) = begin(shown(planets().len(), 0), PHONE, far);
+            (0..120).for_each(|_| _ = map.frame(&mut shared, 1. / 60., &mut picture));
+            map.tap(Item::Galaxy(galaxy), &Zones::new(&PHONE), &mut shared);
+            let mut took: Vec<(u128, usize, usize)> = (0..100)
+                .map(|i| {
+                    let (known, began) = (map.grounds.len(), std::time::Instant::now());
+                    map.frame(&mut shared, 1. / 60., &mut picture);
+                    (began.elapsed().as_micros(), i, map.grounds.len() - known)
+                })
+                .collect();
+            took.sort_unstable();
+            took.reverse();
+            told += &format!("{galaxy}: {:?}\n", &took[..8]);
+        }
+        panic!("{told}");
+    }
+
     /// With all scores, all around the sun, and with all that is closed.
     fn names_apart() {
         let mut faults = std::collections::BTreeMap::new();
