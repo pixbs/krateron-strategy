@@ -73,7 +73,6 @@ How to read a page of `docs/systems`:
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
-| Kettle | Salt | yes, `kettle` |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -93,7 +92,6 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
 | Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
-| Kettle, he | a round copper kettle on the shoulders of an innkeeper, with an apron and a towel | warm, hearty, never sits down. Does not ask, he serves: one more plate, then you may go. Every complaint is hunger to him. So nobody gets away, and he does not notice | sly, hurt, in a hurry |
 
 ### Who says which "you"
 
@@ -112,7 +110,6 @@ For a language with two forms.
 | Siren | everybody | formal, to all at once, also when one is meant |
 | Pilot | everybody | formal, to his passengers as a whole. At the end to the player alone, still formal |
 | Knight | everybody | formal, with old courtesy. To his guards: a short order |
-| Kettle | everybody | close. At his table all are family |
 | Machine | | speaks to nobody |
 | The interface | the player | close, one person |
 

@@ -634,7 +634,7 @@ who.officer: Officer
 who.ticket: Officer
 who.lady: Lady
 who.commander: Commander
-# The thing that boils water on a stove, with a spout and a handle. He keeps an inn.
+# The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
 who.kettle: Kettle
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
