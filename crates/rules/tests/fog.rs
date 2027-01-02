@@ -155,6 +155,18 @@ fn the_bar_shows_what_is_known_and_the_win_the_truth() {
 }
 
 #[test]
+fn a_level_gives_land_in_the_fog_and_takes_the_fog_away() {
+    let far = steps(&[red(), 0]);
+    let given = (0..162).max_by_key(|at| far[*at]).unwrap();
+    let state = level(&format!("when round 2 give red {given}\nwhen round 3 fog off"));
+    let round = [Command::End, Command::End];
+    let state = send(&state, &round);
+    assert_eq!(seen(&state, Side::Red)[given], Seen::Now);
+    assert_eq!(known(&state, Side::Red).tiles[given], state.tiles[given]);
+    assert_eq!(send(&state, &round).fog, None);
+}
+
+#[test]
 fn without_fog_all_is_known() {
     let state = Free { size: 4, rivals: 1, sharp: 1, planet: 1 }.level().first;
     assert!(matches!(known(&state, Side::Red), std::borrow::Cow::Borrowed(_)));

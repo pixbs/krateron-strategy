@@ -738,7 +738,7 @@ const FLAT: [&str; 30] = [
     "win",
     "play",
     "again",
-    "hard",
+    "visit",
     "map",
     "galaxies",
     "galaxy",
@@ -825,7 +825,8 @@ fn moments(picture: &mut Picture) {
     cells.put(240, 50, |cell| {
         for (i, ms) in [0.0, 40.0, 160.0, 240.0].into_iter().enumerate() {
             let place = [4 + 58 * i as i32 + motion::shake(ms), 2, 52, 46];
-            Key { sign: "hard", word: "Hard", state: key::State::Dear, ..Key::default() }.draw(cell, place);
+            Key { sign: "visit", word: "Second visit", state: key::State::Dear, ..Key::default() }
+                .draw(cell, place);
         }
     });
     cells.put(240, 20, |cell| {
