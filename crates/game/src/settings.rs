@@ -492,6 +492,10 @@ impl Place for Shown {
         self.place.reword(shared, again);
     }
 
+    fn brought(&mut self, shared: &mut Shared, came: bool) {
+        self.place.brought(shared, came);
+    }
+
     fn goes_back(&self) -> bool {
         self.place.goes_back()
     }

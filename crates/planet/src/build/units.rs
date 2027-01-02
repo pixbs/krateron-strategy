@@ -14,7 +14,7 @@ use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
 use super::world::{Dress, Kind, Race, World};
 use crate::maths::{cos, sin};
-use crate::{Head, Home, Mesh, Only, Point};
+use crate::{Head, Mesh, Only, Point};
 
 /// Cosine and sine of 30 degrees, by which the frame of a tile is turned from the east.
 const TURN: [f64; 2] = [0.866_025_403_784_438_6, 0.5];
@@ -285,7 +285,7 @@ pub fn settle(world: &mut World, ground: &Mesh) {
     things.sort_unstable_by_key(|(id, _)| *id);
     for (id, things) in things {
         let (tile, mut free) = (&world.tiles[id], squad(world, id));
-        let rock = world.home == Home::Sand && world.sites[id].kind == Kind::Spires;
+        let rock = world.home.ground == crate::Ground::Sand && world.sites[id].kind == Kind::Spires;
         // Who is not at home here also keeps away from the squads beside him.
         let around = if world.sites[id].is_own() { &[][..] } else { &tile.beside };
         let land = around.iter().filter(|k| world.sites[**k].kind != Kind::Sea);
@@ -294,7 +294,7 @@ pub fn settle(world: &mut World, ground: &Mesh) {
             land.flat_map(feet).map(|at| tile.ground.flatten(sphere::unit(at))).collect();
         for feet in &mut free {
             let room = world.sites[id].dress.outfit().room;
-            *feet = nearest(&tile.outline, (world.home, rock), &things, room, *feet, &others);
+            *feet = nearest(&tile.outline, (world.home.ground, rock), &things, room, *feet, &others);
             others.push([feet.at[0], feet.at[1]]);
         }
         world.sites[id].squad = Some(free);
@@ -312,7 +312,7 @@ struct Thing {
 
 fn nearest(
     outline: &[Point2],
-    (home, rock): (Home, bool),
+    (ground, rock): (crate::Ground, bool),
     things: &[Thing],
     room: &[(Point2, f64)],
     feet: Feet,
@@ -329,7 +329,7 @@ fn nearest(
     // How much is missing until all of him has room; as soon as it is `most` or more, that is enough to know.
     // Under a crown he walks: on the planets of the races only what stands on the ground is in his way. A mushroom is too
     // low for that.
-    let crowns = !matches!(home, Home::Ice | Home::Moss);
+    let crowns = !matches!(ground, crate::Ground::Ice | crate::Ground::Moss);
     // On a rock he stands on one of its layers: only the walls between them are in his way.
     let stands = |thing: &&Thing| match rock {
         true => thing.high > thing.low + LEAN,
@@ -368,7 +368,7 @@ fn nearest(
         }
     }
     // Between two turns of the shell's skin that are too close for him he would sink in: there he stands on them.
-    let climbs = home == Home::Pearl && best.1 > TIGHT;
+    let climbs = ground == crate::Ground::Pearl && best.1 > TIGHT;
     let [x, y] = if climbs { [x, y] } else { best.0 };
     let under =
         things.iter().filter(|top| (climbs || rock || top.high <= STEP) && gap(&top.outline, [x, y]) < BOOT);

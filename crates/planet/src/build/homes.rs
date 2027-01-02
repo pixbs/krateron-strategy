@@ -14,7 +14,7 @@ use super::sphere::{Point2, Point3, SEA, Tile, add, area, inset, length, lerp, m
 use super::world::World;
 use super::{caps, crust, dunes, land, pearl, sea, storm};
 use crate::maths::{cos, sin};
-use crate::{Colour, Home, Only};
+use crate::{Colour, Ground, Only};
 
 const COS30: f64 = 0.866_025_403_784_438_6;
 /// So high flat things lie on the ground.
@@ -22,46 +22,46 @@ pub(super) const LIE: f64 = 0.03;
 
 /// Ground, shores and what lies on empty land.
 pub fn land(world: &World, maker: &mut Maker) {
-    match world.home {
-        Home::Pearl => pearl::land(world, maker),
-        Home::Moss => plain(world, maker),
-        Home::Lava => {
+    match world.home.ground {
+        Ground::Pearl => pearl::land(world, maker),
+        Ground::Moss => plain(world, maker),
+        Ground::Lava => {
             plain(world, maker);
             crust::land(world, maker);
         }
-        Home::Sand => {
+        Ground::Sand => {
             plain(world, maker);
             dunes::land(world, maker);
         }
         // its grass moves: `Storm` keeps it
-        Home::Moor => plain(world, maker),
-        Home::Ice => land::land(world, maker),
+        Ground::Moor => plain(world, maker),
+        Ground::Ice => land::land(world, maker),
     }
 }
 
 /// The water and what floats on it. Which tiles of it are frozen.
 pub fn water(world: &World, maker: &mut Maker) -> Vec<bool> {
-    match world.home {
-        Home::Pearl => pearl::water(world, maker),
-        Home::Moss => caps::water(world, maker),
-        Home::Lava => crust::water(world, maker),
-        Home::Sand => dunes::water(world, maker),
+    match world.home.ground {
+        Ground::Pearl => pearl::water(world, maker),
+        Ground::Moss => caps::water(world, maker),
+        Ground::Lava => crust::water(world, maker),
+        Ground::Sand => dunes::water(world, maker),
         // its waves move: `Storm` draws them
-        Home::Moor => bed(world, maker),
-        Home::Ice => return sea::sea(world, maker),
+        Ground::Moor => bed(world, maker),
+        Ground::Ice => return sea::sea(world, maker),
     }
     vec![false; world.tiles.len()]
 }
 
 /// What grows on some tiles that touch. False where that are the needles of ice.
 pub fn wood(world: &World, ids: &[usize], maker: &mut Maker) -> bool {
-    match world.home {
-        Home::Pearl => pearl::wood(world, ids, maker),
-        Home::Moss => caps::wood(world, ids, maker),
-        Home::Lava => crust::wood(world, ids, maker),
-        Home::Sand => dunes::wood(world, ids, maker),
-        Home::Moor => storm::wood(world, ids, maker),
-        Home::Ice => return false,
+    match world.home.ground {
+        Ground::Pearl => pearl::wood(world, ids, maker),
+        Ground::Moss => caps::wood(world, ids, maker),
+        Ground::Lava => crust::wood(world, ids, maker),
+        Ground::Sand => dunes::wood(world, ids, maker),
+        Ground::Moor => storm::wood(world, ids, maker),
+        Ground::Ice => return false,
     }
     true
 }
@@ -72,23 +72,23 @@ fn plain(world: &World, maker: &mut Maker) {
         let ground: Vec<Point3> = inset(&tile.outline, -0.02).iter().map(|p| at(tile, *p, 0.)).collect();
         maker.on(tile).face(&ground, Stuff::Ice, Top { mid: Some([0.; 3]), ..Top::default() });
         for k in (0..tile.beside.len()).filter(|k| wet(world, tile.beside[*k])) {
-            cliff(world.home, maker, tile, k);
+            cliff(world.home.ground, maker, tile, k);
         }
     }
 }
 
 /// The wall below side k of a tile: layers that run on at one height around the whole land. First those of a wall that
 /// looks right, then those of one that looks left. How deep each begins.
-fn cliff(home: Home, maker: &mut Maker, tile: &Tile, k: usize) {
+fn cliff(ground: Ground, maker: &mut Maker, tile: &Tile, k: usize) {
     use Stuff::{OfDusk, OfGlacier, OfNight, OfPale, OfShade, OfSteel};
-    let [lit, dark]: [&[(f64, Stuff)]; 2] = match home {
-        Home::Moss => [&[(0., OfPale), (1.1, OfDusk)], &[(0., OfSteel), (1.1, OfDusk)]],
-        Home::Lava => [&[(0., OfShade), (0.8, OfNight)], &[(0., OfNight)]],
-        Home::Sand => [
+    let [lit, dark]: [&[(f64, Stuff)]; 2] = match ground {
+        Ground::Moss => [&[(0., OfPale), (1.1, OfDusk)], &[(0., OfSteel), (1.1, OfDusk)]],
+        Ground::Lava => [&[(0., OfShade), (0.8, OfNight)], &[(0., OfNight)]],
+        Ground::Sand => [
             &[(0., OfGlacier), (0.8, OfShade), (1.3, OfSteel), (2.1, OfShade)],
             &[(0., OfShade), (0.8, OfNight)],
         ],
-        Home::Moor => [&[(0., OfGlacier), (0.8, OfShade)], &[(0., OfShade), (0.8, OfNight)]],
+        Ground::Moor => [&[(0., OfGlacier), (0.8, OfShade)], &[(0., OfShade), (0.8, OfNight)]],
         _ => [&[], &[]],
     };
     let (a, b) = side(tile, k);
