@@ -275,7 +275,7 @@ wins.name: あと{turns}ターンで{side}の勝ち
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
 can-win.name: 勝利できる
-can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。続けてもスコアは下がらない。
+can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。この先は何ターン続けてもスコアは下がらない。
 hold.name: 土地は十分
 hold.text: あと{turns}ターン維持すれば勝ち。
 cut.name: 土地が分断された
