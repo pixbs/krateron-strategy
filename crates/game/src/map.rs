@@ -1397,7 +1397,7 @@ impl Map {
         let lowest = space.window[1] + space.window[3];
         // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
         // Three times: one that has moved can be in the way of an earlier one, and only at last a name stands alone.
-        // The weekly planet gives way first: it is somewhere else each day.
+        // The weekly planet gives way first, and with its name alone: it is somewhere else each day, the others stay.
         let order = [week].into_iter().chain(0..week);
         for (turn, galaxy) in (0..3).flat_map(|turn| order.clone().map(move |galaxy| (turn, galaxy))) {
             let is_free = |labels: &[Label], one: &Label| {
@@ -1435,7 +1435,7 @@ impl Map {
                 // A planet has no orbit there, so its name can stand on the same line.
                 let line = [Beside::Right, Beside::Left].into_iter().filter(|_| galaxy == week);
                 let places = steps.chain(line);
-                let others = rooms.iter().filter(|room| **room > ALONE || turn == 2);
+                let others = rooms.iter().filter(|room| **room > ALONE || turn == 2 || galaxy == week);
                 let others = others.flat_map(|&room| places.clone().map(move |beside| (room, beside)));
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;

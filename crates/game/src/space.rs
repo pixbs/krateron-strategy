@@ -32,8 +32,8 @@ const FREE: [[f64; 2]; 3] = [[0., 0.36], [-0.1, 0.46], [0.1, 1.]];
 /// Where the weekly planet stands on its first day and on its last, in the first cloud and in those with a form: where it
 /// keeps clear of their suns and names. Upright, in a low window, lying.
 pub const WAYS: [[[[f64; 2]; 2]; 3]; 4] = [
-    [[[-1.35, 0.9], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
-    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.35, -0.1], [1.35, -0.1]], [[-1.2, 0.9], [1.35, -1.2]]],
+    [[[-1.35, 0.8], [1.35, 1.2]], [[-1.2, -1.05], [0.9, -1.4]], [[-1.35, 0.6], [1.35, 1.2]]],
+    [[[-1.2, 1.2], [0.9, -1.05]], [[-1.35, 0.], [1.35, 0.]], [[-1.2, 0.9], [1.35, -1.2]]],
     [[[-1.35, -0.3], [1.35, -0.15]], [[-1.2, -0.9], [0.6, -1.35]], [[-1.35, -0.6], [1.35, -1.2]]],
     [[[-1.35, 0.75], [0.9, -1.05]], [[-1.2, 0.9], [1.2, 1.5]], [[-1.35, 0.6], [1.35, -1.2]]],
 ];
@@ -925,7 +925,9 @@ fn line(
     let (across, down) = (to[0] - x, to[1] - y);
     let steps = across.abs().max(down.abs());
     for i in (0..=steps).filter(|i| i % 6 < long) {
-        let spot = [x + across * i / steps.max(1), y + down * i / steps.max(1)];
+        // Near the weekly planet its way is so long that both together are more than fits.
+        let part = |far: i32| (i64::from(far) * i64::from(i) / i64::from(steps.max(1))) as i32;
+        let spot = [x + part(across), y + part(down)];
         if !is_covered(spot) {
             picture.set(spot[0], spot[1], tone);
         }
