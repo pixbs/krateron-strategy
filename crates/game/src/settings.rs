@@ -39,6 +39,8 @@ enum Item {
     Music,
     Motion,
     Rival,
+    /// North comes up again by itself, or the planet is a free ball.
+    North,
     Language,
     /// Once, or at every visit.
     Talks,
@@ -77,7 +79,7 @@ type Seat = (Item, Group, [Cell; 2]);
 const GRID_GAP: i32 = 8;
 
 /// All keys but the star as Tab goes through them.
-const KEYS: [Seat; 9] = [
+const KEYS: [Seat; 10] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
@@ -85,14 +87,15 @@ const KEYS: [Seat; 9] = [
     (Item::Language, Group::Words, [[1, 1], [1, 1]]),
     (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
     (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
-    (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
-    (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
+    (Item::North, Group::Game, [[2, 0], [0, 10]]),
+    (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
+    (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
 ];
 
 /// The same on a device with a [`Service`].
 fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
-    let [before @ .., _, _] = KEYS;
+    let [before @ .., _, _, _] = KEYS;
     let more = [
         (Item::Service(service), Group::Game, [[2, 0], [0, 10]]),
         (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
@@ -124,6 +127,7 @@ impl Item {
             Item::Music => ("music-off", word!("key.music"), false),
             Item::Motion if shared.motion() => ("motion", word!("key.motion"), true),
             Item::Motion => ("motion-off", word!("key.motion"), false),
+            Item::North => ("north", word!("key.north"), !planet::turn::is_free()),
             Item::Rival => match settings.rival {
                 ..=1 => ("fast-1", word!("key.speed-1"), true),
                 2 => ("fast-2", word!("key.speed-2"), true),
@@ -153,6 +157,7 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::North => named!("key.north"),
             Item::Service(service) => Named::new("", service.name()),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
@@ -167,6 +172,7 @@ impl Item {
             Item::Sound => &[word!("key.sound")],
             Item::Music => &[word!("key.music")],
             Item::Motion => &[word!("key.motion")],
+            Item::North => &[word!("key.north")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
@@ -346,6 +352,7 @@ impl Page {
             Item::Sound => settings.sound = !settings.sound,
             Item::Music => settings.music = !settings.music,
             Item::Motion => settings.motion = Some(still),
+            Item::North => crate::Game::switch(0, !planet::turn::is_free()),
             Item::Talks => settings.retold = !settings.retold,
             Item::Rival => settings.rival = settings.rival % 3 + 1,
         }

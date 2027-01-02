@@ -225,6 +225,13 @@ fn sketch(which: &str, size: &str, way: &str, rest: &[&str]) -> Outcome {
             "zoom" => game.input(Input::Wheel { x: 50. * w, y: 45. * h, notches: n[0] }),
             "wait" => wait(&mut game, n[0].into()),
             "follow" => Game::switch(1, n[0] > 0.),
+            "name" => {
+                let at = game.controls().iter().position(|control| control.name.replace(' ', "-") == numbers);
+                let names = || game.controls().iter().map(|control| control.name.clone()).collect::<Vec<_>>();
+                let at = at.ok_or_else(|| format!("no {numbers} in {:?}", names()))?;
+                game.input(Input::Control(at));
+                wait(&mut game, 1.);
+            }
             "way" => Game::switch(0, n[0] > 0.),
             "slide" => (0..20).for_each(|_| {
                 game.input(Input::Slide { right: n[0] * w / 20., down: n[1] * h / 20. });

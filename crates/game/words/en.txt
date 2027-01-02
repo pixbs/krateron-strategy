@@ -149,6 +149,8 @@ key.sound: Sound
 key.music: Music
 # Whether pictures move. Room: 62 pixels, 2 rows.
 key.motion: Motion
+# Whether north comes up again after the planet was turned. Off, it stays as it was turned. Room: 59 pixels, 2 rows.
+key.north: North up
 # How fast the rivals move. Room: 59 pixels, 2 rows.
 key.speed-1: Speed 1
 key.speed-2: Speed 2

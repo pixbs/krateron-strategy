@@ -775,3 +775,15 @@ n.........n
 n.n.n.n...n
 n.........n
 nnnnnnnnnnn
+
+north 8 10
+...nn...
+..nnnn..
+.nnnnnn.
+nnnnnnnn
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
