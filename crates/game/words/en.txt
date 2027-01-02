@@ -506,6 +506,9 @@ skill.learnt: Learnt.
 skill.you-have: You have {ore}.
 skill.learn-first: Learn {skill} first.
 skill.win-planet: Win {planet} to get it.
+# Which rivals have learnt it: one by the name of its side, before several stand their stones.
+skill.has-it: {side} has it.
+skill.have-it: They have it.
 
 # What a planet gives besides skills: more choice in free play.
 gift.free: Free

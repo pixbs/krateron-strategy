@@ -395,6 +395,8 @@ skill.learnt: 배웠다.
 skill.you-have: 보유 광석 {ore}
 skill.learn-first: {skill}부터 배워야 한다.
 skill.win-planet: {planet}에서 이기면 얻는다.
+skill.has-it: {side}은 이미 배웠다.
+skill.have-it: 상대도 이미 배웠다.
 
 gift.free: 자유 대전
 gift.size-6: 크기 6

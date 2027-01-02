@@ -290,7 +290,7 @@ fn a_level_says_what_happens_midway() {
                  when land 40 colours ash\nsay midway machine calm\nsay midway3 ring alarm\n\
                  say again hood calm\nsay hardstart hood worried\nsay visit hood glad\n";
     let level = read_levels(&format!("{SMALL}{lines}hard when round 3 spires 7\n")).unwrap().remove(0);
-    let one = |when, then: &[Then]| Midway { when, then: then.to_vec() };
+    let one = |when, then: &[Then]| Midway { when, or: None, then: then.to_vec() };
     let land = [
         Then::Clear(vec![9]),
         Then::Tower(vec![8]),
@@ -315,6 +315,13 @@ fn a_level_says_what_happens_midway() {
     // One line of hard takes the place of them all, but not of the waves.
     let hard = level.hard.unwrap().first.midway;
     assert_eq!(*hard, [wave, one(When::Round(3), &[Then::Spires(vec![7])])]);
+    let level = read_levels(&format!("{SMALL}when tile 9 taken or round 4 ore red 5\nhard when never\n"))
+        .unwrap()
+        .remove(0);
+    let either = Midway { or: Some(When::Round(4)), ..one(When::Taken(9), &[Then::Ore(Side::Red, 5)]) };
+    assert_eq!(*level.first.midway, [either]);
+    assert_eq!(level.first.to_string().parse().as_ref(), Ok(&level.first));
+    assert!(level.hard.unwrap().first.midway.is_empty());
 
     let wrong = |line: &str| read_levels(&format!("{SMALL}{line}")).unwrap_err().to_string();
     assert_eq!(

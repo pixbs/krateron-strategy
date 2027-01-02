@@ -111,7 +111,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Bellows | Clay: a smith of heavy armour | `bellows` |
 | Cage | Agate: the guard of a bird that is out | `cage` |
 | Plug | Coral: the exchange | `plug` |
-| The other Ring | Garnet: the other half of basalt | as Ring, its light blue |
+| The other Ring | Garnet: the other half of basalt | yes, `other`: as Ring, its light blue |
 
 The four names are working names. The drawings: `art/source/characters`.
 
