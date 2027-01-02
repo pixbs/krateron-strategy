@@ -607,6 +607,8 @@ logbook.lady.1: Ohne Sie sähe man mehr.
 logbook.lady.2: Ein wenig weiter links. Ja. Man gewöhnt sich an Sie.
 logbook.commander.1: Haben Sie unsere Mauern gesehen? Bitte, in aller Ruhe.
 logbook.commander.2: Seite zwei von neunzig. Welcher Turm gefiel Ihnen am besten?
+logbook.siren.1: Achtung. Bitte lesen Sie diese Seite in Ruhe.
+logbook.siren.2: Achtung. Alles ist ruhig. Falls sich das ändert, sage ich Bescheid.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
 logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.

@@ -794,6 +794,10 @@ logbook.lady.2: A little to the left. Yes. One gets used to you.
 logbook.commander.1: Have you seen our walls? Please, take your time.
 # He wrote down ninety pages of questions about the attack.
 logbook.commander.2: Page two of ninety. Which tower did you like best?
+# She speaks in warnings, to everybody at once, about a page too.
+logbook.siren.1: Attention. Please read this page calmly.
+# After Slate. She has nothing to warn of and says so.
+logbook.siren.2: Attention. All is quiet. I will tell you if that changes.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.
