@@ -2,7 +2,7 @@
 //! and when.
 
 use planet::build::world::Race;
-use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies};
+use rules::{Cover, Figure, Free, Galaxy, Level, Mood, Say, Side, galaxies, sky};
 
 use crate::free;
 use crate::play::{figure, line};
@@ -36,11 +36,25 @@ impl Page {
 const NEWS: &str = "news";
 
 pub(crate) fn planet(id: u32) -> &'static str {
-    words::seen(&format!("planet.{id}")).unwrap_or_default()
+    let name = match sky::Place::of(id) {
+        Some(place) => format!("sky.{}.name.{}", place.wish().id, place.name()),
+        None => format!("planet.{id}"),
+    };
+    words::seen(&name).unwrap_or_default()
 }
 
 pub(crate) fn galaxy(galaxy: &Galaxy) -> &'static str {
-    words::seen(&format!("galaxy.{}", galaxy.id)).unwrap_or_default()
+    let name = match sky::name_of(&galaxy.id) {
+        Some(at) => format!("sky.sun.{}", at + 1),
+        None => format!("galaxy.{}", galaxy.id),
+    };
+    words::seen(&name).unwrap_or_default()
+}
+
+/// The name in the file under which a planet has its card and what is said on it.
+fn of(level: &Level) -> String {
+    sky::Place::of(level.id)
+        .map_or_else(|| format!("planet.{}", level.id), |place| format!("sky.{}", place.wish().id))
 }
 
 /// One line by its name in the file, for the scenes.
@@ -64,7 +78,7 @@ fn bought(own: Race) -> (&'static str, Value) {
 
 /// What the map says of a planet, to a player with these buildings. `|` breaks the line.
 pub(crate) fn card(level: &Level, own: Race) -> String {
-    words::told(&format!("planet.{}.card", level.id), &[bought(own)]).unwrap_or_default()
+    words::told(&format!("{}.card", of(level)), &[bought(own)]).unwrap_or_default()
 }
 
 /// What the map says of a planet that was won, by who lives there. None: its card stays.
@@ -79,7 +93,8 @@ fn says<'a>(level: &'a Level, moment: &'a str) -> impl Iterator<Item = (String, 
     // These two stand at the top of a galaxy and are said on all its planets.
     let of = match whole.filter(|_| matches!(moment, "begin" | "loss")) {
         Some(galaxy) => format!("galaxy.{}", galaxy.id),
-        None => format!("planet.{}", level.id),
+        None if moment == "begin" => "sky".into(),
+        None => of(level),
     };
     let says = (1..).zip(level.says.iter().filter(move |say| say.moment == moment));
     says.map(move |(at, say)| (format!("{of}.{moment}.{at}.{}", say.who), say))

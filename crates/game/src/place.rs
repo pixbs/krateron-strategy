@@ -143,6 +143,7 @@ impl Shared {
             last: save.playing.as_ref().map(Match::level),
             save,
         };
+        new.save.reach();
         new.set_free(new.last.and_then(Free::of));
         new.levels.extend(new.last.and_then(week::of).map(weekly));
         new.settle();
@@ -232,6 +233,7 @@ impl Shared {
             (self.save.outside, self.save.round) = (false, 0);
         }
         self.save.anew();
+        self.save.reach();
         self.news = None;
         self.output.save = Some(self.save.to_string());
         self.set_free(None);

@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use game::{Score, first_view};
 use rivals::Mind;
+use rules::sky::{self, Aim, Place};
 use rules::{
     Command, Cover, Event, Fog, Free, Goal, Level, Logic, Purchase, Random, Rival, Seen, Side, Skill, State,
     Tile, TileId, Useful, apply, forecast, galaxies, known, learnable, legal, neighbours, planets, realm,
@@ -34,6 +35,27 @@ const SECONDS: [u64; 2] = [50, 20];
 const FREE: u32 = 100;
 /// Matches on the planet of each week.
 const WEEK: u32 = 40;
+/// Size, rivals and how sharp they are on the planets of the open sky, from the first ones to those where it stays. Where
+/// a planet stands on it: [`step`].
+const LADDER: [(u32, u32, u32); 10] = [
+    (4, 1, 2),
+    (5, 1, 2),
+    (4, 2, 2),
+    (5, 2, 2),
+    (4, 1, 3),
+    (5, 1, 3),
+    (6, 2, 2),
+    (6, 1, 3),
+    (5, 2, 3),
+    (6, 3, 2),
+];
+/// Galaxies of the open sky with maps of their own, the maps that are tried for a planet at most, and the matches of a
+/// first look at each and of the one that is taken.
+const GALAXIES: u32 = 16;
+const TRIED: u32 = 60;
+const LOOKS: [u32; 2] = [6, 40];
+/// A map that the good bot wins sooner is no match.
+const SOON: u32 = 10;
 /// A rival that weighs its own gain and the loss of others alike.
 const GOOD: Rival = Rival { side: Side::Red, hostility: 50, logic: Logic::Greedy };
 /// How much better a tower makes the position before the good bot builds it: 2 ore. With less it won less often.
@@ -255,7 +277,7 @@ pub fn run(words: &[&str]) -> Outcome {
             .transpose()
     };
     let Some((&word, rest)) = words.split_first() else { return play_planets(&finished(), None, SECONDS[1]) };
-    let games = number(rest.first())?;
+    let games = number(rest.first().filter(|word| **word != "find"))?;
     match word {
         "skills" => {
             for size in Free::digits(&[]) {
@@ -272,6 +294,11 @@ pub fn run(words: &[&str]) -> Outcome {
             Ok(())
         }
         "weeks" => play_weeks(games.unwrap_or(WEEK)),
+        "sky" if rest == ["find"] => {
+            find_sky();
+            Ok(())
+        }
+        "sky" => play_sky(games.unwrap_or(LOOKS[1])),
         "towers" => {
             play_towers(games.unwrap_or(FREE));
             Ok(())
@@ -575,6 +602,114 @@ fn play_weeks(games: u32) -> Outcome {
         println!("{}  {won:>3} %, {turns:>2} turns  {line:<24} {verdict}", level.id);
     }
     if failed == 0 { Ok(()) } else { Err(format!("FAIL: {failed} of {}", levels.len())) }
+}
+
+/// Where a planet of the open sky stands on the ladder: a step farther every second galaxy, and the later ones of a
+/// galaxy and of a system are farther.
+fn step(place: Place) -> usize {
+    let far = place.galaxy.min(8) / 2 + u32::from(place.system > 0) + place.system / 3 + 2 * place.planet;
+    (far as usize).min(LADDER.len() - 1)
+}
+
+/// The good bot and who does nothing on a planet of the open sky, and what is wrong with it.
+fn on_sky(level: &Level, games: u32) -> (Played, Vec<String>) {
+    let good = Played::of(shared(games, None, |game| one_game(level, Bot::Good, seed(level.id, game), MOST)));
+    let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
+    let mut faults = Vec::new();
+    // Of a few matches one more or less says little.
+    let least = if games < LOOKS[1] { 50 } else { 60 };
+    for (is_wrong, fault) in [
+        (won < least, "wins too few"),
+        (turns < SOON, "won at once"),
+        (turns > LONG, "takes too long"),
+        (good.empty * 10 > good.turns, "too many empty turns"),
+    ] {
+        faults.extend(is_wrong.then(|| fault.to_owned()));
+    }
+    (good, faults)
+}
+
+/// The clock: a rival wins if nobody plays. Where all has to be taken none of them can.
+fn has_clock(level: &Level, games: u32) -> bool {
+    let idle = |game| one_game(level, Bot::Nobody, seed(level.id, game), IDLE + 10).lost.len() == 1;
+    matches!(level.first.goal, Goal::Land { percent: 100, .. }) || shared(games, None, idle).iter().all(|lost| *lost)
+}
+
+/// How much is asked for where ore, energy or time wins, from little to much.
+fn amounts(aim: Aim, size: u32) -> Vec<u32> {
+    match aim {
+        Aim::Land | Aim::Base => vec![0],
+        Aim::Ore => (0..5).map(|more| 8 + 4 * (size - 4) + 3 * more).collect(),
+        Aim::Energy => (0..5).map(|more| 14 + 6 * (size - 4) + 4 * more).collect(),
+        Aim::Hold => vec![12 + 2 * (size - 4), 10 + 2 * (size - 4)],
+    }
+}
+
+/// Looks for a map for each planet of the open sky and prints `levels/sky-maps.txt`.
+fn find_sky() {
+    let phone = screen("phone").expect("a phone is known");
+    for place in (0..GALAXIES).flat_map(Place::all) {
+        let (size, rivals, sharp) = LADDER[step(place)];
+        let mut random = Random((place.id().wrapping_mul(0x9e37_79b9)) as i32);
+        let all: Vec<u32> = (0..10_000).collect();
+        let found = (0..TRIED).find_map(|_| {
+            let free = Free { size, rivals, sharp, planet: random.pick(&all) };
+            amounts(place.wish().aim, size).into_iter().find_map(|much| {
+                let level = place.on(free, 20, much);
+                let view = first_view(&level, &phone);
+                let is_fine = |games| {
+                    let (good, faults) = on_sky(&level, games);
+                    faults.is_empty().then_some(good)
+                };
+                if !view.seen || view.tile < 44. || is_fine(LOOKS[0]).is_none() || !has_clock(&level, 3) {
+                    return None;
+                }
+                let good = is_fine(LOOKS[1])?;
+                Some((free, quarter(&good.won).unwrap_or(0), much))
+            })
+        });
+        match found {
+            Some((free, par, much)) => println!("{} {par} {much}", free.number()),
+            None => println!("# none: {place:?} {:?} {size} {rivals} {sharp}", place.wish().aim),
+        }
+    }
+}
+
+/// The planets of the open sky that have maps of their own, so many matches each.
+fn play_sky(games: u32) -> Outcome {
+    println!("system  planet  goal    size sides  good bot             par                      ");
+    let mut failed = 0;
+    let (mut won, mut lost, mut all, mut aims) = (0, 0, 0, std::collections::BTreeMap::new());
+    for place in (0..sky::measured()).flat_map(Place::all) {
+        let level = place.level();
+        let (good, mut faults) = on_sky(&level, games);
+        let (line, wrong) = par(&level, quarter(&good.won));
+        faults.extend(wrong);
+        if !has_clock(&level, 3) {
+            faults.push("nobody else wins".into());
+        }
+        let aim = place.wish().aim;
+        let is_early = place.galaxy * sky::SYSTEMS + place.system < 50;
+        if is_early {
+            (won, lost, all) = (won + good.won.len(), lost + good.lost.len(), all + good.games);
+            *aims.entry(format!("{aim:?}")).or_insert(0) += 1;
+        }
+        failed += u32::from(!faults.is_empty());
+        println!(
+            "{:>6}  {:<22} {:<6} {:>2} {:>2}  {:>3} % won, {:>3} % lost, {:>2} turns  {line:<24} {}",
+            place.galaxy * sky::SYSTEMS + place.system + 1,
+            place.wish().id,
+            format!("{aim:?}"),
+            level.first.n,
+            level.first.sides.len(),
+            good.percent(&good.won),
+            good.percent(&good.lost),
+            middle(&good.won).unwrap_or(0),
+            if faults.is_empty() { "pass".into() } else { format!("FAIL {}", faults.join(", ")) },
+        );
+    }
+    println!("the first 50 systems: {all} matches, {won} won, {lost} lost. Planets by goal: {aims:?}");
+    if failed == 0 { Ok(()) } else { Err(format!("FAIL: {failed}")) }
 }
 
 /// What greedy sides learn in a level with skills, and whether it pays: the limits of `docs/more.md`.

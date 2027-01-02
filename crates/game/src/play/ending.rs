@@ -11,7 +11,8 @@ use planet::Frame as Free;
 use planet::build::marks::Marks;
 use planet::build::world::Race;
 use rules::{
-    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, weekly,
+    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, sky,
+    weekly,
 };
 
 use super::figure::{self, Turns};
@@ -439,7 +440,7 @@ fn corner(page: Option<Skill>) -> i32 {
 /// Which galaxies are open, by their names.
 fn open(shared: &Shared) -> Vec<&'static str> {
     let is_open = |galaxy: &&rules::Galaxy| shared.save.galaxies_won(galaxy) >= galaxy.needs;
-    galaxies().iter().filter(is_open).map(story::galaxy).collect()
+    sky::galaxies().iter().filter(is_open).map(story::galaxy).collect()
 }
 
 /// What a win brought beside its score: what is said of it on the receipt.
@@ -533,7 +534,7 @@ impl Ending {
             coins: [shared.save.coins(), shared.save.all_coins()],
             opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
             tells,
-            coin: !shared.save.hard.contains_key(&level.id),
+            coin: level.id < sky::SKY && !shared.save.hard.contains_key(&level.id),
         };
         let more = ring_tells(shared);
         shared.output.save = Some(shared.save.to_string());

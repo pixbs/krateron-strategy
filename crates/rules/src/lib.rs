@@ -11,6 +11,7 @@ mod make;
 mod midway;
 mod random;
 mod skill;
+pub mod sky;
 mod state;
 mod text;
 mod tie;

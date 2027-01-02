@@ -493,6 +493,7 @@ impl Game {
         (self.there, self.given) = (Some(there.progress()), None);
         let before = News::count(&shared.save).0;
         shared.save.meet(there);
+        shared.save.reach();
         if News::count(&shared.save).0 > before {
             shared.news = Some(if before == 0 { News::First } else { News::More });
         }

@@ -88,25 +88,34 @@ impl Free {
 
     /// The planet, the same everywhere.
     pub fn level(self) -> Level {
-        let (n, number) = (self.size as usize, self.number());
-        let mut random = Random(number.wrapping_mul(0x9e37_79b9) as i32);
-        let map = Map::new(n, self.rivals as usize + 1, &mut random);
-        let sides: &[&str] = match self.rivals {
+        self.told(self.number(), "goal land 60 turns 3\n")
+    }
+
+    /// Who plays there, red first.
+    pub(crate) fn sides(self) -> &'static [&'static str] {
+        match self.rivals {
             1 => &["red", "blue"],
             2 => &["red", "yellow", "green"],
             _ => &["red", "yellow", "green", "blue"],
-        };
+        }
+    }
+
+    /// The same land as another level: its number, and its goal and all else that is not land.
+    pub(crate) fn told(self, id: u32, more: &str) -> Level {
+        let n = self.size as usize;
+        let mut random = Random(self.number().wrapping_mul(0x9e37_79b9) as i32);
+        let map = Map::new(n, self.rivals as usize + 1, &mut random);
         let (logic, hostility) = SHARP[self.sharp as usize - 1];
         let logic = name(&LOGICS, logic);
         let list =
             |tiles: &mut dyn Iterator<Item = TileId>| tiles.map(|at| format!(" {at}")).collect::<String>();
         let marked = |marks: &[bool]| list(&mut (0..marks.len()).filter(|at| marks[*at]));
         let mut text = format!(
-            "level {number}\nplanet {n}\nallow unit\nskills {SKILLS}\nspread 10\ngoal land 60 turns 3\nland{}\nspires{}\n",
+            "level {id}\nplanet {n}\nallow unit\nskills {SKILLS}\nspread 10\nland{}\nspires{}\n{more}",
             marked(&map.land),
             marked(&map.spires),
         );
-        for (side, home) in sides.iter().zip(&map.homes) {
+        for (side, home) in self.sides().iter().zip(&map.homes) {
             let [base, unit] = *home;
             let own = list(&mut neighbours(n, base).iter().copied().chain([base]));
             text += &format!("{side}{own}\nbase {base}\n{side} rank1 {unit}\n");
