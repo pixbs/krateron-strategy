@@ -1,0 +1,428 @@
+sound on
+music on
+motion system
+rival 1
+language system
+talks once
+service never
+free 4110001
+told
+chosen keep-planet saucer-units
+rules 13
+map 2
+open 31
+found rank2 panels drill harvest deep free
+bought keep-planet 4
+bought saucer-units 6
+done base cut land late moved skill three whole
+count spires 19
+days 20821
+best 31 88
+best 32 100
+best 33 97
+best 34 100
+best 38 92
+best 39 25
+best 47 100
+best 48 100
+best 49 100
+best 50 10
+hard 31 100
+hard 47 10
+won 31
+planet 2
+sides red blue
+allow unit
+skills red rank2 panels drill harvest deep
+spread 0
+goal land 60 turns 1
+turn 2 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 0
+earned 3 0 0 2
+streak 1 0 0 0
+since 3
+land 0 2-4 6 8-9 11-12 15-16 18-19 21
+red 0 6 8-9 11 16 18-19 21
+blue 2-4 12 15
+base 0@0 2@0
+red rank1 11@0! 19@0! 21@1!
+blue rank1 3@0 12@0! 15@1!
+store 0 2 17
+store 2 1 12
+.
+won 32
+planet 3
+sides red blue
+allow unit
+skills red rank2
+learnt red rank2
+spread 0
+goal land 60 turns 2
+turn 4 red
+random -1327612537
+winner red
+taken 1 0 0 0
+lost 0 0 0 2
+earned 11 0 0 7
+streak 2 0 0 0
+since 5
+land 1-2 4-7 10 16-17 19-21 23 28-30 41-43 72-73 88
+red 1-2 4 6-7 10 23 28-30 41-43 72-73 88
+blue 5 16-17 19-21
+base 5@3 16@0 42@0
+drill 88
+spires 21 73
+red rank1 10@0! 88@3
+red rank2 1@0! 6@0!
+blue rank1 20@0!
+store 5 1 3
+store 16 3 20
+store 42 5 13
+.
+won 33
+planet 3
+sides red blue
+allow unit
+skills red rank2 panels
+skills blue rank2
+learnt red rank2 panels
+spread 0
+goal land 60 turns 2
+turn 3 red
+random -631835670
+winner red
+taken 0 0 0 0
+lost 1 0 0 0
+earned 16 0 0 3
+streak 2 0 0 0
+since 4
+land 0-1 4 6-11 13 15-17 19 22-23 25 29 40-44 46 48 88
+red 1 4 6-10 13 29 40-44 46 48 88
+blue 0 11 17 19 22-23 25
+base 0@0 9@0
+drill 43-44
+red rank1 10@0! 13@0! 88@2
+red rank2 1@0!
+blue rank1 19@0! 22@0!
+store 0 3 23
+store 9 6 10
+.
+won 34
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+turn 7 red
+random 0
+winner red
+taken 0 0 0 0
+lost 0 0 0 3
+earned 7 0 0 6
+streak 2 0 0 0
+since 7
+land 0-4 6-7 9 11-13 16-17 19 21-23 25 32-33 35 39 45-46 55 58 60-61 68-69 148
+red 0-4 6-7 9 11-13 16-17 19 21-23 25 35 39 45 55 58 60-61
+base 35@0
+red rank1 13@0! 21@4!
+red rank2 60@0! 61@0!
+store 35 3 73
+.
+won 38
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill
+skills blue drill harvest
+learnt red rank2 drill
+learnt blue drill harvest
+spread 10
+goal land 60 turns 3
+turn 6 red
+random 1575801025
+winner red
+taken 3 0 0 0
+lost 0 0 0 7
+earned 11 0 0 28
+streak 3 0 0 0
+since 7
+land 0-13 15-17 19-26 29 32 35-36 39 45-46 55 58-62 65 68 148
+red 0-13 15 17 19-22 24-26 35-36 39 45-46 59 61-62 65 68 148
+blue 23 55 58 60
+base 17@5 23@5
+drill 60 148
+spires 12 46
+red rank1 15@0! 19@0! 20@0! 59@0
+red rank2 21@0!
+blue rank1 55@0
+store 17 4 116
+store 23 3 26
+.
+won 39
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill harvest
+skills blue drill harvest deep
+learnt red rank2 drill
+learnt blue drill harvest deep
+spread 10
+goal ore 12
+turn 10 red
+random -63941197
+winner red
+taken 5 0 0 0
+lost 5 0 0 18
+earned 35 0 0 61
+streak 0 0 0 0
+since 11
+land 0-9 11-13 15-17 19 21-26 35-36 39 59-62 148
+red 0-9 11-13 15-17 19 21-26 35-36 39 59-62 148
+base 61@2
+panels 36 39
+drill 9 24 26
+red rank1 7@3 8@6! 11@6
+red rank2 59@5! 62@3! 148@3!
+store 61 10 108
+.
+won 47
+planet 3
+sides red blue
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+turn 4 red
+random 0
+winner red
+taken 1 0 0 0
+lost 0 0 0 2
+earned 4 0 0 3
+streak 3 0 0 0
+since 4
+land 0-3 6 8-10 13 16 22-25 29-30 40 42-43 46
+red 0-3 6 9-10 13 16 22-25 29-30 40 42-43 46
+base 0@0
+red rank1 42@0! 46@0!
+red rank2 9@0! 40@0!
+store 0 2 37
+.
+won 48
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill
+skills blue panels
+learnt red rank2
+learnt blue panels
+spread 15
+goal energy 13
+turn 5 red
+random -703353167
+winner red
+taken 1 0 0 0
+lost 0 0 0 5
+earned 5 0 0 4
+streak 0 0 0 0
+since 5
+land 0-13 15-17 19-25 29 35 45 58 60-61 65
+red 0-1 3-5 7 11 13 15-16 19 22 24-25 29 35 45 60 65
+base 35@0
+spires 2 6 8-10 16-17 20-24 58 61
+red rank1 4@0! 13@0! 15@2!
+red rank2 60@0!
+store 35 3 41
+.
+won 49
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 70 turns 3
+turn 5 red
+random 0
+winner red
+taken 1 0 0 0
+lost 0 0 0 1
+earned 6 0 0 5
+streak 3 0 0 0
+since 5
+land 0-4 6-7 9-11 16 19-20 22-23 25-26 35-36 39-40 42 59-62 147-149
+red 0-3 6-7 9-11 16 19-20 22-23 25-26 35-36 39-40 42
+blue 4 59-62 147-149
+base 35@0 60@0
+tower 62
+red rank1 6@0 11@0
+red rank2 3@0 10@2
+blue rank1 147@4
+blue rank2 4@0
+store 35 2 81
+store 60 1 28
+.
+won 50
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill harvest
+skills blue rank2 drill harvest deep
+learnt red rank2 panels drill
+learnt blue rank2 drill harvest deep
+spread 5
+goal land 60 turns 3
+turn 26 red
+random -127882394
+winner red
+taken 12 0 0 4
+lost 12 0 0 25
+earned 121 0 0 224
+streak 3 0 0 0
+since 27
+land 0-1 3 5 7 9-10 12-15 17 19-20 22-23 25-28 30-32 35-38 40-44 46-50
+red 0-1 3 5 7 9-10 12-15 17 19-20 22-23 26 30 32 35-38 46-50
+blue 27-28 31 41-44
+base 28@26 48@24
+panels 46
+drill 5 13 22 31 38
+red rank1 19@25!
+red rank2 17@18! 26@10! 30@9! 32@18! 37@23!
+blue rank1 44@23
+blue rank2 41@10!
+store 28 18 23
+store 48 9 150
+.
+left 9002974 looks basalt/saucer basalt/basalt basalt/basalt shell/shell planet lava
+unit 67 65
+unit 3 65
+move 8 22
+end
+unit 34 29
+unit 98 29
+move 15 1
+end
+move 67 60
+move 3 2
+move 22 7
+end
+move 1 19
+move 34 22
+move 98 31
+end
+move 60 1
+move 7 15
+move 2 16
+end
+unit 33 29
+move 31 96
+end
+move 16 25
+.
+match 36 hard easier looks basalt/saucer basalt/basalt basalt/basalt tether/tether planet moor found rank2 panels drill harvest deep
+unit 0 2
+unit 4 2
+move 20 60
+move 1 148
+rank 3
+end
+learn 15 rank2
+rank 35
+unit 36 15
+unit 23 24
+move 59 22
+unit 19 24
+move 26 1
+learn 15 drill
+end
+move 148 59
+move 3 1
+move 60 58
+move 4 10
+end
+move 19 16
+move 22 45
+move 35 3
+move 23 4
+end
+unit 23 20
+rank 58
+rank 10
+move 59 62
+move 1 5
+end
+move 16 1
+rank 4
+move 3 6
+move 36 5
+move 45 7
+end
+unit 22 2
+move 58 1
+move 23 19
+move 62 65
+end
+move 6 2
+move 5 8
+move 7 61
+move 4 60
+end
+move 22 16
+rank 19
+move 1 22
+move 65 24
+end
+move 60 148
+drill 6
+move 8 65
+move 2 11
+move 61 10
+end
+move 24 29
+move 22 2
+move 19 60
+move 16 61
+end
+move 65 9
+drill 8
+move 11 0
+end
+move 2 8
+move 60 15
+rank 29
+move 61 4
+end
+move 0 1
+drill 0
+end
+move 8 65
+move 29 3
+move 15 11
+move 4 148
+end
+rank 10
+unit 19 5
+move 1 2
+end
+move 3 19
+move 65 1
+move 11 7
+end
+move 2 15
+move 10 29
+rank 9
+end
+move 7 5
+move 19 2
+.

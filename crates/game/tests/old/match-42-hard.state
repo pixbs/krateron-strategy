@@ -1,0 +1,34 @@
+planet 5
+sides red yellow green
+allow unit
+skills red rank2 panels drill harvest deep
+skills yellow rank2 drill
+skills green rank2 drill
+learnt red rank2 drill
+learnt yellow rank2 drill
+learnt green rank2 drill
+spread 10
+goal land 55 turns 3
+turn 9 red
+random 1064271449
+taken 0 1 0 0
+lost 1 0 1 0
+earned 21 21 15 0
+streak 0 0 0 0
+since 10
+land 0-1 4-6 10 18-24 26-37 41-42 45-46 51-54 56-58 60 66-75 81 85-86 88-94 96-107 111-112 115-116 223-226 229-230 232-233
+red 4-5 10 22 26-28 30-31 33-35 86 88-94 96-104 107 111 223-226 229-230 232-233
+yellow 6 18 20 37 52-54 56-58 60 66-75 105 115
+green 23-24 29 36 41-42 45-46 51 81 85
+base 23@7 70@0 101@0
+drill 53 58 100
+spires 0-1 10 36 45 91-92 112
+red rank1 26@0 30@8
+red rank2 27@0 28@0! 111@0!
+yellow rank1 37@8! 54@6! 60@3!
+yellow rank2 115@0!
+green rank1 51@7!
+green rank2 41@6! 85@3!
+store 23 2 65
+store 70 6 85
+store 101 3 146

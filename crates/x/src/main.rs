@@ -74,6 +74,9 @@ fn main() -> ExitCode {
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
         ["pictures"] => pictures::run(),
         ["pictures", "page", ref rest @ ..] => pictures::page(rest.first().copied()),
+        ["scenes", "save", name, size, language] => {
+            open::save(name, size, Box::leak(language.to_owned().into_boxed_str()))
+        }
         ["scenes", "open", size, language, ref ids @ ..] => {
             open::run(size, Box::leak(language.to_owned().into_boxed_str()), ids)
         }

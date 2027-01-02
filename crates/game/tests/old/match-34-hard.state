@@ -1,0 +1,27 @@
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill harvest deep
+skills blue rank2
+learnt red rank2
+learnt blue rank2
+spread 0
+goal land 60 turns 3
+turn 9 blue
+random 0
+winner blue
+taken 0 0 0 3
+lost 5 0 0 1
+earned 9 0 0 9
+streak 0 0 0 3
+since 9
+land 0-4 6-7 9 11-13 16-17 19 21-23 25 32-33 35 39 45-46 55 58 60-61 68-69 148
+red 0-1 6 9 25 35 39 45
+blue 2-4 7 11-13 16-17 19 21-23 32 46 55 58 60-61 68-69 148
+base 35@0 60@0
+red rank1 0@8!
+red rank2 1@0!
+blue rank1 16@4!
+blue rank2 12@0! 46@1!
+store 35 1 63
+store 60 3 120

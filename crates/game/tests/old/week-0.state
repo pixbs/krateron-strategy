@@ -1,0 +1,25 @@
+planet 4
+sides red blue
+allow unit
+skills rank2 rank3 panels crossing again drill harvest deep tower high
+learnt red rank2
+learnt blue drill
+spread 10
+goal land 60 turns 3
+turn 9 red
+random -368775115
+taken 1 0 0 0
+lost 0 0 0 4
+earned 9 0 0 9
+streak 0 0 0 0
+since 10
+land 0-13 15-17 19-26 29-37 45-46 48 55-62 65-70 72 92 95-96 98-99 121 150-152
+red 0-2 7-8 11 13 15-16 19-20 22-26 29 58-60 62 65-66 68 70 151
+blue 17 21 30-32 34 55-57 98-99
+base 17@7 65@0
+spires 3 5-6 9 12 21-22 55-56
+red rank1 24@0 58@0!
+red rank2 59@0!
+blue rank1 99@8!
+store 17 2 100
+store 65 4 133

@@ -16,6 +16,8 @@ mod languages;
 mod logbook;
 mod map;
 pub mod match_;
+#[cfg(test)]
+mod old;
 mod music;
 mod near;
 mod place;

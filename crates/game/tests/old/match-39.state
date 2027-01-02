@@ -1,0 +1,29 @@
+planet 4
+sides red blue
+allow unit
+skills red rank2 panels drill harvest deep
+skills blue drill harvest deep
+learnt red rank2
+learnt blue drill harvest deep
+spread 10
+goal ore 12
+turn 9 red
+random -1263671340
+taken 7 0 0 0
+lost 3 0 0 14
+earned 34 0 0 53
+streak 0 0 0 0
+since 10
+land 0-9 11-13 15-17 19 21-26 35-36 39 59-62 148
+red 0-5 7 12-13 15-17 19 21-26 35-36 39 59 148
+blue 8 11 60-62
+base 8@1 12@5 15@8 59@2
+panels 36 39
+drill 11 26 62
+red rank1 2@8 4@9! 23@0
+red rank2 7@5! 13@0 24@1 148@5
+blue rank1 60@6!
+store 8 12 1
+store 12 2 10
+store 15 2 95
+store 59 0 0

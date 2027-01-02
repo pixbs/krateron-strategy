@@ -174,3 +174,49 @@ fn system(id: &str) -> String {
     name[..1].make_ascii_uppercase();
     name
 }
+
+/// What somebody with the save of 1.5.0 sees, as one sheet.
+pub fn save(name: &str, size: &str, language: &'static str) -> Outcome {
+    game::speak(language);
+    let text = fs::read_to_string(root().join(format!("crates/game/tests/old/{name}.save"))).map_err(|why| why.to_string())?;
+    let mut walk = Walk::open(&text, size, language);
+    let mut shots = vec![walk.shot("title")];
+    println!("{:?}", walk.names());
+    walk.game.input(Input::Key(Key::Accept));
+    walk.wait(4.);
+    shots.push(walk.shot("first key"));
+    println!("{:?}", walk.names());
+    if walk.has("Pause") && walk.has("End turn") {
+        walk.press("Pause");
+        walk.wait(1.);
+        shots.push(walk.shot("pause"));
+        walk.press("Map");
+        walk.wait(3.);
+    }
+    shots.push(walk.shot("map"));
+    println!("{:?}", walk.names());
+    for key in ["Back", "Galaxy"] {
+        if walk.has(key) {
+            walk.press(key);
+            walk.wait(3.);
+            shots.push(walk.shot(key));
+            println!("{:?}", walk.names());
+        }
+    }
+    for key in ["Lost things", "Home"] {
+        if walk.has(key) {
+            walk.press(key);
+            walk.wait(3.);
+            shots.push(walk.shot(key));
+        }
+    }
+    walk.press("Coins");
+    walk.wait(2.);
+    shots.push(walk.shot("store"));
+    walk.game.input(Input::Key(Key::Back));
+    walk.wait(2.);
+    walk.press("Free play");
+    walk.wait(3.);
+    shots.push(walk.shot("free play"));
+    sheet(&format!("save-{name}-{size}-{language}"), 5, &shots)
+}
