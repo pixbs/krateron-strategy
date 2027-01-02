@@ -107,6 +107,8 @@ impl From<Race> for Look {
 pub enum Pose {
     Ready,
     Done,
+    /// One of the three, without his head: for a picture of what he wears.
+    Alone,
     /// Bought. The number is that of the picture; [`super::acts::pictures`] says how many there are.
     Rising(u8),
     /// A rank higher. The rank is the new one.
