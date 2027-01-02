@@ -1153,6 +1153,21 @@ nnnnnnn.nn.
 ..nnnnnnn..
 ...........
 
+떠 11 13
+...........
+nnnnnnnn.nn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nn.nn.nnnnn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nn.nn....nn
+nnnnnnnn.nn
+.........nn
+...........
+
 떼 11 13
 ...........
 nnnnnn.n.nn
@@ -1511,21 +1526,6 @@ nn....nn.n.
 nn....nn.n.
 nnnnnnnn.n.
 .........n.
-...........
-
-막 11 13
-...........
-nnnnnnn.nn.
-nn...nn.nn.
-nn...nn.nnn
-nn...nn.nn.
-nn...nn.nn.
-nnnnnnn.nn.
-...........
-.nnnnnnnnnn
-.........nn
-.........nn
-.........nn
 ...........
 
 만 11 13
@@ -2938,21 +2938,6 @@ nnnnnnnnnnn
 .....nn....
 ...........
 
-워 11 13
-...........
-..nnnn...nn
-.nn...nn.nn
-.nn...nn.nn
-.nn...nn.nn
-..nnnn...nn
-.........nn
-nnnnnnnn.nn
-...nn....nn
-...nn.nnnnn
-...nn....nn
-...nn....nn
-...........
-
 원 11 13
 ...........
 ..nnnn...nn
@@ -3416,6 +3401,21 @@ nnnnnnnnnnn
 .nn......nn
 .nn......nn
 .nnnnnnnnnn
+...........
+
+종 11 13
+...........
+.nnnnnnnnn.
+.....n.....
+...nn.nn...
+.nn.....nn.
+.....n.....
+nnnnnnnnnnn
+...........
+..nnnnnnn..
+.n.......n.
+.n.......n.
+..nnnnnnn..
 ...........
 
 좋 11 13

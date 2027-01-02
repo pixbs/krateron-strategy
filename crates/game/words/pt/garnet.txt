@@ -39,7 +39,7 @@ planet.126.win.2.ring: Eu avisei.
 planet.126.win.3.other: Você sabe guiar um povo. O meu líder ainda estaria explicando como se faz.
 planet.126.win.4.hood: Já não sei quem é quem. Vou fazer o que nenhum dos dois disser.
 planet.126.again.1.other: Este já foi contado. Ou foi o outro. Sente-se. Vamos refazer os dois, por garantia.
-planet.126.hardstart.1.other: A contagem errou por uma. O meu povo diz que foi do seu lado. Metade do cinturão já está coberta de painéis.
+planet.126.hardstart.1.other: A contagem errou por uma. O meu povo diz que foi do seu lado. Eles já começaram a cobrir o cinturão de painéis.
 planet.126.visit.1.other: Contado. A não ser que fosse o|outro. Venha ajudar.
 
 planet.127: Esquerda e direita
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Gêmeos.
 planet.127.win.3.ring: Você tirou o mesmo tanto dos dois. Ninguém pode dizer que escolhemos um lado.
 planet.127.win.4.other: Eu ia dizer isso.
 planet.127.again.1.other: Esquerda e direita ainda contam uma contra a outra. Pedem que você volte a ficar entre elas. Bem no meio.
-planet.127.hardstart.1.other: Eles fizeram as pazes. Agora as duas metades contam a partir da esquerda. Na sua direção.
+planet.127.hardstart.1.other: Eles fizeram as pazes. As duas metades aprenderam a patente 2. Cada uma diz que foi a primeira.
 planet.127.visit.1.other: Esquerda 2.106. Direita 2.106.|Ainda não se falam.
 
 planet.128: Metade sobrando
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Aqui você também tem a técnica Pedreira. Pise bem no
 planet.128.start.5.other: Tome o meio primeiro.
 planet.128.midway.1.other: O meio cresceu de novo. Voltamos a 4.213. Eles tinham acabado de concordar com um número.
 planet.128.win.1.other: O meio está contado: 4.212. A terceira metade diz: umas quatro mil, como dissemos. Então todos têm razão, e a contagem parou.
-planet.128.win.2.other: Leve as cores do nosso gelo para a sua loja. Vermelho granada. Oito tons. Eu contei.
+planet.128.win.2.other: As cores do nosso gelo agora estão na loja. Grená. Oito tons. Eu contei.
 planet.128.win.3.ring: Esse era o meu plano.
 planet.128.win.4.other: Esse era o meu plano.
 planet.128.win.5.hood: Tinha um plano?

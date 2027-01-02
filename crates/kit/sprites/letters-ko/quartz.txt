@@ -1693,6 +1693,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 ...........
 
+뭔 11 13
+...........
+.nnnnnn..nn
+.n....n..nn
+.nnnnnn..nn
+.........nn
+nnnnnnnn.nn
+...nn....nn
+...nn..nnnn
+nn.nn....nn
+nn.........
+nn.........
+nnnnnnnnnn.
+...........
+
 바 11 13
 ...........
 nn....nn.n.

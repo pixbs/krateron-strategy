@@ -3,9 +3,9 @@ galaxy.pumice: Ponza
 galaxy.pumice.loss.1.pilot: Kaptan pilotunuz konuşuyor. Küçük bir gecikmemiz var. Sabrınız için teşekkür ederim.
 
 planet.71: Tam rotada
-planet.71.card: Tarlada uçak, yolda nehir.|Ona sorsan tam rotada.
+planet.71.card: Bir pilot, bir paket, yolda|nehir. Ona sorsan tam rotada.
 planet.71.start.1.pilot: Sayın yolcular, kaptan pilotunuz konuşuyor. Tam planladığım yere indik. Lütfen sakinliğinizi koruyun.
-planet.71.start.2.ring: Uçağınız tam yolumuzun üstüne indi. Tarlanın sahipleri de onu burada istemiyor.
+planet.71.start.2.ring: Tam yolumuzun üstüne indiniz. Tarlanın sahipleri de sizi burada istemiyor.
 planet.71.start.3.pilot: Kısa bir iniş. Tek bir paket taşıyorum, bugün yerine ulaşacak. Tam rotadayım.
 planet.71.start.4.hood: Kalk o zaman.
 planet.71.start.5.pilot: Bir piste ihtiyacım var. Bu gezegenin %60'ı, 3 tur boyunca. Üç deneme yapmayı severim.

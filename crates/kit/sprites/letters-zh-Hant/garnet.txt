@@ -1348,6 +1348,21 @@ n......nn..
 ...nnnnnnnn
 ...........
 
+己 11 13
+...........
+.nnnnnnnnnn
+.........nn
+.........nn
+.........nn
+.........nn
+.nnnnnnnnnn
+.nn........
+.nn........
+.nn......nn
+.nn......nn
+..nnnnnnnnn
+...........
+
 已 11 13
 ...........
 .nnnnnnnnnn
@@ -2023,21 +2038,6 @@ n.nnnnnnnn.
 .n.....nnn.
 ...........
 
-朝 11 13
-...........
-..nn..nnnnn
-nnnnn.nn..n
-..nn..nn..n
-nnnnn.nnnnn
-n...n.nn..n
-nnnnn.nn..n
-n...n.nnnnn
-nnnnn.nn..n
-..nn..nn..n
-nnnnn.nn..n
-..nn.n...nn
-...........
-
 束 11 13
 ...........
 .....n.....
@@ -2698,6 +2698,21 @@ n.n....nn..
 n.n.nnnnnnn
 ...........
 
+級 11 13
+...........
+.n..nnnnnnn
+.n...n...nn
+n....n...nn
+nnn..n..n..
+.n...nnnnnn
+n.n..n...nn
+nnn..nn..nn
+.....n.n.n.
+n.n.n...n..
+n.n.n..n.n.
+n..n.nn...n
+...........
+
 結 11 13
 ...........
 .n.....nn..
@@ -2863,6 +2878,21 @@ nn..n.nn..n
 nn.nn..nnnn
 ...........
 
+自 11 13
+...........
+.....n.....
+....n......
+.nnnnnnnnnn
+.nn......nn
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+.nn......nn
+.nn......nn
+.nnnnnnnnnn
+...........
+
 致 11 13
 ...........
 nnnnnn.nn..
@@ -2906,21 +2936,6 @@ nnnnnnnnnnn
 ..n..nn.nn.
 ..n..nn.nn.
 nn...nn.nnn
-...........
-
-著 11 13
-...........
-..nn...nn..
-nnnnn.nnnnn
-..nn...nn..
-....nn....n
-.nnnnnnn.n.
-....nn..n..
-nnnnnnnnnnn
-..n......n.
-.nnnnnnnnn.
-n.n......n.
-..nnnnnnnn.
 ...........
 
 裡 11 13

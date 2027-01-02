@@ -30,7 +30,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 
 | Planet | Card | The map in words |
 |---|---|---|
-| 53 | A lighthouse without a light. / Find its pier in the dark. | One island with a pond of two tiles in the middle. Red's base at its south shore. At the north shore the pier: a tongue of three tiles, Blue's base on its tip. Around the pond a short way in the west, one tile wide, and a long one in the east |
+| 53 | A lighthouse without a light. / Take its land in the dark. | One island with a pond of two tiles in the middle. Red's base at its south shore. At the north shore the pier: a tongue of three tiles, Blue's base on its tip. Around the pond a short way in the west, one tile wide, and a long one in the east |
 | 54 | They sleep until it is day. / It never was. Tread softly. | A tree: a round crown of 14 tiles in the south, where Red lands. A trunk three tiles wide. Then a hall and three arms with water between them: there the day shift lies |
 | 55 | Four hundred steps, no lift. / His tea stands halfway up. | A snail: the top in the middle, 6 tiles around Blue's base, water around it, and around that the stairs, two tiles wide, once around. At their end two tiles lead to the top. Red's base stands at the foot, one tile of water from that end. Halfway a landing, three tiles wide |
 | 56 | The lamp room, at the top. / He only has to look up. | A round table of land. Blue's harbour is its north: three piers with water between them, his base on the middle one. Before them, in the middle of his land, stands one drill: the lamp room. Red lands in the south |
@@ -73,8 +73,8 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Lamp, calm | Softly, please. The way to my stairs leads past the day shift, and they are asleep. |
 | start | Hood, thinking | Asleep? Since when? |
 | start | Lamp, calm | They start work when it is day. They have waited ninety years. Very loyal. |
-| start | Lamp, thinking | Take two fifths of the planet, and they wake. It happened once. They were cross. |
-| start | Ring, calm | Then choose the first two fifths well. After that they come for us, from three places at once. |
+| start | Lamp, thinking | Take two fifths of the planet, and they wake. Stay too long, and they wake too. It happened once. They were cross. |
+| start | Ring, calm | Two fifths are 14 tiles. Choose them well. After that they come for us, from three places at once. |
 | midway | Lamp, low | Now you have done it. They are up. |
 | midway | Hood, worried | They ask if it is morning. Somebody tell them. |
 | midway | Ring, calm | It is not, and they are cross. Hold what we took. |
@@ -83,7 +83,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Lamp, calm | Two. They say this one was worse. |
 | again | Lamp, calm | Softly. They have only just gone back to sleep. |
 | hardstart | Lamp, calm | They sleep lightly now. One of them always keeps watch. |
-| hardstart | Ring, thinking | Then a quarter of the planet will wake them, not two fifths. |
+| hardstart | Ring, thinking | Then a quarter of the planet will wake them: 9 tiles, not 14. And if we stay too long, they wake sooner than before. |
 | visit | Lamp | They still talk of that / morning. In their sleep. |
 
 ### 55. The stairs

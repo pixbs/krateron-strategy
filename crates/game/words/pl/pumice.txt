@@ -3,9 +3,9 @@ galaxy.pumice: Pumeks
 galaxy.pumice.loss.1.pilot: Mówi kapitan. Mamy niewielkie opóźnienie. Dziękuję Państwu za cierpliwość.
 
 planet.71: Kurs bez zmian
-planet.71.card: Samolot w polu, na drodze|rzeka. Kurs bez zmian.
+planet.71.card: Pilot z paczką, a na drodze|rzeka. Kurs bez zmian.
 planet.71.start.1.pilot: Szanowni Państwo, mówi kapitan. Wylądowaliśmy dokładnie tam, gdzie planowałem. Proszę zachować spokój.
-planet.71.start.2.ring: Wylądował pan dokładnie na naszej drodze. A właściciele pola nie chcą tu samolotu.
+planet.71.start.2.ring: Wylądował pan dokładnie na naszej drodze. A właściciele pola nie chcą tu pana widzieć.
 planet.71.start.3.pilot: To tylko krótkie lądowanie. Wiozę jedną paczkę i dostarczę ją dzisiaj. Kurs bez zmian.
 planet.71.start.4.hood: To startuj.
 planet.71.start.5.pilot: Potrzebuję pasa startowego. 60% tej planety przez 3 tury. Lubię mieć trzy podejścia.

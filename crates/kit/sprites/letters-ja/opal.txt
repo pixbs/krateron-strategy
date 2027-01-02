@@ -1918,21 +1918,6 @@ n.nnnnnnn.n
 .nnnnnnnnn.
 ...........
 
-場 11 13
-...........
-.n..nnnnnn.
-.n..n....n.
-.n..nnnnnn.
-nnn.n....n.
-.n.nnnnnnnn
-.n..n......
-.n..nnnnnnn
-.n.n..n.n.n
-nnn..n..n.n
-....n..n..n
-...n..n..nn
-...........
-
 塗 11 13
 ...........
 .n...nnnnn.

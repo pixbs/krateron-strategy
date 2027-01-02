@@ -5,7 +5,7 @@ galaxy.jet: Oltu taşı
 galaxy.jet.loss.1.lamp: Gidiyor musunuz? Lütfen kapıyı kapatın. Sessizce.
 
 planet.53: Karanlık iskele
-planet.53.card: Işıksız bir deniz feneri.|İskelesini karanlıkta bul.
+planet.53.card: Işıksız bir deniz feneri.|Toprağını karanlıkta al.
 planet.53.start.1.ring: Bu galaksi baştan başa karanlık. Haritaya göre burada bir deniz feneri var, ama ışık görmüyorum.
 planet.53.start.2.lamp: Lamba yanıyor. Ama içeriye doğru. Kitap okuyorum. Sessiz olun lütfen.
 planet.53.start.3.hood: Peki ya gemiler?
@@ -31,8 +31,8 @@ planet.54.card: Gün doğana kadar uyuyorlar.|Hiç doğmadı. Sessiz yürü.
 planet.54.start.1.lamp: Sessizce lütfen. Merdivenime giden yol gündüz vardiyasının yanından geçiyor, onlar da uyuyor.
 planet.54.start.2.hood: Uyuyorlar mı? Ne zamandan beri?
 planet.54.start.3.lamp: İşe gün doğunca başlıyorlar. Doksan yıldır bekliyorlar. Çok sadıklar.
-planet.54.start.4.lamp: Gezegenin beşte ikisini alırsanız uyanırlar. Bir kere oldu. Ters taraflarından kalktılar.
-planet.54.start.5.ring: O zaman ilk beşte ikiyi iyi seç. Sonrasında aynı anda üç yerden üstümüze gelecekler.
+planet.54.start.4.lamp: Gezegenin beşte ikisini alırsanız uyanırlar. Fazla oyalanırsanız da uyanırlar. Bir kere oldu. Ters taraflarından kalktılar.
+planet.54.start.5.ring: Beşte ikisi 14 karo eder. Onları iyi seç. Sonrasında aynı anda üç yerden üstümüze gelecekler.
 planet.54.midway.1.lamp: İşte uyandırdınız. Hepsi ayakta.
 planet.54.midway.2.hood: Sabah oldu mu diye soruyorlar. Biri söylesin.
 planet.54.midway.3.ring: Olmadı, üstelik yine ters taraflarından kalktılar. Aldığımızı elde tut.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Kaç sabah oldu ki?
 planet.54.win.3.lamp: İki. Bu daha kötüymüş.
 planet.54.again.1.lamp: Sessizce. Daha yeni uyudular.
 planet.54.hardstart.1.lamp: Artık uykuları hafif. Biri hep nöbet tutuyor.
-planet.54.hardstart.2.ring: Demek bu sefer uyanmaları için gezegenin dörtte biri yetecek, beşte ikisi değil.
+planet.54.hardstart.2.ring: Demek bu sefer gezegenin dörtte biri onları uyandıracak: 14 değil, 9 karo. Fazla oyalanırsak da geçen seferkinden erken uyanırlar.
 planet.54.visit.1.lamp: Hâlâ o sabahı anlatıyorlar.|Uykularında.
 
 planet.55: Merdiven

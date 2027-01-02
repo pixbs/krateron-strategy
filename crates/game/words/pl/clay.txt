@@ -9,7 +9,7 @@ planet.112.card: Kaptur chce zbroi. Najpierw|ziemia, która ją wyżywi.
 planet.112.start.1.bellows: Ostrożnie, gorące. Kuję zbroje. Każda jest cięższa od poprzedniej, a kto ją nosi, temu nic nie może się stać.
 planet.112.start.2.hood: Chcę taką. Bezpieczną.
 planet.112.start.3.bellows: Zbroja musi jeść. Ziemię trzymają tu moi klienci. Pokaż mi 20 pól, które ją wyżywią, a zrobię ci pierwszą.
-planet.112.start.4.ring: Jego klienci noszą rangę 3. Biorą każdy oddział, a my ich nie ruszymy. Zejdź im z drogi i zajmuj ziemię, którą zostawią.
+planet.112.start.4.ring: Jego klienci noszą rangę 3. Biorą każdy oddział, a ich weźmie tylko oddział rangi 3. Zejdź im z drogi i zajmuj ziemię, którą zostawią.
 planet.112.midway.1.bellows: Twoja ziemia już ją wyżywi. Oto pierwsza. Najlżejsza, jaką w życiu zrobiłem. Nie jestem z niej dumny.
 planet.112.midway.2.hood: A moja?
 planet.112.midway.3.bellows: Na twoją trzeba poczekać. Miała być bezpieczna.
@@ -37,7 +37,7 @@ planet.114: Najcięższa
 planet.114.card: Nikt tu nie może się ruszyć.|Wygrywają, stojąc w miejscu.
 planet.114.start.1.bellows: Moja najlepsza zbroja. Kto ją nosi, w ogóle nie może się ruszyć. Więc nic, ale to nic nie może mu się stać.
 planet.114.start.2.hood: Ja też jestem w takiej. Chciałem powiedzieć „nie”. Był szybszy.
-planet.114.start.3.ring: Stoją na większości planety. Za 3 tury wygrają, a Kaptur zostanie w środku. Rangi 3 nikt nie weźmie: bierz pola między nimi.
+planet.114.start.3.ring: Stoją na większości planety. Za 3 tury wygrają, a Kaptur zostanie w środku. Rangę 3 weźmie tylko ranga 3: bierz pola między nimi.
 planet.114.midway.1.bellows: Posłuchaj. Nie słychać młota. Ogień w kuźni gaśnie. Ja nie mogę od niego odejść, a oni nie mogą do niego podejść.
 planet.114.win.1.bellows: Światła im zgasły. To przez zbroję, oszczędza energię. W środku nic im nie jest. Chyba.
 planet.114.win.2.hood: Moje świeci. Ja tego nie widzę. Miech tak mówi.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: Jego kuźnia stoi pośrodku, pod szklanymi iglicami. Za
 planet.115.start.4.ring: Potem trzeba 24 energii na turę, żeby nie zgasł. Ci w lekkich zbrojach chcą tej samej ziemi.
 planet.115.midway.1.bellows: Pali się! Słyszysz? Zbroje się otwierają. Trzech już wyszło. Chcą pomóc. Jacy oni są szybcy.
 planet.115.midway.2.ring: Reszta stoi przy swoich domach. Weź dom oddziałem rangi 2, a tamta zbroja też się otworzy.
-planet.115.win.1.bellows: Pali się i już nie zgaśnie. Wszyscy wyszli. Weź trochę żaru do swojego sklepu.
+planet.115.win.1.bellows: Pali się i już nie zgaśnie. Wszyscy wyszli. A kolory tego ognia są już w sklepie: żar.
 planet.115.win.2.hood: Czuję nogi. Stęskniłem się za obiema.
 planet.115.win.3.bellows: Jeden od razu się przewrócił. Coś mu się stało. Po tylu latach.
 planet.115.win.4.ring: On się śmieje.

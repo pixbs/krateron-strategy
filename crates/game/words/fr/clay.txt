@@ -9,7 +9,7 @@ planet.112.card: Capuche veut une armure.|Ça mange. Il faut du terrain.
 planet.112.start.1.bellows: Attention, c’est chaud. Je fais des armures. Chacune est plus lourde que la précédente, et dedans, il ne peut rien t’arriver.
 planet.112.start.2.hood: J’en veux une. Pour être en sécurité.
 planet.112.start.3.bellows: Une armure, ça mange. Ici, le terrain est à mes clients. Montre-moi 20 cases qui peuvent en nourrir une, et je te fais la première.
-planet.112.start.4.ring: Ses clients portent le rang 3. Ils prennent tout, et on ne peut pas les prendre. Écarte-toi, et prends le terrain qu’ils quittent.
+planet.112.start.4.ring: Ses clients portent le rang 3. Ils prennent tout, et seul un rang 3 peut les prendre. Écarte-toi, et prends le terrain qu’ils quittent.
 planet.112.midway.1.bellows: Ton terrain suffit, maintenant. Voici la première. Je n’en ai jamais fait de plus légère. Je n’en suis pas fier.
 planet.112.midway.2.hood: Et la mienne ?
 planet.112.midway.3.bellows: La tienne prend plus de temps. Tu voulais être en sécurité.
@@ -37,7 +37,7 @@ planet.114: La plus lourde
 planet.114.card: Ici, personne ne peut bouger.|C’est comme ça qu’ils gagnent.
 planet.114.start.1.bellows: Mon plus beau travail. Là-dedans, on ne peut plus bouger du tout. Donc il ne peut rien leur arriver. Mais alors rien du tout.
 planet.114.start.2.hood: Je suis dedans, moi aussi. Je voulais dire non. Il a été plus rapide que moi.
-planet.114.start.3.ring: Presque tout est à eux. Dans 3 tours, ils gagnent, et Capuche reste là-dedans. Un rang 3 ne se prend pas : prends les cases entre eux.
+planet.114.start.3.ring: Presque tout est à eux. Dans 3 tours, ils gagnent, et Capuche reste dedans. Seul un rang 3 prend un rang 3 : prends les cases entre eux.
 planet.114.midway.1.bellows: Écoute. Plus un coup de marteau. La forge s’éteint. Je ne peux pas la quitter, et aucun d’eux ne peut venir.
 planet.114.win.1.bellows: Leurs lumières sont éteintes. C’est l’armure, elle économise l’énergie. Ils sont bien, là-dedans. Je crois.
 planet.114.win.2.hood: La mienne est allumée. Je ne la vois pas. C’est Soufflet qui le dit.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: Sa forge est au milieu, sous des aiguilles de verre. Pr
 planet.115.start.4.ring: Ensuite, il lui faut 24 d’énergie par tour pour rester allumée. Et les armures légères veulent le même terrain.
 planet.115.midway.1.bellows: Le feu reprend ! Tu entends ça ? Les armures s’ouvrent. Trois sont déjà dehors. Ils veulent aider. Ils vont si vite.
 planet.115.midway.2.ring: Les autres sont devant leur maison. Prends une maison avec un rang 2, et l’armure devant s’ouvre aussi.
-planet.115.win.1.bellows: Le feu a pris, et il ne s’éteindra plus. Ils sont tous dehors. Emporte un peu de braise, pour ta boutique.
+planet.115.win.1.bellows: Le feu a pris, et il ne s’éteindra plus. Ils sont tous dehors. Les couleurs du feu sont maintenant à la boutique : braise.
 planet.115.win.2.hood: Je sens mes jambes. Elles m’ont manqué toutes les deux.
 planet.115.win.3.bellows: L’un d’eux est tombé tout de suite. Il lui est arrivé quelque chose. Après toutes ces années.
 planet.115.win.4.ring: Il rit.

@@ -9,10 +9,10 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | Who lives there | Hood's troop, the stealth keep, who got white houses on the ice in the swap. And Needle, who collects the sound of planets and records a day here |
 | What they want | The troop wants to finish its day and go home. Needle wants one clean take of it |
 | Why one goes | The troop was to be home a week ago. Each day they tell Hood that they come tomorrow, in the same words. A troop does not go home in the middle of a day: so you end the day, by taking it from them |
-| The story | Needle records a day on the ice, and his record jumps: each time the day is won it begins again, the same to the hour, and only you and Ring notice. Five times you play the same planet, and each time one thing is not the same. The needle falls back where the one who leads the day should say a word in the evening: you say nothing |
+| The story | Needle records a day on the ice, and his record jumps: each time the day is won it begins again, the same to the hour, and only you and Ring notice. Five times you play the same planet, and each time something is not the same. The needle falls back where the one who leads the day should say a word in the evening: you say nothing |
 | The joke | The same morning five times, and Hood is surprised by it each time. And the scratch in the record is the silence of the player |
 | The end | Needle turns the record up, and the silence is not nothing: it is somebody thinking what to do next. The evening comes, the troop goes home, and the next take is take two |
-| The look | Units keep, houses shell, ground ice, colours violet. The same planet five times, to the tile: one map for all five. What differs is the one thing in the table below, and nothing else. On 106 it is late: the planet lies in the blue of ink, and when the morning comes again it is violet again |
+| The look | Units keep, houses shell, ground ice, colours violet. The same planet five times, to the tile: one map for all five. What differs is what the table below says, and the ore that each side wakes with. On 106 it is late: the planet lies in the blue of ink, and when the morning comes again it is violet again |
 | Order | 102 first, then 103, 104 and 105 in any order, 106 last |
 
 In a level: `ground ice`, `colours violet`, `race blue shell keep` and `north` on all five, so each opens with the same picture. On 105 `race red shell` and `race blue basalt keep`: who wakes in a house has it. On 106 `colours ink`, then `when round 6 colours violet`.
@@ -30,7 +30,7 @@ What is the same on all five, and meant to be learnt:
 
 ## The planets
 
-| Planet | The one thing that is not the same, and the idea it makes | How it is lost | Midway | Second visit |
+| Planet | What is not the same, and the idea it makes | How it is lost | Midway | Second visit |
 |---|---|---|---|---|
 | 102 Today | Nothing yet: the day itself. Two ways round a lake, and a guard that comes in behind you at noon | They come round the way you left open | Noon | The record is worn and runs fast: noon is in round 3, and it brings three. Greedy, 40 |
 | 103 Today again | The middle of the lake froze in the night: three tiles of land, a third way, straight from base to base. Who is over the ice first stands at a base. But the ice is one tile wide: who is cut off on it is lost | They are over the ice first, or step onto it behind you | Noon | The ice is thin: a unit of rank 2 of theirs stands on it from the start, and noon brings three. Greedy, 40 |
@@ -78,7 +78,7 @@ Card: The same day. But in the / night the lake froze over.
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Ring, calm | You said that yesterday. In the same words. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
-| start | Ring, thinking | It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too. |
+| start | Ring, thinking | It is the same day. Something is not the same: the middle of the lake froze in the night. That way is short. For them too. |
 | midway | Ring, calm | Noon. Two of them come in on the east shore now, unless somebody stands there. |
 | midway | Hood, surprised | More of mine. Nobody told me. |
 | midway | Ring, calm | I told you. Just now. |
@@ -100,7 +100,7 @@ Card: The same day. They know it / by heart now, and are faster.
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Hood, thinking | Has he said that before? |
-| start | Ring, thinking | One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy. |
+| start | Ring, thinking | Something is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy. |
 | start | Ring, calm | The energy comes from their land, and most of all from the three panels. Take those first. |
 | midway | Ring, calm | Noon. |
 | midway | Hood, calm | More of mine come in on the east shore now. |
@@ -121,7 +121,7 @@ Card: The same day. But you wake / up in their house.
 | When | Who | Words |
 |---|---|---|
 | start | Hood, low | I called my troop. They say they come home tom... Why are we in their house? |
-| start | Ring, calm | One thing is not the same. Today we woke on their shore, and they on ours. |
+| start | Ring, calm | Something is not the same. Today we woke on their shore, and they on ours. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Hood, glad | Three panels. A view of the lake. My troop lives well. I should visit more. |
 | midway | Needle, glad | Noon. The guard changes on the east shore. |
@@ -146,7 +146,7 @@ Card: The same day, and it is late. / In turn 6 the needle jumps.
 | start | Hood, low | I called my troop. They say... |
 | start | Ring, calm | Tomorrow. I know. This is take five. I have counted. |
 | start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
-| start | Ring, thinking | One thing is not the same: it is late. In turn 6 the needle jumps back, and their morning comes again. |
+| start | Ring, thinking | Something is not the same: it is late. In turn 6 the needle jumps back, and their morning comes again. |
 | start | Ring, calm | Then their units stand where they woke, unless somebody stands there already. Be there. |
 | midway | Hood, calm | Noon. More of mine on the east shore. |
 | midway | Ring, surprised | You remember. |

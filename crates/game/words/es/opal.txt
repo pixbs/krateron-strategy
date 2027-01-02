@@ -28,7 +28,7 @@ planet.89.card: Tu base está en su cuadro.|Quiere cambiarla de sitio.
 planet.89.start.1.lady: Esta casa tiene un solo defecto. La base de ustedes. Está en pleno centro del cuadro.
 planet.89.start.2.lady: Bastaría un poco más a la izquierda. De la mudanza nos encargamos nosotros.
 planet.89.start.3.ring: Una base no se muda. La Señora puede tomarla. Entonces surge otra donde haya sitio en nuestro terreno, y es más pobre.
-planet.89.start.4.ring: Dos unidades de rango 2 vienen por dos puertas. Un rango 2 no puede tomar a otro. Asciende nuestras dos unidades donde están.
+planet.89.start.4.ring: Dos unidades de rango 2 vienen por dos puertas. Un rango 2 no puede tomar a otro. Asciende las dos unidades que tenemos en las puertas.
 planet.89.midway.1.lady: Un poco más a la izquierda. Más. Alto. Ahí.
 planet.89.midway.2.hood: La verdad, queda mejor.
 planet.89.midway.3.ring: Capucha.
@@ -42,11 +42,11 @@ planet.89.visit.1.lady: Base en verde. De mis obras,|la que más da que hablar.
 
 planet.90: El conserje
 planet.90.card: Ella tiene mucha gente aquí.|Alguien planta a sus espaldas.
-planet.90.start.1.lady: Esta casa ya casi está. Blanco, desde la puerta hasta la otra orilla. Pueden mirar.
+planet.90.start.1.lady: Esta casa ya casi está. Vacía, desde la puerta hasta la otra orilla. Pueden mirar.
 planet.90.start.2.ring: Los dueños no van a reconocer su casa. Déjales un rincón verde. Pero aquí la Señora tiene mucha gente, y bien alimentada.
 planet.90.start.3.hood: ¿Y entonces qué hacemos?
 planet.90.start.4.ring: Tomar el terreno libre mientras podamos. Esta casa no está tan vacía como ella cree.
-planet.90.midway.1.lady: Alguien ha plantado hongos en mi rincón blanco. De la noche a la mañana. En fila.
+planet.90.midway.1.lady: Alguien ha plantado hongos en mi rincón vacío. De la noche a la mañana. En fila.
 planet.90.midway.2.ring: Queda una máquina de la casa. Los jardineros de la Señora arrancan lo que crece solo, no lo que alguien planta.
 planet.90.midway.3.ring: La máquina planta cada tres turnos. Entonces los taladros de la Señora se paran: ni mineral ni unidades nuevas. Ese es el momento.
 planet.90.midway2.1.lady: ¡Otra vez! Una le ha escrito a esa máquina. Con una letra preciosa.

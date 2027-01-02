@@ -41,11 +41,11 @@ planet.89.visit.1.lady: 「綠色中的基地」，是我|最常被討論的作�
 
 planet.90: 看家的
 planet.90.card: 她在這裡的小隊很多。|有人在她背後種東西。
-planet.90.start.1.lady: 這裡快完工了。從門口到對岸，一片白。您可以參觀。
+planet.90.start.1.lady: 這裡快完工了。從門口到對岸，寸草不留。您可以參觀。
 planet.90.start.2.ring: 主人會認不得自己的家。幫他們留一角綠色吧。不過她在這裡小隊多，也養得飽。
 planet.90.start.3.hood: 那要怎麼辦？
 planet.90.start.4.ring: 趁現在，先把空地佔下來。這間房子沒有她想的那麼空。
-planet.90.midway.1.lady: 有人在我的白色角落種了東西。一夜之間。還排得整整齊齊。
+planet.90.midway.1.lady: 有人在我那寸草不留的角落種了東西。一夜之間。還排得整整齊齊。
 planet.90.midway.2.ring: 這個家還有一台機器在。她的園丁擋得住自己長的，擋不住別人種下去的。
 planet.90.midway.3.ring: 它每3回合種一次。每次種完，她的鑽機就停了：沒有礦石，也沒有新小隊。趁那時候出手。
 planet.90.midway2.1.lady: 又來了！我寫過信給它的。用很漂亮的字。

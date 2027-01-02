@@ -39,7 +39,7 @@ planet.126.win.2.ring: Das habe ich gleich gesagt.
 planet.126.win.3.other: Du führst gut. Mein Anführer würde jetzt noch erklären, wie das geht.
 planet.126.win.4.hood: Ich kann sie nicht mehr unterscheiden. Ich mache einfach, was keiner von beiden sagt.
 planet.126.again.1.other: Der hier ist gezählt. Oder der andere. Setz dich. Wir zählen beide Planeten noch einmal, zur Sicherheit.
-planet.126.hardstart.1.other: Wir lagen um eine daneben. Meine Leute sagen, es war auf deiner Seite. Den halben Felsgürtel haben sie schon zugebaut.
+planet.126.hardstart.1.other: Wir lagen um eine daneben. Meine Leute sagen, es war auf deiner Seite. Sie haben schon angefangen, den Felsgürtel zuzubauen.
 planet.126.visit.1.other: Gezählt. Oder es war der|andere. Komm und hilf mit.
 
 planet.127: Links und rechts
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Zwillinge.
 planet.127.win.3.ring: Du hast beiden gleich viel genommen. Niemand kann sagen, wir hätten Partei ergriffen.
 planet.127.win.4.other: Das wollte ich gerade sagen.
 planet.127.again.1.other: Links und rechts zählen immer noch um die Wette. Sie bitten dich, wieder dazwischenzugehen. Genau in der Mitte.
-planet.127.hardstart.1.other: Sie haben sich vertragen. Jetzt zählen beide Hälften von links. In deine Richtung.
+planet.127.hardstart.1.other: Sie haben sich vertragen. Beide Hälften haben Rang 2 gelernt. Jede sagt, sie war die Erste.
 planet.127.visit.1.other: Links 2.106. Rechts 2.106.|Sie reden immer noch nicht.
 
 planet.128: Überzählig
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Die Technik Abbau hast du auch hier. Lauf genau in die 
 planet.128.start.5.other: Nimm die Mitte zuerst.
 planet.128.midway.1.other: Die Mitte ist nachgewachsen. Das macht wieder 4.213. Gerade hatten sie sich auf eine Zahl geeinigt.
 planet.128.win.1.other: Die Mitte ist gezählt: 4.212. Die dritte Hälfte sagt: ungefähr viertausend, wie gesagt. Also haben alle recht und hören auf.
-planet.128.win.2.other: Nimm die Farben von unserem Eis mit, für deinen Shop. Granatrot. Acht Töne. Ich habe gezählt.
+planet.128.win.2.other: Die Farben von unserem Eis gibt es jetzt im Shop. Granatrot. Acht Töne. Ich habe gezählt.
 planet.128.win.3.ring: Das war mein Plan.
 planet.128.win.4.other: Das war mein Plan.
 planet.128.win.5.hood: Es gab einen Plan?

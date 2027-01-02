@@ -17,7 +17,7 @@ planet.121.win.2.hood: Nessuno ha guardato me.
 planet.121.win.3.plug: Mi chiedono quanto costate. Attendere, prego. Vi passo qualcuno che lo sa.
 planet.121.win.4.ring: No. Casa. Ci passi casa.
 planet.121.again.1.plug: Mi dicono che la statua è tornata. Il piedistallo è rimasto libero. Ho detto che per voi è una gioia.
-planet.121.hardstart.1.plug: Mi dicono che la mostra è prorogata. Il doppio degli ospiti. E stavolta i critici arrivano per primi.
+planet.121.hardstart.1.plug: Mi dicono che la mostra è prorogata. Ancora più ospiti. E stavolta i critici arrivano subito.
 planet.121.visit.1.plug: Il piedistallo vi aspetta.|Nessuno posa come voi.
 
 planet.122: Visita

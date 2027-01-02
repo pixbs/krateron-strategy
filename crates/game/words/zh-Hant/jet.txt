@@ -5,7 +5,7 @@ galaxy.jet: 煤玉
 galaxy.jet.loss.1.lamp: 您要走了嗎？請把門帶上。小聲一點。
 
 planet.53: 漆黑的碼頭
-planet.53.card: 有座燈塔，看不到燈光。|摸黑找到它的碼頭。
+planet.53.card: 有座燈塔，看不到燈光。|摸黑拿下它周圍的地。
 planet.53.start.1.ring: 整個星系一片漆黑。星圖上說這裡有座燈塔，可是我沒看到光。
 planet.53.start.2.lamp: 燈開著，是往裡面照的。我在看書。請安靜。
 planet.53.start.3.hood: 那船怎麼辦？
@@ -31,8 +31,8 @@ planet.54.card: 他們要睡到天亮。|天從來沒亮過。腳步輕一點。
 planet.54.start.1.lamp: 請輕一點。去樓梯要從日班的旁邊經過，他們還在睡。
 planet.54.start.2.hood: 在睡？睡多久了？
 planet.54.start.3.lamp: 天一亮，他們就上工。他們等了九十年。非常敬業。
-planet.54.start.4.lamp: 您佔到這顆星球的五分之二，他們就會醒。以前醒過一次。起床氣很重。
-planet.54.start.5.ring: 那最先佔哪五分之二，要選好。佔夠了，他們會從三個地方同時朝我們過來。
+planet.54.start.4.lamp: 您佔到這顆星球的五分之二，他們就會醒。待太久，也會醒。以前醒過一次。起床氣很重。
+planet.54.start.5.ring: 五分之二就是14格，要選好。佔夠了，他們會從三個地方同時朝我們過來。
 planet.54.midway.1.lamp: 這下好了。他們起來了。
 planet.54.midway.2.hood: 他們在問是不是天亮了。誰去跟他們說一下啦。
 planet.54.midway.3.ring: 天沒亮，起床氣倒是有。守住我們拿下的地。
@@ -41,7 +41,7 @@ planet.54.win.2.hood: 總共有過幾個早晨？
 planet.54.win.3.lamp: 兩個。他們說這個更糟。
 planet.54.again.1.lamp: 輕一點。他們才剛睡著。
 planet.54.hardstart.1.lamp: 他們現在睡得很淺。總有一個醒著守夜。
-planet.54.hardstart.2.ring: 那這次不用五分之二，佔到四分之一，他們就會醒。
+planet.54.hardstart.2.ring: 那這次佔到四分之一，他們就會醒：是9格，不是14格。如果我們待太久，他們會比上次更早醒。
 planet.54.visit.1.lamp: 那個早晨，他們到現在還在講。|講的是夢話。
 
 planet.55: 樓梯

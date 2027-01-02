@@ -27,7 +27,7 @@ planet.89.card: Markasmu merusak lukisannya.|Dia mau markas itu digeser.
 planet.89.start.1.lady: Rumah ini punya satu cacat. Markas Anda. Letaknya persis di tengah lukisan.
 planet.89.start.2.lady: Agak ke kiri saja sudah cukup. Tidak usah repot, biar kami yang menggesernya.
 planet.89.start.3.ring: Markas tak bisa digeser, hanya bisa direbut. Lalu berdiri markas baru yang lebih miskin, di lahan kita yang masih kosong.
-planet.89.start.4.ring: Dua unit pangkat 2 datang lewat dua pintu. Yang sepangkat tak bisa mereka rebut. Naikkan kedua unit kita di tempatnya.
+planet.89.start.4.ring: Dua unit pangkat 2 datang lewat dua pintu. Yang sepangkat tak bisa mereka rebut. Dari tiga unit kita, naikkan dua yang di pintu.
 planet.89.midway.1.lady: Agak ke kiri. Lagi. Stop. Nah.
 planet.89.midway.2.hood: Memang jadi lebih bagus.
 planet.89.midway.3.ring: Tudung.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Markas dalam hijau. Itu karya|saya yang paling dibicarak
 
 planet.90: Penjaga rumah
 planet.90.card: Kaumnya banyak di sini.|Ada yang menanam diam-diam.
-planet.90.start.1.lady: Yang ini hampir selesai. Putih dari pintu sampai ke pantai seberang. Silakan melihat.
+planet.90.start.1.lady: Yang ini hampir selesai. Polos dari pintu sampai ke pantai seberang. Silakan melihat.
 planet.90.start.2.ring: Penghuninya tak akan mengenali rumahnya. Sisakan satu sudut hijau. Tapi kaum Nyonya banyak di sini, dan kenyang semua.
 planet.90.start.3.hood: Lalu kita harus apa?
 planet.90.start.4.ring: Rebut lahan kosong selagi bisa. Rumah ini tidak sekosong yang dia kira.
-planet.90.midway.1.lady: Ada yang menanami sudut putih saya. Dalam semalam. Berbaris-baris.
+planet.90.midway.1.lady: Ada yang menanami sudut polos saya. Dalam semalam. Berbaris-baris.
 planet.90.midway.2.ring: Masih ada mesin di rumah ini. Para tukang kebun Nyonya mencegah yang tumbuh liar, bukan yang ditanam.
 planet.90.midway.3.ring: Mesin itu menanam tiap tiga giliran. Saat itu bor Nyonya berhenti: tak ada bijih, tak ada unit baru. Serang saat itu juga.
 planet.90.midway2.1.lady: Lagi! Padahal mesin itu sudah dikirimi surat. Dengan tulisan tangan yang indah.

@@ -9,7 +9,7 @@ planet.112.card: Kukuleta zırh istiyor.|Zırh yemek ister: toprak al.
 planet.112.start.1.bellows: Dikkat, sıcak. Ben zırh yaparım. Her biri öncekinden ağırdır, giyene de hiçbir şey olmaz.
 planet.112.start.2.hood: Ben de bir tane isterim. Güvenlisinden.
 planet.112.start.3.bellows: Zırh da yemek ister. Buranın toprağı müşterilerimde. Bana onu doyuracak 20 karo göster, ilkini sana yapayım.
-planet.112.start.4.ring: Müşterileri 3. rütbe giyiyor. Her birimi alırlar, biz onları alamayız. Kenara çekil, bıraktıkları toprağı al.
+planet.112.start.4.ring: Müşterileri 3. rütbe giyiyor. Her birimi alırlar, onları ise ancak 3. rütbe alır. Kenara çekil, bıraktıkları toprağı al.
 planet.112.midway.1.bellows: Toprağın artık onu doyurur. İşte ilki. Bugüne kadar yaptığım en hafif zırh. Bununla övünmem.
 planet.112.midway.2.hood: Ya benimki?
 planet.112.midway.3.bellows: Seninki uzun sürer. Güvenlisinden istedin.
@@ -37,7 +37,7 @@ planet.114: En ağırı
 planet.114.card: Burada kimse kıpırdayamıyor.|Öylece durarak kazanıyorlar.
 planet.114.start.1.bellows: En iyi işim. Giyen hiç kıpırdayamaz. Yani ona hiçbir şey, ama hiçbir şey olmaz.
 planet.114.start.2.hood: Ben de içindeyim. Hayır diyecektim. Benden hızlı davrandı.
-planet.114.start.3.ring: Gezegenin çoğunda onlar duruyor. 3 tur sonra burası onların, Kukuleta da içeride kalır. 3. rütbe alınmaz: aradaki karoları al.
+planet.114.start.3.ring: Gezegenin çoğu onlarda. 3 tur sonra burası onların, Kukuleta da içeride kalır. 3. rütbeyi ancak 3. rütbe alır: aradaki karoları al.
 planet.114.midway.1.bellows: Dinle. Çekiç sesi yok. Ocak sönüyor. Ben başından ayrılamam, onlar da buraya gelemez.
 planet.114.win.1.bellows: Işıkları sönmüş. Zırhtandır, enerji tasarrufu yapıyor. İçeride iyiler. Sanırım.
 planet.114.win.2.hood: Benimki yanıyor. Ben göremiyorum. Körük öyle diyor.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: Ocağı ortada, camdan sivri kayaların altında. Oray�
 planet.115.start.4.ring: Sonra sönmemek için turda 24 enerji ister. Hafif zırhlılar da aynı toprağı istiyor.
 planet.115.midway.1.bellows: Yanıyor! Duyuyor musun? Zırhlar açılıyor. Üçü çıktı bile. Yardım etmek istiyorlar. Ne kadar da hızlılar.
 planet.115.midway.2.ring: Ötekiler evlerinin önünde duruyor. Bir evi 2. rütbe birimle al, oradaki zırh da açılır.
-planet.115.win.1.bellows: Yanıyor, hep de yanacak. Hepsi çıktı. Mağazan için biraz kor al.
+planet.115.win.1.bellows: Yanıyor, hep de yanacak. Hepsi çıktı. Ocağın renkleri artık mağazada: kor.
 planet.115.win.2.hood: Bacaklarımı hissediyorum. İkisini de özlemişim.
 planet.115.win.3.bellows: Biri hemen düştü. Ona bir şey oldu. Bunca yıldan sonra.
 planet.115.win.4.ring: Gülüyor.

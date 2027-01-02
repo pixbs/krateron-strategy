@@ -32,7 +32,7 @@ planet.85.start.2.hood: 到處都是洞耶。
 planet.85.start.3.level: 不確定的有很多。現在是45格，還是單數。
 planet.85.start.4.ring: 星球只剩下洞和細線。他的地和你的地，都有一整片只靠一格連著。守好那幾格。
 planet.85.midway.1.level: 也許就是這一格。
-planet.85.midway.2.ring: 才少一格，你的地就斷成兩塊。現在兩塊各有各的基地和倉庫。
+planet.85.midway.2.ring: 你的地靠一格連著，他伸手來拿了。那裡如果沒有小隊，地就斷成了兩塊，各有各的基地和倉庫。
 planet.85.midway.3.ring: 他的地也只靠一格連著。拿下那一格，後面整片就切斷了。
 planet.85.win.1.level: 您用一格就切斷了我的地。只用一格。
 planet.85.win.2.level: 我一直都說，一格也很重要。都沒有人在聽。
@@ -49,7 +49,7 @@ planet.86.start.2.hood: 多的給我就好啦。
 planet.86.start.3.level: 我會自己拿走。為了保險，再多拿一格。
 planet.86.start.4.ring: 一格，加上保險的一格，總共兩格。單數減二，還是單數。
 planet.86.start.5.level: 這也是一種看法。
-planet.86.claim.1.ring: 這裡沒有空地。佔住一半以上，而且守得住，就贏了。只要比他多一格就夠了。
+planet.86.claim.1.ring: 這裡沒有空地。佔住一半以上，而且守得住，就贏了。只要比一半多一格就夠了。
 planet.86.midway.1.level: 您的比我多。這樣就不平了。我拿回一格。
 planet.86.midway.2.ring: 被他扯平了。要領先兩格，這樣被他拿走一格也沒關係。
 planet.86.win.1.level: 您多，我少。這裡沒有一個地方是平的。

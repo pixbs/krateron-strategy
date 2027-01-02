@@ -27,7 +27,7 @@ planet.89.card: Üssün onun tablosunu bozuyor.|Biraz kaysın istiyor.
 planet.89.start.1.lady: Bu evin tek kusuru var. Üssünüz. Tablonun tam ortasında duruyor.
 planet.89.start.2.lady: Biraz sola yeter. Siz zahmet etmeyin, biz kaydırırız.
 planet.89.start.3.ring: Üs kaydırılmaz. Ama Hanımefendi onu alabilir. O zaman yenisi, toprağımızda nerede yer varsa oraya kurulur, daha yoksul olarak.
-planet.89.start.4.ring: Onu almaya 2. rütbe iki birim geliyor, ayrı kapılardan. Denklerini alamazlar. İki birimimizi durdukları yerde yükselt.
+planet.89.start.4.ring: Onu almaya 2. rütbe iki birim geliyor, ayrı kapılardan. Denklerini alamazlar. Üç birimimizden kapılarda duran ikisini yükselt.
 planet.89.midway.1.lady: Biraz sola. Biraz daha. Durun. İşte oldu.
 planet.89.midway.2.hood: Gerçekten daha güzel oldu.
 planet.89.midway.3.ring: Kukuleta.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Yeşiller içinde üs. En çok|konuşulan eserim.
 
 planet.90: Bekçi
 planet.90.card: Burada halkı kalabalık.|Biri gizlice ekim yapıyor.
-planet.90.start.1.lady: Bu ev bitmek üzere. Kapıdan karşı kıyıya kadar bembeyaz. Bakmak serbest.
+planet.90.start.1.lady: Bu ev bitmek üzere. Kapıdan karşı kıyıya kadar bomboş. Bakmak serbest.
 planet.90.start.2.ring: Sahipleri evlerini tanıyamayacak. Bir köşesini yeşil tut. Ama onun halkı burada kalabalık, karınları da tok.
 planet.90.start.3.hood: Peki ne yapacağız?
 planet.90.start.4.ring: Fırsat varken boş toprağı alacağız. Bu ev onun sandığı kadar boş değil.
-planet.90.midway.1.lady: Biri beyaz köşeme mantar ekmiş. Bir gecede. Sıra sıra.
+planet.90.midway.1.lady: Biri boş köşeme mantar ekmiş. Bir gecede. Sıra sıra.
 planet.90.midway.2.ring: Evde hâlâ bir makine var. Hanımefendi'nin bahçıvanları kendiliğinden çıkanı durdurur, ekileni değil.
 planet.90.midway.3.ring: Üç turda bir ekiyor. O zaman Hanımefendi'nin matkapları duruyor: cevher yok, yeni birim yok. Tam o sırada saldır.
 planet.90.midway2.1.lady: Yine mi! Oysa o makineye mektup yazıldı. Pek güzel bir el yazısıyla.

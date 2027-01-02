@@ -9,7 +9,7 @@ planet.112.card: Capuz quer uma armadura.|Antes, terra para alimentá-la.
 planet.112.start.1.bellows: Cuidado, está quente. Eu faço armaduras. Cada uma é mais pesada que a anterior, e com quem usa não pode acontecer nada.
 planet.112.start.2.hood: Eu quero uma. Uma segura.
 planet.112.start.3.bellows: Uma armadura come. Aqui a terra é dos meus clientes. Me mostra 20 campos que alimentem uma, e eu faço a primeira para você.
-planet.112.start.4.ring: Os clientes dele usam a patente 3. Tomam qualquer unidade, e nós não podemos tomar as deles. Desvie, e tome a terra que eles deixam.
+planet.112.start.4.ring: Os clientes dele usam a patente 3. Tomam qualquer unidade, e só uma patente 3 toma as deles. Desvie, e tome a terra que eles deixam.
 planet.112.midway.1.bellows: Agora a sua terra dá conta. Aqui está a primeira. É a mais leve que eu já fiz. Não tenho orgulho dela.
 planet.112.midway.2.hood: E a minha?
 planet.112.midway.3.bellows: A sua demora mais. Você pediu uma segura.
@@ -37,7 +37,7 @@ planet.114: A mais pesada
 planet.114.card: Aqui ninguém pode se mexer.|Eles vencem ficando parados.
 planet.114.start.1.bellows: Meu melhor trabalho. Lá dentro ninguém consegue se mexer. Então não pode acontecer nada com eles. Nada mesmo.
 planet.114.start.2.hood: Estou dentro de uma. Eu queria dizer não. Ele foi mais rápido do que eu.
-planet.114.start.3.ring: Quase todo o planeta é deles. Em 3 turnos eles vencem, e Capuz fica lá dentro. Ninguém toma uma patente 3: tome as casas entre elas.
+planet.114.start.3.ring: Quase todo o planeta é deles. Em 3 turnos eles vencem, e Capuz fica lá dentro. Só patente 3 toma patente 3: tome as casas entre eles.
 planet.114.midway.1.bellows: Escuta. Nenhuma martelada. A forja está se apagando. Eu não posso sair daqui, e nenhum deles consegue vir.
 planet.114.win.1.bellows: As luzes deles se apagaram. É a armadura, ela economiza energia. Eles estão bem lá dentro. Eu acho.
 planet.114.win.2.hood: A minha está acesa. Eu não consigo ver. O Fole que disse.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: A forja dele fica no meio, sob agulhas de vidro. Tome a
 planet.115.start.4.ring: Depois ela precisa de 24 de energia por turno para ficar acesa. E quem usa a armadura leve quer a mesma terra.
 planet.115.midway.1.bellows: Acendeu! Está ouvindo? As armaduras estão abrindo. Três já saíram. Eles querem ajudar. Como são rápidos.
 planet.115.midway.2.ring: Cada um dos outros está diante da própria base. Tome uma base com uma patente 2, e essa armadura também se abre.
-planet.115.win.1.bellows: Está acesa, e vai continuar acesa. Todos já saíram. Leva um pouco de brasa, para a sua loja.
+planet.115.win.1.bellows: Está acesa, e vai continuar acesa. Todos já saíram. As cores da forja agora estão na loja: brasa.
 planet.115.win.2.hood: Estou sentindo as pernas. Que saudade das duas.
 planet.115.win.3.bellows: Um deles caiu na hora. Aconteceu alguma coisa com ele. Depois de tantos anos.
 planet.115.win.4.ring: Ele está rindo.

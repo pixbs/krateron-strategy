@@ -9,7 +9,7 @@ planet.112.card: Tudung mau zirah.|Zirah perlu makan: cari lahan.
 planet.112.start.1.bellows: Awas, panas. Aku membuat zirah. Yang baru selalu lebih berat, dan tak mungkin terjadi apa-apa pada pemakainya.
 planet.112.start.2.hood: Aku mau satu. Yang aman.
 planet.112.start.3.bellows: Zirah perlu makan. Lahan di sini dipegang pelangganku. Tunjukkan 20 petak yang bisa memberinya makan, dan kubuatkan yang pertama.
-planet.112.start.4.ring: Pelanggannya memakai pangkat 3. Mereka bisa merebut unit kita, kita tidak. Menyingkir, lalu rebut lahan yang mereka tinggalkan.
+planet.112.start.4.ring: Pelanggannya memakai pangkat 3: bisa merebut semua unit, hanya bisa direbut pangkat 3. Menyingkir, lalu rebut lahan yang ditinggalkan.
 planet.112.midway.1.bellows: Lahanmu sudah sanggup memberinya makan. Ini yang pertama. Paling ringan dari semua buatanku. Aku tak bangga.
 planet.112.midway.2.hood: Punyaku mana?
 planet.112.midway.3.bellows: Punyamu lebih lama. Kamu minta yang aman.
@@ -37,7 +37,7 @@ planet.114: Paling berat
 planet.114.card: Tak ada yang bisa bergerak.|Mereka menang dengan diam.
 planet.114.start.1.bellows: Karya terbaikku. Pemakainya tak bisa bergerak sedikit pun. Jadi tak mungkin, sama sekali tak mungkin terjadi apa-apa pada mereka.
 planet.114.start.2.hood: Aku ada di dalam salah satunya. Tadinya mau kutolak. Dia lebih cepat.
-planet.114.start.3.ring: Sebagian besar planet mereka duduki. 3 giliran lagi mereka menang, Tudung terkurung. Unit pangkat 3 kebal: rebut petak di antaranya.
+planet.114.start.3.ring: Planet ini nyaris milik mereka: 3 giliran lagi, dan Tudung terkurung. Pangkat 3 hanya bisa direbut pangkat 3: rebut petak di antaranya.
 planet.114.midway.1.bellows: Dengar. Tak ada bunyi palu. Tungkunya mulai padam. Aku tak bisa meninggalkannya, mereka tak bisa mendatanginya.
 planet.114.win.1.bellows: Cahaya mereka padam. Itu karena zirahnya, hemat energi. Di dalam mereka baik-baik saja. Kurasa.
 planet.114.win.2.hood: Punyaku menyala. Aku sendiri tak bisa melihatnya. Kata Ububan begitu.
@@ -55,7 +55,7 @@ planet.115.start.3.ring: Tungkunya di tengah, di bawah pilar kaca. Rebut, dan tu
 planet.115.start.4.ring: Setelah itu perlu 24 energi per giliran supaya tetap menyala. Yang zirahnya ringan mengincar lahan yang sama.
 planet.115.midway.1.bellows: Menyala! Kamu dengar itu? Zirahnya terbuka. Tiga sudah keluar. Mereka mau membantu. Cepat sekali mereka.
 planet.115.midway.2.ring: Yang lain berdiri di depan rumahnya. Rebut satu rumah dengan unit pangkat 2, dan zirah itu juga terbuka.
-planet.115.win.1.bellows: Menyala, dan akan terus menyala. Semuanya sudah keluar. Bawalah sedikit bara, untuk tokomu.
+planet.115.win.1.bellows: Menyala, dan akan terus menyala. Semuanya sudah keluar. Warna tungku ini sekarang ada di toko: bara.
 planet.115.win.2.hood: Kakiku terasa lagi. Aku rindu dua-duanya.
 planet.115.win.3.bellows: Salah satunya langsung jatuh. Terjadi sesuatu padanya. Setelah sekian tahun.
 planet.115.win.4.ring: Dia tertawa.

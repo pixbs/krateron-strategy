@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: 불 발견. 색: 빨강. 불 끄기. 명령 완료. 
 planet.62: 창문
 planet.62.card: 누가 돌아올까 켜 둔 불 하나.|오래는 못 간다.
 planet.62.start.1.machine: 불 하나 켜 둠. 이유: 누가 집에 돌아올지도 모름.
-planet.62.start.2.machine: 명령 발견: 불 끄기. 실행 중. 이 불의 남은 시간: 5턴.
+planet.62.start.2.machine: 명령 발견: 불 끄기. 실행 중. 이 불의 남은 시간: 4턴.
 planet.62.start.3.hood: 그럼 그 명령을 멈추면 되잖아.
 planet.62.start.4.machine: 명령 중지 방법: 스위치 사용. 스위치 분실 아님. 위치 미확인.
 planet.62.start.5.machine: 새로운 불 발견. 색: 빨강. 명령: 불 끄기. 작업반 출동.
-planet.62.start.6.ring: 우리가 지킬 불이 높은 탑 둘을 먹여 살려요. 5턴 동안 언덕 근처엔 아무도 못 가요. 작업반 눈엔 우리도 불이에요.
+planet.62.start.6.ring: 우리가 지킬 불이 높은 탑 둘을 먹여 살려요. 4턴 동안 언덕 근처엔 아무도 못 가요. 작업반 눈엔 우리도 불이에요.
 planet.62.midway.1.machine: 불 끄기. 명령 완료. 이상 무.
 planet.62.midway.2.machine: 탑 보고: 불 없음. 이유: 불을 껐음. 명령: 불 끄기. 이상 무.
 planet.62.midway.3.ring: 상대 패널이 사라졌고, 막는 탑도 없어요. 이제 언덕을 차지하죠.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: 우리한테 선물을 줬어. 우리를 좋아하나 봐.
 planet.62.win.5.machine: 미확인 물체 발견. 모양: 망토. 스위치 아님.
 planet.62.again.1.machine: 불 켜져 있었음. 불 꺼짐. 손님: 지난번과 같음.
 planet.62.hardstart.1.machine: 불 수리 완료. 불 켜짐.
-planet.62.hardstart.2.machine: 명령 실행 중: 불 끄기. 남은 시간: 8턴.
-planet.62.hardstart.3.ring: 불은 고쳤는데 명령은 그대로예요. 이번엔 8턴 동안 언덕이 막혀요.
+planet.62.hardstart.2.machine: 명령 실행 중: 불 끄기. 남은 시간: 7턴.
+planet.62.hardstart.3.ring: 불은 고쳤는데 명령은 그대로예요. 이번엔 7턴 동안 언덕이 막혀요.
 planet.62.visit.1.machine: 불: 꺼짐. 손님: 다녀감.|메모: 문 열어 둘 것.
 
 planet.63: 수색

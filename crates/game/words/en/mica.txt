@@ -7,8 +7,8 @@ galaxy.mica.loss.1.machine: Light found, colour red: off. Order carried out. Goo
 planet.62: The window
 planet.62.card: One light is still on, in case|somebody comes home. Not long.
 planet.62.start.1.machine: One light is on. Reason: somebody may come home.
-# It found an order that it gave itself, and carries it out.
-planet.62.start.2.machine: Order found: lights off. Order runs. Time left for this light: 5 rounds.
+# It found an order that it gave itself, and carries it out. The light is on in rounds 1 to 4.
+planet.62.start.2.machine: Order found: lights off. Order runs. Time left for this light: 4 rounds.
 # Hood to the Machine.
 planet.62.start.3.hood: Then stop the order.
 # It cannot say "lost".
@@ -16,7 +16,7 @@ planet.62.start.4.machine: To stop order: use switch. Switch is not lost. Place 
 # The new light is the player.
 planet.62.start.5.machine: New light found. Colour: red. Order: lights off. Crew is sent.
 # "It": the light, four panels on the hill. "Its crew": that of the Machine, which comes to switch us off too.
-planet.62.start.6.ring: We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 5 rounds. And to its crew we are one more.
+planet.62.start.6.ring: We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 4 rounds. And to its crew we are one more.
 # Round 5: the panels and the high towers of its own crew are gone.
 planet.62.midway.1.machine: Lights off. Order carried out. Good.
 planet.62.midway.2.machine: Towers report: no light. Reason: lights are off. Order was: lights off. Good.
@@ -32,8 +32,9 @@ planet.62.win.5.machine: Unknown thing found. Shape: cloak. It is not the switch
 # The planet was won before. The visitors are the player, Ring and Hood.
 planet.62.again.1.machine: Light was on. Light is off. Visitors are the same.
 planet.62.hardstart.1.machine: Light is mended. Light is on.
-planet.62.hardstart.2.machine: Order runs: lights off. Time left: 8 rounds.
-planet.62.hardstart.3.ring: It mended the light and kept the order. This time the hill is closed for 8 rounds.
+# The light is on in rounds 1 to 7.
+planet.62.hardstart.2.machine: Order runs: lights off. Time left: 7 rounds.
+planet.62.hardstart.3.ring: It mended the light and kept the order. This time the hill is closed for 7 rounds.
 # In place of the card, once the planet is won. A note it writes to itself.
 planet.62.visit.1.machine: Light: off. Visitors: came.|Note: leave door open.
 

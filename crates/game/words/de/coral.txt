@@ -17,7 +17,7 @@ planet.121.win.2.hood: Mich hat keiner angesehen.
 planet.121.win.3.plug: Man fragt mich, was Sie kosten. Einen Augenblick. Ich verbinde Sie mit jemandem, der es weiß.
 planet.121.win.4.ring: Nein. Mit zu Hause. Nur mit zu Hause.
 planet.121.again.1.plug: Man sagt mir, die Statue ist wieder da. Der Sockel wurde freigehalten. Ich habe gesagt, Sie sind entzückt.
-planet.121.hardstart.1.plug: Man sagt mir, die Ausstellung ist verlängert. Doppelt so viele Gäste. Und diesmal kommen die Kritiker zuerst.
+planet.121.hardstart.1.plug: Man sagt mir, die Ausstellung ist verlängert. Noch mehr Gäste. Und diesmal kommen die Kritiker sofort.
 planet.121.visit.1.plug: Ihr Sockel ist noch frei.|Sonst steht niemand so still.
 
 planet.122: Die Besichtigung

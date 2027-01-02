@@ -39,7 +39,7 @@ planet.126.win.2.ring: Demiştim.
 planet.126.win.3.other: İyi önderlik ediyorsun. Benim liderim hâlâ nasıl yapılacağını anlatıyor olurdu.
 planet.126.win.4.hood: Artık ikisini ayırt edemiyorum. İkisinin de söylemediği şeyi yapacağım.
 planet.126.again.1.other: Bu sayıldı. Ya da öteki. Otur. Emin olmak için ikisini de yeniden sayacağız.
-planet.126.hardstart.1.other: Sayım bir kaya şaştı. Bizimkilere göre hata senin tarafında. Kuşağın yarısına panel döşediler bile.
+planet.126.hardstart.1.other: Sayım bir kaya şaştı. Bizimkilere göre hata senin tarafında. Kuşağa panel döşemeye başladılar bile.
 planet.126.visit.1.other: Sayıldı. Tabii öteki değilse.|Gel de yardım et.
 
 planet.127: Sol ve sağ
@@ -54,7 +54,7 @@ planet.127.win.2.hood: İkizler.
 planet.127.win.3.ring: İkisinden de eşit aldın. Kimse taraf tuttuğumuzu söyleyemez.
 planet.127.win.4.other: Ben de tam bunu söyleyecektim.
 planet.127.again.1.other: Sol ile sağ hâlâ birbirine karşı sayıyor. Yine aralarında durmanı istiyorlar. Tam ortada.
-planet.127.hardstart.1.other: Barıştılar. Artık iki yarı da soldan sayıyor. Sana doğru.
+planet.127.hardstart.1.other: Barıştılar. İki yarı da 2. rütbeyi öğrendi. Her biri, ilk ben öğrendim, diyor.
 planet.127.visit.1.other: Solda 2.106. Sağda 2.106.|Hâlâ konuşmuyorlar.
 
 planet.128: Fazladan biri
@@ -66,7 +66,7 @@ planet.128.start.4.ring: “Taş kırma” becerisi burada da sende. Tam ortaya 
 planet.128.start.5.other: Orayı en önce al.
 planet.128.midway.1.other: Ortayı yine sivri kaya bürüdü. Yani yeniden 4.213. Oysa daha yeni bir sayıda anlaşmışlardı.
 planet.128.win.1.other: Orta sayıldı: 4.212. Üçüncü yarı, dediğimiz gibi dört bin civarı, diyor. Yani herkes haklı, saymayı da bıraktılar.
-planet.128.win.2.other: Buzumuzun renklerini yanında götür, mağazan için. Granat kırmızısı. Sekiz ton. Saydım.
+planet.128.win.2.other: Buzumuzun renkleri artık mağazada. Bordo. Sekiz ton. Saydım.
 planet.128.win.3.ring: Planım buydu.
 planet.128.win.4.other: Planım buydu.
 planet.128.win.5.hood: Bir plan mı vardı?
