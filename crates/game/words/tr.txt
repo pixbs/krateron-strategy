@@ -580,7 +580,7 @@ logbook.pilot.1: Pilotunuz konuşuyor. Tam planladığım yerdeyiz.
 logbook.knight.1: Bunu korumaya yemin ettim. Ne olduğundan neredeyse eminim.
 logbook.kettle.1: Önce bir otur. Hayır diyene küçük tabak.
 logbook.level.1: Bir ziyaretçi. Bir dakika, yeniden sayıyorum.
-logbook.needle.1: Sessiz olun lütfen. Göz kırptığınızı duyuyorum.
+logbook.needle.1: Sessiz olun lütfen. Gözünüzü kırptığınızı duyuyorum.
 logbook.bellows.1: Çok hafifsin. Bunun bir çaresi var.
 logbook.cage.1: Lütfen alçak sesle. Kuş yalnızca biraz dışarı çıktı.
 logbook.plug.1: Bağlandınız. Sizi arıyorlarmış.

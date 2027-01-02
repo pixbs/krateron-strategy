@@ -613,9 +613,9 @@ logbook.pilot.1: Vi parla il vostro pilota. Siamo esattamente dove avevo previst
 logbook.knight.1: Ho giurato di custodire questo. Sono quasi sicuro di che cosa sia.
 logbook.kettle.1: Prima ci si siede. A chi dice no, piatto piccolo.
 logbook.level.1: Un visitatore. Un momento, riconto.
-logbook.needle.1: Piano, prego. Vi sento battere le ciglia.
+logbook.needle.1: Silenzio, prego. Vi sento battere le ciglia.
 logbook.bellows.1: Pesi troppo poco. Si può rimediare.
-logbook.cage.1: Piano, prego. L'uccello è uscito solo un momento.
+logbook.cage.1: Sottovoce, vi prego. L'uccello è uscito solo un momento.
 logbook.plug.1: Siete in linea. Dicono che è per voi.
 logbook.other.1: Io tengo il conto. L'ho detto prima io.
 logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.

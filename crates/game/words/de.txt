@@ -616,7 +616,7 @@ logbook.level.1: Ein Besucher. Einen Moment, ich zähle nach.
 logbook.needle.1: Leise, bitte. Ich höre Sie blinzeln.
 logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
 logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
-logbook.plug.1: Sie sind verbunden. Man sagt, es ist für Sie.
+logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
 logbook.other.1: Ich führe Buch. Das habe ich zuerst gesagt.
 logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
 logbook.keep: Sie verstecken alles, auch was niemand sucht.
