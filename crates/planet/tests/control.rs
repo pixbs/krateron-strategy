@@ -84,15 +84,15 @@ fn a_drag_goes_over_each_pole_and_the_ground_stays_under_the_finger() {
         let mut control = open(6, View::default());
         control.jump(control.upright(Vec3::new(0., 0.77 * way, 0.64), zoom));
         let (mut is_over, scale) = (false, camera(6, &control).scale);
+        let ground = |control: &Control, [x, y]: [f32; 2]| control.ground([x.into(), y.into()]).unwrap();
         control.press(1, MIDDLE[0], MIDDLE[1] - 60. * way, true);
-        let held = under(6, &control, [MIDDLE[0], MIDDLE[1] - 60. * way]).unwrap();
+        let held = ground(&control, [MIDDLE[0], MIDDLE[1] - 60. * way]);
         for i in 1..=120 {
             let to = [MIDDLE[0] + i as f32 * 0.2, MIDDLE[1] + (i as f32 - 60.) * way];
             control.shift(1, to[0], to[1]);
             control.step(1. / 60.);
-            // The camera itself goes by whole pixels.
-            let off = (under(6, &control, to).unwrap() - held).length() * scale;
-            assert!(off < 1.5, "zoom {zoom}, {way}, step {i}: {off} pixels off");
+            let off = (ground(&control, to) - held).length() * radius(6) as f32 * scale;
+            assert!(off < 1., "zoom {zoom}, {way}, step {i}: {off} pixels off");
             is_over |= camera(6, &control).up.y < 0.;
         }
         assert!(is_over, "zoom {zoom}, {way}: {:?}", control.view());
