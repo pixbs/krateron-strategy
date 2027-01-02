@@ -15,27 +15,19 @@ const MORE: [(&str, Screen); 13] = [
     ("open", Screen { width: 2853, height: 2007, density: 3., covered: [0., 84., 34., 0.] }),
 ];
 
-fn search(cloud: usize, coarse: bool) {
+fn search(cloud: usize) {
     crate::unwritten::take_whole_map();
-    let step = if coarse { 0.2 } else { 0.1 };
-    let count = (2.4_f64 / step).round() as i32;
-    let ys: Vec<f64> = (0..=count).map(|i| -1.2 + f64::from(i) * step).collect();
-    let mut frees = vec![None];
-    if coarse {
-        for x in [-1., -0.5, 0., 0.5, 1.] {
-            frees.extend((0..9).map(|i| Some([x, -1. + f64::from(i) * 0.25])));
-        }
-    }
-    let mut ways = Vec::new();
-    for free in &frees {
-        for a in &ys {
-            for b in &ys {
-                for far in if coarse { vec![1.15] } else { vec![1.05, 1.2] } {
-                    ways.push((*free, [-far, *a], [far, *b]));
-                }
+    let ys: Vec<f64> = (0..=24).map(|i| -1.8 + f64::from(i) * 0.15).collect();
+    let fars = [0.4, 0.8, 1.05, 1.2, 1.35];
+    let mut ways: Vec<(Option<[f64; 2]>, [f64; 2], [f64; 2])> = Vec::new();
+    for a in &ys {
+        for b in &ys {
+            for left in fars {
+                ways.extend(fars.map(|right| (None, [-left, *a], [right, *b])));
             }
         }
     }
+    let mut kinds = vec!["lying"; MORE.len()];
     let mut scores = vec![[0_f64; MORE.len()]; ways.len()];
     for long in [false, true] {
         if long {
@@ -54,6 +46,10 @@ fn search(cloud: usize, coarse: bool) {
                 let camera = space.stand(At::Cloud(cloud), 0.);
                 let [from, to] = space.ways[cloud];
                 let upright = zones.upright;
+                let is_low = (f64::from(space.window[3]) - 86.) / 2. < 85.;
+                if upright {
+                    kinds[nth] = if is_low { "low" } else { "tall" };
+                }
                 let spot = |[x, y]: [f64; 2]| {
                     let parts = if upright { [x, y] } else { [y, x] };
                     [0, 1].map(|i| (from[i] + to[i]) / 2. + parts[i] * (to[i] - from[i]) / 2.)
@@ -68,7 +64,7 @@ fn search(cloud: usize, coarse: bool) {
                 };
                 let (mut calm, mut last) = (Vec::new(), None);
                 for (score, (free, a, b)) in scores.iter_mut().zip(&ways) {
-                    if score[nth] >= 400. {
+                    if score[nth] >= 900. {
                         continue;
                     }
                     space.frees[cloud] = free.map_or(own, spot);
@@ -106,9 +102,13 @@ fn search(cloud: usize, coarse: bool) {
                         if fixed.iter().any(|one| meets(*one, [x - 6, y - 6, 13, 13])) {
                             all += 60.;
                         }
+                        let edge = (x - left).min(left + wide - x).min(y - top).min(top + high - y);
+                        if (days == 1 || days == 7) && edge > 34 {
+                            all += 10.;
+                        }
                         stands.push((days, at));
                     }
-                    if all < 200. {
+                    if all < 300. {
                         space.ways[cloud] = [[1e7, 1e7]; 2];
                         if calm.is_empty() || last != *free {
                             last = *free;
@@ -138,6 +138,12 @@ fn search(cloud: usize, coarse: bool) {
                             all += match () {
                                 () if fits(w0, h0) => 0.,
                                 () if fits(small, 50) => 1.,
+                                () if fits(w0, 12)
+                                    || is_free([x + 9, y - 6, w0, 12]) && x + 9 + w0 < left + wide
+                                    || is_free([x - 9 - w0, y - 6, w0, 12]) && x - 9 - w0 > left =>
+                                {
+                                    3.
+                                }
                                 () if fits(small, 26) => 5.,
                                 () => 40.,
                             };
@@ -148,19 +154,16 @@ fn search(cloud: usize, coarse: bool) {
             }
         }
     }
-    for (group, range) in [("upright", 0..7), ("lying", 7..13), ("both", 0..13)] {
-        let sum = |i: usize| scores[i][range.clone()].iter().sum::<f64>();
+    for group in ["tall", "low", "lying", "tall low", "tall lying", "tall low lying"] {
+        let range: Vec<usize> = (0..MORE.len()).filter(|k| group.contains(kinds[*k])).collect();
+        let sum = |i: usize| range.iter().map(|k| scores[i][*k]).sum::<f64>();
         let mut order: Vec<usize> = (0..ways.len()).collect();
         order.sort_by(|a, b| sum(*a).total_cmp(&sum(*b)));
-        for i in order.into_iter().take(if coarse { 14 } else { 10 }) {
-            let (free, a, b) = ways[i];
+        for i in order.into_iter().take(12) {
+            let (_, a, b) = ways[i];
             let each: Vec<String> =
-                range.clone().map(|k| format!("{} {:.0}", MORE[k].0, scores[i][k])).collect();
-            println!(
-                "WAY {cloud} {group} {:.0}: {a:.1?} {b:.1?} free {free:?} | {}",
-                sum(i),
-                each.join(", ")
-            );
+                range.iter().map(|k| format!("{} {:.0}", MORE[*k].0, scores[i][*k])).collect();
+            println!("WAY {cloud} [{group}] {:.0}: {a:.2?} {b:.2?} | {}", sum(i), each.join(", "));
         }
     }
 }
@@ -168,28 +171,23 @@ fn search(cloud: usize, coarse: bool) {
 #[test]
 #[ignore]
 fn search_0() {
-    search(0, false);
-    println!("WITH FREE");
-    search(0, true);
+    search(0);
 }
+
 #[test]
 #[ignore]
 fn search_1() {
-    search(1, false);
-    println!("WITH FREE");
-    search(1, true);
+    search(1);
 }
+
 #[test]
 #[ignore]
 fn search_2() {
-    search(2, false);
-    println!("WITH FREE");
-    search(2, true);
+    search(2);
 }
+
 #[test]
 #[ignore]
 fn search_3() {
-    search(3, false);
-    println!("WITH FREE");
-    search(3, true);
+    search(3);
 }

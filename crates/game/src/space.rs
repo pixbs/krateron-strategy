@@ -400,11 +400,26 @@ impl Space {
         self.small + 5.
     }
 
-    /// Where the weekly planet stands in a cloud: each day farther on its way.
+    /// Where the weekly planet stands in a cloud: each day farther on its way, a little more or less where a sun or its
+    /// name would lie on it.
     pub fn weekly(&self, cloud: usize) -> [f64; 2] {
-        let [from, to] = self.ways[cloud];
-        let part = f64::from(DAYS - self.days.min(DAYS)) / f64::from(DAYS - 1);
-        [0, 1].map(|i| mix(from[i], to[i], part))
+        let ([from, to], day) = (self.ways[cloud], f64::from(DAYS - self.days.min(DAYS)));
+        let spot = |by: f64| {
+            let part = ((day + by) / f64::from(DAYS - 1)).clamp(0., 1.);
+            [0, 1].map(|i| mix(from[i], to[i], part))
+        };
+        // So many pixels are free between it and the nearest of them.
+        let room = |[x, y]: [f64; 2]| {
+            let suns = self.suns[clouds()[cloud].galaxies.clone()].iter().chain([&self.frees[cloud]]);
+            let far = suns.map(|sun| {
+                let [right, down] = [x - sun[0], y - sun[1]].map(|far| far * self.all.zoom);
+                (right.abs() - 24.).max(-12. - down).max(down - 40.)
+            });
+            far.fold(f64::MAX, f64::min)
+        };
+        let spots = [0., 0.1, -0.1, 0.2, -0.2, 0.3, -0.3, 0.4, -0.4].map(spot);
+        let free = spots.into_iter().find(|spot| room(*spot) > 6.);
+        free.or_else(|| spots.into_iter().max_by(|a, b| room(*a).total_cmp(&room(*b)))).unwrap_or(from)
     }
 
     /// The same camera, pulled so many pixels along the way from cloud to cloud.
