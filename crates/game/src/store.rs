@@ -1403,7 +1403,7 @@ mod tests {
         };
         tap("Play");
         tap("Back");
-        let before = tap("Galaxies");
+        let before = tap("Galaxy");
         assert!(before.contains(&"Coins, 14, Store".to_owned()), "{before:?}");
         tap("Coins");
         tap("Obsidian");

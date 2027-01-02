@@ -10,12 +10,12 @@ For everybody who writes words, in any language. What each language decides firs
 - The game speaks in pictures of food and light: units eat, panels feed, a unit goes dark. They are meant.
 - All who speak are robots with a sound wave for a face: no eyes, no mouth, no breath. "The people" who left the machines are their owners of old.
 - The player has no name and no gender. The others notice the silence and joke about it.
-- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A galaxy is named after a kind of rock.
+- Six short comedies. No war, no villain: each rival is a neighbour with a quirk. A solar system is named after a kind of rock.
 - Short, warm, dry. Small words, whole sentences, no slang. English never shortens "do not". Figures differ by what they say, not by slang or broken grammar.
 
 ## Rules of the story
 
-- One story is one galaxy, one chapter is one planet, one planet is one match. The rules of a match stay.
+- One story is one solar system, one chapter is one planet, one planet is one match. The rules of a match stay.
 - The player leads basalt, is the main character and says nothing. Ring and Hood talk to the player, and the player decides.
 - What is said before a match gives a clear reason to take this planet.
 - No hint gives the end of a story away.
@@ -24,9 +24,9 @@ For everybody who writes words, in any language. What each language decides firs
 - The machines of the saucer are half mindless and stuck in a loop.
 - No humans.
 
-## Galaxies
+## Solar systems
 
-| Galaxy | Entrance | Free, in any order | Final | Rival |
+| Solar system | Entrance | Free, in any order | Final | Rival |
 |---|---|---|---|---|
 | Home, fixed order | First steps | The closed gate | The other leader | the other half of basalt |
 | Stealth keep | The meeting | The lookout, The quiet planet | The stolen base | the troop of Hood |
@@ -37,7 +37,7 @@ For everybody who writes words, in any language. What each language decides firs
 
 - Home opens the stealth keep. That opens saucer, tether and white shell, in any order. Any two of these three open the desert fortress.
 - The entrance opens the two free planets, both of them open the final one.
-- Hood joins after The stolen base and speaks in all later galaxies.
+- Hood joins after The stolen base and speaks in all later solar systems.
 
 ### Lost things, the second galaxy
 
@@ -109,7 +109,7 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Knight | Onyx | yes, `knight` |
 | Kettle | Salt | `kettle`, #901 |
 | Level | Chalk | yes, `level` |
-| Needle | Quartz | `needle`, #902 |
+| Needle | Quartz | yes, `needle` |
 | Bellows | Clay: a smith of heavy armour | yes, `bellows` |
 | Cage | Agate: the guard of a bird that is out | `cage` |
 | Plug | Coral: the exchange | `plug` |
@@ -135,7 +135,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
 | Level, he | a spirit level on a tripod: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
-| Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
+| Needle, he | the sound box of an old gramophone on its bent arm, over a record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
 | Bellows, he | the bellows of a forge on shoulders of heavy plate: folds of leather between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
 | Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
@@ -176,6 +176,6 @@ For a language with two forms.
 
 # The words
 
-What is said on each planet, by whom and how: `docs/systems`, a page for each galaxy, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each galaxy.
+What is said on each planet, by whom and how: `docs/systems`, a page for each solar system, with what its planets are and how they are won. The game reads the words from `crates/game/words/en`, a file for each galaxy.
 
-After a loss the rival says one line, then comes the advice of Ring. That line is the same on every planet of a galaxy.
+After a loss the rival says one line, then comes the advice of Ring. That line is the same on every planet of a solar system.

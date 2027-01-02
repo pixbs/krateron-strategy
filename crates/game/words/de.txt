@@ -7,7 +7,7 @@
 #   Lady       Dame                  Commander  Kommandant
 #   Siren      Sirene, `sie`         Knight     Ritter             Pilot  Pilot
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
@@ -78,7 +78,7 @@ key.guide: Hilfe
 key.title: Krateron
 key.play: Spielen
 key.free: Freies Spiel
-key.galaxies: Galaxien
+key.galaxy: Galaxie
 # A page: Vorige, Nächste.
 key.page-before: Vorige
 key.next-page: Nächste
@@ -471,9 +471,8 @@ advice.ore: Du hast dein Erz gespart. Im Lager nützt es nichts.
 advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nimm zuerst die leere Seite.
 
 # THE MAP
-map.galaxies: Galaxien
-map.tap-galaxy won=1: {won} von {all} Planeten gehört dir. Tipp auf eine Galaxie.
-map.tap-galaxy: {won} von {all} Planeten gehören dir. Tipp auf eine Galaxie.
+map.tap-system: Du hast {won} von {all} Planeten. Tipp auf ein Sonnensystem.
+map.swipe: Du hast {won} von {all} Planeten. Wisch zu anderen Galaxien.
 map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt
@@ -484,6 +483,11 @@ map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}
 map.you-have: Du hast
 map.you-get: Belohnung
+cloud.home: Heimat
+cloud.lost: Verlorene Dinge
+cloud.swapped: Häusertausch
+cloud.far: Weit draußen
+cloud.sky: Offener Himmel
 
 # THE WEEKLY PLANET
 week.name: Wochenplanet
@@ -593,6 +597,7 @@ who.kettle: Teekessel
 who.lamp: Laterne
 who.bellows: Blasebalg
 who.level: Wasserwaage
+who.needle: Nadel
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
