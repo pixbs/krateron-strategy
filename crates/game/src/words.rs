@@ -495,6 +495,7 @@ mod tests {
                     "scenes.rs",
                     "speed.rs",
                     "table.rs",
+                    "test.rs",
                     "whole.rs",
                 ]
                 .contains(&&*name)

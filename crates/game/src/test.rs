@@ -6,7 +6,7 @@ use kit::column::Place as Area;
 use kit::key::{Form, Key as Cap, State as Look, Touch};
 use kit::plate::Told;
 use kit::{Picture, Tone, plate, text};
-use rules::{Level, Side, Skill, State, galaxies, planets};
+use rules::{Galaxy, Level, Side, Skill, State, galaxies, planets};
 
 use crate::match_::{Match, PLAYER};
 use crate::place::{Frame, Go, Main, Place, Row as Keys, Shared, places};
@@ -213,7 +213,7 @@ impl Page {
                 rows
             }
             Page::Systems { talks } => {
-                let system = |(system, galaxy)| {
+                let system = |(system, galaxy): (usize, &Galaxy)| {
                     let more = if talks { String::new() } else { won(&galaxy.planets) };
                     row(story::galaxy(galaxy), more, Act::Open(Page::Planets { system, talks }))
                 };
