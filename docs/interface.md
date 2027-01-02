@@ -117,11 +117,12 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - The one in hand is 2 larger, with a line of snow around it. Its name stands on the plate, the others have none.
 - A trail is dots of shade, that of the one in hand a whole line of glacier. Learnt: a line of snow, 3 wide, from below up to it. The night behind has the short trails of 170 other stars, shade.
 - Hexagons have radius 10 to 15, small signs. The middle skills stand at the height of the planet, the first and the last ones as far below and above it as there is room. The planet has radius 24 to 44.
-- **Opening**: the planet goes out to the distance, from where it stands in the match, and night spreads from it. The trails come up around it, the inner one first, and each skill is there as its trail comes to it. One movement, 480 ms, then head, plate and keys. Back: the same way round, 400 ms. A tap ends it. Less motion: at once.
-- One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for, and the reason behind it where there is room. The sky never moves with it.
+- **Opening**: the planet of the match grows smaller and flies to its place, 650 ms, and night spreads from it. From 400 ms on the trails run out from it, each next one 60 ms later, in 440 ms each, and each skill is there as its trail comes to it. Head, plate and keys stand there when the planet has arrived. All stands after 1.2 s. Only the planet flies, no trail moves from its place. Back: the same way round, 700 ms. A tap skips it. Less motion: at once.
+- **What the rivals have learnt**: beside the own trail, 4 outside it, theirs runs in their colour, 2 wide, as far as they got, and 3 farther out that of the next one. Where it ends stands their stone, `stones`: 7 × 9, a line of night around the colour, the cuts of the side across. The last row of the plate has the stones of those that have the skill in hand, and words: `Blue has it.`, of several `They have it.`
+- One plate: a small real scene that plays what the skill does in three steps and begins again, upright at the left of the words, lying above them. Its name, one line in shade, in night the price and why it cannot be learnt now: `You have 7.` `Learn Harvest first.` `Win {name} to get it.` Or `Learnt.` The price stands there only when ore is all it asks for, and the reason behind it where there is room. Last the rivals that have it. The sky never moves with it.
 - **Learnt**: a star falls onto the planet from the upper right, 520 ms. A small ring, then light runs along the trail to the skill. It turns white at 880 ms, and at 1120 ms what it opens turns too, each with a small ring. The ore is paid when the star hits. A tap ends it and does nothing else. Less motion: at once.
 - Keys: the star is Learn, only while the one in hand can be learnt. Back is the hexagon beside it. Learn stands where End turn did: it takes no tap for the first 300 ms.
-- **Signs of the skills**, small and big: `skills`, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink, and for those of 2.0 `gate`, `walk`, `ram`, `landing`, `bright`, `ember`, `gardener`, `salvage`, `barter`, `callup`; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
+- **Signs of the skills**, small and big: `skills`, the key that leads here, a planet with a star that runs around it, `crossing`, `twice`, `harvest`, `deep`, `tower`, `high-tower`, `key-rank-2`, `key-rank-3`, ink, and for those of 2.0 `gate`, `walk`, `ram`, `landing`, `bright`, `ember`, `gardener`, `salvage`, `barter`, `callup`; `panels`, `drill` for the other two things of 1.0. The skill Again has the sign `twice`: `again` is the sign for playing a level again.
 - **Signs of the settings**, small and big: `language`, 文 and A as everybody knows them; `settings`, a wheel with eight teeth; `talk`, a speech bubble; `talk-once`, the bubble with a 1 cut out; `anew`, two triangles that point left.
 
 **Map**: one space, seen from three distances. Pictures: [sun](interface/map-phone.png), [planet](interface/map-planet-phone.png), [galaxies](interface/map-galaxies-phone.png), on a desktop [sun](interface/map-desktop.png), [planet](interface/map-planet-desktop.png), [galaxies](interface/map-galaxies-desktop.png). `crates/game/src/space.rs` holds the places, `map.rs` the rest.
@@ -421,7 +422,7 @@ Only whole pixels, no blur, no fade. 12 pictures a second for what lives, up to 
 | Somebody speaks | the sheet stands there at once, a new figure comes in from his side, then the letters come. Gone at once. The keys are away | 280 ms |
 | The map | a flight to a planet, that of free play too, 700 ms, to a sun or all galaxies 800 ms, slow at both ends. A match opens and closes with the light of day, a disc of glacier that grows from the planet or shrinks to it, 600 and 400 ms | `flap` for the keys |
 | A galaxy opens | after the win: out to the sun, then out until all suns are seen, over, and down to the new one, 1.5 s | |
-| Skills | the planet goes out to the distance and the trails come up around it, 480 ms, then its keys come. Back: the same way round, 400 ms | `flap` |
+| Skills | the planet flies to its place, 650 ms, and the trails run out from it, 1.2 s in all. Back: the same way round, 700 ms | `flap` |
 | A real scene in a plate | three steps of 0.8 s, 1.6 s still, again | |
 | Learnt | a star falls onto the planet, the skill turns white, what it opens turns, 1.7 s: "Skills" above. Heard: `claim-5`, `build` when it hits, `rank` when it turns white. The star Learn goes at once | `flap` |
 | Nothing left to do | End turn turns white with the next picture | |
@@ -447,7 +448,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
-| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again. Skills: Back, Learn. Guide: Back, Before, Next |
+| Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, Barter. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
 | The turn of a rival | Blue. They move now. |
 | Win, loss | {name} is yours, {name} is yellow, {name} is green, {name} is blue. Wider than w − 20: the name in a line of its own |
@@ -475,22 +476,23 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | | Rank 2 | Takes rank 1, drills and bases. With towers known also: A tower stops it. |
 | | Rank 3 | Takes everything, with high towers known: Takes all but a high tower. Eats 2 energy and 1 ore. |
 | Own unit that is done | Rank 2 | Done for this turn. |
-| Own base that can pay for a unit | Base | On your land it can still move. On new land it has moved. |
+| Own base that can pay for a unit | Base | On your land it can still move. On new land it has moved. With Landing learnt: On your land and on new land it can still move. |
 | Own base that cannot | Base | Gives 1 ore and 1 energy a turn. Units come from here. |
 | Own empty tile | Empty land | Gives 1 energy a turn. With towers known also: A tower here guards the land beside it. |
-| Own panels, drill | Panels, Drill | Give 2 energy a turn. / Turns 3 energy into 2 ore a turn. |
+| Own panels, drill | Panels, Drill | Give 2 energy a turn. With Bright panels: 3. / Turns 3 energy into 2 ore a turn. |
 | Own tower | Tower, High tower | Stops rank 1 and 2, here and beside it. / Stops all, here and beside it. Needs 3 energy a turn. |
 | Spires | Spires | Give nothing and spread. Walk in to clear them. |
 | A rival's unit | Blue, rank 2 | Only rank 3 takes it. Where the player cannot have that rank also: You have none here. An own unit has the rank but cannot now: Yours is too far away. / Yours is done for this turn. / Yours are too far away. Scenes `equal`, `reach` |
 | A rival's base, drill, panels, tower | Blue base | Rank 2 takes it, and a quarter of its ore. |
 | A key that is held | the thing | what the skill of the same name says below. A rank up: It takes rank 1, drills and bases. Raising is its move. |
+| Barter is held | Barter | 4 energy become 1 ore. |
 | Too dear | Too dear | Costs 4 ore, you have 2. |
 | It would starve somebody | Too little energy | 2 units go dark at the end of this turn. |
 | Guarded | Guarded | A tower stands beside it. Needs rank 3. / A high tower stands beside it. Nobody gets in while it has energy. |
 | Out of reach | Too far | A unit walks through your land, then one step out. |
 | Water | Water | Nobody walks here. With Crossing found: Crossing steps over one tile. |
 
-**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Stops rank 1 and 2, on its tile and beside it. High tower: Raise a tower. It stops all, while you have energy. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
+**The skills**: Rank 2: Raise a unit. It takes rank 1, drills and bases. Rank 3: Raise a unit again. It takes everything, and eats 1 ore a turn. Panels: Build panels. They give 2 energy a turn. Crossing: Units step over one tile of water. Again: A unit moves once more for 3 energy. Drill: Build drills. They turn 3 energy into 2 ore. Harvest: Clearing spires pays 2 ore. Deep drill: Each drill gives 3 ore instead of 2. Tower: Stops rank 1 and 2, on its tile and beside it. High tower: Raise a tower. It stops all, while you have energy. Gate: A unit beside a tower walks to any other tower of yours. Long walk: Units walk 6 tiles through your land, not 4. Ram: Rank 2 walks into towers. Landing: A unit you buy on new land can still move. Bright panels: Panels give 3 energy instead of 2. Ember: A unit without energy lasts one turn more. Gardener: No spires grow on your land. Salvage: Each drill, tower or panels you take pay 2 ore. Barter: At your base 4 energy become 1 ore. Call-up: A new unit never costs more than 4 ore. The same line stands on the plate of a planet that gives the skill, and in place of a skill for free play: Planets without a name. / Size 6 in free play. / A third rival in free play. / The sharpest rivals in free play.
 
 | Spoken for people who do not see, never drawn | |
 |---|---|

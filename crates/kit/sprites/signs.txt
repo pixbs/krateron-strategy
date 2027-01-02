@@ -378,16 +378,16 @@ nwwwwwwwwwwwn
 nnnnnnnnnnnnn
 
 skills 11 10
-........nnn
-........nnn
-....nnn.nnn
-....nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
+...nnn..nn.
+..n....nnnn
+.n.....nnnn
+n...nn..nn.
+n..nnnn....
+n..nnnn...n
+n...nn....n
+.n.......n.
+..n.....n..
+...nnnnn...
 
 crossing 10 7
 ..nnnnnn..

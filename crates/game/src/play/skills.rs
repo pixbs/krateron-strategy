@@ -15,6 +15,7 @@ use sky::Sky;
 use super::Play;
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
+use super::line;
 use super::stage::{Room, Stage};
 use crate::match_::{Match, PLAYER};
 use crate::place::{Main, Row, places};
@@ -32,13 +33,13 @@ const HITS: f64 = star::FALLS;
 const TURNS: f64 = 880.0;
 const OPENS: f64 = 1120.0;
 const ENDS: f64 = 1700.0;
-/// Milliseconds the planet goes out to the distance, and comes back.
-const FLIES: f64 = 480.0;
-const RETURNS: f64 = 400.0;
-/// Parts of that way: the planet has arrived, for no skill comes up on it. Then when the first trail begins, when each
-/// next one does, and how long it takes.
-const ARRIVES: f64 = 0.7;
-const RISES: [f64; 3] = [0.45, 0.04, 0.31];
+/// Opening, in milliseconds: the planet has flown to its place, so head, plate and keys are there, and all stands. Back
+/// is the same way round in so many.
+const FLIES: f64 = 650.0;
+const STANDS: f64 = 1200.0;
+const RETURNS: f64 = 700.0;
+/// When the first trail runs out from the planet, when each next one does, and how long it takes.
+const RUNS: [f64; 3] = [400.0, 60.0, 440.0];
 /// When its first skill is there, when each next one is, and how long it takes to flap over: parts of a trail.
 const COMES: [f64; 3] = [0.1, 0.25, 0.4];
 /// The one in hand is so much larger, and has a line around it.
@@ -48,8 +49,11 @@ const FRAME: i32 = 5;
 /// Capitals and figures.
 const LETTERS: i32 = 9;
 const LETTERS_BIG: i32 = 18;
-/// From the price on the plate to the words behind it.
+/// From the price on the plate to the words behind it, and from one rival's stone to the next.
 const PRICE: i32 = 32;
+const STONE: i32 = 8;
+/// So far outside the own trail that of the first rival runs, how wide it is, and from one to the next.
+const BESIDE: [i32; 3] = [4, 2, 3];
 
 /// The base that pays, and its ore: the richest one.
 pub(crate) fn payer(game: &Match) -> Option<(TileId, i32)> {
@@ -73,7 +77,7 @@ pub(crate) fn cheapest(game: &Match) -> Option<Skill> {
 }
 
 fn has(game: &Match, skill: Skill) -> bool {
-    game.state().learnt[PLAYER as usize].contains(&skill)
+    knows(game, PLAYER, skill)
 }
 
 /// Its sign.
@@ -279,7 +283,7 @@ impl Plan {
             let most = |skill: Skill| {
                 let all = [State::Dear(99), State::Missing, State::Learnt].into_iter();
                 let all = all.chain(skill.before().map(State::Closed));
-                all.map(|state| plan.plate(skill, state)[0][3]).max().unwrap_or(0)
+                all.map(|state| plan.plate(skill, state, &[Side::Blue; 3])[0][3]).max().unwrap_or(0)
             };
             let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
             // What is left on a high screen stands above the sky and below the plate.
@@ -308,11 +312,14 @@ impl Plan {
     }
 
     /// The plate of a skill, and the scene that plays in it.
-    fn plate(&self, skill: Skill, state: State) -> [column::Place; 2] {
+    /// The last row says which of the rivals have it.
+    fn plate(&self, skill: Skill, state: State, theirs: &[Side]) -> [column::Place; 2] {
         let ending = ending(skill, state);
         let ends = ending.as_ref().map_or(0, |words| text::rows(words, self.room()));
         let price = i32::from(has_price(state) && !self.has_one_row(ending.as_deref()));
-        let high = self.tall(text::rows(line(skill), self.room()) + ends + price);
+        let has = text::rows(&have_it(theirs), self.room() - STONE * theirs.len() as i32);
+        let has = if theirs.is_empty() { 0 } else { has };
+        let high = self.tall(text::rows(line(skill), self.room()) + ends + price + has);
         let ([x, y, wide], [scene, tall]) = (self.plate, self.scene);
         let y = y.min(self.floor - high);
         let tall = if self.upright { high - 2 * FRAME } else { tall };
@@ -353,9 +360,9 @@ pub(crate) struct Tree {
     flaps: motion::Flaps<bool>,
     /// Less motion: nothing beats.
     still: bool,
-    /// The small scene, and what it is about. The ten that came last have none yet.
-    shown: Option<(Skill, Option<Shown>)>,
-    /// How far the planet has gone: 0 as in the match, 1 in the distance.
+    /// The small scene, and what it is about.
+    shown: Option<(Skill, Shown)>,
+    /// How much of the opening has gone by, in milliseconds: 0 as in the match.
     flight: f64,
     /// Its circle in the match.
     near: Option<[f64; 3]>,
@@ -373,7 +380,7 @@ impl Tree {
 
     /// Open for long.
     fn with(hand: Option<Skill>) -> Self {
-        Self { hand, flight: f64::from(u8::from(hand.is_some())), ..Self::default() }
+        Self { hand, flight: if hand.is_some() { STANDS } else { 0.0 }, ..Self::default() }
     }
 
     /// The planet comes back.
@@ -393,18 +400,17 @@ impl Tree {
 
     /// The flight ends at once.
     pub fn hurry(&mut self) {
-        (self.flight, self.moves) = (f64::from(u8::from(self.is_open())), true);
+        (self.flight, self.moves) = (if self.is_open() { STANDS } else { 0.0 }, true);
     }
 
     /// Goes on with the flight, before the planet gets its room. True while it lasts.
     pub fn fly(&mut self, seconds: f64, still: bool) -> bool {
-        let to = f64::from(u8::from(self.is_open()));
-        let way = seconds * 1000.0 / if self.is_open() { FLIES } else { RETURNS };
-        let flies = self.flight != to;
+        let to = if self.is_open() { STANDS } else { 0.0 };
+        let (flies, way) = (self.flight != to, seconds * 1000.0);
         self.flight = match () {
             () if still || !flies => to,
-            () if self.is_open() => (self.flight + way).min(1.0),
-            () => (self.flight - way).max(0.0),
+            () if self.is_open() => (self.flight + way).min(STANDS),
+            () => (self.flight - way * STANDS / RETURNS).max(0.0),
         };
         flies
     }
@@ -427,14 +433,20 @@ impl Tree {
 
     /// How far the planet is on its way, slow at both ends.
     fn gone(&self) -> f64 {
-        let part = (self.flight / ARRIVES).min(1.0);
+        let part = (self.flight / FLIES).min(1.0);
         part * part * (3.0 - 2.0 * part)
     }
 
     /// How much of the trail of a chain has come up.
     fn risen(&self, chain: usize) -> f64 {
-        let [first, next, long] = RISES;
+        let [first, next, long] = RUNS;
         ((self.flight - first - next * chain as f64) / long).clamp(0.0, 1.0)
+    }
+
+    /// How much of a skill is there: below 0 its trail has not come to it yet.
+    fn comes(&self, skill: Skill) -> f64 {
+        let (chain, tier) = skill.place();
+        (self.risen(chain) - COMES[0] - COMES[1] * tier as f64) / COMES[2]
     }
 
     /// What is seen of a skill: while the star falls that of before.
@@ -464,22 +476,21 @@ impl Tree {
         let was = self.moment.is_some();
         self.moment.take_if(|moment| moment.ms >= ENDS);
         let seen = self.seen(game, skill);
-        let stands = self.flight >= 1.0;
+        let stands = self.flight >= FLIES;
         let learns = stands && seen == State::Open && self.moment.is_none();
         self.flaps.turn(self.ms, still, [stands, learns]);
-        let moves = self.flaps.moves(self.ms) || self.shaken.is_some() || was || !stands;
+        let moves = self.flaps.moves(self.ms) || self.shaken.is_some() || was || self.flight < STANDS;
 
         if self.shown.as_ref().is_none_or(|(of, _)| *of != skill) {
-            self.shown = Some((skill, Skill::FIRST.contains(&skill).then(|| Shown::skill(skill))));
+            self.shown = Some((skill, Shown::skill(skill)));
         }
         let plan = Plan::new(zones);
-        let [_, place] = plan.plate(skill, seen);
+        let [_, place] = plan.plate(skill, seen, &rivals(game, skill));
         let shown = self
             .shown
             .as_mut()
-            .and_then(|(_, shown)| shown.as_mut())
             .filter(|_| place[2] > 0)
-            .is_some_and(|shown| shown.step(seconds, place, still));
+            .is_some_and(|(_, shown)| shown.step(seconds, place, still));
         let fresh = shown || moves || self.moves;
         self.moves = moves;
         fresh
@@ -487,7 +498,7 @@ impl Tree {
 
     /// Seconds until there is something new. None: it stands still.
     pub fn next(&self) -> Option<f64> {
-        let shown = || self.shown.as_ref().and_then(|(_, shown)| shown.as_ref()?.next());
+        let shown = || self.shown.as_ref().and_then(|(_, shown)| shown.next());
         if self.moves || self.is_far() && !self.is_open() { Some(1.0 / 60.0) } else { shown() }
     }
 
@@ -517,7 +528,7 @@ impl Tree {
             Input::Press { id, x, y } if self.held.is_none() => {
                 self.over = None;
                 // A tap ends the flight or the moment, and does nothing else.
-                if self.flight < 1.0 {
+                if self.flight < FLIES {
                     self.hurry();
                     return Touched::Held;
                 }
@@ -658,7 +669,7 @@ impl Tree {
         let Some([x, y, wide]) = stage.air() else { return };
         let mut night = Picture::new(picture.width, picture.height, Tone::Night);
         Sky::new(Plan::new(zones).field).night(&mut night);
-        let part = (self.flight * 1.4).min(1.0);
+        let part = (self.flight / FLIES * 1.4).min(1.0);
         let dusk = wide + part * part * (picture.width + picture.height) as f64;
         for (i, tone) in picture.tones.iter_mut().enumerate() {
             let at = [i % night.width, i / night.width];
@@ -687,13 +698,21 @@ impl Tree {
         for skill in others.chain(self.hand) {
             self.draw_skill(picture, game, &sky, skill);
         }
+        // A stone where the trail of a rival ends: its cuts tell the sides apart without their colours.
+        for (row, side) in (0..).zip(others(game)) {
+            let last = |chain: &&[Skill]| chain.iter().rfind(|skill| knows(game, side, **skill)).copied();
+            let ends = Skill::CHAINS.iter().filter_map(last);
+            for [x, y] in ends.filter(|skill| self.comes(*skill) >= 1.0).map(|skill| sky.spot(skill)) {
+                bar::stone(picture, [x + sky.radius - 3, y - 10 + 10 * row, 7, 9], Some(side as u8));
+            }
+        }
         if let Some(moment) = &self.moment {
             star::draw(picture, falls, moment.ms - HITS);
         }
-        let Some(hand) = self.hand.filter(|_| self.flight >= 1.0) else { return };
+        let Some(hand) = self.hand.filter(|_| self.flight >= FLIES) else { return };
         self.draw_head(picture, game, zones, &plan);
         self.draw_plate(picture, game, &plan, hand);
-        if let Some((_, Some(shown))) = self.shown.as_ref().filter(|_| plan.scene[0] > 0) {
+        if let Some((_, shown)) = self.shown.as_ref().filter(|_| plan.scene[0] > 0) {
             shown.draw(picture);
         }
         let ms = if self.still { 0.0 } else { self.ms };
@@ -712,7 +731,8 @@ impl Tree {
         }
     }
 
-    /// Its star has run as far as the chain is learnt. That of the one in hand is a whole line.
+    /// Its star has run as far as the chain is learnt, and beside it those of the rivals. That of the one in hand is a
+    /// whole line.
     fn draw_trail(&self, picture: &mut Picture, game: &Match, sky: &Sky, chain: usize) {
         let skills = Skill::CHAINS[chain];
         let (start, end) = (sky.start(chain), sky.down(skills[skills.len() - 1]));
@@ -722,7 +742,13 @@ impl Tree {
             true => Some((1, Tone::Glacier)),
             false => (step % 4 < 2).then_some((1, Tone::Shade)),
         };
-        sky.arc(picture, chain, [start, risen], dark);
+        sky.arc(picture, chain, [start, risen], 0, dark);
+        for (row, side) in (0..).zip(others(game)) {
+            let Some(last) = skills.iter().rfind(|skill| knows(game, side, **skill)) else { continue };
+            let [first, wide, next] = BESIDE;
+            let line = |_: i32| Some((wide, Tone::side(side as u8)));
+            sky.arc(picture, chain, [start, sky.down(*last).max(risen)], first + next * row, line);
+        }
         let mut from = start;
         for &skill in skills {
             let long = sky.down(skill) - from;
@@ -735,19 +761,18 @@ impl Tree {
             let begins = from == start;
             let lit = |step: i32| Some(if begins && step < 8 { (1, Tone::Glacier) } else { (3, Tone::Snow) });
             let to = (from + (f64::from(long) * light) as i32).max(risen);
-            sky.arc(picture, chain, [from, to], lit);
+            sky.arc(picture, chain, [from, to], 0, lit);
             from += long;
         }
     }
 
     /// Its hexagon. It is there once its trail has come to it.
     fn draw_skill(&self, picture: &mut Picture, game: &Match, sky: &Sky, skill: Skill) {
-        let (chain, tier) = skill.place();
-        let comes = (self.risen(chain) - COMES[0] - COMES[1] * tier as f64) / COMES[2];
+        let comes = self.comes(skill);
         if comes < 0.0 {
             return;
         }
-        let (chosen, state) = (self.hand == Some(skill) && self.flight >= 1.0, self.seen(game, skill));
+        let (chosen, state) = (self.hand == Some(skill) && self.flight >= FLIES, self.seen(game, skill));
         let (face, border, ink) = match state {
             State::Learnt => (Tone::Snow, Tone::Snow, Tone::Night),
             State::Open => (Tone::Shade, Tone::Snow, Tone::Snow),
@@ -811,21 +836,16 @@ impl Tree {
     /// The plate of the one in hand: a scene, its name, what it does, its price, and why it cannot be learnt now.
     fn draw_plate(&self, picture: &mut Picture, game: &Match, plan: &Plan, skill: Skill) {
         let state = self.seen(game, skill);
-        let [place, [left, top, wide, high]] = plan.plate(skill, state);
+        let theirs = rivals(game, skill);
+        let [place, [left, top, wide, high]] = plan.plate(skill, state, &theirs);
         plate::bare(picture, place);
         let (x, mut y) = match plan.upright {
             true if wide > 0 => (left + wide + plate::FREE, place[1] + plate::FREE),
             true => (place[0] + plate::FREE, place[1] + plate::FREE),
             false => (place[0] + plate::FREE, top + high + plate::FREE),
         };
-        picture.fill(left, top, wide, high, Tone::Glacier);
         let row = text::line_height(false);
         text::line(picture, name(skill).text, x, y, false, Tone::Night);
-        // A stone for each rival that has it.
-        let right = place[0] + place[2] - plate::FREE;
-        for (at, side) in (0..).zip(rivals(game, skill)) {
-            bar::stone(picture, [right - 7 - 8 * at, y, 7, 9], Some(side as u8));
-        }
         y += row + text::words(picture, line(skill), x, y + row, plan.room(), Tone::Shade) * row;
         let (words, mut left) = (ending(skill, state), x);
         if has_price(state) {
@@ -837,11 +857,32 @@ impl Tree {
             text::line(picture, &price, x, y, false, Tone::Night);
             let right = x + text::width(&price, false) + 3;
             sprite(Sheet::Signs, "ore").draw(picture, right, y - 2, Paint::default());
-            if plan.has_one_row(words.as_deref()) { left += PRICE } else { y += row }
+            if plan.has_one_row(words.as_deref()) {
+                left += PRICE;
+            } else if words.is_some() {
+                y += row;
+            }
         }
         if let Some(words) = words {
-            text::words(picture, &words, left, y, plan.room(), Tone::Night);
+            y += text::words(picture, &words, left, y, plan.room(), Tone::Night) * row;
+        } else if has_price(state) {
+            y += row;
         }
+        if !theirs.is_empty() {
+            for (at, side) in (0..).zip(&theirs) {
+                bar::stone(picture, [x + STONE * at, y, 7, 9], Some(*side as u8));
+            }
+            let beside = STONE * theirs.len() as i32 + 3;
+            text::words(picture, &have_it(&theirs), x + beside, y, plan.room() - beside, Tone::Night);
+        }
+    }
+}
+
+/// Who of the rivals has learnt it. Of several the stones before it say who.
+fn have_it(sides: &[Side]) -> String {
+    match sides {
+        [side] => word!("skill.has-it", side = line::side(*side)),
+        _ => word!("skill.have-it").into(),
     }
 }
 
@@ -855,10 +896,18 @@ fn ending(skill: Skill, state: State) -> Option<String> {
     if state == State::Learnt { Some(word!("skill.learnt").into()) } else { why(skill, state) }
 }
 
+/// The rivals in the match.
+fn others(game: &Match) -> impl Iterator<Item = Side> {
+    game.state().sides.iter().copied().filter(|side| *side != PLAYER)
+}
+
+fn knows(game: &Match, side: Side, skill: Skill) -> bool {
+    game.state().learnt[side as usize].contains(&skill)
+}
+
+/// Those of them that have learnt it.
 fn rivals(game: &Match, skill: Skill) -> Vec<Side> {
-    let state = game.state();
-    let learnt = |side: &Side| *side != PLAYER && state.learnt[*side as usize].contains(&skill);
-    state.sides.iter().copied().filter(learnt).collect()
+    others(game).filter(|side| knows(game, *side, skill)).collect()
 }
 
 /// A skill in words: "Drill, 11 ore, can be learnt, blue has it".
@@ -899,7 +948,13 @@ pub(crate) const SCENES: &[Scene] = &[
         let found = "skills red rank2 rank3 panels crossing again drill harvest deep tower high walk ram bright ember \
             salvage barter";
         let learnt = "learnt red rank2 panels crossing drill walk bright";
-        scene(16, &format!("skills blue rank2 rank3 drill harvest\n{found}\n{learnt}"), Some(Skill::Harvest))
+        scene(
+            16,
+            &format!(
+                "{found}\n{learnt}\nskills blue rank2 rank3 drill harvest\nlearnt blue rank2 drill harvest"
+            ),
+            Some(Skill::Harvest),
+        )
     }),
     ("skills-first", || scene(5, "skills red rank2 panels drill tower walk", Some(Skill::Rank2))),
     ("skills-all", || {
@@ -1108,7 +1163,7 @@ mod tests {
                         assert!(apart, "{case}: {skill} on {other}");
                     }
                     for state in [State::Open, State::Dear(99), State::Missing, State::Learnt] {
-                        let [[x, y, wide, high], _] = plan.plate(skill, state);
+                        let [[x, y, wide, high], _] = plan.plate(skill, state, &[Side::Blue; 3]);
                         let apart = |[left, top, ..]: column::Place| y + high < top || x + wide < left;
                         assert!([plan.back, plan.learn].into_iter().all(apart), "{case}: {skill}");
                         assert!(y >= if zones.upright { plan.plate[1] } else { 0 }, "{case}: {skill}");
@@ -1119,7 +1174,7 @@ mod tests {
         });
     }
 
-    /// The planet goes out in less than half a second and comes back as it was. A tap ends the way.
+    /// The planet goes out in 650 ms and comes back as it was. A tap ends the way.
     #[test]
     fn the_planet_goes_out_and_comes_back() {
         let game = table(5, "").shared.save.playing.unwrap();
@@ -1130,7 +1185,7 @@ mod tests {
         let begins = stage.air().unwrap();
         tree.open(&game);
         let mut sizes = vec![begins[2]];
-        for _ in 0..30 {
+        for _ in 0..40 {
             tree.fly(1.0 / 60.0, false);
             stage.step(1.0 / 60.0, tree.room(near, Some(&stage), &zones), true);
             sizes.push(stage.air().unwrap()[2]);

@@ -92,16 +92,17 @@ impl Sky {
         trails.draw(picture);
     }
 
-    /// The trail of a chain between two heights, from below up. `tone`: how wide and of which tone it is so many pixels
+    /// The trail of a chain between two heights, from below up. `beside`: so far outside it. `tone`: how wide and of which tone it is so many pixels
     /// from its beginning.
     pub fn arc(
         &self,
         picture: &mut Picture,
         chain: usize,
         [low, high]: [i32; 2],
+        beside: i32,
         tone: impl Fn(i32) -> Option<(i32, Tone)>,
     ) {
-        let far = self.far(chain).round();
+        let far = self.far(chain).round() + f64::from(beside);
         let angle = |down: i32| (f64::from(down) / far).clamp(-1.0, 1.0).asin();
         let (from, to) = (angle(low), angle(high));
         for step in 0..((from - to) * far).max(0.0) as i32 {

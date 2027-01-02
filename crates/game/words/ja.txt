@@ -96,6 +96,7 @@ key.tower: 塔
 key.high-tower: 高い塔
 key.rank: ランク{rank}
 key.move-again: 再行動
+key.barter: 交換
 key.rank-up: ランクアップ
 key.base: 基地
 key.build: 建てる
@@ -180,6 +181,7 @@ takes.spires: とがった岩
 takes.panels: パネル
 takes.rank-1: ランク1
 takes.drills: ドリル
+takes.towers: 塔
 takes.bases: 基地
 takes.all: すべて
 takes.all-but-high: 高い塔以外のすべて
@@ -193,7 +195,7 @@ unit.done: このターンは行動済み。
 
 buy.rank-2: {what}を取れるようになる。
 buy.rank-3: {what}を取れる。毎ターン鉱石を1食う。
-buy.panels: パネルを建てる。毎ターン電力2を生む。
+buy.panels: パネルを建てる。毎ターン電力{energy}を生む。
 buy.drill: ドリルを建てる。電力3を鉱石{ore}に変える。
 buy.tower: このマスと隣のマスで、ランク1と2を止める。
 buy.high-tower: 塔を高くする。電力があるかぎり、すべてを止める。
@@ -224,12 +226,15 @@ base.gives-ore: 毎ターン鉱石1を生む。
 base.seat: この土地の中心。
 base.units: ユニットはここから出てくる。
 base.new-unit: 新しいユニットは、自分の土地に置けばすぐ動ける。外に置くと、このターンは動けない。
-panels.text: 毎ターン電力2を生む。
+base.lands: 新しいユニットは、自分の土地に置いても外に置いても、すぐ動ける。
+panels.text: 毎ターン電力{energy}を生む。
 drill.text: 毎ターン電力3を鉱石{ore}に変える。
 tower.text: ここと隣のマスで、ランク1と2を止める。
 high-tower.text: ここと隣のマスで、すべてを止める。毎ターン電力が{energy}必要。
 again.name: 再行動
 again.text: 電力{energy}で、ユニットがもう一度動ける。
+barter.name: 交換
+barter.text: 電力{energy}を鉱石1に変える。
 
 far.name: 遠すぎる
 far.text: ユニットは自分の土地を通り、そこから1マスだけ外へ出られる。
@@ -345,6 +350,16 @@ skill.harvest: 採石
 skill.deep-drill: 深層 ドリル
 skill.tower: 塔
 skill.high-tower: 高い塔
+skill.gate: ゲート
+skill.long-walk: 長歩き
+skill.ram: 塔破り
+skill.landing: 降下
+skill.bright-panels: 明るい パネル
+skill.ember: 残り火
+skill.gardener: 庭師
+skill.salvage: 部品取り
+skill.barter: 交換
+skill.call-up: 動員
 skill-text.rank-2: ユニットのランクを上げる。ランク1、ドリル、基地を取れる。
 skill-text.rank-3: 何でも取れるが、毎ターン鉱石を1食う。
 skill-text.panels: パネルを建てる。毎ターン電力2を生む。
@@ -355,10 +370,22 @@ skill-text.harvest: とがった岩を壊すと、鉱石を2得る。
 skill-text.deep-drill: ドリルの鉱石が2から3になる。
 skill-text.tower: このマスと隣のマスで、ランク1と2を止める。
 skill-text.high-tower: 塔を高くする。電力があるかぎり、すべてを止める。
+skill-text.gate: 塔の隣にいるユニットは、自分のどの塔の隣へも行ける。
+skill-text.long-walk: 自分の土地で歩けるマスが4から6になる。
+skill-text.ram: ランク2でも塔を取れる。
+skill-text.landing: 新しいユニットを自分の土地の外に置いても、すぐ動ける。
+skill-text.bright-panels: パネルの電力が2から3になる。
+skill-text.ember: 電力が足りなくても、ユニットの明かりはもう1ターン残る。
+skill-text.gardener: 自分の土地に、とがった岩が生えなくなる。
+skill-text.salvage: ドリル、塔、パネルを取るたびに、鉱石を2得る。
+skill-text.barter: 基地で、電力4を鉱石1に変えられる。
+skill-text.call-up: 新しいユニットの値は、鉱石4までしか上がらない。
 skill.learnt: 習得済み。
 skill.you-have: 鉱石が足りない。今は{ore}。
 skill.learn-first: 先に{skill}を習得する。
 skill.win-planet: {planet}で勝つと手に入る。
+skill.has-it: {side}は習得済み。
+skill.have-it: 相手も習得済み。
 
 gift.free: 自由対戦
 gift.size-6: サイズ6
