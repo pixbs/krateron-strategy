@@ -1,0 +1,98 @@
+# The neighbours. The Lady says `una` only where it is a rule for everybody, for a thing she did `yo`.
+galaxy.jasper: Jaspe
+galaxy.jasper.loss.1.commander: Buen intento. Vuelvan mañana. Ella y yo seguiremos peleados.
+
+planet.93: La fortaleza abierta
+planet.93.card: La Señora ocupa la fortaleza|y mandó quitar las torres.
+# The white shell is `caracola`: `concha` is vulgar in a part of Latin America.
+planet.93.start.1.commander: Buenos días. Hubo un lío con las llaves. Ahora yo vivo en una caracola blanca, y ella, en mi fortaleza.
+planet.93.start.2.ring: Pues vuelvan a cambiar.
+planet.93.start.3.lady: De ninguna manera.
+planet.93.start.4.commander: Ni pensarlo. Pero ella mandó quitar mis torres. Le tapaban la vista.
+planet.93.start.5.commander: ¿Serían tan amables de atacar la fortaleza? Alguien tiene que enseñarle a ella para qué sirve una muralla.
+planet.93.claim.1.ring: Ni una torre, y un camino corto para entrar. Eso no parece una fortaleza. Entra antes de que alguien lo arregle.
+planet.93.midway.1.commander: Les pido perdón. No podía quedarme mirando. He devuelto tres torres al camino corto. Pequeñitas.
+planet.93.midway.2.ring: Usted nos pidió que atacáramos. Y ahora el camino corto está cerrado.
+planet.93.midway.3.commander: Un ataque de verdad. Si no hay nada enfrente, es solo un paseo.
+planet.93.win.1.commander: Están dentro. Y ella no ha movido un dedo. Ni una sola orden.
+planet.93.win.2.lady: Una no grita en su propia casa.
+planet.93.win.3.commander: Es mi casa.
+planet.93.win.4.lady: Lo era. Por cierto, sus soldados están en mi terraza. En filas. Alguien debería ocuparse de eso.
+planet.93.again.1.commander: Buenos días. Mis tres torres siguen en pie. Ella les ha colgado algo. No me digan qué.
+planet.93.hardstart.1.commander: He dormido mal. Así que esta vez he mandado las torres desde el principio.
+planet.93.hardstart.2.ring: El camino corto se cierra ya en el turno 2. Y ahora dos unidades de la Señora son de rango 2.
+planet.93.visit.1.lady: Les puse cortinas a las tres|torres. Que él no se entere.
+
+planet.94: El desfile
+planet.94.card: La terraza de la Señora, con|quince soldados en filas.
+planet.94.start.1.ring: Una carta de la Señora. «Los soldados del Comandante están en mi terraza. En filas. Hagan el favor de retirarlos. Un cordial saludo».
+# `Llamar a filas` is to call up, and the rows are `filas` too.
+planet.94.start.2.commander: Una casa sin una sola muralla. Así que llamé a filas a todos. La muralla son ellos.
+planet.94.start.3.hood: ¿Y cuántos son todos?
+planet.94.start.4.commander: Quince. Mañana, más.
+planet.94.start.5.ring: Ninguna unidad le cuesta más de 4 de mineral. Son de rango 1: no toman unidades. Pero toman cada casilla donde no haya nadie.
+planet.94.midway.1.lady: Esperen. Tres filas. Una terraza pide cuatro. Hace daño a la vista.
+planet.94.midway.2.lady: Me he permitido pedirle una fila más.
+planet.94.midway.3.hood: ¿Más soldados? Pero si los estábamos quitando.
+planet.94.midway.4.lady: Ya lo sé. Pero tres filas son peores que cuatro.
+planet.94.win.1.lady: La terraza está libre. En la vista ya no hay absolutamente nada. Perfecto.
+planet.94.win.2.commander: Con lo bien que formaban. ¿Vio usted las filas?
+planet.94.win.3.lady: Como para no verlas. Estaban rectas.
+planet.94.win.4.commander: Rectas. Ha dicho rectas. Apunte eso, soldado.
+planet.94.again.1.commander: Buenos días. Llegan a tiempo para el desfile. Pónganse a un lado, por favor. Las filas están perfectas.
+planet.94.hardstart.1.commander: He llamado a la reserva. Y a la reserva de la reserva.
+planet.94.hardstart.2.ring: Ahora son dieciocho. Tres son de rango 2, y esos sí toman unidades.
+planet.94.visit.1.commander: Otra vez hay filas completas.|Ella las mira. Lo he visto.
+
+planet.95: Nostalgia
+planet.95.card: Los soldados añoran su casa.|Defiéndela de ellos 10 turnos.
+planet.95.start.1.commander: Buenos días. Mis soldados tienen nostalgia. Quieren volver a la fortaleza. Esta noche.
+planet.95.start.2.commander: Yo no. ¿Serían tan amables de defenderla de ellos? A los diez turnos se rinden.
+planet.95.start.3.hood: La otra vez querías que la atacáramos.
+planet.95.start.4.commander: Sí. Y cayó, sin nadie en las murallas. Ahora quiero verla resistir. Una vez en cien años.
+planet.95.start.5.ring: Mantén en pie una base 10 turnos. Las torres son nuestras: dos detienen a los rangos 1 y 2, y la alta, con energía, a todos.
+planet.95.start.6.ring: Mantén también las tres casillas ante los huecos. Si tienen la mayor parte del terreno durante 3 turnos, también ganan.
+# What a maid says at the door: `La señora no está en casa.`
+planet.95.rival.1.lady: La Señora no está en casa. Si preguntan: la Señora no está en casa.
+planet.95.midway.1.commander: Conque así se ve cuando resiste. Magnífico. Cien años, y nadie vino a verlo.
+planet.95.midway.2.commander: Su torre alta parpadeó. Le he mandado energía. A una muralla no se la deja a oscuras.
+planet.95.midway.3.ring: Ayuda a quien esté detrás de sus murallas, sea quien sea.
+planet.95.win.1.commander: Se han rendido. Están sentados en la arena, cantando.
+planet.95.win.2.lady: Pueden venir los domingos. Por la puerta, y de uno en uno.
+planet.95.win.3.commander: ¿Usted los dejaría entrar?
+planet.95.win.4.lady: Una no es de piedra.
+planet.95.win.5.hood: Pues él sí.
+planet.95.again.1.lady: No es domingo. Pero para ustedes la Señora sí está en casa.
+planet.95.hardstart.1.commander: Han escrito a sus familias. Ahora ha venido también la reserva.
+planet.95.hardstart.2.ring: Esta vez son 12 turnos, y cada oleada es más grande.
+# `En fila`: one behind the other.
+planet.95.visit.1.lady: Vienen los domingos, en fila.|Y se limpian los pies.
+
+# Next door, wall to wall.
+planet.96: Pared con pared
+planet.96.card: Los dos en un planeta, contigo|en medio. Los dos piden ayuda.
+planet.96.start.1.lady: El Comandante ha levantado una muralla en mi terraza. Bajita. Y pretende que me crea que es un banco.
+planet.96.start.2.commander: Ella ha abierto una ventana en mi muralla exterior. Una ventana. En una muralla.
+planet.96.start.3.commander: ¿Serían tan amables de hacer algo con ella?
+planet.96.start.4.lady: Iba a pedirles lo mismo. Pero con él.
+planet.96.start.5.ring: Los dos lo piden, y los dos van a mirar. Hagas lo que hagas con uno, el otro tendrá algo que decir.
+planet.96.midway.1.commander: Esa era la casa de una señora. En casa de una señora no se entra sin más.
+planet.96.midway.2.commander: Pedí que hicieran algo con ella. No contra ella. He llamado a filas a seis para defenderla.
+planet.96.midway2.1.lady: Un viejo soldado espera cien años una visita. Y ustedes ni siquiera llaman a la puerta.
+planet.96.midway2.2.lady: He mandado ponerle dos torres. No lo admitirá nunca, pero así duerme mejor.
+planet.96.win.1.ring: Las dos casas están abiertas. ¿Ahora sí vuelven a cambiar?
+planet.96.win.2.lady: No. Detrás de sus murallas no se ve absolutamente nada. Es perfecto.
+planet.96.win.3.commander: No. Sin murallas viene gente. Todos los días. No quería decirlo.
+planet.96.win.4.hood: Entonces, ¿por qué se quejaban?
+planet.96.win.5.commander: Uno estrena casa. Uno se queja. Es lo que se hace.
+# `Uno`, he: she means the Commander, who has just called himself so.
+planet.96.win.6.lady: La ventana de su muralla da al banco de mi terraza. Uno podría sentarse ahí. A las cuatro.
+planet.96.win.7.commander: Ahora veo quién viene. Para eso no necesito un ejército. Les dejo mis reclutas: ninguna unidad les costará más de 4 de mineral.
+planet.96.win.8.ring: Es la habilidad Reclutas. Desde ahora puedes aprenderla.
+planet.96.win.9.hood: Yo vengo a las cuatro.
+planet.96.win.10.lady: Usted no está invitado.
+planet.96.again.1.commander: Buenas tardes. Llegan temprano. El banco está libre hasta las cuatro. Siéntense, por favor.
+planet.96.hardstart.1.lady: Hemos discutido. Por la altura del banco.
+planet.96.hardstart.2.commander: Es una muralla.
+planet.96.hardstart.3.ring: Así que los dos se han vuelto a armar, y los dos empiezan con más terreno.
+planet.96.visit.1.commander: A las cuatro nos asomamos a la|ventana. Se les ve. Quédense.

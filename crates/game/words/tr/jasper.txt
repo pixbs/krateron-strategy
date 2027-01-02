@@ -1,0 +1,96 @@
+# The neighbours. The house of the Lady is a seashell, "deniz kabuğu". "In rows" is "sıra sıra".
+# "One" of the Lady is "biz" or a verb without a person, as in flint.txt.
+galaxy.jasper: Jasper
+galaxy.jasper.loss.1.commander: Güzel denemeydi. Yarın yine buyurun. Komşumla yarın da küs olacağız.
+
+planet.93: Açık kale
+planet.93.card: Hanımefendi kaleye yerleşmiş,|bütün kuleleri kaldırtmış.
+planet.93.start.1.commander: Günaydın. Anahtarlar karışmış. Ben şimdi beyaz bir deniz kabuğunda oturuyorum, o da benim kaleye yerleşti.
+planet.93.start.2.ring: O hâlde evleri yeniden değişin.
+planet.93.start.3.lady: Katiyen olmaz.
+planet.93.start.4.commander: Söz konusu bile olamaz. Ama kulelerimi kaldırttı. Manzarasının önünde duruyorlarmış.
+planet.93.start.5.commander: Rica etsem kaleye saldırır mısınız? Birinin ona duvarın ne işe yaradığını göstermesi gerek.
+planet.93.claim.1.ring: Tek bir kule yok, giriş yolu da kısa. Kaleye benzemiyor. Biri bunu düzeltmeden içeri gir.
+planet.93.midway.1.commander: Kusura bakmayın. Seyretmeye dayanamadım. Kısa yola üç kule geri gönderdim. Küçük olanlardan.
+planet.93.midway.2.ring: Saldırmamızı siz istediniz. Şimdi kısa yol kapandı.
+planet.93.midway.3.commander: Gerçek bir saldırı istedim. Karşı koyan yoksa bu sadece bir gezinti.
+planet.93.win.1.commander: İçeridesiniz. O ise hiç karşı koymadı. Tek bir emir bile vermedi.
+planet.93.win.2.lady: Biz kendi evimizde bağırmayız.
+planet.93.win.3.commander: Orası benim evim.
+planet.93.win.4.lady: Öyleydi. Bu arada askerleriniz benim terasımda duruyor. Sıra sıra. Biri bununla ilgilense iyi olur.
+planet.93.again.1.commander: Günaydın. Üç kulem hâlâ ayakta. Üzerlerine bir şey asmış. Ne olduğunu bana söylemeyin.
+planet.93.hardstart.1.commander: İyi uyuyamadım. Bu yüzden kuleleri bu sefer hemen gönderdim.
+planet.93.hardstart.2.ring: Kısa yol 2. turdan itibaren kapalı. Üstelik iki birimi artık 2. rütbe.
+planet.93.visit.1.lady: Kulelere perde astırdık.|Onun haberi olmasın.
+
+planet.94: Geçit töreni
+planet.94.card: Komutan'ın askerleri terasta.|Sıra sıra. Tam on beş.
+planet.94.start.1.ring: Ondan bir mektup. “Komutan'ın askerleri terasımda duruyor. Sıra sıra. Lütfen kaldırın onları. Saygılarımla.”
+planet.94.start.2.commander: Bu evin bir tane bile duvarı yok. Ben de gönüllü çağırdım. Herkes geldi. Duvarım onlar.
+planet.94.start.3.hood: Herkes dediğin kaç kişi?
+planet.94.start.4.commander: On beş. Yarın daha çok.
+planet.94.start.5.ring: Yeni birim ona en çok 4 cevhere gelir. Hepsi 1. rütbe: birim alamazlar. Ama üstünde kimsenin durmadığı her karoyu alırlar.
+planet.94.midway.1.lady: Bir dakika. Üç sıra. Bir terasa dört sıra yakışır. Göze batıyor.
+planet.94.midway.2.lady: Ondan bir sıra daha rica ettik.
+planet.94.midway.3.hood: Bir sıra daha mı? Hani onları kaldırıyorduk?
+planet.94.midway.4.lady: Biliyoruz. Ama üç sıra, dört sıradan beterdir.
+planet.94.win.1.lady: Teras boşaldı. Manzarada yine hiçbir şey yok. Kusursuz.
+planet.94.win.2.commander: Ne güzel duruyorlardı. Sıraları gördünüz mü?
+planet.94.win.3.lady: Gördük. Dümdüzdü.
+planet.94.win.4.commander: Dümdüz. Dümdüz dedi. Yaz bunu.
+planet.94.again.1.commander: Günaydın. Törene tam vaktinde geldiniz. Lütfen şöyle kenarda durun. Sıralar şu an tam istediğim gibi.
+planet.94.hardstart.1.commander: Yedekleri çağırdım. Yedeklerin yedeklerini de.
+planet.94.hardstart.2.ring: Artık on sekiz birim var. Üçü 2. rütbe, onlar birim de alır.
+planet.94.visit.1.commander: Sıralar yine tamam.|O da bakıyor. Gözümle gördüm.
+
+# The longing of a soldier for home.
+planet.95: Sıla özlemi
+planet.95.card: Askerler eve dönmek istiyor.|Kaleyi 10 tur savun.
+planet.95.start.1.commander: Günaydın. Askerlerim evlerini özledi. Kaleye dönmek istiyorlar. Hem de bu gece.
+planet.95.start.2.commander: Ben istemiyorum. Zahmet olmazsa kaleyi onlara karşı savunur musunuz? On tur, sonra vazgeçerler.
+planet.95.start.3.hood: Geçen sefer saldırmamızı istemiştin.
+planet.95.start.4.commander: Evet. Kale de düştü, çünkü duvarların başında kimse yoktu. Şimdi dayandığını görmek istiyorum. Yüz yılda bir kere olsun.
+planet.95.start.5.ring: Bir üssünü 10 tur ayakta tut. Kuleler bizim: ikisi 1. ve 2. rütbeyi durdurur, yüksek kule enerjisi varken hepsini.
+planet.95.start.6.ring: Boşlukların önündeki üç karoyu da tut. Toprağın çoğu 3 tur onlarda kalırsa yine kazanırlar.
+planet.95.rival.1.lady: Evde yokuz. Sorarlarsa: evde yokuz.
+planet.95.midway.1.commander: Demek dayanınca böyle görünüyormuş. Harika. Yüz yıldır bunu görmeye gelen olmadı.
+planet.95.midway.2.commander: Yüksek kulenizin ışığı titredi. Enerji gönderdim. Duvar dediğin sönmez.
+planet.95.midway.3.ring: Duvarlarının arkasında kim varsa ona yardım ediyor.
+planet.95.win.1.commander: Vazgeçtiler. Kuma oturmuş, türkü söylüyorlar.
+planet.95.win.2.lady: Pazar günleri gelebilirler. Kapıdan, tek tek.
+planet.95.win.3.commander: Onları içeri alır mıydınız?
+# A heart of stone is hers, a head of stone is his: "taş kafalı" is stubborn too.
+planet.95.win.4.lady: Kalbimiz taştan değil ya.
+planet.95.win.5.hood: Onun kafası taştan.
+planet.95.again.1.lady: Bugün pazar değil. Ama evdeyiz. Sizin için.
+planet.95.hardstart.1.commander: Memlekete mektup yazmışlar. Şimdi yedekler de geldi.
+planet.95.hardstart.2.ring: Bu sefer 12 tur, üstelik her dalga daha büyük.
+planet.95.visit.1.lady: Pazarları geliyorlar. Tek tek.|Ayaklarını da siliyorlar.
+
+planet.96: Bitişik evler
+planet.96.card: İki komşunun arasında kaldın.|İkisi de yardım istiyor.
+planet.96.start.1.lady: Terasıma duvar örmüş. Alçak bir duvar. Bunun bank olduğuna inanmamız bekleniyor.
+planet.96.start.2.commander: Dış duvarıma pencere açmış. Pencere. Duvara.
+planet.96.start.3.commander: Rica etsem bu konuda bir şey yapar mısınız?
+planet.96.start.4.lady: Biz de tam bunu rica edecektik. Bizim derdimiz de o.
+planet.96.start.5.ring: İkisi de rica etti, ikisi de izleyecek. Birine ne yaparsan yap, öbürünün söyleyecek bir sözü olacak.
+planet.96.midway.1.commander: Orası bir hanımefendinin eviydi. Hanımefendinin evine öyle dalınmaz.
+planet.96.midway.2.commander: Bir şey yapın dedim. Ona yapın demedim. Onun için altı birim çağırdım.
+planet.96.midway2.1.lady: Yaşlı bir asker yüz yıldır misafir bekliyor. Siz ise kapıyı bile çalmıyorsunuz.
+planet.96.midway2.2.lady: Onun için iki kule diktirdik. Söylemez ama artık daha iyi uyuyor.
+planet.96.win.1.ring: İki ev de açık. Şimdi evleri yeniden değişecek misiniz?
+planet.96.win.2.lady: Hayır. Onun duvarlarının arkasından hiçbir şey görünmüyor. Kusursuz.
+# "Gelen giden": his word from granite.txt, nobody ever came.
+planet.96.win.3.commander: Hayır. Duvar olmayınca gelen giden oluyor. Her gün. Söylemek istememiştim.
+planet.96.win.4.hood: Madem öyle, niye şikâyet ettiniz?
+planet.96.win.5.commander: Yeni eve taşınan şikâyet eder. Âdettendir.
+planet.96.win.6.lady: Duvarındaki pencereden terasımdaki bank görünüyor. Orada oturulabilir. Saat dörtte.
+planet.96.win.7.commander: Artık kimin geldiğini görüyorum. Bunun için ordu gerekmez. Gönüllülerim sizin olsun: yeni birimin fiyatı 4 cevheri geçmez.
+planet.96.win.8.ring: Bu, “Gönüllü” becerisi. Artık öğrenebilirsin.
+planet.96.win.9.hood: Dörtte gelirim.
+planet.96.win.10.lady: Sizi çağıran olmadı.
+planet.96.again.1.commander: İyi günler. Erken geldiniz. Bank dörde kadar boş. Buyurun, oturun.
+planet.96.hardstart.1.lady: Aramız bozuldu. Bankın yüksekliği yüzünden.
+planet.96.hardstart.2.commander: O bir duvar.
+planet.96.hardstart.3.ring: Yani ikisi de yine silahlandı. Üstelik daha çok toprakla başlıyorlar.
+planet.96.visit.1.commander: Dörtte pencerede otururuz.|Manzaramız sizsiniz. Gitmeyin.

@@ -1,0 +1,69 @@
+# Pyrite in Italian: Hood and the buyers of his empty maps. What a line means: en/pyrite.txt.
+galaxy.pyrite: Pirite
+galaxy.pyrite.loss.1.hood: Adesso vogliono il rimborso anche per questo scontro.
+
+planet.66: Prezzo onesto
+planet.66.card: Brughiera, un lago, un istmo.|Clienti da rimborsare.
+planet.66.start.1.hood: Una cosa da niente, è di strada. Qui abitano dei miei clienti. Non voltarti. Mi hanno visto.
+planet.66.start.2.ring: Clienti? E che cosa gli hai venduto?
+planet.66.start.3.hood: Una mappa per arrivare alla mia base. Non viene mai nessuno. Così ho pensato di aiutare la gente a trovarla.
+planet.66.start.4.ring: Questa mappa è in bianco, Cappuccio. Rivogliono il loro minerale.
+planet.66.start.5.hood: È in bianco, così ognuno se la disegna da sé. E il minerale l'ho messo via. In un posto sicuro.
+planet.66.start.6.ring: Così si servono da soli: ogni trivella e ogni casella di pannelli che ci prendono gli rende 2 di minerale.
+planet.66.midway.1.hood: Ne arrivano altri. Quella è la barca del sud. Ho venduto tantissime mappe.
+planet.66.midway.2.ring: Quante?
+planet.66.midway.3.hood: Quattrocento. La mappa è sempre la stessa. Così ho disegnato molto meno.
+planet.66.win.1.hood: Si sono calmati. Gli ho promesso una seconda mappa. Con più spazio per disegnare.
+planet.66.win.2.ring: Tu li rimborserai.
+planet.66.win.3.hood: Appena mi ricordo dov'era, il posto sicuro. Ma guarda che cosa hanno lasciato. Trivelle, pannelli. Non li vuole nessuno.
+planet.66.win.4.hood: Io lo chiamo Recupero. 2 di minerale al pezzo. Te lo lascio. Mi tengo solo una piccola parte.
+planet.66.win.5.ring: Lui non si tiene niente. Il Recupero è tuo: 2 di minerale per ogni trivella, torre o casella di pannelli che prendi.
+planet.66.again.1.hood: Ancora loro. Digli che sono un altro. Di cappucci ce ne sono tanti.
+planet.66.hardstart.1.hood: Hanno cercato le clausole in piccolo sulla mappa. Non ce ne sono. Adesso sono arrabbiati il doppio.
+planet.66.hardstart.2.ring: Una seconda barca arriva molto presto. E hanno messo da parte del minerale per l'occasione.
+planet.66.visit.1.hood: I miei clienti migliori. Hanno|preso anche la seconda mappa.
+
+planet.67: Linea retta
+planet.67.card: Brughiera, un lago, un istmo.|Hanno tirato una linea retta.
+planet.67.start.1.hood: Un pianeta nuovo. Tutta un'altra cosa. Guarda, qui il lago è a sinistra.
+planet.67.start.2.ring: È identico all'ultimo. Brughiera, lago, istmo. Sotto questo sole i pianeti sono tutti uguali.
+planet.67.start.3.hood: Per questo basta una mappa sola. Io non spreco niente.
+planet.67.start.4.hood: Questi clienti hanno tirato una linea retta sulla mappa e l'hanno costruita. Adesso chiedono un pedaggio. Per andare alla mia base!
+planet.67.start.5.ring: Sei edifici in fila attraverso la brughiera, trivelle e pannelli. La linea finisce dritta nel lago.
+planet.67.start.6.ring: Adesso hai il Recupero: ogni edificio che prendi rende 2 di minerale. Smonta la linea. Si ripaga da sola.
+planet.67.midway.1.ring: Qui la linea si ferma davanti all'acqua. Riprende sull'altra riva.
+planet.67.midway.2.hood: Aspettano che il lago si asciughi. Guarda, hanno lasciato la cassa del pedaggio. 4 di minerale.
+planet.67.win.1.hood: La linea non c'è più. Adesso nessuno penserà più che la mia base sia in fondo a un lago.
+planet.67.win.2.ring: Quella linea l'hanno tirata loro, e l'hanno seguita fino in fondo. Ne andavano fieri.
+planet.67.win.3.hood: Era una bella linea. Molto dritta. A me non sarebbe venuta così.
+planet.67.win.4.ring: Tu non hai disegnato proprio niente, Cappuccio. Dov'è la mappa da cui hai copiato tutte le altre?
+planet.67.win.5.hood: Nella mia tipografia. Appesa al muro. È molto precisa.
+planet.67.again.1.hood: È tornata la linea? No. Ormai vedo linee dappertutto.
+planet.67.hardstart.1.hood: Hanno rifatto la linea. E adesso c'è qualcuno sopra, così non scappa.
+planet.67.hardstart.2.ring: C'è un'unità ogni due edifici. Prima porta una delle nostre al grado 2, poi pensa alla linea.
+planet.67.visit.1.hood: Niente più linea. Ora girano|in tondo. È un inizio.
+
+planet.68: Tipografia
+planet.68.card: Brughiera, un lago, un istmo.|Nella nebbia. Sai la strada.
+planet.68.start.1.hood: Adesso la mia base è qui. Mi sono trasferito. La tipografia è in cantina, con la prima mappa appesa al muro.
+planet.68.start.2.ring: Quella mappa la voglio vedere. Ma non vedo niente. È tutta nebbia, da terra fino al cielo.
+planet.68.start.3.hood: È sempre così. Lì dentro stampa la mia vecchia truppa. Penserà che siamo venuti a lamentarci.
+planet.68.start.4.ring: La stessa brughiera, lo stesso lago, lo stesso istmo. Questa terra l'abbiamo già presa due volte. Sai la strada senza mappa.
+planet.68.start.5.hood: Neanche una parola. Vuol dire sì.
+planet.68.midway.1.hood: La mia tipografia. E lì, al muro: la prima mappa. Tutte le altre sono copie di quella.
+planet.68.midway.2.ring: È in bianco anche questa.
+planet.68.midway.3.hood: Non è in bianco. È precisa. L'ho disegnata qui, a questa finestra. È proprio quello che ho visto.
+planet.68.midway.4.ring: Hai disegnato la nebbia. E che cos'è questa scatola sotto la finestra?
+planet.68.midway.5.hood: La cassa. Allora era questo il posto sicuro. 8 di minerale. Lo sapevo che l'avevo messo da qualche parte.
+planet.68.win.1.ring: Guarda il pianeta. Una sola linea rossa attraverso la nebbia, dalla riva alla tipografia.
+planet.68.win.2.hood: Quella è una mappa. Hai disegnato una mappa. Sul mio pianeta.
+planet.68.win.3.ring: Tu gli hai venduto della carta. La strada l'ha disegnata chi combatte per te.
+planet.68.win.4.hood: Allora adesso possono trovarmi. Tutti e quattrocento. E io ho una sedia sola.
+planet.68.win.5.ring: E hai di nuovo il loro minerale. Restituiscilo.
+planet.68.win.6.hood: Tutto?
+planet.68.win.7.ring: Tutto.
+planet.68.win.8.hood: Allora la visita guidata è gratis. La sedia costa 1 di minerale.
+planet.68.again.1.hood: La strada la sai. Io ti vengo dietro. Come sempre.
+planet.68.hardstart.1.hood: La truppa ha spostato le macchine da stampa. Dice che là c'è una luce migliore. Là c'è nebbia.
+planet.68.hardstart.2.ring: La terra è quella che conosci. Dove sono loro adesso, non lo sa nessuno.
+planet.68.visit.1.hood: Visite ogni giorno. La sedia è|occupata. Io sto in piedi.

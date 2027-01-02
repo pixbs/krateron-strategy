@@ -694,6 +694,7 @@ logbook.knight.1: Jurei guardar isto. Tenho quase certeza do que é.
 logbook.kettle.1: Primeiro, à mesa. Quem recusar ganha um prato pequeno.
 logbook.level.1: Um visitante. Um momento, vou contar de novo.
 logbook.needle.1: Silêncio, por favor. Dá para ouvir você piscar.
+logbook.needle.2: Take dois. Dá para ouvir você pensar. Que lindo.
 logbook.bellows.1: Você pesa muito pouco. Isso tem jeito.
 logbook.cage.1: Mais baixo, por favor. O pássaro só saiu um instante.
 logbook.plug.1: Ligação completada. Dizem que é para você.

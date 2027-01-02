@@ -694,6 +694,7 @@ logbook.knight.1: Ich habe geschworen, dies zu bewachen. Ich bin fast sicher, wa
 logbook.kettle.1: Erst mal hinsetzen. Wer Nein sagt, bekommt einen kleinen Teller.
 logbook.level.1: Ein Besucher. Einen Moment, ich zähle nach.
 logbook.needle.1: Leise, bitte. Ich höre Sie blinzeln.
+logbook.needle.2: Die Zweite. Ich höre Sie denken. Herrlich.
 logbook.bellows.1: Du wiegst zu wenig. Dagegen kann man etwas tun.
 logbook.cage.1: Bitte leise. Der Vogel ist nur kurz draußen.
 logbook.plug.1: Sie sind verbunden. Man sagt mir, es ist für Sie.
