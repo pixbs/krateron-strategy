@@ -4,7 +4,7 @@ use crate::maths::floor;
 use crate::raster::{Corner, quad, triangle};
 use crate::scene::{Part, Run};
 use crate::sight::{Ground, Sight};
-use crate::solid::{Drawn, Solids};
+use crate::solid::Solids;
 use crate::{Head, Mesh, Point, Vec3};
 
 /// So many more cells than pixels lie on a unit. With fewer the edges of the shadows get ragged.
@@ -108,11 +108,11 @@ impl Window {
 impl ShadowMap {
     /// `again`: nothing but figures and what turns moved since the last picture. From the second time on the rest is not drawn anew.
     pub fn draw(&mut self, sight: &Sight, solids: &Solids, again: bool) {
-        let kept = again && !self.below.is_empty() && self.window.holds(&self.asked(sight, solids.moving()));
-        if kept {
+        let holds = |map: &Self| map.window.holds(&map.asked(sight, solids, true));
+        if again && !self.below.is_empty() && holds(self) {
             self.cells.copy_from_slice(&self.below);
         } else {
-            self.start(sight, &solids.drawn);
+            self.start(sight, solids);
             self.below.clear();
             if again || sight.tiles.iter().any(|tile| tile.turns) {
                 self.below.extend_from_slice(&self.cells);
@@ -124,7 +124,7 @@ impl ShadowMap {
     }
 
     /// The shadows of all but what moves.
-    fn start(&mut self, sight: &Sight, drawn: &[Drawn]) {
+    fn start(&mut self, sight: &Sight, solids: &Solids) {
         let camera = sight.camera;
         self.scale = camera.scale + FINER;
         self.sun = camera.sun;
@@ -142,7 +142,7 @@ impl ShadowMap {
         }
         let size = |i: usize| (high[i] - low[i]).max(2.) as i32;
         (self.from, self.width, self.height) = (low, size(0), size(1));
-        self.window = self.asked(sight, drawn);
+        self.window = self.asked(sight, solids, false);
         let rows = (self.window.to[1] - self.window.from[1]) as usize;
         self.cells.clear();
         self.cells.resize(self.window.width() * rows + BLOCK, NOTHING);
@@ -152,37 +152,34 @@ impl ShadowMap {
         }
     }
 
-    /// The cells where `look` may ask for the light of these faces.
-    fn asked(&self, sight: &Sight, drawn: &[Drawn]) -> Window {
+    /// The cells where `look` may ask for the light of what is drawn, or only of what moves.
+    fn asked(&self, sight: &Sight, solids: &Solids, moves: bool) -> Window {
         let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
         let around = |p: Vec3, reach: f32| {
             let (spot, reach) = (self.place(p), reach * self.scale + 1.5);
             [[spot.x - reach, spot.y - reach], [spot.x + reach, spot.y + reach]]
         };
-        // most tiles lie in the middle of what is known already, with all that they carry
-        let (mut last, mut known) = (u16::MAX, false);
-        for drawn in drawn {
-            if drawn.tile != last {
-                let tile = &sight.tiles[usize::from(drawn.tile)];
-                let [from, to] = around(tile.mid, tile.reach + ASKED_ABOVE);
-                last = drawn.tile;
-                known = (0..2).all(|i| low[i] <= from[i] && to[i] <= high[i]);
-            }
-            if known {
+        for (tile, drawn) in solids.groups(moves) {
+            // most tiles lie in the middle of what is known already, with all that they carry
+            let tile = &sight.tiles[tile];
+            let [from, to] = around(tile.mid, tile.reach + ASKED_ABOVE);
+            if (0..2).all(|i| low[i] <= from[i] && to[i] <= high[i]) {
                 continue;
             }
             let mut add = |p: Vec3, reach: f32| {
                 let [from, to] = around(p, reach);
                 (low, high) = ([0, 1].map(|i| low[i].min(from[i])), [0, 1].map(|i| high[i].max(to[i])));
             };
-            let mesh = sight.scene.layers[usize::from(drawn.layer)];
-            let face = &mesh.faces[drawn.face as usize];
-            let material = &sight.scene.planet.materials[usize::from(face.material)];
-            add(face.mid, if material.part == Part::Figure { ASKED_ABOVE } else { ASKED });
-            if material.soft {
-                let points = &mesh.points[face.first as usize..];
-                let second = usize::from(drawn.second);
-                [0, second, second + 1].iter().for_each(|k| add(points[*k].at, ASKED));
+            for drawn in drawn {
+                let mesh = sight.scene.layers[usize::from(drawn.layer)];
+                let face = &mesh.faces[drawn.face as usize];
+                let material = &sight.scene.planet.materials[usize::from(face.material)];
+                add(face.mid, if material.part == Part::Figure { ASKED_ABOVE } else { ASKED });
+                if material.soft {
+                    let points = &mesh.points[face.first as usize..];
+                    let second = usize::from(drawn.second);
+                    [0, second, second + 1].iter().for_each(|k| add(points[*k].at, ASKED));
+                }
             }
         }
         // two cells at least, for a place between them

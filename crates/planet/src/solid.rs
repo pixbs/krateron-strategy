@@ -16,7 +16,6 @@ pub const SMALL: f32 = 2.3;
 pub struct Drawn {
     pub corners: [Corner; 3],
     pub layer: u8,
-    pub tile: u16,
     pub face: u32,
     /// The second point of the triangle in its face; the first one is point 0, the third one follows.
     pub second: u8,
@@ -28,19 +27,22 @@ pub struct Solids {
     pub near: Field<f32>,
     pub shows: Field<u32>,
     pub drawn: Vec<Drawn>,
+    /// Where in `drawn` the triangles of a tile begin. It may come more than once.
+    groups: Vec<(usize, usize)>,
     corners: Vec<Corner>,
     /// The one whose faces are drawn right now.
     figure: Option<Figure>,
     /// `near` and `shows` without what moves, and how much of `drawn` belongs to them; none if nobody asked for them again.
     below: (Vec<f32>, Vec<u32>),
-    count: Option<usize>,
+    count: Option<[usize; 2]>,
 }
 
 impl Solids {
     /// `again`: nothing but figures and what turns moved since the last picture. From the second time on the rest is not drawn anew.
     pub fn draw(&mut self, sight: &Sight, again: bool) {
         self.figure = None;
-        if let Some(count) = self.count.filter(|_| again) {
+        if let Some([count, groups]) = self.count.filter(|_| again) {
+            self.groups.truncate(groups);
             self.near.cells.copy_from_slice(&self.below.0);
             self.shows.cells.copy_from_slice(&self.below.1);
             self.drawn.truncate(count);
@@ -49,15 +51,17 @@ impl Solids {
             self.count = again.then(|| {
                 self.below.0.clone_from(&self.near.cells);
                 self.below.1.clone_from(&self.shows.cells);
-                self.drawn.len()
+                [self.drawn.len(), self.groups.len()]
             });
         }
         self.faces(sight, sight.scene.layers.len() - 1, true);
     }
 
-    /// What is drawn again without the rest, or everything if it was not asked for.
-    pub fn moving(&self) -> &[Drawn] {
-        &self.drawn[self.count.unwrap_or(0)..]
+    /// The triangles that are drawn, tile by tile; `moves`: only what is drawn again without the rest.
+    pub fn groups(&self, moves: bool) -> impl Iterator<Item = (usize, &[Drawn])> {
+        let first = self.count.filter(|_| moves).map_or(0, |[_, groups]| groups);
+        let ends = self.groups.iter().skip(first + 1).map(|group| group.1).chain([self.drawn.len()]);
+        self.groups[first..].iter().zip(ends).map(|((tile, from), to)| (*tile, &self.drawn[*from..to]))
     }
 
     /// All but what moves.
@@ -66,6 +70,7 @@ impl Solids {
         self.near.start(width, height, 0.);
         self.shows.start(width, height, 0);
         self.drawn.clear();
+        self.groups.clear();
         for layer in 0..sight.scene.layers.len() {
             self.faces(sight, layer, false);
         }
@@ -79,17 +84,22 @@ impl Solids {
             run.moves == moves && tile.seen && !run.only.hides(tile.near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(there);
-        for (i, small) in
-            runs.flat_map(|run| (run.first..run.first + run.count).map(|i| (i, run.figure || run.wave)))
-        {
-            let face = &mesh.faces[i];
-            if self.place(sight, mesh, face, &sight.tiles[usize::from(face.tile)]) {
-                let last = self.corners.len() - 1;
-                // the parts of figures, fields and waves are small: with two triangles in one there are half as many short rows
-                let step = 1 + usize::from(small || face.shut);
-                for k in (1..last).step_by(step) {
-                    self.fill((layer, face.tile, i), k, step == 2 && k + 1 < last);
+        for run in runs {
+            let before = self.drawn.len();
+            for i in run.first..run.first + run.count {
+                let face = &mesh.faces[i];
+                if self.place(sight, mesh, face, &sight.tiles[run.tile]) {
+                    let last = self.corners.len() - 1;
+                    // the parts of figures, fields and waves are small: with two triangles in one there are half as many short
+                    // rows
+                    let step = 1 + usize::from(run.figure || run.wave || face.shut);
+                    for k in (1..last).step_by(step) {
+                        self.fill(layer, i, k, step == 2 && k + 1 < last);
+                    }
                 }
+            }
+            if self.drawn.len() > before {
+                self.groups.push((run.tile, before));
             }
         }
     }
@@ -145,7 +155,7 @@ impl Solids {
         true
     }
 
-    fn fill(&mut self, (layer, tile, face): (usize, u16, usize), second: usize, four: bool) {
+    fn fill(&mut self, layer: usize, face: usize, second: usize, four: bool) {
         let corners = [self.corners[0], self.corners[second], self.corners[second + 1]];
         let id = self.drawn.len() as u32 + 1;
         let mut there = false;
@@ -170,7 +180,7 @@ impl Solids {
             triangle(width, height, corners, row);
         }
         if there {
-            self.drawn.push(Drawn { corners, layer: layer as u8, tile, face: face as u32, second: second as u8 });
+            self.drawn.push(Drawn { corners, layer: layer as u8, face: face as u32, second: second as u8 });
         }
     }
 }
