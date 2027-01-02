@@ -21,11 +21,11 @@ pub(crate) const SMALL: f64 = 10.;
 /// both up to 1. Lying all of it lies on its side.
 type Form = [[f64; 2]; EACH];
 /// Lost things: a ring around nothing. Swapped houses: two arms, each the other one turned round. Far out: a way that
-/// winds inwards to the last one.
+/// winds from side to side.
 const FORMS: [Form; 3] = [
     [[0., 1.], [-0.95, 0.42], [0.95, 0.42], [-0.95, -0.42], [0.95, -0.42], [0., -1.]],
     [[-0.9, 0.72], [0.45, 1.], [0.75, 0.16], [-0.75, -0.2], [-0.45, -1.], [0.9, -0.76]],
-    [[-0.7, 1.], [0.8, 0.72], [0.95, -0.42], [0., -1.], [-0.95, -0.36], [-0.05, 0.14]],
+    [[-0.7, 1.], [0.8, 0.72], [-0.05, 0.14], [-0.95, -0.36], [0.95, -0.42], [0., -1.]],
 ];
 /// The lines that make the form, by the places of the suns.
 const LINES: [&[[usize; 2]]; 3] = [
@@ -35,7 +35,7 @@ const LINES: [&[[usize; 2]]; 3] = [
 ];
 /// In the same way the suns of free play and of the weekly planet: they stand in every galaxy.
 const OWN: [[[f64; 2]; 2]; 3] =
-    [[[0., 0.36], [0., -0.3]], [[-0.1, 0.46], [0.1, -0.52]], [[-0.9, 0.34], [0.05, -0.4]]];
+    [[[0., 0.36], [0., -0.3]], [[-0.1, 0.46], [0.1, -0.52]], [[-0.9, 0.34], [0.95, 0.14]]];
 /// The first galaxy of the open sky, behind those made by hand.
 pub(crate) const SKY: usize = 4;
 
@@ -245,7 +245,7 @@ impl Space {
             here: 0,
             lands: (stands, grand),
             outs: Vec::new(),
-            page: zones.width.into(),
+            page: f64::from(if upright { zones.height } else { zones.width }),
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
         };
         new.lay_galaxies([width, height]);
@@ -308,7 +308,8 @@ impl Space {
         self.outs.push(Camera { at, zoom });
     }
 
-    /// The other galaxies, as large as the first one, each one screen to the right of the one before.
+    /// The other galaxies, as large as the first one, each one screen behind the one before: upwards, lying to the
+    /// right.
     fn lay_more(&mut self, [width, height]: [f64; 2]) {
         let zoom = self.outs[0].zoom;
         let first = self.outs[0].at;
@@ -320,7 +321,8 @@ impl Space {
             [((width - 100.) / 2.).min(195.), ((height - 80.) / 2.).min(92.)]
         };
         for one in 1..count() {
-            let at = [first[0] + one as f64 * self.page / zoom, first[1]];
+            let far = one as f64 * self.page / zoom;
+            let at = if self.upright { [first[0], first[1] - far] } else { [first[0] + far, first[1]] };
             let (form, side) = form(one);
             let spot = |[x, y]: [f64; 2]| {
                 let x = x * side;
@@ -342,15 +344,15 @@ impl Space {
 
     /// Whether something of a galaxy can be seen from there.
     pub fn sees(&self, camera: &Camera, one: usize) -> bool {
-        let zoom = self.outs[0].zoom;
-        let far = (self.outs[one].at[0] - camera.at[0]).abs();
+        let (k, zoom) = (usize::from(self.upright), self.outs[0].zoom);
+        let far = (self.outs[one].at[k] - camera.at[k]).abs();
         far < self.page / 2. * (1. / zoom + 1. / camera.zoom)
     }
 
     /// The same camera, moved by so many pixels along the way from galaxy to galaxy.
     pub fn pulled(&self, camera: Camera, by: f64) -> Camera {
         let mut at = camera.at;
-        at[0] -= by / camera.zoom;
+        at[usize::from(self.upright)] -= by / camera.zoom;
         Camera { at, ..camera }
     }
 
@@ -577,31 +579,42 @@ impl Space {
         }
     }
 
-    /// Whether the keys stand there beside a lying map: what is pulled along goes out of sight behind them.
+    /// Whether the plate and the keys stand there: what is pulled along goes out of sight behind them.
     pub fn is_covered(&self, camera: &Camera, spot: [i32; 2]) -> bool {
+        let k = usize::from(self.upright);
         let is_page = (camera.zoom / self.outs[0].zoom - 1.).abs() < 1e-6;
-        !self.upright && is_page && spot[0] >= self.window[0] + self.window[2]
+        is_page && spot[k] >= self.window[k] + self.window[k + 2]
     }
 
     /// The way from the last sun of a galaxy to the first one of the next: off the one screen, and on from the edge of
     /// the other one.
     fn draw_way(&self, picture: &mut Picture, camera: &Camera, one: usize) {
-        let edge = self.outs[one].at[0] - self.middle[0] / self.outs[one].zoom;
+        let (k, out) = (usize::from(self.upright), &self.outs[one]);
+        let edge = match self.upright {
+            true => out.at[1] + (self.page - self.middle[1]) / out.zoom,
+            false => out.at[0] - self.middle[0] / out.zoom,
+        };
+        let at_edge = |mut sun: [f64; 2]| {
+            sun[k] = edge;
+            sun
+        };
         let (from, to) = (self.suns[one * EACH - 1], self.suns[one * EACH]);
-        let way = [from, [edge, from[1]], [edge, to[1]], to].map(|spot| self.seen(camera, spot));
+        let way = [from, at_edge(from), at_edge(to), to].map(|spot| self.seen(camera, spot));
         for two in way.windows(2) {
             line(picture, two[0], two[1], Tone::Glacier, 3, |spot| {
                 // Where one galaxy is at rest the edge itself is not seen.
-                two[0][0] == two[1][0] && spot[0] <= 0 || self.is_covered(camera, spot)
+                two[0][k] == two[1][k] && spot[k] <= 0 || self.is_covered(camera, spot)
             });
         }
     }
 
-    /// Where the way comes in at the left edge, and where it goes out at the right one.
+    /// Where the way comes in, and where it goes out: lying at the left and the right edge, upright above the plate and
+    /// at the top.
     pub fn doors(&self, one: usize) -> [[i32; 2]; 2] {
-        let (out, right) = (&self.outs[one], self.window[0] + self.window[2]);
-        let y = |place: usize| self.seen(out, self.suns[one * EACH + place])[1];
-        [[0, y(0)], [right, y(EACH - 1)]]
+        let sun = |place: usize| self.seen(&self.outs[one], self.suns[one * EACH + place]);
+        let ([x, y], [u, v]) = (sun(0), sun(EACH - 1));
+        let [left, top, wide, high] = self.window;
+        if self.upright { [[x, top + high], [u, 0]] } else { [[0, y], [left + wide, v]] }
     }
 
     /// Stars without a form: nobody has made a map of them, and they have no end.

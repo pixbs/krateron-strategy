@@ -725,20 +725,21 @@ impl Map {
     }
 
     /// So many pixels a galaxy goes aside by itself and back, towards the next one or the one before: it can be swiped.
-    fn nudge(&self) -> f64 {
+    fn nudge(&self, space: &Space) -> f64 {
         let At::Galaxy(one) = self.at else { return 0. };
         let part = (self.rests - 1.).rem_euclid(3.5) / 0.9;
         if self.rests < 1. || part > 1. {
             return 0.;
         }
         let far = (part * std::f64::consts::PI).sin() * 22.;
-        if self.is_there(one + 1) { -far } else { far }
+        // Upright the next one lies above, lying to the right.
+        if self.is_there(one + 1) == space.is_upright() { far } else { -far }
     }
 
     fn camera(&self, space: &Space) -> Camera {
         match &self.flight {
             Some(flight) => space.flies(flight, self.time),
-            None => space.pulled(space.stand(self.at, self.time), self.pull + self.nudge()),
+            None => space.pulled(space.stand(self.at, self.time), self.pull + self.nudge(space)),
         }
     }
 
@@ -1011,12 +1012,12 @@ impl Map {
             return moved;
         }
         self.time += ms / 1000.;
-        let before = self.nudge();
+        let before = self.nudge(space);
         let can_swipe = matches!(self.at, At::Galaxy(one) if one > 0 || self.is_there(one + 1));
         let nudges = can_swipe && !self.swiped && self.flight.is_none() && self.finger.is_none();
         self.rests = if nudges { self.rests + ms / 1000. } else { 0. };
         let mut moves = self.shaken.is_some() || self.dusk.is_some() || self.near.moves();
-        moves |= before != 0. || self.nudge() != 0.;
+        moves |= before != 0. || self.nudge(space) != 0.;
         self.shaken = self.shaken.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 240.);
         self.dusk = self.dusk.map(|before| before + ms).filter(|ms| *ms < DUSK);
         if let Some(flight) = &mut self.flight {
@@ -1300,7 +1301,7 @@ impl Map {
     /// A pull so far or longer leads on to the next galaxy, a shorter one back.
     fn let_go(&mut self, zones: &Zones, shared: &mut Shared) {
         let At::Galaxy(one) = self.at else { return };
-        let on = -self.pull;
+        let on = if zones.upright { self.pull } else { -self.pull };
         let to = match () {
             () if on > 24. && self.is_there(one + 1) => one + 1,
             () if on < -24. && one > 0 => one - 1,
@@ -1539,26 +1540,45 @@ impl Map {
         let Some([x, y, wide, high]) = self.plate(zones).filter(|_| count > 1) else { return };
         let first = here.saturating_sub(MOST / 2).min(count.saturating_sub(MOST));
         let dots = first..count.min(first + MOST);
-        let (left, y) = (x + wide / 2 - (dots.len() as i32 - 1) * 6, y + high + 11);
+        let long = (dots.len() as i32 - 1) * 12;
         for (i, one) in dots.enumerate() {
-            let x = left + i as i32 * 12;
-            if one == here {
-                space::disc(picture, [x, y], 3., Tone::Snow);
+            let far = i as i32 * 12;
+            // Upright they stand at the right edge, the first one lowest: as the galaxies lie.
+            let spot = if zones.upright {
+                [zones.width - 7, space.window[1] + (space.window[3] + long) / 2 - far]
             } else {
-                space::disc(picture, [x, y], 2., Tone::Glacier);
+                [x + wide / 2 - long / 2 + far, y + high + 11]
+            };
+            if one == here {
+                space::disc(picture, spot, 3., Tone::Snow);
+            } else {
+                space::disc(picture, spot, 2., Tone::Glacier);
             }
         }
         let goes = (self.time * 2.5) as i32 % 4;
-        let [before, next] = space.doors(here);
+        let [before, mut next] = space.doors(here);
+        if zones.upright {
+            // Between the coins and the pause, or below them where the way runs there.
+            let [coins, pause] = corners(zones, self.coins);
+            let is_free = next[0] > coins[0] + coins[2] + 8 && next[0] < pause[0] - 8;
+            next[1] = zones.top + if is_free { 4 } else { 30 };
+        }
         let doors = [(before, 1, here > 0), (next, -1, here + 1 < count)];
-        for ([x, y], inwards, _) in doors.into_iter().filter(|(.., is_there)| *is_there) {
+        for (spot, inwards, _) in doors.into_iter().filter(|(.., is_there)| *is_there) {
             // Its tip lies near the edge, and it steps towards it.
-            let tip = x + inwards * (6 - goes);
-            picture.fill(tip.min(tip + inwards * 9), y - 7, 10, 15, Tone::Night);
-            for i in 0..6 {
-                for y in [y - i, y + i] {
-                    picture.fill((tip + inwards * i).min(tip + inwards * (i + 1)), y, 2, 1, Tone::Snow);
-                }
+            let step = if zones.upright { -inwards } else { inwards };
+            let (k, mut tip) = (usize::from(zones.upright), spot);
+            tip[k] += step * (6 - goes);
+            let turned = |along: i32, aside: i32| {
+                let mut at = tip;
+                at[k] += step * along;
+                at[1 - k] += aside;
+                at
+            };
+            for (along, aside) in (-1..9).flat_map(|along| (-7..8).map(move |aside| (along, aside))) {
+                let [x, y] = turned(along, aside);
+                let is_arrow = (0..6).contains(&aside.abs()) && (0..2).contains(&(along - aside.abs()));
+                picture.set(x, y, if is_arrow { Tone::Snow } else { Tone::Night });
             }
         }
     }
@@ -1851,8 +1871,8 @@ impl Place for Map {
                         self.near.pull(x - last.0, y - last.1);
                     }
                     if let (At::Galaxy(one), true) = (self.at, finger.drags) {
-                        let far = x - finger.from.0;
-                        let on = far < 0;
+                        let far = if zones.upright { y - finger.from.1 } else { x - finger.from.0 };
+                        let on = if zones.upright { far > 0 } else { far < 0 };
                         let leads = if on { there > one + 1 } else { one > 0 };
                         // Where nothing comes it gives way only a little.
                         self.pull = f64::from(far) * if leads { 1. } else { 0.25 };
