@@ -284,6 +284,11 @@ impl Plan {
             (64, zones.height - zones.bottom - 64 - 40)
         };
         let shown = seen(&rows, chosen, room + step, step);
+        let title = [middle, if zones.upright { zones.top + if low { 12 } else { 40 } } else { 10 }];
+        // A third row would reach under the keys at the right edge.
+        let keys = main[0][0].min(main[1][0]);
+        let middle =
+            if zones.upright || shown.len() < 3 { middle } else { middle.min(keys - 4 - across * wide / 2) };
         let top = match () {
             () if zones.upright && !low && rows.len() < 3 => top + 34,
             () if zones.upright => top,
@@ -298,7 +303,6 @@ impl Plan {
                 (race, [middle + (2 * i - count + 1) * wide / 2 + aside, top + line * step])
             }));
         }
-        let title = [middle, if zones.upright { zones.top + if low { 12 } else { 40 } } else { 10 }];
         Self { title, window: None, comb, tall: false, cell: [54, 60], back: main[0], star: main[1] }
     }
 
