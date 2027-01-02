@@ -122,17 +122,11 @@ planet.972.card: Try
 planet.973: Try 973
 planet.973.card: Try
 
+planet.974: Try 974
+planet.974.card: Try
+
 planet.981: Try 981
 planet.981.card: Try
-
-planet.982: Try 982
-planet.982.card: Try
-
-planet.983: Try 983
-planet.983.card: Try
-
-planet.984: Try 984
-planet.984.card: Try
 
 planet.991: Try 991
 planet.991.card: Try
@@ -140,14 +134,8 @@ planet.991.card: Try
 planet.992: Try 992
 planet.992.card: Try
 
-planet.993: Try 993
-planet.993.card: Try
-
 planet.1001: Try 1001
 planet.1001.card: Try
 
 planet.1002: Try 1002
 planet.1002.card: Try
-
-planet.1003: Try 1003
-planet.1003.card: Try
