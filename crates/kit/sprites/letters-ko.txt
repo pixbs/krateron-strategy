@@ -658,6 +658,21 @@ nnnnnnnnnnn
 .nnnnnnnnn.
 ...........
 
+꿔 11 13
+...........
+nnn.nnnn.nn
+.nn...nn.nn
+.nn...nn.nn
+.nn...nn.nn
+.........nn
+nnnnnnnn.nn
+...nn....nn
+...nn.nnnnn
+...nn....nn
+...nn....nn
+...nn....nn
+...........
+
 뀌 11 13
 ...........
 nnn.nnnn.nn
