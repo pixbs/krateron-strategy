@@ -28,7 +28,7 @@ use crate::save::{Save, Win};
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
-use crate::space::{of, ranks, within};
+use crate::space::{cloud_of, of, ranks, within};
 use crate::story::{self, Page};
 use crate::week;
 use crate::words::{self, word};
@@ -460,6 +460,7 @@ fn open(shared: &Shared) -> Vec<&'static str> {
 
 /// Where the star leads after a win, by `Level::id`, and whether to a second visit: after the first win on a planet to the
 /// next one that is open, in this solar system or in the one that opened last. After a second visit to the next second one.
+/// A galaxy of the open sky that has just opened shows itself on the map first.
 fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
     use rules::sky::{galaxies, planets};
     let at = planets().iter().position(|planet| planet.id == won)?;
@@ -479,7 +480,9 @@ fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
         let first = |galaxy: usize| Some((Reverse(ranks[galaxy]), within(galaxy).find(new)?));
         (0..galaxies().len()).filter_map(first).min().map(|(_, planet)| planet)
     };
-    here().find(new).or_else(last).map(|planet| item(planet, false))
+    let is_shown =
+        |planet: &usize| planets()[*planet].id < sky::SKY || cloud_of(of(*planet)) == cloud_of(of(at));
+    here().find(new).or_else(last).filter(is_shown).map(|planet| item(planet, false))
 }
 
 /// What a win brought beside its score: what is said of it on the receipt.

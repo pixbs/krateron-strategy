@@ -1,7 +1,7 @@
 //! The open sky: galaxies behind the last one of the map, one after the other without an end. Each is made from its number, so
 //! it is the same for everybody. Who asks for what stands in `levels/sky.txt`, which maps they are in `levels/sky-maps.txt`.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::sync::OnceLock;
 
 use crate::level::{self, Cloud, Galaxy, Level, Map, STARS, Star};
@@ -238,9 +238,14 @@ pub fn theme(galaxy: u32) -> &'static str {
     Place { galaxy, system: 0, planet: 0 }.theme().id
 }
 
+/// So many galaxies of the open sky, and the whole map with them.
+type Whole = (u32, &'static Map);
+
 thread_local! {
-    /// So many galaxies of the open sky this thread has on its map.
-    static WHOLE: Cell<Option<(u32, &'static Map)>> = const { Cell::new(None) };
+    /// What this thread has on its map. None: nothing of the open sky.
+    static WHOLE: Cell<Option<Whole>> = const { Cell::new(None) };
+    /// Each map it has had, with the one made by hand that it was made from: none is made twice.
+    static MADE: RefCell<Vec<(&'static Map, Whole)>> = const { RefCell::new(Vec::new()) };
 }
 
 fn whole() -> &'static Map {
@@ -260,15 +265,31 @@ pub fn planets() -> &'static [Level] {
     &whole().planets
 }
 
-/// From now on this thread has so many galaxies of the open sky on its map. What was handed out before stays as it was.
+/// So many galaxies of the open sky this thread has on its map.
+pub fn reached() -> u32 {
+    WHOLE.get().map_or(0, |(count, _)| count)
+}
+
+/// From now on this thread has so many of them. What was handed out before stays as it was.
 pub fn reach(count: u32) {
-    if WHOLE.get().map_or(0, |(count, _)| count) == count {
+    if reached() == count {
         return;
     }
-    if count == 0 {
-        return WHOLE.set(None);
-    }
-    let mut whole = level::map().clone();
+    let by_hand = level::map();
+    let known =
+        |(from, whole): &(&Map, Whole)| (std::ptr::eq(*from, by_hand) && whole.0 == count).then_some(*whole);
+    let whole = MADE.with_borrow(|made| made.iter().find_map(known)).or_else(|| {
+        (count > 0).then(|| {
+            let whole = (count, &*Box::leak(Box::new(with(by_hand, count))));
+            MADE.with_borrow_mut(|made| made.push((by_hand, whole)));
+            whole
+        })
+    });
+    WHOLE.set(whole);
+}
+
+fn with(by_hand: &Map, count: u32) -> Map {
+    let mut whole = by_hand.clone();
     for galaxy in 0..count {
         let begins = whole.galaxies.len();
         let id = |system: u32| format!("sun-{}", galaxy * SYSTEMS + system);
@@ -287,7 +308,7 @@ pub fn reach(count: u32) {
         }
         whole.clouds.push(Cloud { id: format!("sky-{galaxy}"), galaxies: begins..whole.galaxies.len() });
     }
-    WHOLE.set(Some((count, Box::leak(Box::new(whole)))));
+    whole
 }
 
 #[cfg(test)]

@@ -118,6 +118,8 @@ struct Leaves {
 type Shown = Option<((i32, u64), Vec<Spot>)>;
 
 pub(crate) struct Map {
+    /// So many galaxies of the open sky it has. Who asks it has this map, whatever save came meanwhile.
+    sky: u32,
     worlds: Vec<World>,
     /// Those that can be spent.
     coins: u32,
@@ -435,6 +437,7 @@ impl Map {
             told: None,
             flaps: motion::Flaps::default(),
             pause: Pause::default(),
+            sky: sky::reached(),
             leaves: None,
             go: None,
             worlds,
@@ -697,7 +700,9 @@ impl Map {
     fn renew(&mut self, shared: &Shared) {
         let save = &shared.save;
         if std::mem::replace(&mut self.came, shared.came) != shared.came {
-            let Map { worlds, gates, free_gate, free, balls, next, .. } = Map::new(shared);
+            save.reach();
+            let Map { worlds, gates, free_gate, free, balls, next, sky, .. } = Map::new(shared);
+            self.sky = sky;
             (self.worlds, self.gates, self.free_gate, self.free) = (worlds, gates, free_gate, free);
             (self.balls, self.next, self.told) = (balls, next, None);
             self.near.forget();
@@ -2035,6 +2040,7 @@ fn looks_out(picture: &mut Picture, [x, y]: [i32; 2], thing: &Sprite, face: Tone
 
 impl Place for Map {
     fn input(&mut self, shared: &mut Shared, input: Input) {
+        sky::reach(self.sky);
         let zones = Zones::new(&shared.screen);
         if self.pause.is_open() {
             if let Paused::Go(go) = self.pause.input(shared, input) {
@@ -2112,6 +2118,7 @@ impl Place for Map {
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
+        sky::reach(self.sky);
         shared.save.opened.clear();
         shared.end_week();
         self.renew(shared);
@@ -2162,6 +2169,7 @@ impl Place for Map {
     }
 
     fn reword(&mut self, shared: &Shared, _again: bool) {
+        sky::reach(self.sky);
         let Map { worlds, gates, free_gate, .. } = Map::new(shared);
         (self.worlds, self.gates, self.free_gate, self.told) = (worlds, gates, free_gate, None);
     }
@@ -2172,10 +2180,12 @@ impl Place for Map {
 
     #[cfg(test)]
     fn stands(&mut self) -> Option<&mut Stage> {
+        sky::reach(self.sky);
         self.near.stage()
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {
+        sky::reach(self.sky);
         let zones = Zones::new(&shared.screen);
         if self.pause.is_open() {
             return self.pause.controls(&zones);
@@ -2186,6 +2196,7 @@ impl Place for Map {
     }
 
     fn press(&mut self, shared: &mut Shared, control: usize) {
+        sky::reach(self.sky);
         if self.pause.is_open() {
             return crate::place::touch(self, shared, control);
         }
@@ -2197,6 +2208,7 @@ impl Place for Map {
     }
 
     fn said(&self, _shared: &Shared) -> Vec<String> {
+        sky::reach(self.sky);
         if self.pause.is_open() {
             return self.pause.said();
         }
