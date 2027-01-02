@@ -13,7 +13,7 @@ planet.129.start.1.officer: 欢迎来排Krateron的队。您是9215号。请排�
 planet.129.start.2.ring: 我们就住在那里。
 planet.129.start.3.officer: 那么，叫到您的时候，您一定认得路。
 planet.129.start.4.ring: 一家挨着一家，谁都只碰得到前后两家。一家一家打过去。
-planet.129.midway.1.commander: 早上好。这是围栏，免得有人插队。攻城锤您带了吗？好。我把第三页问题带来了。
+planet.129.midway.1.commander: 早上好。这是围栏，免得有人插队。攻城锤您带了吗？好。我把问题带来了，这是第三页。
 planet.129.win.1.officer: 您排到最前面了。排队不是这么排的。
 planet.129.win.2.lady: Krateron是答应给我们的。我问过能不能要这片风景，谁也没说不行。
 planet.129.win.3.officer: 也答应给本窗口了。沉默视为同意。表格上写着。
@@ -33,7 +33,7 @@ planet.130.midway.1.lamp: 很黑吗？我带了本书，等的时候看。请稍
 planet.130.win.1.knight: 请止步。我立过誓，要守护一颗星球。我几乎可以肯定，是您的那颗。我问过，谁也没说不行。所以由我守护。
 planet.130.win.2.ring: 您要防谁？
 planet.130.win.3.knight: 这个我没有问。
-planet.130.win.4.siren: 请大家注意。我喊过：有人吗？没有人回答。所以这里是空的，可以归我。
+planet.130.win.4.siren: 请大家注意。我喊过：有人吗？没有人回答。所以那颗星球是空的，可以归我。
 planet.130.win.5.hood: 我们都在啊。就是没出声。
 planet.130.again.1.pilot: 各位旅客，这里是机长广播。我们一直没有起飞。Krateron还在正前方，和昨天一样。航班准点。
 planet.130.hardstart.1.lamp: 这么黑，请您见谅。我又找到一本书。路，我想您已经认得了。
@@ -43,8 +43,8 @@ planet.131: 搬家日
 planet.131.card: 今天，大家都换房子。|你的归下一家。
 planet.131.start.1.kettle: 坐，坐。大家都在这儿等Krateron呢。一年一次，大家换房子，就是今天。喝汤吗？
 planet.131.start.2.level: 您好。我做测量。Krateron的格子，我数过一遍了。我问能不能进去再数一遍，谁也没说不行。
-planet.131.start.3.ring: 第5回合一开始，每座房子都归下一家，连同上面建的东西。只有站着小队的格子不换。
-planet.131.start.4.ring: 我们的花园归黄方，蓝方的三台钻机归我们。三台都留好，别弄坏。
+planet.131.start.3.ring: 他们的营地挡住了我们回家的路。第5回合一开始，每座房子都归下一家，连同上面建的东西。
+planet.131.start.4.ring: 只有站着小队的格子，还归原来那家。我们的花园归黄方，蓝方的三台钻机归我们。三台都留好，别弄坏。
 planet.131.midway.1.kettle: 来，大家拿钥匙。每座房子都归下一位客人。别挤呀。换完了有汤喝。
 planet.131.midway2.1.kettle: 前面的几位，喝汤啦。看你们瘦的。我的客人总是吃得太饱，走不动。你等着瞧。
 planet.131.win.1.needle: 请安静。我在给Krateron录音。我问过可不可以。谁也没说不行。谁也没说不行。谁也没说不行。
@@ -60,13 +60,13 @@ planet.132.card: 大家都带了礼物。|哪一件，都没那么简单。
 planet.132.start.1.plug: 已为您接通。对方说：欢迎，您快到家了。这里每位都给您备了一份礼物，还有一个小问题。
 planet.132.start.2.hood: 他们要的是星球。这哪是什么礼物啊。
 planet.132.start.3.ring: 他们的营地把我们围在中间。礼物会来三件，每一件都是负担。
-planet.132.midway.1.bellows: 我的礼物。一副盔甲。我改轻了，轻了一点点。穿上它，什么事也不会有。不过，饭还是照吃。
+planet.132.midway.1.bellows: 我的礼物。一副盔甲。我改轻了，轻了一点点。穿上它，什么事也不会有。不过，盔甲的饭量没减。
 planet.132.midway2.1.plug: 我的礼物：第二个家，连线路一起送。它在星球的另一边。已为您接通。
 planet.132.midway3.1.other: 我的礼物。十二片石林，就在你基地周围的格子上。都数过了。请不要走进去。
-planet.132.win.1.cage: 我没有礼物，只有一个问题。我的鸟也许在Krateron上。我问能不能在那里等，不去看它。谁也没说不行。
+planet.132.win.1.cage: 我没有礼物，只有一个问题。我看守的鸟也许在Krateron上。我问能不能在那里等，不去看它。谁也没说不行。
 planet.132.win.2.bellows: 我问过，这颗星球要不要穿盔甲。整颗都穿。谁也没说不行。
-planet.132.win.3.other: 我是小环。小环住在Krateron。所以我住在那里。我谁也没问。这很明显。
-planet.132.win.4.ring: 不明显。
+planet.132.win.3.other: 我是小环。小环住在Krateron。所以我住在那里。我谁也没问。这还用问吗？
+planet.132.win.4.ring: 要问。
 planet.132.win.5.hood: 整整一颗星球，却没有一件礼物是给我的。
 planet.132.again.1.plug: 对方说：欢迎再次回家。礼物还有。我说，您都等不及了。
 planet.132.hardstart.1.plug: 对方说，上次的礼物太小了。这次的更大。我说，您高兴极了。
@@ -94,5 +94,5 @@ planet.46.win.10.lady: 是挤了一点。会习惯的。
 planet.46.win.11.ring: 当初，一半族人离开了我们。你看看现在。你一个字也没说，他们全来了。
 planet.46.win.12.hood: 那就是没说不行。我带他们去看房间。最好的那间是我的。
 planet.46.again.1.ring: 到家了。家里住满了，也吵得很。最前面那三家想为它再比一场。就陪他们比吧。
-planet.46.hardstart.1.officer: 新找到一张表格。谁守住这颗星球5回合，星球就归谁。本窗口今天早上已登记归档。
+planet.46.hardstart.1.officer: 新找到一张表格。谁守住这颗星球5回合，星球就归谁。今天早上由本窗口提交。
 planet.46.visit.1.ring: 家里住满了。|灯给你留着。

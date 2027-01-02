@@ -208,6 +208,21 @@ nnnnnnnnnnn
 ...........
 ...........
 
+交 11 13
+...........
+.....n.....
+nnnnnnnnnnn
+...........
+...n...n...
+..n.....n..
+nn.n...n.nn
+....n.n....
+.....n.....
+....n.n....
+..nn...nn..
+nn.......nn
+...........
+
 亮 11 13
 ...........
 .....n.....
@@ -2893,21 +2908,6 @@ n.n.n..n...
 ..nn....n.n
 ...........
 
-檔 11 13
-...........
-..n.n..n..n
-..n..n.n.n.
-nnnnnnnnnnn
-..n.n.....n
-..n..nnnnn.
-.nnn.n...n.
-.nn.nnnnnnn
-n.n.n..n..n
-..n.nnnnnnn
-..n.n..n..n
-..n.nnnnnnn
-...........
-
 檯 11 13
 ...........
 ..n....nn..
@@ -3263,21 +3263,6 @@ nnnnnnnnnnn
 ..n.n.n.nn.
 ..n.n.n.nn.
 nnnnnnnnnnn
-...........
-.n.n..n..n.
-n...n..n..n
-...........
-
-照 11 13
-...........
-nnnn.nnnnnn
-nn.n...n..n
-nn.n..n...n
-nnnn.n...nn
-nn.n.......
-nn.n.nnnnnn
-nn.n.n....n
-nnnn.nnnnnn
 ...........
 .n.n..n..n.
 n...n..n..n
@@ -4483,6 +4468,21 @@ n.n...nnn..
 nnn.nn...nn
 ...........
 
+變 11 13
+...........
+.n...n...n.
+n.n.nnn.n.n
+.n.......n.
+n.n.nnn.n.n
+nnn.....nnn
+....nnn....
+n.n.n.n.n.n
+..nnnnnnnnn
+nn.n....n..
+....nnnn...
+nnnn....nnn
+...........
+
 負 11 13
 ...........
 ..nnnnnn...
@@ -4809,6 +4809,21 @@ nnn.nnnnnnn
 n...nn...nn
 .n..nn...nn
 .n..nnnnnnn
+n.n........
+n..nnnnnnnn
+...........
+
+遞 11 13
+...........
+n..nnnnnnn.
+.n.n...n...
+...n.nnnnnn
+nn.n.n.n..n
+.n.n.n.nnn.
+.n.n.nnn...
+n..n.n.nnnn
+.n.nn.n..n.
+.n.n.n...nn
 n.n........
 n..nnnnnnnn
 ...........
@@ -5293,21 +5308,6 @@ nnnn.......
 n..nnnnnnnn
 ...........
 
-顯 11 13
-...........
-nnnnn.nnnnn
-n...n...n..
-nnnnn.nnnnn
-n...n.n...n
-nnnnn.nnnnn
-.n.n..n...n
-n.n.n.nnnnn
-nn.nn.n...n
-......nnnnn
-n.n.n..n.n.
-n.n.n.n...n
-...........
-
 風 11 13
 ...........
 nnnnnnnnnn.
@@ -5336,6 +5336,21 @@ nnnnnnnn.n.
 .nn.nn.n.n.
 .nn.nn.n..n
 n...nn..nnn
+...........
+
+食 11 13
+...........
+....nnn....
+..nn...nn..
+nn..nnn..nn
+.nnnnnnnn..
+.nn.....n..
+.nnnnnnnn..
+.nn.....n..
+.nnnnnnnn.n
+.nn...n..n.
+.nn.n..nn..
+.nnn.....nn
 ...........
 
 飯 11 13

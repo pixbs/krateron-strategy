@@ -12,9 +12,9 @@ planet.129.start.1.officer: Benvenuti nella fila per Krateron. Avete il numero 9
 planet.129.start.2.ring: Noi ci abitiamo.
 planet.129.start.3.officer: Allora saprete la strada, quando il vostro numero sarà chiamato.
 planet.129.start.4.ring: Stanno uno dietro l'altro, e ognuno tocca solo i suoi vicini. Affrontali uno alla volta.
-planet.129.midway.1.commander: Buongiorno. Una transenna, così nessuno salta la fila. Avete con voi l'ariete? Bene. Ho portato la pagina tre.
+planet.129.midway.1.commander: Buongiorno. Una transenna, così nessuno salta la fila. Avete con voi l'ariete? Bene. Ho portato le mie domande, pagina tre.
 planet.129.win.1.officer: Siete davanti a tutti. Una fila non funziona così.
-planet.129.win.2.lady: Krateron è stato promesso a noi. Abbiamo chiesto la vista, e nessuno ha detto di no.
+planet.129.win.2.lady: Krateron è stato promesso a noi. Abbiamo chiesto la vista più bella, e nessuno ha detto di no.
 planet.129.win.3.officer: Anche a noi. Vale il silenzio assenso. È scritto sul modulo.
 planet.129.win.4.machine: Domanda al pianeta: è casa? Nessuna risposta. Aspettare in fila.
 planet.129.win.5.ring: L'avete chiesto tutti a chi ci guida. E chi ci guida non ha mai detto una parola.
@@ -41,9 +41,9 @@ planet.130.visit.1.lamp: Tre luci, tutte vostre.|Io leggo con la quarta.
 planet.131: Trasloco
 planet.131.card: Oggi tutti cambiano casa.|La tua va al vicino.
 planet.131.start.1.kettle: Siediti, siediti. Qui tutti aspettano Krateron. E una volta all'anno tutti si scambiano la casa. È oggi. Un po' di zuppa?
-planet.131.start.2.level: Buongiorno. Faccio il geometra. Ho contato Krateron, e ho chiesto se posso ricontarlo da dentro. Nessuno ha detto di no.
-planet.131.start.3.ring: All'inizio del turno 5 ogni casa passa al vicino, con tutto quello che c'è sopra. Non cambiano solo le caselle con un'unità.
-planet.131.start.4.ring: Il nostro giardino va ai Gialli, e le tre trivelle dei Blu vengono a noi. Lasciale intere.
+planet.131.start.2.level: Buongiorno. Faccio il geometra. Ho contato le caselle di Krateron, e ho chiesto se posso ricontarle da dentro. Nessuno ha detto di no.
+planet.131.start.3.ring: Sono accampati sulla nostra strada di casa. All'inizio del turno 5 ogni casa passa al vicino, con tutto quello che ci hanno costruito.
+planet.131.start.4.ring: Solo le caselle con un'unità restano a chi le ha. Il nostro giardino va ai Gialli, e le tre trivelle dei Blu a noi. Lasciale intere.
 planet.131.midway.1.kettle: Chiavi per tutti. Ogni casa va all'ospite accanto. Senza spingere. Dopo c'è la zuppa.
 planet.131.midway2.1.kettle: Zuppa per chi sta davanti. Sei pelle e ossa. I miei ospiti sono sempre troppo sazi per andarsene. Vedrai.
 planet.131.win.1.needle: Silenzio, prego. Sto registrando Krateron. Ho chiesto prima. Nessuno ha detto di no. Nessuno ha detto di no. Nessuno ha detto di no.
@@ -59,10 +59,10 @@ planet.132.card: Tutti portano un regalo.|Nessun regalo è quel che pare.
 planet.132.start.1.plug: Siete in linea. Dicono: benvenuti, siete quasi a casa. Qui tutti hanno un regalo per voi, e una piccola domanda.
 planet.132.start.2.hood: Vogliono il pianeta. Questi non sono regali.
 planet.132.start.3.ring: Sono accampati tutti intorno a noi. Arriveranno tre regali, e ognuno è un peso.
-planet.132.midway.1.bellows: Il mio regalo. Un'armatura. L'ho fatta più leggera, un po'. A chi ci sta dentro non può succedere niente. Però mangia lo stesso.
+planet.132.midway.1.bellows: Il mio regalo. Un'armatura. L'ho fatta più leggera, un po'. A chi ci sta dentro non può succedere niente. L'armatura però mangia.
 planet.132.midway2.1.plug: Il mio regalo. Una seconda casa, con una linea per arrivarci. È dall'altra parte del pianeta. Siete in linea.
 planet.132.midway3.1.other: Il mio regalo. Dodici guglie per le caselle intorno alla tua base. Sono contate. Per favore, non andarci a sbattere.
-planet.132.win.1.cage: Ho solo una domanda. L'uccello che custodisco forse è su Krateron. Posso aspettare lì, senza guardare? Nessuno ha detto di no.
+planet.132.win.1.cage: Solo una domanda. L'uccello della mia gabbia è fuori, forse su Krateron. Posso aspettarlo lì, senza guardare? Nessuno ha detto di no.
 planet.132.win.2.bellows: Ho chiesto se il pianeta vuole un'armatura. Tutto intero. Nessuno ha detto di no.
 planet.132.win.3.other: Io sono Anello. Anello abita su Krateron. Quindi io abito lì. Non ho chiesto a nessuno. È ovvio.
 planet.132.win.4.ring: Non lo è.
@@ -74,7 +74,7 @@ planet.132.visit.1.plug: I regali sono ancora qui.|Nessuno li ha ripresi.
 planet.46: Krateron
 planet.46.card: Casa tua. Ci vivono in tre.|Non hai mai detto di no.
 planet.46.start.1.ring: Casa. Qualcuno ha spostato le colonne.
-planet.46.start.2.lady: Un po' più a sinistra. Erano davanti alla vista.
+planet.46.start.2.lady: Un po' più a sinistra. Stavano in mezzo alla vista.
 planet.46.start.3.officer: Il vostro numero non è stato chiamato. Si prega di attendere fuori dal vostro pianeta.
 planet.46.start.4.machine: Luce trovata. Casa trovata. Piantare. Annaffiare. Piantare.
 planet.46.start.5.ring: Adesso qui abitano in tre, e l'Impiegato ha più minerale di tutti. È casa tua. Fai con calma.
@@ -87,7 +87,7 @@ planet.46.win.4.officer: Vale il silenzio assenso. È scritto sul modulo.
 planet.46.win.5.ring: Allora di' di no adesso, e tornano a casa loro.
 planet.46.win.6.hood: Neanche una parola.
 planet.46.win.7.machine: Domanda agli abitanti: è casa? Nessuna risposta.
-planet.46.win.8.machine: Nessuna risposta non è un no. Casa trovata.
+planet.46.win.8.machine: Nessuna risposta, nessun no. Casa trovata.
 planet.46.win.9.machine: Luci accese. Tutte. Motivo: tutti sono tornati a casa.
 planet.46.win.10.lady: È un po' affollato. Ci si abituerà.
 planet.46.win.11.ring: Una volta metà del nostro popolo se n'è andata. Guarda adesso. Non hai mai detto una parola, e sono venuti tutti.

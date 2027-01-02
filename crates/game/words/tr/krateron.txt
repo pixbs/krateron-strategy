@@ -12,7 +12,7 @@ planet.129.start.1.officer: Krateron sırasına hoş geldiniz. Sıra numaranız 
 planet.129.start.2.ring: Biz orada yaşıyoruz.
 planet.129.start.3.officer: O hâlde numaranız çağrılınca yolu zaten bilirsiniz.
 planet.129.start.4.ring: Hepsi arka arkaya dizilmiş, her biri yalnızca komşusuna değiyor. Onları teker teker al.
-planet.129.midway.1.commander: Günaydın. Bir bariyer, kimse öne geçmesin diye. Koçbaşı yanınızda mı? Güzel. Üçüncü sayfayı getirdim.
+planet.129.midway.1.commander: Günaydın. Bir bariyer, kimse öne geçmesin diye. Koçbaşı yanınızda mı? Güzel. Sorularımı getirdim, üçüncü sayfa.
 planet.129.win.1.officer: En öndesiniz. Sırada beklemek böyle olmaz.
 planet.129.win.2.lady: Krateron bize vaat edildi. Manzarayı rica ettik, kimse hayır demedi.
 planet.129.win.3.officer: Bize de. Susmak evet sayılır. Formda yazıyor.
@@ -41,9 +41,9 @@ planet.130.visit.1.lamp: Üç ışık, üçü de sizin.|Ben dördüncüyle okuyo
 planet.131: Taşınma günü
 planet.131.card: Bugün herkes ev değiştiriyor.|Seninki yandakine geçiyor.
 planet.131.start.1.kettle: Otur, otur. Burada herkes Krateron'u bekliyor. Yılda bir gün de herkes ev değiştirir. O gün bugün. Çorba ister misin?
-planet.131.start.2.level: İyi günler. Ben ölçüm yaparım. Krateron'u saydım, bir de içeriden sayabilir miyim diye sordum. Kimse hayır demedi.
-planet.131.start.3.ring: 5. tur başlayınca her ev, üstündeki her şeyle yandakine geçer. Yalnızca üzerinde birim duran karolar sahibinde kalır.
-planet.131.start.4.ring: Bahçemiz Sarı'ya gidiyor, Mavi'nin üç matkabı bize geliyor. Onlara zarar verme.
+planet.131.start.2.level: İyi günler. Ben ölçüm yaparım. Krateron'un karolarını saydım, bir de içeriden sayabilir miyim diye sordum. Kimse hayır demedi.
+planet.131.start.3.ring: Evimizin yolunda kamp kurmuşlar. 5. tur başlayınca her ev, orada kurulu her şeyle birlikte yandakine geçer.
+planet.131.start.4.ring: Yalnızca birim duran karolar sahibinde kalır. Bahçemiz Sarı'ya gidiyor, Mavi'nin üç matkabı bize geliyor. Onlara zarar verme.
 planet.131.midway.1.kettle: Anahtarlar geldi. Her ev yandaki konuğa geçiyor. İtişmek yok. Sonra çorba var.
 planet.131.midway2.1.kettle: Öndekilere çorba var. Çok zayıfsın. Benim konuklarım hep kalkıp gidemeyecek kadar tok olur. Görürsün.
 planet.131.win.1.needle: Sessizlik, lütfen. Krateron'u kaydediyorum. İzin istedim. Kimse hayır demedi. Kimse hayır demedi. Kimse hayır demedi.
@@ -59,11 +59,11 @@ planet.132.card: Herkesin bir hediyesi var.|Hiçbiri göründüğü gibi değil.
 planet.132.start.1.plug: Bağlandınız. Diyorlar ki: Hoş geldiniz, eve az kaldı. Buradaki herkesin size bir hediyesi var, bir de küçük bir sorusu.
 planet.132.start.2.hood: Gezegeni istiyorlar. Bunlar hediye değil.
 planet.132.start.3.ring: Dört bir yanımızda kamp kurmuşlar. Üç hediye gelecek, her biri de bir yük.
-planet.132.midway.1.bellows: Benim hediyem. Bir zırh. Hafiflettim, biraz. İçindekine hiçbir şey olmaz. Ama yine de enerji yer.
+planet.132.midway.1.bellows: Benim hediyem. Bir zırh. Hafiflettim, biraz. İçindekine hiçbir şey olmaz. Ama zırh yine de enerji yer.
 planet.132.midway2.1.plug: Benim hediyem. İkinci bir ev, bir de oraya giden hat. Gezegenin öbür tarafında. Bağlandınız.
 planet.132.midway3.1.other: Benim hediyem. Üssünün çevresindeki karolara on iki sivri kaya. Hepsi sayılı. Lütfen onlara çarpma.
 planet.132.win.1.cage: Hediyem yok. Yalnızca bir sorum var. Kuşum Krateron'da olabilir. Orada beklesem olur mu, hiç bakmadan? Kimse hayır demedi.
-planet.132.win.2.bellows: Gezegen zırh ister mi diye sordum. Hem de tamamına. Kimse hayır demedi.
+planet.132.win.2.bellows: Gezegen tepeden tırnağa zırh ister mi diye sordum. Kimse hayır demedi.
 planet.132.win.3.other: Ben Çember. Çember Krateron'da yaşıyor. Demek ki ben orada yaşıyorum. Kimseye sormadım. Çok açık.
 planet.132.win.4.ring: Hiç de değil.
 planet.132.win.5.hood: Koca gezegen, bana bir tane bile hediye yok.
@@ -73,14 +73,14 @@ planet.132.visit.1.plug: Hediyeler hâlâ burada.|Geri alan olmadı.
 
 planet.46: Krateron
 planet.46.card: Evine üç komşu yerleşmiş.|Sen hiç hayır demedin.
-planet.46.start.1.ring: Evimiz. Biri sütunların yerini değiştirmiş.
+planet.46.start.1.ring: Evdeyiz. Biri sütunların yerini değiştirmiş.
 planet.46.start.2.lady: Biraz sola aldık. Manzaranın önünde duruyorlardı.
 planet.46.start.3.officer: Numaranız çağrılmadı. Lütfen gezegeninizin dışında bekleyin.
-planet.46.start.4.machine: Işık bulundu. Ev bulundu. Ek. Sula. Ek.
+planet.46.start.4.machine: Işık bulundu. Ev bulundu. Tohum ek. Sula. Tohum ek.
 planet.46.start.5.ring: Artık üçü burada yaşıyor, en çok cevher de Memur'da. Burası senin evin. Acele etme.
 planet.46.midway.1.commander: Günaydın. Kendi evinize saldırıyorsunuz. İzleyebilir miyim? Elinde defter olana aldırmayın.
 planet.46.midway2.1.machine: Gezegen sakinlerine soru: Burası ev mi? Cevap yok. Devam.
-planet.46.win.1.ring: Evimiz. Hepsi yeniden bizim.
+planet.46.win.1.ring: Evdeyiz. Hepsi yeniden bizim.
 planet.46.win.2.commander: Güzel bir saldırıydı. Artık girebilir miyiz? Kapıdan. Bir kapınız var, baktım.
 planet.46.win.3.ring: Hepsi hâlâ dışarıda duruyor. Her biri senden bu gezegeni istedi, sen de hiçbir şey demedin.
 planet.46.win.4.officer: Susmak evet sayılır. Formda yazıyor.
@@ -92,6 +92,6 @@ planet.46.win.9.machine: Işıklar açık. Hepsi. Sebep: Herkes eve döndü.
 planet.46.win.10.lady: Biraz kalabalık. Alışılır.
 planet.46.win.11.ring: Halkımızın yarısı bir zamanlar bizi bırakıp gitmişti. Şimdi bir bak. Sen tek kelime etmedin, hepsi geldi.
 planet.46.win.12.hood: Demek ki hayır değil. Onlara odalarını göstereyim. İyi oda benim.
-planet.46.again.1.ring: Evimiz. Kalabalık, bir de gürültülü. En öndeki üçü onun için bir kez daha oynamak istiyor. Bırak oynasınlar.
-planet.46.hardstart.1.officer: Bir form ortaya çıktı. Gezegen, onu beş tur elinde tutana verilir. Formu bu sabah dosyaladık.
-planet.46.visit.1.ring: Evimiz. Ev dopdolu.|Işık senin için açık.
+planet.46.again.1.ring: Evdeyiz. Ev kalabalık, bir de gürültülü. En öndeki üçü bir kez daha oynamak istiyor. Kırma onları.
+planet.46.hardstart.1.officer: Bir form ortaya çıktı. Gezegen, onu beş tur elinde tutana verilir. Formu bu sabah teslim ettik.
+planet.46.visit.1.ring: Evdeyiz. Ev dopdolu.|Işık senin için açık.

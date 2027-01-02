@@ -12,9 +12,9 @@ planet.129.start.1.officer: Bienvenidos a la fila para Krateron. Tienen el núme
 planet.129.start.2.ring: Nosotros vivimos ahí.
 planet.129.start.3.officer: Entonces ya sabrán el camino cuando llamemos a su número.
 planet.129.start.4.ring: Están uno detrás de otro, y cada uno toca solo a sus vecinos. Ábrete paso uno por uno.
-planet.129.midway.1.commander: Buenos días. Una barrera, para que nadie se cuele. ¿Traen el ariete? Bien. Yo traigo las preguntas, página tres.
+planet.129.midway.1.commander: Buenos días. Una barrera, para que nadie se cuele. ¿Traen el ariete? Bien. Yo traigo mis preguntas, página tres.
 planet.129.win.1.officer: Ahora son los primeros. Una fila no funciona así.
-planet.129.win.2.lady: Krateron nos lo prometieron a nosotros. Una pidió quedarse con la vista, y nadie dijo que no.
+planet.129.win.2.lady: Krateron nos lo prometieron a nosotros. Pedimos quedarnos con la vista, y nadie dijo que no.
 planet.129.win.3.officer: A nosotros también. El silencio cuenta como un sí. Consta en el formulario.
 planet.129.win.4.machine: Pregunta para el planeta: ¿esto es un hogar? Sin respuesta. Esperar en la fila.
 planet.129.win.5.ring: Todos ustedes se lo pidieron a quien nos guía. Y quien nos guía nunca ha dicho una palabra.
@@ -41,27 +41,27 @@ planet.130.visit.1.lamp: Tres luces, todas de ustedes.|Yo leo con una cuarta.
 planet.131: Día de mudanza
 planet.131.card: Hoy todos cambian de casa.|La tuya pasa al siguiente.
 planet.131.start.1.kettle: Siéntense, siéntense. Aquí todo el mundo espera para ir a Krateron. Y una vez al año todos cambian de casa: toca hoy. ¿Sopa?
-planet.131.start.2.level: Buenos días. Me dedico a medir. Ya conté Krateron, y pregunté si puedo contarlo otra vez por dentro. Nadie dijo que no.
-planet.131.start.3.ring: Cuando empiece el turno 5, cada casa pasa al siguiente, con todo lo construido. Solo se quedan las casillas donde hay una unidad.
-planet.131.start.4.ring: Nuestro jardín pasa a los amarillos, y los tres taladros de los azules pasan a nosotros. Déjalos enteros.
+planet.131.start.2.level: Buenos días. Me dedico a medir. Conté las casillas de Krateron, y pregunté si puedo contarlas otra vez por dentro. Nadie dijo que no.
+planet.131.start.3.ring: Todos ellos acampan en nuestro camino a casa. Cuando empiece el turno 5, cada casa pasa al siguiente, con todo lo construido.
+planet.131.start.4.ring: Las casillas con una unidad no cambian de dueño. Nuestro jardín va a los amarillos, y tres taladros azules, a nosotros. Déjalos enteros.
 planet.131.midway.1.kettle: A ver, todos, las llaves. Cada casa pasa al huésped siguiente. Sin empujar. Después hay sopa.
 planet.131.midway2.1.kettle: Sopa para los que van en cabeza. Están en los huesos. Mis huéspedes siempre están demasiado llenos para irse. Ya verán.
 planet.131.win.1.needle: Silencio, por favor. Estoy grabando Krateron. Pregunté si podía. Nadie dijo que no. Nadie dijo que no. Nadie dijo que no.
 planet.131.win.2.hood: Se rayó el disco.
 planet.131.win.3.ring: Pues tiene razón, las tres veces. Nadie dijo que no.
-planet.131.win.4.kettle: Y yo pregunté si puedo abrir una posada allí. Tú miraste la sopa. Lo tomé como un sí.
-planet.131.again.1.kettle: Ya volviste. Siéntate. Las casas se quedan como están hasta el año que viene. La sopa es la misma.
-planet.131.hardstart.1.kettle: Las llaves se mezclaron otra vez. Hoy todos se mudan dos veces. Primero, a comer.
-planet.131.visit.1.kettle: Hay sopa. Aquí siempre|hay sopa. Siéntate.
+planet.131.win.4.kettle: Y yo pregunté si puedo abrir una posada allí. Ustedes miraron la sopa. Lo tomé como un sí.
+planet.131.again.1.kettle: Ya volvieron. Siéntense. Las casas se quedan como están hasta el año que viene. La sopa es la misma.
+planet.131.hardstart.1.kettle: Las llaves se mezclaron otra vez. Hoy todos se mudan dos veces. Primero, coman.
+planet.131.visit.1.kettle: Hay sopa. Aquí siempre|hay sopa. Siéntense.
 
 planet.132: Los regalos
 planet.132.card: Todos te traen un regalo.|Ninguno es lo que parece.
 planet.132.start.1.plug: Ya tienen línea. Dicen: bienvenidos, casi están en casa. Aquí todos tienen un regalo para ustedes, y una pequeña pregunta.
 planet.132.start.2.hood: Quieren el planeta. Eso no son regalos.
 planet.132.start.3.ring: Sus campamentos nos rodean. Llegarán tres regalos, y cada uno será una carga.
-planet.132.midway.1.bellows: Mi regalo. Una armadura. La hice más ligera, un poco. A quien va dentro no le puede pasar nada. Eso sí: sigue comiendo.
+planet.132.midway.1.bellows: Mi regalo. Una armadura. La hice más ligera, un poco. A quien va dentro no le puede pasar nada. La armadura sigue comiendo.
 planet.132.midway2.1.plug: Mi regalo. Una segunda casa, al otro lado del planeta. El cable es largo, pero llega. Ya tienen línea.
-planet.132.midway3.1.other: Mi regalo. Doce agujas para las casillas que rodean tu base. Están contadas. No las pises, por favor.
+planet.132.midway3.1.other: Mi regalo. Doce agujas de roca para las casillas que rodean tu base. Están contadas. No las pises, por favor.
 planet.132.win.1.cage: No traigo regalo. Solo una pregunta. Quizá mi pájaro esté en Krateron. Pregunté si puedo esperar allí sin mirar. Nadie dijo que no.
 planet.132.win.2.bellows: Pregunté si el planeta quiere una armadura. El planeta entero. Nadie dijo que no.
 planet.132.win.3.other: Soy Anillo. Anillo vive en Krateron. Así que vivo ahí. No le pregunté a nadie. Es evidente.
@@ -69,7 +69,7 @@ planet.132.win.4.ring: No lo es.
 planet.132.win.5.hood: Un planeta entero, y ni un regalo para mí.
 planet.132.again.1.plug: Dicen: bienvenidos a casa otra vez. Hay más regalos. Les dije que ustedes no ven la hora de abrirlos.
 planet.132.hardstart.1.plug: Dicen que los regalos eran demasiado pequeños. Estos son más grandes. Les dije que ustedes están felices.
-planet.132.visit.1.plug: Los regalos siguen aquí.|Nadie se los quiso llevar.
+planet.132.visit.1.plug: Los regalos siguen aquí.|Nadie los quiso de vuelta.
 
 planet.46: Krateron
 planet.46.card: Tu casa. Se instalaron tres.|Tú nunca dijiste que no.
@@ -89,9 +89,9 @@ planet.46.win.6.hood: Ni una palabra.
 planet.46.win.7.machine: Pregunta para los habitantes: ¿esto es un hogar? Sin respuesta.
 planet.46.win.8.machine: No responder no es un no. Hogar encontrado.
 planet.46.win.9.machine: Luces encendidas. Todas. Motivo: todos volvieron a casa.
-planet.46.win.10.lady: Está un poco lleno. Una se acostumbrará.
+planet.46.win.10.lady: Está un poco lleno. Ya nos acostumbraremos.
 planet.46.win.11.ring: Una vez se nos fue la mitad del pueblo. Mira ahora. Nunca dijiste una palabra, y vinieron todos.
 planet.46.win.12.hood: Entonces no es un no. Voy a enseñarles sus cuartos. El bueno es el mío.
 planet.46.again.1.ring: En casa. Está llena, y hay ruido. Los tres primeros de la fila quieren volver a jugar por ella. Déjalos.
 planet.46.hardstart.1.officer: Ha aparecido un formulario. El planeta es de quien lo mantenga cinco turnos. Lo presentamos esta mañana.
-planet.46.visit.1.ring: En casa. Y está llena.|La luz está encendida por ti.
+planet.46.visit.1.ring: En casa. Y está llena.|Te dejamos la luz encendida.

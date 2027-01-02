@@ -65,9 +65,10 @@ hard when land 40
 hard learnt yellow rank2
 hard learnt blue rank2
 hard stock red 8 8
-hard stock yellow 12 10
-hard stock blue 14 10
-hard par 12
+hard rival green greedy hostility 60
+hard stock green 12 10
+hard stock blue 12 10
+hard par 17
 
 level 130
 after 129
@@ -194,7 +195,7 @@ hard par 10
 level 132
 after 129
 coins 2
-par 8
+par 9
 say start plug glad
 say start hood thinking
 say start ring calm
@@ -217,7 +218,7 @@ skills green rank2 panels drill
 skills blue rank2 panels drill
 learnt red rank2
 spread 5
-goal land 48 turns 3
+goal land 50 turns 3
 stock red 11 8
 stock yellow 6 8
 stock green 6 8
@@ -248,10 +249,11 @@ hard when round 2 red rank3 61 45
 hard when round 4 give red 317 318 322 324 328 329
 hard when round 6 spires 3-4 44-46 49-52 54 56-61
 hard red 50-51 54-56 58-59
-hard goal land 44 turns 3
+hard goal land 50 turns 3
 hard stock yellow 10 8
 hard stock green 10 8
-hard par 9
+hard stock blue 10 8
+hard par 10
 
 level 46
 after 130 131 132

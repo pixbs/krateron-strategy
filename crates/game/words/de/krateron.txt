@@ -11,13 +11,13 @@ planet.129.card: Schlange vor deinem Zuhause.|Und du stehst ganz hinten.
 planet.129.start.1.officer: Willkommen in der Warteschlange für Krateron. Sie haben die Nummer 9.215. Bitte warten Sie hinter der Maschine.
 planet.129.start.2.ring: Wir wohnen dort.
 planet.129.start.3.officer: Dann kennen Sie ja den Weg, wenn Ihre Nummer aufgerufen wird.
-planet.129.start.4.ring: Alle stehen hinter~einander, und jede Seite berührt nur ihre Nachbarn. Nimm sie dir der Reihe nach vor.
-planet.129.midway.1.commander: Guten Morgen. Eine Absperrung, damit sich niemand vordrängelt. Sie haben die Ramme dabei? Gut. Ich habe Seite drei mitgebracht.
+planet.129.start.4.ring: Einer steht hinter dem anderen, und jede Seite berührt nur ihre Nachbarn. Nimm sie dir der Reihe nach vor.
+planet.129.midway.1.commander: Guten Morgen. Eine Absperrung, damit sich niemand vordrängelt. Sie haben die Ramme dabei? Gut. Hier sind meine Fragen, Seite drei.
 planet.129.win.1.officer: Sie stehen ganz vorn. So ist eine Warteschlange nicht gedacht.
-planet.129.win.2.lady: Krateron wurde uns versprochen. Man hat um die Aussicht gebeten, und niemand hat Nein gesagt.
+planet.129.win.2.lady: Krateron wurde uns versprochen. Wir hatten um die Aussicht gebeten, und niemand hat Nein gesagt.
 planet.129.win.3.officer: Uns ebenfalls. Schweigen gilt als Zustimmung. So steht es im Formular.
 planet.129.win.4.machine: Frage an den Planeten: Ist es ein Zuhause? Keine Antwort. Weiter anstehen.
-planet.129.win.5.ring: Gefragt haben Sie alle. Aber wer uns führt, hat noch nie ein Wort gesagt.
+planet.129.win.5.ring: Sie alle haben die Person gefragt, die uns führt. Und die hat noch nie ein Wort gesagt.
 planet.129.win.6.hood: Ich habe auch einmal gefragt. Ich bin immer noch hier.
 planet.129.again.1.officer: Guten Tag. Sie standen schon einmal ganz vorn. Das wurde vermerkt. Bitte stellen Sie sich hinten an.
 planet.129.hardstart.1.officer: Die Schlange hat sich neu gebildet. Es gab Beschwerden über Drängelei. Sie stehen ganz hinten, und es gibt Absperrungen.
@@ -41,14 +41,14 @@ planet.130.visit.1.lamp: Drei Lichter, alle Ihre.|Ich lese bei einem vierten.
 planet.131: Umzugstag
 planet.131.card: Heute tauscht jeder sein Haus.|Deins bekommt der Nachbar.
 planet.131.start.1.kettle: Setz dich, setz dich. Hier warten alle auf Krateron. Und einmal im Jahr tauschen alle die Häuser. Das ist heute. Suppe?
-planet.131.start.2.level: Guten Tag. Ich vermesse. Krateron habe ich gezählt. Ich fragte, ob ich es noch einmal von innen zählen darf. Niemand hat Nein gesagt.
-planet.131.start.3.ring: Wenn Zug 5 beginnt, geht jedes Haus an die nächste Seite, mit allem, was dort steht. Nur Felder mit einer Einheit bleiben, wo sie sind.
-planet.131.start.4.ring: Unser Garten geht an Gelb, und die drei Bohrer von Blau kommen zu uns. Lass sie heil.
+planet.131.start.2.level: Guten Tag. Ich vermesse. Ich habe Kraterons Felder gezählt und gefragt, ob ich es noch einmal von innen darf. Niemand hat Nein gesagt.
+planet.131.start.3.ring: Sie lagern auf unserem Heimweg. Wenn Zug 5 beginnt, geht jedes Haus an die nächste Seite, mit allem, was dort steht.
+planet.131.start.4.ring: Nur Felder mit einer Einheit wechseln nicht. Unser Garten geht an Gelb, und die drei Bohrer von Blau kommen zu uns. Lass sie heil.
 planet.131.midway.1.kettle: Schlüssel für alle. Jedes Haus geht an den nächsten Gast. Nicht drängeln. Danach gibt es Suppe.
 planet.131.midway2.1.kettle: Suppe für alle, die vorn liegen. Du bist ja ganz dünn. Meine Gäste sind immer zu satt, um zu gehen. Du wirst sehen.
 planet.131.win.1.needle: Leise, bitte. Ich nehme Krateron auf. Ich habe gefragt. Niemand hat Nein gesagt. Niemand hat Nein gesagt. Niemand hat Nein gesagt.
 planet.131.win.2.hood: Die Platte hängt.
-planet.131.win.3.ring: Aber sie hat recht, dreimal. Es hat wirklich niemand Nein gesagt.
+planet.131.win.3.ring: Aber sie hat recht, dreimal. Niemand hat Nein gesagt.
 planet.131.win.4.kettle: Und ich habe gefragt, ob ich dort ein Gasthaus aufmachen darf. Du hast die Suppe angesehen. Das war für mich ein Ja.
 planet.131.again.1.kettle: Da bist du ja wieder. Setz dich. Die Häuser bleiben bis nächstes Jahr, wo sie sind. Die Suppe ist noch dieselbe.
 planet.131.hardstart.1.kettle: Die Schlüssel sind wieder durcheinander. Heute tauschen alle zweimal. Iss erst einmal.
@@ -59,7 +59,7 @@ planet.132.card: Alle haben ein Geschenk dabei.|Keins ist, wonach es aussieht.
 planet.132.start.1.plug: Sie sind verbunden. Man lässt ausrichten: Willkommen, Sie sind fast zu Hause. Alle haben ein Geschenk für Sie, und eine kleine Frage.
 planet.132.start.2.hood: Die wollen den Planeten. Das sind keine Geschenke.
 planet.132.start.3.ring: Sie lagern rings um uns. Drei Geschenke kommen auf uns zu, und jedes ist eine Last.
-planet.132.midway.1.bellows: Mein Geschenk. Eine Rüstung. Ich habe sie leichter gemacht, ein wenig. Wer drinsteckt, dem kann nichts passieren. Sie frisst trotzdem.
+planet.132.midway.1.bellows: Mein Geschenk. Eine Rüstung, ein wenig leichter als sonst. Wer drinsteckt, dem kann nichts passieren. Die Rüstung frisst trotzdem.
 planet.132.midway2.1.plug: Mein Geschenk. Ein zweites Zuhause, mit einer Leitung dorthin. Es liegt auf der anderen Seite des Planeten. Sie sind verbunden.
 planet.132.midway3.1.other: Mein Geschenk. Zwölf Felsnadeln für die Felder um deine Basis. Sie sind gezählt. Bitte lauf nicht hinein.
 planet.132.win.1.cage: Ich habe nur eine Frage. Mein Vogel ist vielleicht auf Krateron. Darf ich dort warten, ohne hinzusehen? Niemand hat Nein gesagt.
@@ -74,7 +74,7 @@ planet.132.visit.1.plug: Die Geschenke sind noch da.|Niemand wollte sie zurück.
 planet.46: Krateron
 planet.46.card: Zuhause. Drei sind eingezogen.|Du hast nie Nein gesagt.
 planet.46.start.1.ring: Zu Hause. Jemand hat die Säulen verschoben.
-planet.46.start.2.lady: Ein wenig nach links. Sie standen in der Aussicht.
+planet.46.start.2.lady: Ein wenig nach links. Die Aussicht war verstellt.
 planet.46.start.3.officer: Ihre Nummer wurde noch nicht aufgerufen. Bitte warten Sie draußen vor Ihrem Planeten.
 planet.46.start.4.machine: Licht gefunden. Zuhause gefunden. Säen. Gießen. Säen.
 planet.46.start.5.ring: Drei von ihnen wohnen jetzt hier, und der Beamte hat das meiste Erz. Es ist dein Zuhause. Lass dir Zeit.
