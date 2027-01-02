@@ -156,7 +156,8 @@ hard learnt yellow rank2 drill harvest
 hard rival yellow short hostility 40
 hard rival blue short hostility 40
 hard stock red 14 8
-hard par 8
+hard goal land 40 turns 3
+hard par 6
 
 level 128
 after 126 127
