@@ -1170,7 +1170,7 @@ pub(crate) const SCENES: &[Scene] = &[
         shown(full(), 18, [Some(6), None], |save| take(save, full(), &["saucer-planet"]))
     }),
     ("store-colours-all", || {
-        shown(full(), planets().len(), [Some(6), Some(17)], |save| {
+        shown(full(), planets().len(), [Some(6), Some(16)], |save| {
             full().iter().for_each(|ware| take(save, full(), &[ware.name]));
         })
     }),
