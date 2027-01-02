@@ -478,6 +478,7 @@ who.officer: 办事员
 who.ticket: 办事员
 who.lady: 夫人
 who.commander: 指挥官
+who.lamp: 提灯
 
 # Screen reader.
 said.unit: {rank}级小队

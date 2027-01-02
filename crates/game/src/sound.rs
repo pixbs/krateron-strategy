@@ -23,11 +23,13 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Cap, "cap", HEIGHTS + 1),
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
+    (Who::Lamp, "lamp", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
-/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine.
+/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine, the
+/// lens of the lamp as it clicks on.
 const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
@@ -151,7 +153,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let last = index + 1 == text.chars().count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
-        Who::Cap => ".?!".contains(letter),
+        Who::Cap | Who::Lamp => ".?!".contains(letter),
         Who::Ticket => last,
         _ => false,
     };

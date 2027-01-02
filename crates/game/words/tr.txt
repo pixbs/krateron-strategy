@@ -485,6 +485,7 @@ who.officer: Memur
 who.ticket: Memur
 who.lady: Hanımefendi
 who.commander: Komutan
+who.lamp: Fener
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

@@ -488,6 +488,7 @@ who.officer: Petugas
 who.ticket: Petugas
 who.lady: Nyonya
 who.commander: Komandan
+who.lamp: Lentera
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

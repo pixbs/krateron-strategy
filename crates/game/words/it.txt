@@ -517,6 +517,7 @@ who.officer: Impiegato
 who.ticket: Impiegato
 who.lady: Signora
 who.commander: Comandante
+who.lamp: Lanterna
 
 said.unit: unità, grado {rank}
 said.free: libera
