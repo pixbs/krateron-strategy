@@ -6,7 +6,7 @@ use std::f64::consts::TAU;
 use kit::key::{Form, Key as Cap, State};
 use kit::plate::Told;
 use kit::{Picture, Tone, plate, text};
-use planet::build::sphere::sphere;
+use planet::build::sphere::{dot, sphere};
 use planet::build::world::{Kind, Pose, Race, Stand, Unit};
 use planet::{Frame as Space, Globe, View};
 
@@ -48,7 +48,8 @@ impl Run {
         took.sort_by(f64::total_cmp);
         let Some(worst) = took.last() else { return std::array::from_fn(|_| "-".into()) };
         let second = took.len() as f64 / self.seconds;
-        [format!("{:.1}", took[took.len() / 2]), format!("{worst:.1}"), format!("{second:.0}")]
+        let short = |ms: f64| if ms < 10. { format!("{ms:.1}") } else { format!("{ms:.0}") };
+        [short(took[took.len() / 2]), short(*worst), format!("{second:.0}")]
     }
 }
 
@@ -58,6 +59,8 @@ pub(crate) struct Speed {
     figures: [[String; 3]; 2],
     /// Since the start. None: with less motion it begins with a tap.
     time: Option<f64>,
+    /// Where one looks, in degrees to the east and to the north.
+    at: [f64; 2],
     go: Option<Go>,
 }
 
@@ -71,7 +74,10 @@ impl Speed {
         let state = played(11, 9);
         let tiles = sphere(state.n);
         let mut front: Vec<usize> = (0..tiles.len()).filter(|id| state.tiles[*id].land).collect();
-        front.sort_by(|a, b| tiles[*b].ground.up[2].total_cmp(&tiles[*a].ground.up[2]));
+        // The middle of all land: there the squads stand side by side, and there one looks.
+        let middle = [0, 1, 2].map(|k| front.iter().map(|id| tiles[*id].ground.up[k]).sum::<f64>());
+        let far = |id: &usize| -dot(tiles[*id].ground.up, middle);
+        front.sort_by(|a, b| far(a).total_cmp(&far(b)));
         front.truncate(UNITS);
         let squad = |id: usize| {
             let at = front.iter().position(|one| *one == id)?;
@@ -100,7 +106,9 @@ impl Speed {
             Globe::of(state.n, worst.collect(), [Race::Shell; 4]),
         ];
         let runs = <[Run; 2]>::default();
-        Self { globes, figures: runs.each_ref().map(Run::figures), runs, time: None, go: None }
+        let [x, y, z] = middle;
+        let at = [x.atan2(z), y.atan2(x.hypot(z))].map(f64::to_degrees);
+        Self { at, globes, figures: runs.each_ref().map(Run::figures), runs, time: None, go: None }
     }
 
     fn tell(&self, picture: &mut Picture, zones: &Zones) {
@@ -183,7 +191,8 @@ impl Place for Speed {
             below: 0.,
             point: zones.points.into(),
         };
-        let view = View { lon: TURN * (time / BACK * TAU).sin(), lat: -TURN, zoom: 1. };
+        let [east, north] = self.at;
+        let view = View { lon: east + TURN * (time / BACK * TAU).sin(), lat: north - TURN, zoom: 1. };
         let globe = &mut self.globes[usize::from(time >= LONG)];
         *picture = globe.paint(view, frame, time as f32, true, false);
         self.tell(picture, &zones);
@@ -225,7 +234,7 @@ mod tests {
         });
         let figures: Vec<_> = written.iter().map(|(text, _)| text.as_str()).collect();
         let match_ = figures.iter().position(|text| *text == "Match").unwrap();
-        assert_eq!(figures[match_..], ["Match", "20.0", "30.0", "50", "Towers", "20.0", "30.0", "50"]);
+        assert_eq!(figures[match_..], ["Match", "20", "30", "50", "Towers", "20", "30", "50"]);
         game.input(Input::Release { id: 0, x: 0., y: 0. });
         assert!(run(&mut game) >= 1000, "a tap begins it again");
     }
