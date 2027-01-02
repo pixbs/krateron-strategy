@@ -91,7 +91,7 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 
 | Moment | The camera |
 |---|---|
-| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
+| A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead. In a low window the goal lies over its lower part: there it opens so much farther south that the own base and units stand above the plate |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer too, once, and not if what is chosen can go there. The tap counts. Who misses a unit that is ready by two pixels has met it, but not where what is chosen can go |
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow rivals off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
@@ -110,7 +110,7 @@ Where a level says `fog`: a few planets, for one story each. In free play where 
 
 | Moment | The player sees |
 |---|---|
-| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither |
+| It opens | The own base in the middle and two tiles around the own land. All else lies under clouds. The view does not tell where the rivals are, the map neither. With the line `north` it lies as the other planets with its land |
 | A unit goes out | No cloud moves before the turn ends. Then all that is new opens at once |
 | A tap on clouds | The plate: you have not been here yet, no unit goes in before it clears. What can be reached is bright only where one sees |
 | A tile seen before | A step darker, as it was seen last, no units. The plate says so |
