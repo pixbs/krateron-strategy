@@ -240,8 +240,8 @@ pub struct Level {
     pub colours: Option<String>,
     /// It opens with north up and its land in the middle. Else the base of the player lies low.
     pub north: bool,
-    /// Its rivals choose as they do on the planet with this number, mostly its own.
-    pub like: u32,
+    /// Its rivals choose as they do on the planet with this number. None: on its own.
+    pub like: Option<u32>,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -464,9 +464,8 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
     let ["level", id] = &words[..] else {
         return Err(mistake(*head)("the first line is `level` and a number".into()));
     };
-    let id = number(id).map_err(mistake(*head))?;
     let mut level = Level {
-        id,
+        id: number(id).map_err(mistake(*head))?,
         after: Vec::new(),
         idea: None,
         rivals: Vec::new(),
@@ -474,7 +473,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         ground: None,
         colours: None,
         north: false,
-        like: id,
+        like: None,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -543,7 +542,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
         ["north"] => level.north = true,
-        ["like", id] => level.like = number(id)?,
+        ["like", id] => level.like = Some(number(id)?),
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }

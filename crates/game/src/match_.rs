@@ -76,7 +76,7 @@ pub(crate) struct Terms {
 
 pub struct Match {
     level: u32,
-    /// `Level::like`.
+    /// The planet as on which the rivals choose.
     like: u32,
     terms: Terms,
     rivals: Vec<Rival>,
@@ -327,7 +327,7 @@ impl Match {
         let mut new = Match {
             knew: state.learnt[PLAYER as usize].len(),
             level: level.id,
-            like: level.like,
+            like: level.like.unwrap_or(level.id),
             terms,
             rivals,
             state,
