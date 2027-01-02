@@ -94,7 +94,7 @@ planet.100.start.3.officer: It is also counter 1. We were assigned this house ou
 planet.100.start.4.hood: And?
 planet.100.start.5.officer: We have not answered yet.
 # To the player. "The rock": the one tile of wild spires, which are rock in layers on this planet.
-planet.100.claim.1.ring: Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile.
+planet.100.claim.1.ring: Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile, and the wall opens.
 planet.100.midway.1.officer: The master lock. It opens only with the first key, and that one has been missing since your first visit to our station.
 # He took the key at the first visit, in the second solar system, and confesses. "It": the key in his hand.
 planet.100.midway.2.hood: Is it this one? It was shiny. I was going to put it back.

@@ -49,11 +49,11 @@ when tile 62 taken ore red 8
 hard rival blue random hostility 80
 hard blue 3 4 7 10 11 13 22 24 56-59 110 113
 hard tower 13 57 110
-hard stock red 5 8
-hard stock blue 8 8
+hard stock red 2 8
+hard stock blue 12 8
 hard blue rank1 4 7 11 24 59 113
 hard when tile 62 taken
-hard par 9
+hard par 12
 hard say midway hood surprised
 
 level 98
@@ -161,7 +161,7 @@ when tile 121 taken tower 54
 hard rival blue greedy hostility 40
 hard spires 73
 hard stock red 10 8
-hard stock blue 3 8
+hard stock blue 1 8
 hard blue 15 16 51-54 66-68 70 71 73
 hard skills blue rank2
 hard learnt blue rank2
@@ -169,7 +169,7 @@ hard blue rank2 53 68
 hard blue rank1 70 71
 hard when tile 73 taken clear 16
 hard when tile 73 taken tower 54
-hard par 9
+hard par 8
 
 level 100
 after 98 99

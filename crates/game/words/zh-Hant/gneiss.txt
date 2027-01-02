@@ -14,10 +14,10 @@ planet.97.rival.1.ring: 他的哨塔就是通道。他的小隊一步就能從�
 planet.97.midway.1.officer: 鑰匙對上了。不是這間房子，是2號櫃檯的小金庫。
 planet.97.midway.2.hood: 有8塊礦石喔。
 planet.97.midway.3.officer: 請不要告訴2號櫃檯。
-planet.97.midway.1.hood: 小金庫空了啦。裡面只剩一張收據。
+planet.97.midway.1.hood: 小金庫空了耶。裡面只剩一張收據。
 planet.97.win.1.officer: 您現在是住戶了。可以登記「房子不對」了。
 planet.97.win.2.ring: 房子不對。
-planet.97.win.3.officer: 已登記。請到下幾顆星球再試試鑰匙。今年的鑰匙，都有點對不上。
+planet.97.win.3.officer: 已登記。請到接下來幾顆星球試鑰匙。今年的鑰匙，都有點對不上。
 planet.97.again.1.officer: 您好。您登記的「房子不對」還在處理中。請在房子裡等候。
 planet.97.hardstart.1.officer: 這間房子又多出第三張表格。是本櫃的，日期比您的早。
 planet.97.hardstart.2.ring: 他一開始佔的地更多，通道也多了一座。小金庫已經被2號櫃檯搬空了。
@@ -35,7 +35,7 @@ planet.98.midway.3.hood: 有門的地方，我都要插一腳嘛。
 planet.98.midway.2.hood: 就一回合喔？我的腳早就插進去了。
 planet.98.midway2.1.ticket: 服務時間結束。鐵門即將拉下，除非有誰站在門口。那是不合規定的。
 planet.98.midway2.2.ring: 沒有這條規定。所有規定我都看過。
-planet.98.midway3.1.ticket: 鐵門卡住了，拉不下來。修門要填表格。本櫃已經去要表格了。
+planet.98.midway3.1.ticket: 鐵門卡住了，拉不下來。修門要填表格。表格已經在申請了。
 planet.98.win.1.ticket: 櫃檯歸您，您就是住戶了。房子是一座冰上要塞。要登記「房子不對」嗎？
 planet.98.win.2.ring: 要。
 planet.98.win.3.ticket: 那麼，請先取號。現在辦到12號。
@@ -68,15 +68,15 @@ planet.100: 對的鑰匙
 planet.100.card: 一座沙丘上的要塞，|最後一把鑰匙。
 planet.100.start.1.officer: 這是最後一把鑰匙。要是還不對，就沒有鑰匙了。這種情況有表格可以填。
 planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年還是第一次。
-planet.100.start.3.officer: 這裡也是1號櫃檯。本櫃今年分到的就是這間房子，已經通知自己搬走。
+planet.100.start.3.officer: 這裡也是1號櫃檯今年分到的房子。本櫃已經通知自己搬走。
 planet.100.start.4.hood: 然後呢？
 planet.100.start.5.officer: 本櫃還沒有回信。
-planet.100.claim.1.ring: 三座哨塔擋住了他的牆，沒有缺口。鎖就是那塊單獨立著的岩石。拿下那一格。
+planet.100.claim.1.ring: 他的牆有三座哨塔守著，沒有缺口。鎖就是那塊單獨立著的岩石。拿下那一格，牆就開了。
 planet.100.midway.1.officer: 這是總鎖，只有第一把鑰匙能開。從各位第一次蒞臨太空站那天起，它就不見了。
 planet.100.midway.2.hood: 是這把嗎？誰叫它亮閃閃的嘛。我本來要放回去的啦。
 planet.100.midway.3.ring: 兜帽。
 planet.100.win.1.officer: 少了一把鑰匙。依規定，鉤子不能空著。所以每把鑰匙，都往左移了一個鉤子。
-planet.100.win.2.ring: 所以每把鑰匙，開的都是別家的門。整整一年。
+planet.100.win.2.ring: 難怪每把鑰匙開的都是別家的門。整整一年。
 planet.100.win.3.officer: 沒有一個鉤子空著。這才是最重要的。
 planet.100.win.4.officer: 現在，對的鑰匙在對的鉤子上了。這間房子連同通道都歸您，直到換屋年結束。
 planet.100.win.5.ring: 什麼時候結束？
@@ -87,5 +87,5 @@ planet.100.win.9.officer: 「通道」您可以一直使用，小隊能在您的
 planet.100.again.1.officer: 您好。請把手放在看得見的地方。不是說您，是說那位兜帽。
 planet.100.hardstart.1.officer: 又少了一把鑰匙。不是第一把，是第二把。
 planet.100.hardstart.2.hood: 不是我啦。我一直跟你們在一起耶。
-planet.100.hardstart.3.ring: 所以牆又關上了。而且這次，鎖在他土地的更深處。
+planet.100.hardstart.3.ring: 所以牆又封上了。而且這次，鎖在他土地的更深處。
 planet.100.visit.1.officer: 鑰匙在鉤子上。|本櫃每小時看一次。

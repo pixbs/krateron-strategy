@@ -17,7 +17,7 @@ planet.97.midway.3.officer: 请不要告诉2号窗口。
 planet.97.midway.1.hood: 小金库空了。里面就剩一张收条。
 planet.97.win.1.officer: 您现在是住户了。可以登记“房子不对”了。
 planet.97.win.2.ring: 房子不对。
-planet.97.win.3.officer: 已登记。请到下几颗星球再试试钥匙。今年的钥匙，都有点对不上号。
+planet.97.win.3.officer: 已登记。请到接下来几颗星球试钥匙。今年的钥匙，都有点对不上号。
 planet.97.again.1.officer: 您好。您登记的“房子不对”正在处理。请在房子里等候。
 planet.97.hardstart.1.officer: 这座房子又冒出第三张表格。是本窗口的，日期比您的早。
 planet.97.hardstart.2.ring: 他一开始占的地更多，通道也多了一座。小金库已经被2号窗口搬空了。
@@ -35,7 +35,7 @@ planet.98.midway.3.hood: 有门的地方，我总要插一脚。
 planet.98.midway.2.hood: 就一回合？我的脚早就插进去了。
 planet.98.midway2.1.ticket: 办公时间结束。卷帘门即将落下，除非有谁站在门口。那不合规定。
 planet.98.midway2.2.ring: 没有这条规定。所有规定我都看过。
-planet.98.midway3.1.ticket: 卷帘门卡住了，落不下来。修门要用表格。本窗口已经去要表格了。
+planet.98.midway3.1.ticket: 卷帘门卡住了，落不下来。修门要填表格。表格已经在申请了。
 planet.98.win.1.ticket: 窗口归您，您就是住户了。房子是一座冰上要塞。要登记“房子不对”吗？
 planet.98.win.2.ring: 要。
 planet.98.win.3.ticket: 那么，请取号。现在办到12号。
@@ -49,7 +49,7 @@ planet.99: 请试试钥匙
 planet.99.card: 门本来就开着。|他还是要你试试钥匙。
 planet.99.start.1.officer: 这是一座湿地要塞。也许就是这座。按规定，您必须试一下钥匙。
 planet.99.start.2.ring: 正门开着。要钥匙做什么？
-planet.99.start.3.officer: 没用钥匙就开着的门，不合规定。锁就是那边的歪树。请吧。
+planet.99.start.3.officer: 没用钥匙就开着的门，不合规定。锁就是那边的歪树。您请。
 planet.99.start.4.ring: 表格上写着，钥匙只能用一次：锁上正门，打开后门。他的小队在正门。选好时机。
 planet.99.midway.1.officer: 对上了。正门已锁，后门已开。一把钥匙两把锁，这样省钥匙。
 planet.99.midway.2.hood: 我们就站在正门口啊。
@@ -68,15 +68,15 @@ planet.100: 对的钥匙
 planet.100.card: 一座沙丘上的要塞，|最后一把钥匙。
 planet.100.start.1.officer: 这是最后一把钥匙。要是还不对，就没有钥匙了。这种情况，有对应的表格。
 planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年还是第一次。
-planet.100.start.3.officer: 这里也是1号窗口。本窗口今年分到的就是这座房子，已经通知自己搬走。
+planet.100.start.3.officer: 这里也是1号窗口今年分到的房子。本窗口已经通知自己搬走。
 planet.100.start.4.hood: 然后呢？
 planet.100.start.5.officer: 本窗口还没有回信。
-planet.100.claim.1.ring: 三座哨塔堵住了他的墙，没有缺口。锁就是那块单独立着的岩石。拿下那一格。
+planet.100.claim.1.ring: 他的墙有三座哨塔守着，没有缺口。锁就是那块单独立着的岩石。拿下那一格，墙就开了。
 planet.100.midway.1.officer: 这是总锁，只有第一把钥匙能开。从各位第一次来空间站那天起，它就不见了。
 planet.100.midway.2.hood: 是这把吗？谁叫它亮闪闪的。我本来想放回去的。
 planet.100.midway.3.ring: 兜帽。
 planet.100.win.1.officer: 少了一把钥匙。按规定，钩子不能空着。所以每把钥匙，都往左移了一个钩子。
-planet.100.win.2.ring: 所以每把钥匙，开的都是别家的门。整整一年。
+planet.100.win.2.ring: 难怪每把钥匙开的都是别家的门。整整一年。
 planet.100.win.3.officer: 没有一个钩子空着。这才是最要紧的。
 planet.100.win.4.officer: 现在，对的钥匙在对的钩子上了。这座房子连同通道都归您，直到换房年结束。
 planet.100.win.5.ring: 什么时候结束？
@@ -87,5 +87,5 @@ planet.100.win.9.officer: “通道”您可以一直用，小队能在您的哨
 planet.100.again.1.officer: 您好。请把手放在看得见的地方。不是说您，是说那位兜帽。
 planet.100.hardstart.1.officer: 又少了一把钥匙。不是第一把，是第二把。
 planet.100.hardstart.2.hood: 不是我啊。我一直跟你们在一起。
-planet.100.hardstart.3.ring: 所以墙又关上了。这次，锁在他土地的更深处。
+planet.100.hardstart.3.ring: 所以墙又封上了。这次，锁在他土地的更深处。
 planet.100.visit.1.officer: 钥匙在钩子上。|本窗口每小时看一次。

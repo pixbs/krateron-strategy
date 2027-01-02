@@ -3,12 +3,12 @@ galaxy.gneiss: Gneis
 galaxy.gneiss.loss.1.officer: Rumah ini jatuh ke formulir yang satunya. Keberatan dapat diajukan dalam empat puluh tahun.
 
 planet.97: Kantor kunci
-planet.97.card: Di sini, formulir salah itu|benar. Dapat kunci. Kunci apa?
+planet.97.card: Formulir salah? Di sini benar.|Dapat kunci. Kunci apa?
 planet.97.start.1.officer: Selamat datang di kantor kunci. Tolong formulirnya.
 planet.97.start.2.ring: Kami cuma punya yang ini. Di gerbang terakhir, Anda bilang formulirnya salah.
 planet.97.start.3.officer: Untuk gerbang, memang salah. Di sini benar. Ini kunci Anda: benteng di bukit pasir, untuk tahun tukar rumah.
 planet.97.start.4.hood: Ini benteng di tengah lumut. Dan ada penghuninya.
-planet.97.start.5.officer: Formulirnya sah. Berlaku formulir 60-3: pemegang 60 persen lahan selama 3 giliran adalah penyewa. Hanya dia boleh mengembalikan rumah.
+planet.97.start.5.officer: Formulirnya sah. Formulir 60-3: pemegang 60 persen lahan selama 3 giliran jadi penyewa. Hanya penyewa yang boleh mengembalikan rumah.
 planet.97.claim.1.ring: Kunci yang tidak cocok di pintu mana pun pasti cocok di tempat lain. Satu petak di sini bergembok: jamur yang berdiri sendiri.
 planet.97.rival.1.ring: Menaranya itu gerbang. Unitnya bisa pindah dari menara yang satu ke yang lain dalam sekali jalan. Awasi dua-duanya.
 planet.97.midway.1.officer: Kunci Anda cocok. Bukan untuk rumahnya. Untuk kotak uang loket 2.
@@ -19,7 +19,7 @@ planet.97.win.1.officer: Anda sekarang penyewanya. Silakan melapor bahwa rumahny
 planet.97.win.2.ring: Rumahnya salah.
 planet.97.win.3.officer: Kami catat. Silakan coba kunci Anda di planet berikutnya. Tahun ini semua kunci agak tertukar.
 planet.97.again.1.officer: Selamat siang. Anda melaporkan bahwa rumah ini salah. Laporannya sedang diproses. Mohon tunggu di dalam rumah.
-planet.97.hardstart.1.officer: Muncul formulir ketiga untuk rumah ini. Milik kami, dan tanggalnya lebih tua.
+planet.97.hardstart.1.officer: Muncul formulir ketiga untuk rumah ini. Milik kami, dan dibuat lebih dulu.
 planet.97.hardstart.2.ring: Dia mulai dengan lahan lebih luas dan gerbang ketiga. Dan loket 2 sudah mengosongkan kotak uangnya.
 planet.97.visit.1.officer: Bukan rumah Anda, tetapi Anda|penyewanya. Semuanya sah.
 
@@ -42,7 +42,7 @@ planet.98.win.3.ticket: Kalau begitu, silakan ambil nomor antrean. Sekarang baru
 planet.98.win.4.hood: Aku sudah punya, dari gerbang terakhir. Nomornya sedikit lebih besar.
 planet.98.again.1.ticket: Ini loket 3. Kami tutup. Anda sudah tahu jamnya.
 planet.98.hardstart.1.ticket: Jam layanan baru: giliran 5. Hanya giliran 5. Kami kekurangan petugas.
-planet.98.hardstart.2.ring: Cuma satu giliran. Dan petugas yang tersisa sudah belajar Pangkat 2.
+planet.98.hardstart.2.ring: Cuma satu giliran. Dan petugas yang tersisa sudah naik ke Pangkat 2.
 planet.98.visit.1.ticket: Pintu gulungnya masih macet.|Formulirnya sedang di jalan.
 
 planet.99: Mohon coba kuncinya
@@ -50,7 +50,7 @@ planet.99.card: Pintunya terbuka. Kamu tetap|diminta mencoba kuncimu.
 planet.99.start.1.officer: Benteng di tengah rawa. Mungkin ini yang benar. Anda wajib mencoba kuncinya.
 planet.99.start.2.ring: Pintu depannya terbuka lebar. Untuk apa pakai kunci?
 planet.99.start.3.officer: Pintu yang terbuka tanpa kunci itu menyalahi prosedur. Gemboknya pohon bengkok itu. Silakan.
-planet.99.start.4.ring: Formulirnya sudah kubaca. Kunci ini menutup pintu depan dan membuka pintu belakang, sekali saja. Unitnya di depan. Pilih saatnya.
+planet.99.start.4.ring: Formulirnya sudah kubaca. Kunci ini mengunci pintu depan dan membuka yang belakang, sekali saja. Unitnya di depan. Pilih saat yang pas.
 planet.99.midway.1.officer: Cocok. Pintu depan terkunci, pintu belakang terbuka. Satu kunci, dua gembok. Kami berhemat kunci.
 planet.99.midway.2.hood: Tapi kami ada di depan.
 planet.99.midway.3.officer: Kalau begitu, silakan memutar.
@@ -59,7 +59,7 @@ planet.99.win.2.ring: Ini di tengah rawa. Di kuncinya tertulis bukit pasir.
 planet.99.win.3.officer: Rawa itu bukit pasir yang kehujanan. Ada formulir yang menyatakan begitu.
 planet.99.win.4.ring: Siapa yang menulis formulir itu?
 planet.99.win.5.officer: Loket 2. Silakan simpan kuncinya. Mungkin cocok untuk rumah berikutnya.
-planet.99.again.1.officer: Selamat siang. Silakan lewat pintu belakang. Yang depan terkunci, Anda sendiri paling tahu.
+planet.99.again.1.officer: Selamat siang. Silakan lewat pintu belakang. Yang depan terkunci, Anda sendiri yang paling tahu.
 planet.99.hardstart.1.officer: Gemboknya kami pindahkan. Sekarang di dalam, di balik pintu depan. Demi keamanan.
 planet.99.hardstart.2.ring: Jadi pintu belakang baru terbuka kalau kita sudah masuk dari depan. Dan unitnya menjaga kedua pintu.
 planet.99.visit.1.officer: Depan tutup, belakang buka.|Sudah tercatat di arsip.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Benteng di bukit pasir. Akhirnya ada rumah yang tempatn
 planet.100.start.3.officer: Ini juga loket 1. Rumah ini jatah kami. Surat pengosongannya sudah kami kirim kepada diri kami sendiri.
 planet.100.start.4.hood: Lalu?
 planet.100.start.5.officer: Belum kami jawab.
-planet.100.claim.1.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya batu yang berdiri sendiri. Rebut petak itu.
+planet.100.claim.1.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya batu yang berdiri sendiri. Rebut petak itu, dan temboknya terbuka.
 planet.100.midway.1.officer: Gembok utama. Hanya kunci pertama yang bisa membukanya, dan kunci itu hilang sejak Anda pertama kali ke stasiun kami.
 planet.100.midway.2.hood: Yang ini, ya? Habisnya berkilau. Tadinya mau kukembalikan.
 planet.100.midway.3.ring: Tudung.
@@ -83,7 +83,7 @@ planet.100.win.5.ring: Kapan berakhirnya?
 planet.100.win.6.officer: Besok, pukul dua belas siang.
 planet.100.win.7.hood: Cincin. Hitung sampai sepuluh.
 planet.100.win.8.ring: Aku mulai di loket pertama. Sekarang sudah 9.214.
-planet.100.win.9.officer: Anda tetap boleh memakai gerbang: unit pindah dari satu menara Anda ke menara lain. Itulah Gerbang. Tak ada formulir yang mencabutnya.
+planet.100.win.9.officer: Hak atas gerbang tetap milik Anda: unit pindah antarmenara Anda. Itu keahlian Gerbang. Tak ada formulir yang bisa mencabutnya.
 planet.100.again.1.officer: Selamat siang. Mohon tangannya tetap terlihat oleh kami. Bukan Anda. Yang berjubah itu.
 planet.100.hardstart.1.officer: Ada kunci yang hilang lagi. Bukan yang pertama. Yang kedua.
 planet.100.hardstart.2.hood: Bukan aku. Aku bersama kalian terus.

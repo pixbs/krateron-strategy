@@ -8,7 +8,7 @@ planet.97.start.1.officer: Anahtar dairesine hoş geldiniz. Formunuz, lütfen.
 planet.97.start.2.ring: Bizde yalnızca bu var. Son kapıda bunun yanlış form olduğunu söylediniz.
 planet.97.start.3.officer: Kapı için yanlıştı. Burada doğrusu bu. Buyurun anahtarınız: kumullarda bir kale, ev değişim yılı için.
 planet.97.start.4.hood: Burası yosunların ortasında bir kale. Üstelik içinde biri var.
-planet.97.start.5.officer: Onun formu da geçerli. O hâlde form 60-3 uygulanır: toprağın yüzde 60'ı 3 tur kimde kalırsa kiracı odur. Evi yalnızca kiracı iade eder.
+planet.97.start.5.officer: Onun formu da geçerli. Kural, 60-3 numaralı form: toprağın yüzde 60'ı 3 tur kimdeyse kiracı odur. Evi yalnızca kiracı iade edebilir.
 planet.97.claim.1.ring: Hiçbir kapıya uymayan anahtar başka bir şeye uyar. Burada bir karonun kilidi var: tek başına duran mantarlar.
 planet.97.rival.1.ring: Kuleleri birer kapı. Birimleri bir kulesinden ötekine tek hamlede geçer. İkisini de gözden kaçırma.
 planet.97.midway.1.officer: Anahtarınız uydu. Eve değil. 2. gişenin kasasına.
@@ -25,7 +25,7 @@ planet.97.visit.1.officer: Ev sizin değil ama kiracısı|sizsiniz. Her şey usu
 
 planet.98: Çalışma saatleri
 planet.98.card: Tek kapı var, o da kepenkli.|4. turdan 6. tura kadar açık.
-planet.98.start.1.ticket: Burası 3. gişe, anahtar ve ev işleri. Kapalıyız. Çalışma saatlerimiz 4. turdan 6. tura kadardır.
+planet.98.start.1.ticket: Burası 3. gişe: anahtar ve konut işlemleri. Kapalıyız. Çalışma saatlerimiz 4. turdan 6. tura kadardır.
 planet.98.start.2.hood: Karşımda duruyorsun ya.
 planet.98.start.3.ticket: Kapalıyız. Kepenkten personel geçebilir. Ziyaretçiler önünde bekler.
 planet.98.start.4.ring: Tek kapıyı kulesi kapatıyor. Onun birimleri oradan geçer, bizimkiler geçemez. 4. tura kadar kendi yarımızı koru.
@@ -36,22 +36,22 @@ planet.98.midway.2.hood: Bir tur. Ayağım çoktan kapının arasında.
 planet.98.midway2.1.ticket: Mesai bitti. Kapıda duran bir şey yoksa kepenk inecek. Kapıda durmak kurallara aykırıdır.
 planet.98.midway2.2.ring: Öyle bir kural yok. Hepsini okudum.
 planet.98.midway3.1.ticket: Kepenk sıkıştı. Açık kalacak. Tamirat için bir form var. Formu talep ettik.
-planet.98.win.1.ticket: Gişe artık sizde. Böylece buzdaki bir kalenin kiracısı oldunuz. Yanlış ev bildirmek ister misiniz?
+planet.98.win.1.ticket: Gişe artık sizde. Böylece buzdaki bir kalenin kiracısı oldunuz. Yanlış ev bildirimi yapmak ister misiniz?
 planet.98.win.2.ring: Evet.
 planet.98.win.3.ticket: O hâlde lütfen sıra numarası alın. Şu anda 12 numaradayız.
 planet.98.win.4.hood: Bende var, son kapıdan kalma. Benimki azıcık daha büyük.
 planet.98.again.1.ticket: Burası 3. gişe. Kapalıyız. Saatlerimizi biliyorsunuz.
 planet.98.hardstart.1.ticket: Yeni çalışma saatimiz: 5. tur. Yalnızca 5. tur. Personelimiz eksik.
-planet.98.hardstart.2.ring: Tek tur. Kalan personel de 2. rütbeyi öğrenmiş.
-planet.98.visit.1.ticket: Kepenk hâlâ sıkışık.|Tamirat formu yolda.
+planet.98.hardstart.2.ring: Tek tur. Kalan personel de 2. rütbeye yükselmiş.
+planet.98.visit.1.ticket: Kepenk hâlâ takılı.|Tamirat formu yolda.
 
 planet.99: Anahtarı deneyiniz
-planet.99.card: Kapı açık. Yine de anahtarını|denemeni istiyor.
+planet.99.card: Kapı açık. Yine de anahtarın|denenmesi zorunlu.
 planet.99.start.1.officer: Bataklıkta bir kale. Belki de budur. Anahtarınızı denemeniz zorunludur.
 planet.99.start.2.ring: Ön kapı ardına kadar açık. Anahtara ne gerek var?
 planet.99.start.3.officer: Anahtarsız açılan kapı usule aykırıdır. Kilit, şu eğri ağaç. Buyurun lütfen.
-planet.99.start.4.ring: Formu okudum. Burada anahtar ön kapıyı kilitler, arkayı açar. Yalnızca bir kez. Birimleri önde duruyor. Anını iyi seç.
-planet.99.midway.1.officer: Uydu. Ön kapı kilitli, arka kapı açık. Bir anahtar, iki kilit. Anahtardan tasarruf ediyoruz.
+planet.99.start.4.ring: Formu okudum. Burada anahtar ön kapıyı kilitler, arkayı açar. Yalnızca bir kez. Birimleri önde duruyor. Zamanını iyi seç.
+planet.99.midway.1.officer: Anahtar uydu. Ön kapı kilitli, arka kapı açık. Bir anahtar, iki kilit. Anahtardan tasarruf ediyoruz.
 planet.99.midway.2.hood: Biz ön kapıdaydık.
 planet.99.midway.3.officer: O hâlde lütfen arkadan dolaşın.
 planet.99.win.1.officer: Kiracı sizsiniz. Doğru ev bu mu?
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Kumullarda bir kale. İlk defa evin yeri doğru.
 planet.100.start.3.officer: Burası aynı zamanda 1. gişe. Bu ev bize tahsis edildi. Kendimize tahliye tebligatı gönderdik.
 planet.100.start.4.hood: Eee?
 planet.100.start.5.officer: Henüz cevap vermedik.
-planet.100.claim.1.ring: Duvarını üç kule kapatıyor, hiç boşluk yok. Kilit, tek başına duran kaya. O karoyu al.
+planet.100.claim.1.ring: Duvarını üç kule kapatıyor, hiç boşluk yok. Kilit, tek başına duran kaya. O karoyu al, duvar açılsın.
 planet.100.midway.1.officer: Ana kilit. Yalnızca birinci anahtarla açılır. O anahtar da istasyonumuza ilk ziyaretinizden beri kayıp.
 planet.100.midway.2.hood: Bu mu acaba? Parlıyordu. Geri koyacaktım.
 planet.100.midway.3.ring: Kukuleta.

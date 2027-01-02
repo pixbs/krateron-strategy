@@ -33,7 +33,7 @@ planet.98.midway.1.ticket: Okienko 3 czynne. Numer 1, proszę.
 planet.98.midway.2.ring: Roleta jest w górze. W turze 7 znów opadnie, jeśli to pole będzie wolne.
 planet.98.midway.3.hood: Ja zawsze wsadzam nogę w drzwi.
 planet.98.midway.2.hood: Jedna tura. Moja noga już jest w drzwiach.
-planet.98.midway2.1.ticket: Koniec urzędowania. Roleta opada, chyba że coś stoi w drzwiach. To byłoby niezgodne z regulaminem.
+planet.98.midway2.1.ticket: Koniec urzędowania. Roleta opada, chyba że coś stoi w drzwiach. Stanie w drzwiach jest niezgodne z regulaminem.
 planet.98.midway2.2.ring: Nie ma takiego punktu. Przeczytałem cały regulamin.
 planet.98.midway3.1.ticket: Roleta się zacięła. Zostaje w górze. Na naprawę jest formularz. Posłaliśmy po formularz.
 planet.98.win.1.ticket: Okienko należy do Państwa. Są więc Państwo najemcami twierdzy na lodzie. Czy chcą Państwo zgłosić, że to nie ten dom?
@@ -42,12 +42,12 @@ planet.98.win.3.ticket: To proszę pobrać numerek. Teraz obsługujemy numer 12.
 planet.98.win.4.hood: Mam numerek. Z twojej ostatniej bramy. Jest trochę wyższy.
 planet.98.again.1.ticket: Okienko 3. Nieczynne. Godziny Państwo znają.
 planet.98.hardstart.1.ticket: Nowe godziny urzędowania: tura 5. Tylko tura 5. Mamy braki kadrowe.
-planet.98.hardstart.2.ring: Jedna tura. A personel, który został, odblokował rangę 2.
+planet.98.hardstart.2.ring: Jedna tura. A personel, który został, awansował na rangę 2.
 planet.98.visit.1.ticket: Roleta nadal się nie rusza.|Formularz jest w drodze.
 
 planet.99: Proszę użyć klucza
-planet.99.card: Drzwi są otwarte. On i tak|prosi, żeby użyć klucza.
-planet.99.start.1.officer: Twierdza na mokradłach. Być może to ta. Użycie klucza jest obowiązkowe.
+planet.99.card: Drzwi są otwarte. Klucza i tak|trzeba użyć.
+planet.99.start.1.officer: Twierdza na mokradłach. Być może to ta właściwa. Użycie klucza jest obowiązkowe.
 planet.99.start.2.ring: Drzwi frontowe stoją otworem. Po co nam klucz?
 planet.99.start.3.officer: Drzwi otwarte bez klucza to nieprawidłowość. Zamek jest w tamtym krzywym drzewie. Proszę.
 planet.99.start.4.ring: Czytałem formularz. Klucz zamyka tu drzwi frontowe i otwiera tylne, tylko raz. Jego oddziały stoją od frontu. Wybierz moment.
@@ -60,7 +60,7 @@ planet.99.win.3.officer: Mokradła to wydmy po deszczu. Jest na to formularz.
 planet.99.win.4.ring: A kto napisał ten formularz?
 planet.99.win.5.officer: Okienko 2. Klucz proszę zatrzymać. Może będzie pasował do następnego domu.
 planet.99.again.1.officer: Dzień dobry. Proszę wejść tylnymi drzwiami. Frontowe są zamknięte, o czym Państwo wiedzą najlepiej.
-planet.99.hardstart.1.officer: Przenieśliśmy zamek. Jest teraz w środku, za drzwiami frontowymi. Ze względów bezpieczeństwa.
+planet.99.hardstart.1.officer: Zamek od tylnych drzwi przenieśliśmy. Jest teraz w środku, za frontowymi. Ze względów bezpieczeństwa.
 planet.99.hardstart.2.ring: Więc tylne otworzy tylko ten, kto już wszedł frontowymi. A Urzędnik postawił oddziały przy jednych i drugich.
 planet.99.visit.1.officer: Front zamknięty, tył otwarty.|Tak jest już w aktach.
 
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Twierdza na wydmach. Choć raz grunt pasuje do domu.
 planet.100.start.3.officer: To także okienko 1. Ten dom przydzielono nam samym. Wysłaliśmy sobie wezwanie do opuszczenia lokalu.
 planet.100.start.4.hood: I co?
 planet.100.start.5.officer: Jeszcze sobie nie odpowiedzieliśmy.
-planet.100.claim.1.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest w skale, która stoi osobno. Weź to pole.
+planet.100.claim.1.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest w skale, która stoi osobno. Weź to pole, a mur się otworzy.
 planet.100.midway.1.officer: To główny zamek. Otwiera go tylko pierwszy klucz, a tego brakuje od Państwa pierwszej wizyty na naszej stacji.
 planet.100.midway.2.hood: Ten? Błyszczał. Miałem go odwiesić.
 planet.100.midway.3.ring: Kapturze.
@@ -83,7 +83,7 @@ planet.100.win.5.ring: Kiedy się kończy?
 planet.100.win.6.officer: Jutro w południe.
 planet.100.win.7.hood: Pierścieniu, policz do dziesięciu.
 planet.100.win.8.ring: Liczę od pierwszego okienka. Jestem przy 9214.
-planet.100.win.9.officer: Prawo do bram zostaje przy Państwu: oddział przechodzi z jednej Państwa wieży do drugiej. To Brama. Nie odbierze jej żaden formularz.
+planet.100.win.9.officer: Prawo do bram zostaje przy Państwu: oddział przechodzi między Państwa wieżami. To umiejętność Brama. Nie odbierze jej żaden formularz.
 planet.100.again.1.officer: Dzień dobry. Proszę trzymać ręce na widoku. Nie Państwo. Ten w pelerynie.
 planet.100.hardstart.1.officer: Znowu brakuje klucza. Nie pierwszego. Drugiego.
 planet.100.hardstart.2.hood: To nie ja. Cały czas byłem z wami.

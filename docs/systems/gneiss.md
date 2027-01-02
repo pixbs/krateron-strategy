@@ -129,7 +129,7 @@ Card: A fortress in the dunes, and / the last key on the board.
 | start | Officer, calm | It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave. |
 | start | Hood, calm | And? |
 | start | Officer, low | We have not answered yet. |
-| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile. |
+| claim | Ring, thinking | Three towers shut his wall, and there is no gap. The lock is the rock that stands alone. Take that tile, and the wall opens. |
 | midway | Officer, surprised | The master lock. It opens only with the first key, and that one has been missing since your first visit to our station. |
 | midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
 | midway | Ring, angry | Hood. |
