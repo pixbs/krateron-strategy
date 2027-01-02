@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Fills the page of a version in the App Store and sends it to the review: docs/app-store.md.
+//   page.mjs                       says how all versions, builds and reviews stand
 //   page.mjs <version>             says what differs between the repo and App Store Connect
 //   page.mjs <version> --send      writes that and nothing else
 //   page.mjs <version> --review    sends the version and what is new of Game Center to the review, if nothing differs
@@ -76,9 +77,13 @@ function readPictures(language) {
 const differing = (there, here) => Object.fromEntries(Object.entries(here).filter(([key, value]) => value !== undefined && there?.[key] !== value));
 const patch = (type, id, attributes) => call('PATCH', `/v1/${type}/${id}`, { type, id, attributes });
 
-async function stand() {
+async function krateron() {
   const app = (await all(`/v1/apps?filter[bundleId]=${APP}&limit=200`)).data.find(({ attributes }) => attributes.bundleId === APP)?.id;
-  if (!app) stop(`The key sees no app ${APP}`);
+  return app ?? stop(`The key sees no app ${APP}`);
+}
+
+async function stand() {
+  const app = await krateron();
   const versions = (await all(`/v1/apps/${app}/appStoreVersions?filter[platform]=IOS&limit=50`)).data;
   const open = versions.find(({ attributes }) => !DONE.includes(attributes.appVersionState));
   return { app, open, state: open?.attributes.appVersionState, first: versions.every((one) => one === open) };
@@ -229,6 +234,34 @@ async function withdraw() {
 
 const released = ({ attributes }) => (attributes.releaseType === 'MANUAL' ? 'After a yes a person releases it.' : 'After a yes it goes live by itself.');
 
+async function state() {
+  const app = await krateron();
+  const minute = (date) => (date ? `${new Date(date).toISOString().slice(0, 16).replace('T', ' ')} UTC` : 'not sent');
+  const table = (title, rows) => console.log([title, ...rows.map((row) => `  ${row.join('  ')}`), ''].join('\n'));
+  const beside = ({ included }, { relationships }, name) => included.find(({ id, type }) => type === relationships[name].data?.type && id === relationships[name].data.id)?.attributes;
+
+  const versions = await all(`/v1/apps/${app}/appStoreVersions?filter[platform]=IOS&include=build&limit=50`);
+  table('Versions', versions.data.map((one) => {
+    const { versionString, appVersionState } = one.attributes;
+    return [versionString, appVersionState, `build ${beside(versions, one, 'build')?.version ?? 'none'}`, DONE.includes(appVersionState) ? '' : released(one)];
+  }));
+
+  const builds = await all(`/v1/builds?filter[app]=${app}&filter[expired]=false&sort=-uploadedDate&include=preReleaseVersion,buildBetaDetail&limit=200`);
+  table('Builds, and how they stand with testers inside and outside', builds.data.map((one) => {
+    const { version, uploadedDate, processingState } = one.attributes;
+    const { internalBuildState, externalBuildState } = beside(builds, one, 'buildBetaDetail') ?? {};
+    return [beside(builds, one, 'preReleaseVersion')?.version, version, minute(uploadedDate), processingState, internalBuildState, externalBuildState];
+  }));
+
+  const reviews = [];
+  for (const { id, attributes } of (await all(`/v1/reviewSubmissions?filter[app]=${app}&filter[platform]=IOS&limit=200`)).data) {
+    const parts = {};
+    for (const one of (await all(`/v1/reviewSubmissions/${id}/items?limit=200`)).data) parts[one.attributes.state] = (parts[one.attributes.state] ?? 0) + 1;
+    reviews.push([minute(attributes.submittedDate), attributes.state, ...Object.entries(parts).map(([name, count]) => `${count} ${name}`)]);
+  }
+  table('Reviews, and how many parts of each stand how', reviews.sort().reverse());
+}
+
 async function compare(version, texts) {
   const now = await stand();
   if (now.open) console.log(`${now.open.attributes.versionString} is ${now.state}. ${released(now.open)}`);
@@ -239,9 +272,9 @@ async function compare(version, texts) {
 
 const [version, flag, ...more] = process.argv.slice(2);
 const ways = { undefined: compare, '--send': send, '--review': review, '--withdraw': withdraw };
-if (!/^\d+\.\d+\.\d+$/.test(version) || !(flag in ways) || more.length) {
-  console.error('page.mjs <version> [--send | --review | --withdraw]');
+if (version !== undefined && (!/^\d+\.\d+\.\d+$/.test(version) || !(flag in ways) || more.length)) {
+  console.error('page.mjs [<version> [--send | --review | --withdraw]]');
   process.exit(2);
 }
 if (missing().length) stop(...missing());
-await ways[flag](version, readTexts()).catch((error) => { console.error(error.message); process.exitCode = 1; });
+await (version ? ways[flag](version, readTexts()) : state()).catch((error) => { console.error(error.message); process.exitCode = 1; });
