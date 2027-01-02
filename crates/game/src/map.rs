@@ -1320,7 +1320,7 @@ impl Map {
                 };
                 let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS, 0][..] } else { &[SAYS, NARROW] };
                 let others = rooms.iter().flat_map(|&room| {
-                    [0, -6, 6, -12, 12, -18, 18]
+                    [0, -3, 3, -6, 6, -9, 9, -12, 12, -15, 15, -18, 18]
                         .map(|by| (room, false, by))
                         .into_iter()
                         .chain([(room, true, 0)])
@@ -2865,6 +2865,11 @@ mod tests {
     #[ignore = "the end of a milestone"]
     fn no_name_lies_over_a_name_a_planet_a_sun_or_the_plate_in_every_language() {
         crate::words::in_each(names_apart);
+    }
+
+    #[test]
+    #[ignore = "the end of a milestone"]
+    fn no_name_lies_over_another_on_the_whole_map_in_every_language() {
         crate::unwritten::on_whole_map(|| crate::words::in_each(clouds_apart));
     }
 
