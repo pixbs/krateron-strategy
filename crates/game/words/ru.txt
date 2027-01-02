@@ -491,11 +491,13 @@ gift.free: Свобод~ная игра
 gift.size-6: Размер 6
 gift.rivals-3: 3 соперника
 gift.sharp: Хитрость
+gift.hold: Выстоять
 gift.end: Все
 gift-text.free: Планеты без имени.
 gift-text.size-6: Размер 6 в свободной игре.
 gift-text.rivals-3: Третий соперник в свободной игре.
 gift-text.sharp: Самые хитрые соперники в свободной игре.
+gift-text.hold: Новая цель в свободной игре.
 gift-text.end: Отряды и здания всех народов, в магазине.
 
 # THE END. «Сад за тобой»: the planet is yours, whatever its name is.
