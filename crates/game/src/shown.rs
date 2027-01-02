@@ -72,8 +72,8 @@ const fn walk(from: TileId, to: TileId) -> Command {
 
 // Around tile 2 lie 1 6 7 3 22 19, from the top to the right.
 
-/// In the order of `Skill::FIRST`.
-const SKILLS: [Play; 10] = [
+/// In the order of `Skill::ALL`.
+const SKILLS: [Play; 20] = [
     Play {
         state: "0-8 19 22 24\nred 3 4 7 8 22 24\nblue 2\nbase 8\nstore 8 9 9\n\
             red rank1 3\nblue rank1 2",
@@ -151,6 +151,85 @@ const SKILLS: [Play; 10] = [
         commands: &[Command::High(2), Command::End, walk(6, 7)],
         tells: &[],
         of: NONE,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills tower high gate\nlearnt red tower high gate\nred 1-4 6-8 19 22 24\n\
+            base 4\nstore 4 9 9\ntower 6 22\nred rank1 7",
+        middle: 2,
+        commands: &[walk(7, 19), Command::End, walk(19, 7)],
+        tells: &[],
+        of: NONE,
+    },
+    Play {
+        state: "1 3 7 8 10 12 19 22 24\nskills walk\nlearnt red walk\nred 3 7 8 10 12 19 22 24\nbase 8\n\
+            store 8 9 9\nred rank1 12",
+        middle: 2,
+        commands: &[walk(12, 1), Command::End, walk(1, 12)],
+        tells: &[],
+        of: NONE,
+    },
+    Play {
+        state: "0-3 5-8 15 19 22 24\nsides red blue\nskills walk ram\nlearnt red walk ram\nred 3 7 8 22 24\n\
+            blue 0-2 5 6 15 19\nbase 8 0\ntower 2\nred rank2 3 7",
+        middle: 2,
+        commands: &[walk(7, 6), walk(3, 2)],
+        tells: &[],
+        of: NONE,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills walk ram landing\nlearnt red walk ram landing\nred 3 4 7 8 22 24\n\
+            base 8\nstore 8 9 9",
+        middle: 2,
+        commands: &[Command::Beyond { base: 8, at: 2 }, walk(2, 19)],
+        tells: &[],
+        of: NONE,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills bright\nred 1-4 6-8 19 22 24\nbase 19\nstore 19 20 9\npanels 2 7",
+        middle: 2,
+        commands: &[Command::End, Command::Learn(19, Skill::Bright), Command::End],
+        tells: &[2, 7],
+        of: ENERGY,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills bright ember\nlearnt red bright ember\nred 1-4 6 7 19 22\nbase 4\n\
+            store 4 5 0\ndrill 7\nred rank2 2 1@1 3@1 6@1 19@1",
+        middle: 2,
+        commands: &[Command::End, Command::End],
+        tells: &[2, 22],
+        of: ENERGY,
+    },
+    Play {
+        state: "0-8 19 22 24\nspread 100\nskills bright ember gardener\nlearnt red bright ember gardener\n\
+            red 2-4 7 8 22 24\nbase 8\nspires 1",
+        middle: 2,
+        commands: &[Command::End, Command::End, Command::End],
+        tells: &[],
+        of: NONE,
+    },
+    Play {
+        state: "0-3 5-8 15 19 22 24\nsides red blue\nskills salvage\nlearnt red salvage\nred 3 7 8 22 24\n\
+            blue 0-2 5 6 15 19\nbase 8 0\npanels 2\ndrill 6\nred rank2 3 7",
+        middle: 2,
+        commands: &[walk(3, 2), walk(7, 6)],
+        tells: &[2, 6],
+        of: ORE,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills salvage barter\nlearnt red salvage barter\nred 1-4 6-8 19 22 24\nbase 2\n\
+            store 2 1 9",
+        middle: 2,
+        commands: &[Command::Barter(2), Command::Barter(2)],
+        tells: &[2],
+        of: BOTH,
+    },
+    Play {
+        state: "0-8 19 22 24\nskills salvage barter callup\nlearnt red salvage barter callup\n\
+            red 1-4 6-8 19 22 24\nbase 2\nstore 2 9 9\nred rank1 1 4 6 7 8 24",
+        middle: 2,
+        commands: &[Command::Unit(3), Command::Unit(22)],
+        tells: &[3, 22],
+        of: ORE,
     },
 ];
 
@@ -328,9 +407,9 @@ impl Turn {
                 self.tags.extend(play.tells.iter().map(|at| Tag { at: *at, from: 0, words: words.clone() }));
                 return;
             }
-            Command::Again(at) => (at, 0),
+            Command::Again(at) | Command::Barter(at) => (at, 0),
             // A price is spoken of only where all is about ore.
-            Command::Drill(at) if play.of == ORE => (at, 0),
+            Command::Drill(at) | Command::Unit(at) if play.of == ORE => (at, 0),
             _ => return,
         };
         if play.tells.contains(&at) {
@@ -596,7 +675,7 @@ fn near(frame: Frame) -> f64 {
 fn all(picture: &mut Picture) {
     let (width, height) = (picture.width as i32, picture.height as i32);
     let beside = if width < height { 2 } else { 4 };
-    let shown = Skill::FIRST.map(Shown::skill).into_iter().chain((0..PAGES.len()).map(Shown::page));
+    let shown = Skill::ALL.map(Shown::skill).into_iter().chain((0..PAGES.len()).map(Shown::page));
     let high = height / (SKILLS.len() + PAGES.len()).div_ceil(beside as usize) as i32;
     for (i, mut shown) in shown.enumerate() {
         let (i, wide) = (i as i32, width / beside / 2);
@@ -649,7 +728,7 @@ mod tests {
             Shown::of(play).turns.iter().map(|turn| turn.refused.map(|(_, _, rank)| rank)).collect()
         };
         let (three, nobody) = (Some(Some(Rank::Three)), Some(None));
-        for (skill, play) in Skill::FIRST.into_iter().zip(&SKILLS) {
+        for (skill, play) in Skill::ALL.into_iter().zip(&SKILLS) {
             let expected = match skill {
                 Skill::Tower => vec![None, None, three],
                 Skill::High => vec![None, None, nobody],
@@ -669,7 +748,7 @@ mod tests {
                 shown.turns.len() <= 3 && last.tiles.iter().filter(|tile| tile.land).count() <= 12,
                 "{i}"
             );
-            assert_eq!(last.winner.is_some(), i == 17, "only the last page is won: {i}");
+            assert_eq!(last.winner.is_some(), i == 27, "only the last page is won: {i}");
         }
     }
 

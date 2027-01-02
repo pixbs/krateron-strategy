@@ -11,6 +11,8 @@ Game Center is optional. How to reach it: tap the pause sign at the top right. O
 
 The weekly planet is one planet for all players, new every Sunday at 07:00 UTC, with one try a day. There are no prizes and nothing to buy. It opens once the planet "The stolen base" is won, the last one of the second galaxy. Challenges use the leaderboard of the weekly planet, from iOS 26 on.
 
+Test menu: a copy of the app that runs in the sandbox of the App Store, as all copies from TestFlight do, has one key more in both pauses, Test. So you may see it during the review. It is for the testers of TestFlight: it wins or closes planets, ends a match, gives ore, energy, skills and coins, and plays the dialogues. It works on a copy of the progress. While that is open nothing is saved, sent to Game Center or written to iCloud, and My own save ends it. It unlocks nothing that has to be paid for. The same build from the App Store does not have the key.
+
 The progress is kept on the device and in the player's own iCloud key-value store, if iCloud is on. The game has no server of its own: scores and achievements go to Game Center and saves to the player's own iCloud, both from Apple.
 
 Privacy policy inside the app: the key Privacy in the pause of the map. It opens https://krateron.com/privacy in the browser.

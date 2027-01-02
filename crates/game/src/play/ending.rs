@@ -162,7 +162,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
             Skill::Deep => (Sheet::Figures, "skill-deep"),
             Skill::Tower => (Sheet::Figures, "tower"),
             Skill::High => (Sheet::Figures, "high-tower"),
-            _ => return None,
+            _ => (Sheet::SignsBig, skills::drawing(skill)),
         };
         return thing(sheet, stands, skills::name(skill).text, skills::line(skill));
     }
@@ -188,7 +188,7 @@ pub(crate) fn flat(word: &str) -> &'static str {
         "deep" => "deep",
         "tower" => "tower",
         "high" => "high-tower",
-        _ => "free",
+        _ => word.parse().map_or("free", skills::drawing),
     }
 }
 
