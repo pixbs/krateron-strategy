@@ -131,7 +131,7 @@ pub fn world(file: &[u8]) -> World {
         sea: b.u8() != 0,
     });
     let layers = std::array::from_fn(|_| mesh(&mut b));
-    World { planet: Planet { home: Home::Ice, radius, tiles, borders, materials: all }, layers }
+    World { planet: Planet { home: Home::ICE, radius, tiles, borders, materials: all }, layers }
 }
 
 fn material(b: &mut Bytes) -> Material {

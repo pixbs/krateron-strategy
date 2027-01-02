@@ -148,7 +148,7 @@ fn storm() -> [f64; 2] {
         })
         .collect();
     [0., 2.].map(|turns| {
-        let mut globe = Globe::at_home(Home::Moor, 4, stands.clone(), Looks::default());
+        let mut globe = Globe::at_home(Home::MOOR, 4, stands.clone(), Looks::default());
         let picture = |beat: u8| {
             let view = View { lon: f64::from(beat % 2) * turns, lat: -5., ..View::default() };
             let start = outside::now();

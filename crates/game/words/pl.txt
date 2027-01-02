@@ -450,9 +450,9 @@ end.coins coins=few: {coins} monety
 end.coins coins=one: Moneta
 end.of-all: {now} z {all}
 end.opens: {galaxy} stoi otworem.
-end.open-more: {galaxies} układów słonecznych czeka
-end.open-more galaxies=one: {galaxies} układ słoneczny czeka
-end.open-more galaxies=few: {galaxies} układy słoneczne czekają
+end.open-more: {galaxies} nowych układów
+end.open-more galaxies=one: {galaxies} nowy układ
+end.open-more galaxies=few: {galaxies} nowe układy
 end.open-names: {names}.
 end.more-turns: W {turns} tur wynik będzie wyższy.
 end.more-turns turns=one: W {turns} turę wynik będzie wyższy.
