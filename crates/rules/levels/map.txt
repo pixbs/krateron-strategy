@@ -73,6 +73,8 @@
 #                                     rose, bone, mint, ember, garnet. No line: the same
 #   north                             it opens with north up and its land in the middle, so planets with the same land
 #                                     look the same. No line: the base of the player lies low
+#   like 102                          its rivals choose as they do on planet 102: who plays the same there and here sees
+#                                     the same. No line: as no other planet
 #   hard goal land 60 turns 5         played hard, this line takes the place of the line that starts with the same
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
