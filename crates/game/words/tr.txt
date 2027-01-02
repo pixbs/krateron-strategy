@@ -574,8 +574,18 @@ logbook.lady.1: Siz olmasanız daha çok şey görünürdü.
 logbook.lady.2: Biraz sola. Evet. Size de alışılıyor.
 logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
 logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
-logbook.plug.1: Ayrılmayın, bağlıyorum. Kime, birazdan öğreniriz.
+logbook.siren.1: Dikkat. Bugün herkes çok iyi görünüyor. Yani siz.
+logbook.lamp.1: Efendim? Ah, evet. Yalnızca sayfayı bitiriyorum.
+logbook.pilot.1: Pilotunuz konuşuyor. Tam planladığım yerdeyiz.
+logbook.knight.1: Bunu korumaya yemin ettim. Ne olduğundan neredeyse eminim.
+logbook.kettle.1: Önce bir otur. Hayır diyene küçük tabak.
+logbook.level.1: Bir ziyaretçi. Bir dakika, yeniden sayıyorum.
+logbook.needle.1: Sessiz olun lütfen. Gözünüzü kırptığınızı duyuyorum.
+logbook.bellows.1: Çok hafifsin. Bunun bir çaresi var.
+logbook.cage.1: Lütfen alçak sesle. Kuş yalnızca biraz dışarı çıktı.
+logbook.plug.1: Bağlandınız. Sizi arıyorlarmış.
 logbook.plug.2: Hattınızı açık tutuyorum. Bir şey söylemeniz yeter.
+logbook.other.1: Hesabı ben tutarım. Bunu önce ben söyledim.
 logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
 logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
 logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.

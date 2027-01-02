@@ -176,7 +176,7 @@ hard when base 229 falls ore blue 5
 hard stock yellow 7 8
 hard stock green 7 8
 hard stock blue 7 8
-hard par 9
+hard par 8
 
 level 124
 after 122 123

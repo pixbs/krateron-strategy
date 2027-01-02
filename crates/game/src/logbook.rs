@@ -79,9 +79,17 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
         Figure::Commander => {
             vec![("", word!("logbook.commander.1")), ("granite", word!("logbook.commander.2"))]
         }
+        Figure::Siren => vec![("", word!("logbook.siren.1"))],
+        Figure::Lamp => vec![("", word!("logbook.lamp.1"))],
+        Figure::Pilot => vec![("", word!("logbook.pilot.1"))],
+        Figure::Knight => vec![("", word!("logbook.knight.1"))],
+        Figure::Kettle => vec![("", word!("logbook.kettle.1"))],
+        Figure::Level => vec![("", word!("logbook.level.1"))],
+        Figure::Needle => vec![("", word!("logbook.needle.1"))],
+        Figure::Bellows => vec![("", word!("logbook.bellows.1"))],
+        Figure::Cage => vec![("", word!("logbook.cage.1"))],
         Figure::Plug => vec![("", word!("logbook.plug.1")), ("coral", word!("logbook.plug.2"))],
-        // Whoever no planet lets speak yet. Who brings his planets brings his lines.
-        _ => Vec::new(),
+        Figure::Other => vec![("", word!("logbook.other.1"))],
     }
 }
 
