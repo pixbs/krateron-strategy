@@ -1,0 +1,70 @@
+# Pumice: the Pilot, who has lost the way and never says so. He says `ustedes` to all, Ring `usted` to him, Hood `tú`.
+galaxy.pumice: Pómez
+galaxy.pumice.loss.1.pilot: Les habla su piloto. Tenemos un pequeño retraso. Gracias por su paciencia.
+
+planet.71: Rumbo correcto
+planet.71.card: Un avión en un campo y un río|en medio. Rumbo: el correcto.
+planet.71.start.1.pilot: Les habla su piloto. Hemos aterrizado justo donde yo lo tenía previsto. Mantengan la calma, por favor.
+planet.71.start.2.ring: Su avión cayó justo en nuestro camino. Y la gente de este campo lo quiere fuera.
+planet.71.start.3.pilot: Un aterrizaje breve. Llevo un paquete a bordo, y llega hoy. El rumbo es correcto.
+planet.71.start.4.hood: Pues despega.
+planet.71.start.5.pilot: Necesito una pista: el 60 % de este planeta, durante 3 turnos. Me gusta tener tres intentos.
+planet.71.start.6.ring: Un paquete tiene que llegar. Pero ojo con el río: ellos cruzan una casilla de agua. Nosotros no.
+planet.71.midway.1.pilot: He probado los frenos. Funcionan. Nos hemos detenido justo detrás del invernadero.
+planet.71.midway.2.ring: Eran los paneles de esta gente. No queda ni uno: les pasó por encima.
+planet.71.midway.3.pilot: El invernadero no estaba en mi mapa. Así que no estaba.
+planet.71.win.1.pilot: Tercer intento. Estamos en el aire. Puntuales, como siempre.
+planet.71.win.2.hood: ¿Y adónde vas?
+planet.71.win.3.pilot: A la dirección del paquete. Me la sé de memoria. No me hace falta leerla.
+planet.71.win.4.ring: Usted rodeó ese río a pie tres veces. Ellos lo cruzaron de un paso.
+planet.71.win.5.pilot: Un piloto no se moja.
+planet.71.again.1.pilot: Les habla su piloto. Estamos de vuelta para un segundo aterrizaje, según lo previsto.
+planet.71.hardstart.1.pilot: Un regreso previsto. Me dejé la gorra en ese campo. Está debajo del invernadero nuevo.
+planet.71.hardstart.2.ring: Lo construyeron en plena pista, y en el puente hay una unidad de rango 2. Se acuerdan de él.
+planet.71.visit.1.pilot: Les mandan muchos saludos.|Y la factura del invernadero.
+
+planet.72: Una breve escala
+planet.72.card: Tanque vacío. Lo llama escala.|Son 22 de energía por turno.
+planet.72.start.1.pilot: Les habla su piloto. Haremos una breve escala. Siempre estuvo en el plan de vuelo.
+planet.72.start.2.ring: Esto es arena. ¿Su paquete va a un planeta de arena?
+planet.72.start.3.pilot: No. Pero el tanque está vacío. El avión necesita 22 de energía por turno, o se queda aquí.
+planet.72.start.4.hood: Pregúntale a la gente dónde estás.
+planet.72.start.5.pilot: Yo no pregunto. Sé dónde estoy. Estoy aquí.
+planet.72.start.6.ring: Cruzan los estanques para tomar nuestros paneles. El cruce termina en la orilla: deja una casilla entre el agua y los paneles.
+planet.72.midway.1.pilot: Buenas noticias. He encontrado el bidón de reserva. Está vacío, pero vale 5 de mineral. Estaba debajo de mi asiento.
+planet.72.midway.2.ring: Lleva usted dos planetas sentado encima.
+planet.72.midway.3.pilot: Un piloto siempre tiene sus reservas a mano.
+planet.72.win.1.pilot: El tanque está lleno. Salimos a tiempo.
+planet.72.win.2.hood: ¿A tiempo para qué? Ni siquiera sabes dónde estás.
+planet.72.win.3.pilot: Voy adelantado. No es lo mismo que perdido.
+planet.72.win.4.ring: Léanos la dirección. Le diremos por dónde es.
+planet.72.win.5.pilot: No hace falta. Reconoceré el planeta en cuanto lo vea. Tiene hielo.
+planet.72.again.1.pilot: Les habla su piloto. Otra breve escala. La misma.
+planet.72.hardstart.1.pilot: Otra breve escala. El tanque tiene una pequeña fuga. La tenía prevista.
+planet.72.hardstart.2.ring: Así que ahora necesita 24 de energía por turno. Y el bidón de reserva está otra vez debajo del asiento.
+planet.72.visit.1.pilot: Tanque lleno. Lo he revisado.|Ahora lo reviso a diario.
+
+planet.73: Ya casi llegamos
+planet.73.card: Hielo como en casa, sin agua.|Él está seguro: es aquí.
+planet.73.start.1.pilot: Les habla su piloto. Hemos llegado. Hielo, columnas de roca, frío. Esta es la dirección.
+planet.73.start.2.ring: La verdad es que se parece a casa.
+planet.73.start.3.pilot: La gente de aquí no quiere firmar la entrega. Dicen que no pidieron nada.
+planet.73.start.4.hood: A lo mejor es verdad.
+planet.73.start.5.pilot: El planeta es el correcto. Por lo tanto, la gente también. Ayúdenme a que firmen.
+planet.73.start.6.ring: Mantén la mitad del terreno durante 3 turnos, y quizá firmen. Aquí no hay nada de agua: pueden venir por cualquier lado.
+planet.73.midway.1.pilot: He avisado a todo el planeta de que el paquete está aquí. Ya vienen todos a verlo.
+planet.73.midway.2.ring: Vienen, sí. Y también por el otro lado. En este planeta nadie tiene la espalda cubierta.
+planet.73.win.1.pilot: Siguen sin firmar. Y eso que aquí lo dice bien claro. Se lo voy a leer.
+planet.73.win.2.pilot: Dirección: planeta Primeros pasos.
+planet.73.win.3.ring: Esto no es Primeros pasos. Primeros pasos es nuestro planeta, y está muy lejos. Ahí empezamos.
+planet.73.win.4.pilot: Entonces son ustedes. Los he buscado por toda la galaxia.
+planet.73.win.5.ring: Estuvimos a su lado todo el tiempo.
+planet.73.win.6.pilot: Podrían haber dicho algo.
+planet.73.win.7.hood: Firmo yo. Tengo una firma preciosa.
+planet.73.win.8.ring: Dentro hay una habilidad: Cruce. Ahora nuestras unidades cruzan una casilla de agua.
+planet.73.win.9.hood: Rodeó todos los lagos con eso a cuestas. Y aquí no hay ni gota de agua.
+planet.73.win.10.pilot: Entonces llega sin estrenar. En perfecto estado.
+planet.73.again.1.pilot: Les habla su piloto. Ahora paso mucho por aquí. Me queda de camino a todas partes.
+planet.73.hardstart.1.pilot: Un segundo paquete, para la gente de aquí. Esta vez sí es para ellos. No me creen.
+planet.73.hardstart.2.ring: Ya le conocen la voz. Esta vez rodean el planeta desde el principio.
+planet.73.visit.1.pilot: Rumbo correcto. Paso mucho por|aquí. Siempre queda de camino.

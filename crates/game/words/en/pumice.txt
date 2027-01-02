@@ -1,0 +1,109 @@
+# Pumice: the Pilot has lost the way. The calm voice from the cockpit: all is planned, on time and on course. He says where
+# he is, wrongly, and never asks. He says the formal "you" to everybody, as to his passengers.
+# "They", "their", "them" in all talks: the people who live on that planet, in whose field he has landed.
+galaxy.pumice: Pumice
+# The Pilot, to the player who just lost, in the words of an announcement on board.
+galaxy.pumice.loss.1.pilot: This is your pilot. A small delay. Thank you for your patience.
+
+# What a pilot says: he flies where he wanted to go. It is not true.
+planet.71: On course
+planet.71.card: A plane in a field, a river|in the way. He is on course.
+# An announcement on board, to all.
+planet.71.start.1.pilot: This is your pilot speaking. We have landed exactly where I planned. Please stay calm.
+# To the Pilot. "On our way": it lies in the middle of the way the player takes.
+planet.71.start.2.ring: Your plane came down right on our way. And the people of this field want it gone.
+planet.71.start.3.pilot: A short landing. I carry one parcel, and it arrives today. I am on course.
+# Hood to the Pilot: what a pilot says and does when he leaves the ground.
+planet.71.start.4.hood: Then take off.
+# "Three tries": he needs 3 turns, and talks as if he did not get it right at once.
+planet.71.start.5.pilot: I need a runway. 60 % of this planet, for 3 turns. I like to have three tries.
+# Ring to the player, serious. "They cross": they step over one tile of water. "We": the units of the player.
+planet.71.start.6.ring: A parcel should arrive. But mind the river: they cross one tile of water. We do not.
+# His plane has run through a field of panels, which he takes for a greenhouse.
+planet.71.midway.1.pilot: I have tested the brakes. They work. We stopped just behind the greenhouse.
+# Ring to the player.
+planet.71.midway.2.ring: Those were their panels. He rolled through them.
+# A chart is the map a pilot flies by.
+planet.71.midway.3.pilot: The greenhouse was not on my chart. So it was not there.
+planet.71.win.1.pilot: Third try. We are in the air. On time, as always.
+planet.71.win.2.hood: Where are you flying?
+planet.71.win.3.pilot: To the address. I know it by heart. I do not need to read it.
+planet.71.win.4.ring: You walked around that river three times. They stepped over it.
+# Ring to the Pilot, who does not understand what it means: the parcel he carries would take him across.
+planet.71.win.5.pilot: A pilot stays dry.
+# Before the same planet, played once more.
+planet.71.again.1.pilot: This is your pilot. We are back for a planned second landing.
+# Why there is trouble again, on the second visit.
+planet.71.hardstart.1.pilot: A planned return. I left my cap in their field. It lies under the new greenhouse.
+# Ring to the player.
+planet.71.hardstart.2.ring: They built it on his runway, and put a rank 2 on the bridge. They remember him.
+# Beside the planet on the map, once it was won. They greet, and send a bill for what he broke.
+planet.71.visit.1.pilot: They send their regards.|And a bill for a greenhouse.
+
+# A stop on a journey, shorter than it was. Also how a plane stops too early.
+planet.72: A short stop
+# "He calls it a stop": he had to land.
+planet.72.card: The tank is empty. He calls|it a stop. 22 energy a turn.
+planet.72.start.1.pilot: This is your pilot. We are making a short stop. It was always part of the route.
+planet.72.start.2.ring: This is sand. Does your parcel go to a planet of sand?
+planet.72.start.3.pilot: No. But the tank is empty. The plane needs 22 energy a turn, or it stays here.
+planet.72.start.4.hood: Ask the people here where you are.
+planet.72.start.5.pilot: I do not ask. I know where I am. I am here.
+# Ring to the player, serious. "They": units of Blue, who step over one tile of water. "On the shore": on the tile behind it.
+planet.72.start.6.ring: They come over the ponds for our panels. A crossing ends on the shore: keep a tile between water and panels.
+# A can for fuel, kept for the worst. The empty can itself is worth 5 ore, which the player gets. "Spare can": one name for it in all lines.
+planet.72.midway.1.pilot: Good news. I have found the spare can. It is empty, but worth 5 ore. It was under my seat.
+# "Two planets": the one before and this one.
+planet.72.midway.2.ring: You sat on it for two planets.
+planet.72.midway.3.pilot: A pilot keeps his reserves close.
+planet.72.win.1.pilot: The tank is full. We leave on time.
+planet.72.win.2.hood: On time for what? You do not know where you are.
+# His best line. He comes too early to the right place, he says, and is not lost.
+planet.72.win.3.pilot: I am early. That is not the same as lost.
+planet.72.win.4.ring: Read us the address. We will tell you the way.
+# "It has ice": the home of the player, First steps, is a planet of ice.
+planet.72.win.5.pilot: No need. I will know the planet when I see it. It has ice.
+# "The same one": the same short stop as before.
+planet.72.again.1.pilot: This is your pilot. Another short stop. The same one.
+planet.72.hardstart.1.pilot: A short stop, again. The tank has a small leak. I planned for it.
+# The tank leaks, so it needs more. The can lies where he found it the first time, and he will find it again.
+planet.72.hardstart.2.ring: So it needs 24 energy a turn now. And the spare can is back under his seat.
+# Beside the planet on the map, once it was won.
+planet.72.visit.1.pilot: The tank is full. I checked.|I check it every day now.
+
+# Almost arrived. A pilot says it, and it is not true: the address is far from here.
+planet.73: Nearly there
+# "Like home": Ring, Hood and the player come from a planet of ice.
+planet.73.card: Ice, like home, and no water.|He is sure: this is it.
+planet.73.start.1.pilot: This is your pilot. We have arrived. Ice, columns of rock, cold. This is the address.
+planet.73.start.2.ring: It does look like home.
+# To sign for a parcel: to put one's name on the paper that it has come.
+planet.73.start.3.pilot: The people here will not sign for the parcel. They say they ordered nothing.
+planet.73.start.4.hood: Perhaps they did not.
+planet.73.start.5.pilot: It is the right planet. So they are the right people. Help me make them sign.
+# Ring to the player, serious. How one wins here. "They may sign": the people of this planet, for the parcel.
+planet.73.start.6.ring: Hold half of the land for 3 turns, and they may sign. No water here at all: they can come from any side.
+planet.73.midway.1.pilot: I have told the whole planet that the parcel is here. They are all coming to look.
+planet.73.midway.2.ring: They are. From the far side as well. This planet has no back.
+# "It says here": on the parcel. He is about to read the address for the first time.
+planet.73.win.1.pilot: They still will not sign. It says here, quite clearly. I will read it to them.
+# "First steps" is the name of planet 31, the first of the whole game: as that planet has it in this language.
+planet.73.win.2.pilot: Address: the planet First steps.
+planet.73.win.3.ring: This is not First steps. First steps is our planet, far from here. It is where we began.
+# To Ring, Hood and the player.
+planet.73.win.4.pilot: Then you are the ones. I have looked for you all over this galaxy.
+planet.73.win.5.ring: We stood beside you the whole time.
+planet.73.win.6.pilot: You could have said something.
+# Hood to the Pilot, in the place of the player. Vain about his hand.
+planet.73.win.7.hood: I will sign. I sign very well.
+# The name of the skill as in skill.crossing.
+planet.73.win.8.ring: In the parcel is a skill: Crossing. Our units step over one tile of water.
+planet.73.win.9.hood: He carried that around every lake. And here there is no water at all.
+# "Unused": nobody has needed it on the way. It is his pride.
+planet.73.win.10.pilot: So it arrives unused. In perfect condition.
+planet.73.again.1.pilot: This is your pilot. I pass here often now. It lies on every route I take.
+planet.73.hardstart.1.pilot: A second parcel, for the people here. This time it really is theirs. They do not believe me.
+# Ring to the player. "At once": earlier than the first time.
+planet.73.hardstart.2.ring: They know his voice now. They come round the planet at once.
+# Beside the planet on the map, once it was won.
+planet.73.visit.1.pilot: On course. I pass here often.|It lies on all my routes.
