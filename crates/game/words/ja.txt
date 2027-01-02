@@ -236,7 +236,7 @@ base.gives-both: 毎ターン鉱石1と電力1を生む。
 base.gives-ore: 毎ターン鉱石1を生む。
 base.seat: この土地の中心。
 base.units: ユニットはここから出てくる。
-base.new-unit: 新しいユニットは、自分の土地に置けばすぐ動ける。外に置くと、このターンは動けない。
+base.new-unit: 新しいユニットは、自分の土地に置けばすぐ動ける。外の土地に置くと、このターンは動けない。
 base.lands: 新しいユニットは、自分の土地に置いても外に置いても、すぐ動ける。
 panels.text: 毎ターン電力{energy}を生む。
 drill.text: 毎ターン電力3を鉱石{ore}に変える。
@@ -269,28 +269,32 @@ turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足
-starves.text: このターンの終わりに、ユニット{units}体の明かりが消える。
+starves.text: このターンの終わりに明かりが消え、ユニットを{units}体失う。
 wins.name: あと{turns}ターンで{side}の勝ち
 wins.name turns=1: 次のターンで{side}の勝ち
 wins.text: 取り返しきれないほど、土地を奪おう。
 can-win.name: 勝利できる
-can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。
+can-win.text: ここで勝利するか、星をすべて取るまで続けるか選べる。続けてもスコアは下がらない。
 hold.name: 土地は十分
 hold.text: あと{turns}ターン維持すれば勝ち。
 cut.name: 土地が分断された
 cut.text: 分かれた土地ごとに、基地も鉱石も電力も別になる。つなぎ直そう。
+joins.name: 土地がまたつながった
+joins.text: ふたつの基地はひとつだけ残り、倉庫もひとつになった。
+wakes.name: ドリルがまた動きだした
+wakes.text: 毎ターン電力{energy}を鉱石{ore}に変える。
 stuck.name: もう誰も進めない
 stuck.text: このターンが終わると負け。
 stuck.open: ユニットを1体、相手から離せば続く。
 rival.lost-base: {side}が基地を失った
-rival.lost-base-text ore=0: 相手には新しい基地ができた。
-rival.lost-base-text: いい知らせ。相手の鉱石の一部が手に入った。相手には新しい基地ができた。
+rival.lost-base-text ore=0: 相手は、ユニットのいない空きマスがあるかぎり、また基地を作る。
+rival.lost-base-text: 鉱石の一部が手に入った。相手は、ユニットのいない空きマスがあるかぎり、また基地を作る。
 rival.lost-base-fog: 相手の新しい基地は、あるとしても霧の中。
 rival.cut: {side}の土地が分断された
-rival.cut-energy: 相手の鉱石が1増える。そこのユニットの電力が切れれば、こちらの得。
+rival.cut-energy: 分かれた土地ごとに、基地も電力も別になる。電力が足りないほうは、ユニットを失う。
 rival.cut-ore: こちらの損。新しい基地が、相手の鉱石を1増やす。
 rival.lost-units: {side}がユニットを{units}体失った
-rival.lost-units-text: 分断されて、基地を置けるマスがなかった。
+rival.lost-units-text: 分断されて、基地を作れる空きマスがなかった。
 
 goal.name: 目標
 goal.hold: {land}マス中{wanted}マスを{turns}ターン維持すれば勝ち。
@@ -317,10 +321,10 @@ lost.bases: 基地{bases}か所
 lost.took: {side}のランク{rank}に取られた。
 lost.took-two: {side}のランク{rank}と、{other}のランク{other_rank}に取られた。
 lost.took-many: ユニット{units}体に取られた。
-lost.cut: {side}のランク{rank}に分断された。基地を置けるマスがなかった。
-lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に分断された。基地を置けるマスがなかった。
-lost.cut-many: ユニット{units}体に分断された。基地を置けるマスがなかった。
-lost.cut-some: {units}体は分断された。基地を置けるマスがなかった。
+lost.cut: {side}のランク{rank}に分断された。基地を作れる空きマスがなかった。
+lost.cut-two: {side}のランク{rank}と、{other}のランク{other_rank}に分断された。基地を作れる空きマスがなかった。
+lost.cut-many: ユニット{units}体に分断された。基地を作れる空きマスがなかった。
+lost.cut-some: {units}体は分断された。基地を作れる空きマスがなかった。
 lost.dark: 電力が足りず、明かりが消えた。
 lost.dark-some: {units}体は電力が足りず、明かりが消えた。
 
@@ -333,7 +337,7 @@ since.it-took-unit: このユニットが、ここのランク{lost}を取った
 since.it-took-both: このユニットが、ここのランク{lost}と{thing}を取った。
 since.base: 基地が落ちた。ここに新しい基地ができた。
 since.dark: 電力が足りず、ユニットの明かりが消えた。
-since.cut-off: ユニットが分断された。基地を置けるマスがなかった。
+since.cut-off: ユニットが分断された。基地を作れる空きマスがなかった。
 since.land: 1ターン前までは、自分の土地だった。
 
 # LESSONS
@@ -344,7 +348,7 @@ lesson-name.skills: スキル
 lesson-name.bases: 基地
 lesson.land: ユニットは毎ターン1マス取れる。タップして、光るマスを選ぼう。
 lesson.unit: 鉱石があれば、基地でユニットを買える。1体が毎ターン1マス取る。
-lesson.energy: ユニットが食い、土地が生む。土地を取らないと、ユニットの明かりが消える。
+lesson.energy: ユニットが食い、土地が生む。土地を取らないと、明かりが消えてユニットを失う。
 lesson.skills: 鉱石を払って習得する。この星のあいだ使える。
 lesson.bases: ランク2は基地に入れる。その鉱石の4分の1が手に入る。
 lesson.rank-2: ユニットのランクを上げよう。ランク1、ドリル、基地を取れる。
@@ -461,7 +465,7 @@ map.of-all: {now}/{all}
 map.win: {galaxy}で勝つ
 map.win-of: {all}つのうち{needs}つ
 map.you-have: 獲得済み
-map.you-get: 報酬
+map.you-get: 勝利報酬
 cloud.home: ふるさと
 cloud.lost: なくし物
 cloud.swapped: 入れ替わった家
@@ -523,6 +527,7 @@ store.unfit: 今の地面には~合わない
 store.buy: 買う
 store.use: 使う
 store.in-use: 使用中
+store.free: 自由対戦用
 store.yours: 入手済み
 store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
@@ -574,6 +579,17 @@ logbook.lady.1: あなた方がいらっしゃらなければ、もっとよく�
 logbook.lady.2: もう少し左へ。ええ、そこ。慣れるものですわね、あなた方にも。
 logbook.commander.1: 我々の壁は、もうごらんになりましたか。どうぞ、ごゆっくり。
 logbook.commander.2: 90ページのうち、2ページ目です。どの塔が、いちばんお気に召しましたか。
+logbook.siren.1: お知らせします。本日は皆さま、とてもお元気そうです。あなたのことです。
+logbook.lamp.1: え。ああ、はい。このページだけ、読んでしまいますので。
+logbook.pilot.1: 機長です。ただいま、予定どおりの場所におります。
+logbook.knight.1: これを守ると誓いました。何なのかは、ほぼ分かっております。
+logbook.kettle.1: まず座って。いらないって言う人は、小皿ね。
+logbook.level.1: お客様、一名。少々お待ちを。数え直します。
+logbook.needle.1: お静かに。まばたきの音が聞こえます。
+logbook.bellows.1: 軽すぎるな。まあ、なんとかしてやれる。
+logbook.cage.1: どうか、お静かに。鳥は少し出ているだけです。
+logbook.plug.1: おつなぎしました。あなた宛てだそうです。
+logbook.other.1: 数えるのは私の仕事。先に言ったのも、私だ。
 logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
 logbook.keep: 何でも隠す民。誰も探していない物まで隠す。
 logbook.saucer: もう誰もいないのに、機械は仕事を続けている。

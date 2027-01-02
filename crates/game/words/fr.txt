@@ -310,31 +310,35 @@ climbs.text thing=tower: Le prochain {thing} coûte {price} de minerai. Chaque {
 climbs.text thing=high-tower: Le prochain {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
 climbs.text: La prochaine {thing} coûte {price} de minerai. Chaque {thing} que tu as ajoute 1.
 starves.name: Trop peu d’énergie
-starves.text units=one: {units} unité s’éteint à la fin de ce tour.
-starves.text: {units} unités s’éteignent à la fin de ce tour.
+starves.text units=one: {units} unité s’éteint à la fin de ce tour, et tu la perds.
+starves.text: {units} unités s’éteignent à la fin de ce tour, et tu les perds.
 wins.name: {side} gagnent dans {turns} tours
 wins.name turns=1: {side} gagnent au prochain tour
 wins.text: Prends plus de terrain qu’ils ne peuvent en reprendre.
 can-win.name: Tu peux gagner
-can-win.text: Gagne maintenant, ou joue jusqu’à avoir toute la planète.
+can-win.text: Gagne maintenant, ou prends d’abord toute la planète. Des tours en plus ne coûtent aucun point.
 hold.name: Assez de terrain
 hold.text turns=one: Tiens-le encore {turns} tour, et tu gagnes.
 hold.text: Tiens-le encore {turns} tours, et tu gagnes.
 cut.name: Ton territoire est coupé
 cut.text: Chaque partie a sa base et sa réserve. Réunis-les.
+joins.name: Ton territoire est réuni
+joins.text: Une seule base suffit : l’autre a disparu. Leurs réserves n’en font plus qu’une.
+wakes.name: Ta foreuse remarche
+wakes.text: Elle change {energy} d’énergie en {ore} de minerai par tour.
 stuck.name: Plus personne n’avance
 stuck.text: Après ce tour, tu auras perdu.
 stuck.open: Recule une unité, et la partie continue.
 rival.lost-base: {side} ont perdu une base
-rival.lost-base-text ore=0: Ils en fondent une autre.
-rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
+rival.lost-base-text ore=0: Ils reconstruisent une base tant qu’il leur reste une case libre.
+rival.lost-base-text: Une part du minerai est à toi. Ils reconstruisent une base tant qu’il leur reste une case libre.
 rival.lost-base-fog: S’ils en ont fondé une, le brouillard la cache.
 rival.cut: {side} sont coupés en deux
-rival.cut-energy: 1 de minerai de plus pour eux. Tant mieux si leurs unités y manquent d’énergie.
+rival.cut-energy: Chaque partie a maintenant sa base. Si l’énergie y manque, ils perdent des unités.
 rival.cut-ore: Mauvais pour toi : la nouvelle base leur donne 1 de minerai de plus.
 rival.lost-units units=one: {side} ont perdu {units} unité
 rival.lost-units: {side} ont perdu {units} unités
-rival.lost-units-text: Isolées, sans place pour une base.
+rival.lost-units-text: Terrain isolé. Aucune case n’était libre pour une base.
 
 goal.name: But
 goal.hold: Tiens {wanted} cases sur {land} pendant {turns} tours.
@@ -372,15 +376,15 @@ lost.took-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank})
 lost.took-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont prises.
 lost.took-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont prises.
 lost.took-many: {units} unités les ont prises.
-lost.cut: {side} les ont isolées avec un rang {rank}. Il n’y avait pas la place pour une base.
-lost.cut-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-many: {units} unités les ont isolées. Il n’y avait pas la place pour une base.
-lost.cut-some units=one: {units} unité était isolée. Il n’y avait pas la place pour une base.
-lost.cut-some: {units} unités étaient isolées. Il n’y avait pas la place pour une base.
+lost.cut: {side} les ont isolées avec un rang {rank}. Aucune case n’était libre pour une base.
+lost.cut-two other=red: {side} (rang {rank}) et les Rouges (rang {other_rank}) les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-two other=yellow: {side} (rang {rank}) et les Jaunes (rang {other_rank}) les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-two other=green: {side} (rang {rank}) et les Verts (rang {other_rank}) les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-two other=blue: {side} (rang {rank}) et les Bleus (rang {other_rank}) les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-two: {side} (rang {rank}), puis {other} (rang {other_rank}) les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-many: {units} unités les ont isolées. Aucune case n’était libre pour une base.
+lost.cut-some units=one: {units} unité était isolée. Aucune case n’était libre pour une base.
+lost.cut-some: {units} unités étaient isolées. Aucune case n’était libre pour une base.
 lost.dark count=1: Elle n’avait plus d’énergie.
 lost.dark: Elles n’avaient plus d’énergie.
 lost.dark-some units=one: {units} n’avait plus d’énergie.
@@ -410,7 +414,7 @@ since.it-took-both thing=high-tower: Il a pris ton rang {lost} et ton {thing}.
 since.it-took-both thing=panels: Il a pris ton rang {lost} et tes {thing}.
 since.base: Ta base est tombée. Une nouvelle se dresse ici.
 since.dark: Ton unité n’avait plus d’énergie.
-since.cut-off: Ton unité était isolée. Il n’y avait pas la place pour une base.
+since.cut-off: Ton unité était isolée. Aucune case n’était libre pour une base.
 since.land: C’était à toi il y a un tour.
 
 # LESSONS: four rows of about 22 letters.
@@ -421,7 +425,7 @@ lesson-name.skills: Techniques
 lesson-name.bases: Bases
 lesson.land: Une unité prend une case par tour. Touche-la, puis une case claire.
 lesson.unit: Ta base vend des unités contre du minerai. Chacune prend une case par tour.
-lesson.energy: Les unités en mangent, le terrain en donne. Prends-en, ou une unité s’éteint.
+lesson.energy: Les unités en mangent, le terrain en donne. Prends-en, ou l’une s’éteint, et tu la perds.
 lesson.skills: Paie en minerai pour en apprendre une. Elle vaut pour cette planète.
 lesson.bases: Un rang 2 entre dans une base. Un quart de son minerai est à toi.
 lesson.rank-2: Fais passer une unité au rang 2. Elle prend le rang 1, les foreuses et les bases.
@@ -608,6 +612,7 @@ store.unfit: Ne convient pas à ce sol
 store.buy: Acheter
 store.use: Utiliser
 store.in-use: En usage
+store.free: Pour le jeu libre
 store.yours: Déjà à toi
 store.short coins=one: Il manque {coins} pièce
 store.short: Il manque {coins} pièces
@@ -661,6 +666,17 @@ logbook.lady.1: On verrait mieux sans vous.
 logbook.lady.2: Un peu plus à gauche. Voilà. On s’habitue à vous.
 logbook.commander.1: Avez-vous vu nos murs ? Prenez tout votre temps.
 logbook.commander.2: Page deux sur quatre-vingt-dix. Quel bastion avez-vous préféré ?
+logbook.siren.1: Attention. Tout le monde a bonne mine aujourd’hui. Je parle de vous.
+logbook.lamp.1: Pardon ? Ah, oui. Je finis juste ma page.
+logbook.pilot.1: Ici votre pilote. Nous sommes exactement là où je l’avais prévu.
+logbook.knight.1: J’ai juré de garder ceci. Je suis presque sûr de ce que c’est.
+logbook.kettle.1: D’abord, à table. Qui dit non aura une petite assiette.
+logbook.level.1: Un visiteur. Un instant, je recompte.
+logbook.needle.1: Doucement, je vous prie. Je vous entends cligner des yeux.
+logbook.bellows.1: Tu ne pèses pas assez. Ça peut s’arranger.
+logbook.cage.1: Moins fort, je vous prie. L’oiseau n’est sorti qu’un instant.
+logbook.plug.1: Vous êtes en ligne. On me dit que c’est pour vous.
+logbook.other.1: Je tiens le compte. C’est moi qui l’ai dit en premier.
 logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
 logbook.keep: Ils cachent tout, même ce que personne ne cherche.
 logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus personne.
