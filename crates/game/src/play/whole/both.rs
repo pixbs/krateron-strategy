@@ -1,7 +1,7 @@
 // Thrown away again: what 1.5.0 makes of a save of 2.0.0, this side.
 use std::fs;
 
-use rules::{Free, planets, sky};
+use rules::{Free, Level, planets, sky};
 
 use super::*;
 use crate::match_::{begin, find};
