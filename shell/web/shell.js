@@ -41,7 +41,7 @@ function open_scene(name) {
   game.start_scene()
   for (const row of rows) row.ariaPressed = row.dataset.scene === name
 }
-open_scene(options.get('scene') ?? 'arrows')
+open_scene(options.get('scene') ?? 'tabs')
 for (const row of rows) row.addEventListener('click', () => { open_scene(row.dataset.scene); slow(); measure(); canvas.focus() })
 tell()
 

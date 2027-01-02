@@ -119,7 +119,7 @@ impl Shared {
             news: None,
             levels,
             chairs: None,
-            version: table::Version::Arrows,
+            version: table::Version::Tabs,
             last: save.playing.as_ref().map(Match::level),
             save,
         };

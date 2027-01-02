@@ -323,11 +323,11 @@ struct Scenery {
 impl Scenery {
     /// `alone`: nothing stands there but the base.
     fn new(look: Look, home: Home, alone: bool) -> Self {
-        Self::with(look, home, alone, false)
+        Self::with(look, home, alone, None)
     }
 
-    /// `one`: nothing but one unit.
-    fn with(look: Look, home: Home, alone: bool, one: bool) -> Self {
+    /// `one`: nothing but the base and one unit, so far from the north.
+    fn with(look: Look, home: Home, alone: bool, one: Option<usize>) -> Self {
         let level = find(&[], GROUND).expect("a planet of the map");
         let tiles = sphere(level.first.n);
         let mut stands: Vec<Stand> = (0..tiles.len()).map(|id| stand(&level.first, id)).collect();
@@ -346,15 +346,18 @@ impl Scenery {
         let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels];
         let kinds = built.into_iter().map(|kind| (kind, 0)).chain([1, 3, 2].map(|rank| (Kind::Empty, rank)));
         for (id, (kind, rank)) in ring.iter().zip(kinds) {
-            let unit = (rank > 0 && !alone && (rank == 1 || !one)).then_some(Unit { rank, pose: Pose::Ready });
-            stands[*id] = Stand { kind: if alone || one { Kind::Empty } else { kind }, side: 1, unit };
+            let unit = (rank > 0 && !alone && one.is_none()).then_some(Unit { rank, pose: Pose::Ready });
+            stands[*id] = Stand { kind: if alone || one.is_some() { Kind::Empty } else { kind }, side: 1, unit };
         }
-        if one {
-            stands[base].kind = Kind::Empty;
+        if let Some(place) = one {
+            stands[ring[place.min(ring.len() - 1)]].unit = Some(Unit { rank: 1, pose: Pose::Ready });
         }
         let up = tiles[base].ground.up;
         let at = [up[0].atan2(up[2]).to_degrees(), up[1].asin().to_degrees()];
-        let units = std::array::from_fn(|i| ring[(i + 3).min(ring.len() - 1)]);
+        let mut units = std::array::from_fn(|i| ring[(i + 3).min(ring.len() - 1)]);
+        if let Some(place) = one {
+            units[0] = ring[place.min(ring.len() - 1)];
+        }
         Self {
             look,
             home,
@@ -424,10 +427,35 @@ pub(crate) fn house(race: Race) -> Picture {
     cut
 }
 
+/// A squad of these people or their base, close and from the front: from above one sees only heads.
+pub(crate) fn people(
+    look: Look,
+    home: Home,
+    is_base: bool,
+    [width, height]: [i32; 2],
+) -> Picture {
+    let mut scenery = Scenery::with(look, home, false, Some(3));
+    // A low picture has less room for heads and feet.
+    let near = (f64::from(height) / 76.).clamp(0.7, 1.4) * if is_base { 1.45 } else { 2.05 };
+    let size = [width.max(320), height.max(224)];
+    let whole = scenery.paint([0., if is_base { -42. } else { -50. }, near], size, None);
+    let spot = |id| scenery.globe.at(id, 0.).unwrap_or(size.map(|long| long / 2));
+    let [x, y] = spot(if is_base { scenery.base } else { scenery.units[0] });
+    let (left, top) = (x - width / 2, y - height * if is_base { 68 } else { 72 } / 100);
+    let mut cut = Picture::new(width as usize, height as usize, Tone::Snow);
+    cut.palette = whole.palette;
+    for (across, down) in (0..height).flat_map(|down| (0..width).map(move |across| (across, down))) {
+        if let Some(tone) = whole.at(left + across, top + down) {
+            cut.set(across, down, tone);
+        }
+    }
+    cut
+}
+
 /// A unit of these people, cut out the same way.
 pub(crate) fn troop(units: Dress) -> Picture {
     let look = Look { units, ..Look::default() };
-    let mut scenery = Scenery::with(look, Home::Ice, false, true);
+    let mut scenery = Scenery::with(look, Home::Ice, false, Some(3));
     let whole = scenery.paint([5., -30., 0.9], [320; 2], None);
     let [x, y] = scenery.globe.at(scenery.units[0], 0.).unwrap_or([160; 2]);
     let [width, height] = HOUSE;
