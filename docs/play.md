@@ -380,6 +380,25 @@ A player with two devices has two saves. The game makes one of them that has the
 - On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
 - For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
+## The test menu
+
+Nobody can try all planets one after the other. So a game from TestFlight has one key more in both pauses, Test: `crates/game/src/test.rs`. **There is one build.** The same file goes to TestFlight and to the App Store, and the app asks the store where it came from: `shell/ios/Krateron/Tester.swift`. Only a verified `sandbox` calls `Game::tester`. Android, the web and the app from GitHub have no such answer and no menu.
+
+| Key | Does |
+|---|---|
+| Planets | a solar system, a planet: wins all up to this one. One that is won: closes it and all behind it |
+| Talks | a solar system, a planet, a moment: its match begins with this talk |
+| Win, Lose | ends the match that runs, or the one that was left |
+| 50 ore, 50 energy | for each own realm |
+| All skills, No skills | what can be learnt, in this match and in the next ones |
+| All coins, No coins | as many as there can be, or 0 |
+| Speed | the scene `speed`: `docs/engine.md` |
+| My own save | back to the player's own, as it was |
+
+- **It has a save of its own.** The first tap that changes something puts the player's aside. From then on nothing is kept, achieved, ranked, sent or joined: no Game Center, no iCloud, and the key in the pause is called Test save. What comes from outside meanwhile is for the player's own and waits.
+- It lasts until My own save, or until the app ends: then the player's own is there again.
+- Without a tester no key, no scene and no control leads there. `cargo x look test` shows it on a computer.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.
