@@ -71,7 +71,7 @@ How they are drawn: `docs/interface.md`, "Marks on the ground". Picture: [phone]
 - Next turn's ore and energy, who goes dark and whether this turn wins come from one place: end the turn on a copy of the state. No second set of formulas.
 - Always there: the goal, undo, or close while something is chosen, end turn. On a phone under the thumb. A tap on the goal says it in words.
 - No confirm window anywhere. Undo and the star of End turn replace it.
-- 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again. How the planet is turned is never said to who has dragged it once.
+- 8 seconds without a tap, or two wrong taps: the last thing the ring said stands in the line again. Not `hold` and `poor`: they are true only when they are said. How the planet is turned is never said to who has dragged it once.
 - One line, two short sentences at most. All lines: `docs/interface.md`, "Words".
 
 ## View
