@@ -25,18 +25,38 @@ fn quiet() -> Sides {
     [vec![0.0; BLOCK], vec![0.0; BLOCK]]
 }
 
-pub fn play(list: &List) -> Vec<i16> {
-    let mut sounds: Vec<Option<Sound>> = vec![None; list.kinds.len()];
-    let mut last = vec![0; list.kinds.len()];
-    list.notes.iter().for_each(|note| last[note.kind] = note.at);
-    let (mut room, mut desk) = (Room::new(), Desk::new(list));
-    let mut song = Vec::with_capacity(2 * list.count);
-    let mut from = -LEAD;
-    while from < list.count as i64 {
+/// A song on its way, one part after the other: left and right in turn, a second and a half each, the last one shorter. So
+/// it can sound before all of it is made.
+pub struct Parts {
+    list: List,
+    sounds: Vec<Option<Sound>>,
+    /// When each of them is played for the last time.
+    last: Vec<i64>,
+    room: Room,
+    desk: Desk,
+    /// Where the next part begins.
+    from: i64,
+}
+
+impl Parts {
+    pub(crate) fn new(list: List) -> Parts {
+        let mut last = vec![0; list.kinds.len()];
+        list.notes.iter().for_each(|note| last[note.kind] = note.at);
+        let (sounds, desk) = (vec![None; list.kinds.len()], Desk::new(&list));
+        Parts { list, sounds, last, room: Room::new(), desk, from: -LEAD }
+    }
+
+    /// The samples of one round, those of both sides counted.
+    pub(crate) fn samples(&self) -> usize {
+        2 * self.list.count
+    }
+
+    fn block(&mut self) -> Sides {
+        let Parts { list, sounds, last, from, .. } = self;
         let (mut out, mut sent) = (quiet(), quiet());
         for note in &list.notes {
             // Once before the round begins, and once in it.
-            for at in [note.at - list.count as i64 - from, note.at - from]
+            for at in [note.at - list.count as i64 - *from, note.at - *from]
                 .into_iter()
                 .filter(|at| (-LONGEST..BLOCK as i64).contains(at))
             {
@@ -57,24 +77,32 @@ pub fn play(list: &List) -> Vec<i16> {
         }
         // What nobody plays any more leaves nothing behind: the winds of Orbit are long.
         for (sound, last) in
-            sounds.iter_mut().zip(&last).filter_map(|(sound, last)| Some((sound.as_mut()?, last)))
+            sounds.iter_mut().zip(last).filter_map(|(sound, last)| Some((sound.as_mut()?, *last)))
         {
-            if sound.iter().any(|side| last + (side.len() as i64) < from) {
+            if sound.iter().any(|side| last + (side.len() as i64) < *from) {
                 sound.clear();
             }
         }
-        room.answer(&sent, &mut out);
-        desk.pass(&mut out);
-        if from >= 0 {
-            let [left, right] = &out;
-            for (left, right) in left.iter().zip(right).take(list.count - from as usize) {
-                // To the nearest whole number.
-                song.extend([left, right].map(|x| (x * 32_767.0 + 0.5f32.copysign(*x)) as i16));
-            }
-        }
-        from += BLOCK as i64;
+        self.room.answer(&sent, &mut out);
+        self.desk.pass(&mut out);
+        self.from += BLOCK as i64;
+        out
     }
-    song
+}
+
+impl Iterator for Parts {
+    type Item = Vec<i16>;
+
+    fn next(&mut self) -> Option<Vec<i16>> {
+        while self.from < 0 {
+            self.block();
+        }
+        let left = self.list.count.checked_sub(self.from as usize).filter(|left| *left > 0)?;
+        let [one, two] = self.block();
+        // To the nearest whole number.
+        let whole = |x: f32| (x * 32_767.0 + 0.5f32.copysign(x)) as i16;
+        Some(one.into_iter().zip(two).take(left).flat_map(|(one, two)| [whole(one), whole(two)]).collect())
+    }
 }
 
 /// The end of the way: the low is taken off, the high lifted, the loud held back.
