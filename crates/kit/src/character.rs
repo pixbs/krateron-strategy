@@ -281,7 +281,7 @@ static FIGURES: [Figure; 11] = [
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lamp.bin"))),
         rest: 2,
         half: 36,
-        high: 18.0,
+        high: 22.0,
         bend: 12.0,
         seed: 3,
         upright: false,
@@ -500,7 +500,8 @@ fn harp_moves(play: &mut Play, now: &Now) -> usize {
 
 /// Light on fine lines of glass: they stand, and it swells along them.
 fn lamp_wave(q: f64, t: f64) -> f64 {
-    (0.25 + 0.75 * (q * 1.5).sin().abs()) * (0.4 + 0.6 * (q * 0.11 - t * 3.0).sin().abs())
+    let line = (q * 1.05).sin();
+    (0.06 + 0.94 * line * line) * (0.35 + 0.65 * (q * 0.11 - t * 3.0).sin().abs())
 }
 
 /// The lantern turns on its neck, and the lens turns in it: three steps of the lens × five turns.
