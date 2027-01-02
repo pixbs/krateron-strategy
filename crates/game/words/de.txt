@@ -617,6 +617,7 @@ logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.
 logbook.tether: Sie stempeln Formulare. Für den Stempel gibt es auch eins.
 logbook.shell: Sie halten die Aussicht frei, und du stehst mittendrin.
 logbook.fortress: Sie bauen seit hundert Jahren Mauern und hoffen auf Besuch.
+logbook.planets: Planeten
 
 # WHO SPEAKS
 who.ring: Ring

@@ -23,10 +23,11 @@ use crate::ball;
 use crate::free::scenery;
 use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
 use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
-use crate::save::Win;
+use crate::save::{Save, Win};
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
+use crate::space::{of, ranks, within};
 use crate::story::{self, Page};
 use crate::week;
 use crate::words::{self, word};
@@ -68,6 +69,11 @@ enum Item {
     },
     /// Another free planet.
     Other,
+    /// Over to this planet, by its `Level::id`, and into its match.
+    Next {
+        level: u32,
+        hard: bool,
+    },
     Map,
     /// The leaderboard of the week.
     Board(Service),
@@ -451,6 +457,29 @@ fn open(shared: &Shared) -> Vec<&'static str> {
     galaxies().iter().filter(is_open).map(story::galaxy).collect()
 }
 
+/// Where the star leads after a win, by `Level::id`, and whether to a second visit: after the first win on a planet to the
+/// next one that is open, in this solar system or in the one that opened last. After a second visit to the next second one.
+fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
+    let at = planets().iter().position(|planet| planet.id == won)?;
+    let item = |planet: usize, hard| Item::Next { level: planets()[planet].id, hard };
+    let here = || within(of(at)).filter(|i| *i > at).chain(within(of(at)).filter(|i| *i < at));
+    let waits = |i: &usize| {
+        let planet = &planets()[*i];
+        planet.hard.is_some() && save.has_played(planet) && !save.hard.contains_key(&planet.id)
+    };
+    let all = (at + 1..planets().len()).chain(0..at);
+    if hard && let Some(planet) = here().chain(all).find(waits) {
+        return Some(item(planet, true));
+    }
+    let new = |i: &usize| save.is_open(&planets()[*i]) && !save.has_played(&planets()[*i]);
+    let ranks = ranks(galaxies(), |before, one| one.after.contains(&before.id));
+    let last = || {
+        let first = |galaxy: usize| Some((Reverse(ranks[galaxy]), within(galaxy).find(new)?));
+        (0..galaxies().len()).filter_map(first).min().map(|(_, planet)| planet)
+    };
+    here().find(new).or_else(last).map(|planet| item(planet, false))
+}
+
 /// What a win brought beside its score: what is said of it on the receipt.
 #[derive(Default)]
 struct Brought {
@@ -464,6 +493,8 @@ struct Brought {
     tells: bool,
     /// A hard win still gives a coin.
     coin: bool,
+    /// Where the star leads, if a planet is left.
+    next: Option<Item>,
 }
 
 /// Once, as soon as the first galaxy is won and nobody has tapped yet: where achievements can be kept.
@@ -546,6 +577,7 @@ impl Ending {
             opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
             tells,
             coin: !shared.save.hard.contains_key(&level.id),
+            next: follows(&shared.save, level.id, hard),
         };
         let more = ring_tells(shared);
         shared.output.save = Some(shared.save.to_string());
@@ -626,11 +658,15 @@ impl Ending {
 
     fn won(level: &Level, state: State, win: Win, hard: bool, brought: Brought) -> Self {
         let level = played(level, hard);
-        let mut items = vec![Item::Again];
         // Again is hard already after a hard one.
-        items.extend(level.hard.is_some().then_some(Item::Hard { coin: brought.coin }));
-        items.extend((level.id >= FREE).then_some(Item::Other));
-        items.push(Item::Map);
+        let visit = level.hard.is_some().then_some(Item::Hard { coin: brought.coin });
+        let items = match brought.next {
+            Some(next) => vec![Item::Map, visit.filter(|_| brought.coin).unwrap_or(Item::Again), next],
+            None => {
+                let other = (level.id >= FREE).then_some(Item::Other);
+                [Some(Item::Again), visit, other, Some(Item::Map)].into_iter().flatten().collect()
+            }
+        };
         let says =
             if brought.tells { story::pages(level, "win", brought.own, Vec::new()) } else { Vec::new() };
         let mut new = Self { hard, items, says, ..Self::new(level, PLAYER, state) };
@@ -747,6 +783,9 @@ impl Ending {
         let (x, width, low) = if zones.upright {
             (12, zones.width - 24, top - 12)
         } else {
+            // A long word moves the star away from the edge.
+            let (_, word) = self.items[self.items.len() - 1].look();
+            let left = left.min(zones.width - 12 - text::width(&word, false));
             // Wider only for the longest names: they have two rows.
             let Line::Name(name) = &self.lines[0] else { unreachable!("the name comes first") };
             let name = name.split_once('|').map_or(0, |(planet, _)| text::width(planet, true));
@@ -1077,6 +1116,7 @@ impl Ending {
         shared.output.sounds.push(Sound::Tap);
         let begun = match item {
             Item::Map => false,
+            Item::Next { level, hard } => return Ended::Go(Go::Next { level, hard }),
             Item::Board(_) => {
                 return shared.open_week().map_or(Ended::Held, Ended::Go);
             }
@@ -1130,6 +1170,7 @@ impl Item {
             Item::Easier => word!("said.easier", ore = EASIER),
             Item::Hard { coin: true } => word!("said.hard-coin").into(),
             Item::Other => word!("said.another-planet").into(),
+            Item::Next { level, hard: true } => words::commas(&[story::planet(level), word!("key.hard")]),
             _ => self.look().1,
         }
     }
@@ -1142,6 +1183,7 @@ impl Item {
             Item::Hard { .. } => ("visit", word!("key.hard")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),
+            Item::Next { level, .. } => ("", story::planet(level)),
             Item::Board(service) => (service.board(), word!("key.leaderboards")),
             Item::Guide(_) => ("guide", word!("key.guide")),
         };
@@ -1208,8 +1250,9 @@ fn detunata(hard: bool, coins: u32, gives: Option<&'static str>, opens: Vec<&'st
     let state = swapped(idle(level).state());
     // As the hard one says it: it has no harder one.
     let good = Level { hard: good.hard.filter(|_| !hard), says: Vec::new(), ..good };
+    let next = Some(Item::Next { level: 41, hard });
     let brought =
-        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, ..Brought::default() };
+        Brought { coins: [9, 46], opens, tells: gives.is_some(), coin: !hard, next, own: Race::Basalt };
     Ending::won(&good, state, Win { score, coins, gives }, hard, brought)
 }
 
@@ -1431,13 +1474,15 @@ mod tests {
             assert!(ending.lines.contains(&Line::Score(100)));
             (things(&ending), ending.items)
         };
-        let items = |coin| vec![Item::Again, Item::Hard { coin }, Item::Map];
+        // The next planet is open from the first win on, and none was won that could be visited again.
+        let items = |more| vec![Item::Map, more, Item::Next { level: 32, hard: false }];
+        let more = Item::Hard { coin: true };
         let all: u32 = planets().iter().map(|planet| planet.coins + 1).sum();
         let coin = |count: u32| format!("Coin {count} of {all}");
-        assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(true)));
-        assert_eq!(end(false), (vec![], items(true)));
-        assert_eq!(end(true), (vec![coin(2)], vec![Item::Again, Item::Map]));
-        assert_eq!(end(false), (vec![], items(false)));
+        assert_eq!(end(false), (vec![coin(1), "Rank 2 ".into()], items(more)));
+        assert_eq!(end(false), (vec![], items(more)));
+        assert_eq!(end(true), (vec![coin(2)], items(Item::Again)));
+        assert_eq!(end(false), (vec![], items(Item::Again)));
     }
 
     #[test]
@@ -1465,13 +1510,56 @@ mod tests {
         assert_eq!(paper.comes(ending.ms), (ending.lines.len(), paper.high));
         ending.ms = 0.0;
         assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
+        let next = Go::Next { level: 32, hard: false };
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(next));
         assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map));
         assert_eq!(press(&mut ending, &mut shared, Item::Hard { coin: true }), Ended::Begun);
         assert!(shared.save.playing.as_ref().unwrap().is_hard());
 
         let mut ending = ended(&mut shared, &campaign()[0], false, PLAYER);
         assert_eq!(press(&mut ending, &mut shared, Item::Map), Ended::Go(Go::Map), "a level of 1.1 too");
+    }
+
+    #[test]
+    fn the_star_alone_leads_from_the_first_planet_to_the_end_of_its_solar_system() {
+        let (mut shared, mut level, mut been) = (Shared::new(None), planets()[0].id, Vec::new());
+        while galaxies()[0].planets.contains(&level) {
+            been.push(level);
+            let mut ending = ended(&mut shared, planet(level), false, PLAYER);
+            (ending.said, ending.ms) = (ending.says.len(), f64::MAX);
+            let Ended::Go(go) = ending.input(&mut shared, Input::Key(Key::Accept)) else {
+                panic!("the star of {level} leads on")
+            };
+            shared.last = Some(level);
+            let (mut map, mut picture) = (crate::place::open(go, &shared), PHONE.picture());
+            let begins = (0..300).find_map(|_| map.frame(&mut shared, 0.02, &mut picture).go);
+            let Some(Go::Play { level: next, hard: false }) = begins else {
+                panic!("{begins:?} after {level}")
+            };
+            level = next;
+        }
+        assert_eq!((been, level), (galaxies()[0].planets.clone(), galaxies()[1].planets[0]));
+    }
+
+    #[test]
+    fn the_star_leads_to_what_opened_last_and_from_a_second_visit_to_the_next_one() {
+        let next = |won: usize, hard: usize, from: usize, is_hard: bool| {
+            let save = crate::map::shown(won, hard).save;
+            let Item::Next { level, hard } = follows(&save, planets()[from].id, is_hard)? else {
+                return None;
+            };
+            Some((planets().iter().position(|planet| planet.id == level).unwrap(), hard))
+        };
+        let begins = |galaxy: usize| within(galaxy).next().unwrap();
+        assert_eq!(next(begins(1), 0, 0, false), Some((begins(1), false)));
+        // Three open at once, and the last one when two of them are won.
+        assert_eq!(next(begins(2), 0, begins(2) - 1, false), Some((begins(2), false)));
+        assert_eq!(next(begins(4), 0, begins(4) - 1, false), Some((begins(5), false)));
+        assert_eq!(next(begins(1), 1, 0, true), Some((1, true)));
+        assert_eq!(next(begins(1), begins(1), 2, true), Some((begins(1), false)));
+        let all = planets().len();
+        assert_eq!(next(all, 1, 0, true), Some((1, true)));
+        assert_eq!([next(all, 0, 0, false), next(all, all, 0, true)], [None, None]);
     }
 
     #[test]
@@ -1657,6 +1745,11 @@ mod tests {
         assert!(paper.high <= paper.low, "{name}: {} of {}", paper.high, paper.low);
         assert!(paper.x >= 0 && paper.x + paper.width <= zones.width, "{name}");
         let wide = |words: &str| text::width(words, false);
+        // The word of the star keeps away from those beside it, and lying from the paper.
+        let ([x, _, star, _], word) =
+            (ending.keys(zones).pop().unwrap(), ending.items.last().unwrap().look().1);
+        let most = if zones.upright { star } else { zones.width - 12 - paper.x - paper.width };
+        assert!(x >= 0 && wide(&word) <= most, "{word}: {} of {most}", wide(&word));
         for line in &ending.lines {
             let (line, room) =
                 if let Line::Side(_, line) = line { (&**line, room - SIGN) } else { (line, room) };
@@ -1689,6 +1782,7 @@ mod tests {
                 opens: vec![long, long],
                 tells: true,
                 coin: true,
+                next: Some(Item::Next { level: level.id, hard: false }),
             };
             let win = Win { score, coins: 2, gives };
             let won = Ending::won(level, level.first.clone(), win, false, brought());

@@ -1,11 +1,11 @@
-//! The logbook: whom one has met, the peoples, and how many planets and lights are won. Nothing in it can be lost.
+//! The logbook: whom one has met, the peoples, and how many planets are won. Nothing in it can be lost.
 
 use kit::column::Place as Area;
 use kit::plate::{self, FREE};
 use kit::sprite::{Paint, Sheet};
 use kit::{Picture, Tone, character, text};
 use planet::build::world::Race;
-use rules::{Figure, Level, galaxies, planets};
+use rules::{Cloud, Figure, Level, clouds, galaxies, planets};
 
 use crate::guide::{Item, Turning, was_on};
 use crate::place::{Frame, Go, Place, Shared};
@@ -15,8 +15,9 @@ use crate::save::Save;
 use crate::scenes::Scene;
 use crate::score::WARES;
 use crate::settings::with;
-use crate::space::{Camera, draw_stars};
+use crate::space::{Camera, draw_stars, within};
 use crate::store::{Scenery, Shelf, shelves};
+use crate::story;
 use crate::words::{self, word};
 use crate::{Control, Input, Sound};
 
@@ -26,12 +27,17 @@ const BEAT: f64 = 12.;
 const ABOVE: i32 = 226;
 /// From the edge of the plate to the picture of a people.
 const FRAME: i32 = 5;
+/// From one galaxy to the next on the last page: its name, the planets below it, and what is free.
+const GALAXY: i32 = 28;
+/// Free between two solar systems in the row of the planets.
+const APART: i32 = 4;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Page {
     Figure(Figure),
     /// By its place in the store.
     People(usize),
+    Planets,
 }
 
 /// Who speaks on the map, in the order in which one meets them. The officer at a counter is the officer.
@@ -111,6 +117,27 @@ fn sentence(race: Race) -> &'static str {
     }
 }
 
+/// The galaxies one knows of, each with its solar systems: which of their planets are won.
+fn won(save: &Save) -> Vec<(&'static str, Vec<Vec<bool>>)> {
+    let is_there =
+        |cloud: &&Cloud| within(cloud.galaxies.start).any(|planet| save.is_open(&planets()[planet]));
+    let system = |galaxy| within(galaxy).map(|planet| save.has_won(&planets()[planet])).collect();
+    let told = |cloud: &'static Cloud| (story::cloud(cloud), cloud.galaxies.clone().map(system).collect());
+    clouds().iter().filter(is_there).map(told).collect()
+}
+
+/// How many of the planets of a galaxy are won, and how many it has.
+fn count(systems: &[Vec<bool>]) -> [usize; 2] {
+    let all = || systems.iter().flatten();
+    [all().filter(|won| **won).count(), all().count()]
+}
+
+/// From planet to planet in the row of a galaxy, so that all of them fit.
+fn step(systems: &[Vec<bool>], room: i32) -> i32 {
+    let [_, all] = count(systems);
+    ((room + 1 - APART * (systems.len() as i32 - 1)) / all as i32).min(8)
+}
+
 /// Where all stands on a page.
 struct Plan {
     /// The middle of the head, and the top of its letters. Lying, the page has all the height.
@@ -124,12 +151,13 @@ struct Plan {
 }
 
 impl Plan {
-    fn of(zones: &Zones, page: Page) -> Self {
+    /// `galaxies`: how many the last page tells of.
+    fn of(zones: &Zones, page: Page, galaxies: usize) -> Self {
         let Zones { width, height, top, upright, .. } = *zones;
         let keys = Item::ALL.map(|item| item.place(zones));
         let left = keys.iter().map(|[x, ..]| *x).min().unwrap_or(width);
         let above = keys.iter().map(|[_, y, ..]| *y).min().unwrap_or(height);
-        let is_figure = matches!(page, Page::Figure(_));
+        let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
         let x = match is_figure && !upright {
@@ -138,7 +166,10 @@ impl Plan {
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
-        let high = high(wide);
+        let high = match page {
+            Page::Planets => plate::height("", wide) + galaxies as i32 * GALAXY,
+            _ => high(wide),
+        };
         let plate = match () {
             () if is_figure && upright => [x, last - high, wide, high],
             () if is_figure => [x, (height - high) / 2, wide, high],
@@ -187,7 +218,7 @@ pub(crate) struct Logbook {
 impl Logbook {
     fn pages() -> Vec<Page> {
         let figures = figures().into_iter().map(Page::Figure);
-        figures.chain((0..peoples().len()).map(Page::People)).collect()
+        figures.chain((0..peoples().len()).map(Page::People)).chain([Page::Planets]).collect()
     }
 
     /// A name, None for what one has not met, and words.
@@ -202,6 +233,7 @@ impl Logbook {
                     false => (None, word!("logbook.nowhere")),
                 }
             }
+            Page::Planets => (Some(word!("logbook.planets")), ""),
         }
     }
 
@@ -212,10 +244,17 @@ impl Logbook {
 
     fn draw(&mut self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
         let page = Self::pages()[self.page];
-        let (plan, (name, words)) = (Plan::of(zones, page), Self::told(&shared.save, page));
+        let (galaxies, (name, words)) = (won(&shared.save), Self::told(&shared.save, page));
+        let plan = Plan::of(zones, page, galaxies.len());
         let time = (!shared.still).then_some(self.time);
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
-        if let Page::Figure(who) = page {
+        // Ring keeps the count of the planets.
+        let who = match page {
+            Page::Figure(who) => Some(who),
+            Page::Planets => Some(Figure::Ring),
+            Page::People(_) => None,
+        };
+        if let Some(who) = who {
             let night = picture.clone();
             self.who.draw(picture, plan.figure, who, name.is_none(), time);
             // He ends behind the plate, also where it is lower than he is.
@@ -230,7 +269,7 @@ impl Logbook {
         let [_, y, _, high] = plan.plate;
         // Before a figure it goes from edge to edge, as the sheet of a talk: nothing of him stands beside it.
         let sheet = [-plate::FREE, y, zones.width + 2 * plate::FREE, high];
-        let is_sheet = zones.upright && matches!(page, Page::Figure(_));
+        let is_sheet = zones.upright && who.is_some();
         plate::bare(picture, if is_sheet { sheet } else { plan.plate });
         if let Page::People(race) = page {
             self.draw_people(picture, plan.picture, race, name.is_some(), time);
@@ -238,8 +277,16 @@ impl Logbook {
         let ([x, _, wide, _], y) = (plan.plate, plan.words + FREE);
         let (left, count) = (x + FREE, self.count());
         text::line(picture, name.unwrap_or("?"), left, y, false, Tone::Night);
-        text::line(picture, &count, x + wide - FREE - text::width(&count, false), y, false, Tone::Shade);
+        // Above the counts of the planets it would read as one of them.
+        if page != Page::Planets {
+            text::line(picture, &count, x + wide - FREE - text::width(&count, false), y, false, Tone::Shade);
+        }
         text::words(picture, words, left, y + text::line_height(false), wide - 2 * FREE, Tone::Shade);
+        if page == Page::Planets {
+            for ((galaxy, systems), i) in galaxies.iter().zip(1..) {
+                draw_galaxy(picture, galaxy, systems, [left, y - FREE + i * GALAXY], wide - 2 * FREE);
+            }
+        }
         self.turning.draw(picture, zones, self.time * 1000.);
     }
 
@@ -264,6 +311,23 @@ impl Logbook {
         let new = || (race, Scenery::new(shelf.look(), shelf.home()));
         let (_, scenery) = self.scenery.insert(old.unwrap_or_else(new));
         scenery.draw(picture, place, 1, time);
+    }
+}
+
+/// The name of a galaxy, how many of its planets are won, and a dot for each, apart by solar system.
+fn draw_galaxy(picture: &mut Picture, name: &str, systems: &[Vec<bool>], [left, y]: [i32; 2], room: i32) {
+    let [won, all] = count(systems);
+    let told = word!("guide.page", page = won, all = all);
+    text::line(picture, name, left, y, false, Tone::Night);
+    text::line(picture, &told, left + room - text::width(&told, false), y, false, Tone::Shade);
+    let (step, mut x) = (step(systems, room), left);
+    for system in systems {
+        for won in system {
+            let (dot, tone) = (step - 1, if *won { Tone::Red } else { Tone::Glacier });
+            plate::cut(picture, [x, y + text::line_height(false), dot, dot], tone, (dot + 1) / 3);
+            x += step;
+        }
+        x += APART;
     }
 }
 
@@ -301,9 +365,18 @@ impl Place for Logbook {
     }
 
     fn said(&self, shared: &Shared) -> Vec<String> {
-        let (name, words) = Self::told(&shared.save, Self::pages()[self.page]);
+        let page = Self::pages()[self.page];
+        let (name, words) = Self::told(&shared.save, page);
         let name = words::commas(&[name.unwrap_or_default(), &self.count()]);
-        vec![word!("logbook.title").into(), name, words.into()]
+        let mut said = vec![word!("logbook.title").into(), name];
+        match page {
+            Page::Planets => said.extend(won(&shared.save).iter().map(|(galaxy, systems)| {
+                let [won, all] = count(systems);
+                words::commas(&[*galaxy, &word!("progress.line", won = won, all = all)])
+            })),
+            _ => said.push(words.into()),
+        }
+        said
     }
 }
 
@@ -319,6 +392,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("logbook-lady", || shown(planets().len(), 4)),
     ("logbook-people", || shown(planets().len(), 8)),
     ("logbook-people-dark", || shown(1, 8)),
+    ("logbook-planets", || shown(7, Logbook::pages().len() - 1)),
+    ("logbook-planets-1", || shown(1, Logbook::pages().len() - 1)),
+    ("logbook-planets-all", || shown(planets().len(), Logbook::pages().len() - 1)),
 ];
 
 #[cfg(test)]
@@ -346,7 +422,7 @@ mod tests {
             assert!(Logbook::told(&all, page).0.is_some(), "{page:?}");
             assert_eq!(
                 Logbook::told(&new, page).0.is_some(),
-                matches!(page, Page::Figure(Figure::Ring) | Page::People(0))
+                matches!(page, Page::Figure(Figure::Ring) | Page::People(0) | Page::Planets)
             );
         }
         assert_eq!(told(&all, Figure::Hood).1, word!("logbook.hood.3"));
@@ -377,7 +453,7 @@ mod tests {
             ] {
                 let zones = Zones::new(&screen);
                 for page in Logbook::pages() {
-                    let plan = Plan::of(&zones, page);
+                    let plan = Plan::of(&zones, page, clouds().len());
                     let [x, y, wide, high] = plan.plate;
                     assert!(x >= 0 && y >= zones.top && x + wide <= zones.width, "{screen:?} {page:?}");
                     for item in Item::ALL {
@@ -387,12 +463,28 @@ mod tests {
                     if let Page::People(_) = page {
                         assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
                     }
+                    for (galaxy, systems) in won(&crate::map::shown(planets().len(), 0).save) {
+                        let ([won, all], room) = (count(&systems), wide - 2 * FREE);
+                        let told = word!("guide.page", page = won, all = all);
+                        let long = text::width(galaxy, false) + text::width(&told, false);
+                        assert!(long + 8 <= room && step(&systems, room) >= 4, "{screen:?}: {galaxy}");
+                    }
                     for words in all() {
                         assert!(text::rows(words, wide - 2 * FREE) <= 4, "{screen:?}: {words}");
                     }
                 }
             }
         });
+    }
+
+    /// A galaxy is there once the map shows it, and its planets count as the map counts them.
+    #[test]
+    fn the_last_page_counts_the_planets_of_the_galaxies_one_knows() {
+        let home = clouds()[0].galaxies.clone().flat_map(within).count();
+        let told = |save: &Save| won(save).iter().map(|(_, systems)| count(systems)).collect::<Vec<_>>();
+        assert_eq!(told(&after("")), [[0, home]]);
+        assert_eq!(told(&crate::map::shown(7, 0).save), [[7, home]]);
+        assert_eq!(told(&crate::map::shown(planets().len(), 0).save).len(), clouds().len());
     }
 
     /// From the pause of the map, round all pages, and back to it.
@@ -406,9 +498,11 @@ mod tests {
         game.input(Input::Control(at.expect("it has a key")));
         game.frame(0.);
         game.frame(0.);
-        assert!(game.said().starts_with("Logbook\nRing, 1 of 12"), "{}", game.said());
+        let all = Logbook::pages().len();
+        assert!(game.said().starts_with(&format!("Logbook\nRing, 1 of {all}\n")), "{}", game.said());
         game.input(Input::Key(Key::Left));
-        assert!(game.said().contains("12 of 12"), "{}", game.said());
+        let last = format!("Logbook\nPlanets, {all} of {all}\nHome, ");
+        assert!(game.said().starts_with(&last), "{}", game.said());
         game.input(Input::Key(Key::Right));
         game.input(Input::Key(Key::Back));
         game.frame(0.);

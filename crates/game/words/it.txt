@@ -617,6 +617,7 @@ logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nes
 logbook.tether: Timbrano moduli, e c'è un modulo per il timbro.
 logbook.shell: Tengono la vista sgombra, e tu ci stai in mezzo.
 logbook.fortress: Costruiscono mura da cent'anni e sperano in un ospite.
+logbook.planets: Pianeti
 
 who.ring: Anello
 who.hood: Cappuccio

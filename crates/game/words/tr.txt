@@ -584,6 +584,7 @@ logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.
 logbook.tether: Form damgalarlar. Damganın da bir formu var.
 logbook.shell: Manzarayı temiz tutarlar. Sen de tam ortasındasın.
 logbook.fortress: Yüz yıldır duvar örüyor, bir misafir bekliyorlar.
+logbook.planets: Gezegenler
 
 # WHO SPEAKS
 who.ring: Çember
