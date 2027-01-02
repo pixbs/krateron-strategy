@@ -8,7 +8,7 @@
 #   Lady       Señora                Commander  Comandante
 #   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
 #
 # One word for one thing:
@@ -83,14 +83,21 @@ key.guide: Guía
 key.title: Krateron
 key.play: Jugar
 key.free: Juego libre
-key.galaxies: Galaxias
+key.galaxy: Galaxia
 key.page-before: Anterior
 key.next-page: Siguiente
 key.find: Buscar
-key.size: Tamaño
-key.rivals: Rivales
-key.sharp: Astucia
 key.new: Otro
+key.small: Pequeño
+key.middle: Mediano
+key.large: Grande
+key.land: Tierra {percent}%
+key.ground: Suelo
+key.colours: Colores
+seat.sharp: Astucia {sharp}
+seat.person: Persona
+seat.none: Nadie
+seat.ai: IA
 key.unit: Unidad
 key.rank-up: Ascender
 key.panels: Paneles
@@ -510,8 +517,8 @@ advice.ore: Guardaste tu mineral. En la reserva no sirve de nada.
 advice.faster: Fueron más rápidos. Mira todo el planeta y toma primero el lado vacío.
 
 # THE MAP.
-map.galaxies: Galaxias
-map.tap-galaxy: Tienes {won} de {all} planetas. Toca una galaxia.
+map.tap-system: Tienes {won} de {all} planetas. Toca un sistema solar.
+map.swipe: Tienes {won} de {all} planetas. Desliza a otras galaxias.
 map.tap-planet: Tienes {won} de {all} planetas. Toca un planeta.
 map.closed: Cerrado
 map.win-first: Gana antes: {planets}.
@@ -521,6 +528,11 @@ map.win: Gana {galaxy}
 map.win-of: Gana {needs} de {all}
 map.you-have: Tienes
 map.you-get: Consigues
+cloud.home: Hogar
+cloud.lost: Cosas perdidas
+cloud.swapped: Casas trocadas
+cloud.far: Lejísimos
+cloud.sky: Cielo abierto
 
 # THE WEEKLY PLANET
 week.name: Planeta semanal
@@ -589,8 +601,6 @@ store.price coins=one: {coins} moneda
 store.price: {coins} monedas
 
 # FREE PLAY.
-free.planet: Planeta {number}
-free.number: Con este número siempre sale este planeta.
 free.size: Primero, el tamaño.
 free.rivals: Luego, cuántos rivales.
 free.sharp: Luego, su astucia.
@@ -633,6 +643,9 @@ who.kettle: Tetera
 who.lamp: Farol
 who.bellows: Fuelle
 who.level: Nivel
+who.needle: Aguja
+who.cage: Jaula
+who.plug: Clavija
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
@@ -696,7 +709,7 @@ said.speaks: {who}: {words}
 said.count: {what}: {less}.
 said.score: Puntos {score}.
 said.points: Puntos {score}
-# A planet or a galaxy: he or she.
+# A planet, a solar system or a galaxy: he or she.
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado
@@ -706,9 +719,6 @@ said.gives: da {gift}
 said.coins: Monedas, {now}
 said.page-before: Página anterior
 said.next-page: Página siguiente
-said.size: Tamaño {size}
-said.rivals: Rivales {rivals}
-said.sharp: Astucia {sharp}
 said.number: Número {number}
 
 page.name: Krateron

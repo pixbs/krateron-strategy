@@ -328,6 +328,21 @@ nnnn.nn..nn
 ........nn.
 ...........
 
+乡 11 13
+...........
+.....n.....
+....n......
+...n...n...
+..nnnnn....
+.....n.....
+....n.....n
+..nnnnnnnn.
+........n..
+.......n...
+.....nn....
+nnnnn......
+...........
+
 买 11 13
 ...........
 nnnnnnnnnnn
@@ -849,6 +864,21 @@ nnnnnnnnnnn
 nnnnnnnnnnn
 ....n.n....
 ...n...n...
+..n.....n..
+nn.......nn
+...........
+
+其 11 13
+...........
+..nn....nn.
+nnnnnnnnnnn
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
+nnnnnnnnnnn
+...........
 ..n.....n..
 nn.......nn
 ...........
@@ -1663,6 +1693,21 @@ nnn.n.n.nnn
 ..n..nn.n..
 ...........
 
+唱 11 13
+...........
+.....nnnnn.
+nnn..n...n.
+n.n..nnnnn.
+n.n..n...n.
+n.n..nnnnn.
+n.n........
+n.n.nnnnnnn
+n.n.n.....n
+nnn.nnnnnnn
+....n.....n
+....nnnnnnn
+...........
+
 商 11 13
 ...........
 .....n.....
@@ -2428,6 +2473,21 @@ n.n.n.n.n.n
 n........nn
 ...........
 
+尽 11 13
+...........
+..nnnnnnnnn
+..nn.....nn
+..nn.....nn
+..nnnnnnnnn
+..nn...nn..
+..nn...nn..
+.n..nn...n.
+n.....nn..n
+...........
+...nn......
+.....nnn...
+...........
+
 局 11 13
 ...........
 nnnnnnnnnn.
@@ -2711,6 +2771,21 @@ nnnnnnnnnnn
 ...nn..nn..
 ..n....nn..
 nn.....nn..
+...........
+
+弄 11 13
+...........
+nnnnnnnnnnn
+.....n.....
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+...........
+..nn....nn.
+nnnnnnnnnnn
+..nn....nn.
+.n......nn.
+n.......nn.
 ...........
 
 式 11 13
@@ -3266,6 +3341,21 @@ nn.nnnnnnnn
 .n..nn.nnnn
 .n..n.nnn..
 nn.n....nnn
+...........
+
+插 11 13
+...........
+.n......nn.
+.n...nnn...
+nnn....n...
+.n..nnnnnnn
+.n.....n...
+.nn..n.n...
+nn.nn..n.nn
+.n.nn..n..n
+.n.nnn.n.nn
+.n.nn..n..n
+nn.nnnnnnnn
 ...........
 
 撤 11 13
@@ -4078,6 +4168,21 @@ n.....nn...
 n..nnn..nnn
 ...........
 
+河 11 13
+...........
+n..nnnnnnnn
+.n.......n.
+.........n.
+n...nnnn.n.
+.n..nn.n.n.
+....nn.n.n.
+....nn.n.n.
+.n..nnnn.n.
+.n.......n.
+n........n.
+n......nnn.
+...........
+
 法 11 13
 ...........
 .n.....nn..
@@ -4241,6 +4346,21 @@ n..n.....n.
 .n..nn.nn..
 n....n.n...
 n.nnnnnnnnn
+...........
+
+滑 11 13
+...........
+.n..nnnnnn.
+..n.n...nn.
+....nnn.nn.
+n...n.n.nn.
+.n.nnnnnnnn
+...n......n
+....nnnnnn.
+.n..nn...n.
+.n..nnnnnn.
+n...nn...n.
+n...nn..nn.
 ...........
 
 火 11 13
@@ -4918,6 +5038,21 @@ n..n.nn.n..
 nn...nn.nn.
 ...........
 
+笼 11 13
+...........
+.n....n....
+.nnnn.nnnnn
+n..n.n..n..
+...nn..n...
+...nn...n..
+nnnnnnnnnnn
+...nn.n....
+...n..n.n..
+...n..nn...
+..n..nn...n
+nn..n.nnnnn
+...........
+
 筑 11 13
 ...........
 .n....n....
@@ -5188,21 +5323,6 @@ nnn..n.n.n.
 nn.nn.nn..n
 ...........
 
-编 11 13
-...........
-.n.....n...
-.n..nnnnnnn
-n...n.....n
-n.n.nnnnnnn
-nn..n......
-.n..nnnnnnn
-n...n.n.n.n
-nnn.n.n.n.n
-....nnnnnnn
-..n.n.n.n.n
-nn.n..n.n.n
-...........
-
 置 11 13
 ...........
 nnnnnnnnnnn
@@ -5443,6 +5563,21 @@ nnn.....nn.
 .nn...nnnn.
 ...........
 
+表 11 13
+...........
+.....nn....
+.nnnnnnnnn.
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+....n.nn...
+...n..nn..n
+nnn....n.n.
+.nn.nn..n..
+.nnn.....nn
+...........
+
 被 11 13
 ...........
 n......nn..
@@ -5666,6 +5801,21 @@ nn..nnnnnnn
 .n.nnn..nn.
 .nn.nn..nn.
 .n..nnnnnnn
+...........
+
+谱 11 13
+...........
+n...n....n.
+.n.nnnnnnnn
+.....n..n..
+....nn..nn.
+nn.nnnnnnnn
+.n.........
+.n..nnnnnn.
+.n..n....n.
+.n.nnnnnnn.
+.nn.n....n.
+.n..nnnnnn.
 ...........
 
 购 11 13
@@ -6283,6 +6433,21 @@ nn.......nn
 nnnnnnnnnnn
 ...........
 
+针 11 13
+...........
+.n.....nn..
+.nnn...nn..
+n......nn..
+nnnn...nn..
+.n..nnnnnnn
+.n.....nn..
+nnnn...nn..
+.n.....nn..
+.n.n...nn..
+.nn....nn..
+.n.....nn..
+...........
+
 钮 11 13
 ...........
 .n..nnnnnn.
@@ -6341,6 +6506,21 @@ nnn.n.n.n.n
 .n..n.nnn.n
 .nn.n.....n
 .n..n....nn
+...........
+
+银 11 13
+...........
+.n..nnnnnnn
+.nn.n....nn
+n...nnnnnnn
+nnn.n....nn
+.n..n....nn
+.n..nnnnnnn
+nnn.n.nn..n
+.n..n.nn.n.
+.n..n...n..
+.nn.n.n..n.
+.n..nn....n
 ...........
 
 铺 11 13
@@ -6643,6 +6823,21 @@ n.n.n..n.n.
 ..n...n...n
 ...........
 
+颜 11 13
+...........
+..n...nnnnn
+nnnnn...n..
+.n.n..nnnnn
+..n...n...n
+nnnnn.n.n.n
+n..n..n.n.n
+n.n...n.n.n
+n...n.n.n.n
+n.nn....n..
+n...n..n.n.
+n.nn..n...n
+...........
+
 风 11 13
 ...........
 nnnnnnnnnn.
@@ -6731,6 +6926,21 @@ nn.nnnnn..n
 nn.n...n..n
 nn.nnnnn..n
 nn.......nn
+...........
+
+鸟 11 13
+...........
+....n......
+.nnnnnnnnn.
+.nn.....nn.
+.nn.n...nn.
+.nn..n.nnn.
+.nn........
+.nnnnnnnnnn
+.........nn
+nnnnnnnn.nn
+.........nn
+.......nnn.
 ...........
 
 黄 11 13

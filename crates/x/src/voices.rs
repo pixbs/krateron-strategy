@@ -22,6 +22,9 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Lamp => lamp(note),
         Who::Bellows => bellows(note),
         Who::Level => level(note),
+        Who::Needle => needle(note),
+        Who::Cage => cage(note),
+        Who::Plug => plug(note),
     }
 }
 
@@ -366,5 +369,91 @@ fn level(note: u8) -> Vec<f64> {
         );
     }
     hiss(&mut tape, 0.0, 0.006, if glass { -1.0 } else { 0.0 }, |t| 0.3 * fade(t / 0.0015));
+    tape
+}
+
+/// An old record: a short string out of a small horn, and dust in the groove. 165 to 742 Hz in the one scale. The last
+/// note is the jump: the needle skids and falls into another groove.
+fn needle(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.15);
+        hiss(&mut tape, 0.0, 0.08, 0.0, |t| (t / 0.05).min(1.0) * fade((t - 0.05).max(0.0) / 0.01));
+        band(&mut tape, 1_700.0, 1.6);
+        tone(&mut tape, 0.085, 0.06, |t| 150.0 - 700.0 * t, |t| (t / 0.002).min(1.0) * fade(t / 0.06 * 5.0));
+        return tape;
+    }
+    const LONG: f64 = 0.2;
+    let mut tape = tape(LONG);
+    let step = usize::from(note);
+    let pitch = 165.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    for above in (1..=9).map(f64::from).take_while(|above| pitch * above < HIGHEST) {
+        // The higher ones are gone first, as on a string that a finger damps.
+        let length = 0.24 / above.sqrt();
+        let share = through(pitch * above, 950.0, 1.1) / above;
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| pitch * above,
+            |t| share * (t / 0.002).min(1.0) * fade(t / length * 6.5),
+        );
+    }
+    hiss(&mut tape, 0.0, 0.008, 0.0, |t| 0.3 * fade(t / 0.006 * 6.0));
+    hiss(&mut tape, 0.0, LONG, 0.0, |_| 0.02);
+    // Two grains of dust, for each note at another place.
+    for grain in [0.05, 0.11] {
+        hiss(&mut tape, grain + 0.011 * f64::from(note % 5), 0.003, 0.0, |t| 0.28 * fade(t / 0.002 * 4.0));
+    }
+    tape
+}
+
+/// Thin wire, touched in a whisper: a breath, a tone that beats, one above it that does not fit, and an echo. 412 to
+/// 1980 Hz in the one scale.
+fn cage(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.34);
+    let step = usize::from(note) + 2;
+    let pitch = 330.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    hiss(&mut tape, 0.0, 0.14, 0.0, |t| 1.6 * (t / 0.02).min(1.0) * fade(t / 0.035));
+    band(&mut tape, 1900.0, 2.5);
+    for (ratio, share, length) in [(1.0, 0.5, 0.07), (2.76, 0.2, 0.035), (1.007, 0.3, 0.09)] {
+        // Above that it would be shrill.
+        if pitch * ratio < 3_600.0 {
+            tone(
+                &mut tape,
+                0.01,
+                0.33,
+                |_| pitch * ratio,
+                |t| share * (t / 0.004).min(1.0) * fade(t / length),
+            );
+        }
+    }
+    echo(&mut tape, 0.13, 0.35, 0.5);
+    tape
+}
+
+/// A call that rings in the receiver: two tones so close that they beat, in short strokes. 262 to 676 Hz. The last note
+/// is the plug that finds its socket.
+fn plug(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.12);
+        for (at, pitch, strength) in [(0.0, 1900.0, 0.6), (0.045, 620.0, 1.0)] {
+            tone(&mut tape, at, 0.03, |_| pitch, |t| strength * (t / 0.001).min(1.0) * fade(t / 0.006));
+            hiss(&mut tape, at, 0.012, 0.0, |t| 0.8 * strength * fade(t / 0.003));
+        }
+        return tape;
+    }
+    const LONG: f64 = 0.13;
+    let mut tape = tape(LONG);
+    let low = 262.0 * steps(note);
+    for (ratio, share) in [(1.0, 1.0), (1.09, 1.0), (2.0, 0.3), (2.18, 0.3), (3.0, 0.12)] {
+        let strokes = |t: f64| 0.55 + 0.45 * sine(25.0 * t + 0.25);
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| low * ratio,
+            |t| share * strokes(t) * (t / 0.003).min(1.0) * fade(t / LONG * 2.5),
+        );
+    }
     tape
 }

@@ -494,7 +494,7 @@ mod tests {
     }
 
     #[test]
-    fn the_first_map_after_the_stolen_base_shows_all_galaxies_and_the_second_does_not() {
+    fn the_first_map_after_the_stolen_base_shows_its_galaxy_and_the_second_does_not() {
         speak("en");
         let won: String = [31, 32, 33, 47, 34, 48].map(|id| format!("best {id} 90\n")).concat();
         let mut game = Game::new(Some(&format!("map 2\nmotion off\n{won}")));
@@ -514,7 +514,7 @@ mod tests {
             tap(&mut game, "Map");
             let sees = |name: &str| names(&game).iter().any(|one| one == name);
             assert_eq!(sees("Weekly planet, open, Today's try is ready"), all, "{:?}", names(&game));
-            assert_eq!(sees("Galaxies"), !all);
+            assert_eq!(sees("Galaxy"), !all);
         }
     }
 

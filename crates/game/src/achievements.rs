@@ -5,7 +5,7 @@ use std::fmt::Write;
 
 use rules::{Command, Cover, Event, FREE, Free, Goal, Level, State, apply, galaxies, is_whole, planets};
 
-use crate::match_::{Match, PLAYER, played};
+use crate::match_::{Match, PLAYER, Seat, played};
 use crate::save::Save;
 
 /// For the stores too. A line for each: its id, its points, and its steps if it takes more than one.
@@ -58,6 +58,10 @@ impl Save {
     pub(crate) fn note_win(&mut self, game: &Match, level: &Level) {
         let free = Free::of(game.level());
         let first = &played(level, game.is_hard()).first;
+        // Where each has a level of its own, all of them.
+        let sharpest =
+            |seats: [Seat; 3]| seats.iter().all(|seat| matches!(seat, Seat::Nobody | Seat::Rival(3)));
+        let is_sharp = game.terms().seats.map_or(free.is_some_and(|free| free.sharp == 3), sharpest);
         let done = [
             ("whole", game.state().lost[PLAYER as usize] == 0),
             ("land", is_whole(game.state())),
@@ -66,7 +70,7 @@ impl Save {
             ("hold", matches!(first.goal, Goal::Hold(_))),
             ("fog", first.fog.is_some()),
             ("rivals3", free.is_some_and(|free| free.rivals == 3)),
-            ("sharp3", free.is_some_and(|free| free.sharp == 3)),
+            ("sharp3", free.is_some() && is_sharp),
         ];
         self.done.extend(done.iter().filter(|(_, is_done)| *is_done).map(|(id, _)| String::from(*id)));
         if game.level() >= FREE {
@@ -462,7 +466,10 @@ mod tests {
         assert_eq!(shared.save.achieved(), "");
         assert_eq!(Game::new(Some(&shared.save.to_string())).frame(0.1).achieved, None);
         let save = won(shared.save, &planets()[0], 3);
-        assert_eq!(save.achieved(), "first 1\nplanets21 1\nplanets50 1\nplanets75 1\ncoins30 1\nskills8 1\nscore 91\n");
+        assert_eq!(
+            save.achieved(),
+            "first 1\nplanets21 1\nplanets50 1\nplanets75 1\ncoins30 1\nskills8 1\nscore 91\n"
+        );
     }
 
     #[test]

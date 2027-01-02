@@ -85,6 +85,9 @@ pub enum Figure {
     /// The smith.
     Bellows,
     Level,
+    Needle,
+    Cage,
+    Plug,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -103,6 +106,9 @@ const FIGURES: &[(&str, Figure)] = &[
     ("lamp", Figure::Lamp),
     ("bellows", Figure::Bellows),
     ("level", Figure::Level),
+    ("needle", Figure::Needle),
+    ("cage", Figure::Cage),
+    ("plug", Figure::Plug),
 ];
 
 impl fmt::Display for Figure {
@@ -308,8 +314,8 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         file.map(|(_, text)| *text).ok_or_else(|| format!("there is no file `{name}.txt`"))
     };
     let mut map = Map::default();
-    // What opens the last cloud.
-    let mut opens = (0, Vec::new());
+    // What opens the last cloud: the last galaxy of the one before.
+    let mut opens = Vec::new();
     for (line, words) in lines(text("map")?) {
         let mistake = |what| format!("map.txt, {}", Mistake { line, what });
         let (head, after) = match words.iter().position(|word| *word == "after") {
@@ -330,16 +336,14 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
         match (head, map.clouds.last_mut()) {
             (["cloud", id], _) => {
                 opens = match after {
-                    [] => (0, Vec::new()),
-                    [before] if needs.is_some() => {
+                    [] => Vec::new(),
+                    [before] if needs.is_none() => {
                         let cloud = map.clouds.iter().find(|cloud| cloud.id == *before);
-                        let cloud = cloud
-                            .ok_or_else(|| mistake(format!("no cloud `{before}` stands before this one")))?;
-                        enough(
-                            map.galaxies[cloud.galaxies.clone()].iter().map(|one| one.id.clone()).collect(),
-                        )?
+                        let none = || mistake(format!("no cloud `{before}` stands before this one"));
+                        let last = map.galaxies[cloud.ok_or_else(none)?.galaxies.clone()].last();
+                        last.map(|galaxy| galaxy.id.clone()).into_iter().collect()
                     }
-                    _ => return Err(mistake("a cloud opens like this: `after 4 of home`".into())),
+                    _ => return Err(mistake("a cloud opens like this: `after home`".into())),
                 };
                 let begins = map.galaxies.len();
                 map.clouds.push(Cloud { id: id.to_string(), galaxies: begins..begins });
@@ -350,7 +354,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                     return Err(mistake(format!("no galaxy `{id}` stands before this one")));
                 }
                 let (needs, after) = match (needs, after) {
-                    (None, []) => opens.clone(),
+                    (None, []) => (opens.len(), opens.clone()),
                     _ => enough(after.iter().map(|id| id.to_string()).collect())?,
                 };
                 let (star, levels) =
@@ -364,8 +368,7 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<Map, String> {
                 cloud.galaxies.end = map.galaxies.len();
             }
             _ => {
-                let what =
-                    "first a cloud, `cloud lost after 4 of home`, below it `galaxy flint after obsidian`";
+                let what = "first a cloud, `cloud lost after home`, below it `galaxy flint after obsidian`";
                 return Err(mistake(what.into()));
             }
         }

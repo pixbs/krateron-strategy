@@ -17,7 +17,7 @@
 #   again        ще раз (the planet), ще хід (the skill)
 #   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
 #
-# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The galaxies are the rocks: uk-story.txt.
+# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The solar systems are the rocks: uk-story.txt.
 #
 # The player is ти and has no gender: no verb in the past, no `сам`. The sides are teams: Сині, Жовті, Зелені.
 # The apostrophe is ’, quotes are « ». Between "рангом" and its number stands a blank that never breaks.
@@ -66,14 +66,21 @@ key.guide: Довідка
 key.title: Krateron
 key.play: Грати
 key.free: Вільна гра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
-key.size: Розмір
-key.rivals: Суперники
-key.sharp: Хитрість
 key.new: Інша
+key.small: Мала
+key.middle: Середня
+key.large: Велика
+key.land: Мета {percent}%
+key.ground: Ґрунт
+key.colours: Кольори
+seat.sharp: Хитрий {sharp}
+seat.person: Людина
+seat.none: Ніхто
+seat.ai: ШІ
 key.unit: Загін
 key.rank-up: Підвищити
 key.panels: Панелі
@@ -544,8 +551,8 @@ advice.ore: Твоя руда лежала без діла. Витрачай ї�
 advice.faster: Вони були швидші. Оглянь усю планету й почни з порожнього боку.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твої планети: {won} з {all}. Торкнись галактики.
+map.tap-system: Твої планети: {won} з {all}. Торкнись сонячної системи.
+map.swipe: Твої планети: {won} з {all}. Гортай до інших галактик.
 map.tap-planet: Твої планети: {won} з {all}. Торкнись планети.
 map.closed: Закрито
 map.win-first: Спершу здобудь: {planets}.
@@ -555,6 +562,11 @@ map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
+cloud.home: Домівка
+cloud.lost: Загублені речі
+cloud.swapped: Обмін домами
+cloud.far: На відшибі
+cloud.sky: Безкрає небо
 
 # THE WEEKLY PLANET
 week.name: Планета тижня
@@ -630,8 +642,6 @@ store.price coins=few: {coins} монети
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: За цим номером завжди та сама планета.
 free.size: Спершу її розмір.
 free.rivals: Потім скільки суперників.
 free.sharp: Далі — хитрість суперників.
@@ -674,6 +684,9 @@ who.kettle: Чайник
 who.lamp: Ліхтар
 who.bellows: Міх
 who.level: Ватерпас
+who.needle: Голка
+who.cage: Клітка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -742,9 +755,6 @@ said.gives: дає: {gift}
 said.coins: Монети, {now}
 said.page-before: Попередня сторінка
 said.next-page: Наступна сторінка
-said.size: Розмір {size}
-said.rivals: Суперники {rivals}
-said.sharp: Хитрість {sharp}
 said.number: Номер {number}
 
 page.name: Krateron
