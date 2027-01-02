@@ -991,6 +991,10 @@ impl Place for Play {
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, room, still);
         }
+        if !paused && std::mem::take(&mut self.lands) {
+            self.land(game, &zones);
+            fresh |= self.planet(game, 0.0, room, still);
+        }
         fresh |= self.talk.step(&mut shared.output, seconds, still);
         fresh |= shared.stale || self.changed || self.moved || (!still && beat(self.time) != before);
         if self.changed {
@@ -1032,10 +1036,6 @@ impl Place for Play {
         self.line.step(seconds);
         fresh |= self.line.show(self.says(game));
         let low = view.low(&zones);
-        if !paused && std::mem::take(&mut self.lands) {
-            self.land(game, &zones);
-            fresh = true;
-        }
         let taught = self.lesson(game, &zones);
         if taught.is_some() {
             fresh |= self.lessons.step(seconds, &zones, low, still);

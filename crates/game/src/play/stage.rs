@@ -695,12 +695,15 @@ impl Stage {
     }
 
     /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
-    /// was before the rivals moved.
+    /// was before the rivals moved. A match that opens has it there at once.
     pub fn land(&mut self, id: TileId, [x, y]: [i32; 2]) {
-        let zoom = self.left.unwrap_or(self.rests()).zoom;
+        let (opens, zoom) = (self.untouched, self.left.unwrap_or(self.rests()).zoom);
         self.taken();
         self.control.fly(View { zoom, ..self.heads() });
         self.bring(id, [x, y, x + 1, y + 1]);
+        if opens {
+            self.control.jump(self.heads());
+        }
     }
 
     /// The view it comes to rest at.

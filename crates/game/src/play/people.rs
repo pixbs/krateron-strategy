@@ -7,7 +7,7 @@ use rules::{Command, Free, Level, Side, State};
 use super::hud::Zones;
 use super::{Play, line};
 use crate::free::scenery;
-use crate::match_::{Match, PLAYER, Seat, Terms, called};
+use crate::match_::{Match, Seat, Terms};
 use crate::place::Place;
 use crate::scenes::Scene;
 use crate::settings::once;
@@ -97,6 +97,7 @@ mod tests {
 
     use super::super::table::{PHONE, Table};
     use super::*;
+    use crate::match_::{PLAYER, called};
     use crate::{Input, Key};
 
     fn table(game: Match) -> Table {
