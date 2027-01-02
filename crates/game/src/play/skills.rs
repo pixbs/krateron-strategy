@@ -4,6 +4,7 @@
 mod hive;
 mod organ;
 mod sky;
+mod still;
 
 use std::cell::Cell;
 
@@ -24,7 +25,7 @@ use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
 use crate::sound::Sound;
-use crate::space::{Camera, draw_stars};
+use crate::space::{Camera, Star, draw_star, draw_stars, star};
 use crate::story;
 use crate::words::{self, Named, named, word};
 use crate::{Control, Input, Key, controls};
@@ -49,7 +50,7 @@ const LETTERS_BIG: i32 = 18;
 const DRAGS: i32 = 4;
 
 thread_local! {
-    /// 0 sky, 1 organ, 2 hive.
+    /// 0 sky, 1 organ, 2 hive, 3 chart, 4 trails, 5 suns, 6 meteors.
     static LOOK: Cell<usize> = const { Cell::new(0) };
     /// How the sky turns: 0 soft, 1 the stars stand still, 2 as it was first.
     static WAY: Cell<usize> = const { Cell::new(0) };
@@ -58,14 +59,8 @@ thread_local! {
 
 /// Another version, and the screen opens if it is not there.
 pub(crate) fn sketch(look: usize) {
-    LOOK.set(look.min(2));
+    LOOK.set(look.min(6));
     ASKED.set(true);
-}
-
-/// Another way for the sky to turn, and its screen opens if it is not there.
-pub(crate) fn sketch_sky(way: usize) {
-    WAY.set(way.min(2));
-    sketch(0);
 }
 
 /// Whether the screen was asked for from outside, once.
@@ -344,6 +339,8 @@ struct Layout {
     ground: Ground,
     /// Organ: the foot of each column. Hive: the free cells, then that of the ore.
     cells: Vec<[i32; 2]>,
+    /// The names of chains, where they stand, and whether the chain is in hand.
+    words: Vec<(&'static str, [i32; 2], bool)>,
 }
 
 /// What stands around the skills.
@@ -489,6 +486,8 @@ pub(crate) struct Tree {
     glow: f64,
     /// Milliseconds since the chains have changed places at once.
     swapped: Option<f64>,
+    /// How many of each chain are learnt.
+    learnt: [usize; CHAINS.len()],
     /// Organ: how much of the room for names each chain has.
     wide: [f64; CHAINS.len()],
     /// The planet with this radius.
@@ -547,8 +546,22 @@ impl Tree {
         match look() {
             0 => sky::layout(plan.field, self.turn),
             1 => organ::layout(plan.field, &self.wide),
-            _ => hive::layout(plan.field),
+            2 => hive::layout(plan.field),
+            3 => still::chart(plan.field, self.chain()),
+            4 => still::trails(plan.field),
+            5 => still::suns(plan.field, self.chain()),
+            _ => {
+                let falls = self.moment.as_ref().map(|moment| {
+                    let up = ((moment.ms - OPENS) / 220.0).clamp(0.0, 1.0);
+                    (moment.id, (moment.ms / HITS).clamp(0.0, 1.0).powf(1.6), up)
+                });
+                still::meteors(plan.field, &self.learnt, falls)
+            }
         }
+    }
+
+    fn chain(&self) -> usize {
+        self.hand.map_or(0, |id| NODES[id].chain)
     }
 
     /// What is seen of each skill: while the star falls that of before.
@@ -580,6 +593,9 @@ impl Tree {
             self.sounds.extend(passed(TURNS).then_some(Sound::Rank));
         }
         self.moment = self.moment.take().filter(|moment| moment.ms < ENDS);
+
+        let has = |id: &usize| self.own.has(game, *id);
+        self.learnt = std::array::from_fn(|at| chain(at).filter(has).count());
 
         let chain = NODES[id].chain;
         let dragged = self.held.as_ref().is_some_and(|held| held.drags);
@@ -714,6 +730,9 @@ impl Tree {
                 }
                 self.held = Some(Held { finger: id, part, on: true, at: [x, y], drags: false });
                 match part {
+                    Some(Part::Tile(skill)) if look() == 5 && NODES[skill].chain != self.chain() => {
+                        self.front(game, NODES[skill].chain)
+                    }
                     Some(Part::Tile(skill)) if look() > 0 => self.take(skill),
                     _ => Touched::Held,
                 }
@@ -747,7 +766,7 @@ impl Tree {
                 }
                 // A finger that glides over the others takes them up.
                 match (held.part, under) {
-                    (Some(Part::Tile(_)), Some(Part::Tile(skill))) => {
+                    (Some(Part::Tile(_)), Some(Part::Tile(skill))) if look() != 5 => {
                         (held.part, held.on) = (under, true);
                         self.take(skill)
                     }
@@ -764,8 +783,8 @@ impl Tree {
                 match held.part.filter(|part| Some(*part) == under) {
                     Some(Part::Back) => Touched::Back,
                     Some(Part::Learn) => self.learn(game),
-                    Some(Part::Tile(skill)) => self.take(skill),
-                    None => Touched::Held,
+                    Some(Part::Tile(skill)) if look() != 5 => self.take(skill),
+                    Some(Part::Tile(_)) | None => Touched::Held,
                 }
             }
             Input::Cancel { id } => {
@@ -807,6 +826,9 @@ impl Tree {
     fn take(&mut self, id: usize) -> Touched {
         if self.hand == Some(id) {
             return Touched::Held;
+        }
+        if look() == 5 && NODES[id].chain != self.chain() {
+            self.swapped = Some(0.0);
         }
         (self.hand, self.moment, self.shaken, self.moves) = (Some(id), None, None, true);
         Touched::Chose
@@ -927,10 +949,12 @@ impl Tree {
             } else {
                 sky::calm(picture, layout.planet, near, (self.turn, self.glow), ms / 1000.0);
             }
+        } else if look() == 4 {
+            still::night(picture, layout.ground.at, layout.ground.radius);
         } else {
             draw_stars(picture, &Camera { at: [0.0; 2], zoom: 1.0 }, ms / 1000.0);
         }
-        if let Some((_, spots)) = &self.ball {
+        if let Some((_, spots)) = self.ball.as_ref().filter(|_| look() != 5) {
             // One so large goes down behind the plate in stripes.
             let [_, top, ..] = plan.field;
             let sinks = top + plan.field[3] - layout.ground.at[1];
@@ -938,7 +962,7 @@ impl Tree {
                 let (band, line) = ((row - sinks).div_euclid(6), (row - sinks).rem_euclid(6));
                 band < 0 || line < 5 - band
             };
-            if look() == 1 && plan.upright {
+            if matches!(look(), 1 | 6) && plan.upright {
                 let spots: Vec<_> = spots.iter().copied().filter(|(_, row, _)| is_there(*row)).collect();
                 ball::draw(picture, &spots, layout.ground.at);
             } else {
@@ -948,10 +972,16 @@ impl Tree {
         match look() {
             0 => self.draw_ways(picture, &layout, &states),
             1 => self.draw_pillars(picture, &layout, &states),
-            _ => self.draw_field(picture, game, &layout),
+            2 => self.draw_field(picture, game, &layout),
+            3 => self.draw_figures(picture, &layout, &states),
+            4 => self.draw_trails(picture, &layout, &states),
+            5 => self.draw_suns(picture, &layout, &states, ms / 1000.0),
+            _ => self.draw_meteors(picture, &layout, &states),
         }
         if let Some(moment) = &self.moment {
-            draw_ring(picture, self.target(&layout, moment.id), moment.ms - HITS);
+            // What stands still has no light that runs over the whole screen.
+            let far = if look() > 2 { 64.0 } else { f64::INFINITY };
+            draw_ring(picture, self.target(&layout, moment.id), moment.ms - HITS, far);
         }
         for id in (0..ALL).filter(|id| *id != hand) {
             self.draw_skill(picture, &layout.spots[id], id, states[id]);
@@ -960,8 +990,11 @@ impl Tree {
             self.draw_doors(picture, &layout, &states);
         }
         self.draw_skill(picture, &layout.spots[hand], hand, states[hand]);
-        if let Some(moment) = &self.moment {
+        if let Some(moment) = self.moment.as_ref().filter(|moment| look() != 6 || moment.ms >= HITS) {
             draw_falling(picture, self.target(&layout, moment.id), moment.ms);
+        }
+        for (name, [x, y], chosen) in &layout.words {
+            text::line(picture, name, *x, *y, false, if *chosen { Tone::Snow } else { Tone::Glacier });
         }
         self.draw_head(picture, game, zones, &plan);
         let price = self.moment.as_ref().map_or_else(|| Own::price(game, hand), |moment| moment.price);
@@ -986,7 +1019,11 @@ impl Tree {
 
     /// Where the star falls for this skill.
     fn target(&self, layout: &Layout, id: usize) -> [i32; 2] {
-        if look() == 1 { layout.cells[NODES[id].chain] } else { layout.planet }
+        match look() {
+            1 => layout.cells[NODES[id].chain],
+            6 => layout.spots[id].at,
+            _ => layout.planet,
+        }
     }
 
     /// How much of the way to a skill is light.
@@ -1016,6 +1053,83 @@ impl Tree {
                 }
             }
         }
+    }
+
+    /// Chart: lines from star to star.
+    fn draw_figures(&self, picture: &mut Picture, layout: &Layout, states: &[State; ALL]) {
+        for id in 0..ALL {
+            let Some(before) = before(id) else { continue };
+            let [from, to] = [before, id].map(|id| layout.spots[id].at);
+            let [x, y] = [0, 1].map(|k| f64::from(to[k] - from[k]));
+            let long = x.hypot(y).max(1.0) as i32;
+            let lit = (self.lit(id, states[id]) * f64::from(long)) as i32;
+            let chosen = NODES[id].chain == self.chain();
+            for at in 0..long {
+                let part = f64::from(at) / f64::from(long);
+                let spot = [from[0] + (x * part).round() as i32, from[1] + (y * part).round() as i32];
+                if at < lit {
+                    picture.fill(spot[0], spot[1], 2, 2, Tone::Snow);
+                } else if chosen || at % 4 == 0 {
+                    picture.set(spot[0], spot[1], if chosen { Tone::Glacier } else { Tone::Shade });
+                }
+            }
+        }
+    }
+
+    /// Trails: each star has run as far as its chain is learnt.
+    fn draw_trails(&self, picture: &mut Picture, layout: &Layout, states: &[State; ALL]) {
+        for (at, [far, _]) in layout.cells.iter().enumerate() {
+            let y = layout.ground.at[1];
+            let down = |id: usize| layout.spots[id].at[1] - y;
+            let ids = chain(at);
+            let start = down(ids.start) + 2 * layout.spots[ids.start].radius;
+            let chosen = at == self.chain();
+            let rest = if chosen { Tone::Glacier } else { Tone::Shade };
+            let way = |step: i32| (chosen || step % 4 < 2).then_some((1, rest));
+            still::arc(picture, layout.ground.at, *far, [start, down(ids.end - 1)], way);
+            let mut from = start;
+            for id in ids {
+                let lit = self.lit(id, states[id]);
+                let to = from + (f64::from(down(id) - from) * lit) as i32;
+                let first = from == start;
+                let light = |step: i32| match step {
+                    0..8 if first => Some((1, Tone::Glacier)),
+                    _ => Some((3, Tone::Snow)),
+                };
+                still::arc(picture, [layout.ground.at[0] - 1, y - 1], *far, [from, to], light);
+                from = down(id);
+            }
+        }
+    }
+
+    /// Suns: the one in hand with the ways of its skills, the others far away.
+    fn draw_suns(&self, picture: &mut Picture, layout: &Layout, states: &[State; ALL], seconds: f64) {
+        for (at, middle) in layout.cells.iter().enumerate() {
+            let near = at == self.chain();
+            for id in chain(at).filter(|_| near) {
+                still::orbit(picture, *middle, layout.spots[id].at, states[id] == State::Learnt);
+            }
+            // The seventh is a plain one, as all that are far.
+            let star = if near { star(at) } else { star(0) };
+            let radius = match star {
+                _ if !near => 5.0,
+                // Two go around each other: they need more room.
+                Star::Two => f64::from(layout.ground.radius) * 0.6,
+                _ => f64::from(layout.ground.radius),
+            };
+            draw_star(picture, star, *middle, radius, seconds);
+        }
+    }
+
+    /// Meteors: their tails. One that falls has the brightest.
+    fn draw_meteors(&self, picture: &mut Picture, layout: &Layout, states: &[State; ALL]) {
+        let falls = self.moment.as_ref().filter(|moment| moment.ms < HITS).map(|moment| moment.id);
+        let mut learnt = self.learnt;
+        if let Some(id) = falls {
+            learnt[NODES[id].chain] -= 1;
+        }
+        let bright = |id: usize| falls == Some(id) || states[id] == State::Open;
+        still::tails(picture, layout, &learnt, bright);
     }
 
     /// Organ: a column for each chain, as high as what is learnt of it.
@@ -1111,6 +1225,13 @@ impl Tree {
             State::Dear(_) => (Tone::Night, Tone::Glacier, Tone::Glacier),
             State::Closed(_) | State::Missing => (Tone::Night, Tone::Shade, Tone::Shade),
         };
+        // A small one has no sign: it is a spot of its state.
+        let face = match state {
+            _ if spot.radius >= 10 => face,
+            State::Dear(_) => Tone::Glacier,
+            State::Closed(_) | State::Missing => Tone::Shade,
+            _ => face,
+        };
         let [x, y] = spot.at;
         let x = x + self.shaken.filter(|_| chosen).map_or(0, motion::shake);
         let larger = if spot.radius > 12 { LARGER } else { 1 };
@@ -1121,7 +1242,8 @@ impl Tree {
             if moment.was[id] != state && moment.ms >= at { moment.ms - at } else { f64::INFINITY }
         });
         let opened = self.moment.as_ref().is_some_and(|moment| matches!(moment.was[id], State::Closed(_)));
-        let since = self.swapped.unwrap_or(since);
+        let swaps = look() == 0 || NODES[id].chain == self.chain();
+        let since = self.swapped.filter(|_| swaps).unwrap_or(since);
         if self.swapped.is_none() && since < 400.0 && (opened || state == State::Learnt) {
             let out = radius + 2 + (since / 30.0) as i32;
             ring(picture, [x, y], out, if since < 200.0 { Tone::Snow } else { Tone::Glacier });
@@ -1217,13 +1339,13 @@ fn ring(picture: &mut Picture, [x, y]: [i32; 2], radius: i32, tone: Tone) {
 }
 
 /// The light of the hit runs over the screen.
-fn draw_ring(picture: &mut Picture, [x, y]: [i32; 2], ms: f64) {
+fn draw_ring(picture: &mut Picture, [x, y]: [i32; 2], ms: f64, most: f64) {
     if !(0.0..520.0).contains(&ms) {
         return;
     }
     for (late, tone) in [(0.0, Tone::Snow), (90.0, Tone::Glacier), (180.0, Tone::Shade)] {
         let far = 10.0 + (ms - late) * 0.3;
-        if ms < late {
+        if ms < late || far > most {
             continue;
         }
         let many = (far * 6.3) as i32;
@@ -1358,6 +1480,18 @@ pub(crate) const SCENES: &[Scene] = &[
     ("organ-start", || scene(Some(1), At::Start)),
     ("organ-middle", || scene(Some(1), At::Middle)),
     ("organ-all", || scene(Some(1), At::End)),
+    ("chart-start", || scene(Some(3), At::Start)),
+    ("chart-middle", || scene(Some(3), At::Middle)),
+    ("chart-all", || scene(Some(3), At::End)),
+    ("trails-start", || scene(Some(4), At::Start)),
+    ("trails-middle", || scene(Some(4), At::Middle)),
+    ("trails-all", || scene(Some(4), At::End)),
+    ("suns-start", || scene(Some(5), At::Start)),
+    ("suns-middle", || scene(Some(5), At::Middle)),
+    ("suns-all", || scene(Some(5), At::End)),
+    ("meteors-start", || scene(Some(6), At::Start)),
+    ("meteors-middle", || scene(Some(6), At::Middle)),
+    ("meteors-all", || scene(Some(6), At::End)),
     ("hive-start", || scene(Some(2), At::Start)),
     ("hive-middle", || scene(Some(2), At::Middle)),
     ("hive-all", || scene(Some(2), At::End)),
@@ -1373,6 +1507,12 @@ mod tests {
     /// No name touches another one, a skill or an edge, whatever is in hand, on all three.
     #[test]
     fn names_stand_apart_on_every_screen() {
+        let looks: Vec<_> = (0..7).map(|look| std::thread::spawn(move || faults(look))).collect();
+        let wrong: Vec<_> = looks.into_iter().flat_map(|look| look.join().unwrap()).collect();
+        assert!(wrong.is_empty(), "{} faults\n{}", wrong.len(), wrong[..wrong.len().min(40)].join("\n"));
+    }
+
+    fn faults(look: usize) -> Vec<String> {
         let learnt =
             "skills red rank2 rank3 panels crossing again drill harvest deep tower high\nlearnt red rank2";
         let first = hand::land(&format!("{}\n{learnt}\nstore 40 13 7", hand::RED));
@@ -1390,14 +1530,13 @@ mod tests {
             (2532, 1082, 3.0, 0.0, 21.0),
         ];
         let mut wrong = Vec::new();
-        for (look, (width, height, density, above, below)) in
-            (0..3).flat_map(|look| screens.map(|screen| (look, screen)))
-        {
+        for (width, height, density, above, below) in screens {
             LOOK.set(look);
             let screen = Screen { width, height, density, covered: [above, 0.0, below, 0.0] };
             let zones = Zones::new(&screen);
             for id in 0..ALL {
                 let mut tree = Tree::with(Some(id), Own { found: [true; ALL], ..Own::default() });
+                tree.step(&game, &zones, 1.0, true);
                 tree.step(&game, &zones, 1.0, true);
                 let mut picture = screen.picture();
                 let plan = Plan::new(&zones);
@@ -1432,7 +1571,7 @@ mod tests {
                 }
             }
         }
-        assert!(wrong.is_empty(), "{} faults\n{}", wrong.len(), wrong[..wrong.len().min(40)].join("\n"));
+        wrong
     }
 }
 

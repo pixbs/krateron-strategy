@@ -19,7 +19,7 @@ const BELT: usize = 26;
 pub(crate) const SMALL: f64 = 10.;
 /// What burns in the middle of a galaxy.
 #[derive(Clone, Copy, PartialEq, Eq)]
-enum Star {
+pub(crate) enum Star {
     Sun,
     /// Two suns that circle each other.
     Two,
@@ -27,8 +27,13 @@ enum Star {
     Hole,
 }
 
+/// What burns in the middle of a galaxy, or a sun where there is none.
+pub(crate) fn star(galaxy: usize) -> Star {
+    galaxies().get(galaxy).map_or(Star::Sun, |_| star_of(galaxy).0)
+}
+
 /// The star of a galaxy, and its radius where there is room for it.
-fn star(galaxy: usize) -> (Star, f64) {
+fn star_of(galaxy: usize) -> (Star, f64) {
     match galaxies()[galaxy].id.as_str() {
         "tuff" => (Star::Sun, 15.),
         "obsidian" => (Star::Hole, 16.),
@@ -264,7 +269,7 @@ impl Space {
         }
         for (planet, rank) in own.iter().zip(ranks).filter(|_| last > 0) {
             let turn = turns.iter().position(|one| one == planet).unwrap_or(0);
-            let inner = if star(galaxy).0 == Star::Hole { 0.62 } else { 0.52 };
+            let inner = if star_of(galaxy).0 == Star::Hole { 0.62 } else { 0.52 };
             let part = mix(inner, 1., rank as f64 / last as f64);
             self.orbits[*planet] = [part, 0.06 + turn as f64 / own.len() as f64];
         }
@@ -367,7 +372,7 @@ impl Space {
 
     /// The radius of a star, seen from so far. No orbit lies in its rings.
     fn radius(&self, galaxy: usize, zoom: f64) -> f64 {
-        let (star, most) = star(galaxy);
+        let (star, most) = star_of(galaxy);
         let orbits = within(galaxy).flat_map(|planet| self.orbit(planet));
         let inner = orbits.fold(f64::MAX, f64::min) - 2.;
         // From far away it stays large enough to be told from the others.
@@ -376,7 +381,7 @@ impl Space {
 
     /// How far the star of a galaxy reaches with its rings.
     pub fn glow(&self, galaxy: usize, zoom: f64) -> f64 {
-        self.radius(galaxy, zoom) * star(galaxy).0.reach() + 1.
+        self.radius(galaxy, zoom) * star_of(galaxy).0.reach() + 1.
     }
 
     /// All but the planets. `sun` tells how each galaxy stands, the last two how free play and the weekly planet do.
@@ -415,7 +420,7 @@ impl Space {
             let reach = picture.width as i32 + picture.height as i32;
             if zoom < 3. && x.abs().max(y.abs()) < 2 * reach {
                 let radius = self.radius(galaxy, zoom);
-                draw_star(picture, star(galaxy).0, [x + aside, y], radius, seconds);
+                draw_star(picture, star_of(galaxy).0, [x + aside, y], radius, seconds);
             }
         }
         self.draw_free(picture, camera, seconds, free);
@@ -513,7 +518,7 @@ pub(crate) fn draw_stars(picture: &mut Picture, camera: &Camera, seconds: f64) {
     }
 }
 
-fn draw_star(picture: &mut Picture, star: Star, [x, y]: [i32; 2], radius: f64, seconds: f64) {
+pub(crate) fn draw_star(picture: &mut Picture, star: Star, [x, y]: [i32; 2], radius: f64, seconds: f64) {
     match star {
         Star::Sun => draw_sun(picture, [x, y], radius, seconds),
         Star::Hole => draw_hole(picture, [x, y], radius, seconds),

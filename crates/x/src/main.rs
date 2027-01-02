@@ -57,6 +57,7 @@ fn main() -> ExitCode {
             "towers_on_free_planets",
         ]),
         ["look", scene, ref rest @ ..] => look(scene, rest),
+        ["sheet", size, at] => sheet(size, at),
         ["moment", scene, size, control] => moment(scene, size, control),
         ["words"] => {
             languages().for_each(|language| println!("{language}: {}", state(&game::prove(language))));
@@ -186,6 +187,27 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
         println!(".look/{scene}-{ending}.png");
     }
     Ok(())
+}
+
+/// The four skies that stand still, side by side.
+fn sheet(size: &str, at: &str) -> Outcome {
+    let mut all: Option<kit::Picture> = None;
+    for (i, look) in ["chart", "trails", "suns", "meteors"].into_iter().enumerate() {
+        let mut game = Game::scene(&format!("{look}-{at}")).ok_or("no such scene")?;
+        game.input(Input::Still(true));
+        game.input(Input::Screen(screen(size)?));
+        (0..3).for_each(|_| drop(game.frame(0.05)));
+        let one = game.picture();
+        let mut wide =
+            all.unwrap_or_else(|| kit::Picture::new(one.width * 2, one.height * 2, kit::Tone::Night));
+        for (k, tone) in one.tones.iter().enumerate() {
+            let (x, y) = (k % one.width + i % 2 * one.width, k / one.width + i / 2 * one.height);
+            wide.set(x as i32, y as i32, *tone);
+        }
+        all = Some(wide);
+    }
+    let file = root().join(format!(".look/sheet-{size}-{at}.png"));
+    fs::write(file, png::write(&all.expect("four pictures"), 2)).map_err(|why| why.to_string())
 }
 
 /// A control is pressed, and a picture every 0.17 seconds after it.

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <title>Krateron: skills as a sky</title>
-    <meta name="claude:search" content="A playable sketch of the strategy game Krateron, in pixel art. Its skill tree is a sky: the chains of skills are constellations around a planet. One learns skills for ore in a running match and switches between three ways in which the sky turns.">
+    <meta name="claude:search" content="A playable sketch of the strategy game Krateron, in pixel art. Four versions of its skill tree in space: meteors that fall onto the planet, a star chart, star trails around the planet, and seven suns. One learns skills for ore in a running match and switches between the versions.">
     <meta name="description" content="Turn-based strategy on a small planet of ice and basalt.">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#5f98a8">
@@ -19,16 +19,16 @@
       html:not([data-ready]) canvas { visibility: hidden; }
       /* The game's controls once more as real buttons, unseen: for screen readers and the keyboard. */
       #controls { position: fixed; top: 44px; left: 0; transform: translateZ(0); }
-      nav { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex; justify-content: center; gap: 20px; background: #211f50; }
+      nav { position: fixed; top: 0; left: 0; right: 0; height: 44px; display: flex; justify-content: center; gap: 10px; background: #211f50; }
       nav div { display: flex; }
-      nav button { font: 600 14px system-ui, sans-serif; min-width: 44px; padding: 0 9px; border: 0; color: #8fbac4; background: none; cursor: pointer; }
+      nav button { font: 600 13px system-ui, sans-serif; min-width: 32px; padding: 0 7px; border: 0; color: #8fbac4; background: none; cursor: pointer; }
       nav button[aria-pressed=true] { color: #0c0a1e; background: #eff9f7; }
       nav button:focus-visible { outline: 2px solid #eff9f7; outline-offset: -4px; }
       #controls button { position: fixed; margin: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
     </style>
   </head>
   <body>
-    <nav><div id="looks"><button>Soft</button><button>Still</button><button>Before</button></div><div id="moments"><button>Start</button><button>Middle</button><button>All</button></div></nav>
+    <nav><div id="looks"><button>Meteors</button><button>Chart</button><button>Trails</button><button>Suns</button></div><div id="moments"><button>Start</button><button>Middle</button><button>All</button></div></nav>
     <canvas id="picture" tabindex="0" role="application" aria-label="Krateron"></canvas>
     <div id="controls"></div>
     <script type="module" src="shell.js"></script>

@@ -49,6 +49,7 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], wide: &[f64; CHAINS.l
         planet: [middle, ground],
         ground: Ground { at: [middle, ground + planet], radius: planet },
         cells: feet.collect(),
+        words: Vec::new(),
     }
 }
 

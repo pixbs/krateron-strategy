@@ -53,5 +53,6 @@ pub(super) fn layout([left, top, width, height]: [i32; 4]) -> Layout {
         planet,
         ground: Ground { at: planet, radius: half - 4 },
         cells: FREE.map(at).into_iter().chain([at([1, 0])]).collect(),
+        words: Vec::new(),
     }
 }

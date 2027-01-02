@@ -223,9 +223,9 @@ impl Game {
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 
-    /// How the sky of the skills turns: 0 soft, 1 the stars stand still, 2 as it was first. Its screen opens.
+    /// Another version of the skills. Their screen opens.
     pub fn sketch(&mut self, look: usize) {
-        play::skills::sketch_sky(look);
+        play::skills::sketch(look);
         self.shared.stale = true;
     }
 

@@ -75,6 +75,7 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], turn: f64) -> Layout 
         planet: [x, y],
         ground: Ground { at: [x, y], radius: planet as i32 },
         cells: Vec::new(),
+        words: Vec::new(),
     }
 }
 
