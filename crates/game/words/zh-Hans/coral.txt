@@ -17,7 +17,7 @@ planet.121.win.2.hood: 都没人看我。
 planet.121.win.3.plug: 对方问，多少钱。请稍等，为您转接懂行的。
 planet.121.win.4.ring: 不。家里。请您转我们家里。
 planet.121.again.1.plug: 对方说：雕像回来了，底座一直给您留着。我说您高兴坏了。
-planet.121.hardstart.1.plug: 对方说：展览延长，客人翻倍。这回评论家先到。
+planet.121.hardstart.1.plug: 对方说：展览延长，客人更多。这回，评论家马上就到。
 planet.121.visit.1.plug: 底座一直空着，等您回来。|论站着不动，谁也比不过您。
 
 planet.122: 看房

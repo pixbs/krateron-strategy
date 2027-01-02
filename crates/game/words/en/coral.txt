@@ -30,7 +30,8 @@ planet.121.win.2.hood: Nobody looked at me.
 planet.121.win.3.plug: They ask what it costs. One moment. I connect you with somebody who knows.
 planet.121.win.4.ring: No. Home. Connect us with home.
 planet.121.again.1.plug: They say the statue is back. They have kept the plinth free. I said you are delighted.
-planet.121.hardstart.1.plug: They say the exhibition is extended. Twice the guests. This time the critics come first.
+# "At once": in round 2, together with the admirers. The first time they came late.
+planet.121.hardstart.1.plug: They say the exhibition is extended. More guests. This time the critics come at once.
 planet.121.visit.1.plug: They kept your plinth free.|Nothing else stands so still.
 
 planet.122: The viewing

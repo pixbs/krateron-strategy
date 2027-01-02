@@ -39,7 +39,7 @@ planet.126.win.2.ring: Ya lo dije yo.
 planet.126.win.3.other: Sabes guiar. Mi líder todavía estaría explicando cómo se hace.
 planet.126.win.4.hood: Ya no los distingo. Voy a hacer lo que no diga ninguno de los dos.
 planet.126.again.1.other: Este ya está contado. O era el otro. Siéntate. Repetimos los dos, por si acaso.
-planet.126.hardstart.1.other: El recuento falló por una aguja. Mi gente dice que fue en tu lado. Media franja ya está llena de paneles.
+planet.126.hardstart.1.other: El recuento falló por una aguja. Mi gente dice que fue en tu lado. Ya han empezado a llenar la franja de paneles.
 planet.126.visit.1.other: Contado. O quizá era el otro.|Ven a ayudar.
 
 planet.127: Izquierda y derecha
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Gemelos.
 planet.127.win.3.ring: Les quitaste lo mismo a los dos. Nadie puede decir que tomamos partido.
 planet.127.win.4.other: Eso iba a decir yo.
 planet.127.again.1.other: Izquierda y derecha siguen contando una contra la otra. Te piden que vuelvas a ponerte en medio. Justo en medio.
-planet.127.hardstart.1.other: Hicieron las paces. Ahora las dos mitades cuentan desde la izquierda. Hacia ti.
+planet.127.hardstart.1.other: Hicieron las paces. Las dos mitades aprendieron el Rango 2. Cada una dice que fue la primera.
 planet.127.visit.1.other: Izquierda 2106. Derecha 2106.|Siguen sin hablarse.
 
 planet.128: La que sobra
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Aquí también tienes la habilidad Cantera. Si pisas ju
 planet.128.start.5.other: Tómalo al principio.
 planet.128.midway.1.other: El centro volvió a crecer. Otra vez son 4213. Acababan de ponerse de acuerdo en un número.
 planet.128.win.1.other: El centro está contado: 4212. La tercera mitad dice: unas cuatro mil, ya lo dijimos. Todos tienen razón, así que dejaron de contar.
-planet.128.win.2.other: Llévate los colores de nuestro hielo para tu tienda. Rojo granate. Ocho tonos. Los conté.
+planet.128.win.2.other: Los colores de nuestro hielo ya están en la tienda. Rojo granate. Ocho tonos. Los conté.
 planet.128.win.3.ring: Ese era mi plan.
 planet.128.win.4.other: Ese era mi plan.
 planet.128.win.5.hood: ¿Había un plan?

@@ -35,7 +35,7 @@ learnt blue rank2 bright
 spread 5
 goal land 60 turns 3
 stock red 8 6
-stock blue 2 0
+stock blue 2 6
 rival blue random hostility 40
 race blue keep saucer
 ground moss

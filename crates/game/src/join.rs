@@ -100,6 +100,8 @@ impl Save {
         self.later.lines.append(&mut other.later.lines);
         self.later.found.append(&mut other.later.found);
         self.played = self.played.max(other.played);
+        self.sky = self.sky.max(other.sky);
+        self.go_on();
     }
 
     /// The won planets by what stands behind `won`, those of a later version too.

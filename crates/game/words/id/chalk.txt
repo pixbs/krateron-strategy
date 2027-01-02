@@ -32,7 +32,7 @@ planet.85.start.2.hood: Bolong semua.
 planet.85.start.3.level: Yang meragukan ternyata banyak. Sekarang tinggal 45. Masih ganjil.
 planet.85.start.4.ring: Inilah sisa planet kita: benang di antara lubang. Di kedua pihak, ada bagian yang hanya tersambung lewat satu petak. Jaga petak itu.
 planet.85.midway.1.level: Mungkin yang ini.
-planet.85.midway.2.ring: Satu petak, dan lahan kita jadi dua. Sekarang masing-masing punya markas dan simpanan sendiri.
+planet.85.midway.2.ring: Dia mengincar petak penyambung kita. Kalau tak ada yang berjaga, lahan kita kini jadi dua, dengan markas dan simpanan sendiri-sendiri.
 planet.85.midway.3.ring: Lahannya juga bergantung pada satu petak di sana-sini. Rebut satu, dan semua di belakangnya terputus.
 planet.85.win.1.level: Anda memutus lahan saya dengan satu petak. Satu petak.
 planet.85.win.2.level: Dari dulu saya bilang, satu petak itu penting. Tidak ada yang mendengarkan.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Kalau berlebih, buat aku saja.
 planet.86.start.3.level: Biar saya yang mengambilnya. Dan satu lagi, untuk berjaga-jaga.
 planet.86.start.4.ring: Satu, dan satu untuk berjaga-jaga. Jadi dua. Ganjil dikurangi dua tetap ganjil.
 planet.86.start.5.level: Bisa juga dilihat begitu.
-planet.86.claim.1.ring: Di sini tak ada petak bebas. Siapa merebut lebih dari separuh dan mempertahankannya, menang. Unggul satu petak sudah cukup.
+planet.86.claim.1.ring: Di sini tak ada petak bebas. Siapa merebut lebih dari separuh planet dan mempertahankannya, menang. Separuh lebih satu petak pun cukup.
 planet.86.midway.1.level: Petak Anda lebih banyak daripada petak saya. Itu tidak rata. Saya ambil kembali satu.
 planet.86.midway.2.ring: Dia menyamakan kedudukan. Usahakan unggul dua petak. Jadi kalau dia ambil satu, tidak apa-apa.
 planet.86.win.1.level: Petak Anda lebih banyak. Petak saya lebih sedikit. Tidak ada yang rata di sini.

@@ -5,7 +5,7 @@ galaxy.jet: Batu jet
 galaxy.jet.loss.1.lamp: Anda mau pulang? Tolong tutup pintunya. Pelan-pelan.
 
 planet.53: Dermaga gelap
-planet.53.card: Mercusuar tanpa cahaya.|Cari dermaganya dalam gelap.
+planet.53.card: Mercusuar tanpa cahaya.|Rebut lahannya dalam gelap.
 planet.53.start.1.ring: Seluruh galaksi ini gelap. Menurut peta ada mercusuar di sini, tapi aku tak melihat cahaya.
 planet.53.start.2.lamp: Lampunya menyala. Hanya saja ke arah dalam. Saya sedang membaca. Mohon tenang.
 planet.53.start.3.hood: Lalu kapal-kapalnya bagaimana?
@@ -31,8 +31,8 @@ planet.54.card: Mereka tidur sampai terang.|Tak pernah terang. Pelan.
 planet.54.start.1.lamp: Tolong pelan-pelan. Jalan ke tangga saya melewati sif siang, dan mereka sedang tidur.
 planet.54.start.2.hood: Tidur? Sejak kapan?
 planet.54.start.3.lamp: Mereka mulai bekerja kalau hari sudah terang. Sudah sembilan puluh tahun mereka menunggu. Setia sekali.
-planet.54.start.4.lamp: Kalau dua perlima planet ini Anda rebut, mereka bangun. Dulu pernah sekali. Waktu itu mereka jengkel.
-planet.54.start.5.ring: Kalau begitu, pilih dua perlima pertama baik-baik. Setelah itu mereka menyerang kita dari tiga tempat sekaligus.
+planet.54.start.4.lamp: Kalau dua perlima planet ini Anda rebut, mereka bangun. Kalau Anda terlalu lama, juga. Dulu pernah sekali. Waktu itu mereka jengkel.
+planet.54.start.5.ring: Dua perlima itu 14 petak. Pilih baik-baik. Setelah itu mereka menyerang kita dari tiga tempat sekaligus.
 planet.54.midway.1.lamp: Nah, mereka jadi bangun gara-gara Anda.
 planet.54.midway.2.hood: Mereka bertanya apa ini sudah pagi. Ada yang mau menjawab?
 planet.54.midway.3.ring: Belum, dan mereka jengkel. Pertahankan yang sudah kita rebut.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Memangnya ada berapa pagi?
 planet.54.win.3.lamp: Dua. Kata mereka, yang ini lebih buruk.
 planet.54.again.1.lamp: Pelan-pelan. Mereka baru saja tidur lagi.
 planet.54.hardstart.1.lamp: Sekarang mereka mudah terbangun. Selalu ada satu yang berjaga.
-planet.54.hardstart.2.ring: Berarti seperempat planet saja sudah membangunkan mereka, bukan lagi dua perlima.
+planet.54.hardstart.2.ring: Berarti seperempat planet saja sudah membangunkan mereka: 9 petak, bukan 14. Kalau kita terlalu lama, kali ini mereka bangun lebih awal.
 planet.54.visit.1.lamp: Mereka masih membicarakan|pagi itu. Sambil tidur.
 
 planet.55: Tangga

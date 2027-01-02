@@ -3,9 +3,9 @@ galaxy.pumice: Bimsstein
 galaxy.pumice.loss.1.pilot: Hier spricht Ihr Pilot. Wir haben eine kleine Verspätung. Vielen Dank für Ihr Verständnis.
 
 planet.71: Auf Kurs
-planet.71.card: Flugzeug im Acker, Fluss im|Weg. Der Pilot ist auf Kurs.
+planet.71.card: Paket dabei, Fluss im Weg.|Der Pilot ist auf Kurs.
 planet.71.start.1.pilot: Hier spricht Ihr Pilot. Wir sind genau dort gelandet, wo ich es geplant habe. Bitte bewahren Sie Ruhe.
-planet.71.start.2.ring: Ihr Flugzeug steht mitten auf unserem Weg. Und die Leute, denen dieser Acker gehört, wollen es loswerden.
+planet.71.start.2.ring: Sie sind mitten auf unserem Weg gelandet. Und die Leute, denen dieser Acker gehört, wollen Sie loswerden.
 planet.71.start.3.pilot: Eine kurze Landung. Ich habe ein Paket an Bord, und es kommt heute an. Ich bin auf Kurs.
 planet.71.start.4.hood: Dann heb doch ab.
 planet.71.start.5.pilot: Ich brauche eine Startbahn: 60 % dieses Planeten, 3 Züge lang. Ich nehme gern drei Anläufe.

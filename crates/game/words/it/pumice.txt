@@ -3,9 +3,9 @@ galaxy.pumice: Pomice
 galaxy.pumice.loss.1.pilot: Vi parla il vostro pilota. Abbiamo un lieve ritardo. Vi ringrazio per la pazienza.
 
 planet.71: Rotta giusta
-planet.71.card: Un aereo nel campo, un fiume|in mezzo. La rotta è giusta.
+planet.71.card: Un pilota e un pacco, un fiume|in mezzo. La rotta è giusta.
 planet.71.start.1.pilot: Vi parla il vostro pilota. Siamo atterrati esattamente dove avevo previsto. Vi prego di mantenere la calma.
-planet.71.start.2.ring: Il suo aereo è caduto proprio sulla nostra strada. E la gente di questo campo lo vuole via di qui.
+planet.71.start.2.ring: Lei è venuto giù proprio sulla nostra strada. E la gente di questo campo vuole che se ne vada.
 planet.71.start.3.pilot: Un breve atterraggio. Ho un pacco a bordo, e arriva oggi. La rotta è giusta.
 planet.71.start.4.hood: Allora decolla.
 planet.71.start.5.pilot: Mi serve una pista: il 60% di questo pianeta, per 3 turni. Mi piace avere tre tentativi.

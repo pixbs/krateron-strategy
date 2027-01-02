@@ -31,7 +31,7 @@ planet.103.card: Aynı gün. Ama göl|geceleyin dondu.
 planet.103.start.1.hood: Tayfamı aradım. Eve yarın dönüyorlarmış.
 planet.103.start.2.ring: Bunu dün de söyledin. Kelimesi kelimesine.
 planet.103.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
-planet.103.start.4.ring: Yine aynı gün. Tek bir fark var: gece gölün ortası dondu. O yol kısa. Onlar için de.
+planet.103.start.4.ring: Yine aynı gün. Bir şeyler farklı: gece gölün ortası dondu. O yol kısa. Onlar için de.
 planet.103.midway.1.ring: Öğle vakti. Şimdi doğu kıyısına iki birimleri geliyor, tabii orada duran biri yoksa.
 planet.103.midway.2.hood: Başka birimlerim de varmış. Bana söyleyen olmadı.
 planet.103.midway.3.ring: Ben söyledim. Az önce.
@@ -49,7 +49,7 @@ planet.104.card: Aynı gün. Artık ezbere|biliyorlar, daha da hızlılar.
 planet.104.start.1.hood: Tayfamı aradım. Eve yarın dönüyorlarmış.
 planet.104.start.2.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
 planet.104.start.3.hood: Bunu daha önce de söylemedi mi?
-planet.104.start.4.ring: Tek bir fark var. Bu günü ezbere biliyorlar: bir birimleri yürüyor, sonra 3 enerjiyle bir kez daha yürüyor.
+planet.104.start.4.ring: Bir şeyler farklı. Bu günü ezbere biliyorlar: bir birimleri yürüyor, sonra 3 enerjiyle bir kez daha yürüyor.
 planet.104.start.5.ring: Enerji topraklarından geliyor, en çok da o üç panelden. Önce panelleri al.
 planet.104.midway.1.ring: Öğle vakti.
 planet.104.midway.2.hood: Şimdi doğu kıyısına başka birimlerim de geliyor.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: O gün çok hızlıydı. Az kalsın|öğleyi kaçır�
 planet.105: Bugün, bir kez daha
 planet.105.card: Aynı gün. Ama sen onların|evinde uyanıyorsun.
 planet.105.start.1.hood: Tayfamı aradım. Eve yar... Biz niye onların evindeyiz?
-planet.105.start.2.ring: Tek bir fark var. Bugün biz onların kıyısında uyandık, onlar bizimkinde.
+planet.105.start.2.ring: Bir şeyler farklı. Bugün biz onların kıyısında uyandık, onlar bizimkinde.
 planet.105.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
 planet.105.start.4.hood: Üç panel. Göl manzarası. Tayfamın keyfi yerindeymiş. Daha sık uğramalıyım.
 planet.105.midway.1.needle: Öğle vakti. Doğu kıyısında nöbet değişiyor.
@@ -87,7 +87,7 @@ planet.106.card: Aynı gün, vakit de geç.|6. turda iğne atlıyor.
 planet.106.start.1.hood: Tayfamı aradım. Eve...
 planet.106.start.2.ring: Yarın. Biliyorum. Bu, kayıt beş. Saydım.
 planet.106.start.3.needle: Kayıttayız. Çıt çıkmasın, lütfen. Buzda bir gün, kayıt bir.
-planet.106.start.4.ring: Tek bir fark var: vakit geç. 6. turda iğne geriye atlıyor, onların sabahı yeniden geliyor.
+planet.106.start.4.ring: Bir şeyler farklı: vakit geç. 6. turda iğne geriye atlıyor, onların sabahı yeniden geliyor.
 planet.106.start.5.ring: O zaman birimleri yine uyandıkları yerde durur, tabii orada zaten biri yoksa. Sen orada ol.
 planet.106.midway.1.hood: Öğle vakti. Doğu kıyısında başka birimlerim de var.
 planet.106.midway.2.ring: Hatırladın.

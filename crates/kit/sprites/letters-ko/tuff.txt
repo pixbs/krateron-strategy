@@ -718,6 +718,21 @@ nnnnnn...nn
 .nnnnnnnnn.
 ...........
 
+데 11 13
+...........
+nnnnn.nn.nn
+nn....nn.nn
+nn....nn.nn
+nn....nn.nn
+nn..nnnn.nn
+nn....nn.nn
+nn....nn.nn
+nn....nn.nn
+nn....nn.nn
+nnnnn.nn.nn
+......nn.nn
+...........
+
 도 11 13
 ...........
 .nnnnnnnnn.

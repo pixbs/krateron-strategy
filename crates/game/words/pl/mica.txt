@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Znaleziono światło. Kolor: czerwony. Wyłączyć �
 planet.62: Okno
 planet.62.card: Jedno światło wciąż się pali,|bo ktoś może wrócić. Do czasu.
 planet.62.start.1.machine: Jedno światło włączone. Powód: ktoś może wrócić do domu.
-planet.62.start.2.machine: Znaleziono rozkaz: wyłączyć światła. Rozkaz w toku. Czas dla tego światła: 5 tur.
+planet.62.start.2.machine: Znaleziono rozkaz: wyłączyć światła. Rozkaz w toku. Czas dla tego światła: 4 tury.
 planet.62.start.3.hood: No to odwołaj ten rozkaz.
 planet.62.start.4.machine: Odwołanie rozkazu: użyć wyłącznika. Wyłącznik nie zginął. Miejsce wyłącznika: nieznane.
 planet.62.start.5.machine: Znaleziono nowe światło. Kolor: czerwony. Rozkaz: wyłączyć światła. Ekipa w drodze.
-planet.62.start.6.ring: To światło ma się palić, ale żywi dwie wysokie wieże: przez 5 tur nikt nie podejdzie pod wzgórze. A ekipa chce wyłączyć i nas.
+planet.62.start.6.ring: To światło ma się palić, ale żywi dwie wysokie wieże: przez 4 tury nikt nie podejdzie pod wzgórze. A ekipa chce wyłączyć i nas.
 planet.62.midway.1.machine: Wyłączyć światła: wykonano. Dobrze.
 planet.62.midway.2.machine: Meldunek z wież: brak światła. Powód: światła wyłączone. Rozkaz brzmiał: wyłączyć światła. Dobrze.
 planet.62.midway.3.ring: Nie mają już paneli i żadna wieża nas nie zatrzyma. Teraz zajmij wzgórze.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Dała nam coś. Chyba nas lubi.
 planet.62.win.5.machine: Znaleziono nieznany obiekt. Kształt: płaszcz. To nie wyłącznik.
 planet.62.again.1.machine: Światło było włączone. Światło jest wyłączone. Goście ci sami.
 planet.62.hardstart.1.machine: Światło naprawione. Światło włączone.
-planet.62.hardstart.2.machine: Rozkaz w toku: wyłączyć światła. Pozostało: 8 tur.
-planet.62.hardstart.3.ring: Światło naprawiła, a rozkaz zostawiła. Tym razem wzgórze jest zamknięte przez 8 tur.
+planet.62.hardstart.2.machine: Rozkaz w toku: wyłączyć światła. Pozostało: 7 tur.
+planet.62.hardstart.3.ring: Światło naprawiła, a rozkaz zostawiła. Tym razem wzgórze jest zamknięte przez 7 tur.
 planet.62.visit.1.machine: Światło: brak. Goście: byli.|Kartka: drzwi nie zamykać.
 
 planet.63: Poszukiwania

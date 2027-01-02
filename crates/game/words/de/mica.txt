@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Licht gefunden, Farbe: Rot. Licht aus. Befehl ausgef
 planet.62: Das Fenster
 planet.62.card: Ein Licht bleibt an, falls|jemand heimkommt. Noch.
 planet.62.start.1.machine: Ein Licht ist an. Grund: Es könnte jemand heimkommen.
-planet.62.start.2.machine: Befehl gefunden: Licht aus. Befehl läuft. Restzeit für dieses Licht: 5 Runden.
+planet.62.start.2.machine: Befehl gefunden: Licht aus. Befehl läuft. Restzeit für dieses Licht: 4 Runden.
 planet.62.start.3.hood: Dann stopp den Befehl.
 planet.62.start.4.machine: Zum Stoppen: Schalter benutzen. Schalter ist nicht verloren. Ort des Schalters: unbekannt.
 planet.62.start.5.machine: Neues Licht gefunden. Farbe: Rot. Befehl: Licht aus. Trupp ist unterwegs.
-planet.62.start.6.ring: Das Licht soll anbleiben, aber es füttert zwei Hochtürme: 5 Runden lang kommt keiner an den Hügel. Der Trupp hält auch uns für Licht.
+planet.62.start.6.ring: Das Licht soll anbleiben, aber es füttert zwei Hochtürme: 4 Runden lang kommt keiner an den Hügel. Der Trupp hält auch uns für Licht.
 planet.62.midway.1.machine: Licht aus. Befehl ausgeführt. Gut.
 planet.62.midway.2.machine: Türme melden: kein Licht. Grund: Licht ist aus. Befehl war: Licht aus. Gut.
 planet.62.midway.3.ring: Ihre Solarzellen sind weg, und kein Turm hält uns mehr auf. Jetzt nimm den Hügel.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Sie hat uns etwas geschenkt. Ich glaube, sie mag uns.
 planet.62.win.5.machine: Unbekanntes Ding gefunden. Form: Umhang. Es ist nicht der Schalter.
 planet.62.again.1.machine: Licht war an. Licht ist aus. Besucher sind dieselben.
 planet.62.hardstart.1.machine: Licht ist repariert. Licht ist an.
-planet.62.hardstart.2.machine: Befehl läuft: Licht aus. Restzeit: 8 Runden.
-planet.62.hardstart.3.ring: Sie hat das Licht repariert und den Befehl behalten. Diesmal ist der Hügel 8 Runden lang zu.
+planet.62.hardstart.2.machine: Befehl läuft: Licht aus. Restzeit: 7 Runden.
+planet.62.hardstart.3.ring: Sie hat das Licht repariert und den Befehl behalten. Diesmal ist der Hügel 7 Runden lang zu.
 planet.62.visit.1.machine: Licht: aus. Besucher: waren da.|Zettel: Tür offen lassen.
 
 planet.63: Die Suche

@@ -32,7 +32,7 @@ planet.85.start.2.hood: È tutto un buco.
 planet.85.start.3.level: Di molte non ero sicuro. Adesso sono 45. Ancora dispari.
 planet.85.start.4.ring: Ecco che cosa ci lascia: fili tra i buchi. Parti intere sono appese a una casella sola, le sue e le nostre. Proteggi quelle caselle.
 planet.85.midway.1.level: Forse è questa.
-planet.85.midway.2.ring: Una casella, e la nostra terra è divisa in due. Ogni parte adesso ha la sua base e le sue scorte.
+planet.85.midway.2.ring: Vuole una casella che ci tiene uniti. Se lì non c'è nessuno, ora la nostra terra è in due parti, ognuna con la sua base e le sue scorte.
 planet.85.midway.3.ring: Anche la sua terra è appesa a singole caselle. Prendine una, e quello che c'è dietro resta tagliato fuori.
 planet.85.win.1.level: Avete tagliato la mia terra con una casella. Una casella sola.
 planet.85.win.2.level: L'ho sempre detto che una casella conta. Nessuno ascolta.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Se è di troppo, la prendo io.
 planet.86.start.3.level: La tolgo io stesso. E un'altra ancora, per sicurezza.
 planet.86.start.4.ring: Una, e una per sicurezza. Fanno due. Dispari meno due fa dispari.
 planet.86.start.5.level: È un punto di vista.
-planet.86.claim.1.ring: Qui nessuna casella è libera. Vince chi ha più della metà e la tiene. Basta una casella in più di lui.
+planet.86.claim.1.ring: Qui nessuna casella è libera. Vince chi ha più di metà del pianeta e la tiene. Basta una casella oltre la metà.
 planet.86.midway.1.level: Ne avete più di me. Non è in bolla. Ne riprendo una.
 planet.86.midway.2.ring: Ha pareggiato. Portati in vantaggio di due caselle. Così una può anche prenderla.
 planet.86.win.1.level: Voi ne avete di più. Io ne ho di meno. Qui niente è in bolla.

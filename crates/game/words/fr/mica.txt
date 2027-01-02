@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: Lumière trouvée, couleur rouge. Lumières éteinte
 planet.62: La fenêtre
 planet.62.card: Une lumière est encore allumée,|au cas où. Plus pour longtemps.
 planet.62.start.1.machine: Une lumière est allumée. Motif : quelqu’un pourrait rentrer.
-planet.62.start.2.machine: Ordre trouvé : éteindre les lumières. Ordre en cours. Temps restant pour cette lumière : 5 tours.
+planet.62.start.2.machine: Ordre trouvé : éteindre les lumières. Ordre en cours. Temps restant pour cette lumière : 4 tours.
 planet.62.start.3.hood: Alors annule l’ordre.
 planet.62.start.4.machine: Pour annuler l’ordre : utiliser l’interrupteur. L’interrupteur n’est pas perdu. Emplacement de l’interrupteur : inconnu.
 planet.62.start.5.machine: Nouvelle lumière trouvée. Couleur : rouge. Ordre : éteindre les lumières. Équipe envoyée.
-planet.62.start.6.ring: Gardons cette lumière. Mais elle nourrit deux hauts bastions : la colline est fermée pendant 5 tours. Et l’équipe vient nous éteindre.
+planet.62.start.6.ring: Gardons cette lumière. Mais elle nourrit deux hauts bastions : la colline est fermée pendant 4 tours. Et l’équipe vient nous éteindre.
 planet.62.midway.1.machine: Lumières éteintes. Ordre exécuté. Bien.
 planet.62.midway.2.machine: Les bastions signalent : pas de lumière. Motif : lumières éteintes. L’ordre était : éteindre les lumières. Bien.
 planet.62.midway.3.ring: Elle n’a plus de panneaux, et plus aucun bastion ne nous arrête. Maintenant, prends la colline.
@@ -20,8 +20,8 @@ planet.62.win.4.hood: Elle nous a fait un cadeau. Je crois qu’elle nous aime b
 planet.62.win.5.machine: Objet inconnu trouvé. Forme : cape. Ce n’est pas l’interrupteur.
 planet.62.again.1.machine: La lumière était allumée. La lumière est éteinte. Les visiteurs sont les mêmes.
 planet.62.hardstart.1.machine: Lumière réparée. Lumière allumée.
-planet.62.hardstart.2.machine: Ordre en cours : éteindre les lumières. Temps restant : 8 tours.
-planet.62.hardstart.3.ring: Elle a réparé la lumière et gardé l’ordre. Cette fois, la colline est fermée pendant 8 tours.
+planet.62.hardstart.2.machine: Ordre en cours : éteindre les lumières. Temps restant : 7 tours.
+planet.62.hardstart.3.ring: Elle a réparé la lumière et gardé l’ordre. Cette fois, la colline est fermée pendant 7 tours.
 planet.62.visit.1.machine: Lumière : non. Visiteurs : oui.|Note : laisser porte ouverte.
 
 planet.63: La recherche

@@ -31,6 +31,12 @@ debug = "line-tables-only"
 [profile.dev.package.music]
 opt-level = 3
 
+# Bots play thousands of matches.
+[profile.dev.package.rules]
+opt-level = 3
+[profile.dev.package.rivals]
+opt-level = 3
+
 [profile.release]
 lto = true
 codegen-units = 1

@@ -3,9 +3,9 @@ galaxy.pumice: Pómez
 galaxy.pumice.loss.1.pilot: Les habla su piloto. Tenemos un pequeño retraso. Gracias por su paciencia.
 
 planet.71: Rumbo correcto
-planet.71.card: Un avión en un campo y un río|en medio. Rumbo: el correcto.
+planet.71.card: Un piloto, un paquete y un río|en medio. Rumbo: el correcto.
 planet.71.start.1.pilot: Les habla su piloto. Hemos aterrizado justo donde yo lo tenía previsto. Mantengan la calma, por favor.
-planet.71.start.2.ring: Su avión cayó justo en nuestro camino. Y la gente de este campo lo quiere fuera.
+planet.71.start.2.ring: Aterrizó usted justo en nuestro camino. Y la gente de este campo quiere que se vaya.
 planet.71.start.3.pilot: Un aterrizaje breve. Llevo un paquete a bordo, y llega hoy. El rumbo es correcto.
 planet.71.start.4.hood: Pues despega.
 planet.71.start.5.pilot: Necesito una pista: el 60 % de este planeta, durante 3 turnos. Me gusta tener tres intentos.

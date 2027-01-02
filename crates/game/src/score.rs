@@ -150,6 +150,7 @@ impl Save {
         let hard = planets().iter().filter(|planet| self.hard.contains_key(&planet.id)).count();
         planets().iter().filter(first).map(|planet| planet.coins).sum::<u32>()
             + hard as u32
+            + self.systems_of_sky()
             + self.favour_coins()
     }
 

@@ -29,7 +29,7 @@ planet.89.card: Sua base está no quadro dela.|Ela quer a base mais para lá.
 planet.89.start.1.lady: Esta casa tem um único defeito. A base de vocês. Está bem no meio do quadro.
 planet.89.start.2.lady: Um pouco mais para a esquerda bastaria. Nós cuidamos da mudança.
 planet.89.start.3.ring: Ela não tem como mudar uma base de lugar. Mas pode tomar a nossa. Aí surge outra, mais pobre, onde houver espaço na nossa terra.
-planet.89.start.4.ring: Duas unidades de patente 2 vêm por duas portas. Patente 2 não toma patente 2. Promova as nossas duas unidades onde estão.
+planet.89.start.4.ring: Duas unidades de patente 2 vêm por duas portas. Patente 2 não toma patente 2. Das nossas três, promova as duas que estão nas portas.
 planet.89.midway.1.lady: Um pouco mais para a esquerda. Mais. Pronto. Aí.
 planet.89.midway.2.hood: Ficou melhor mesmo.
 planet.89.midway.3.ring: Capuz.
@@ -43,11 +43,11 @@ planet.89.visit.1.lady: Base em verde. É a minha obra|que mais dá o que falar.
 
 planet.90: Zelador
 planet.90.card: Ela tem muita gente aqui.|Alguém planta às escondidas.
-planet.90.start.1.lady: Esta casa está quase pronta. Branco, da porta até a outra margem. Podem olhar.
+planet.90.start.1.lady: Esta casa está quase pronta. Vazia, da porta até a outra margem. Podem olhar.
 planet.90.start.2.ring: Os donos não vão reconhecer a casa. Guarde um canto verde. Mas a rival tem muita gente aqui, e bem alimentada.
 planet.90.start.3.hood: Então o que a gente faz?
 planet.90.start.4.ring: Tomamos a terra livre enquanto dá. Esta casa não está tão vazia quanto ela pensa.
-planet.90.midway.1.lady: Alguém plantou cogumelos no meu canto branco. Da noite para o dia. Em fila.
+planet.90.midway.1.lady: Alguém plantou cogumelos no meu canto vazio. Da noite para o dia. Em fila.
 planet.90.midway.2.ring: Ainda há uma máquina da casa aqui. Os jardineiros da rival arrancam o que nasce sozinho, não o que alguém planta.
 planet.90.midway.3.ring: A máquina planta a cada três turnos. Aí as brocas da rival param: sem minério, sem unidades novas. Essa é a hora.
 planet.90.midway2.1.lady: De novo! Enviou-se uma carta a essa máquina. Em linda caligrafia.

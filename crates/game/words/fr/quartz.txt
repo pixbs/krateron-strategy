@@ -1,6 +1,6 @@
 # Quartz in French. What a line means: en/quartz.txt.
 # The same to the letter on all five planets: `On enregistre. ... première prise.`, `J’ai appelé ma troupe. ...`,
-# `Encore des miens. Personne ne me dit rien.`, `Une seule chose a changé`, `Et maintenant, la soir...` (la soirée)
+# `Encore des miens. Personne ne me dit rien.`, `Quelque chose a changé`, `Et maintenant, la soir...` (la soirée)
 # Aiguille is `elle` and says `vous` to everybody. The troop is `la troupe, elle`, its units are `ils`.
 galaxy.quartz: Quartz
 galaxy.quartz.loss.1.needle: Merveilleux. J’ai tout. Encore une fois, depuis le matin ?
@@ -31,7 +31,7 @@ planet.103.card: La même journée. Mais le lac|a gelé pendant la nuit.
 planet.103.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
 planet.103.start.2.ring: Tu l’as déjà dit hier. Mot pour mot.
 planet.103.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
-planet.103.start.4.ring: C’est la même journée. Une seule chose a changé : cette nuit, le milieu du lac a gelé. Par là, c’est court. Pour eux aussi.
+planet.103.start.4.ring: C’est la même journée. Quelque chose a changé : cette nuit, le milieu du lac a gelé. Par là, c’est court. Pour eux aussi.
 planet.103.midway.1.ring: Midi. Deux des leurs arrivent maintenant sur la rive est, sauf si quelqu’un s’y trouve déjà.
 planet.103.midway.2.hood: Encore des miens. Personne ne me dit rien.
 planet.103.midway.3.ring: Si. Moi. À l’instant.
@@ -49,7 +49,7 @@ planet.104.card: La même journée. La troupe la|sait par cœur et va plus vite.
 planet.104.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre demain.
 planet.104.start.2.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.104.start.3.hood: Aiguille n’a pas déjà dit ça ?
-planet.104.start.4.ring: Une seule chose a changé. Ils connaissent cette journée par cœur : une de leurs unités bouge, puis bouge encore, pour 3 d’énergie.
+planet.104.start.4.ring: Quelque chose a changé. Ils connaissent cette journée par cœur : une de leurs unités bouge, puis bouge encore, pour 3 d’énergie.
 planet.104.start.5.ring: L’énergie vient de leur territoire, et surtout des trois panneaux. Prends-les d’abord.
 planet.104.midway.1.ring: Midi.
 planet.104.midway.2.hood: Et voilà encore des miens sur la rive est.
@@ -66,7 +66,7 @@ planet.104.visit.1.needle: Très rapide, cette journée.|J’ai failli manquer m
 planet.105: Aujourd’hui, bis
 planet.105.card: La même journée. Mais tu te|réveilles chez la troupe.
 planet.105.start.1.hood: J’ai appelé ma troupe. Elle dit qu’elle rentre dem... Qu’est-ce qu’on fait chez elle ?
-planet.105.start.2.ring: Une seule chose a changé. Aujourd’hui, on se réveille sur leur rive, et eux sur la nôtre.
+planet.105.start.2.ring: Quelque chose a changé. Aujourd’hui, on se réveille sur leur rive, et eux sur la nôtre.
 planet.105.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
 planet.105.start.4.hood: Trois panneaux. Vue sur le lac. Ma troupe est bien installée. Je devrais venir plus souvent.
 planet.105.midway.1.needle: Midi. Relève de la garde sur la rive est.
@@ -87,7 +87,7 @@ planet.106.card: La même journée, mais tard.|Au tour 6, l’aiguille saute.
 planet.106.start.1.hood: J’ai appelé ma troupe. Elle dit...
 planet.106.start.2.ring: Demain. Je sais. C’est la cinquième prise. J’ai compté.
 planet.106.start.3.needle: On enregistre. Silence, s’il vous plaît. Une journée sur la glace, première prise.
-planet.106.start.4.ring: Une seule chose a changé : il est tard. Au tour 6, l’aiguille saute en arrière, et pour eux, le matin revient.
+planet.106.start.4.ring: Quelque chose a changé : il est tard. Au tour 6, l’aiguille saute en arrière, et pour eux, le matin revient.
 planet.106.start.5.ring: Alors leurs unités reviennent là où elles se sont réveillées, sauf si quelqu’un s’y trouve déjà. À toi d’y être.
 planet.106.midway.1.hood: Midi. Encore des miens sur la rive est.
 planet.106.midway.2.ring: Tu t’en souviens.

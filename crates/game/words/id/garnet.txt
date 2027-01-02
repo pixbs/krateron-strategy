@@ -39,7 +39,7 @@ planet.126.win.2.ring: Sudah kubilang.
 planet.126.win.3.other: Kamu pandai memimpin. Kalau pemimpinku, sampai sekarang masih menjelaskan caranya.
 planet.126.win.4.hood: Aku sudah tak bisa membedakan mereka. Aku akan melakukan yang tidak disuruh dua-duanya.
 planet.126.again.1.other: Yang ini sudah dihitung. Atau yang satunya. Duduklah. Kita hitung lagi dua-duanya, supaya pasti.
-planet.126.hardstart.1.other: Hitungannya meleset satu. Kata kaumku, salahnya di sisimu. Separuh sabuk karang sudah mereka tutup dengan panel.
+planet.126.hardstart.1.other: Hitungannya meleset satu. Kata kaumku, salahnya di sisimu. Mereka sudah mulai menutup sabuk karang dengan panel.
 planet.126.visit.1.other: Sudah dihitung. Atau mungkin|yang satunya. Datang, bantu.
 
 planet.127: Kiri dan kanan
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Kembar.
 planet.127.win.3.ring: Kamu mengambil dari keduanya sama rata. Tak ada yang bisa bilang kita memihak.
 planet.127.win.4.other: Aku baru saja mau bilang begitu.
 planet.127.again.1.other: Kiri dan kanan masih beradu hitungan. Mereka minta kamu berdiri di antara mereka lagi. Tepat di tengah.
-planet.127.hardstart.1.other: Mereka sudah berbaikan. Sekarang dua-duanya menghitung dari kiri. Ke arahmu.
+planet.127.hardstart.1.other: Mereka sudah berbaikan. Dua-duanya sudah mempelajari pangkat 2. Masing-masing mengaku yang pertama.
 planet.127.visit.1.other: Kiri 2.106. Kanan 2.106.|Masih belum saling bicara.
 
 planet.128: Yang ganjil
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Keahlian Bongkar juga ada di sini. Masuki petak paling 
 planet.128.start.5.other: Masuki petak itu duluan.
 planet.128.midway.1.other: Bagian tengah tumbuh lagi. Jadi 4.213 lagi. Padahal mereka baru saja sepakat soal angkanya.
 planet.128.win.1.other: Tengahnya sudah dihitung: 4.212. Kata separuh ketiga: kira-kira empat ribu, seperti kata kami. Semua benar, jadi mereka berhenti.
-planet.128.win.2.other: Bawalah warna es kami, untuk tokomu. Merah garnet. Delapan rona. Sudah kuhitung.
+planet.128.win.2.other: Warna es kami sekarang ada di toko. Merah delima. Delapan rona. Sudah kuhitung.
 planet.128.win.3.ring: Itu rencanaku.
 planet.128.win.4.other: Itu rencanaku.
 planet.128.win.5.hood: Memangnya ada rencana?

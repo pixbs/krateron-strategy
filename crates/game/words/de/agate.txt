@@ -1,0 +1,86 @@
+# Cage is Käfig, `er`, and says `Sie`. The bird is `er` too. Out is `außer Haus`, as an office says of its director, and back is `im Haus`.
+galaxy.agate: Achat
+galaxy.agate.begin.1.cage: Pst. Leise, bitte. Ich bewache den seltensten Vogel, den es gibt. Niemand hat ihn je zweimal gesehen.
+galaxy.agate.begin.2.ring: Ihr Käfig steht offen. Und er ist leer.
+galaxy.agate.begin.3.cage: Er ist im Moment außer Haus. Würden Sie mir suchen helfen? Leise. Es darf niemand erfahren.
+galaxy.agate.begin.4.hood: Er flüstert. Den mag ich.
+galaxy.agate.loss.1.cage: Nicht so laut. Verlieren Sie bitte leise. Und dann kommen Sie wieder. Er ist noch außer Haus.
+
+planet.116: Der offene Käfig
+planet.116.card: Der Vogel ist außer Haus.|Such ihn. Aber leise.
+planet.116.start.1.cage: Suchen geht nur auf eigenem Land. Also nehmen Sie welches. Die Zuschauer hier glauben, der Vogel schläft. Lassen Sie ihnen den Glauben.
+planet.116.start.2.cage: Und bitte nicht über den Steg. Er knarrt. Die dahinter sind sofort wach.
+planet.116.start.3.ring: Der Steg ist der kurze Weg, und er weckt einen zweiten Gegner. Der lange Weg um den See weckt niemanden.
+planet.116.midway.1.cage: Eine Feder. Er verliert nie Federn. Also hatte er es eilig. Oder sie ist nicht von ihm.
+planet.116.midway2.1.cage: Der Steg! Ich sagte doch, er knarrt. Jetzt sind sie wach, und gleich fragen sie nach dem Vogel.
+planet.116.midway2.2.hood: Ich bin auf Zehenspitzen gegangen.
+planet.116.win.1.cage: Auf diesem Planeten ist er nicht. Aber Sie suchen gut. Und leise. Größtenteils.
+planet.116.win.2.cage: Nehmen Sie das. Wie man auf fremdem Boden landet und gleich weiterzieht. Ich schrieb es für den Vogel auf. Er hat es nie gelesen.
+planet.116.win.3.ring: Die Landung. Eine Einheit, die du auf neuem Land kaufst, kann sofort ziehen. Das kannst du ab dem nächsten Planeten.
+planet.116.win.4.cage: Vielleicht ist er auf dem nächsten Planeten. Oder auf dem danach. Er reist gern, hört man.
+planet.116.again.1.cage: Pst. Da sind Sie wieder. Leise. Er ist noch außer Haus, und sie glauben noch immer, er schläft.
+planet.116.hardstart.1.cage: Jemand hat geredet. Die hinter dem Steg schlafen jetzt mit einem offenen Auge.
+planet.116.visit.1.cage: Noch außer Haus. Kein Wort.|Kommen Sie auf leisen Sohlen.
+
+planet.117: Spuren
+planet.117.card: Kleine Spuren im Sand.|Sei vor Blau in der Mitte.
+planet.117.start.1.cage: Spuren im Sand. Ganz kleine. Ich habe mir jede einzelne angesehen, aus nächster Nähe.
+planet.117.start.2.cage: Die Leute hier lesen Spuren. Es heißt, Sie stehen auf einer. Man bittet Sie, da herunterzugehen.
+planet.117.start.3.ring: Hier hast du die Landung: Was du auf neuem Land kaufst, kann sofort ziehen. Kauf, lauf, und sei zuerst in der Mitte, wo alle Arme enden.
+planet.117.midway.1.ring: Drei lange vorn, eine kurze hinten. Das ganze Land hier ist eine Spur. Eine einzige.
+planet.117.midway.2.cage: Meiner kann das nicht sein. Meiner ging durch diese kleine Tür. Allerdings verstehe ich etwas von Käfigen, nicht von Füßen.
+planet.117.win.1.cage: Eine Spur, und keine zweite. Also ist er von hier weggeflogen. Er kann fliegen. Immerhin das wusste ich.
+planet.117.win.2.hood: Wie groß ist er denn, dein Vogel?
+planet.117.win.3.cage: Niemand hat ihn je zweimal gesehen. Und beim ersten Mal ist man zu überrascht, um hinzusehen.
+planet.117.again.1.cage: Die kleinen Spuren hat der Wind geholt. Die große ist noch da. Ich sehe daran vorbei.
+planet.117.hardstart.1.cage: Die Spurenleser sind verstimmt, weil Sie über ihre schönste Spur gelaufen sind. Diesmal stehen sie schon in der Mitte.
+planet.117.visit.1.cage: Jeden Morgen neue Spuren.|Es sind immer nur Ihre.
+
+planet.118: Nebel
+planet.118.card: Nebel, gut für seltene Vögel.|Hier sucht noch jemand.
+planet.118.start.1.cage: Nebel. Wenn ich ein seltener Vogel wäre, dann wäre ich hier. Man sieht rein gar nichts.
+planet.118.start.2.hood: Da hat was geraschelt. Da drüben. Nein. Da.
+planet.118.start.3.ring: Nebel. Am Ende deines Zuges siehst du zwei Felder weit um dein Land. Eine lange, dünne Linie sieht mehr als ein runder Fleck.
+planet.118.midway.1.cage: Hier ist noch ein Suchtrupp unterwegs. Er folgt unserem Rascheln. Wir folgen seinem.
+planet.118.midway2.1.cage: Hören Sie. Er singt. Das ist er. Nur hier, wo ihn keiner sieht. Nicht hinsehen.
+planet.118.midway2.2.hood: Ich sehe nichts, seit wir gelandet sind.
+planet.118.win.1.cage: Nun haben wir überall nachgesehen, und er ist still. Er sang nur, solange niemand etwas sah.
+planet.118.win.2.ring: Er war also hier.
+planet.118.win.3.cage: Und jetzt ist er es nicht mehr. Ich verstehe das nicht. Wer etwas finden will, muss doch hinsehen.
+planet.118.again.1.cage: Heute singt er nicht. Sie sehen wieder hin. Ich auch.
+planet.118.hardstart.1.cage: Jetzt sind es drei Suchtrupps. Alle haben ihn singen hören. Gesehen hat ihn keiner.
+planet.118.visit.1.cage: Er sang wieder, in der Nacht.|Ich sah nicht hin. Fast nicht.
+
+planet.119: Weiß auf Weiß
+planet.119.card: Vier Trupps gehen im Kreis.|Jeder folgt dem vor ihm.
+planet.119.start.1.cage: Ein kleiner Planet, ganz weiß. Nirgends ein Versteck. Das werden vier Suchtrupps auch noch feststellen.
+planet.119.start.2.hood: Welche Farbe hat der Vogel eigentlich?
+planet.119.start.3.cage: Weiß. Heißt es.
+planet.119.start.4.ring: Hier ist kein Land frei. Jeder Trupp folgt dem vor ihm, und einer davon folgt uns. Greif an, aber sieh auch hinter dich.
+planet.119.midway.1.cage: Da! Nein. Das ist Kapuze.
+planet.119.midway.2.hood: Ich habe stillgehalten. In diesem Licht bin ich fast weiß.
+planet.119.win.1.cage: Hier ist er nicht. Oder er ist hier, und weiß. Wir werden es nie erfahren.
+planet.119.win.2.ring: Drei Trupps sind uns gefolgt. Ein Geheimnis ist das nicht mehr.
+planet.119.win.3.cage: Doch. Ich habe es niemandem gesagt. Ich habe nur alle gebeten, woanders zu suchen.
+planet.119.again.1.cage: Alles weiß, alles still. Ich habe noch einmal gesucht, als Sie fort waren. Kann sein, dass ich ihn direkt angesehen habe.
+planet.119.hardstart.1.cage: Jetzt zelten sie hier, alle drei. Der Vogel kehre immer zum Weiß zurück, sagen sie. Das haben sie irgendwo gelesen.
+planet.119.visit.1.cage: Weiß, und wieder still.|Vielleicht sitzt er vor mir.
+
+planet.120: Wo alles begann
+planet.120.card: Alle kamen, um zu gaffen.|Er kommt, wenn sie weg sind.
+planet.120.start.1.cage: Wir sind wieder am Anfang. Alle anderen auch. Sie haben Tribünen gebaut, um den Käfig besser zu sehen.
+planet.120.start.2.cage: Solange sie starren, kommt er nicht heim. Er erträgt es nicht, angesehen zu werden. Das weiß ich jetzt.
+planet.120.start.3.ring: Drei Gegner, rings um uns. Nimm das Land um den Käfig. Eine Tribüne ist ein Turm, und mit der Ramme nimmt Rang 2 auch Türme.
+planet.120.midway.1.cage: Die ersten Reihen sind nach Hause gegangen. Hören Sie. Flügel. Er kreist. Bitte nicht nach oben sehen.
+planet.120.midway.2.hood: Sie haben ihre Ferngläser liegen lassen. Ich habe jetzt elf.
+planet.120.win.1.cage: Sie sind weg. Nun drehen Sie sich um, alle. Rücken zum Käfig. Bitte.
+planet.120.win.2.ring: Wir sehen weg.
+planet.120.win.3.cage: Er ist im Haus. Er ist wieder daheim. Ich höre ihn auf der Stange.
+planet.120.win.4.cage: Ich habe ihn angesehen, den ganzen Tag, jeden Tag. Deshalb ist er gegangen. Am besten bewache ich ihn mit dem Rücken zu ihm.
+planet.120.win.5.hood: Nur ein Blick. Ein kleiner.
+planet.120.win.6.ring: Er ist wieder außer Haus.
+planet.120.win.7.cage: Er kommt zurück, wenn keiner hinsieht. Das war schon immer so. Kapuze. Wie sah er aus?
+planet.120.win.8.hood: Ich war zu überrascht, um hinzusehen.
+planet.120.again.1.cage: Er ist im Haus. Rücken zum Käfig, bitte. Kapuze auch. Kapuze ganz besonders.
+planet.120.hardstart.1.cage: Er hat gesungen, ein einziges Mal. Das ganze System hat es gehört. Sie sind wieder da, mit noch mehr Tribünen.
+planet.120.visit.1.cage: Er ist im Haus. Glaube ich.|Hingesehen wird hier nicht.

@@ -32,7 +32,7 @@ planet.85.start.2.hood: Pero si está todo lleno de agujeros.
 planet.85.start.3.level: No estaba seguro de muchas. Ahora son 45. Sigue siendo impar.
 planet.85.start.4.ring: Esto es lo que nos deja: hilos entre agujeros. Partes enteras penden de una casilla, las de él y las nuestras. Protege esas casillas.
 planet.85.midway.1.level: Quizá sea esta.
-planet.85.midway.2.ring: Una casilla, y nuestro territorio se partió en dos. Ahora cada parte tiene su propia base y su propia reserva.
+planet.85.midway.2.ring: Va por una casilla de la que pende nuestro territorio. Si no hay nadie ahí, ya son dos, cada uno con su propia base y su propia reserva.
 planet.85.midway.3.ring: El territorio de Nivel también pende de casillas sueltas. Toma una, y lo que hay detrás queda aislado.
 planet.85.win.1.level: Han cortado mi territorio con una casilla. Una sola casilla.
 planet.85.win.2.level: Siempre he dicho que una casilla cuenta. Nadie escucha.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Si sobra, me la quedo yo.
 planet.86.start.3.level: La quito yo mismo. Y otra más, por si acaso.
 planet.86.start.4.ring: Una, y otra por si acaso. Son dos. Impar menos dos es impar.
 planet.86.start.5.level: Es una manera de verlo.
-planet.86.claim.1.ring: Aquí no hay casillas libres. Gana quien tenga más de la mitad y la mantenga. Basta con tener una casilla más que él.
+planet.86.claim.1.ring: Aquí no hay casillas libres. Gana quien tenga más de la mitad y la mantenga. Basta con superar la mitad por una casilla.
 planet.86.midway.1.level: Ustedes tienen más que yo. Eso no está a nivel. Recupero una.
 planet.86.midway.2.ring: Ha igualado. Sácale dos casillas de ventaja. Así puede llevarse una.
 planet.86.win.1.level: Ustedes tienen más. Yo tengo menos. Aquí nada está a nivel.

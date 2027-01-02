@@ -5,7 +5,7 @@ galaxy.jet: Gagat
 galaxy.jet.loss.1.lamp: Sie gehen? Dann schließen Sie bitte die Tür. Leise.
 
 planet.53: Der dunkle Pier
-planet.53.card: Ein Leuchtturm ohne Licht.|Finde seinen Pier im Dunkeln.
+planet.53.card: Ein Leuchtturm ohne Licht.|Nimm sein Land im Dunkeln.
 planet.53.start.1.ring: Diese ganze Galaxie ist dunkel. Auf der Karte steht hier ein Leuchtturm, und ich sehe kein Licht.
 planet.53.start.2.lamp: Das Licht ist an. Es scheint nach innen. Ich lese gerade. Ruhe, bitte.
 planet.53.start.3.hood: Und die Schiffe?
@@ -31,8 +31,8 @@ planet.54.card: Sie schläft, bis es Tag wird.|Es wurde nie Tag. Geh leise.
 planet.54.start.1.lamp: Leise, bitte. Der Weg zu meiner Treppe führt an der Tagschicht vorbei, und die schläft.
 planet.54.start.2.hood: Schläft? Seit wann?
 planet.54.start.3.lamp: Die Arbeit beginnt, wenn es Tag wird. Darauf wartet sie seit neunzig Jahren. Sehr treu.
-planet.54.start.4.lamp: Wenn Sie zwei Fünftel des Planeten nehmen, wacht sie auf. Das kam einmal vor. Da war sie sehr schlecht gelaunt.
-planet.54.start.5.ring: Dann such dir die ersten zwei Fünftel gut aus. Danach greift sie uns an, und zwar von drei Orten zugleich.
+planet.54.start.4.lamp: Wenn Sie zwei Fünftel des Planeten nehmen, wacht sie auf. Bleiben Sie zu lange, auch. Das kam einmal vor. Da war sie schlecht gelaunt.
+planet.54.start.5.ring: Zwei Fünftel sind 14 Felder. Such sie dir gut aus. Danach greift uns die Tagschicht an, und zwar von drei Orten zugleich.
 planet.54.midway.1.lamp: Jetzt ist es passiert. Die Tagschicht ist wach.
 planet.54.midway.2.hood: Die fragen, ob schon Morgen ist. Sagt ihnen das mal jemand?
 planet.54.midway.3.ring: Ist es nicht, und sie sind schlecht gelaunt. Halte, was wir haben.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Wie viele Morgen gab es denn?
 planet.54.win.3.lamp: Zwei. Dieser war der schlimmere, sagt sie.
 planet.54.again.1.lamp: Leise. Die Tagschicht ist gerade erst wieder eingeschlafen.
 planet.54.hardstart.1.lamp: Die Tagschicht hat jetzt einen leichten Schlaf. Einer hält immer Wache.
-planet.54.hardstart.2.ring: Dann wacht sie schon bei einem Viertel des Planeten auf, nicht erst bei zwei Fünfteln.
+planet.54.hardstart.2.ring: Dann wacht sie schon bei einem Viertel des Planeten auf: 9 Felder statt 14. Bleiben wir zu lange, wacht sie früher auf als letztes Mal.
 planet.54.visit.1.lamp: Von dem Morgen reden sie noch.|Im Schlaf.
 
 planet.55: Die Treppe

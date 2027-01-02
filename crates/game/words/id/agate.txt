@@ -1,0 +1,86 @@
+# Agate, the cage is open
+galaxy.agate: Batu akik
+galaxy.agate.begin.1.cage: Sst. Mohon jangan berisik. Saya penjaga burung paling langka yang pernah ada. Belum ada yang melihatnya dua kali.
+galaxy.agate.begin.2.ring: Pintu Anda terbuka. Dan di dalamnya kosong.
+galaxy.agate.begin.3.cage: Dia sedang keluar sebentar. Maukah Anda membantu saya mencarinya? Diam-diam. Jangan sampai ada yang tahu.
+galaxy.agate.begin.4.hood: Dia berbisik-bisik. Aku suka dia.
+galaxy.agate.loss.1.cage: Jangan berisik. Kalau kalah, mohon diam-diam. Lalu datanglah lagi. Burungnya masih keluar.
+
+planet.116: Sangkar terbuka
+planet.116.card: Burung langka sedang keluar.|Cari dia. Diam-diam.
+planet.116.start.1.cage: Anda hanya bisa mencari di lahan sendiri. Jadi rebutlah lahan. Para pengamat di sini mengira burungnya tidur. Biarkan saja begitu.
+planet.116.start.2.cage: Dan jangan lewat titian kayu itu. Bunyinya berderit. Yang di baliknya langsung bangun.
+planet.116.start.3.ring: Titian itu jalan pintas, tapi membangunkan lawan kedua. Jalan jauh mengitari danau tak membangunkan siapa pun.
+planet.116.midway.1.cage: Sehelai bulu. Padahal bulunya tidak pernah rontok. Berarti dia terburu-buru. Atau ini bukan bulunya.
+planet.116.midway2.1.cage: Titiannya! Sudah saya bilang berderit. Sekarang mereka bangun, dan pasti menanyakan burungnya.
+planet.116.midway2.2.hood: Padahal aku sudah berjingkat.
+planet.116.win.1.cage: Di planet ini tidak ada. Tapi Anda pandai mencari. Dan tidak berisik. Pada umumnya.
+planet.116.win.2.cage: Terimalah ini. Cara hinggap di lahan asing dan langsung jalan lagi. Saya tuliskan untuk burungnya. Tidak pernah dibaca.
+planet.116.win.3.ring: Ini keahlian Mendarat. Unit yang dibeli di lahan asing tetap bisa jalan. Milikmu mulai planet berikutnya.
+planet.116.win.4.cage: Mungkin dia di planet berikutnya. Atau di planet sesudahnya. Dia suka bepergian. Katanya.
+planet.116.again.1.cage: Sst. Anda kembali. Jangan berisik. Dia masih keluar, dan mereka masih mengira dia tidur.
+planet.116.hardstart.1.cage: Ada yang membocorkan. Yang di balik titian sekarang tidur dengan satu mata terbuka.
+planet.116.visit.1.cage: Masih keluar. Ini rahasia.|Datanglah sambil berjingkat.
+
+planet.117: Jejak
+planet.117.card: Jejak-jejak kecil di pasir.|Capai titik temunya duluan.
+planet.117.start.1.cage: Ada jejak di pasir. Kecil-kecil. Sudah saya lihat satu per satu, dari dekat sekali.
+planet.117.start.2.cage: Penduduk di sini pembaca jejak. Kata mereka, Anda sedang menginjak satu jejak, dan Anda diminta turun.
+planet.117.start.3.ring: Di sini kamu punya Mendarat: unit yang dibeli di lahan asing tetap bisa jalan. Beli, lari, dan duluan ke tengah, ke titik temunya.
+planet.117.midway.1.ring: Tiga panjang di depan, satu pendek di belakang. Lahan ini jejak kaki. Seluruhnya.
+planet.117.midway.2.cage: Tidak mungkin itu burung saya. Dia keluar lewat pintu kecil ini. Tapi saya ahli sangkar, bukan ahli kaki.
+planet.117.win.1.cage: Jejaknya satu, tidak ada yang kedua. Berarti dari sini dia terbang. Dia bisa terbang. Kalau itu, saya tahu.
+planet.117.win.2.hood: Sebesar apa burungmu itu?
+planet.117.win.3.cage: Belum ada yang melihatnya dua kali. Dan waktu pertama kali, saking kagetnya, semua lupa melihat.
+planet.117.again.1.cage: Jejak-jejak kecil tersapu angin. Yang besar masih ada. Saya pura-pura tidak melihat.
+planet.117.hardstart.1.cage: Para pembaca jejak marah. Jejak terbaik mereka Anda injak-injak. Kali ini mereka yang duluan berdiri di tengah.
+planet.117.visit.1.cage: Tiap pagi ada jejak baru.|Tapi masih jejak Anda saja.
+
+planet.118: Dalam kabut
+planet.118.card: Berkabut. Cocok untuk burung|langka. Ada pencari lain juga.
+planet.118.start.1.cage: Kabut. Kalau saya burung langka, saya pasti di sini. Tidak ada yang bisa melihat apa-apa.
+planet.118.start.2.hood: Ada yang bergemeresik. Di sana. Bukan. Di situ.
+planet.118.start.3.ring: Kabut. Di akhir giliran, kamu melihat dua petak di sekitar lahanmu. Lahan yang panjang tipis melihat lebih banyak daripada yang bulat.
+planet.118.midway.1.cage: Ada regu pencari kedua di sini. Mereka mengikuti gemeresik kita. Kita mengikuti gemeresik mereka.
+planet.118.midway2.1.cage: Dengar. Dia berkicau. Itu dia. Hanya di sini, selagi tidak ada yang melihatnya. Jangan dilihat.
+planet.118.midway2.2.hood: Sejak mendarat aku belum melihat apa-apa.
+planet.118.win.1.cage: Sekarang semuanya sudah kita lihat, dan dia diam. Dia hanya berkicau selagi tidak ada yang bisa melihat.
+planet.118.win.2.ring: Berarti tadi dia di sini.
+planet.118.win.3.cage: Dan sekarang tidak. Saya tidak mengerti. Padahal mencari itu, ya, dengan melihat.
+planet.118.again.1.cage: Hari ini dia tidak berkicau. Anda melihat-lihat lagi. Saya juga.
+planet.118.hardstart.1.cage: Sekarang ada tiga regu. Semuanya mendengar dia berkicau. Tidak satu pun melihatnya.
+planet.118.visit.1.cage: Semalam dia berkicau lagi.|Saya tidak melihat. Hampir.
+
+planet.119: Putih di atas putih
+planet.119.card: Empat regu berjalan melingkar.|Semua mengikuti yang di depan.
+planet.119.start.1.cage: Planet kecil, serba putih. Tidak ada tempat untuk sembunyi. Keempat regu pencari juga akan menyadarinya.
+planet.119.start.2.hood: Burungnya warna apa?
+planet.119.start.3.cage: Putih. Katanya.
+planet.119.start.4.ring: Di sini tak ada lahan bebas. Tiap regu mengikuti yang di depannya, dan satu regu mengikuti kita. Serang, tapi tengok ke belakang.
+planet.119.midway.1.cage: Itu dia! Bukan. Itu Tudung.
+planet.119.midway.2.hood: Aku berdiri diam. Di cahaya begini aku hampir putih.
+planet.119.win.1.cage: Di sini tidak ada. Atau ada, tapi putih. Kita tidak akan pernah tahu.
+planet.119.win.2.ring: Ada tiga regu yang ikut ke sini. Ini bukan rahasia lagi.
+planet.119.win.3.cage: Masih rahasia. Saya tidak bilang siapa-siapa. Saya hanya meminta mereka semua mencari di tempat lain.
+planet.119.again.1.cage: Serba putih, serba sepi. Selama Anda pergi, saya mencari lagi. Mungkin yang saya tatap itu dia.
+planet.119.hardstart.1.cage: Sekarang mereka berkemah di sini, ketiganya. Katanya burung itu selalu kembali ke yang putih. Entah baca di mana.
+planet.119.visit.1.cage: Putih, dan sepi lagi.|Mungkin dia tepat di sini.
+
+planet.120: Tempat semula
+planet.120.card: Semua datang untuk menonton.|Dia pulang kalau sudah sepi.
+planet.120.start.1.cage: Kita kembali ke tempat semula. Yang lain juga. Mereka mendirikan tribun, supaya sangkarnya kelihatan lebih jelas.
+planet.120.start.2.cage: Selama ditonton, dia tidak akan pulang. Dia tidak tahan dilihat. Sekarang saya tahu.
+planet.120.start.3.ring: Tiga kerumunan mengepung kita. Kosongkan lahan di sekitar sangkar. Tribun itu menara, dan dengan Dobrak unit pangkat 2 bisa masuk.
+planet.120.midway.1.cage: Barisan depan sudah pulang. Dengar. Kepak sayap. Dia berputar di atas. Mohon jangan ada yang mendongak.
+planet.120.midway.2.hood: Teropong mereka tertinggal. Punyaku sudah sebelas.
+planet.120.win.1.cage: Mereka sudah pergi. Sekarang semuanya berbalik. Belakangi sangkar. Saya mohon.
+planet.120.win.2.ring: Kami sudah berbalik.
+planet.120.win.3.cage: Dia di dalam. Dia pulang. Saya dengar dia di tenggeran.
+planet.120.win.4.cage: Saya menatapnya sepanjang hari, setiap hari. Karena itu dia pergi. Saya paling baik menjaganya sambil membelakanginya.
+planet.120.win.5.hood: Sekali saja. Lirik sedikit.
+planet.120.win.6.ring: Dia keluar lagi.
+planet.120.win.7.cage: Kalau tidak ada yang melihat, dia kembali. Dari dulu begitu. Tudung. Seperti apa dia?
+planet.120.win.8.hood: Saking kagetnya, aku lupa melihat.
+planet.120.again.1.cage: Dia di dalam. Mohon belakangi sangkar. Tudung juga. Terutama Tudung.
+planet.120.hardstart.1.cage: Dia berkicau, sekali saja. Seluruh tata surya mendengarnya. Mereka kembali, tribunnya lebih banyak.
+planet.120.visit.1.cage: Di dalam. Mungkin. Saya tidak|melihat. Anda pun jangan.

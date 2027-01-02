@@ -58,10 +58,10 @@ planet.85.start.2.hood: It is full of holes.
 planet.85.start.3.level: I was not sure of many. It is 45 now. Still odd.
 # To the player. "Joints": the single tiles that hold two parts together.
 planet.85.start.4.ring: This is what he leaves of our planet: threads between holes. Whole parts hang on one tile, his and ours. Guard the joints.
-# "This one": the tile that is too many. He has just taken a tile of ours.
+# "This one": the tile that is too many. He takes a tile of ours, or would like to: where a unit of ours stands he cannot.
 planet.85.midway.1.level: Perhaps it is this one.
-# "Store": the ore and energy of a base.
-planet.85.midway.2.ring: One tile, and our land is two lands. Each has its own base and its own store now.
+# True for who has a unit on that tile too: then he does not get it, and our land stays whole. "Joint": as in `start`. "Store": the ore and energy of a base.
+planet.85.midway.2.ring: He reaches for a joint of ours. If nobody stands on it, our land is two lands now, each with its own base and its own store.
 planet.85.midway.3.ring: His land hangs on single tiles too. Take one, and what lies behind it is cut off.
 planet.85.win.1.level: You cut my land with one tile. One tile.
 # Happy that somebody proved it, though he lost by it.
@@ -86,8 +86,8 @@ planet.86.start.3.level: I take it away myself. And one more, to be safe.
 planet.86.start.4.ring: One, and one to be safe. That is two. Odd less two is odd.
 # To Ring, who has just proved that it cannot work. Polite.
 planet.86.start.5.level: That is one way to look at it.
-# To the player. "Free": that belongs to nobody.
-planet.86.claim.1.ring: No tile here is free. Who holds more than half, and keeps it, wins. One tile more than he has would do.
+# To the player. "Free": that belongs to nobody. "Half": of all tiles, not of what the rival has.
+planet.86.claim.1.ring: No tile here is free. Who holds more than half, and keeps it, wins. One tile more than half will do.
 # "Level" here: even, the same on both sides. In English it is also his name: a play on words that may be lost.
 planet.86.midway.1.level: You have more than I have. That is not level. I take one back.
 # To the player. "Evened it": made both sides equal.

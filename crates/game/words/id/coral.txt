@@ -18,7 +18,7 @@ planet.121.win.2.hood: Tak ada yang melirikku.
 planet.121.win.3.plug: Mereka tanya harganya. Sebentar, saya sambungkan dengan yang tahu.
 planet.121.win.4.ring: Jangan. Ke rumah. Sambungkan kami ke rumah.
 planet.121.again.1.plug: Kata mereka, patungnya kembali. Alasnya sengaja dikosongkan. Saya bilang Anda senang sekali.
-planet.121.hardstart.1.plug: Kata mereka, pamerannya diperpanjang. Tamunya dua kali lipat. Kali ini para kritikus datang duluan.
+planet.121.hardstart.1.plug: Kata mereka, pamerannya diperpanjang. Tamunya lebih banyak. Kali ini para kritikus langsung datang.
 planet.121.visit.1.plug: Alasnya masih kosong.|Anda yang paling pandai diam.
 
 planet.122: Dijual cepat

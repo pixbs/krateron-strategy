@@ -32,7 +32,7 @@ planet.85.start.2.hood: Das sind ja lauter Löcher.
 planet.85.start.3.level: Ich war bei vielen nicht sicher. Jetzt sind es 45. Immer noch ungerade.
 planet.85.start.4.ring: Das bleibt von unserem Planeten: Fäden zwischen Löchern. Ganze Teile hängen an einem Feld, bei ihm und bei uns. Bewache diese Felder.
 planet.85.midway.1.level: Vielleicht ist es dieses.
-planet.85.midway.2.ring: Ein Feld, und aus unserem Land sind zwei geworden. Jedes hat jetzt seine eigene Basis und sein eigenes Lager.
+planet.85.midway.2.ring: Er greift nach einem Feld, an dem unser Land hängt. Steht dort keiner von uns, ist es jetzt geteilt: zwei Basen, zwei Lager.
 planet.85.midway.3.ring: Auch sein Land hängt an einzelnen Feldern. Nimm eines davon, und alles dahinter ist abgeschnitten.
 planet.85.win.1.level: Sie haben mein Land mit einem Feld durchgeschnitten. Mit einem einzigen Feld.
 planet.85.win.2.level: Ich habe immer gesagt, dass es auf jedes einzelne Feld ankommt. Niemand hört zu.
@@ -49,7 +49,7 @@ planet.86.start.2.hood: Ach, das nehme ich.
 planet.86.start.3.level: Ich nehme es selbst weg. Und zur Sicherheit noch eines.
 planet.86.start.4.ring: Eines, und zur Sicherheit noch eines. Das sind zwei. Ungerade minus zwei bleibt ungerade.
 planet.86.start.5.level: So kann man es auch sehen.
-planet.86.claim.1.ring: Freies Land gibt es hier nicht. Wer mehr als die Hälfte hat und sie hält, gewinnt. Ein Feld mehr als er genügt.
+planet.86.claim.1.ring: Freies Land gibt es hier nicht. Wer mehr als die Hälfte hat und sie hält, gewinnt. Ein Feld mehr als die Hälfte genügt.
 planet.86.midway.1.level: Sie haben mehr als ich. Das ist nicht in der Waage. Ich nehme eines zurück.
 planet.86.midway.2.ring: Er hat ausgeglichen. Hol dir zwei Felder Vorsprung. Dann darf er ruhig eines nehmen.
 planet.86.win.1.level: Sie haben mehr. Ich habe weniger. Hier ist nichts in der Waage.

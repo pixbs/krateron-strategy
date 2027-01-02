@@ -3,9 +3,9 @@ galaxy.pumice: Pomes
 galaxy.pumice.loss.1.pilot: Aqui quem fala é o piloto. Teremos um pequeno atraso. Agradecemos a compreensão de todos.
 
 planet.71: Rota certa
-planet.71.card: Um avião no campo, um rio no|caminho. A rota está certa.
+planet.71.card: Piloto, encomenda e um rio no|caminho. A rota está certa.
 planet.71.start.1.pilot: Aqui quem fala é o piloto. Pousamos exatamente onde eu planejei. Por favor, mantenham a calma.
-planet.71.start.2.ring: O avião do senhor caiu bem no nosso caminho. E os donos deste campo querem que ele saia daqui.
+planet.71.start.2.ring: O senhor desceu bem no nosso caminho. E os donos deste campo querem que o senhor saia daqui.
 planet.71.start.3.pilot: Um pouso rápido. Tenho uma encomenda a bordo, e ela chega hoje. A rota está certa.
 planet.71.start.4.hood: Então decola.
 planet.71.start.5.pilot: Preciso de uma pista: 60% deste planeta, por 3 turnos. Gosto de ter três tentativas.

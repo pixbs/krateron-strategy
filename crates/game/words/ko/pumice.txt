@@ -3,9 +3,9 @@ galaxy.pumice: 부석
 galaxy.pumice.loss.1.pilot: 승객 여러분, 기장입니다. 잠시 지연되고 있습니다. 기다려 주셔서 감사합니다.
 
 planet.71: 순항 중
-planet.71.card: 밭에는 비행기, 앞에는 강.|본인 말로는 순항 중이다.
+planet.71.card: 조종사와 소포, 앞에는 강.|본인 말로는 순항 중이다.
 planet.71.start.1.pilot: 승객 여러분, 기장입니다. 계획한 곳에 정확히 착륙했습니다. 안심하십시오.
-planet.71.start.2.ring: 비행기가 우리 길을 막고 있습니다. 밭 주인들도 치워 달라고 합니다.
+planet.71.start.2.ring: 하필 우리가 가는 길에 내려오셨습니다. 밭 주인들도 떠나 달라고 합니다.
 planet.71.start.3.pilot: 잠시 착륙했을 뿐입니다. 소포 하나를 오늘 안에 배달합니다. 지금 순항 중입니다.
 planet.71.start.4.hood: 그럼 날아 봐.
 planet.71.start.5.pilot: 활주로로 이 별의 60%가 3턴 동안 필요합니다. 이륙은 원래 삼세번입니다.

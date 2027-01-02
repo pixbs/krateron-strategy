@@ -5,11 +5,11 @@ galaxy.mica.loss.1.machine: 偵測到一盞燈，顏色：紅。關燈。命令�
 planet.62: 窗邊
 planet.62.card: 留了一盞燈，因為可能有人回家。|也留不久了。
 planet.62.start.1.machine: 一盞燈亮著。原因：可能有人回家。
-planet.62.start.2.machine: 偵測到命令：關燈。命令執行中。此燈剩餘時間：5回合。
+planet.62.start.2.machine: 偵測到命令：關燈。命令執行中。此燈剩餘時間：4回合。
 planet.62.start.3.hood: 那把命令取消掉就好啦。
 planet.62.start.4.machine: 如需取消命令，請使用開關。開關並未遺失。開關位置：不明。
 planet.62.start.5.machine: 偵測到新的燈。顏色：紅。命令：關燈。派出工班。
-planet.62.start.6.ring: 我們是來保住那盞燈的。可是它養著兩座高塔，5回合內誰都靠近不了山丘。在工班眼裡，我們也是一盞燈。
+planet.62.start.6.ring: 我們是來保住那盞燈的。可是它養著兩座高塔，4回合內誰都靠近不了山丘。在工班眼裡，我們也是一盞燈。
 planet.62.midway.1.machine: 關燈。命令已完成。一切正常。
 planet.62.midway.2.machine: 高塔回報：沒有燈。原因：燈已關閉。命令：關燈。一切正常。
 planet.62.midway.3.ring: 它們的光能板沒了，高塔也擋不住我們了。現在去拿下山丘。
@@ -20,8 +20,8 @@ planet.62.win.4.hood: 它送東西給我們喔。一定是喜歡我們啦。
 planet.62.win.5.machine: 偵測到不明物體。形狀：斗篷。不是開關。
 planet.62.again.1.machine: 燈亮過。燈已熄滅。訪客：與上次相同。
 planet.62.hardstart.1.machine: 燈已修復。燈已亮起。
-planet.62.hardstart.2.machine: 命令執行中：關燈。剩餘時間：8回合。
-planet.62.hardstart.3.ring: 燈修好了，命令卻還在。這次8回合內都上不了山丘。
+planet.62.hardstart.2.machine: 命令執行中：關燈。剩餘時間：7回合。
+planet.62.hardstart.3.ring: 燈修好了，命令卻還在。這次7回合內都上不了山丘。
 planet.62.visit.1.machine: 燈：已關。訪客：來過。|紙條：門不要關。
 
 planet.63: 搜尋

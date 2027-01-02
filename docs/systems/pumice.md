@@ -29,7 +29,7 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 
 | Planet | Card | The map in words |
 |---|---|---|
-| 71 | A plane in a field, a river / in the way. He is on course. | A river one tile wide runs across the picture from the left and ends at a bridge of land, two tiles wide, far on the right. Red's base and the plane stand on the near bank, Blue's base across from it, its panels at the water |
+| 71 | A pilot and a parcel, a river / in the way. He is on course. | A river one tile wide runs across the picture from the left and ends at a bridge of land, two tiles wide, far on the right. Red's base stands on the near bank, Blue's base across from it, its panels at the water |
 | 72 | The tank is empty. He calls / it a stop. 22 energy a turn. | A wide plain of sand. Three ponds of one tile each lie in a row between the two, and a bay two tiles long comes in from the right. Red in front, Blue behind the ponds. A heart of six tiles in Red's land touches no water |
 | 73 | Ice, like home, and no water. / He is sure: this is it. | No water: all 92 tiles are land, ice with small bundles of spires at both sides and behind. Red in front, Blue at the upper rim |
 
@@ -47,7 +47,7 @@ Red has Rank 2 at the start on all three. No planet needs more than Rank 2, Pane
 | When | Who | Words |
 |---|---|---|
 | start | Pilot, calm | This is your pilot speaking. We have landed exactly where I planned. Please stay calm. |
-| start | Ring, thinking | Your plane came down right on our way. And the people of this field want it gone. |
+| start | Ring, thinking | You came down right on our way. And the people of this field want you gone. |
 | start | Pilot, calm | A short landing. I carry one parcel, and it arrives today. I am on course. |
 | start | Hood, thinking | Then take off. |
 | start | Pilot, calm | I need a runway. 60 % of this planet, for 3 turns. I like to have three tries. |

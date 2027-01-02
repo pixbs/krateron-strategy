@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 use rules::{
     Command, Cover, DRILL_EATS, Event, FREE, Goal, Level, MIDWAY, Purchase, Side, Skill, State, Store,
-    TileId, campaign, galaxies, neighbours, planets, seat,
+    TileId, campaign, neighbours, planets, seat, sky,
 };
 
 use super::hand::Hand;
@@ -127,7 +127,7 @@ impl Moment {
         let word = self.word();
         match self {
             Moment::Begin => {
-                let galaxy = galaxies().iter().find(|galaxy| galaxy.planets.contains(&level));
+                let galaxy = sky::galaxies().iter().find(|galaxy| galaxy.planets.contains(&level));
                 format!("{word}-{}", galaxy.map_or("", |galaxy| &galaxy.id))
             }
             Moment::Start | Moment::Holds | Moment::Falls => format!("{word}{level}"),

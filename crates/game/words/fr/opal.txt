@@ -27,7 +27,7 @@ planet.89.card: Ta base est dans son tableau.|Elle voudrait la déplacer.
 planet.89.start.1.lady: Cette maison n’a qu’un défaut. Votre base. Elle est en plein milieu du tableau.
 planet.89.start.2.lady: Un peu plus à gauche suffirait. Nous nous chargeons du déménagement.
 planet.89.start.3.ring: Une base ne se déplace pas. Mais Madame peut la prendre. Une autre, plus pauvre, se dressera là où il nous reste de la place.
-planet.89.start.4.ring: Deux unités de rang 2 arrivent par deux portes. Un rang 2 ne prend pas un rang 2. Fais passer nos deux unités au rang 2, sur place.
+planet.89.start.4.ring: Deux unités de rang 2 arrivent par deux portes. Un rang 2 ne prend pas un rang 2. Fais passer au rang 2 nos deux unités aux portes.
 planet.89.midway.1.lady: Un peu plus à gauche. Encore. Stop. Là.
 planet.89.midway.2.hood: C’est vrai que c’est mieux.
 planet.89.midway.3.ring: Capuche.
@@ -41,11 +41,11 @@ planet.89.visit.1.lady: Base en vert. C’est de cette|œuvre que l’on parle l
 
 planet.90: Le concierge
 planet.90.card: Ses gens sont nombreux ici.|Quelqu’un sème dans son dos.
-planet.90.start.1.lady: Celle-ci est presque finie. Du blanc, de la porte jusqu’à l’autre rive. Vous pouvez regarder.
+planet.90.start.1.lady: Celle-ci est presque finie. Du vide, de la porte jusqu’à l’autre rive. Vous pouvez regarder.
 planet.90.start.2.ring: Les habitants ne reconnaîtront pas leur maison. Garde un coin de vert. Mais les gens de Madame sont nombreux, et bien nourris.
 planet.90.start.3.hood: Alors, on fait quoi ?
 planet.90.start.4.ring: On prend le terrain libre tant qu’on peut. Cette maison est moins vide que Madame ne le croit.
-planet.90.midway.1.lady: Quelqu’un a planté des champignons dans mon coin blanc. En une nuit. Bien alignés.
+planet.90.midway.1.lady: Quelqu’un a planté des champignons dans mon coin vide. En une nuit. Bien alignés.
 planet.90.midway.2.ring: Une machine de la maison est restée. Les jardiniers de Madame arrachent ce qui pousse tout seul, pas ce qu’on sème.
 planet.90.midway.3.ring: La machine sème tous les trois tours. Alors les foreuses de Madame s’arrêtent : ni minerai, ni nouvelles unités. C’est le moment.
 planet.90.midway2.1.lady: Encore ! On a envoyé une lettre à cette machine. D’une très belle écriture.

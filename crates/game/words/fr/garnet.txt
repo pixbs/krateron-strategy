@@ -39,7 +39,7 @@ planet.126.win.2.ring: Je l’avais dit.
 planet.126.win.3.other: Tu sais mener un peuple. Mon chef serait encore en train d’expliquer comment on fait.
 planet.126.win.4.hood: Je ne les distingue plus. Je vais faire ce qu’aucun des deux ne dit.
 planet.126.again.1.other: Celle-ci est comptée. Ou bien c’était l’autre. Assieds-toi. On refait les deux, par précaution.
-planet.126.hardstart.1.other: Le compte était faux d’une aiguille. Les miens disent que c’était de ton côté. Leurs panneaux couvrent déjà la moitié de la ceinture.
+planet.126.hardstart.1.other: Le compte était faux d’une aiguille. Les miens disent que c’était de ton côté. Ils ont commencé à couvrir la ceinture de panneaux.
 planet.126.visit.1.other: Comptée. À moins que ce soit|l’autre. Viens aider.
 
 planet.127: Gauche et droite
@@ -54,7 +54,7 @@ planet.127.win.2.hood: Des jumeaux.
 planet.127.win.3.ring: Tu as pris autant à l’un qu’à l’autre. Personne ne peut dire qu’on a choisi un camp.
 planet.127.win.4.other: J’allais le dire.
 planet.127.again.1.other: Gauche et droite se font toujours concurrence. Ils te demandent de te remettre entre eux. Bien au milieu.
-planet.127.hardstart.1.other: Ils se sont réconciliés. Maintenant, les deux moitiés comptent à partir de la gauche. Vers toi.
+planet.127.hardstart.1.other: Ils se sont réconciliés. Les deux moitiés ont appris le Rang 2. Chacune dit qu’elle était la première.
 planet.127.visit.1.other: Gauche 2 106. Droite 2 106.|Toujours pas un mot entre eux.
 
 planet.128: La moitié de trop
@@ -66,7 +66,7 @@ planet.128.start.4.ring: Ici aussi, tu connais le Minage. Va en plein milieu, et
 planet.128.start.5.other: Prends-le en premier.
 planet.128.midway.1.other: Le milieu a repoussé. On est de nouveau à 4 213. Ils venaient de se mettre d’accord sur un nombre.
 planet.128.win.1.other: Le milieu est compté : 4 212. La troisième moitié dit : à peu près quatre mille, on l’avait dit. Tous ont raison, et ils ont arrêté.
-planet.128.win.2.other: Emporte les couleurs de notre glace, pour ta boutique. Rouge grenat. Huit tons. Je les ai comptés.
+planet.128.win.2.other: Les couleurs de notre glace sont maintenant à la boutique. Grenat foncé. Huit tons. Je les ai comptés.
 planet.128.win.3.ring: C’était mon plan.
 planet.128.win.4.other: C’était mon plan.
 planet.128.win.5.hood: Il y avait un plan ?

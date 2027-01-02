@@ -7,7 +7,7 @@ use std::fmt::{self, Write as _};
 
 use planet::build::world::{Dress, Look, Race};
 use planet::{Colours, Home};
-use rules::{Command, FREE, Free, GIFTS, Galaxy, Goal, Level, Skill, State, galaxies, planets, weekly};
+use rules::{Command, FREE, Free, GIFTS, Galaxy, Goal, Level, Skill, State, galaxies, planets, sky, weekly};
 
 use crate::achievements::Feats;
 use crate::favours::Stand;
@@ -42,6 +42,9 @@ pub struct Save {
     pub kept: BTreeSet<Skill>,
     /// The same for parts of free play and the end of the story.
     pub parts: BTreeSet<&'static str>,
+    /// So many galaxies of the open sky are complete. Of their planets nothing else is kept, and of those of the galaxy
+    /// that is open only numbers.
+    pub sky: u32,
     /// The planets that were open on the map before the galaxies and stay so.
     pub open: BTreeSet<u32>,
     /// The planets that wins have opened, until the map has shown them. Not in the text.
@@ -150,6 +153,7 @@ impl Default for Save {
             won: BTreeMap::new(),
             swift: BTreeSet::new(),
             intact: BTreeSet::new(),
+            sky: 0,
             kept: BTreeSet::new(),
             parts: BTreeSet::new(),
             open: BTreeSet::new(),
@@ -229,6 +233,7 @@ impl Save {
                 // A device that is behind hands on each of these lines it was sent.
                 ("swift", _) => save.swift.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
                 ("intact", _) => save.intact.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
+                ("sky", _) => save.sky = value.parse().ok().filter(|done| *done < 1_000).unwrap_or(0),
                 ("table", _) => table = value,
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
@@ -285,6 +290,7 @@ impl Save {
             save.take_over();
         }
         save.light();
+        save.go_on();
         // Before `rules 6` there were no lessons.
         if rules < 6 {
             save.heard.extend(lesson::known(&save));
@@ -375,7 +381,8 @@ impl Save {
         }
         let Some((id, mut terms)) = terms(head) else { return };
         let level = find(levels, id).cloned();
-        let made = || Free::of(id).map(Free::level).or_else(|| week::of(id).map(weekly));
+        let of_sky = || sky::Place::of(id).map(sky::Place::level);
+        let made = || Free::of(id).map(Free::level).or_else(|| week::of(id).map(weekly)).or_else(of_sky);
         let Some(level) = level.or_else(made) else { return };
         // With `rules 4` all planets have other maps: the moves on the old ones do not fit.
         if rules < 4 && find(&[], id).is_some() {
@@ -431,7 +438,39 @@ impl Save {
 
     /// Whether it was won in this game: who comes from 1.1 has not met what it teaches now.
     pub fn has_played(&self, planet: &Level) -> bool {
-        [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
+        let is_done = |place: sky::Place| place.galaxy < self.sky;
+        self.has_points(planet.id) || sky::Place::of(planet.id).is_some_and(is_done)
+    }
+
+    pub(crate) fn has_points(&self, id: u32) -> bool {
+        [&self.best, &self.hard].iter().any(|list| list.contains_key(&id))
+    }
+
+    /// The solar systems of the open sky that are won.
+    pub fn systems_of_sky(&self) -> u32 {
+        let last = |place: &sky::Place| place.planet + 1 == sky::PLANETS && self.has_points(place.id());
+        self.sky * sky::SYSTEMS + sky::Place::all(self.sky).filter(last).count() as u32
+    }
+
+    /// Once all planets of a galaxy of the open sky are won it only counts, and the next one is the open one.
+    pub(crate) fn go_on(&mut self) {
+        while sky::Place::all(self.sky).all(|place| self.has_points(place.id())) {
+            self.sky += 1;
+        }
+        let now = self.sky;
+        let stays = |id: u32| sky::Place::of(id).is_none_or(|place| place.galaxy == now);
+        self.best.retain(|id, _| stays(*id));
+        self.hard.retain(|id, _| stays(*id));
+        self.swift.retain(|id| stays(*id));
+        self.intact.retain(|id| stays(*id));
+        let number = |word: &String| word.trim_start_matches(char::is_alphabetic).parse().ok();
+        self.heard.retain(|word| number(word).is_none_or(stays));
+    }
+
+    /// The map of this player: the open sky begins once all planets made by hand are won, and goes as far as he has come.
+    pub(crate) fn reach(&self) {
+        let is_open = self.sky > 0 || planets().iter().all(|planet| self.has_won(planet));
+        sky::reach(if is_open { self.sky + 1 } else { 0 });
     }
 
     /// The planet as the map shows it: as the best match left it, else as it begins.
@@ -441,7 +480,7 @@ impl Save {
 
     /// Whether this planet of the map can be played: those before it are won, or its galaxy is open.
     pub fn is_open(&self, planet: &Level) -> bool {
-        let galaxy = || galaxies().iter().find(|galaxy| galaxy.planets.contains(&planet.id));
+        let galaxy = || sky::galaxies().iter().find(|galaxy| galaxy.planets.contains(&planet.id));
         let open = match &planet.after[..] {
             [] => galaxy().is_some_and(|galaxy| self.galaxies_won(galaxy) >= galaxy.needs),
             after => after.iter().all(|id| self.has_won_number(*id)),
@@ -452,7 +491,7 @@ impl Save {
     /// How many of the galaxies that open this one are won.
     pub fn galaxies_won(&self, galaxy: &Galaxy) -> usize {
         let won = |one: &&Galaxy| galaxy.after.contains(&one.id) && self.has_won_number(one.last());
-        galaxies().iter().filter(won).count()
+        sky::galaxies().iter().filter(won).count()
     }
 
     /// Whether the galaxy is won that puts this up for sale.
@@ -527,7 +566,7 @@ impl Save {
     }
 
     pub(crate) fn has_won_number(&self, id: u32) -> bool {
-        find(planets(), id).is_some_and(|planet| self.has_won(planet))
+        find(&[], id).is_some_and(|planet| self.has_won(planet))
     }
 
     /// What the won planets gave, each by its word: skills, parts of free play. The end comes with the last galaxy.
@@ -569,7 +608,7 @@ impl Save {
             return Some(Win { score, coins: 0, gives: None, with: Vec::new() });
         }
         let open = |save: &Save| -> Vec<u32> {
-            planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
+            sky::planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
         };
         let (coins, given, before) = (self.coins(), self.given(), open(self));
         let found = self.found();
@@ -579,7 +618,7 @@ impl Save {
             // A level of 1.1: the quickest win.
             None => self.won.get(&id).is_none_or(|before| game.state().turn < before.turn),
         };
-        if better {
+        if better && id < sky::SKY {
             self.won.insert(id, game.state().clone());
             self.later.won.remove(&id.to_string());
         }
@@ -594,6 +633,8 @@ impl Save {
             let kept = list.entry(id).or_default();
             *kept = score.points().max(*kept);
         }
+        self.go_on();
+        self.reach();
         self.opened.extend(open(self).iter().filter(|id| !before.contains(id)));
         let gives = self.given().into_iter().find(|word| {
             !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))
@@ -838,6 +879,9 @@ impl Save {
         }
         write_list(f, "swift", &self.swift)?;
         write_list(f, "intact", &self.intact)?;
+        if self.sky > 0 {
+            writeln!(f, "sky {}", self.sky)?;
+        }
         self.later.lines.iter().try_for_each(|line| writeln!(f, "{line}"))?;
         self.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))?;
         self.later.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))
@@ -959,6 +1003,57 @@ mod tests {
         blue 15-18
         base 2 16
         red rank1 1";
+
+    /// Wins a planet of the open sky: what it brought.
+    fn win_far(save: &mut Save, place: sky::Place) -> Win {
+        let mut level = place.level();
+        assert!(save.is_open(&level) && !save.has_won(&level), "{place:?}");
+        level.first.winner = Some(PLAYER);
+        save.playing = Some(Match::with(&level, Terms::default()));
+        save.win(&level).unwrap()
+    }
+
+    #[test]
+    fn the_open_sky_begins_after_the_last_planet_and_is_kept_in_numbers() {
+        let by_hand = planets().len();
+        let won = |count: usize| -> String {
+            planets()[..count].iter().map(|planet| format!("best {} 90\n", planet.id)).collect()
+        };
+        let read = |text: &str| {
+            let save = Save::read(&format!("map 2\n{text}"), &[]);
+            save.reach();
+            (save, sky::planets().len())
+        };
+        assert_eq!(read(&won(by_hand - 1)).1, by_hand);
+        let (mut save, count) = read(&won(by_hand));
+        assert_eq!((count, sky::galaxies().len()), (by_hand + 12, galaxies().len() + 4));
+        // The first system opens, then two in any order, then the last one, each for a coin.
+        let (coins, all) = (save.coins(), save.all_coins());
+        let [first, last] = [0, 9].map(|at| sky::Place::all(0).nth(at).unwrap());
+        assert!(save.is_open(&first.level()) && !save.is_open(&last.level()));
+        for (at, place) in sky::Place::all(0).enumerate() {
+            let win = win_far(&mut save, place);
+            assert_eq!((win.coins, win.gives), (u32::from(at % 3 == 2), None));
+            save = read(&save.to_string()).0;
+            assert_eq!(save.coins() as usize, coins as usize + (at + 1) / 3);
+        }
+        // Of a galaxy that is complete only its number stays, and the next one is there.
+        assert_eq!((save.sky, save.all_coins(), sky::planets().len()), (1, all, by_hand + 24));
+        let text = save.to_string();
+        assert!(text.contains("\nsky 1\n") && !text.contains(" 1000"), "{text}");
+        assert!(save.has_won(&last.level()));
+        let next = sky::Place { galaxy: 1, ..first };
+        win_far(&mut save, next);
+        // A device that is behind takes nothing away.
+        let (behind, _) = read(&format!("{}best {} 90\n", won(by_hand), last.id()));
+        let mut joined = read(&behind.to_string()).0;
+        joined.join(save);
+        assert_eq!((joined.sky, joined.coins()), (1, coins + 4));
+        assert!(joined.has_won(&next.level()) && !joined.best.contains_key(&last.id()));
+        // A match there goes on.
+        joined.playing = Some(Match::start(&sky::Place { planet: 1, ..next }.level()));
+        assert_eq!(read(&joined.to_string()).0.playing.unwrap().level(), next.id() + 1);
+    }
 
     #[test]
     fn a_skill_is_undone_and_saved() {
@@ -1271,7 +1366,8 @@ mod tests {
         save.opened.sort_unstable();
         let mut all: Vec<u32> = planets()[1..].iter().map(|planet| planet.id).collect();
         all.sort_unstable();
-        assert_eq!(save.opened, all, "each opened once");
+        let by_hand = save.opened.iter().copied().filter(|id| *id < sky::SKY);
+        assert!(by_hand.eq(all), "each opened once: {:?}", save.opened);
         assert!(save.given().contains(&"end"), "every galaxy is won");
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {

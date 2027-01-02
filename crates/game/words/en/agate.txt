@@ -1,0 +1,157 @@
+# Agate, the cage is open. Cage is a bird cage and the guard of the rarest bird there is. The bird is out, and he says it is
+# out "for the moment". He whispers in every mood, formal and ashamed, and never asks loudly. The bird left because it was
+# looked at all day, and it comes home when nobody looks. Nobody knows what it looks like: that is the joke of all five planets.
+galaxy.agate: Agate
+# To everybody who lands. "Twice": nobody who saw it once has seen it again.
+galaxy.agate.begin.1.cage: Psst. Quietly, please. I guard the rarest bird there is. Nobody has ever seen it twice.
+# To Cage, dry. Cage himself is the cage: his door stands open.
+galaxy.agate.begin.2.ring: Your cage is open. And it is empty.
+# "It is out": as one says of a cat or a guest, as if it were to be back soon.
+galaxy.agate.begin.3.cage: It is out for the moment. Would you help me look? Quietly. Nobody must know.
+# To the player. Hood whispers all the time himself.
+galaxy.agate.begin.4.hood: He whispers. I like him.
+# "Out": the bird.
+galaxy.agate.loss.1.cage: Not so loud. Lose quietly, please. Then come back. It is still out.
+
+# The cage is Cage himself, and the cage on its island in the middle of a round lake.
+planet.116: The open cage
+# "Out": not in its cage.
+planet.116.card: The rarest bird is out.|Look for it. Quietly.
+# "Leave them that": let them go on believing it.
+planet.116.start.1.cage: You can look only where your land is. So take land. The watchers here believe the bird sleeps. Leave them that.
+# The boardwalk: a single row of planks over the water. It creaks. "The ones behind it": the watchers, who sleep.
+planet.116.start.2.cage: And not over the boardwalk. It creaks. The ones behind it wake at once.
+# To the player: the two ways to the wide land in the west.
+planet.116.start.3.ring: The boardwalk is the short way, and it wakes a second rival. The long way round the lake wakes nobody.
+# He has found a feather. He guards the bird and knows nothing about it.
+planet.116.midway.1.cage: A feather. It never loses feathers. So it was in a hurry. Or it is not its feather.
+# The player has stepped onto the boardwalk.
+planet.116.midway2.1.cage: The boardwalk! I said it creaks. Now they are up, and they will ask after the bird.
+# He thinks that is quiet.
+planet.116.midway2.2.hood: I walked on my toes.
+# "You look well": you are good at looking for things. "Mostly": he has heard the boardwalk.
+planet.116.win.1.cage: It is not on this planet. But you look well. And quietly. Mostly.
+# How to land on strange ground and go on at once: the skill Landing, as a note he wrote for the bird.
+planet.116.win.2.cage: Take this. How to land on strange ground and go on at once. I wrote it down for the bird. It never read it.
+# Landing: the name of the skill, as `skill.landing` has it.
+planet.116.win.3.ring: Landing. A unit bought onto strange land still moves. You have it from the next planet on.
+# "I am told": he guards it and has to ask others.
+planet.116.win.4.cage: It may be on the next planet. Or on the one after. It likes to travel, I am told.
+planet.116.again.1.cage: Psst. You are back. Quietly. It is still out, and they still think it sleeps.
+# Somebody has told them that the bird is out.
+planet.116.hardstart.1.cage: Somebody talked. The ones behind the boardwalk sleep with one eye open now.
+# On the map. "Still out": the bird.
+planet.116.visit.1.cage: Still out. Tell nobody.|Walk softly when you come.
+
+# Tracks of feet in sand.
+planet.117: Tracks
+# "Where they all meet": the land is four long arms that meet in the middle.
+planet.117.card: Small tracks in the sand.|Be first where they all meet.
+# He has looked from so close that he has not seen the large one.
+planet.117.start.1.cage: Tracks in the sand. Small ones. I have looked at each of them, from very close.
+# "Standing on one": on a track. The whole land has the shape of the foot of a bird, and nobody has said so yet.
+planet.117.start.2.cage: The people here read tracks. They say you are standing on one, and they want you off it.
+# Landing: the name of the skill, as `skill.landing` has it. Strange land: not your own. "Buy, run": buy units and go on with them at once.
+planet.117.start.3.ring: You know Landing here: a unit bought onto strange land still moves. Buy, run, and be first in the middle, where all arms meet.
+# Ring sees it from above: three long toes in front, a short one behind, as birds have them. The whole planet is one footprint.
+planet.117.midway.1.ring: Three long ones in front, a short one behind. This land is a track. All of it.
+# "Mine": my bird. "This small door": the door of his own cage. "Not feet": he does not know what its feet are like.
+planet.117.midway.2.cage: That cannot be mine. Mine went out by this small door. But I know cages, not feet.
+# One single footprint, as if something very large had stepped here once.
+planet.117.win.1.cage: One track, and no second one. So it flew from here. It can fly. That much I knew.
+# To Cage.
+planet.117.win.2.hood: How big is it, your bird?
+# The same words come back at the end of planet 120.
+planet.117.win.3.cage: Nobody has seen it twice. And the first time one is too surprised to look.
+# He does not want to have seen it.
+planet.117.again.1.cage: The wind took the small tracks. The large one is still there. I look past it.
+# "Their best one": their best track, the large one.
+planet.117.hardstart.1.cage: The track readers are cross. You walked all over their best one. This time they stand in the middle first.
+# On the map. "Yours": the footprints of the player.
+planet.117.visit.1.cage: New tracks every morning.|Still only yours.
+
+# Fog over moss.
+planet.118: Mist
+# "Somebody else": a second search party.
+planet.118.card: Mist. A rare bird would hide|here. Somebody else looks too.
+planet.118.start.1.cage: Mist. If I were a rare bird, I would be here. Nobody can see a thing.
+# He is afraid and points in every direction.
+planet.118.start.2.hood: Something rustled. Over there. No. There.
+# A rule: two tiles around the land one holds, brought up to date when the own turn ends.
+planet.118.start.3.ring: Fog. When your turn ends, you see two tiles around your land. A long thin line sees more than a round one.
+# Each of the two parties hears the other one and thinks it is the bird.
+planet.118.midway.1.cage: There is a second search party in here. They follow our rustle. We follow theirs.
+# "That is it": the bird.
+planet.118.midway2.1.cage: Listen. It sings. That is it. Only here, where nobody sees it. Do not look.
+# He thinks he is the only one who sees nothing.
+planet.118.midway2.2.hood: I have not seen a thing since we landed.
+planet.118.win.1.cage: Now we have looked at all of it, and it is silent. It sang only while nobody could see.
+# To Cage.
+planet.118.win.2.ring: So it was here.
+# The point of the whole story, and he does not see it.
+planet.118.win.3.cage: And now it is not. I do not understand it. Looking is how one finds things.
+# It sings only when nobody looks.
+planet.118.again.1.cage: It does not sing today. You are looking again. So am I.
+planet.118.hardstart.1.cage: Three parties now. All of them heard it sing. None of them saw it.
+# On the map. "It sang": the bird. "Almost": he almost looked.
+planet.118.visit.1.cage: It sang again, at night.|I did not look. Almost.
+
+# A white bird on white ground cannot be seen.
+planet.119: White on white
+# The four parties stand in a circle around a round lake, each behind the next.
+planet.119.card: Four parties walk in a ring.|Each follows the one ahead.
+# That there is nothing to hide behind.
+planet.119.start.1.cage: A small planet, all white. Nothing to hide behind. Four search parties will find that out too.
+planet.119.start.2.hood: What colour is the bird?
+# "They say": he has to ask others what his bird looks like.
+planet.119.start.3.cage: White. They say.
+# To the player. All land belongs to somebody from the start.
+planet.119.start.4.ring: No land is free here. Each party follows the one ahead, and one of them follows us. Strike, but look behind you.
+# He thinks he has seen the bird.
+planet.119.midway.1.cage: There! No. That is Hood.
+# Proud of it: he has been taken for the rarest bird.
+planet.119.midway.2.hood: I stood still. In this light I am almost white.
+planet.119.win.1.cage: Not here. Or here, and white. We will never know.
+planet.119.win.2.ring: Three parties came after us. It is not a secret any more.
+# "It is": it is still a secret. He has told all of them to look elsewhere, and so all know.
+planet.119.win.3.cage: It is. I told nobody. I only asked them all to look somewhere else.
+# "Straight at it": at the white bird.
+planet.119.again.1.cage: All white, all quiet. I looked again while you were away. I may have looked straight at it.
+# "Camp": with tents.
+planet.119.hardstart.1.cage: They camp here now, all three. They say the bird comes back to white. They read it somewhere.
+# On the map. "It": the bird.
+planet.119.visit.1.cage: White, and quiet again.|It may be right here.
+
+# The planet of 116 once more: the cage on its island in the round lake, crowds on all shores.
+planet.120: Where it began
+# "They": the crowds. "It": the bird.
+planet.120.card: Everybody came to stare.|It lands when they are gone.
+# Stands: seats for spectators, high up. On the planet they are towers.
+planet.120.start.1.cage: We are back where we began. So is everybody else. They have built stands, to see the cage better.
+planet.120.start.2.cage: It will not come home while they stare. It cannot bear to be looked at. I know that now.
+# A rule. Ram: the name of the skill, as `skill.ram` has it. With it a unit of rank 2 walks into a tower and takes it.
+planet.120.start.3.ring: Three crowds, all round us. Clear the land around the cage. A stand is a tower, and with Ram rank 2 walks in.
+# "The first rows": of the spectators. "It": the bird. Nobody may look.
+planet.120.midway.1.cage: The first rows have gone home. Listen. Wings. It is circling. Nobody look up.
+# Hood is a visor under a cloth and collects what is left behind.
+planet.120.midway.2.hood: They left their field glasses behind. I have eleven now.
+# To all, whispered.
+planet.120.win.1.cage: They are gone. Now turn round, all of you. Backs to the cage. Please.
+planet.120.win.2.ring: We are turned.
+# It is in the cage, that is, in himself. He only hears it.
+planet.120.win.3.cage: It is in. It is home. I can hear it on the perch.
+# He has understood it at last.
+planet.120.win.4.cage: I watched it all day, every day. That is why it left. I guard it best with my back to it.
+# He asks for one look and takes it.
+planet.120.win.5.hood: Only one look. A small one.
+# The bird. Dry.
+planet.120.win.6.ring: It is gone again.
+# To Hood at the end: nobody but Hood has ever seen it.
+planet.120.win.7.cage: It comes back when nobody looks. It always has. Hood. What was it like?
+# The words of Cage from planet 117 come back: "the first time one is too surprised to look".
+planet.120.win.8.hood: I was too surprised to look.
+# "In": in its cage.
+planet.120.again.1.cage: It is in. Backs to the cage, please. Hood too. Hood above all.
+planet.120.hardstart.1.cage: It sang, once. The whole system heard it. They are back, with more stands.
+# On the map. He is not sure, for he does not look.
+planet.120.visit.1.cage: It is in. I think. I do|not look. Nor should you.
