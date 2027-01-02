@@ -751,6 +751,7 @@ logbook.knight.1: Przysiągłem tego strzec. Jestem prawie pewien, co to jest.
 logbook.kettle.1: Najpierw siadać. Kto odmawia, dostaje mały talerz.
 logbook.level.1: Jeden gość. Chwileczkę, przeliczę jeszcze raz.
 logbook.needle.1: Ciszej, proszę. Słychać, jak Państwo mrugają.
+logbook.needle.2: Ujęcie drugie. Słychać, jak Państwo myślą. Pięknie.
 logbook.bellows.1: Za mało ważysz. Coś na to poradzimy.
 logbook.cage.1: Proszę ciszej. Ptak wyleciał tylko na chwilę.
 logbook.plug.1: Połączenie gotowe. Mówią, że to do Państwa.

@@ -694,6 +694,7 @@ logbook.knight.1: Ho giurato di custodire questo. Sono quasi sicuro di che cosa 
 logbook.kettle.1: Prima ci si siede. A chi dice no, piatto piccolo.
 logbook.level.1: Un visitatore. Un momento, riconto.
 logbook.needle.1: Silenzio, prego. Vi sento battere le ciglia.
+logbook.needle.2: Secondo ciak. Vi sento pensare. Che meraviglia.
 logbook.bellows.1: Pesi troppo poco. Si può rimediare.
 logbook.cage.1: Sottovoce, vi prego. L'uccello è uscito solo un momento.
 logbook.plug.1: Siete in linea. Dicono che è per voi.

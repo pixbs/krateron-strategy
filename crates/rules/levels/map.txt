@@ -101,17 +101,19 @@ galaxy mica after jet
 galaxy pumice after jet
 galaxy onyx after 3 of slate mica pumice
 
-# Still to come: jasper, quartz. In the end chalk, opal, jasper, gneiss stand after salt, quartz after 3 of them.
 cloud swapped after lost
 
 galaxy salt
 galaxy chalk after salt
 galaxy opal after salt
+galaxy jasper after salt
 galaxy gneiss after salt
+galaxy quartz after 3 of chalk opal jasper gneiss
 
-# Still to come: clay, agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
+# Still to come: agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
 cloud far after swapped
 
 galaxy marble
+galaxy clay after marble
 galaxy coral after marble
 galaxy garnet after marble
