@@ -1939,6 +1939,7 @@ impl Place for Map {
         self.renew(shared);
         self.tell(shared);
         let (zones, still) = (Zones::new(&shared.screen), shared.still);
+        self.near.north_up = shared.save.settings.north;
         self.pause.know(shared);
         let (space, ms) = (self.space(&zones), seconds * 1000.);
         if self.leaves.is_some() {
