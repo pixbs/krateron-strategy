@@ -149,7 +149,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 1. Where does the wave live? It is a part of the body, never stuck on. The best ones have no usual head.
 2. Look at a real thing: a helm, a mask, a horn. Nothing made up.
 3. Give it a file, `figures/<name>.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
-4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
+4. Look at it at the size of a phone, beside the city. In a window of 585 × 745 the sheet leaves only its upper 145 rows of 256 in sight: the wave stands there, all of it. No movement before the look is approved.
 5. Then its poses in the same file, its wave in `crates/kit/src/character.rs`, its voice in `crates/x/src/voices.rs`. The scene `character-<name>` shows and plays all eight moods.
 
 Night, shade, glacier and snow only. No colour of a side, no human face, no eyes. One wave is blue: that of the other Ring, for its light is all that tells it from ours.
