@@ -58,6 +58,17 @@ pub(super) fn chart([left, top, width, height]: [i32; 4], hand: usize) -> Layout
     }
 }
 
+/// How high the skills stand on each trail, from -1 to 1: no two beside each other stand in one line.
+const HEIGHTS: [[f64; 3]; CHAINS.len()] = [
+    [-0.94, 0.06, 1.0],
+    [-0.98, -0.12, 0.84],
+    [-0.76, 0.2, 1.0],
+    [-1.0, -0.2, 0.72],
+    [-0.74, 0.14, 0.96],
+    [-0.98, -0.22, 0.7],
+    [-0.72, 0.16, 1.0],
+];
+
 /// Every chain is the trail of a star around the planet, one outside the other. Light runs along it from below.
 pub(super) fn trails([left, top, width, height]: [i32; 4]) -> Layout {
     let (x, y) = (left + 4, top + height / 2);
@@ -69,7 +80,7 @@ pub(super) fn trails([left, top, width, height]: [i32; 4]) -> Layout {
         let node = &NODES[id];
         let far = f64::from(first) + apart * node.chain as f64;
         let most = (far * 0.84).min(f64::from(height / 2 - radius - 4));
-        let up = most * (node.tier as f64 - 1.0);
+        let up = most * HEIGHTS[node.chain][node.tier];
         spot([x + (far * far - up * up).sqrt().round() as i32, y - up.round() as i32], radius)
     });
     let far = (0..CHAINS.len()).map(|at| [(f64::from(first) + apart * at as f64).round() as i32, 0]);

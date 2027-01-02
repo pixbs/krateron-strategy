@@ -788,16 +788,16 @@ n...nn....n
 ..n.....n..
 ...nnnnn...
 
-skills-branch 11 9
-........nnn
-......nnnnn
-......n.nnn
-nnn...n....
-nnnnnnn....
-nnn...n....
-......n.nnn
-......nnnnn
-........nnn
+skills-branch 13 9
+........nnn..
+......nnnnn..
+......n.nnn..
+nnn...n......
+nnnnnnn......
+nnn...n......
+......n.nnn..
+......nnnnn..
+........nnn..
 
 skills-meteor 11 10
 .....n....n

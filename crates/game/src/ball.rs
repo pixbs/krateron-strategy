@@ -28,6 +28,12 @@ impl Ball {
         self.rim(state, view, radius, radius + 4)
     }
 
+    /// Where the middle of a tile lies.
+    pub fn up(&self, id: usize) -> Vec3 {
+        let [x, y, z] = self.tiles[id].ground.up.map(|v| v as f32);
+        Vec3::new(x, y, z)
+    }
+
     /// The same down to this row, for one so large that only its upper rim is seen.
     pub fn rim(&self, state: &State, view: [Vec3; 3], radius: i32, low: i32) -> Vec<Spot> {
         let [right, up, middle] = view.map(point);

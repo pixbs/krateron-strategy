@@ -41,6 +41,9 @@ const ENDS: f64 = 1650.0;
 /// Seconds the planet flies away, and comes back.
 const FLIES: f64 = 0.65;
 const RETURNS: f64 = 0.45;
+/// So many times its last size the planet becomes a ball, and how far the air lies above a ball.
+const BALL: f64 = 1.5;
+const AIR: f64 = 3.0;
 /// When the first trail begins, when keys and plate are there, and when all has come.
 const RUNS: f64 = 380.0;
 const STANDS: f64 = 620.0;
@@ -86,7 +89,7 @@ pub(crate) fn switch(what: usize, value: usize) {
     }
 }
 
-const SIGNS: [&str; 3] = ["skills-orbit", "skills-branch", "skills-meteor"];
+const SIGNS: [&str; 3] = ["skills-branch", "skills-orbit", "skills-meteor"];
 
 pub(crate) fn sign() -> &'static str {
     SIGNS[SIGN.get()]
@@ -538,6 +541,14 @@ pub(crate) struct Tree {
     flight: f64,
     /// Where it was in the match, and the room it was given last.
     near: Option<([f64; 3], f64)>,
+    /// The planet on its way: its middle and its air.
+    disc: [f64; 3],
+    /// The room that the planet got last.
+    given: Option<Room>,
+    /// The same, as long as it is a ball.
+    last: Option<Room>,
+    /// Which tiles were seen where when it left, from -1 to 1 right and up: so the ball lies as the planet did.
+    seen: Vec<([f64; 2], TileId)>,
     /// Whose skills are looked at, if not the own.
     eyes: Option<Side>,
     /// How many of each chain are learnt.
@@ -576,8 +587,8 @@ impl Tree {
         let of = |wanted: fn(&State) -> bool| states.iter().position(wanted);
         let hand = of(|state| *state == State::Open).or(of(|state| matches!(state, State::Dear(_))));
         let hand = hand.or(of(|state| *state == State::Learnt)).filter(|_| !found(game).is_empty());
-        let (flight, near) = (self.flight, self.near);
-        *self = Self { flight, near, ..Self::with(hand, own) };
+        let flown = std::mem::take(self);
+        *self = Self::with(hand, own).goes_on(flown);
     }
 
     fn with(hand: Option<usize>, own: Own) -> Self {
@@ -589,13 +600,23 @@ impl Tree {
 
     /// What is learnt of the new ones stays.
     pub fn close(&mut self) {
-        let (flight, near) = (self.flight, self.near);
-        *self = Self { flight, near, ..Self::with(None, self.own) };
+        let flown = std::mem::take(self);
+        *self = Self::with(None, flown.own).goes_on(flown);
     }
 
     /// It answers, and the screen is its own.
     pub fn is_open(&self) -> bool {
         self.hand.is_some()
+    }
+
+    /// The flight is that of the one before.
+    fn goes_on(self, Self { flight, near, disc, given, last, seen, ball, .. }: Self) -> Self {
+        Self { flight, near, disc, given, last, seen, ball, ..self }
+    }
+
+    /// The planet is so small that only the colours of its land are left of it.
+    pub fn is_ball(&self) -> bool {
+        self.is_far() && self.last.is_some()
     }
 
     /// The planet is not where the match has it.
@@ -612,19 +633,30 @@ impl Tree {
 
     /// The room of the planet on its way: it shrinks evenly to the eye, until it is as small as the trails need it.
     pub fn room(&mut self, mut room: Room, stage: Option<&Stage>, zones: &Zones) -> Room {
+        let before = self.given.unwrap_or(room);
         let circle = stage.and_then(Stage::circle).map(|[x, y, wide]| [x, y, wide - bar::FAR]);
         let (Some([x, y, now]), true) = (circle, self.is_far()) else {
-            self.near = None;
+            (self.near, self.last, self.given) = (None, None, None);
             return room;
         };
         let frame = &mut room.frame;
         let side = (frame.width as f64).min(frame.height as f64 - frame.above - frame.below);
+        if self.near.is_none() {
+            self.look_at(stage, [x, y, now]);
+        }
         let (from, last) = self.near.unwrap_or(([x, y, now], side));
         let Ground { at, radius } = still::trails(Plan::new(zones).field).ground;
-        let (part, far) = (smooth(self.flight), f64::from(radius) + 3.0);
+        let (part, far) = (smooth(self.flight), f64::from(radius) + AIR);
         let wide = from[2].powf(1.0 - part) * far.powf(part);
         let gone = (from[2] - wide) / (from[2] - far).max(1.0);
         let middle = [0, 1].map(|k| from[k] + (f64::from(at[k]) - from[k]) * gone);
+        self.disc = [middle[0], middle[1], wide];
+        if wide < far * BALL {
+            self.near = Some((from, last));
+            // Nothing of it has to be painted any more.
+            return *self.last.get_or_insert(before);
+        }
+        self.last = None;
         // How large it comes out is seen from the last picture.
         let off = wide / now;
         let side = if self.flight >= 1.0 && (off - 1.0).abs() < 0.04 { last } else { (last * off).max(16.0) };
@@ -632,26 +664,59 @@ impl Tree {
         room.x = (middle[0] - frame.width as f64 / 2.0).round() as i32;
         frame.above = (middle[1] - side / 2.0).round();
         frame.below = frame.height as f64 - frame.above - side.round();
+        self.given = Some(room);
         room
+    }
+
+    /// Remembers which tiles are seen where.
+    fn look_at(&mut self, stage: Option<&Stage>, [x, y, wide]: [f64; 3]) {
+        let spots = (-6..=6).flat_map(|v| (-6..=6).map(move |u| [f64::from(u) / 8.0, f64::from(v) / 8.0]));
+        let tile = |[u, v]: [f64; 2]| {
+            let at = [(x + u * wide) as i32, (y - v * wide) as i32];
+            Some(([u, v], stage?.under(at)?.tile?))
+        };
+        self.seen = spots.filter(|[u, v]| u.hypot(*v) < 0.78).filter_map(tile).collect();
+        self.ball = None;
+    }
+
+    /// Right, up and the middle of what was seen, as the tiles of the rules lie.
+    fn view(&self, game: &Match, ground: &Ball) -> [Vec3; 3] {
+        let mut sums = [Vec3::new(0.0, 0.0, 0.0); 3];
+        for ([u, v], id) in &self.seen {
+            let (at, deep) = (ground.up(*id), (1.0 - u * u - v * v).sqrt());
+            for (sum, part) in sums.iter_mut().zip([*u, *v, deep]) {
+                let part = part as f32;
+                *sum = Vec3::new(sum.x + at.x * part, sum.y + at.y * part, sum.z + at.z * part);
+            }
+        }
+        if self.seen.len() < 20 {
+            return ball::opens(game.state(), ground);
+        }
+        let middle = sums[2].unit();
+        let up = sums[1].along(middle).unit();
+        [up.cross(middle), up, middle]
     }
 
     /// Night spreads from the planet, and the trails of the stars are in it.
     pub fn night(&self, picture: &mut Picture, stage: &Stage, zones: &Zones) {
-        let Some([x, y, wide]) = stage.circle() else { return };
+        let ([x, y, wide], ball) = (self.disc, self.is_ball());
         let mut night = Picture::new(picture.width, picture.height, Tone::Night);
         let Ground { at, radius } = still::trails(Plan::new(zones).field).ground;
         still::night(&mut night, at, radius);
         let part = smooth((self.flight * 1.5).min(1.0));
-        let dusk = wide - bar::FAR + part * (picture.width + picture.height) as f64;
+        let dusk = wide + part * (picture.width + picture.height) as f64;
         for (i, tone) in picture.tones.iter_mut().enumerate() {
             let [u, v] = [i % night.width, i / night.width];
             let far = (u as f64 - x).hypot(v as f64 - y);
-            if far < dusk && stage.is_sky([u as i32, v as i32]) {
+            if far < dusk && (ball || stage.is_sky([u as i32, v as i32])) {
                 *tone = night.tones[i];
             }
         }
         if part > 0.5 {
             picture.sky = Tone::Night;
+        }
+        if let Some((_, spots)) = self.ball.as_ref().filter(|_| ball) {
+            ball::draw(picture, spots, [x.round() as i32, y.round() as i32]);
         }
     }
 
@@ -714,6 +779,14 @@ impl Tree {
         let goes = if still { 1.0 } else { seconds / if self.is_open() { FLIES } else { RETURNS } };
         if look() == 4 {
             self.flight = (self.flight + if self.is_open() { goes } else { -goes }).clamp(0.0, 1.0);
+        }
+        if self.is_ball() {
+            let radius = (self.disc[2] - AIR).round() as i32;
+            if self.ball.as_ref().is_none_or(|(of, _)| *of != radius) {
+                let ground = Ball::new(game.state().n);
+                let view = self.view(game, &ground);
+                self.ball = Some((radius, ground.spots(game.state(), view, radius)));
+            }
         }
         let Some(id) = self.hand else { return far };
         let ms = seconds * 1000.0;
@@ -785,7 +858,7 @@ impl Tree {
         let [_, place] = plan.plate(id, self.mine(game)[id], !self.about(game, id).0.is_empty());
         let shown = self.shown.as_mut().is_some_and(|(_, shown)| shown.step(seconds, place, still));
         let radius = self.layout(&plan).ground.radius;
-        if self.ball.as_ref().is_none_or(|(of, _)| *of != radius) {
+        if look() != 4 && self.ball.as_ref().is_none_or(|(of, _)| *of != radius) {
             self.ball = Some((radius, planet(game, radius)));
         }
         let fresh = shown || moves || self.moves;
@@ -1861,6 +1934,15 @@ mod tests {
                         let near = [u.clamp(*x, x + w) - u, v.clamp(*y, y + h) - v];
                         if near[0].pow(2) + near[1].pow(2) < (spot.radius * 86 / 100).pow(2) {
                             wrong.push(format!("{case}: {one} on the sign of {}", NODES[at].name()));
+                        }
+                    }
+                }
+                for (i, one) in spots.iter().enumerate() {
+                    for other in &spots[..i] {
+                        let far =
+                            f64::from(one.at[0] - other.at[0]).hypot(f64::from(one.at[1] - other.at[1]));
+                        if far < f64::from(one.radius + other.radius) * 0.9 {
+                            wrong.push(format!("{case}: signs at {:?} and {:?}", one.at, other.at));
                         }
                     }
                 }

@@ -1037,6 +1037,8 @@ impl Place for Play {
             }
             match &self.ghost {
                 Some((_, ghost)) => picture.clone_from(ghost),
+                // Far away it is a simple ball, which the tree draws.
+                None if self.tree.is_ball() => {}
                 None => stage.draw(picture),
             }
             if paused {

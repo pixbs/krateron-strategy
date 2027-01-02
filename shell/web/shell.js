@@ -33,7 +33,7 @@ speak()
 
 // The sketch: nothing is kept.
 const MOMENTS = ['start', 'middle', 'all'], BAR = 44
-const scene = true, chosen = { looks: 0, moments: 1 }
+const scene = true, chosen = { moments: 1 }
 const begin = (name) => { write(name); game.start_scene() }
 begin('turn-middle')
 tell()
@@ -124,31 +124,19 @@ canvas.focus()
 function mark() {
   for (const [id, at] of Object.entries(chosen)) [...document.getElementById(id).children].forEach((button, i) => { button.ariaPressed = i === at })
 }
-for (const id of ['looks', 'moments']) {
+for (const id of ['moments']) {
   document.getElementById(id).addEventListener('click', (event) => {
     const at = [...event.currentTarget.children].indexOf(event.target)
     if (at < 0) return
     chosen[id] = at
-    if (id === 'looks') game.sketch(0, at)
-    else {
-      // Only the screen of the skills knows this name.
-      const open = read(game.controls()).includes('Salvage')
-      begin(`${open ? 'trails' : 'turn'}-${MOMENTS[at]}`)
-      slow()
-      measure()
-    }
+    // Only the screen of the skills knows this name.
+    const open = read(game.controls()).includes('Salvage')
+    begin(`${open ? 'trails' : 'turn'}-${MOMENTS[at]}`)
+    slow()
+    measure()
     mark()
     canvas.focus()
     wake()
   })
 }
-// The next sign for the key. It stands in the match, so the tree closes.
-let sign = 0
-document.getElementById('sign').addEventListener('click', () => {
-  const names = read(game.controls()).split('\n'), back = names.findIndex((line) => line.endsWith(' Back'))
-  if (names.join().includes('Salvage')) game.control(back)
-  else game.sketch(1, ++sign)
-  canvas.focus()
-  wake()
-})
 mark()
