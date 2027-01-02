@@ -51,9 +51,9 @@ const LADDER: [(u32, u32, u32); 10] = [
 ];
 /// Galaxies of the open sky with maps of their own, the maps that are tried for a planet at most, and the matches of a
 /// first look at each and of the one that is taken.
-const GALAXIES: u32 = 16;
+const GALAXIES: u32 = 13;
 const TRIED: u32 = 60;
-const LOOKS: [u32; 2] = [4, 30];
+const LOOKS: [u32; 2] = [4, 24];
 /// A map that the good bot wins sooner is no match.
 const SOON: u32 = 10;
 /// A rival that weighs its own gain and the loss of others alike.

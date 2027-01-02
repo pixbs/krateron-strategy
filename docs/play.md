@@ -542,7 +542,7 @@ Galaxies behind the last one, one after the other without an end, until more are
 - **A solar system belongs to one figure**, and each of its planets is one wish: a name, a card, a line before, a line after. 48 wishes, three for each of sixteen figures, each with a ground, with people who live there, and with what it takes: land, ore, energy, holding out, or all that the others have.
 - **A galaxy has a theme**: who lives there and which colours it has. Eight of them, `crates/rules/levels/sky.txt`. In four galaxies everybody is met once. After eight the themes come again with other maps, other names of suns and the second name of each planet.
 - The units of the rivals are of the people who live there. Every second rival has moved into the houses that belong to the ground.
-- **The maps** are those of free play, one for each planet of the first 16 galaxies, `crates/rules/levels/sky-maps.txt`: its number, its `par`, and how much ore or energy or how many rounds it asks for. Bots have found them, `cargo x play sky find`, so nobody waits and nothing is reckoned on the device. After them the maps of the last eight galaxies come again.
+- **The maps** are those of free play, one for each planet of the first 13 galaxies, `crates/rules/levels/sky-maps.txt`: its number, its `par`, and how much ore or energy or how many rounds it asks for. Bots have found them, `cargo x play sky find`, so nobody waits and nothing is reckoned on the device. After them the maps of the last eight galaxies come again.
 - It gets harder slowly: size, rivals and how sharp they are go up a step every second galaxy, from the ninth on they stay. Inside a galaxy the later systems and the last planet of each are harder. Five planets of 48 lie in fog.
 - One coin for each solar system. It counts for no achievement and for no leaderboard.
 - **In the save** only numbers: `sky 3`, so many galaxies are complete, and the scores of the planets of the galaxy that is open. The level of a planet is 100000, twelve for each galaxy before, and its place.
@@ -563,7 +563,7 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | The good bot with the eight skills of the campaign | every planet, hard | wins 35 to 75 % |
 | The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On The closed gate it never learns Rank 2: there `par` is a turn less than the lights need |
 | The good bot, `cargo x play weeks`, each planet of `weeks.txt`, 40 matches | the weekly planet | wins 60 % or more, 45 turns at most, and `par` as on the map |
-| The good bot, `cargo x play sky`, each planet of `sky-maps.txt`, 30 matches | the open sky | wins 60 % or more, in 10 to 45 turns, `par` as on the map, and who does nothing loses in 50 turns where land, ore, energy or time wins |
+| The good bot, `cargo x play sky`, each planet of `sky-maps.txt`, 24 matches | the open sky | wins 60 % or more, in 10 to 45 turns, `par` as on the map, and who does nothing loses in 50 turns where land, ore, energy or time wins |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
 | First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |
 

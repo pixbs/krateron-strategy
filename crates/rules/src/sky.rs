@@ -172,10 +172,9 @@ impl Place {
 
     /// Its place in the list of all maps.
     fn map(self) -> usize {
-        let galaxy = match measured() {
-            all if self.galaxy < all => self.galaxy,
-            all => all - AGAIN + self.galaxy % AGAIN,
-        };
+        let over = (self.galaxy + 1).saturating_sub(measured());
+        // Those of the same theme.
+        let galaxy = self.galaxy - over.div_ceil(AGAIN) * AGAIN;
         Place { galaxy, ..self }.id() as usize - SKY as usize
     }
 
