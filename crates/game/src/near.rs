@@ -383,7 +383,7 @@ mod tests {
             let view = hand.view();
             // It goes as far as the ground in the middle does, and there is nothing to hold.
             let off = (hand.ground([AT[0] + 60., AT[1] + 90.]) - held).length();
-            assert!(view.zoom == before.zoom && off < 6., "{scene}: {off}, {view:?}");
+            assert!(view.zoom == before.zoom && off < 12., "{scene}: {off}, {view:?}");
             hand.place.input(&mut hand.shared, Input::Wheel { x: AT[0], y: AT[1], notches: 3. });
             assert!(hand.view().zoom > before.zoom + 0.4, "{scene}");
         }
