@@ -9,7 +9,7 @@ say loss commander calm
 
 level 107
 gives ram
-coins 2
+coins 1
 par 10
 say start commander worried
 say start hood glad
@@ -64,7 +64,7 @@ hard par 16
 
 level 108
 after 107
-coins 2
+coins 1
 par 9
 say start commander glad
 say start commander calm
@@ -111,7 +111,7 @@ hard par 10
 
 level 109
 after 108
-coins 2
+coins 1
 par 8
 say start commander calm
 say start commander worried
@@ -166,7 +166,7 @@ hard par 8
 
 level 110
 after 108
-coins 2
+coins 1
 par 11
 say start commander calm
 say start hood surprised
