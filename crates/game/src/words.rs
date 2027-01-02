@@ -140,18 +140,57 @@ pub(crate) struct Words {
     lines: Vec<Vec<read::Line<'static>>>,
 }
 
-/// Each language and its files. Whoever adds one names it on both phones too, a test asks for it.
+/// Each language and its files. In a page only English has some, the others come by [`bring`]. Whoever adds one names it
+/// on both phones too, a test asks for it.
 const LANGUAGES: &[(&str, &[(&str, &str)])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
 
 /// What each of [`LANGUAGES`] calls itself: `language.name` of its file.
 const OWN: &[&str] = include!(concat!(env!("OUT_DIR"), "/own.rs"));
 
-/// A language is read when somebody first wants it.
+static ALL: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
+
+fn number(language: &str) -> Option<usize> {
+    LANGUAGES.iter().position(|(name, _)| *name == language)
+}
+
+/// A language is read when somebody first wants it. None: its words are not here.
 fn read(language: &str) -> Option<&'static Words> {
-    static ALL: [OnceLock<Words>; LANGUAGES.len()] = [const { OnceLock::new() }; LANGUAGES.len()];
-    let at = LANGUAGES.iter().position(|(name, _)| *name == language)?;
-    let texts = || LANGUAGES[at].1.iter().map(|(_, text)| *text);
-    Some(ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, texts())))
+    let at = number(language)?;
+    let (language, files) = LANGUAGES[at];
+    if files.is_empty() {
+        return ALL[at].get();
+    }
+    Some(ALL[at].get_or_init(|| Words::new(language, files.iter().map(|(_, text)| *text))))
+}
+
+/// Ends the words in what [`pack`] makes, behind it come the characters.
+const END: char = '\u{c}';
+
+/// A language in one text, for a page: its two letters, all its words, its characters.
+pub fn pack(language: &str) -> String {
+    let files = number(language).map_or(&[][..], |at| LANGUAGES[at].1);
+    let words: String = files.iter().map(|(_, text)| read::bare(text)).collect();
+    format!("{language}\n{words}{END}{}", text::letters(language))
+}
+
+/// Takes what [`pack`] made. None: nothing more than the name of a language came, or nobody waits for it. Else whether
+/// the game speaks it now.
+pub(crate) fn bring(pack: String) -> Option<bool> {
+    let pack: &'static str = Box::leak(pack.into_boxed_str());
+    let (language, rest) = pack.split_once('\n').unwrap_or((pack, ""));
+    if let Some((words, letters)) = rest.split_once(END).filter(|(words, _)| read::read(words).is_ok()) {
+        let at = number(language)?;
+        text::bring(language, letters);
+        ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, [words]));
+    }
+    let waits = LACKS.get().filter(|lacks| *lacks == language)?;
+    choose(waits);
+    Some(LACKS.take().is_none())
+}
+
+/// The language that the game would speak, if its words were here: the page has to bring them.
+pub fn lacks() -> Option<&'static str> {
+    LACKS.get()
 }
 
 fn english() -> &'static Words {
@@ -204,14 +243,25 @@ impl Words {
 thread_local! {
     /// The language of the game. None: English, as nobody has chosen one.
     static NOW: Cell<Option<&'static Words>> = const { Cell::new(None) };
-    /// The one that the system asks for: [`speak`]. None: English.
-    static SYSTEM: Cell<Option<&'static Words>> = const { Cell::new(None) };
+    /// The one that the system asks for: [`speak`].
+    static SYSTEM: Cell<&'static str> = const { Cell::new("en") };
+    /// [`lacks`].
+    static LACKS: Cell<Option<&'static str>> = const { Cell::new(None) };
     /// It wins over what the player has chosen: [`speak_only`].
     static ONLY: Cell<bool> = const { Cell::new(false) };
 }
 
+/// Without its words the language before stays.
+fn choose(language: &'static str) {
+    let words = read(language);
+    LACKS.set(words.is_none().then_some(language));
+    if words.is_some() {
+        take_words(words);
+    }
+}
+
 /// The letters have the form of the same language.
-fn choose(words: Option<&'static Words>) {
+fn take_words(words: Option<&'static Words>) {
     NOW.set(words);
     text::speak(now().language);
 }
@@ -236,10 +286,11 @@ fn known(wanted: &str) -> String {
 /// The languages of the system. Takes the first that the game has, else English: `uk-UA,de`. What the player has chosen
 /// wins over it, as soon as his save is read. A game that runs already is told by [`crate::Game::speak`].
 pub fn speak(wanted: &str) {
-    let words = wanted.split(',').find_map(|one| read(&known(one))).unwrap_or_else(english);
-    SYSTEM.set(Some(words));
+    let at = wanted.split(',').find_map(|one| number(&known(one)));
+    let language = at.map_or("en", |at| LANGUAGES[at].0);
+    SYSTEM.set(language);
     ONLY.set(false);
-    choose(Some(words));
+    choose(language);
 }
 
 /// The same, to look at one, whatever the save says: `?lang=`. Until the player chooses another one.
@@ -251,7 +302,7 @@ pub fn speak_only(wanted: &str) {
 /// What the save says. None: that of the system.
 pub(crate) fn kept(language: Option<&'static str>) {
     if !ONLY.get() {
-        choose(language.and_then(read).or(SYSTEM.get()));
+        choose(language.unwrap_or(SYSTEM.get()));
     }
 }
 
@@ -267,7 +318,7 @@ pub(crate) fn spoken() -> &'static str {
 }
 
 pub(crate) fn system() -> &'static str {
-    SYSTEM.get().unwrap_or_else(english).language
+    SYSTEM.get()
 }
 
 /// All languages of the game, each with its two letters.
@@ -299,7 +350,7 @@ pub fn speak_long() {
         let file: &str = Box::leak(file.into_boxed_str());
         Words::new("long", [file])
     });
-    choose(Some(&LONG));
+    take_words(Some(&LONG));
 }
 
 /// A test of the layout: in English, and in the language that is a third wider.
@@ -551,6 +602,33 @@ mod tests {
                 || *name == "language.name";
             assert!(asked || elsewhere, "nobody asks for `{name}`");
         }
+    }
+
+    #[test]
+    fn a_pack_holds_all_that_a_language_says_and_nobody_waits_here() {
+        for (language, files) in LANGUAGES {
+            let pack = pack(language);
+            let (name, rest) = pack.split_once('\n').unwrap();
+            let (words, letters) = rest.split_once(END).unwrap();
+            let said = |file: &str| -> Vec<String> {
+                let lines = read::read(file).unwrap_or_default().into_iter();
+                lines.map(|(_, line)| format!("{} {:?} {}", line.name, line.cases, line.text)).collect()
+            };
+            assert_eq!(*name, **language);
+            assert!(said(words) == files.iter().flat_map(|(_, file)| said(file)).collect::<Vec<_>>());
+            assert_eq!(letters.is_empty(), !["ja", "ko", "zh-Hans", "zh-Hant"].contains(language));
+            assert_eq!((bring(pack.clone()), lacks()), (None, None));
+        }
+    }
+
+    #[test]
+    fn the_language_before_stays_if_the_next_one_does_not_come() {
+        speak("de");
+        LACKS.set(Some("uk"));
+        assert_eq!(bring("fr".into()), None, "another one");
+        LACKS.set(Some("uk"));
+        assert_eq!((bring(pack("uk")), spoken()), (Some(true), "uk"));
+        speak("");
     }
 
     #[test]

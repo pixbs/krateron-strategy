@@ -107,6 +107,16 @@ impl Plan {
     }
 }
 
+/// None: that of the system.
+fn language(item: Item) -> Option<&'static str> {
+    if let Item::Language(language) = item { Some(language) } else { None }
+}
+
+fn keep(shared: &mut Shared, item: Item) {
+    shared.save.settings.language = language(item);
+    shared.output.save = Some(shared.save.to_string());
+}
+
 #[derive(Default)]
 pub(crate) struct Languages {
     /// The finger that is down, and what it came down on.
@@ -114,6 +124,10 @@ pub(crate) struct Languages {
     /// Under the pointer, or with the focus of the keys.
     over: Option<Item>,
     go: Option<Go>,
+    /// Its words are on their way: `words::lacks`.
+    waits: Option<Item>,
+    /// They did not come.
+    lost: bool,
     /// Seconds since it was opened, for the star and the night.
     time: f64,
 }
@@ -121,17 +135,21 @@ pub(crate) struct Languages {
 impl Languages {
     fn tap(&mut self, shared: &mut Shared, item: Item) {
         shared.output.sounds.push(Sound::Tap);
-        let language = match item {
-            Item::Back => {
-                self.go = Some(Go::Back);
-                return;
-            }
-            Item::System => None,
-            Item::Language(language) => Some(language),
-        };
-        shared.save.settings.language = language;
-        words::take(language);
-        shared.output.save = Some(shared.save.to_string());
+        self.lost = false;
+        // Whoever goes on does not wait for the one before.
+        if self.waits.take().is_some() {
+            words::kept(shared.save.settings.language);
+        }
+        if item == Item::Back {
+            self.go = Some(Go::Back);
+            return;
+        }
+        words::take(language(item));
+        if words::lacks().is_some() {
+            self.waits = Some(item);
+        } else {
+            keep(shared, item);
+        }
     }
 
     /// The keyboard goes on by so many, around the end.
@@ -145,13 +163,17 @@ impl Languages {
     fn draw(&self, shared: &Shared, zones: &Zones, picture: &mut Picture) {
         draw_stars(picture, &Camera { at: [0.; 2], zoom: 1. }, self.time);
         let plan = Plan::of(zones);
-        if let Some([x, y]) = plan.head {
-            text::centred(picture, word!("key.language"), x, y, true, Tone::Snow);
+        match plan.head {
+            Some([x, y]) if self.lost => {
+                text::centred(picture, word!("language.no-net"), x, y + 5, false, Tone::Snow);
+            }
+            Some([x, y]) => text::centred(picture, word!("key.language"), x, y, true, Tone::Snow),
+            None => {}
         }
         let held = self.held.and_then(|(_, item)| item);
         for (item, place) in plan.places {
             let touch = match () {
-                () if held == Some(item) => Touch::Pressed,
+                () if held == Some(item) || self.waits == Some(item) => Touch::Pressed,
                 () if self.over == Some(item) => Touch::Over,
                 () => Touch::None,
             };
@@ -169,6 +191,10 @@ impl Languages {
                 if is_chosen { [Tone::Night, Tone::Shade] } else { [Tone::Snow, Tone::Glacier] };
             let line = y + (height - 9) / 2;
             match item {
+                // Without a title its words stand here.
+                Item::System if self.lost && plan.head.is_none() => {
+                    text::line(picture, word!("language.no-net"), x + FREE, line, false, ink);
+                }
                 Item::System => {
                     let word = word!("language.system");
                     text::line(picture, word, x + FREE, line, false, ink);
@@ -246,6 +272,15 @@ impl Place for Languages {
         places.map(|(item, place)| Control { name: name(item), place, on: true }).collect()
     }
 
+    fn brought(&mut self, shared: &mut Shared, came: bool) {
+        if let Some(item) = self.waits.take() {
+            self.lost = !came;
+            if came {
+                keep(shared, item);
+            }
+        }
+    }
+
     fn goes_back(&self) -> bool {
         true
     }
@@ -256,12 +291,14 @@ impl Place for Languages {
             at.map_or(String::new(), |at| self.controls(shared).swap_remove(at).name)
         };
         let focus = self.over.map_or(String::new(), name);
-        vec![focus, word!("key.language").into(), name(chosen(shared))]
+        let title = if self.lost { word!("language.no-net") } else { word!("key.language") };
+        vec![focus, title.into(), name(chosen(shared))]
     }
 }
 
 pub(crate) const SCENES: &[Scene] = &[
     ("languages", || Box::new(Languages::default())),
+    ("languages-no-net", || Box::new(Languages { lost: true, ..Languages::default() })),
     ("languages-chosen", || {
         let settings = Settings { language: Some(words::spoken()), ..Settings::default() };
         settings::with(Box::new(Languages::default()), move |save| save.settings = settings)
@@ -311,6 +348,10 @@ mod tests {
                         Item::System => text::width(word!("language.system"), false) + widest + 4,
                     };
                     assert!(word + 2 * FREE <= *wide, "{name}: {word} on {wide}");
+                    if *item == Item::System {
+                        let told = text::width(word!("language.no-net"), false);
+                        assert!(told + 2 * FREE <= *wide, "{name}: {told} on {wide}");
+                    }
                 }
             }
         });

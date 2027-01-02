@@ -4,7 +4,7 @@ use std::cell::RefCell;
 use std::sync::LazyLock;
 
 use crate::script::own;
-pub use crate::script::speak;
+pub use crate::script::{bring, letters, speak};
 use crate::sprite::{Paint, Sheet, Sprite};
 use crate::{Picture, Tone};
 

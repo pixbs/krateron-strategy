@@ -280,14 +280,14 @@ fn no_figure_stands_in_a_wall() {
 /// Where the turns of the skin are too close he stands on them.
 #[test]
 fn nobody_sinks_into_the_skin_of_a_grove() {
-    Dress::ALL.into_iter().for_each(|(_, units)| sinks(Home::Pearl, Look { buildings: Race::Shell, units }));
+    Dress::ALL.into_iter().for_each(|(_, units)| sinks(Home::PEARL, Look { buildings: Race::Shell, units }));
 }
 
 #[test]
 fn a_squad_stands_on_the_rock() {
     Dress::ALL
         .into_iter()
-        .for_each(|(_, units)| sinks(Home::Sand, Look { buildings: Race::Fortress, units }));
+        .for_each(|(_, units)| sinks(Home::SAND, Look { buildings: Race::Fortress, units }));
 }
 
 fn sinks(home: Home, look: Look) {
@@ -363,7 +363,7 @@ fn nobody_stands_in_a_mushroom_or_a_splinter() {
     };
     let stands: Vec<Stand> = (0..tiles.len()).map(stand).collect();
     for ((name, race), home) in
-        Race::ALL.into_iter().flat_map(|race| [Home::Moss, Home::Lava].map(|home| (race, home)))
+        Race::ALL.into_iter().flat_map(|race| [Home::MOSS, Home::LAVA].map(|home| (race, home)))
     {
         let mut world = World { home, ..World::of(4, &stands, [race; 4]) };
         let (mut caps, mut top) = (Maker::default(), Maker::default());
@@ -496,7 +496,7 @@ fn the_wind_stops_with_still_and_goes_on_from_there() {
         unit: None,
     };
     let stands = (0..sphere(4).len()).map(sea).collect();
-    let mut globe = Globe::at_home(Home::Moor, 4, stands, [Race::Tether; 4]);
+    let mut globe = Globe::at_home(Home::MOOR, 4, stands, [Race::Tether; 4]);
     let view = View { lon: 0., lat: 0., zoom: 0. };
     let frame = Frame { width: 200, height: 200, above: 0., below: 0., point: 2. };
     let mut paint = |time: f32, still: bool| globe.paint(view, frame, time, !still, still).tones;

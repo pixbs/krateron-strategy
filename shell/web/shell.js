@@ -30,11 +30,31 @@ function tell() {
   document.title = canvas.ariaLabel = name
   document.querySelector('meta[name=description]').content = text
 }
+const asked = new Set()
+/** Loads the words of the language that the game lacks, if it lacks one: whether they have come. English is always there. */
+async function load() {
+  const language = read(game.lacks()), file = `words/${language}.txt`
+  if (!language || asked.has(language)) return
+  asked.add(language)
+  const words = await fetch(file, { signal: AbortSignal.timeout(15000) }).then((answer) => answer.ok ? answer.text() : '').catch(() => '')
+  asked.delete(language)
+  write(words || language)
+  game.bring()
+  // sw.js keeps it for a start without a net.
+  if (words) try { await (await caches.open('krateron-spoken')).put(file, new Response()) } catch {}
+  return !!words
+}
 speak()
 
-write(options.get('scene') ?? '')
-const scene = options.has('scene') && game.start_scene()
-if (!scene) { write(kept()); game.start() }
+let scene = false
+function start() {
+  write(options.get('scene') ?? '')
+  scene = options.has('scene') && game.start_scene()
+  if (!scene) { write(kept()); game.start() }
+}
+start()
+// Once more, so that the first word is said in this language.
+if (await load()) start()
 tell()
 
 function measure() {
@@ -71,6 +91,7 @@ function draw(now) {
   if (sounds) play(sounds.split('\n'))
   sing(read(game.music()), context)
   show(read(game.controls()), read(game.said()), game.scale() / devicePixelRatio, (line) => { game.control(line); leave(); wake() })
+  load().then((came) => { if (came !== undefined) { tell(); wake() } })
   const strength = game.tap()
   if (strength) navigator.vibrate?.(strength * 8)
   const next = game.next()
@@ -121,3 +142,9 @@ addEventListener('resize', measure)
 slow()
 measure()
 canvas.focus()
+
+// A start without a net: the build is kept, and the language that was loaded by now. On this machine only with
+// `?offline`, so that nobody looks at an old build. A preview has no sw.js at all.
+if (!['localhost', '127.0.0.1'].includes(location.hostname) || location.search === '?offline') {
+  navigator.serviceWorker?.register('sw.js').catch(() => {})
+}

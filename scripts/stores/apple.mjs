@@ -1,7 +1,9 @@
-// Speaks to App Store Connect, for games.mjs and page.mjs. The key comes from ASC_KEY, ASC_KEY_ID and ASC_ISSUER_ID.
+// Speaks to App Store Connect, for games.mjs and page.mjs. The key lies in the file that ASC_KEY_FILE names,
+// ASC_KEY_ID and ASC_ISSUER_ID go with it.
 import { sign } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
-export const missing = () => ['ASC_KEY', 'ASC_KEY_ID', 'ASC_ISSUER_ID'].filter((name) => !process.env[name]).map((name) => `${name} is not set`);
+export const missing = () => ['ASC_KEY_FILE', 'ASC_KEY_ID', 'ASC_ISSUER_ID'].filter((name) => !process.env[name]).map((name) => `${name} is not set`);
 
 let token;
 let signedAt = 0;
@@ -11,7 +13,7 @@ function bearer() {
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const head = encode({ alg: 'ES256', kid: process.env.ASC_KEY_ID, typ: 'JWT' });
   const body = encode({ iss: process.env.ASC_ISSUER_ID, iat: now, exp: now + 15 * 60, aud: 'appstoreconnect-v1' });
-  const signature = sign('sha256', Buffer.from(`${head}.${body}`), { key: process.env.ASC_KEY, dsaEncoding: 'ieee-p1363' });
+  const signature = sign('sha256', Buffer.from(`${head}.${body}`), { key: readFileSync(process.env.ASC_KEY_FILE), dsaEncoding: 'ieee-p1363' });
   signedAt = Date.now();
   token = `${head}.${body}.${signature.toString('base64url')}`;
   return token;

@@ -2,7 +2,7 @@
 
 use super::world::Race;
 use crate::Colour::{Dusk, Frost, Glacier, Night, Owner, Pale, Shade, Snow, Steel};
-use crate::{Blanket, Colour, Home, Material, Part};
+use crate::{Blanket, Colour, Ground, Home, Material, Part};
 
 /// A wall that looks left, a wall that looks right, a top in the shade, a top in the light.
 const fn tones(left: Colour, right: Colour, dark: Colour, lit: Colour) -> Material {
@@ -271,7 +271,7 @@ table! {
 /// The same table for a home: a few places in it hold the ground, the water and the shores of the planet.
 pub fn homely(home: Home, blanket: Blanket) -> Vec<Material> {
     let style = home.style();
-    if home == Home::Ice {
+    if home.ground == Ground::Ice {
         return materials().into_iter().map(|m| m.under(blanket)).collect();
     }
     let house = |pair: [Colour; 2]| pair.map(|tone| home.house(tone));
@@ -291,7 +291,7 @@ pub fn homely(home: Home, blanket: Blanket) -> Vec<Material> {
         .zip(materials())
         .map(|(place, m)| match m.part {
             _ if own.contains(&place) => m,
-            Part::Figure => figure_on(home, m),
+            Part::Figure => figure_on(home.ground, m),
             _ => of_here(m),
         })
         .collect();
@@ -300,12 +300,12 @@ pub fn homely(home: Home, blanket: Blanket) -> Vec<Material> {
     let flat =
         |lit, dark| Material { soft: true, joint: [dark; 2], bare: None, ..tones(Night, dark, dark, lit) };
     // three kinds of what lies on the ground, the floor of a wood, the water
-    let ([first, second, third], floor, water) = match home {
-        Home::Ice | Home::Pearl => ([Frost, Glacier, Pale], Night, Night),
-        Home::Moss => ([Glacier, Shade, Steel], Dusk, Night),
-        Home::Lava => ([Shade, Dusk, Steel], Dusk, Glacier),
-        Home::Sand => ([Snow, Shade, Steel], Dusk, Shade),
-        Home::Moor => ([Frost, Dusk, Glacier], Shade, Dusk),
+    let ([first, second, third], floor, water) = match home.ground {
+        Ground::Ice | Ground::Pearl => ([Frost, Glacier, Pale], Night, Night),
+        Ground::Moss => ([Glacier, Shade, Steel], Dusk, Night),
+        Ground::Lava => ([Shade, Dusk, Steel], Dusk, Glacier),
+        Ground::Sand => ([Snow, Shade, Steel], Dusk, Shade),
+        Ground::Moor => ([Frost, Dusk, Glacier], Shade, Dusk),
     };
     set(Stuff::Ice, flat(style.land, style.shade));
     set(Stuff::Clear, flat(first, style.shade));
@@ -318,12 +318,12 @@ pub fn homely(home: Home, blanket: Blanket) -> Vec<Material> {
 }
 
 /// A figure keeps its tones, but on black lava a black one would be gone, and wine is no tone for its armour.
-fn figure_on(home: Home, m: Material) -> Material {
+fn figure_on(ground: Ground, m: Material) -> Material {
     let on = |pair: [Colour; 2]| {
-        pair.map(|tone| match (home, tone) {
-            (Home::Lava, Night) => Shade,
-            (Home::Lava, Shade) => Steel,
-            (Home::Lava, Glacier) => Pale,
+        pair.map(|tone| match (ground, tone) {
+            (Ground::Lava, Night) => Shade,
+            (Ground::Lava, Shade) => Steel,
+            (Ground::Lava, Glacier) => Pale,
             _ => tone,
         })
     };
