@@ -240,7 +240,7 @@ impl Save {
             }
         }
         let mixed =
-            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).last();
+            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
         save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
