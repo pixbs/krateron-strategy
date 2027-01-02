@@ -671,6 +671,7 @@ fn terms(head: &str) -> Option<(u32, Terms)> {
                 terms.seats = Some(seats);
             }
             "land" => terms.goal = Some(read_goal(words.next()?)?),
+            "fog" => terms.fog = true,
             // before buildings and units could differ: the planet was that of the first rival
             "races" => {
                 for look in &mut *looks {
@@ -741,13 +742,13 @@ fn goal(goal: Goal) -> String {
     }
 }
 
-/// What stands behind `table`: who sits there, what wins, and three looks.
+/// What stands behind `table`: who sits there, what wins, three looks, and `fog` if it is on.
 fn read_table(line: &str) -> Option<Table> {
     let mut words = line.split(' ');
     let seats = read_seats(words.next()?).filter(|seats| seats.iter().any(|seat| *seat != Seat::Nobody))?;
     let goal = read_goal(words.next()?)?;
-    let looks: Vec<Look> = words.take(3).filter_map(read_look).collect();
-    Some(Table { seats, looks: looks.try_into().ok()?, goal })
+    let looks: Vec<Look> = words.by_ref().take(3).filter_map(read_look).collect();
+    Some(Table { seats, looks: looks.try_into().ok()?, goal, fog: words.next() == Some("fog") })
 }
 
 fn on(word: &str) -> Option<bool> {
@@ -856,9 +857,9 @@ impl fmt::Display for Save {
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
         writeln!(f, "free {}", self.free.number())?;
-        let Table { seats, looks, goal } = self.table;
-        let looks = looks.map(look).concat();
-        writeln!(f, "table {} {}{looks}", self::seats(seats), self::goal(goal))?;
+        let Table { seats, looks, goal, fog } = self.table;
+        let (looks, fog) = (looks.map(look).concat(), if fog { " fog" } else { "" });
+        writeln!(f, "table {} {}{looks}{fog}", self::seats(seats), self::goal(goal))?;
         if self.outside {
             writeln!(f, "outside")?;
         }
@@ -900,7 +901,7 @@ fn write_list(
 }
 
 fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
-    let Terms { seats, goal, hard, easier, found, scenery } = game.terms();
+    let Terms { seats, goal, fog, hard, easier, found, scenery } = game.terms();
     write!(f, "{key} {}", game.level())?;
     write!(f, "{}{}", if *hard { " hard" } else { "" }, if *easier { " easier" } else { "" })?;
     if let Some(seats) = seats {
@@ -909,6 +910,7 @@ fn write_match(f: &mut fmt::Formatter, key: &str, game: &Match) -> fmt::Result {
     if let Some(goal) = goal {
         write!(f, " land {}", self::goal(*goal))?;
     }
+    write!(f, "{}", if *fog { " fog" } else { "" })?;
     // Without it all are basalt on ice, as in a save from before there were races.
     if *scenery != Scenery::default() {
         write!(f, " looks{} planet {}", scenery.looks.map(look).concat(), scenery.home.name())?;

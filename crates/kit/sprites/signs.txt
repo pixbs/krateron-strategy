@@ -865,6 +865,17 @@ colours 10 10
 ..nnnnnn..
 ...nnnn...
 
+fog 10 9
+...nnn....
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+..........
+.nnnnnnn..
+..........
+...nnnnnn.
+
 person 10 10
 ...nnnn...
 ..nnnnnn..

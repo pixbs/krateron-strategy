@@ -173,16 +173,70 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
+    use planet::build::marks::Marks;
+    use planet::build::world::Look;
     use rules::Cover;
 
     use super::*;
     use crate::Screen;
+    use crate::match_::{Seat, Table};
+    use crate::play::hud::Zones;
     use crate::play::line;
+    use crate::play::stage::{Room, Stage};
+    use crate::save::Save;
 
     fn start(planet: u32) -> Match {
         let mut level = Free { size: 4, rivals: 1, sharp: 3, planet }.level();
         Fog::lay(&mut level.first);
         Match::start(&level)
+    }
+
+    #[test]
+    fn the_clouds_lie_there_before_the_match_begins() {
+        let screen = Screen { width: 780, height: 1688, density: 2.0, covered: [0.0; 4] };
+        let (game, room) = (start(1), Room::of(&Zones::new(&screen)));
+        let [near, played] = [false, true].map(|plays| {
+            let mut stage = Stage::of(game.state(), game.scenery());
+            if plays {
+                stage.show(game.state(), &Marks::default());
+            }
+            stage.step(0.0, room, true);
+            let mut picture = screen.picture();
+            stage.draw(&mut picture);
+            picture.tones
+        });
+        assert!(near == played, "what is near on the map and in free play is another picture");
+    }
+
+    #[test]
+    fn a_match_of_free_play_in_fog_goes_on_from_the_save_and_a_command_can_be_undone() {
+        let free = Free { size: 4, rivals: 2, sharp: 2, planet: 7 };
+        let seats = [Seat::Rival(2), Seat::Nobody, Seat::Rival(1)];
+        let table = Table { seats, fog: true, ..Table::default() };
+        let mut game = Match::with(&free.level(), table.terms(Look::default(), Home::ICE));
+        assert!(game.state().fog.is_some());
+        for _ in 0..4 {
+            turn(&mut game);
+            while game.rival().is_some() {}
+        }
+        let red = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
+        let command = Mind::new(game.state(), red, 1).choose(game.state());
+        let before = game.state().clone();
+        game.send(command).unwrap();
+        assert!(command != Command::End && game.undo());
+        assert_eq!(game.state(), &before);
+        let save = Save { playing: Some(game), ..Save::default() };
+        let text = save.to_string();
+        assert!(text.contains(" seats 2/nobody/1 land 60 fog looks "), "{text}");
+        let again = Save::read(&text, &[]).playing.expect("it goes on");
+        assert_eq!(again.state(), &before);
+        // Without fog the text is as it was before there was any, and is read so.
+        let clear = Table { fog: false, ..table };
+        let playing = Some(Match::with(&free.level(), clear.terms(Look::default(), Home::ICE)));
+        let text = Save { playing, table: clear, ..Save::default() }.to_string();
+        assert!(!text.contains("fog"), "{text}");
+        let old = Save::read(&text, &[]);
+        assert!(old.table == clear && old.playing.is_some_and(|game| game.state().fog.is_none()));
     }
 
     /// What one turn of a bot for red gives, and what it sees of that.
