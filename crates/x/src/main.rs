@@ -226,7 +226,10 @@ fn sketch(which: &str, size: &str, way: &str, rest: &[&str]) -> Outcome {
             "wait" => wait(&mut game, n[0].into()),
             "follow" => Game::switch(1, n[0] > 0.),
             "way" => Game::switch(0, n[0] > 0.),
-            "screen" => wait(&mut game, 0.),
+            "slide" => (0..20).for_each(|_| {
+                game.input(Input::Slide { right: n[0] * w / 20., down: n[1] * h / 20. });
+                game.frame(1. / 60.);
+            }),
             _ => {
                 count += 1;
                 let file = root().join(".look").join(format!("s{which}-{size}-{way}-{count}.png"));
