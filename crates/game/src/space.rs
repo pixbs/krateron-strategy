@@ -353,7 +353,7 @@ impl Space {
         let orbits = within(galaxy).flat_map(|planet| self.orbit(planet));
         let inner = orbits.fold(f64::MAX, f64::min) - 2.;
         // From far away it stays large enough to be told from the others.
-        (most.min(inner / star.reach()) * zoom).max(most * 0.24)
+        (most.min(inner / reach(star)) * zoom).max(most * 0.24)
     }
 
     /// How far the star of a galaxy reaches with its rings.
