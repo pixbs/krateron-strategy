@@ -76,10 +76,10 @@ planet.131.card: Today all change houses.|Yours goes to the next one.
 planet.131.start.1.kettle: Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup?
 # A surveyor: he counts tiles, and can never stop.
 planet.131.start.2.level: Good day. I survey. I counted the tiles of Krateron, and I asked if I may count them once more from inside. Nobody said no.
-# Why one fights here, and the rule of this planet. "House": the land beside the home with what is built on it.
-planet.131.start.3.ring: They camp on our way home. When turn 5 begins, each house goes to the next side, with all that is built on it.
-# "Stays": does not change its owner. "Our garden": our house has three tiles of panels.
-planet.131.start.4.ring: Only a tile with a unit on it stays. Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole.
+# Why one fights here, and the rule of this planet. Each side has a home, which stays, and beside it a house, which changes its owner.
+planet.131.start.3.ring: They camp on our way home. When turn 5 begins, the house beside each home goes to the next side, with all that is built on it.
+# "Our garden": the house beside our home, with three tiles of panels. A unit that is still in it then is cut off and lost.
+planet.131.start.4.ring: Our garden goes to Yellow. Take the units out of it in time. Blue's three drills come to us. Leave them whole.
 # Now it happens: she hands out the keys.
 planet.131.midway.1.kettle: Keys, everybody. Each house goes to the next guest. No pushing. There is soup after.
 # The player has 35 % of the land and gets 6 energy.

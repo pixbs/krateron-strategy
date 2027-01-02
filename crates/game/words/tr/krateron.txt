@@ -42,8 +42,8 @@ planet.131: Taşınma günü
 planet.131.card: Bugün herkes ev değiştiriyor.|Seninki yandakine geçiyor.
 planet.131.start.1.kettle: Otur, otur. Burada herkes Krateron'u bekliyor. Yılda bir gün de herkes ev değiştirir. O gün bugün. Çorba ister misin?
 planet.131.start.2.level: İyi günler. Ben ölçüm yaparım. Krateron'un karolarını saydım, bir de içeriden sayabilir miyim diye sordum. Kimse hayır demedi.
-planet.131.start.3.ring: Evimizin yolunda kamp kurmuşlar. 5. tur başlayınca her ev, orada kurulu her şeyle birlikte yandakine geçer.
-planet.131.start.4.ring: Yalnızca birim duran karolar sahibinde kalır. Bahçemiz Sarı'ya gidiyor, Mavi'nin üç matkabı bize geliyor. Onlara zarar verme.
+planet.131.start.3.ring: Evimizin yolunda kamp kurmuşlar. 5. tur başlayınca her üssün yanındaki ev, orada kurulu her şeyle birlikte sıradaki tarafa geçer.
+planet.131.start.4.ring: Bahçemiz Sarı'ya gidiyor. Birimleri zamanında oradan çıkar. Mavi'nin üç matkabı bize geliyor. Onlara zarar verme.
 planet.131.midway.1.kettle: Anahtarlar geldi. Her ev yandaki konuğa geçiyor. İtişmek yok. Sonra çorba var.
 planet.131.midway2.1.kettle: Öndekilere çorba var. Çok zayıfsın. Benim konuklarım hep kalkıp gidemeyecek kadar tok olur. Görürsün.
 planet.131.win.1.needle: Sessizlik, lütfen. Krateron'u kaydediyorum. İzin istedim. Kimse hayır demedi. Kimse hayır demedi. Kimse hayır demedi.

@@ -42,8 +42,8 @@ planet.131: Trasloco
 planet.131.card: Oggi tutti cambiano casa.|La tua va al vicino.
 planet.131.start.1.kettle: Siediti, siediti. Qui tutti aspettano Krateron. E una volta all'anno tutti si scambiano la casa. È oggi. Un po' di zuppa?
 planet.131.start.2.level: Buongiorno. Faccio il geometra. Ho contato le caselle di Krateron, e ho chiesto se posso ricontarle da dentro. Nessuno ha detto di no.
-planet.131.start.3.ring: Sono accampati sulla nostra strada di casa. All'inizio del turno 5 ogni casa passa al vicino, con tutto quello che ci hanno costruito.
-planet.131.start.4.ring: Solo le caselle con un'unità restano a chi le ha. Il nostro giardino va ai Gialli, e le tre trivelle dei Blu a noi. Lasciale intere.
+planet.131.start.3.ring: Sono accampati sulla nostra strada di casa. All'inizio del turno 5 la casa accanto a ogni base passa al vicino, edifici compresi.
+planet.131.start.4.ring: Il nostro giardino va ai Gialli. Porta fuori in tempo le unità. Le tre trivelle dei Blu passano a noi. Lasciale intere.
 planet.131.midway.1.kettle: Chiavi per tutti. Ogni casa va all'ospite accanto. Senza spingere. Dopo c'è la zuppa.
 planet.131.midway2.1.kettle: Zuppa per chi sta davanti. Sei pelle e ossa. I miei ospiti sono sempre troppo sazi per andarsene. Vedrai.
 planet.131.win.1.needle: Silenzio, prego. Sto registrando Krateron. Ho chiesto prima. Nessuno ha detto di no. Nessuno ha detto di no. Nessuno ha detto di no.

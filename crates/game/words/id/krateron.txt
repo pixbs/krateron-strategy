@@ -43,8 +43,8 @@ planet.131: Hari pindahan
 planet.131.card: Hari ini semua tukar rumah.|Rumahmu untuk yang berikutnya.
 planet.131.start.1.kettle: Duduk, duduk. Semua di sini menunggu Krateron. Dan setahun sekali semua tukar rumah: ya hari ini. Mau sup?
 planet.131.start.2.level: Selamat siang. Saya juru ukur. Petak Krateron sudah saya hitung. Saya minta izin menghitungnya lagi dari dalam. Tidak ada yang menolak.
-planet.131.start.3.ring: Mereka berkemah di jalan pulang kita. Di awal giliran 5, tiap rumah pindah ke pihak berikutnya, beserta isinya.
-planet.131.start.4.ring: Petak yang ada unitnya tidak ikut pindah. Taman kita jadi milik Kuning, tiga bor Biru jadi milik kita. Jangan sampai bornya rusak.
+planet.131.start.3.ring: Mereka berkemah di jalan pulang kita. Di awal giliran 5, rumah di sebelah tiap markas pindah ke pihak berikutnya, beserta gedungnya.
+planet.131.start.4.ring: Taman kita jadi milik Kuning. Keluarkan unit dari sana sebelum terlambat. Tiga bor Biru jadi milik kita. Jangan sampai bornya rusak.
 planet.131.midway.1.kettle: Ayo, kuncinya, semuanya. Tiap rumah pindah ke tamu berikutnya. Jangan dorong-dorong. Habis ini ada sup.
 planet.131.midway2.1.kettle: Sup untuk yang paling depan. Kalian kurus sekali. Tamu Ibu selalu terlalu kenyang untuk pulang. Lihat saja nanti.
 planet.131.win.1.needle: Mohon tenang. Saya merekam Krateron. Saya sudah minta izin. Tidak ada yang menolak. Tidak ada yang menolak. Tidak ada yang menolak.

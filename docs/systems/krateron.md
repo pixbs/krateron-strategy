@@ -97,8 +97,8 @@ The bots have measured them: `cargo x play krateron`. 46 was built before: its m
 | card | | Today all change houses. / Yours goes to the next one. |
 | start | Kettle, glad | Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup? |
 | start | Level, calm | Good day. I survey. I counted the tiles of Krateron, and I asked if I may count them once more from inside. Nobody said no. |
-| start | Ring, thinking | They camp on our way home. When turn 5 begins, each house goes to the next side, with all that is built on it. |
-| start | Ring, calm | Only a tile with a unit on it stays. Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole. |
+| start | Ring, thinking | They camp on our way home. When turn 5 begins, the house beside each home goes to the next side, with all that is built on it. |
+| start | Ring, calm | Our garden goes to Yellow. Take the units out of it in time. Blue's three drills come to us. Leave them whole. |
 | midway | Kettle, glad | Keys, everybody. Each house goes to the next guest. No pushing. There is soup after. |
 | midway2 | Kettle, calm | Soup for the ones in front. You are thin. My guests are always too full to leave. You will see. |
 | win | Needle, calm | Quiet, please. I am recording Krateron. I asked if I may. Nobody said no. Nobody said no. Nobody said no. |

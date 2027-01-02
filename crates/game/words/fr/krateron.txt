@@ -42,8 +42,8 @@ planet.131: Le déménagement
 planet.131.card: Tous changent de maison.|La tienne va au voisin.
 planet.131.start.1.kettle: Assieds-toi, assieds-toi. Ici, tout le monde attend Krateron. Une fois par an, on échange les maisons. C’est aujourd’hui. De la soupe ?
 planet.131.start.2.level: Bonjour. Je suis géomètre. J’ai compté les cases de Krateron, et demandé à les recompter de l’intérieur. Personne n’a dit non.
-planet.131.start.3.ring: Ils campent sur le chemin de chez nous. Au début du tour 5, chaque maison passe au camp suivant, avec tout ce qui y est construit.
-planet.131.start.4.ring: Une case avec une unité ne change pas de camp. Notre jardin va aux Jaunes, et on reçoit les trois foreuses des Bleus. Ne les casse pas.
+planet.131.start.3.ring: Ils campent sur le chemin de chez nous. Au début du tour 5, la maison à côté de chaque base passe au camp suivant, bâtiments compris.
+planet.131.start.4.ring: Notre jardin va aux Jaunes. Fais-en sortir les unités à temps. Nous, on reçoit les trois foreuses des Bleus. Ne les casse pas.
 planet.131.midway.1.kettle: Les clés, tout le monde. Chaque maison va à l’invité suivant. On ne pousse pas. Il y a de la soupe après.
 planet.131.midway2.1.kettle: De la soupe pour ceux de devant. Tu es bien maigre. Mes invités ont toujours le ventre trop plein pour partir. Tu verras.
 planet.131.win.1.needle: Silence, je vous prie. J’enregistre Krateron. J’ai demandé avant. Personne n’a dit non. Personne n’a dit non. Personne n’a dit non.

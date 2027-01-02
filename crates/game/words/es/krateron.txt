@@ -42,8 +42,8 @@ planet.131: Día de mudanza
 planet.131.card: Hoy todos cambian de casa.|La tuya pasa al siguiente.
 planet.131.start.1.kettle: Siéntense, siéntense. Aquí todo el mundo espera para ir a Krateron. Y una vez al año todos cambian de casa: toca hoy. ¿Sopa?
 planet.131.start.2.level: Buenos días. Me dedico a medir. Conté las casillas de Krateron, y pregunté si puedo contarlas otra vez por dentro. Nadie dijo que no.
-planet.131.start.3.ring: Todos ellos acampan en nuestro camino a casa. Cuando empiece el turno 5, cada casa pasa al siguiente, con todo lo construido.
-planet.131.start.4.ring: Las casillas con una unidad no cambian de dueño. Nuestro jardín va a los amarillos, y tres taladros azules, a nosotros. Déjalos enteros.
+planet.131.start.3.ring: Acampan en nuestro camino a casa. Cuando empiece el turno 5, la casa junto a cada base pasa al bando siguiente, con todo lo construido.
+planet.131.start.4.ring: Nuestro jardín va a los amarillos. Saca de ahí las unidades a tiempo. Los tres taladros azules serán nuestros. Déjalos enteros.
 planet.131.midway.1.kettle: A ver, todos, las llaves. Cada casa pasa al huésped siguiente. Sin empujar. Después hay sopa.
 planet.131.midway2.1.kettle: Sopa para los que van en cabeza. Están en los huesos. Mis huéspedes siempre están demasiado llenos para irse. Ya verán.
 planet.131.win.1.needle: Silencio, por favor. Estoy grabando Krateron. Pregunté si podía. Nadie dijo que no. Nadie dijo que no. Nadie dijo que no.

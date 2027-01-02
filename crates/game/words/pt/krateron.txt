@@ -42,8 +42,8 @@ planet.131: Dia de mudança
 planet.131.card: Hoje todos trocam de casa.|A sua fica com o próximo.
 planet.131.start.1.kettle: Sentem, sentem. Aqui todo mundo espera por Krateron. E uma vez por ano todo mundo troca de casa: é hoje. Sopa?
 planet.131.start.2.level: Bom dia. Meu trabalho é medir. Contei Krateron pedaço por pedaço, e perguntei se posso contar de novo, por dentro. Ninguém disse não.
-planet.131.start.3.ring: Eles acamparam no nosso caminho para casa. Quando o turno 5 começar, cada casa passa para o próximo, com tudo o que há nela.
-planet.131.start.4.ring: Onde há uma unidade, a terra não muda de dono. Nosso jardim fica com o Amarelo, e as três brocas do Azul, conosco. Deixe todas inteiras.
+planet.131.start.3.ring: Eles acamparam no nosso caminho de casa. No início do turno 5, a casa ao lado de cada base passa para o próximo, com todos os edifícios.
+planet.131.start.4.ring: Nosso jardim fica com o Amarelo. Tire as unidades de lá a tempo. As três brocas do Azul ficam conosco. Deixe todas inteiras.
 planet.131.midway.1.kettle: As chaves, pessoal. Cada casa passa para o próximo hóspede. Sem empurrar. Depois tem sopa.
 planet.131.midway2.1.kettle: Sopa para quem está na frente. Vocês estão só pele e osso. Meus hóspedes sempre ficam cheios demais para ir embora. Vão ver.
 planet.131.win.1.needle: Silêncio, por favor. Estou gravando Krateron. Perguntei se podia. Ninguém disse não. Ninguém disse não. Ninguém disse não.

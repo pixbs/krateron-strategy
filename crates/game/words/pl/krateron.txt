@@ -43,8 +43,8 @@ planet.131: Przeprowadzka
 planet.131.card: Dziś wszyscy zmieniają domy.|Twój dostanie sąsiad.
 planet.131.start.1.kettle: Siadajcie, siadajcie. Wszyscy czekają tu na Krateron. A raz w roku każdy zmienia dom, i to akurat dziś. Zupy?
 planet.131.start.2.level: Dzień dobry. Mierzę planety. Krateron ma już policzone pola. Czy wolno policzyć je jeszcze raz, od środka? Nikt nie powiedział „nie”.
-planet.131.start.3.ring: Obozują na naszej drodze do domu. Na początku tury 5 każdy dom przejdzie do następnego sąsiada, ze wszystkim, co tam zbudowano.
-planet.131.start.4.ring: Tylko pola z oddziałem nie zmienią właściciela. Nasz ogród dostaną żółci, a my dostaniemy trzy świdry niebieskich. Nie niszcz ich.
+planet.131.start.3.ring: Obozują na naszej drodze do domu. Na początku tury 5 dom przy każdej bazie dostanie następny sąsiad, ze wszystkim, co tam zbudowano.
+planet.131.start.4.ring: Nasz ogród dostaną żółci. Wyprowadź z niego oddziały na czas. My dostaniemy trzy świdry niebieskich. Nie niszcz ich.
 planet.131.midway.1.kettle: Klucze, bierzcie klucze. Każdy dom przechodzi do następnego gościa. Tylko się nie pchajcie. Potem będzie zupa.
 planet.131.midway2.1.kettle: Zupa dla tych na przedzie. Sama skóra i kości. Moi goście są zawsze zbyt najedzeni, żeby odejść. Zobaczycie.
 planet.131.win.1.needle: Proszę o ciszę. Nagrywam Krateron. Czy wolno? Nikt nie powiedział „nie”. Nikt nie powiedział „nie”. Nikt nie powiedział „nie”.

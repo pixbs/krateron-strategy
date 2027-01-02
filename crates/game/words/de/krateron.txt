@@ -42,8 +42,8 @@ planet.131: Umzugstag
 planet.131.card: Heute tauscht jeder sein Haus.|Deins bekommt der Nachbar.
 planet.131.start.1.kettle: Setz dich, setz dich. Hier warten alle auf Krateron. Und einmal im Jahr tauschen alle die Häuser. Das ist heute. Suppe?
 planet.131.start.2.level: Guten Tag. Ich vermesse. Ich habe Kraterons Felder gezählt und gefragt, ob ich es noch einmal von innen darf. Niemand hat Nein gesagt.
-planet.131.start.3.ring: Sie lagern auf unserem Heimweg. Wenn Zug 5 beginnt, geht jedes Haus an die nächste Seite, mit allem, was dort steht.
-planet.131.start.4.ring: Nur Felder mit einer Einheit wechseln nicht. Unser Garten geht an Gelb, und die drei Bohrer von Blau kommen zu uns. Lass sie heil.
+planet.131.start.3.ring: Sie lagern auf unserem Heimweg. Ab Zug 5 gehört das Haus neben jeder Basis der nächsten Seite, mit allem, was dort gebaut ist.
+planet.131.start.4.ring: Unser Garten geht an Gelb. Zieh die Einheiten rechtzeitig heraus. Die drei Bohrer von Blau kommen zu uns. Lass sie heil.
 planet.131.midway.1.kettle: Schlüssel für alle. Jedes Haus geht an den nächsten Gast. Nicht drängeln. Danach gibt es Suppe.
 planet.131.midway2.1.kettle: Suppe für alle, die vorn liegen. Du bist ja ganz dünn. Meine Gäste sind immer zu satt, um zu gehen. Du wirst sehen.
 planet.131.win.1.needle: Leise, bitte. Ich nehme Krateron auf. Ich habe gefragt. Niemand hat Nein gesagt. Niemand hat Nein gesagt. Niemand hat Nein gesagt.
