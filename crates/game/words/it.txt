@@ -77,6 +77,7 @@ key.easier: Più facile +{ore}
 key.hard: Difficile
 key.language: Lingua
 key.guide: Guida
+key.logbook: Diario
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
@@ -510,6 +511,32 @@ guide.bases: Il grado 2 prende le basi. La terra che perde la base o resta tagli
 guide.towers: Una torre protegge la sua casella e le tue accanto: i gradi 1 e 2 restano fuori. Un torrione ferma tutti, ma mangia 3 di energia a turno. Senza energia non ferma nessuno.
 guide.win: Tieni terra fino al segno, di solito per 3 turni, o lascia i rivali senza base: poi vinci o continua. Perdi se ci riesce un rivale, o se resti senza base. Se nessuno avanza più, perdi.
 
+logbook.title: Diario
+logbook.nobody: Non vi conoscete ancora.
+logbook.nowhere: Non ci hai ancora messo piede.
+logbook.ring.1: Io tengo il conto. Tu tieni i pianeti.
+logbook.ring.2: Il basalto è di nuovo un popolo solo. Ora vediamo chi altro c'è là fuori.
+logbook.ring.3: Cappuccio viene con noi. Nessuno mi ha chiesto niente.
+logbook.ring.4: Tutti volevano qualcosa da te. Ho tenuto una lista.
+logbook.hood.1: Non guardarmi. Fai finta di niente.
+logbook.hood.2: Non hai mai detto di no. Ed eccomi qui.
+logbook.hood.3: Nella mia versione ho fatto quasi tutto io.
+logbook.machine.1: Piantare. Annaffiare. Raccogliere. Scorte piene.
+logbook.machine.2: Una luce accesa. Qualcuno potrebbe tornare a casa.
+logbook.officer.1: Il permesso, prego.
+logbook.officer.2: Il modulo è quasi giusto. Per «quasi» c'è un altro modulo.
+logbook.lady.1: Senza di voi si vedrebbe meglio.
+logbook.lady.2: Un po' più a sinistra. Ecco. Ci si abitua a voi.
+logbook.commander.1: Avete visto le nostre mura? Fate pure con calma, prego.
+logbook.commander.2: Pagina due di novanta. Quale torre vi è piaciuta di più?
+logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.
+logbook.keep: Nascondono tutto, anche quello che nessuno cerca.
+logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nessuno.
+logbook.tether: Timbrano moduli, e c'è un modulo per il timbro.
+logbook.shell: Tengono la vista sgombra, e tu ci stai in mezzo.
+logbook.fortress: Costruiscono mura da cent'anni e sperano in un ospite.
+logbook.planets: Pianeti e luci
+
 who.ring: Anello
 who.hood: Cappuccio
 who.machine: Macchina
@@ -589,6 +616,7 @@ said.size: Misura {size}
 said.rivals: Rivali {rivals}
 said.sharp: Astuzia {sharp}
 said.number: Numero {number}
+said.logbook: {galaxy}, pianeti: {won} su {all}, luci: {lit} su {lights}
 
 page.name: Krateron
 page.text: Strategia a turni su un piccolo pianeta di ghiaccio e basalto.

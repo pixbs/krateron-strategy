@@ -123,6 +123,7 @@ key.sound: 効果音
 key.music: 音楽
 key.language: 言語
 key.guide: 遊び方
+key.logbook: 日誌
 key.again: やり直す
 key.map: マップ
 key.give-up: 降参
@@ -477,6 +478,33 @@ guide.bases: ランク2は基地を取れる。基地を失った土地や分断
 guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、何も止められなくなる。
 guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。もう誰も進めないときは負け。
 
+# THE LOGBOOK
+logbook.title: 日誌
+logbook.nobody: まだ会っていない。
+logbook.nowhere: まだ行っていない。
+logbook.ring.1: 数えるのは私の仕事。星を取るのは、あなただ。
+logbook.ring.2: 玄武岩の民は、またひとつになった。次は、外に誰がいるのか見に行こう。
+logbook.ring.3: 今は、ずきんもついて来る。私には、誰も聞かなかった。
+logbook.ring.4: 誰もが、あなたに何かを望んでいた。全部、リストにしてある。
+logbook.hood.1: こっち見ないで。自然にしてて。
+logbook.hood.2: だめとは言わなかったよね。だから、来ちゃった。
+logbook.hood.3: ぼくの話だと、ほとんどぼくがやったことになってるよ。
+logbook.machine.1: 植える。水をやる。刈り取る。倉庫、満杯。
+logbook.machine.2: 明かり、ひとつ残してある。誰か、帰ってくるかもしれない。
+logbook.officer.1: 許可証をご提示ください。
+logbook.officer.2: 用紙は、ほぼ正しいです。「ほぼ」の場合は、別の用紙がございます。
+logbook.lady.1: あなた方がいらっしゃらなければ、もっとよく見えますのに。
+logbook.lady.2: もう少し左へ。ええ、そこ。慣れるものですわね、あなた方にも。
+logbook.commander.1: 我々の壁は、もうごらんになりましたか。どうぞ、ごゆっくり。
+logbook.commander.2: 90ページのうち、2ページ目です。どの塔が、いちばんお気に召しましたか。
+logbook.basalt: 玄武岩の民は、建てない。岩を持ち上げて、平らにしておく。
+logbook.keep: 何でも隠す民。誰も探していない物まで隠す。
+logbook.saucer: もう誰もいないのに、機械は仕事を続けている。
+logbook.tether: 係員は用紙にハンコを押す。ハンコを押すための用紙もある。
+logbook.shell: 眺めをきれいに保つ民。その真ん中に、こちらが立っている。
+logbook.fortress: 百年、壁を築いてきた民。客が来るのを、ずっと待っている。
+logbook.planets: 星と明かり
+
 # WHO SPEAKS
 who.ring: リング
 who.hood: ずきん
@@ -555,6 +583,7 @@ said.size: サイズ{size}
 said.rivals: 相手の数{rivals}
 said.sharp: 賢さ{sharp}
 said.number: 番号{number}
+said.logbook: {galaxy}、星{all}のうち{won}、明かり{lights}のうち{lit}
 
 # The web page
 page.name: Krateron
