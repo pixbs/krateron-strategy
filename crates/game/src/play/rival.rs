@@ -652,7 +652,7 @@ mod tests {
     fn the_camera_shows_this_move_and_the_next_and_goes_back() {
         let mut table = Table::new(attack("red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7"));
         table.play.frame(&mut table.shared, 0.0, &mut table.picture);
-        let left = table.stage().told();
+        let left = table.stage().view();
         let free = |[x, y]: [i32; 2]| (0..260).contains(&x) && (52..460).contains(&y);
         while table.runs() {
             table.frame();
@@ -668,10 +668,10 @@ mod tests {
         for at in lost.units.iter().chain(&lost.land) {
             assert!(table.stage().at(*at, 0.0).is_some_and(free), "{at} was taken");
         }
-        assert_eq!(table.stage().told().zoom, left.zoom);
-        let rests = table.stage().told();
+        assert_eq!(table.stage().view().zoom, left.zoom);
+        let rests = table.stage().view();
         (0..60).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), rests, "without a touch it stands still");
+        assert_eq!(table.stage().view(), rests, "without a touch it stands still");
     }
 
     #[test]
@@ -695,21 +695,21 @@ mod tests {
         table.end();
         (0..40).for_each(|_| table.frame());
         let stage = table.play.stage.as_mut().unwrap();
-        let left = stage.told();
+        let left = stage.view();
         stage.follow(&[vec![0, 1]], 0.1);
         (0..10).for_each(|_| table.frame());
-        assert_ne!(table.stage().told(), left);
+        assert_ne!(table.stage().view(), left);
         table.play.stage.as_mut().unwrap().go_back(&[]);
         // A tap on the way back is one on what is seen then. After it the planet goes on.
         table.frame();
         let (id, x, y) = (1, 300.0, 700.0);
         table.play.input(&mut table.shared, Input::Press { id, x, y });
-        let held = table.stage().told();
+        let held = table.stage().view();
         (0..10).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), held, "nothing turns under a finger");
+        assert_eq!(table.stage().view(), held, "nothing turns under a finger");
         table.play.input(&mut table.shared, Input::Cancel { id });
         (0..10).for_each(|_| table.frame());
-        assert_eq!(table.stage().told(), left);
+        assert_eq!(table.stage().view(), left);
     }
 
     #[test]
@@ -747,8 +747,9 @@ mod tests {
         game.send(Command::End).unwrap();
         let mut table = Table::new(game);
         table.frame();
-        table.play.stage.as_mut().unwrap().whole();
-        let mut last = table.stage().told().zoom;
+        let stage = table.play.stage.as_mut().unwrap();
+        stage.fly(planet::View { zoom: 1., ..stage.view() });
+        let mut last = table.stage().view().zoom;
         // For each side whether the planet came nearer or not, each time that changed.
         let mut ways: Vec<(Side, Vec<bool>)> = Vec::new();
         while table.runs() {
@@ -757,7 +758,7 @@ mod tests {
                 ways.push((side, Vec::new()));
             }
             table.frame();
-            let zoom = table.stage().told().zoom;
+            let zoom = table.stage().view().zoom;
             let (_, way) = ways.last_mut().unwrap();
             if zoom != last && table.runs() && way.last() != Some(&(zoom > last)) {
                 way.push(zoom > last);

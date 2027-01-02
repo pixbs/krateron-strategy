@@ -51,8 +51,7 @@ const WIDE: i32 = 216;
 /// Milliseconds until the paper comes, and from one line to the next.
 const WAIT: f64 = 700.0;
 const LINE: f64 = 400.0;
-/// Seconds after a touch until the planet turns by itself, and how many degrees a second then.
-const REST: f64 = 2.0;
+/// Degrees a second the planet turns by itself.
 const TURNS: f64 = 14.0;
 /// Seconds between two pictures of the stars and of the sign that a tap goes on.
 const BEAT: f64 = 0.5;
@@ -129,11 +128,10 @@ pub(crate) struct Ending {
     items: Vec<Item>,
     /// Whether the planet has been told.
     told: bool,
-    /// Seconds since it began, and since a finger was on the planet.
+    /// Seconds since it began.
     seconds: f64,
-    idle: f64,
-    /// The finger that turns the planet.
-    grip: Option<u32>,
+    /// Somebody has turned the planet: it stays so.
+    touched: bool,
     /// The part of a degree the planet has still to turn.
     part: f64,
     /// Milliseconds since the keys stand, and how many lines were heard.
@@ -494,8 +492,7 @@ impl Ending {
             items: Vec::new(),
             told: false,
             seconds: 0.0,
-            idle: REST,
-            grip: None,
+            touched: false,
             part: 0.0,
             ms: 0.0,
             heard: 0,
@@ -810,9 +807,9 @@ impl Ending {
         Room { x: x - width / 2, y: 0, frame }
     }
 
-    /// Degrees a second the planet turns by itself: slowly where its land is. 0 as long as a finger was just there.
+    /// Degrees a second the planet turns by itself: slowly where its land is. 0 from the first touch on.
     fn rolls(&self, still: bool, stage: &Stage) -> f64 {
-        if still || self.grip.is_some() || self.idle < REST {
+        if still || self.touched || stage.moves() {
             return 0.0;
         }
         TURNS * (1.0 - 0.8 * stage.away()[0].to_radians().cos())
@@ -824,7 +821,6 @@ impl Ending {
         let beat = |seconds: f64| (seconds / BEAT) as u64;
         let before = beat(self.seconds);
         self.seconds += seconds;
-        self.idle += seconds;
         let paper = self.paper(&zones);
         let mut fresh = !still && before != beat(self.seconds) || self.ms <= paper.ends();
         if self.speaks() {
@@ -840,17 +836,13 @@ impl Ending {
         if !self.told {
             stage.show(&self.state, &Marks::default());
             stage.step(0.0, self.room(&zones), still);
-            stage.out();
-            if still {
-                stage.turn(stage.away().map(|away| -away));
-            }
+            stage.home();
             self.told = true;
         }
         self.part += self.rolls(still, stage) * seconds;
         if self.part >= 1.0 {
             // By whole degrees: so there are no more pictures than there is to see.
-            let north = stage.away()[1];
-            stage.turn([self.part.floor(), -(north / 8.0).abs().ceil().copysign(north)]);
+            stage.turn([self.part.floor(), 0.0]);
             self.part = self.part.fract();
         }
         stage.step(seconds, self.room(&zones), still) || fresh
@@ -948,16 +940,7 @@ impl Ending {
     pub fn input(&mut self, shared: &mut Shared, input: Input) -> Ended {
         let zones = Zones::new(&shared.screen);
         let ended = self.touch(shared, &zones, input);
-        if ended == Ended::Past && !matches!(input, Input::Hover { .. }) {
-            self.idle = 0.0;
-            match input {
-                Input::Press { id, .. } => self.grip = Some(id),
-                Input::Release { id, .. } | Input::Cancel { id } => {
-                    self.grip.take_if(|grip| *grip == id);
-                }
-                _ => {}
-            }
-        }
+        self.touched |= ended == Ended::Past && !matches!(input, Input::Hover { .. });
         ended
     }
 
@@ -1137,7 +1120,10 @@ impl Shown {
 
 impl Place for Shown {
     fn input(&mut self, shared: &mut Shared, input: Input) {
-        self.end().0.input(shared, input);
+        let (ending, stage) = self.end();
+        if ending.input(shared, input) == Ended::Past {
+            stage.touch(&Zones::new(&shared.screen), input);
+        }
     }
 
     fn frame(&mut self, shared: &mut Shared, seconds: f64, picture: &mut Picture) -> Frame {
@@ -1148,6 +1134,11 @@ impl Place for Shown {
             ending.draw(picture, stage, &Zones::new(&shared.screen), shared.still);
         }
         Frame { fresh, next: ending.next(shared, stage), go: None::<Go> }
+    }
+
+    #[cfg(test)]
+    fn stands(&mut self) -> Option<&mut Stage> {
+        Some(&mut self.end().1)
     }
 
     fn controls(&self, shared: &Shared) -> Vec<Control> {

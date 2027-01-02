@@ -520,34 +520,7 @@ impl Play {
 
     /// What the keys leave is for the planet.
     fn turn(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
-        let place = |x, y| {
-            let (x, y) = zones.pixel(x, y);
-            (x as f32, y as f32)
-        };
-        let input = match input {
-            Input::Press { id, x, y } => {
-                let (x, y) = place(x, y);
-                Input::Press { id, x, y }
-            }
-            Input::Move { id, x, y } => {
-                let (x, y) = place(x, y);
-                Input::Move { id, x, y }
-            }
-            Input::Release { id, x, y } => {
-                let (x, y) = place(x, y);
-                // A quick finger may lift where it was never seen to go.
-                if let Some(stage) = &mut self.stage {
-                    stage.input(Input::Move { id, x, y });
-                }
-                Input::Release { id, x, y }
-            }
-            Input::Wheel { x, y, notches } => {
-                let (x, y) = place(x, y);
-                Input::Wheel { x, y, notches }
-            }
-            other => other,
-        };
-        self.stage.as_mut()?.tap(input)
+        self.stage.as_mut()?.touch(zones, input)
     }
 
     fn tap(&mut self, shared: &mut Shared, tap: Tap) {
@@ -1242,5 +1215,10 @@ impl Place for Play {
             }
             None => Vec::new(),
         }
+    }
+
+    #[cfg(test)]
+    fn stands(&mut self) -> Option<&mut Stage> {
+        self.stage.as_mut()
     }
 }
