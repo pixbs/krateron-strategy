@@ -98,7 +98,7 @@ impl Veil {
             (Cloth::Dark, _) => [Dusk, Shade, Shade],
             (Cloth::Cloud, Home::Lava) => [Dusk, Steel, Pale],
             (Cloth::Cloud, Home::Moor) => [Steel, Frost, Snow],
-            (Cloth::Cloud, _) => [Steel, Pale, Snow],
+            (Cloth::Cloud, _) => [Steel, Pale, Frost],
             (Cloth::Dust, Home::Lava) => [Glacier, Frost, Snow],
             (Cloth::Dust, Home::Moor) => [Steel, Frost, Snow],
             (Cloth::Dust, _) => [Steel, Pale, Frost],
@@ -137,7 +137,7 @@ impl Veil {
                         let high_at = |p: Vec3| at(noise, [p.x + gone[0], p.y + gone[1], p.z + gone[2]]);
                         let here = high_at(p);
                         let day = up.dot(camera.sun) > sight.dusk;
-                        if here < 0.41 {
+                        if here < 0.34 {
                             low
                         } else if day && here - high_at(p + camera.sun * SLOPE) > 0.012 {
                             high

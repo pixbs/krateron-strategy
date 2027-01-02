@@ -195,7 +195,7 @@ impl Globe {
 
     /// What lies over the tiles that are not seen: one entry for each tile, by id.
     pub fn veil(&mut self, veil: Veil) {
-        self.changed = true;
+        (self.changed, self.scale) = (true, None);
         self.painter.veil = veil;
     }
 
@@ -303,6 +303,14 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
+            // What is not seen lies on one level, or its steps would tell land from water.
+            for tile in self.world.tiles.iter().filter(|tile| self.painter.veil.hides(tile.id)) {
+                if self.world.sites[tile.id].kind == Kind::Sea {
+                    let lid: Vec<Point3> =
+                        inset(&tile.outline, -0.02).iter().map(|[x, y]| [*x, *y, 0.]).collect();
+                    self.top.on(tile).face(&lid, Stuff::Ice, Top::default());
+                }
+            }
             let wind = (!still && camera.near).then_some(time);
             moving::top(&self.world, &mut self.top, &self.moves, wind);
             units::squads(&self.world, &mut self.top, &self.stances);
