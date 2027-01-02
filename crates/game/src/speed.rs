@@ -160,7 +160,7 @@ impl Place for Speed {
             below: 0.,
             point: zones.points.into(),
         };
-        let view = View { lon: TURN * (time / BACK * TAU).sin(), lat: -TURN, zoom: 1. };
+        let view = View { lon: TURN * (time / BACK * TAU).sin(), lat: -TURN, zoom: 1., roll: 0. };
         let globe = &mut self.globes[usize::from(time >= LONG)];
         *picture = globe.paint(view, frame, time as f32, true, false);
         self.tell(picture, &zones);
