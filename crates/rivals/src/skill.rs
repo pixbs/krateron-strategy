@@ -2,11 +2,11 @@
 //! so a skill is scored by what it opens, less its price.
 
 use rules::{
-    Command, Cover, Event, Purchase, Rank, Rival, Skill, State, TileId, apply, forecast, learnable,
-    neighbours, price, reach, realm, skill_price,
+    BARTER, CALLUP, Command, Cover, Event, Purchase, Rank, Rival, SALVAGE, Skill, State, TileId, apply, beside,
+    forecast, learnable, neighbours, price, reach, realm, skill_price,
 };
 
-use crate::value::{EVEN, ORE, TILE, closes, threats, value};
+use crate::value::{self, EVEN, ORE, TILE, closes, threats, value};
 
 /// A rival's unit of rank 2 or 3 so near to own land asks for an answer. At 3 tiles the answer came too late:
 /// 4 ore are four turns, and it walks a tile a turn.
@@ -17,6 +17,8 @@ const LIKED: i64 = 2;
 const NEED: i64 = 1000 * ORE * EVEN;
 /// Ore to try with what a skill opens: up to here ore has its full worth.
 const TRY: i32 = 10;
+/// So many turns what a skill brings each turn is counted: a purchase may take as long to pay back.
+const TURNS: i64 = 8;
 const RANKS: [Skill; 2] = [Skill::Rank2, Skill::Rank3];
 
 /// None where the next upkeep would lack.
@@ -140,7 +142,7 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
         Skill::Rank2 | Skill::Rank3 => buy(Command::Rank),
         Skill::Panels => buy(Command::Panels),
         Skill::Drill => buy(Command::Drill),
-        Skill::Crossing => {
+        Skill::Crossing | Skill::Walk | Skill::Ram => {
             let new = units(true).flat_map(|from| {
                 let walks = reach(&before, from);
                 let over = reach(&free, from).into_iter().filter(move |to| !walks.contains(to));
@@ -161,14 +163,24 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             let paid = |given: &usize| 3 * given * (given + 1) / 2 <= energy;
             moves.iter().take((1..=moves.len()).take_while(paid).count()).sum()
         }
-        Skill::Harvest => {
+        Skill::Harvest | Skill::Salvage => {
             let mut near = vec![false; state.tiles.len()];
             for to in units(true).flat_map(|from| reach(&before, from)) {
                 near[to] = true;
                 neighbours(state.n, to).iter().for_each(|&next| near[next] = true);
             }
-            let spires = |&at: &TileId| near[at] && state.tiles[at].cover == Cover::Spires;
-            (0..near.len()).filter(spires).count() as i64 * 2 * ORE * EVEN
+            let pays = |&at: &TileId| {
+                let tile = state.tiles[at];
+                near[at]
+                    && match tile.cover {
+                        Cover::Spires => skill == Skill::Harvest,
+                        Cover::Panels | Cover::Drill | Cover::Tower | Cover::High => {
+                            skill == Skill::Salvage && tile.side != Some(side)
+                        }
+                        Cover::Empty | Cover::Base => false,
+                    }
+            };
+            (0..near.len()).filter(pays).count() as i64 * i64::from(SALVAGE) * ORE * EVEN
         }
         Skill::Tower => {
             // Mostly it is the way to the high ones, so their skill is paid for too.
@@ -177,9 +189,61 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             high.max(guarded(state, base, Rank::Two))
         }
         Skill::High => guarded(state, base, Rank::Three),
-        // The rivals do not know those after the first ten yet.
-        _ => 0,
+        Skill::Deep | Skill::Gate => 0,
+        Skill::Landing => lands(&free, rival, base),
+        // What more panels bring. What those that stand there do is in the value of the position already.
+        Skill::Bright => buy(Command::Panels) - bought(&before, rival, base, Command::Panels),
+        // Who has no energy left next turn, or the one after.
+        Skill::Ember => {
+            let next = forecast(state);
+            let later = forecast(&State { side, ..next.state }).events;
+            let dark = next.events.iter().chain(&later).filter_map(|event| match event {
+                Event::Dark { unit, .. } if unit.side == side => Some(value::unit(unit.rank)),
+                _ => None,
+            });
+            dark.sum::<i64>() * EVEN
+        }
+        Skill::Gardener => {
+            let seeds = |from: TileId| {
+                let free = |at: &&TileId| {
+                    let tile = state.tiles[**at];
+                    tile.land && tile.cover == Cover::Empty && tile.unit.is_none()
+                };
+                let free = neighbours(state.n, from).iter().filter(free);
+                let own = free.clone().filter(|at| state.tiles[**at].side == Some(side)).count();
+                100 * own as i64 / free.count().max(1) as i64
+            };
+            let spires = (0..state.tiles.len()).filter(|&at| state.tiles[at].cover == Cover::Spires);
+            let lost = spires.map(seeds).sum::<i64>() * i64::from(state.spires) / 100;
+            lost * TURNS * 2 * TILE * EVEN / 100
+        }
+        Skill::Barter => {
+            let store = state.stores.get(&base).map_or(0, |store| store.energy);
+            let next = forecast(state).state.stores.get(&base).map_or(0, |store| store.energy);
+            let energy = i64::from(next.max(0)) + TURNS * i64::from((next - store).max(0));
+            energy / i64::from(BARTER) * ORE * EVEN
+        }
+        Skill::Callup => {
+            let now = price(state, Purchase::Unit, base).unwrap_or(0);
+            // A unit more each second turn.
+            let less = (0..TURNS as i32 / 2).map(|more| (now + more - CALLUP).max(0));
+            i64::from(less.sum::<i32>()) * ORE * EVEN
+        }
     }
+}
+
+/// What new units take with the move they still have, one each second turn.
+fn lands(state: &State, rival: Rival, base: TileId) -> i64 {
+    let Some(realm) = realm(state, base) else { return 0 };
+    let mut state = state.clone();
+    state.stores.entry(base).or_default().ore = TRY;
+    let bought = beside(&state, &realm).into_iter().filter_map(|at| {
+        let (next, _) = apply(&state, Command::Beyond { base, at }).ok()?;
+        Some((value(&next, state.side, rival.hostility), at, next))
+    });
+    let Some((now, at, next)) = bought.max_by_key(|(value, ..)| *value) else { return 0 };
+    let moves = reach(&next, at).into_iter().map(|to| Command::Move { from: at, to });
+    best(&next, rival, moves, now) * TURNS / 2
 }
 
 /// How many towers a rival thinks of before it learns to build them.

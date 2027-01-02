@@ -35,7 +35,7 @@ const OPEN_NECK: i64 = 4 * ORE;
 /// At this hostility a rival's loss weighs as much as an own gain.
 pub(crate) const EVEN: i64 = 50;
 
-fn unit(rank: Rank) -> i64 {
+pub(crate) fn unit(rank: Rank) -> i64 {
     match rank {
         Rank::One => 2 * (TILE + ENERGY_A_TURN),
         Rank::Two => 16 * ORE,

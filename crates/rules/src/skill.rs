@@ -10,7 +10,7 @@ pub const SALVAGE: i32 = 2;
 /// Energy for one ore: R-SKL-19.
 pub const BARTER: i32 = 4;
 /// What a new unit costs at most: R-SKL-20.
-pub(crate) const CALLUP: i32 = 4;
+pub const CALLUP: i32 = 4;
 /// Steps through own land for who has learnt the long walk: R-SKL-12.
 const FAR: u32 = 6;
 /// Energy for the first move a realm gives back in a turn, and how much dearer each next one is: R-SKL-08.
