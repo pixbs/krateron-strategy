@@ -170,7 +170,7 @@ hard blue rank2 53 68
 hard blue rank1 70 71
 hard when tile 73 taken clear 16
 hard when tile 73 taken tower 54
-hard par 8
+hard par 7
 
 level 100
 after 98 99

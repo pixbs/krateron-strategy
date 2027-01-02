@@ -35,7 +35,7 @@ Each planet but 98 has one lock, a single tile that is seen from far. Red takes 
 | 99 | Blue: short, 40, 8 ore, can learn nothing. 13 tiles, five units at the front door. Red: 7 tiles, three units, 6 ore | 60 % for 3 turns | You turn the key too early and stand before a shut door, or too late, and he is out | Red takes the lock: a tower stands in the front door if that tile is free, and the tower in the back door is gone | They moved the lock inside, behind the front door. He has Rank 2, a unit of it at each door, and plays greedy |
 | 100 | Blue: short, 40, 4 ore, has Tower, High tower and Gate. 16 tiles, three units. Red: 8 tiles, four units, 8 ore | 60 % for 3 turns | He comes out through his own wall, and you never reach the lock | Red takes the lock: the three towers of the wall are gone | A second key is missing: the wall is shut again, the lock lies deeper in his land, and he plays greedy |
 
-- `par` is 6, 7, 11 and 6, on the second visit 12, 11, 8 and 9. The good bot wins 98, 93, 91 and 82 of 100, on the second visit 65, 43, 51 and 52.
+- `par` is 6, 7, 11 and 6, on the second visit 12, 11, 7 and 9. The good bot wins 98, 93, 91 and 85 of 100, on the second visit 69, 43, 42 and 51.
 - On 97 a unit of his goes through a gate in his first turn, each time: R-SKL-11 is seen before Ring speaks of it.
 - On 99 he has no Gate: with it he would be at the back door as soon as you open it.
 - His half of 98, the fortress of 99 and the land behind the wall of 100 are each more than 40 % of the planet, so nobody wins from outside.
