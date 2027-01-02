@@ -24,7 +24,7 @@ env:
 
 # Together the same as `cargo x check` and `cargo x web`.
 jobs:
-  lint:
+  crates:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -45,7 +45,7 @@ jobs:
         id: target
         uses: ./.github/actions/built
         with:
-          name: lint
+          name: crates
 
       - name: Install Rust
         run: rustup toolchain install
@@ -56,6 +56,9 @@ jobs:
       - name: Lint
         run: cargo clippy --quiet --workspace --all-targets -- -D warnings
 
+      - name: Tests of all but the game
+        run: cargo test --quiet --workspace --exclude game
+
       - name: Keep what was built
         if: github.event_name == 'push'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -64,7 +67,7 @@ jobs:
           key: ${{ steps.target.outputs.key }}
 
   # Three machines. What belongs to neither of the first two runs in "rest", so nothing can be left out.
-  tests:
+  game:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -83,7 +86,7 @@ jobs:
         id: target
         uses: ./.github/actions/built
         with:
-          name: tests
+          name: game
 
       - name: Install Rust
         run: rustup toolchain install
@@ -92,8 +95,8 @@ jobs:
         env:
           PART: ${{ matrix.part }}
         run: |
-          play=(play::)
-          scenes=(scenes:: speed:: place:: controls:: map::)
+          play=(play:: map::)
+          scenes=(scenes:: speed:: place:: controls::)
           case "$PART" in
             play) cargo test --quiet -p game --lib -- "${play[@]}" ;;
             scenes) cargo test --quiet -p game --lib -- "${scenes[@]}" "${play[@]/#/--skip=}" ;;
@@ -101,7 +104,6 @@ jobs:
               cargo test --quiet -p game --lib -- "${play[@]/#/--skip=}" "${scenes[@]/#/--skip=}"
               cargo test --quiet -p game --test '*'
               cargo test --quiet -p game --doc
-              cargo test --quiet --workspace --exclude game
               ;;
           esac
 
@@ -165,7 +167,7 @@ jobs:
           key: ${{ steps.target.outputs.key }}
 
   ci:
-    needs: [lint, tests, web]
+    needs: [crates, game, web]
     if: always() # a job that is left out would count as green
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -175,5 +177,5 @@ jobs:
         env:
           ENDED: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "lint, tests, web: $ENDED"
+          echo "crates, game, web: $ENDED"
           [ "$ENDED" = "success success success" ]
