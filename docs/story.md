@@ -37,6 +37,28 @@ For everybody who writes words, in any language. What each language decides firs
 - The entrance opens the two free planets, both of them open the final one.
 - Hood joins after The stolen base and speaks in all later galaxies.
 
+### Lost things, the second galaxy
+
+Everybody here has lost something, and nobody admits it. Jet is first, Onyx last, the four between in any order. Each solar system has a page in `docs/systems`: who lives there, every planet and every word.
+
+| System | First | Then | Last | Who receives you | Rival | Lost |
+|---|---|---|---|---|---|---|
+| [Jet](systems/jet.md) | The dark pier | The day shift, The stairs, in any order | The lamp room | Lamp | the crew of his harbour | ships |
+| [Slate](systems/slate.md) | The warning | The shelter, The empty street, in any order | The last post | Siren | the helpers | everybody |
+| [Mica](systems/mica.md) | The window | The search, Three lamps, in any order | The dark house | Machine | its own crews | a switch |
+| [Pyrite](systems/pyrite.md) | A fair price | The straight line | The print shop | Hood | his buyers, then his old troop | his visitors |
+| [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
+| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
+
+How to read a page of `docs/systems`:
+
+- The first table is the system: who lives there, the story, its joke and its end, the sides and the look.
+- "The planets": one row a planet. Sizes, stores and rounds are first guesses, the bots measure them: `cargo x play`. Midway is an event of #892, holding out and its waves #891, fog #893.
+- "The words": every line in English, by planet and moment, with who says it and the mood. A `visit` is two rows of a card with " / " between them, as the cards are.
+- Moments as in `docs/play.md`, "Who speaks", and four more: `midway` with its event, `again` before a planet that was won, in place of `start`, `hardstart` before a second visit, `visit` on the card of a planet that was won. `loss` is one line for the whole system.
+- Ring explains only what is new on that planet. A word in code marks behind his mood: the planet shows that thing of the rival.
+- A number that is left out: that planet had no idea of its own.
+
 ## Figures
 
 | Name | Speaks for | Drawn |
@@ -47,7 +69,11 @@ For everybody who writes words, in any language. What each language decides firs
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
-| Kettle | the inn on Salt | yes, `kettle` |
+| Lamp | Jet | `lamp`, #899 |
+| Siren | Slate | yes, `siren` |
+| Pilot | Pumice | yes, `pilot` |
+| Knight | Onyx | yes, `knight` |
+| Kettle | Salt | yes, `kettle` |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -63,6 +89,10 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+| Lamp, he | the lamp of a lighthouse: rings of glass in a housing, a cap above | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
+| Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
+| Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
+| Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
 | Kettle, he | a round copper kettle on the shoulders of an innkeeper, with an apron and a towel | warm, hearty, never sits down. Does not ask, he serves: one more plate, then you may go. Every complaint is hunger to him. So nobody gets away, and he does not notice | sly, hurt, in a hurry |
 
 ### Who says which "you"
@@ -77,6 +107,11 @@ For a language with two forms.
 | Hood | everybody | close. He has no sense of rank, at a counter too |
 | Officer, Lady | everybody | formal, to the whole party |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
+| Ring | Lamp, Siren, Pilot, Knight | formal, cool |
+| Lamp | everybody | formal, to whoever disturbs him. At the end to the player alone, still formal |
+| Siren | everybody | formal, to all at once, also when one is meant |
+| Pilot | everybody | formal, to his passengers as a whole. At the end to the player alone, still formal |
+| Knight | everybody | formal, with old courtesy. To his guards: a short order |
 | Kettle | everybody | close. At his table all are family |
 | Machine | | speaks to nobody |
 | The interface | the player | close, one person |

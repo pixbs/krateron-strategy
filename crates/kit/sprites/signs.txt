@@ -480,6 +480,124 @@ nnnnnnnnnn
 nnnnnnnnnn
 nnnnnnnnnn
 
+gate 10 9
+nn..nn..nn
+nnnnnnnnnn
+nnnnnnnnnn
+nnn....nnn
+nn......nn
+nn......nn
+nn......nn
+nn......nn
+nn......nn
+
+walk 10 10
+.......nn.
+......nnnn
+.nn...nnnn
+nnnn..nnnn
+nnnn...nn.
+nnnn......
+.nn...nnn.
+......nnn.
+nnn.......
+nnn.......
+
+ram 10 10
+.......nnn
+.......nnn
+...nn...nn
+...nnn...n
+nnnnnnn...
+nnnnnnn...
+...nnn...n
+...nn...nn
+.......nnn
+.......nnn
+
+landing 10 10
+...nnnn...
+..nnnnnn..
+.nnn..nnn.
+.nnn..nnn.
+.nnnnnnnn.
+..........
+..nnnnnn..
+.nn.nn.nn.
+nn......nn
+nnn....nnn
+
+bright 10 9
+....nn....
+.n......n.
+...nnnn...
+n.nnnnnn.n
+..nnnnnn..
+..........
+nnn.nn.nnn
+nnn.nn.nnn
+nnn.nn.nnn
+
+ember 10 10
+...nn.....
+...nnn....
+....nnn...
+.n..nnn.n.
+nn.nnnn.nn
+nnnnnnnnnn
+nnnn.nnnnn
+nnn...nnnn
+.nn...nnn.
+..nn.nnn..
+
+gardener 10 10
+nn......nn
+nnn....nnn
+.nnn..nnn.
+..nnnnnn..
+...nnnn...
+...nnnn...
+.nnn..nnn.
+nn.n..n.nn
+nn.n..n.nn
+.nnn..nnn.
+
+salvage 10 10
+...nnnn...
+...n..n...
+...nnnn...
+....nn....
+....nnn...
+nn...nnn..
+nn....nn..
+nnn..nnn..
+.nnnnnn...
+..nnnn....
+
+barter 10 10
+......n...
+......nn..
+nnnnnnnnn.
+nnnnnnnnnn
+......nn..
+..nn......
+nnnnnnnnnn
+.nnnnnnnnn
+..nn......
+...n......
+
+callup 10 10
+........nn
+......nnnn
+nnn.nnnnnn
+nnn.nnnnnn
+nnn.nnnnnn
+nnn.nnnnnn
+......nnnn
+.nn.....nn
+.nnn......
+..nn......
+
 hard 10 9
 ..nnnnnn..
 .nnnnnnnn.
