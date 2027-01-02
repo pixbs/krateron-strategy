@@ -1,0 +1,87 @@
+# Slate, Siren. "Atenção" is her word, somebody is "alguém" (also: to be somebody), the danger "ruge", "o rugido". The helpers are "os ajudantes".
+# Siren says "vocês" to all at once, in the words of an airport. Hood says "você" to her, Ring "a senhora". To leave is "sair", as she asked.
+galaxy.slate: Ardósia
+galaxy.slate.loss.1.siren: Obrigada por saírem. Agora vocês estão em segurança.
+
+planet.58: Aviso
+planet.58.card: Ela avisa de um grande perigo.|Fique 8 turnos e veja.
+planet.58.start.1.siren: Atenção. Atenção. Um grande perigo se aproxima. Saiam deste planeta imediatamente.
+planet.58.start.2.hood: Que tipo de perigo?
+planet.58.start.3.siren: Um grande. Ele ruge. Todos já saíram, como eu pedi. Foi um aviso muito claro.
+planet.58.start.4.ring: Quatro planetas cheios de casas, e ninguém em casa. Viemos ver por quê. Vamos ficar.
+planet.58.start.5.siren: Então virão os ajudantes. São máquinas. Quando encontram alguém, levam para um lugar seguro. E vocês são alguém.
+planet.58.start.6.ring: Então aqui se vence ficando. Depois de 8 turnos, uma base nossa ainda tem que estar de pé.
+planet.58.midway.1.siren: Aí está. Ouviram o rugido? Está mais perto do que ontem.
+planet.58.midway.2.hood: Ouvi. Não quero mais ser alguém.
+planet.58.win.1.ring: Oito turnos. Continuamos aqui, e não veio perigo nenhum.
+planet.58.win.2.siren: Deve ter dado meia-volta. Ele faz isso.
+planet.58.win.3.siren: Agora está rugindo no próximo planeta. Preciso ir até lá avisar a todos.
+planet.58.win.4.hood: Avisar quem? Você disse que todo mundo já saiu.
+planet.58.win.5.siren: Atenção. Atenção.
+planet.58.again.1.siren: Atenção. Vocês ainda estão aqui. Isso contraria o aviso.
+planet.58.hardstart.1.siren: Os ajudantes têm uma lista de quem não quis sair. O único nome nela é o de vocês.
+planet.58.hardstart.2.ring: Então desta vez eles vêm mais cedo, e já com uma patente 2.
+planet.58.visit.1.siren: Atenção. Aqui é seguro.|Não sei dizer por quê.
+
+planet.59: Abrigo
+planet.59.card: Um abrigo com dois portões|vigiados. Ninguém esperou lá.
+planet.59.start.1.siren: Este é o abrigo. Paredes grossas, dois portões, uma torre em cada um. Há lugar para todos.
+planet.59.start.2.hood: Está vazio.
+planet.59.start.3.siren: Meu aviso dizia: saiam imediatamente. Não dizia: esperem no abrigo. Todos ouviram com muita atenção.
+planet.59.start.4.hood: Um abrigo inteiro só para nós. Eu fico com o quarto com vista.
+planet.59.start.5.siren: Não há vista. É um abrigo.
+planet.59.start.6.ring: Vamos esperar o perigo dela aqui, 10 turnos. As duas torres são nossas: patentes 1 e 2 não passam. A passagem dos fundos não tem torre.
+planet.59.start.7.ring: Mas não fique só aqui dentro. Se eles segurarem a maior parte da terra por 3 turnos, vencem.
+planet.59.midway.1.siren: Atenção, guardas do portão oeste. Um grande perigo se aproxima. Saiam imediatamente.
+planet.59.midway.2.ring: Eles saíram. Ela esvaziou a nossa própria torre com um aviso.
+planet.59.midway.3.siren: Agora estão em segurança.
+planet.59.win.1.siren: Dez turnos no abrigo, e não veio nada. É um abrigo muito bom.
+planet.59.win.2.ring: No planeta sem abrigo também não veio nada.
+planet.59.win.3.siren: Isso não prova nada. Lá não havia abrigo.
+planet.59.again.1.siren: Atenção. O abrigo está aberto. Por favor, não venham todos ao mesmo tempo.
+planet.59.hardstart.1.siren: Conversei também com os guardas do portão leste. Eles me deram razão.
+planet.59.hardstart.2.ring: Já começamos com uma torre a menos. E logo ela vai conversar com a outra.
+planet.59.visit.1.siren: O abrigo continua vazio.|Nunca esteve tão seguro.
+
+planet.60: Rua vazia
+planet.60.card: Todos saíram, ninguém varre.|As agulhas gostam disso.
+planet.60.start.1.siren: O rugido veio daqui, tenho certeza. De quarenta casas, só uma está de pé. Menos casas, menos gente em perigo.
+planet.60.start.2.ring: Poucos ajudantes chegam até aqui. Ninguém cuida desta terra, e as agulhas de rocha engolem uma rua por ano.
+planet.60.start.3.siren: Atenção, agulhas. Um grande perigo se aproxima. Saiam imediatamente.
+planet.60.start.4.hood: Elas já obedeceram alguma vez?
+planet.60.start.5.siren: Não. São muito corajosas.
+planet.60.start.6.ring: Agulhas não dão energia, e aqui se espalham depressa. Mantenha a nossa terra limpa por 10 turnos, ou as nossas unidades se apagam.
+planet.60.midway.1.ring: Agulhas, bem ao lado da nossa base. Nasceram no meio da rua.
+planet.60.midway.2.siren: Estão vendo? Elas não têm medo de nada.
+planet.60.win.1.siren: Dez turnos. Nenhum perigo. Só agulhas.
+planet.60.win.2.hood: Varri uma rua inteira. Com a capa.
+planet.60.win.3.siren: Rugiu de novo. Desta vez, lá no meu antigo posto. Mais cedo ou mais tarde, vou ter de voltar para lá.
+planet.60.again.1.siren: Atenção, agulhas. Este é o último aviso. O primeiro também era.
+planet.60.hardstart.1.siren: A última casa também se foi. Agora é das agulhas.
+planet.60.hardstart.2.ring: Elas se espalham mais depressa do que antes. Limpe desde o primeiro turno.
+planet.60.visit.1.siren: A rua está varrida. Ninguém|pisa nela. É muito segura.
+
+planet.61: Último posto
+planet.61.card: O posto dela, onde o rugido é|mais forte. Ela não sai de lá.
+planet.61.start.1.siren: Este é o meu posto. Foi aqui que dei o primeiro aviso. É aqui que o rugido é mais forte.
+planet.61.start.2.siren: Os ajudantes vêm buscar o último alguém. Sou eu.
+planet.61.start.3.hood: Então sai daqui. É o que você manda todo mundo fazer.
+planet.61.start.4.siren: Eu sou o aviso. O aviso não sai.
+planet.61.start.5.ring: Então vamos segurar o posto por ela. 12 turnos. Eles vêm pelas duas pontas do vale.
+planet.61.midway.1.ring: Ele ruge quatro segundos depois da senhora. Toda vez. Diga outra coisa. Qualquer coisa.
+planet.61.midway.2.hood: Diz assim: o Capuz é muito bonito.
+planet.61.midway.3.siren: Atenção. O Capuz é muito bonito.
+planet.61.midway.4.hood: Ouviram? O perigo também acha.
+planet.61.midway.5.ring: É o seu eco. Sempre foi. Chame todos de volta para casa. A sua voz chega longe.
+planet.61.midway.6.siren: Atenção. Atenção. Voltem para casa, por favor. Não há perigo. Isto não é um aviso.
+planet.61.win.1.siren: Todos voltaram. Eu contei. Duas vezes.
+planet.61.win.2.hood: Você fez todo mundo fugir da sua própria voz.
+planet.61.win.3.siren: Eu não perdi ninguém. Eu avisei, e todos ficaram em segurança. Só não estavam aqui.
+planet.61.win.4.ring: Os ajudantes pararam. Não há mais ninguém para salvar.
+planet.61.win.5.siren: Sem perigo fica tudo quieto. É sempre quieto assim?
+planet.61.win.6.hood: Está um dia bonito. Sol, nada de vento.
+planet.61.win.7.siren: Atenção. Atenção. Faz sol.
+planet.61.again.1.siren: Atenção. Todos estão em casa. Por favor, permaneçam onde estão.
+planet.61.hardstart.1.siren: Preciso manter a prática. Por isso dei um aviso pequeno. Bem pequeno.
+planet.61.hardstart.2.ring: Os ajudantes acreditaram, e todos fugiram de novo. Desta vez ninguém volta para casa antes do fim.
+planet.61.visit.1.siren: Atenção. Nada a informar.|Informo isso de hora em hora.

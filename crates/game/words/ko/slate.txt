@@ -1,0 +1,87 @@
+# Attention: 안내 말씀 드립니다. Somebody: 여러분, so the player is 여러분 too. The danger 울부짖다. The helpers 구조대.
+# Siren: 저, 합니다 and 십시오, the level of an announcement in a station. Never 가만히 or 그대로 계십시오: a real disaster.
+galaxy.slate: 점판암
+galaxy.slate.loss.1.siren: 떠나 주셔서 감사합니다. 이제 안전하십니다.
+
+planet.58: 경보
+planet.58.card: 사이렌이 큰 위험을 알린다.|8턴 동안 남아서 지켜보자.
+planet.58.start.1.siren: 안내 말씀 드립니다. 안내 말씀 드립니다. 큰 위험이 다가옵니다. 즉시 떠나 주십시오.
+planet.58.start.2.hood: 무슨 위험인데?
+planet.58.start.3.siren: 큰 위험입니다. 울부짖습니다. 모두 떠나셨습니다. 아주 또렷한 경보였습니다.
+planet.58.start.4.ring: 별 넷에 집이 가득한데 아무도 없습니다. 왜 그런지 보러 왔습니다. 우리는 남겠습니다.
+planet.58.start.5.siren: 그러면 기계 구조대가 여러분을 안전한 곳으로 모십니다. 거기 계신 분도 여러분이십니다.
+planet.58.start.6.ring: 그러니 여기선 남으면 이겨요. 8턴 뒤에 우리 기지가 하나라도 서 있으면 돼요.
+planet.58.midway.1.siren: 들으셨습니까? 방금 울부짖었습니다. 어제보다 가깝습니다.
+planet.58.midway.2.hood: 들었어. 나 이제 "여러분" 그만할래.
+planet.58.win.1.ring: 8턴이 지났어요. 우린 아직 여기 있고, 위험은 안 왔어요.
+planet.58.win.2.siren: 방향을 바꾼 것 같습니다. 자주 그럽니다.
+planet.58.win.3.siren: 지금은 옆 별에서 울부짖습니다. 그곳 여러분께도 알려 드려야 합니다.
+planet.58.win.4.hood: 그곳 여러분이 누군데? 다 떠났다며.
+planet.58.win.5.siren: 안내 말씀 드립니다. 안내 말씀 드립니다.
+planet.58.again.1.siren: 안내 말씀 드립니다. 아직도 남아 계십니다. 경보 위반입니다.
+planet.58.hardstart.1.siren: 구조대에 떠나지 않으신 분들 명단이 있습니다. 한 분뿐입니다. 거기 계신 분입니다.
+planet.58.hardstart.2.ring: 그래서 이번엔 더 일찍 와요. 그것도 랭크 2부터요.
+planet.58.visit.1.siren: 안내 말씀 드립니다. 이 별은 안전합니다.|이유는 확인 중입니다.
+
+planet.59: 대피소
+planet.59.card: 두 문에 경비가 있는 대피소.|아무도 대피하러 오지 않았다.
+planet.59.start.1.siren: 여기가 대피소입니다. 두꺼운 벽, 문 둘, 문마다 탑 하나. 모두 들어오실 수 있습니다.
+planet.59.start.2.hood: 텅 비었는데.
+planet.59.start.3.siren: 즉시 떠나 달라고만 했습니다. 대피소 말씀은 안 드렸습니다. 모두 참 잘 들으셨습니다.
+planet.59.start.4.hood: 대피소가 통째로 우리 거네. 난 전망 좋은 방 할래.
+planet.59.start.5.siren: 전망은 없습니다. 대피소입니다.
+planet.59.start.6.ring: 10턴 동안 위험을 기다리죠. 우리 탑 둘이 랭크 1과 2를 막아요. 뒷문엔 탑이 없어요.
+planet.59.start.7.ring: 하지만 안에만 있지 마세요. 상대가 땅 대부분을 3턴 동안 차지하면 상대가 이겨요.
+planet.59.midway.1.siren: 안내 말씀 드립니다. 서쪽 문 경비 여러분, 큰 위험이 다가옵니다. 즉시 떠나 주십시오.
+planet.59.midway.2.ring: 가 버렸어요. 우리 탑 경비까지 떠나게 했어요.
+planet.59.midway.3.siren: 그분들은 이제 안전하십니다.
+planet.59.win.1.siren: 대피소에서 10턴, 아무것도 오지 않았습니다. 아주 좋은 대피소입니다.
+planet.59.win.2.ring: 대피소가 없는 별에도 아무것도 안 왔습니다.
+planet.59.win.3.siren: 그건 증거가 안 됩니다. 거기엔 대피소가 없었습니다.
+planet.59.again.1.siren: 안내 말씀 드립니다. 대피소를 열었습니다. 밀지 마시고 차례차례 들어와 주십시오.
+planet.59.hardstart.1.siren: 동쪽 문 경비 여러분께도 말씀드렸습니다. 잘 이해해 주셨습니다.
+planet.59.hardstart.2.ring: 시작도 전에 탑 하나가 없어요. 남은 탑도 곧 안내 말씀을 들을 거예요.
+planet.59.visit.1.siren: 대피소는 아직도 비어 있습니다.|이렇게 안전한 적이 없습니다.
+
+planet.60: 텅 빈 거리
+planet.60.card: 다 떠난 뒤로 아무도 안 치웠다.|뾰족바위만 신났다.
+planet.60.start.1.siren: 분명 여기서 울부짖었습니다. 마흔 채 중 한 채 남았습니다. 위험한 집이 줄었습니다.
+planet.60.start.2.ring: 구조대도 여긴 잘 안 와요. 아무도 안 돌봐서, 뾰족바위가 해마다 거리 하나를 덮어요.
+planet.60.start.3.siren: 안내 말씀 드립니다. 뾰족바위 여러분, 큰 위험이 다가옵니다. 즉시 떠나 주십시오.
+planet.60.start.4.hood: 말을 듣긴 해?
+planet.60.start.5.siren: 안 들으십니다. 아주 용감하십니다.
+planet.60.start.6.ring: 뾰족바위는 전기를 안 주고, 빨리 퍼져요. 10턴 동안 계속 치우세요. 안 그러면 유닛의 불이 꺼져요.
+planet.60.midway.1.ring: 기지 바로 옆에 뾰족바위예요. 거리 밑에서 올라왔어요.
+planet.60.midway.2.siren: 보십시오. 아무것도 두려워하지 않으십니다.
+planet.60.win.1.siren: 10턴이 지났습니다. 위험은 없었습니다. 뾰족바위뿐이었습니다.
+planet.60.win.2.hood: 거리 하나를 다 쓸었어. 망토로.
+planet.60.win.3.siren: 또 울부짖었습니다. 이번에는 제 옛 초소 쪽입니다. 언젠가는 돌아가 봐야겠습니다.
+planet.60.again.1.siren: 안내 말씀 드립니다. 뾰족바위 여러분, 마지막 경보입니다. 첫 경보도 마지막이었습니다.
+planet.60.hardstart.1.siren: 마지막 집도 없어졌습니다. 이제 뾰족바위 여러분 댁입니다.
+planet.60.hardstart.2.ring: 전보다 빨리 퍼져요. 첫 턴부터 치우세요.
+planet.60.visit.1.siren: 거리가 깨끗해졌습니다.|아무도 안 다녀서 아주 안전합니다.
+
+planet.61: 마지막 초소
+planet.61.card: 울부짖는 소리가 가장 큰 초소.|사이렌은 떠나지 않는다.
+planet.61.start.1.siren: 제 초소입니다. 첫 경보를 여기서 울렸습니다. 울부짖는 소리는 여기가 가장 큽니다.
+planet.61.start.2.siren: 구조대가 마지막 여러분을 모시러 옵니다. 바로 저입니다.
+planet.61.start.3.hood: 그럼 떠나. 늘 남들한테 하는 말이잖아.
+planet.61.start.4.siren: 저는 경보입니다. 경보는 떠나지 않습니다.
+planet.61.start.5.ring: 그럼 우리가 대신 초소를 지키죠. 12턴이에요. 구조대는 골짜기 양쪽 끝에서 와요.
+planet.61.midway.1.ring: 말씀하시면 늘 4초 뒤에 울부짖습니다. 다른 말씀을 해 보십시오. 뭐든 좋습니다.
+planet.61.midway.2.hood: 이렇게 말해. 후드는 아주 잘생겼다.
+planet.61.midway.3.siren: 안내 말씀 드립니다. 후드 님은 아주 잘생기셨습니다.
+planet.61.midway.4.hood: 들었지? 위험도 그렇대.
+planet.61.midway.5.ring: 메아리입니다. 처음부터 그랬습니다. 모두 집으로 부르십시오. 그 목소리면 다 들립니다.
+planet.61.midway.6.siren: 안내 말씀 드립니다. 안내 말씀 드립니다. 돌아와 주십시오. 안전합니다. 경보가 아닙니다.
+planet.61.win.1.siren: 모두 돌아오셨습니다. 세어 봤습니다. 두 번 세었습니다.
+planet.61.win.2.hood: 다들 네 목소리를 피해서 떠난 거였네.
+planet.61.win.3.siren: 한 분도 잃지 않았습니다. 경보를 들으셨고, 안전하셨습니다. 여기 안 계셨을 뿐입니다.
+planet.61.win.4.ring: 구조대가 멈췄어요. 이제 아무도 안 데려가도 돼요.
+planet.61.win.5.siren: 위험이 없으니 조용합니다. 원래 이렇게 조용합니까?
+planet.61.win.6.hood: 날씨 좋잖아. 해 나고, 바람도 없고.
+planet.61.win.7.siren: 안내 말씀 드립니다. 안내 말씀 드립니다. 날씨가 맑습니다.
+planet.61.again.1.siren: 안내 말씀 드립니다. 모두 집에 오셨습니다. 이번에는 떠나지 말아 주십시오.
+planet.61.hardstart.1.siren: 연습은 꾸준히 해야 합니다. 그래서 작은 경보를 울렸습니다. 아주 작은 경보였습니다.
+planet.61.hardstart.2.ring: 구조대는 그대로 믿었고, 다들 또 떠났어요. 이번엔 끝날 때까지 아무도 돌아오지 않아요.
+planet.61.visit.1.siren: 안내 말씀 드립니다. 이상 없습니다.|한 시간마다 알려 드립니다.

@@ -179,6 +179,7 @@ pub(crate) fn gift(word: &str) -> Option<Gift> {
         "size6" => thing(Sheet::Tiles, "plain", word!("gift.size-6"), word!("gift-text.size-6")),
         "rivals3" => thing(Sheet::Tiles, "plain", word!("gift.rivals-3"), word!("gift-text.rivals-3")),
         "sharp3" => thing(Sheet::Units, "unit-3", word!("gift.sharp"), word!("gift-text.sharp")),
+        "hold" => thing(Sheet::Tiles, "base", word!("gift.hold"), word!("gift-text.hold")),
         "end" => thing(Sheet::Units, "unit-1", word!("gift.end"), word!("gift-text.end")),
         _ => None,
     }
@@ -190,6 +191,7 @@ pub(crate) fn flat(word: &str) -> &'static str {
         "end" => "key-rank-1",
         "rank2" => "key-rank-2",
         "rank3" | "sharp3" => "key-rank-3",
+        "hold" => "base",
         "panels" => "panels",
         "crossing" => "crossing",
         "again" => "twice",

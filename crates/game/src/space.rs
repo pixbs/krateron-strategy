@@ -483,6 +483,17 @@ impl Space {
         (camera.zoom > self.all.zoom.sqrt() && sun < self.suns.len()).then_some(sun)
     }
 
+    /// The planet that is near: nearer than the middle of the flight from its sun, and no other one is nearer.
+    pub fn approached(&self, camera: &Camera, seconds: f64) -> Option<usize> {
+        let stand = |planet: usize| self.stand(At::Planet(planet), seconds);
+        let far = |planet: usize| {
+            let [x, y] = stand(planet).at;
+            (x - camera.at[0]).hypot(y - camera.at[1])
+        };
+        let planet = within(self.opened(camera, seconds)?).min_by(|a, b| far(*a).total_cmp(&far(*b)))?;
+        (camera.zoom > stand(planet).zoom.sqrt()).then_some(planet)
+    }
+
     pub fn is_upright(&self) -> bool {
         self.upright
     }

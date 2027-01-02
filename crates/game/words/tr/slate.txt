@@ -1,0 +1,87 @@
+# Slate, Siren. "Dikkat" is her word, somebody is "biri" (also: to be somebody), the danger "kükrer", "kükreme". The helpers are "yardımcılar".
+# Siren says "siz", in the words of a public announcement. Hood says "sen" to her, Ring "siz". Her post is "nöbet yeri", her echo "yankı".
+galaxy.slate: Kayrak
+galaxy.slate.loss.1.siren: Gezegeni terk ettiğiniz için teşekkür ederim. Artık güvendesiniz.
+
+planet.58: Uyarı
+planet.58.card: Siren büyük tehlike var diyor.|8 tur kal, kendin gör.
+planet.58.start.1.siren: Dikkat. Dikkat. Büyük bir tehlike yaklaşıyor. Bu gezegeni derhâl terk edin.
+planet.58.start.2.hood: Nasıl bir tehlike?
+planet.58.start.3.siren: Büyük bir tehlike. Kükrüyor. Herkes gitti, rica ettiğim gibi. Çok açık bir uyarıydı.
+planet.58.start.4.ring: Dört gezegen dolusu ev, içlerinde kimse yok. Sebebini görmeye geldik. Kalıyoruz.
+planet.58.start.5.siren: O hâlde yardımcılar gelecek. Onlar makinedir. Birini görünce güvenli bir yere taşırlar. Siz de birisiniz.
+planet.58.start.6.ring: Demek burada kalan kazanır. 8 tur sonra bir üssümüz hâlâ ayakta olmalı.
+planet.58.midway.1.siren: İşte. Kükremeyi duydunuz mu? Dünden daha yakın.
+planet.58.midway.2.hood: Duydum. Ben artık biri olmak istemiyorum.
+planet.58.win.1.ring: Sekiz tur. Hâlâ buradayız, hiçbir tehlike de gelmedi.
+planet.58.win.2.siren: Yön değiştirmiş olmalı. Hep böyle yapar.
+planet.58.win.3.siren: Şimdi sonraki gezegende kükrüyor. Gidip oradakileri uyarmam gerek.
+planet.58.win.4.hood: Kimi uyaracaksın? Herkes gitti demiştin.
+planet.58.win.5.siren: Dikkat. Dikkat.
+planet.58.again.1.siren: Dikkat. Hâlâ buradasınız. Bu, uyarıya aykırıdır.
+planet.58.hardstart.1.siren: Yardımcılar, gitmek istemeyenlerin listesini tutuyor. Listede tek bir ad var: sizinki.
+planet.58.hardstart.2.ring: Demek bu kez daha erken gelecekler, hem de ilk gelen birim 2. rütbe.
+planet.58.visit.1.siren: Dikkat. Bu gezegen güvenli.|Nedenini ben de bilmiyorum.
+
+planet.59: Sığınak
+planet.59.card: İki kapısı da korunuyor.|İçeride bekleyen olmamış.
+planet.59.start.1.siren: Burası sığınak. Kalın duvarlar, iki kapı, her birinde bir kule. Herkese yer var.
+planet.59.start.2.hood: Bomboş.
+planet.59.start.3.siren: Uyarımda derhâl gidin dedim. Sığınakta bekleyin demedim. Beni büyük bir dikkatle dinlemişler.
+planet.59.start.4.hood: Koca sığınak bize kaldı. Manzaralı oda benim.
+planet.59.start.5.siren: Manzara yok. Burası sığınak.
+planet.59.start.6.ring: Onun tehlikesini burada bekleyeceğiz, 10 tur. İki kule de bizim: 1. ve 2. rütbe geçemez. Arka yolda kule yok.
+planet.59.start.7.ring: Ama hep içeride oturma. Toprağın çoğunu 3 tur ellerinde tutarlarsa onlar kazanır.
+planet.59.midway.1.siren: Dikkat, batı kapısı nöbetçileri. Büyük bir tehlike yaklaşıyor. Kapıyı derhâl terk edin.
+planet.59.midway.2.ring: Gittiler. Tek bir uyarıyla kendi kulemizi boşalttı.
+planet.59.midway.3.siren: Şimdi güvendeler.
+planet.59.win.1.siren: Sığınakta on tur geçti, hiçbir şey gelmedi. Çok iyi bir sığınak.
+planet.59.win.2.ring: Sığınağı olmayan gezegene de bir şey gelmemişti.
+planet.59.win.3.siren: Bu hiçbir şeyi kanıtlamaz. Orada sığınak yoktu.
+planet.59.again.1.siren: Dikkat. Sığınak açıktır. Lütfen hepiniz aynı anda gelmeyin.
+planet.59.hardstart.1.siren: Doğu kapısının nöbetçileriyle de konuştum. Bana hak verdiler.
+planet.59.hardstart.2.ring: Daha başlamadan bir kulemiz gitti. Yakında ötekiyle de konuşur.
+planet.59.visit.1.siren: Sığınak hâlâ boş.|Hiç bu kadar güvenli olmadı.
+
+planet.60: Issız sokak
+planet.60.card: Herkes gitti, süpüren yok.|Sivri kayalar memnun.
+planet.60.start.1.siren: Kükreme buradan geldi, eminim. Kırk evden yalnızca bir tanesi ayakta. Ev azaldıkça tehlikede olan da azalıyor.
+planet.60.start.2.ring: Buraya az yardımcı gelir. Bu toprağa bakan yok, sivri kayalar da yılda bir sokak yutuyor.
+planet.60.start.3.siren: Dikkat, sivri kayalar. Büyük bir tehlike yaklaşıyor. Burayı derhâl terk edin.
+planet.60.start.4.hood: Seni hiç dinledikleri oldu mu?
+planet.60.start.5.siren: Hayır. Çok cesurlar.
+planet.60.start.6.ring: Sivri kayalar enerji vermez, burada hızlı da yayılır. 10 tur boyunca üstlerine yürü, toprağımızı temizle, yoksa birimlerimiz söner.
+planet.60.midway.1.ring: Sivri kayalar, hem de üssümüzün dibinde. Sokağın altından çıktılar.
+planet.60.midway.2.siren: Gördünüz mü? Hiçbir şeyden korkmuyorlar.
+planet.60.win.1.siren: On tur. Tehlike yok. Yalnızca sivri kayalar.
+planet.60.win.2.hood: Koca sokağı süpürdüm. Pelerinimle.
+planet.60.win.3.siren: Yine kükredi. Bu kez eski nöbet yerimden. Er ya da geç oraya dönmem gerek.
+planet.60.again.1.siren: Dikkat, sivri kayalar. Bu son uyarıdır. İlki de öyleydi.
+planet.60.hardstart.1.siren: Son ev de gitti. Artık sivri kayaların.
+planet.60.hardstart.2.ring: Eskisinden hızlı yayılıyorlar. İlk turdan başlayarak temizle.
+planet.60.visit.1.siren: Sokak süpürüldü. Üstünde|yürüyen yok. Çok güvenli.
+
+planet.61: Son nöbet yeri
+planet.61.card: Kükreme en çok burada.|Siren nöbet yerini bırakmıyor.
+planet.61.start.1.siren: Burası benim nöbet yerim. İlk uyarıyı burada yaptım. Kükreme de en çok burada duyulur.
+planet.61.start.2.siren: Yardımcılar geriye kalan son biri için geliyor. O biri benim.
+planet.61.start.3.hood: Git o zaman. Herkese bunu söylüyorsun.
+planet.61.start.4.siren: Ben uyarının kendisiyim. Uyarı bir yere gitmez.
+planet.61.start.5.ring: O zaman yerini biz koruyalım. 12 tur. Vadinin iki ucundan da geliyorlar.
+planet.61.midway.1.ring: Sizden dört saniye sonra kükrüyor. Her seferinde. Başka bir şey söyleyin. Ne olursa.
+planet.61.midway.2.hood: Şunu söyle: Kukuleta çok yakışıklı.
+planet.61.midway.3.siren: Dikkat. Kukuleta çok yakışıklı.
+planet.61.midway.4.hood: Duydun mu? Tehlike de aynı fikirde.
+planet.61.midway.5.ring: O sizin yankınız. Hep öyleydi. Herkesi evine çağırın. Sesiniz yeter.
+planet.61.midway.6.siren: Dikkat. Dikkat. Lütfen evinize dönün. Tehlike yok. Bu bir uyarı değildir.
+planet.61.win.1.siren: Herkes döndü. Saydım. İki kez.
+planet.61.win.2.hood: Sen herkesi kendi sesinle kaçırmışsın.
+planet.61.win.3.siren: Ben kimseyi kaybetmedim. Onları uyardım, güvendeydiler. Sadece burada değillerdi.
+planet.61.win.4.ring: Yardımcılar durdu. Taşıyacak kimse kalmadı.
+planet.61.win.5.siren: Tehlike olmayınca çok sessiz. Hep böyle sessiz mi olur?
+planet.61.win.6.hood: Güzel bir gün. Güneş var, rüzgâr yok.
+planet.61.win.7.siren: Dikkat. Dikkat. Hava güneşli.
+planet.61.again.1.siren: Dikkat. Herkes evinde. Lütfen olduğunuz yerde kalın.
+planet.61.hardstart.1.siren: Formdan düşmemem gerek. Ben de küçük bir uyarı yaptım. Küçücük.
+planet.61.hardstart.2.ring: Yardımcılar inandı, herkes yine kaçtı. Bu kez iş bitmeden kimse eve dönmeyecek.
+planet.61.visit.1.siren: Dikkat. Bildirecek şey yok.|Bunu her saat bildiriyorum.
