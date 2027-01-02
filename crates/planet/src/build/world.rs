@@ -30,10 +30,15 @@ pub enum Race {
     Keep,
     Fortress,
     Tether,
+    /// The last look: each kind of building is that of another people.
+    Every,
 }
 
+/// The word that files have for a look of all peoples.
+const EVERY: &str = "every";
+
 impl Race {
-    /// All of them, with the words that files have for them.
+    /// All peoples, with the words that files have for them.
     pub const ALL: [(&str, Race); 6] = [
         ("basalt", Race::Basalt),
         ("shell", Race::Shell),
@@ -44,11 +49,25 @@ impl Race {
     ];
 
     pub fn named(word: &str) -> Option<Race> {
-        Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, race)| *race)
+        let race = Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, race)| *race);
+        race.or((word == EVERY).then_some(Race::Every))
     }
 
     pub fn name(self) -> &'static str {
-        Self::ALL[self as usize].0
+        Self::ALL.get(self as usize).map_or(EVERY, |(name, _)| name)
+    }
+
+    /// Who built a thing of this kind.
+    fn of(self, kind: Kind) -> Race {
+        match (self, kind) {
+            (Race::Every, Kind::Base) => Race::Keep,
+            (Race::Every, Kind::Drill) => Race::Saucer,
+            (Race::Every, Kind::Panels) => Race::Shell,
+            (Race::Every, Kind::Tower { high: false }) => Race::Tether,
+            (Race::Every, Kind::Tower { high: true }) => Race::Fortress,
+            (Race::Every, _) => Race::Basalt,
+            (race, _) => race,
+        }
     }
 }
 
@@ -62,10 +81,12 @@ pub enum Dress {
     Keep,
     Fortress,
     Tether,
+    /// The last look: the three of a squad are of three peoples.
+    Every,
 }
 
 impl Dress {
-    /// All of them, with the words that files have for them.
+    /// All peoples, with the words that files have for them.
     pub const ALL: [(&str, Dress); 6] = [
         ("basalt", Dress::Basalt),
         ("shell", Dress::Shell),
@@ -76,11 +97,25 @@ impl Dress {
     ];
 
     pub fn named(word: &str) -> Option<Dress> {
-        Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, dress)| *dress)
+        let dress = Self::ALL.iter().find(|(name, _)| *name == word).map(|(_, dress)| *dress);
+        dress.or((word == EVERY).then_some(Dress::Every))
     }
 
     pub fn name(self) -> &'static str {
-        Self::ALL[self as usize].0
+        Self::ALL.get(self as usize).map_or(EVERY, |(name, _)| name)
+    }
+
+    /// What one of the three in a squad of this rank wears.
+    pub(super) fn of(self, rank: u8, figure: usize) -> Dress {
+        const MIXED: [[Dress; 3]; 3] = [
+            [Dress::Basalt, Dress::Shell, Dress::Saucer],
+            [Dress::Keep, Dress::Tether, Dress::Fortress],
+            [Dress::Fortress, Dress::Saucer, Dress::Basalt],
+        ];
+        match self {
+            Dress::Every => MIXED[usize::from(rank.clamp(1, 3)) - 1][figure],
+            dress => dress,
+        }
     }
 }
 
@@ -144,7 +179,7 @@ pub struct Stand {
 pub struct Site {
     pub kind: Kind,
     pub side: u8,
-    /// That of the buildings of its side, basalt where it is nobody's.
+    /// Who built what stands there: the people of its side's buildings, basalt where it is nobody's.
     pub race: Race,
     /// That of the units of its side.
     pub dress: Dress,
@@ -211,7 +246,7 @@ impl World {
             Site {
                 kind: stand.kind,
                 side: if stand.kind == Kind::Sea { 0 } else { stand.side },
-                race: look.buildings,
+                race: look.buildings.of(stand.kind),
                 dress: look.units,
                 unit: stand.unit,
                 variant: 0,

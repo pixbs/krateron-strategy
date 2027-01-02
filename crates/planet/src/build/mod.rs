@@ -141,6 +141,11 @@ impl Globe {
         self.planet.home.colours = colours;
     }
 
+    /// The sides look so from the next state on.
+    pub fn wear(&mut self, looks: Looks) {
+        (self.looks, self.passing) = (looks, true);
+    }
+
     /// A planet nobody has seen yet: dark, nothing but its tiles.
     pub fn closed(n: usize) -> Self {
         let tiles = 10 * n * n + 2;

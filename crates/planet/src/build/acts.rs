@@ -532,7 +532,7 @@ impl Acts {
                 Act::Done => self.since.get(&id).map(|since| time.min(f64::from(*since) + KNEELS)),
                 _ => Some(time),
             };
-            if windy && world.sites[id].dress.outfit().flies {
+            if windy && world.sites[id].dress.of(unit.rank, figure).outfit().flies {
                 now.breeze = blows.map_or_else(Breeze::default, |time| Breeze::at(time, squad, figure));
             }
             now.alive(time, squad, figure, unit.rank)
