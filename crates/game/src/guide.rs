@@ -6,7 +6,7 @@ use kit::column;
 use kit::key::{ALONE, Form, Key as Cap, State, Touch};
 use kit::plate::{FREE, Told};
 use kit::{Picture, Tone, plate, text};
-use rules::Skill;
+use rules::{Goal, Level, Skill, planets};
 
 use crate::match_::find;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, places};
@@ -21,7 +21,7 @@ use crate::{Control, Input, Key, Sound};
 
 /// Where the thing of a page can be met first, by `Level::id`. In the order of `docs/play.md`, "The guide", of
 /// `Shown::page` and of [`words`].
-const PAGES: [&[u32]; 8] = [
+const PAGES: [&[u32]; 9] = [
     &[31],
     &[31],
     &[31],
@@ -31,6 +31,8 @@ const PAGES: [&[u32]; 8] = [
     // The outer wall, The back door, and free play, which The stolen base opens.
     &[40, 44, 49],
     &[31],
+    // Wherever one has to hold out: [`met`] looks for it.
+    &[],
 ];
 
 /// So many pages there are at most: behind [`PAGES`] one for each skill.
@@ -52,6 +54,7 @@ fn words(page: usize) -> (&'static str, &'static str) {
         (word!("guide-name.bases"), word!("guide.bases")),
         (word!("guide-name.towers"), word!("guide.towers")),
         (word!("guide-name.win"), word!("guide.win")),
+        (word!("guide-name.hold-out"), word!("guide.hold-out")),
     ];
     skill(page).map_or_else(|| pages[page], |skill| (skills::name(skill).text, skills::line(skill)))
 }
@@ -71,6 +74,10 @@ pub(crate) fn met(save: &Save) -> Vec<usize> {
     let found = save.found();
     let is_there = |page: &usize| match skill(*page) {
         Some(skill) => found.contains(&skill),
+        None if PAGES[*page].is_empty() => {
+            let asks = |planet: &&Level| matches!(planet.first.goal, Goal::Hold(_));
+            planets().iter().filter(asks).any(|planet| was_on(&planet.id))
+        }
         None => PAGES[*page].iter().any(was_on),
     };
     (0..ALL).filter(is_there).collect()
@@ -199,7 +206,7 @@ impl Guide {
     fn page(&self, shared: &Shared) -> usize {
         let newest = || {
             let pages = self.pages(shared).into_iter().filter(|page| *page < PAGES.len());
-            pages.min_by_key(|page| Reverse(PAGES[*page][0]))
+            pages.min_by_key(|page| Reverse(PAGES[*page].first()))
         };
         self.page.or_else(newest).unwrap_or(0)
     }

@@ -1,5 +1,6 @@
 mod golden;
 
+use game::Score;
 use game::match_::{Match, PLAYER, find};
 use game::save::{Save, Settings};
 use rivals::Mind;
@@ -440,4 +441,43 @@ fn a_match_in_which_nobody_can_go_on_is_lost() {
     }
     assert_eq!(game.winner(), Some(Side::Blue));
     assert_eq!(opened(&text(game), &level).winner(), Some(Side::Blue));
+}
+
+/// Red has to hold out for three rounds, and in the second one a wave comes.
+fn held_out(more: &str) -> Level {
+    let text = format!(
+        "level 1\nplanet 2\nland 0-15\nspread 0\nallow unit\nbase 0 10\ngoal hold 3\nblue 10-11\n{more}"
+    );
+    read_levels(&text).unwrap().remove(0)
+}
+
+#[test]
+fn who_holds_out_wins_with_the_full_score() {
+    let quiet = "red 0-1 3\nred rank2 3\nrival blue still hostility 0\nwave 2 blue rank1 6 7";
+    let level = held_out(quiet);
+    let mut game = Match::start(&level);
+    // Who stands there first keeps one of the two out.
+    game.send(Command::Move { from: 3, to: 1 }).unwrap();
+    game.send(Command::Beyond { base: 0, at: 6 }).unwrap();
+    for _ in 0..3 {
+        assert!(!game.answers().forecast.wins && game.win().is_none());
+        game.send(Command::End).unwrap();
+        while game.rival().is_some() {}
+    }
+    let side = |at: TileId| game.state().tiles[at].side;
+    assert_eq!((side(6), side(7)), (Some(PLAYER), Some(Side::Blue)));
+    assert!(game.answers().forecast.wins);
+    game.win().unwrap();
+    assert_eq!(game.winner(), Some(PLAYER));
+    let score = Score::new(level.par, game.tally().turns, 0, 0);
+    assert_eq!((game.tally().turns, score.points()), (4, 100));
+}
+
+#[test]
+fn who_loses_the_last_base_has_not_held_out() {
+    let level = held_out("red 0\nblue 1\nblue rank2 1\nrival blue greedy hostility 100");
+    let mut game = Match::start(&level);
+    game.send(Command::End).unwrap();
+    while game.rival().is_some() {}
+    assert_eq!((game.winner(), game.tally().bases), (Some(Side::Blue), 1));
 }

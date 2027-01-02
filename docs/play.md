@@ -168,7 +168,7 @@ The ring is a ring of light on a stand, and its voice is the wave in it. Eight m
 | `falls` | the player has taken a base of a rival, once on each planet |
 | `holds` | a rival holds enough land for the first time on this planet. `count` follows at once |
 | `count` | a rival holds enough land: every turn, before all else. `{who}` and `{when}` are filled in |
-| `hold` | the own land is enough and has to be held. `{more}` is filled in |
+| `hold` | the own land is enough and has to be held. `{more}` is filled in. Where one has to hold out: half of the rounds are over, `{turns}` is how many are left, and only the words of this planet count |
 | `founds` | land of a rival without a base has founded one by itself for the first time |
 | `midway`, `midway2`, `midway3` | something happens on this planet: "A level as text". All that moves comes to rest, the planet turns to the place, then one sees it happen, then he speaks, in the middle of a turn too. Then it turns back, also where nobody speaks. Nothing but `holds` and `count` is said after it in the same turn |
 | `poor` | 12 energy or more in the store and 3 more a turn, 5 ore or less, and a drill can be built or learnt. Not where energy wins |
@@ -307,7 +307,8 @@ All lines of 1.1 stay, these are new:
 | `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
 | `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
 | `when round 5 spires 12 14` | something happens midway, below |
-| `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it |
+| `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it, but in round 3 a mark in the colour of blue stands there, and a tap says what comes. Who stands there first keeps it out |
+| `goal hold 12` | the player has to hold out: a base of his still stands after 12 rounds. No `par`, it is 13 by itself |
 | `par 13` | the good number of turns, `hard par 15` where hard has another |
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |

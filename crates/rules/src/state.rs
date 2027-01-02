@@ -127,7 +127,7 @@ impl std::ops::SubAssign for Store {
     }
 }
 
-/// What a level asks for: R-VIC-02, R-VIC-03.
+/// What a level asks for: R-VIC-02, R-VIC-03, R-VIC-09.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Goal {
     /// This share of the land, for so many own turns in a row.
@@ -136,6 +136,8 @@ pub enum Goal {
     Energy(i32),
     /// So much more ore in one turn of the player, with no unit going dark.
     Ore(i32),
+    /// A base of the player still stands after so many complete rounds.
+    Hold(u32),
 }
 
 /// Never changed in place: a command makes a new state.

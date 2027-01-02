@@ -289,6 +289,10 @@ goal.you-make-energy: 今は{energy}。
 goal.take-all: {side}のマスをすべて取れば勝ち。
 goal.take-all-others: 相手のマスをすべて取れば勝ち。
 goal.left: 残り{tiles}マス。
+goal.hold-out: 基地を{turns}ターン守りきれば勝ち。
+goal.turns-left left=0: 守りきった。
+goal.turns-left: あと{left}ターン。
+wave.text: 次のターンにここへ来る。先にユニットか建物があれば来ない。
 
 # One plate, read from top to bottom: 失ったもの / ユニット1体と土地2マス。青のランク2に取られた。
 lost.name: 損失
@@ -497,6 +501,7 @@ guide-name.skills: スキル
 guide-name.bases: 基地
 guide-name.towers: 塔
 guide-name.win: 勝ちと負け
+guide-name.hold-out: 守りきる
 guide.land: ユニットは毎ターン、自分の土地の隣のマスをひとつ取れる。そこまでは、自分の土地の中を4マスまで歩ける。
 guide.ore: 毎ターン、基地は鉱石1、ドリルは2を生む。何でも、多く持つほど値が上がる。
 guide.units: ランク1は印の線が1本。空き地を取れる。相手の空き地も。ランク2は線が2本。ランク1、ドリル、基地を取れる。ランク3は塔も、どのユニットも取れる。
@@ -505,6 +510,7 @@ guide.skills: 星で勝つと、スキルがずっと自分のものになる。
 guide.bases: ランク2は基地を取れる。基地を失った土地や分断された土地は、ユニットのいないマスに新しい基地を作る。作れなければ、ユニットごとすべて失う。
 guide.towers: 塔は、そのマスと隣の自分のマスを守る。ランク1と2は入れない。高い塔は毎ターン電力3で、すべてを止める。電力が尽きると、何も止められなくなる。
 guide.win: 土地を目印の線まで増やして守りきる。たいてい3ターンだ。または、相手の基地をすべてなくす。そこで勝つか、続けるかを選べる。相手に同じことをされるか、自分の基地がなくなると負け。もう誰も進めないときは負け。
+guide.hold-out: 守りきれば勝ちの星もある。最後のターンが終わるまで、基地をひとつでも残そう。何ターン終わったかは、星のまわりのバーでわかる。印のあるマスには、次のターンに相手のユニットが来る。先に何か置けば来られない。
 
 # WHO SPEAKS
 who.ring: リング
@@ -552,6 +558,7 @@ said.goal-land: 目標：土地{wanted}のうち{own}、{turns}ターンのう�
 said.goal-land turns=1: 目標：土地{wanted}のうち{own}
 said.goal-ore: 目標：1ターンの鉱石をあと{wanted}増やす
 said.goal-energy: 目標：1ターンの電力をあと{wanted}増やす
+said.goal-hold-out: 目標：基地を{turns}ターン守りきる、あと{left}ターン
 said.can-win: 勝利できる
 said.has-it: {side}は習得済み
 said.costs: 鉱石{ore}

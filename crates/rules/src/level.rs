@@ -10,7 +10,7 @@ use crate::ask::needs;
 use crate::midway::{When, check};
 use crate::random::Random;
 use crate::skill::Skill;
-use crate::state::{Cover, Side, State, Store, TileId};
+use crate::state::{Cover, Goal, Side, State, Store, TileId};
 use crate::text::{COVERS, Mistake, blank, lines, named, number, read_line, side, store};
 
 /// How a rival thinks.
@@ -473,6 +473,12 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
     }
     fill(&mut level.first, stock).map_err(mistake(*head))?;
     check(&level.first).map_err(mistake(*head))?;
+    if let Goal::Hold(rounds) = level.first.goal
+        && level.par.replace(rounds + 1).is_some()
+    {
+        // Who holds out wins with the turn after the last round, no sooner.
+        return Err(mistake(*head)("`goal hold` has its own `par`: a turn more than its rounds".into()));
+    }
     Ok(level)
 }
 
