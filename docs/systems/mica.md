@@ -37,7 +37,7 @@ Red has Rank 2 at the start on all four. 62 needs no more than Rank 2, Panels an
 
 | Planet | Second visit: why there is trouble again | What is other |
 |---|---|---|
-| 62 | The light was mended. The order still runs | The light lasts 8 rounds. The crew has one unit more and attacks twice as often |
+| 62 | The light was mended. The order still runs | The light goes out in round 8. The crew has one unit more and attacks twice as often |
 | 63 | All things were put back, in other places | The box stands beside Red's base, the shed beside Blue. Both units in the box have rank 2 |
 | 64 | The lamps were mended, and the order has had practice | They go out in rounds 3, 4 and 5 |
 | 65 | The yearly test of the lights. Nobody told the crews | 26 energy a turn, and the crews attack more |
