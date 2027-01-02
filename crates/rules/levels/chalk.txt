@@ -1,0 +1,218 @@
+# Chalk, the white shell in our houses: Level counts tiles. The form of the lines: `map.txt`.
+# The land of each planet is said aloud and stays: 54, 46, 38, 22. He says one less, the tile under his own base.
+checked
+star sun 14
+
+say loss level glad
+
+level 84
+coins 1
+par 7
+race blue basalt shell
+ground pearl
+colours rose
+say start ring calm
+say start level calm
+say start ring thinking
+say start hood worried
+say start level calm
+say claim ring calm
+say rival level calm
+say rival ring glad
+say rival hood low
+say midway level calm
+say midway ring calm
+say midway level thinking
+say win level thinking
+say win hood glad
+say win level calm
+say again level calm
+say hardstart level calm
+say hardstart ring low
+say visit level calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 walk
+learnt red rank2
+learnt blue walk
+spread 5
+goal land 60 turns 3
+stock red 14 8
+stock blue 0 0
+rival blue short hostility 20
+land 0 5-6 10-19 21-24 27-29 31-32 34-37 41-42 45-46 48 51-52 56 66-68 70-71 81-82 85-86 88-92 96-97 100-101 103 224
+red 12-13 15-19
+blue 24 27-29 31
+base 16 28
+red rank1 15 17 12 13
+blue rank1 27 31
+when round 4 give blue 18
+hard stock red 6 8
+hard stock blue 3 8
+hard rival blue greedy hostility 40
+hard blue 22-24 27-29 31-32
+hard red rank1 15 17
+hard blue rank1 23 32 27 31
+hard when round 2 give blue 18
+hard when round 5 give blue 19
+hard par 15
+
+level 85
+after 84
+coins 2
+par 11
+race blue basalt shell
+ground pearl
+colours rose
+say start level calm
+say start hood surprised
+say start level low
+say start ring thinking
+say midway level calm
+say midway ring surprised
+say midway ring thinking
+say win level surprised
+say win level glad
+say win hood calm
+say again level calm
+say hardstart level calm
+say hardstart ring low
+say visit level calm
+planet 5
+allow unit
+skills red rank2 panels drill
+skills blue rank2 walk
+learnt red rank2
+learnt blue walk
+spread 0
+goal land 60 turns 3
+stock red 6 8
+stock blue 5 8
+rival blue short hostility 40
+land 1-4 6 10-14 16 18-19 21-22 24 27-29 31 34-37 45-46 48 51-52 57 60 67-68 71 81-82 85 89-92 100-101 103 223 226
+red 4 10 13-14 31 34-35 85 89-92 100 223 226
+blue 1 6 11-12 21-22 27 36-37 45 51-52 57 60 67
+base 36 91
+red rank1 4 13 31
+blue rank1 1 27 12 21
+when round 3 give blue 10
+hard stock red 3 8
+hard stock blue 5 8
+hard rival blue greedy hostility 40
+hard red 4 19 31 34-35 85 89-92 100 103 223 226
+hard blue 1 6 10-12 14 21-22 27 36-37 45 51-52 57 60 67
+hard base 14 36 91 100
+hard red rank1 4 19 31
+hard blue rank1 1 27 12 21 6 22
+hard when never
+hard par 9
+
+level 86
+after 84
+coins 2
+par 7
+race blue basalt shell
+ground pearl
+colours rose
+say start level calm
+say start hood glad
+say start level calm
+say start ring thinking
+say start level calm
+say claim ring calm
+say midway level calm
+say midway ring thinking
+say win level low
+say win ring calm
+say win level surprised
+say win hood low
+say again level calm
+say hardstart level calm
+say hardstart ring low
+say visit level calm
+planet 4
+allow unit
+skills red rank2 panels drill
+skills blue rank2 walk
+learnt red rank2
+learnt blue walk
+spread 0
+goal land 51 turns 5
+stock red 6 8
+stock blue 3 8
+rival blue short hostility 60
+land 0-13 15-25 29 32 35 39 45-46 55 58 60-61 65 68 148
+red 3-13 35 45-46 61 65 68 148
+blue 0-1 15-25 29 32 39 55 58 60
+base 10 18
+spires 2
+red rank1 6 7 8
+blue rank1 19 22
+when land 51 give blue 3
+hard learnt blue rank2 walk
+hard stock red 7 8
+hard stock blue 3 8
+hard rival blue greedy hostility 60
+hard red 4-5 7-13 35 45-46 61 65 68 148
+hard blue 0-1 3 6 15-25 29 32 39 55 58 60
+hard red rank1 9 7 8 5
+hard red rank2 65
+hard blue rank1 19 15 24
+hard blue rank2 22
+hard when land 51 give blue 7
+hard when land 54 give blue 8
+hard par 7
+
+level 87
+after 85 86
+gives walk
+coins 2
+par 5
+race blue basalt shell
+ground pearl
+colours rose
+say start level low
+say start ring calm
+say start hood worried
+say start ring thinking
+say midway level surprised
+say midway ring thinking
+say midway level calm
+say win ring calm
+say win level thinking
+say win level surprised
+say win hood thinking
+say win level calm
+say win level glad
+say win ring glad
+say win hood low
+say again level glad
+say hardstart level worried
+say hardstart ring low
+say visit level calm
+planet 3
+allow unit
+skills red rank2 panels drill
+skills blue rank2 walk
+learnt red rank2
+learnt blue rank2 walk
+spread 0
+goal land 75 turns 3
+stock red 4 8
+stock blue 1 8
+rival blue short hostility 20
+land 1-2 4-9 11-14 16-17 19-21 31-32 34-36
+red 5 7-9
+blue 11-14
+base 5 13
+red rank1 7 8
+blue rank1 11 14
+when base 13 falls
+hard stock red 6 8
+hard stock blue 2 8
+hard rival blue greedy hostility 40
+hard red rank1 7 8 9
+hard blue rank1 12
+hard blue rank2 11 14
+hard par 5

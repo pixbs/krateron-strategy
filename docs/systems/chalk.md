@@ -2,7 +2,7 @@
 
 Planets 84 to 87 of the third galaxy, "Swapped houses". Level speaks. It gives Long walk.
 
-A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. Numbers are first guesses for the bots to measure, but the land of each planet: it is said aloud, so it is fixed.
+A line has 136 letters at most. A card and a `visit` are two rows of 30 letters at most, ` / ` between them. The land of each planet is said aloud, so it is fixed. All other numbers were measured by the bots: `crates/rules/levels/chalk.txt`.
 
 | | |
 |---|---|
@@ -12,10 +12,10 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The story | Level has counted, and each planet here is one tile too wide to be shared evenly. To find that tile he takes tiles away and counts again: always two, one to be safe, so the count stays odd and each planet is smaller than the last. On the last one Ring counts with him and finds the tile he never counted: the one he stands on |
 | The joke | Exactness without sense. Odd less two is odd. And Ring, who is as exact as he is, likes him |
 | The end | With his own tile every planet was even all the time. He puts each tile back, one at a time, and counts aloud |
-| The look | Units shell, houses basalt, ground white skin, colours rose: all four alike. Each is smaller than the last and has more water where tiles were: he was there already. 84 a whole band, 85 full of holes, 86 cut by his line, 87 three scraps |
+| The look | Units shell, houses basalt, ground white skin, colours rose: all four alike. Each is smaller than the last and has more water where tiles were: he was there already. 84 a whole band around a lake, 85 full of holes, 86 cut by his line, 87 three scraps |
 | Order | 84 first, then 85 and 86 in any order, 87 last |
 
-In a level: `ground pearl` and `colours rose` on all four. The new sets of colours come with #898.
+In a level: `race blue basalt shell`, `ground pearl` and `colours rose` on all four.
 
 His count is always one short: he never counts the tile under his own base. The land below is the true number, and what he says is one less.
 
@@ -23,17 +23,19 @@ His count is always one short: he never counts the tile under his own base. The 
 
 | Planet | Idea of its own | n, land | The map in words |
 |---|---|---|---|
-| 84 The notice | Long walk in his hands: his units walk 6 tiles through their own land, yours 4. The land is one band with two fronts, and he is at both in one move. Strike at both at once, or cut his band | 5, 54, he says 53 | One band around the planet, three tiles wide. The bases on opposite sides, so each side has a front to the left and one to the right |
-| 85 The sieve | One tile can carry a whole part of a land. Take it, and what lies behind is cut off: it founds a poorer base, or with no room for one it is lost with its units. Midway he does it to you first | 5, 46, he says 45 | A net: small rings of land around single holes of water, joined by single tiles. Each side has a part with its base and two outer parts |
-| 86 Half and half | No free land at all. His line gives each side a half, and one tile of spires lies on the line. Who holds more than half for 3 turns wins: one tile decides. The first time you are ahead, he evens it | 4, 38, he says 37: 18, 18 and 1 | One compact land without water, a straight border through the middle, one tile of spires on it that is nobody's |
-| 87 The last tile, final | All ways lead over one tile, and his base stands on it. Only rank 2 gets through, by taking the base. That is the tile he never counted | 3, 22, he says 21 | Three parts in a row: yours, 8 tiles. One tile with his base. His, 13 tiles, behind it |
+| 84 The notice | Long walk in his hands: his units walk 6 tiles through their own land, yours 4. The land is one band with two fronts, and he is at both in one move. Strike at both at once, or cut his band | 5, 54, he says 53 | One band around a lake, three tiles wide. The bases on opposite shores, so each side has a front to the left and one to the right |
+| 85 The sieve | One tile can carry a whole part of a land. Take it, and what lies behind is cut off: it founds a poorer base, or with no room for one it is lost with its units. Midway he does it to you first | 5, 46, he says 45 | A net: six small rings of land around single holes of water, two more behind the bases, joined by single tiles, and two lakes between. Ten holes in all. Each side has a part with its base and two outer parts |
+| 86 Half and half | No free land at all. His line gives each side a half, and one tile of spires lies on the line. Who holds more than half for 5 turns wins: one tile decides. The first time you are ahead, he evens it | 4, 38, he says 37: 18, 18 and 1 | One compact land without water, a straight border through the middle, one tile of spires on it that is nobody's. His base stands on a tile of its own behind his half |
+| 87 The last tile, final | All ways lead over one tile, and his base stands on it. Only rank 2 gets through, by taking the base. That is the tile he never counted | 3, 22, he says 21 | Three parts in a row: yours, 8 tiles. One tile with his base. His, 13 tiles, a fan behind it |
 
-| Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
-|---|---|---|---|---|---|
-| 84 | Blue: short, 40, has Long walk, can learn Rank 2. 8 tiles, three units. Red: 7 tiles, two units, 6 ore | 60 % for 3 turns | He is at both fronts with all his units, you at one | Round 4: one tile of Red beside its base is his. He takes the first one | He counted again at night: greedy, two units more, and he takes a tile in rounds 2 and 5 |
-| 85 | Blue: short, 40, has Long walk, can learn Rank 2. Three parts, four units. Red: three parts, three units, 6 ore | 60 % for 3 turns | He takes a joining tile of yours, and the part behind it is lost | Round 3: the tile that joins Red's base part and its nearest outer part is his. Your land is two lands | He was here again last night: your land is in two parts from the start, and he plays greedy |
-| 86 | Blue: short, 60, has Long walk and Rank 2. 19 tiles with the base, three panels, four units of rank 1 and one of rank 2. Red: 18 tiles, the same things | More than half, 51 %, for 3 turns | He holds more than half for 3 turns | Red has more than half for the first time: one tile of Red beside his land is his | He drew the line again, nearer to your base: he starts with 21 tiles, you with 16, and he evens it twice |
-| 87 | Blue: short, 40, has Long walk and Rank 2. Four units behind his base. Red: three units, 6 ore | 60 % for 3 turns | His rank 2 comes over his tile into your base before you are in his | His base falls: only words. It is the moment the story turns on | Now he counts his instrument too, and it is odd again: two of his units are rank 2 and he plays greedy |
+| Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit | Turns |
+|---|---|---|---|---|---|---|
+| 84 | Blue: short 20, has Long walk, can learn Rank 2. 5 tiles, two units, no ore. Red: 7 tiles, four units, 14 ore | 60 % for 3 turns | He is at both fronts with all his units, you at one | Round 4: one tile of Red beside its base is his, and a base of his rises on it. He takes the first one | He counted again at night: greedy 40, 8 tiles, four units, 3 ore, Red only two units and 6 ore. He takes a tile in rounds 2 and 5 | 7, hard 15 |
+| 85 | Blue: short 40, has Long walk, can learn Rank 2. Three parts, 15 tiles, four units, 5 ore. Red: the same three parts, three units, 6 ore | 60 % for 3 turns | He takes a joining tile of yours, and the part behind it is lost | Round 3: the tile that joins the base part of Red and its left outer part is his, and a base of his rises on it. Your land is two lands | He was here again last night: both joining tiles there are his, so your land is in two parts from the start, with two bases and 3 ore each. Greedy 40, six units | 11, hard 9 |
+| 86 | Blue: short 60, has Long walk, can learn Rank 2. 19 tiles with the base, two units, 3 ore. Red: 18 tiles, three units, 6 ore | More than half, 51 %, for 5 turns | He holds more than half for 5 turns | Red has more than half for the first time: one tile of Red beside his land is his | He drew the line again, nearer to your base: he starts with 21 tiles, you with 16, and he evens it twice. Greedy 60, has Rank 2, three units of rank 1 and one of rank 2, you four and one, 7 ore | 7, hard 7 |
+| 87 | Blue: short 20, has Long walk and Rank 2. His tile and three behind it, two units, 1 ore. Red: 4 tiles, two units, 4 ore | 75 % for 3 turns | His rank 2 comes over his tile into your base before you are in his | His base falls: only words. It is the moment the story turns on | Now he counts his instrument too, and it is odd again: two of his three units are rank 2, and he plays greedy 40. Red has three units and 6 ore | 5, hard 5 |
+
+Turns: the `par` of the score.
 
 ## The words
 
@@ -84,7 +86,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | again | Level, calm | Good day. I have put nothing back. I am still not sure. |
 | hardstart | Level, calm | I was here again last night. Two more tiles looked wrong to me. |
 | hardstart | Ring, low | So our land is in two parts from the start. And his people play greedy. |
-| visit | Level | 45 tiles and 19 holes. / I count the holes too now. |
+| visit | Level | 45 tiles and 10 holes. / I count the holes too now. |
 
 ### 86. Half and half, free
 
@@ -97,7 +99,7 @@ Card: A line cuts the planet in two. / One tile lies on the line.
 | start | Level, calm | I take it away myself. And one more, to be safe. |
 | start | Ring, thinking | One, and one to be safe. That is two. Odd less two is odd. |
 | start | Level, calm | That is one way to look at it. |
-| claim | Ring, calm | No tile here is free. Who holds more than half for 3 turns wins. One tile more than he has would do. |
+| claim | Ring, calm | No tile here is free. Who holds more than half, and keeps it, wins. One tile more than he has would do. |
 | midway | Level, calm | You have more than I have. That is not level. I take one back. |
 | midway | Ring, thinking | He evened it. Be two tiles ahead. Then he can take one. |
 | win | Level, low | You have more. I have less. Nothing here is level. |
