@@ -90,6 +90,6 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
-cloud swapped after 4 of home
+cloud swapped after home
 
 galaxy gneiss
