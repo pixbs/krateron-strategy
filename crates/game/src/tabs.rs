@@ -63,6 +63,7 @@ enum Item {
     Size(u32),
     New,
     Goal,
+    Fog,
     Ground,
     Colours,
     Sits(usize, Sits),
@@ -182,7 +183,8 @@ impl Left {
             SIDES.map(|side| if state.sides.contains(&side) { Seat::Rival(free.sharp) } else { Seat::Nobody })
         });
         let [_, looks @ ..] = scenery.looks;
-        let table = Table { seats, looks, goal: game.terms().goal.unwrap_or(LAND) };
+        let Terms { goal, fog, .. } = *game.terms();
+        let table = Table { seats, looks, goal: goal.unwrap_or(LAND), fog };
         Some(Self { number, table, home: scenery.home, state, scenery })
     }
 }
@@ -289,9 +291,13 @@ impl Tabs {
         let id = match &self.shown {
             _ if self.slides.is_some() => return,
             Some((_, number, terms)) if (*number, terms) == (wanted.0, &wanted.1) => return,
-            Some((id, number, _)) if *number == wanted.0 => {
-                let id = *id;
+            Some((id, number, before)) if *number == wanted.0 => {
+                let (id, is_same) = (*id, before.fog == wanted.1.fog);
                 self.near.dress(self.planet());
+                // In fog it lies as the own base wants it, and without as all bases do.
+                if !is_same {
+                    self.near.comes(Some(id), 0.);
+                }
                 id
             }
             before => {
@@ -306,10 +312,14 @@ impl Tabs {
         self.shown = Some((id, wanted.0, wanted.1));
     }
 
+    /// Whether this prize was won and is for this table: it is for one person alone.
+    fn is_for(&self, prize: &str) -> bool {
+        self.given.contains(&prize) && !self.table.seats.contains(&Seat::Person)
+    }
+
     /// What can win at this table.
     fn goals(&self) -> &'static [Goal] {
-        let holds = self.given.contains(&"hold") && !self.table.seats.contains(&Seat::Person);
-        &GOALS[..GOALS.len() - usize::from(!holds)]
+        &GOALS[..GOALS.len() - usize::from(!self.is_for("hold"))]
     }
 
     /// What the won planets have to give before this can be chosen.
@@ -350,6 +360,7 @@ impl Tabs {
             Item::Sits(place, sits) => sits == sitting(self.table.seats[place]),
             Item::Sharp(place, sharp) => self.table.seats[place] == Seat::Rival(sharp),
             Item::Tab(tab) => self.tab == tab,
+            Item::Fog => self.table.fog,
             _ => false,
         }
     }
@@ -409,6 +420,7 @@ impl Tabs {
             Item::Size(size) => self.free.size = size,
             Item::New => self.free = next(self.free),
             Item::Goal => self.table.goal = after(self.goals(), self.table.goal),
+            Item::Fog => self.table.fog = !self.table.fog,
             Item::Ground => self.home = after(&self.grounds(), self.home),
             Item::Colours => self.home = after(&self.colours(), self.home),
             Item::Sits(place, sits) => {
@@ -421,6 +433,7 @@ impl Tabs {
                 if !self.goals().contains(&self.table.goal) {
                     self.table.goal = LAND;
                 }
+                self.table.fog &= self.is_for("fog");
             }
             Item::Sharp(place, sharp) => {
                 self.table.seats[place] = Seat::Rival(sharp);
@@ -539,6 +552,7 @@ impl Tabs {
         }
         let Some(place) = self.tab.checked_sub(1) else {
             let mut all = vec![Item::Size(4), Item::Size(5), Item::Size(6), Item::New, Item::Goal];
+            all.extend(self.is_for("fog").then_some(Item::Fog));
             // Only what there is a choice of.
             all.extend((self.grounds().len() > 1).then_some(Item::Ground));
             all.extend((self.colours().len() > 1).then_some(Item::Colours));
@@ -600,6 +614,7 @@ impl Tabs {
                 Goal::Land { percent, .. } => return ("win", word!("key.land", percent = percent)),
                 _ => ("win", word!("key.hold-out")),
             },
+            Item::Fog => ("fog", word!("gift.fog")),
             Item::Ground => ("free", word!("key.ground")),
             Item::Colours => ("colours", word!("key.colours")),
             Item::Sits(_, Sits::Nobody) => ("close", word!("seat.none")),
@@ -623,6 +638,8 @@ impl Tabs {
             Item::Digit(_) => sign.to_owned(),
             Item::Find => word!("said.number", number = title(self.free)),
             Item::New => word!("said.another-planet").into(),
+            Item::Fog if self.table.fog => return word!("said.on", what = word),
+            Item::Fog => return word!("said.off", what = word),
             Item::Tab(tab @ 1..) => words::commas(&[line::colour(SIDES[tab - 1]).text, &word]),
             _ => word,
         };
@@ -1027,6 +1044,12 @@ pub(crate) const SCENES: &[Scene] = &[
         let home = Home { ground: Home::SAND.ground, ..Home::MOSS };
         Box::new(Tabs { homes, home, ..scene(5, SET, 0) })
     }),
+    ("free-fog", || {
+        let table = Table { fog: true, ..Table::default() };
+        let given = PARTS.into_iter().chain(["fog"]).collect();
+        let homes = vec![Home::ICE, Home::MOSS, Home::SAND];
+        Box::new(Tabs { given, homes, tab: 0, ..Tabs::of(SHOWN, table) })
+    }),
     ("free-peoples", || Box::new(Still(peoples))),
     ("free-number", || Box::new(Tabs { typed: Some(vec![5, 2]), ..scene(5, SET, 0) })),
     ("free-closed", || {
@@ -1145,6 +1168,39 @@ mod tests {
         desk.press("Person");
         desk.press("Planet");
         assert!(desk.has("Land 60%"), "only one side can hold out");
+    }
+
+    #[test]
+    fn fog_lies_where_it_was_won_and_nobody_else_plays() {
+        let mut desk = Desk::after(41, true);
+        desk.press("Planet");
+        assert!(!desk.has("Fog off"), "nothing was won that gives it");
+        desk.shared.save.parts.insert("fog");
+        desk.place = open(Go::Free, &desk.shared);
+        desk.press("Planet");
+        assert!(desk.has("Fog off"));
+        desk.press("Fog");
+        desk.press("Another planet");
+        assert!(desk.has("Fog on"), "the next planet too");
+        // What is shown of it before the match does not tell where yellow is.
+        let tabs = Tabs::new(&desk.shared);
+        let shown = Match::with(&tabs.free.level(), tabs.terms());
+        assert!(shown.state().tiles.iter().all(|tile| tile.side.is_none_or(|side| side == Side::Red)));
+        let Some(Go::Play { level, hard }) = desk.press("Play") else { panic!("no match begins") };
+        crate::match_::begin(&mut desk.shared, level, hard, false);
+        let text = desk.shared.save.to_string();
+        let save = Save::read(&text, &[]);
+        let game = save.playing.as_ref().unwrap();
+        assert!(save.table.fog && game.state().fog.is_some(), "{text}");
+        assert_eq!(game.state(), desk.shared.save.playing.as_ref().unwrap().state());
+        desk.place = open(Go::Map, &desk.shared);
+        desk.wait();
+        assert_eq!(desk.press("Play"), Some(Go::Left));
+        desk.place = open(Go::Free, &desk.shared);
+        desk.press("Yellow");
+        desk.press("Person");
+        desk.press("Planet");
+        assert!(!desk.has("Fog on") && !desk.has("Fog off") && !desk.shared.save.table.fog, "only for one");
     }
 
     #[test]

@@ -394,6 +394,11 @@ impl Space {
         self.small + planets()[planet].first.n as f64
     }
 
+    /// Whether a planet is so near that it would lie behind the words and the keys of another one.
+    pub fn is_gone(&self, planet: usize, zoom: f64) -> bool {
+        self.size(planet) * zoom > self.grand / 2.
+    }
+
     /// The same of a planet that is not on the map: of free play, of the week.
     pub fn size_free(&self) -> f64 {
         self.small + 5.

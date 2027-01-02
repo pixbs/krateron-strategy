@@ -127,11 +127,7 @@ impl Thing {
 
 impl Shelf {
     pub fn name(&self) -> &'static str {
-        match () {
-            () if self.is_colours() => word!("store.colours"),
-            () if self.race() == Race::Every => word!("gift.end"),
-            () => galaxy(self.galaxy),
-        }
+        if self.is_colours() { word!("store.colours") } else { galaxy(self.galaxy) }
     }
 
     fn is_colours(&self) -> bool {
@@ -290,6 +286,8 @@ impl Plan {
             () if zones.upright => (4, 58, 68),
             () => (5, 54, 64),
         };
+        // Upright a name may be wider than a fourth of the picture.
+        let across = if zones.upright && name > (zones.width - 6) / across { across - 1 } else { across };
         let wide = wide.max(name + 6).min((zones.width - 6) / across);
         let few = count <= 6;
         let rows = if few { rows(count, 3, 3) } else { rows(count, across as usize, across as usize - 1) };
@@ -872,13 +870,19 @@ impl Store {
             Cap { word, form: Form::Star, state, touch: touch(Item::Star), ms, ..Cap::default() }
                 .draw(picture, plan.star);
         } else if let Some(gate) = self.gate(save) {
-            let (room, low) = if zones.upright { (plan.star[2], 13) } else { (100, 9) };
+            // Lying the other key stands beside these words.
+            let beside = plan.back[0] + plan.back[2] / 2 + (text::width(word, false) / 2).max(20) + 4;
+            let (room, low, from) = match zones.upright {
+                true => (plan.star[2], 13, 0),
+                false if self.inside => ((zones.width - 6 - beside).min(100), 9, beside),
+                false => (100, 9, 0),
+            };
             let [x, y, width, height] = plan.star;
             let rows = text::split(&gate, room, false);
             let top = y + height - low - (rows.len() as i32 - 1) * SECOND;
             for (i, row) in (0..).zip(rows) {
                 let half = text::width(row, false) / 2;
-                let x = (x + width / 2).min(zones.width - 6 - half);
+                let x = (x + width / 2).min(zones.width - 6 - half).max(from + half);
                 text::centred(picture, row, x, top + i * SECOND, false, Tone::Snow);
             }
         }

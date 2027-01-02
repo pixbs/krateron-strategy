@@ -19,8 +19,18 @@ const SCREENS: [Screen; 4] = [
     screen(1170, 1490, 2.0, [0.0; 4]),
 ];
 
-/// Those that show parts of the game side by side, or two people one after the other.
-const PARTS: [&str; 6] = ["letters", "line", "keys", "shown", "talk-answer", "talk-bought"];
+/// Those that show parts of the game side by side, two people one after the other, or a moment on the way.
+const PARTS: [&str; 9] = [
+    "colours",
+    "galaxy-swipe",
+    "keys",
+    "letters",
+    "line",
+    "shown",
+    "talk-answer",
+    "talk-bought",
+    "talk-other",
+];
 
 /// What stands wrong among these lines. Signs and numbers may stand close.
 fn wrong(lines: &[Written], [width, height]: [i32; 2]) -> Vec<String> {
@@ -37,6 +47,10 @@ fn wrong(lines: &[Written], [width, height]: [i32; 2]) -> Vec<String> {
             continue;
         }
         let (text, [x, y, wide, high]) = line;
+        // Nobody sees the names of the next galaxy before it comes.
+        if x + wide <= 0 || *x >= width || y + high <= 0 || *y >= height {
+            continue;
+        }
         if *x < 0 || x + wide > width || *y < 0 || y + high > height {
             all.push(format!("`{text}` leaves the screen"));
         }
@@ -115,7 +129,7 @@ fn no_word_of_a_key_is_broken_in_any_language() {
             "pause-map",
             "free",
             "free-number",
-            "free-planet",
+            "free-fog",
             "build",
             "again",
             "skills-all",

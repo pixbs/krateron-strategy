@@ -1,0 +1,98 @@
+# Krateron in Polish. What a line means: en/krateron.txt.
+# Latarnia, Poziomica, Igła, Klatka, Wtyczka are she in grammar and he or it in the story, Czajnik is he and there she: no line of theirs shows it. Plug: "You are through" is «Mają Państwo połączenie», "They say" is «Przekazują».
+# The machine asks the «gospodarze», word for word as in galena.txt: here all who live on the planet.
+galaxy.krateron: Krateron
+galaxy.krateron.begin.1.ring: Jeszcze jedno słońce i jesteśmy w domu. Krateron to planeta pośrodku.
+galaxy.krateron.begin.2.hood: A skąd tu kolejka?
+galaxy.krateron.begin.3.ring: Są tu wszyscy, których kiedykolwiek spotkaliśmy. I wszyscy mówią to samo: Krateron im obiecano.
+galaxy.krateron.loss.1.officer: Wywołano już Państwa numer. Nikt nie podszedł. Proszę pobrać nowy.
+
+planet.129: Kolejka
+planet.129.card: Kolejka do własnego domu.|Twoje miejsce jest na końcu.
+planet.129.start.1.officer: Witamy w kolejce na Krateron. Mają Państwo numer 9215. Proszę czekać za Maszyną.
+planet.129.start.2.ring: My tam mieszkamy.
+planet.129.start.3.officer: W takim razie trafią Państwo bez trudu, gdy wywołamy Państwa numer.
+planet.129.start.4.ring: Stoją jeden za drugim i każdy styka się tylko z sąsiadami. Przejdź przez nich po kolei.
+planet.129.midway.1.commander: Dzień dobry. To barierka, żeby nikt nie wchodził bez kolejki. Mają Państwo taran? Dobrze. Przyniosłem swoje pytania, stronę trzecią.
+planet.129.win.1.officer: Są Państwo teraz pierwsi. Kolejka tak nie działa.
+planet.129.win.2.lady: Krateron obiecano nam. Poprosiliśmy o ten widok i nikt nie powiedział „nie”.
+planet.129.win.3.officer: Nam również. Milczenie oznacza zgodę. Tak jest w formularzu.
+planet.129.win.4.machine: Pytanie do planety: czy to dom? Brak odpowiedzi. Czekać w kolejce.
+planet.129.win.5.ring: Wszyscy Państwo pytali kogoś, kto nas prowadzi. A ten ktoś nigdy nie mówi ani słowa.
+planet.129.win.6.hood: Ja też kiedyś zapytałem. I wciąż tu jestem.
+planet.129.again.1.officer: Dzień dobry. Raz byli już Państwo pierwsi. Odnotowano. Proszę stanąć na końcu kolejki.
+planet.129.hardstart.1.officer: Kolejkę ustawiono od nowa. Wpłynęły skargi na przepychanie się. Są Państwo na końcu, a po drodze stoją barierki.
+planet.129.visit.1.officer: Numer 9216, proszę.|Nikogo? Następny.
+
+planet.130: Trzy światła
+planet.130.card: Mgła, a w niej twoi, w trzech|miejscach. Znajdź ich.
+planet.130.start.1.pilot: Mówi kapitan. Krateron jest na wprost, jesteśmy o czasie. Na razie tu obozujemy. Zapowiedziałem lądowanie. Nikt nie powiedział „nie”.
+planet.130.start.2.siren: Uwaga. Uwaga. Ktoś jest we mgle. W trzech miejscach.
+planet.130.start.3.ring: To my. Nasi wyszli nam na spotkanie i pogubili się we mgle: trzy miejsca, trzy bazy. Znajdź dwie pozostałe.
+planet.130.midway.1.lamp: Ciemno tu? Na czas oczekiwania mam książkę. Chwileczkę. Już. A teraz nie wiem, na której to było stronie.
+planet.130.win.1.knight: Stać. Przysiągłem strzec jednej planety. Jestem prawie pewien, że to Państwa. Zapytałem i nikt nie powiedział „nie”. Więc strzegę.
+planet.130.win.2.ring: Przed kim?
+planet.130.win.3.knight: O to nie zapytałem.
+planet.130.win.4.siren: Uwaga. Wołałam: czy jest tam ktoś? Nikt nie odpowiedział. Czyli planeta jest pusta i mogę ją wziąć.
+planet.130.win.5.hood: Wszyscy tam byliśmy. Po prostu jesteśmy cicho.
+planet.130.again.1.pilot: Mówi kapitan. Nigdzie nie odlecieliśmy. Krateron jest na wprost, tak jak wczoraj. Jesteśmy o czasie.
+planet.130.hardstart.1.lamp: Przepraszam za ciemność. Znalazła się jeszcze jedna książka. Drogę chyba już Państwo znają.
+planet.130.visit.1.lamp: Trzy światła są Państwa.|Ja czytam przy czwartym.
+
+planet.131: Przeprowadzka
+planet.131.card: Dziś wszyscy zmieniają domy.|Twój dostanie sąsiad.
+planet.131.start.1.kettle: Siadajcie, siadajcie. Wszyscy czekają tu na Krateron. A raz w roku każdy zmienia dom, i to akurat dziś. Zupy?
+planet.131.start.2.level: Dzień dobry. Mierzę planety. Krateron ma już policzone pola. Czy wolno policzyć je jeszcze raz, od środka? Nikt nie powiedział „nie”.
+planet.131.start.3.ring: Obozują na naszej drodze do domu. Na początku tury 5 dom przy każdej bazie dostanie następny sąsiad, ze wszystkim, co tam zbudowano.
+planet.131.start.4.ring: Nasz ogród dostaną żółci. Wyprowadź z niego oddziały na czas. My dostaniemy trzy świdry niebieskich. Nie niszcz ich.
+planet.131.midway.1.kettle: Klucze, bierzcie klucze. Każdy dom przechodzi do następnego gościa. Tylko się nie pchajcie. Potem będzie zupa.
+planet.131.midway2.1.kettle: Zupa dla tych na przedzie. Sama skóra i kości. Moi goście są zawsze zbyt najedzeni, żeby odejść. Zobaczycie.
+planet.131.win.1.needle: Proszę o ciszę. Nagrywam Krateron. Czy wolno? Nikt nie powiedział „nie”. Nikt nie powiedział „nie”. Nikt nie powiedział „nie”.
+planet.131.win.2.hood: Płyta się zacięła.
+planet.131.win.3.ring: Zgadza się, trzy razy. Naprawdę nikt nie powiedział „nie”.
+planet.131.win.4.kettle: A moje pytanie było takie: czy mogę tam otworzyć gospodę? W odpowiedzi popatrzyliście na zupę. Dla mnie to zgoda.
+planet.131.again.1.kettle: Wróciliście. Siadajcie. Domy zostają na miejscu aż do przyszłego roku. Zupa jest ta sama.
+planet.131.hardstart.1.kettle: Klucze znowu się pomieszały. Dziś wszyscy zmieniają domy dwa razy. Najpierw zjedzcie.
+planet.131.visit.1.kettle: Jest zupa. Zawsze jest zupa.|Siadajcie, siadajcie.
+
+planet.132: Prezenty
+planet.132.card: Każdy przyszedł z prezentem.|W każdym jest haczyk.
+planet.132.start.1.plug: Mają Państwo połączenie. Przekazują: witamy, to już prawie dom. Każdy ma tu dla Państwa prezent i jedno małe pytanie.
+planet.132.start.2.hood: Oni chcą planety. To nie są prezenty.
+planet.132.start.3.ring: Ich obozy leżą wokół nas. Przyjdą trzy prezenty i każdy będzie nas kosztować.
+planet.132.midway.1.bellows: Mój prezent. Zbroja. Zrobiłem ją lżejszą, trochę. W środku nikomu nic się nie stanie. Ale jeść zbroja i tak woła.
+planet.132.midway2.1.plug: Mój prezent. Drugi dom, razem z linią. Stoi po drugiej stronie planety. Mają Państwo połączenie.
+planet.132.midway3.1.other: Mój prezent. Dwanaście iglic na pola wokół twojej bazy. Są policzone. Proszę, żadnej nie dotykaj.
+planet.132.win.1.cage: Prezentu nie mam. Ptak z tej klatki jest może na planecie Krateron. Czy mogę tam czekać i nie patrzeć? Nikt nie powiedział „nie”.
+planet.132.win.2.bellows: Zapytałem, czy zrobić zbroję dla planety. Dla całej. Nikt nie powiedział „nie”.
+planet.132.win.3.other: Jestem Pierścień. Pierścień mieszka na planecie Krateron. Więc ja tam mieszkam. Nikogo nie pytałem. To oczywiste.
+planet.132.win.4.ring: Wcale nie.
+planet.132.win.5.hood: Cała planeta i ani jednego prezentu dla mnie.
+planet.132.again.1.plug: Przekazują: witamy znowu w domu. Jest więcej prezentów. Odpowiadam: nie mogą się Państwo doczekać.
+planet.132.hardstart.1.plug: Przekazują: prezenty były za małe. Te są większe. Odpowiadam: są Państwo zachwyceni.
+planet.132.visit.1.plug: Prezenty wciąż tu są.|Nikt ich nie wziął z powrotem.
+
+planet.46: Krateron
+planet.46.card: Dom. Wprowadziło się troje.|Ty nigdy nie mówisz „nie”.
+planet.46.start.1.ring: Jesteśmy w domu. Ktoś poprzesuwał kolumny.
+planet.46.start.2.lady: Trochę w lewo. Zasłaniały widok.
+planet.46.start.3.officer: Państwa numeru jeszcze nie wywołano. Proszę czekać przed swoją planetą.
+planet.46.start.4.machine: Znaleziono światło. Znaleziono dom. Posadzić. Podlać. Posadzić.
+planet.46.start.5.ring: Mieszka ich tu teraz troje, a najwięcej rudy ma Urzędnik. To twój dom. Nie spiesz się.
+planet.46.midway.1.commander: Dzień dobry. Atakują Państwo własny dom. Czy mogę popatrzeć? Na tego z notesem proszę nie zwracać uwagi.
+planet.46.midway2.1.machine: Pytanie do gospodarzy: czy to dom? Brak odpowiedzi. Kontynuować.
+planet.46.win.1.ring: Jesteśmy w domu. Cały znów jest nasz.
+planet.46.win.2.commander: Piękny atak. Czy możemy teraz wejść? Drzwiami. Mają je Państwo, sprawdziłem.
+planet.46.win.3.ring: Wszyscy wciąż stoją na zewnątrz. Każdy prosił cię o tę planetę, a ty milczysz.
+planet.46.win.4.officer: Milczenie oznacza zgodę. Tak jest w formularzu.
+planet.46.win.5.ring: To powiedz „nie” teraz, a pójdą do domu.
+planet.46.win.6.hood: Ani słowa.
+planet.46.win.7.machine: Pytanie do gospodarzy: czy to dom? Brak odpowiedzi.
+planet.46.win.8.machine: Brak odpowiedzi to nie jest „nie”. Znaleziono dom.
+planet.46.win.9.machine: Światła włączone. Wszystkie. Powód: wszyscy wrócili do domu.
+planet.46.win.10.lady: Trochę tu tłoczno. Można przywyknąć.
+planet.46.win.11.ring: Kiedyś odeszła od nas połowa ludu. A teraz spójrz. Od ciebie ani słowa, a przyszli wszyscy.
+planet.46.win.12.hood: Czyli to nie jest „nie”. Idę pokazać im pokoje. Najlepszy już zająłem.
+planet.46.again.1.ring: Jesteśmy w domu. Jest pełno i głośno. Troje z początku kolejki chce jeszcze raz zagrać o planetę. Zrób im tę przyjemność.
+planet.46.hardstart.1.officer: Znalazł się formularz. Planeta przechodzi na tego, kto utrzyma ją przez 5 tur. Złożyliśmy go dziś rano.
+planet.46.visit.1.ring: W domu pełno gości.|Światło pali się dla ciebie.

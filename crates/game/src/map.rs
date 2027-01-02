@@ -5,16 +5,15 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, shape, text};
 use planet::build::world::Look;
 use rules::{
-    Cover, Figure, Galaxy, Level, Skill, State, Tile, TileId, clouds, galaxies, neighbours, planets, weekly,
+    Cover, Galaxy, Level, Skill, State, Tile, TileId, clouds, galaxies, neighbours, planets, weekly,
 };
 
 use crate::ball::{self, Ball, Spot};
 use crate::free::{Finger, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near};
-use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
+use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
 use crate::play::ending::{Gift, gift};
-use crate::play::figure;
 use crate::play::hud::Zones;
 use crate::play::pause::{Pause, Paused};
 use crate::play::stage::{Room, Stage};
@@ -152,8 +151,6 @@ pub(crate) struct Map {
     grounds: Vec<(usize, Ball)>,
     balls: Vec<Shown>,
     near: Near,
-    /// The planets that would stand behind the words, the keys or the star of the one that is near.
-    behind: Vec<usize>,
     /// So many pixels the finger has pulled the clouds along their way.
     pull: f64,
     /// Somebody has swiped: until then a cloud goes aside by itself. Seconds it has been at rest.
@@ -460,7 +457,6 @@ impl Map {
             grounds: Vec::new(),
             balls: worlds.iter().map(|_| None).collect(),
             near: Near::default(),
-            behind: Vec::new(),
             pull: 0.,
             swiped: save.heard.contains(SWIPED),
             rested: 0.,
@@ -689,37 +685,6 @@ impl Map {
         }
         let rows = rows(&self.worlds[self.hand].words, room);
         (name - self.risen(zones, text + rows.len() as i32 * ROW + 3), rows)
-    }
-
-    /// What other planets leave free where one is near: its name and its card, the plates, the keys with their words.
-    fn taken(&self, zones: &Zones) -> Vec<[i32; 4]> {
-        if self.pause.is_open() {
-            return self.pause.controls(zones).into_iter().map(|control| control.place).collect();
-        }
-        let (Plan { column, room, name, text, .. }, (top, rows)) = (Plan::of(zones), self.card(zones));
-        let title = story::planet(self.worlds[self.hand].level.id);
-        let wide = [true, false].map(|big| text::width(title, big)).into_iter().find(|wide| *wide <= room);
-        let wide = rows.iter().map(|row| text::width(row, false)).chain(wide).max().unwrap_or(room);
-        let words = [column - wide / 2, top, wide, text - name + rows.len() as i32 * ROW];
-        let seats = self.seats(zones);
-        let keys = self.keys().into_iter().map(|(.., seat)| seats[seat]).chain(corners(zones, self.coins));
-        let plates = self.plate(zones).into_iter().chain(self.thing(zones).map(|(_, place)| place));
-        keys.chain(plates).chain([words]).collect()
-    }
-
-    /// Those that stand behind what is [`Map::taken`].
-    fn hidden(&self, taken: &[[i32; 4]], space: &Space) -> Vec<usize> {
-        let camera = space.stand(At::Planet(self.hand), self.time);
-        let is_hidden = |planet: &usize| {
-            let [x, y] = space.seen(&camera, space.planet(*planet, self.time));
-            // With its rings and a little air.
-            let far = space.size(*planet) * camera.zoom + 10.;
-            let away = |from: i32, long: i32, at: i32| f64::from((from - at).max(at - from - long).max(0));
-            taken
-                .iter()
-                .any(|[left, top, wide, high]| away(*left, *wide, x).hypot(away(*top, *high, y)) < far)
-        };
-        within(of(self.hand)).filter(|planet| *planet != self.hand).filter(is_hidden).collect()
     }
 
     /// What the planet that is near gives, and its plate.
@@ -1545,12 +1510,6 @@ impl Map {
         let is_seen = |[x, y]: [i32; 2], far: i32| {
             (-far..width + far).contains(&x) && (-far..height + far).contains(&y)
         };
-        // They go with the names beside the sun and come back with them: on a flight nobody is suddenly there.
-        match self.at {
-            At::Planet(planet) if planet == self.hand => self.behind = self.hidden(&self.taken(zones), space),
-            _ if self.flight.is_none() => self.behind.clear(),
-            _ => {}
-        }
         let there = (0..clouds().len()).filter(|cloud| self.is_there(*cloud) && space.sees(&camera, *cloud));
         let suns = there.flat_map(|cloud| clouds()[cloud].galaxies.clone());
         let suns = suns.filter(|galaxy| !space.is_covered(&camera, space.seen(&camera, space.sun(*galaxy))));
@@ -1558,7 +1517,8 @@ impl Map {
             let at = space.seen(&camera, space.planet(planet, self.time));
             let radius = space.size(planet) * zoom;
             let is_near = planet == self.hand && radius > space.size(planet) + 3.;
-            if is_seen(at, radius as i32 + 9) && !is_near && !self.behind.contains(&planet) {
+            // Near one of them the others would lie behind its words, its keys and its star.
+            if is_seen(at, radius as i32 + 9) && !is_near && !space.is_gone(planet, zoom) {
                 self.draw_planet(picture, planet, at, radius);
             }
         }
@@ -1601,7 +1561,13 @@ impl Map {
     fn tint(&self, picture: &mut Picture, space: &Space) {
         let camera = self.camera(space);
         let first = || space.opened(&camera, self.time).and_then(|galaxy| within(galaxy).next());
-        if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
+        // From one planet to the next the nearer one counts. Between a sun and a planet the way may lead close by
+        // another one: there it is the one in hand.
+        let goes_on = self.flight.as_ref().is_some_and(|flight| {
+            matches!(flight.to, At::Planet(_)) && space.approached(&flight.from, self.time).is_some()
+        });
+        let near = space.approached(&camera, self.time).map(|near| if goes_on { near } else { self.hand });
+        if let Some(planet) = near.or_else(first) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
@@ -2512,7 +2478,7 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("progress-map", || {
         settings::once(rests(At::Cloud(0), some()), |shared| {
-            (shared.news, shared.now) = (Some(crate::place::News::More), week::SHOWN);
+            (shared.news, shared.now) = (Some(News::More), week::SHOWN);
         })
     }),
     ("space-free-closed", || {
@@ -2524,15 +2490,6 @@ pub(crate) const SCENES: &[Scene] = &[
     ("space-won", || rests(At::Planet(4), some())),
     ("space-close", || Box::new(Turned { place: rests(At::Planet(1), some()), begun: false })),
     ("space-hard", || rests(At::Planet(1), some())),
-    // As long as a line of who lives there gets.
-    ("space-visit", || {
-        changed(At::Planet(1), some(), |mut map| {
-            let world = &mut map.worlds[1];
-            let who = figure::name(Figure::Commander);
-            world.words = word!("said.speaks", who = who, words = world.words.as_str());
-            map
-        })
-    }),
     ("space-gate", || {
         changed(At::Cloud(0), shown(3, 1), |map| {
             let told = map.gates[5].clone().map(|gate| [story::galaxy(&galaxies()[5]).into(), gate]);
@@ -3127,7 +3084,7 @@ mod tests {
         crate::unwritten::on_whole_map(|| crate::words::in_each(clouds_apart));
     }
 
-    /// Each planet closed, won, and open with its card, and what the others do in a whole round.
+    /// Each planet closed, won, and open with its card.
     fn planets_apart(screens: &[Screen], saves: &[Shared; 2]) {
         let mut faults = Vec::new();
         for &screen in screens {
@@ -3173,25 +3130,9 @@ mod tests {
                         fault(format!("{i} of {words:?}, {ball:?}, {lower:?}"));
                     }
                 }
-                // The name is as wide as its letters, not as its room.
-                let title = text::width(story::planet(planets()[planet].id), true).min(room);
-                words[0] = [column - title / 2, top + 1, title, 16];
-                let taken = map.taken(&zones);
-                for turn in (0..150).step_by(15) {
-                    map.time = turn.into();
-                    let (behind, camera) = (map.hidden(&taken, &space), space.stand(map.at, map.time));
-                    let others = within(of(planet)).filter(|one| *one != planet && !behind.contains(one));
-                    for one in others {
-                        let [x, y] = space.seen(&camera, space.planet(one, map.time));
-                        let far = (space.size(one) * camera.zoom) as i32 + 1;
-                        let meets = |[a, b, w, h]: &[i32; 4]| {
-                            let [right, down] = [x.clamp(*a, a + w) - x, y.clamp(*b, b + h) - y];
-                            right * right + down * down < far * far
-                        };
-                        if words.iter().any(meets) {
-                            fault(format!("another planet lies behind its words after {turn} s"));
-                        }
-                    }
+                let zoom = space.stand(map.at, 0.).zoom;
+                if within(of(planet)).any(|one| !space.is_gone(one, zoom)) {
+                    fault("another planet may lie behind the words".into());
                 }
             }
         }
@@ -3241,7 +3182,7 @@ mod tests {
         // All of the first galaxy is won, nothing of the next one.
         for (won, here) in [(9, 9), (first, first), (first + 2, 2)] {
             let mut shared = shown(won, 0);
-            shared.news = Some(crate::place::News::More);
+            shared.news = Some(News::More);
             let (map, shared, _) = begin(shared, PHONE, Map::new);
             let At::Cloud(cloud) = map.at else { panic!("{:?}", map.at) };
             let all = clouds()[cloud].galaxies.clone().flat_map(within).count();
