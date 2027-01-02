@@ -140,7 +140,7 @@ fn a_rival_in_fog_does_the_same_whatever_it_cannot_see() {
                 std::iter::repeat_with(|| mind.choose(state)).take(4).collect::<Vec<_>>()
             };
             assert_eq!(think(&state), think(&other), "{side:?} in turn {}, {logic:?}", state.turn);
-            compared += usize::from(sees.iter().any(|seen| *seen == Seen::Before));
+            compared += usize::from(sees.contains(&Seen::Before));
         }
         let mut mind = Mind::new(&state, Rival { side, hostility: 50, logic: Logic::Greedy }, 7);
         while state.side == side && state.winner.is_none() {
