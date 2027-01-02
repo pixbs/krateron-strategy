@@ -449,8 +449,9 @@ impl Teach {
             _ => turn,
         });
         self.drags = speech.tells_how() && !shared.save.heard.contains(DRAGGED);
-        // The turns that are left are no help later: `hold` leaves that to the plate.
-        let lasts = |say: &Page| say.who.is_guide() && say.moment != Moment::Hold.word();
+        // What holds only now is no help later: the turns that are left, and how full the store is.
+        let passes = [Moment::Hold, Moment::Poor].map(Moment::word);
+        let lasts = |say: &Page| say.who.is_guide() && !passes.contains(&say.moment.as_str());
         if let Some(say) = speech.pages.into_iter().rfind(lasts) {
             self.line = say.words;
         }
