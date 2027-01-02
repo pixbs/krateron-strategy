@@ -50,7 +50,7 @@ Everybody here has lost something, and nobody admits it. Jet is first, Onyx last
 | [Mica](systems/mica.md) | The window | The search, Three lamps, in any order | The dark house | Machine | its own crews | a switch |
 | [Pyrite](systems/pyrite.md) | A fair price | The straight line | The print shop | Hood | his buyers, then his old troop | his visitors |
 | [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
-| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
+| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The moon | Knight | his own guard | a planet |
 
 ### Swapped houses, the third galaxy
 
@@ -136,7 +136,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
 | Level, he | a spirit level on a tripod: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
 | Needle, he | the sound box of an old gramophone on its bent arm, over a record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
-| Bellows, he | the bellows of a forge on shoulders of heavy plate: folds of leather between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
+| Bellows, he | an iron hat with a wide brim, under it a face of leather in the folds of a bellows, on shoulders of heavy plate. The widest fold opens as he breathes | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
 | Plug, it | a plug that looks around on its cord, over an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
 | The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |

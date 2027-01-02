@@ -349,9 +349,9 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/bellows.bin"))),
         rest: 7,
-        half: 52,
-        high: 26.0,
-        bend: 12.0,
+        half: 48,
+        high: 19.0,
+        bend: 8.0,
         seed: 4,
         upright: false,
         lifted: 0,
@@ -660,7 +660,7 @@ fn lamp_moves(play: &mut Play, now: &Now) -> usize {
     play.turn * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
 }
 
-/// Gusts of air that run to the nozzle, and with each stroke the whole of it swells.
+/// Gusts of air that run through the fold, and with each stroke the whole of it swells.
 fn bellows_wave(q: f64, t: f64) -> f64 {
     (q * 0.9 - t * 13.0).sin().abs()
         * (q * 0.31 - t * 4.0).sin().abs()

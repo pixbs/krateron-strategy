@@ -114,6 +114,8 @@ pub(crate) struct Shared {
     pub save: Save,
     /// The level that was played last, since the app was opened.
     pub last: Option<u32>,
+    /// The cloud from which free play was opened.
+    pub cloud: Option<usize>,
 }
 
 impl Shared {
@@ -142,6 +144,7 @@ impl Shared {
             news: None,
             levels,
             last: save.playing.as_ref().map(Match::level),
+            cloud: None,
             save,
         };
         new.set_free(new.last.and_then(Free::of));
