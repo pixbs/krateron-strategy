@@ -60,6 +60,7 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Ticket | 40 | 10: five turns, the paper to one side and to the other |
 | Harp | 40 | 10: five turns, upright and leaning a little |
 | Hat | 40 | 10: five turns of the head, level and nodding |
+| Needle | 46 | 15: five turns × three of the label |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
@@ -82,6 +83,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Ticket, upright, night on snow | 30 | 10 | 6 | 6 | on paper | printed, it runs down with the paper: `k = q - floor(16t)`, `.25 + .75 hash(1.7k)`, every seventh line .1 of it |
 | Harp | 18 | 20 | 9 | 7 | on the strings and between them | three columns are a string, the middle one full, .3 beside it: `u = 2.6t + hash(7.3k)`, `(1 - part of u after the point)^1.6 · (.45 + .55 hash(k + 3.7 floor(u)))` |
 | Hat | 17 | 9 | 5 | 3 | on glass | thick, it mumbles, every second line .62: `.4 + .6 abs(sin(.45q + 1.6 sin(5t))) · abs(sin(8t + .07q))` |
+| Needle | 25 | 11 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
@@ -126,6 +128,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 | Ticket | needles on paper, the feed below them. A bell at the end |
 | Harp | plucked strings of one scale, a run up or down with the mood |
 | Hat | an old, low chest, a little unsteady |
+| Needle | a short string out of a small horn, dust in the groove. Every 14 letters the same few notes again. After four words it skids |
 
 ## A new character
 

@@ -679,7 +679,7 @@ who.commander: Commander
 who.siren: Siren
 who.knight: Knight
 who.pilot: Pilot
-# The needle of a gramophone, not one to sew with.
+# The needle of a gramophone, not one to sew with. He.
 who.needle: Needle
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
