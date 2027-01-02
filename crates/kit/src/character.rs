@@ -6,7 +6,7 @@
 
 use std::sync::LazyLock;
 
-use crate::{Picture, Tone};
+use crate::{Picture, Tone, packed};
 
 pub const WIDTH: i32 = 208;
 pub const HEIGHT: i32 = 256;
@@ -17,11 +17,16 @@ const SEATED: [Who; 6] = [Who::Ring, Who::Hood, Who::Lid, Who::Hat, Who::Cap, Wh
 pub const MIDDLE: [i32; 2] = [78, 96];
 pub const SMALL: [i32; 2] = [52, 64];
 
+/// A file of `crates/kit/sprites/characters`, as the build has packed it.
+macro_rules! poses {
+    ($name:expr) => {
+        include_bytes!(concat!(env!("OUT_DIR"), "/", $name, ".poses"))
+    };
+}
+
 macro_rules! seated {
     ($size:expr, $folder:literal: $($name:literal)*) => {
-        [$(LazyLock::new(|| {
-            Poses::sized($size, include_bytes!(concat!("../sprites/characters/", $folder, "/", $name, ".bin")))
-        })),*]
+        [$(LazyLock::new(|| Poses::sized($size, poses!(concat!($folder, "-", $name))))),*]
     };
 }
 /// In the order of [`SEATED`].
@@ -160,7 +165,7 @@ struct Figure {
 }
 
 /// Two are drawn from it.
-static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
+static RING: &[u8] = poses!("ring");
 
 /// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
 static FIGURES: [Figure; Who::Plug as usize + 1] = [
@@ -193,7 +198,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: ring_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/pilot.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("pilot"))),
         rest: 2,
         half: 66,
         high: 26.0,
@@ -207,7 +212,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: pilot_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hood.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("hood"))),
         rest: 8,
         half: 36,
         high: 14.0,
@@ -221,7 +226,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: hood_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/siren.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("siren"))),
         rest: 3,
         half: 104,
         high: 30.0,
@@ -235,7 +240,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: siren_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/knight.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("knight"))),
         rest: 2,
         half: 62,
         high: 14.0,
@@ -249,7 +254,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: knight_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lid.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("lid"))),
         rest: 3,
         half: 42,
         high: 16.0,
@@ -263,7 +268,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: lid_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/hat.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("hat"))),
         rest: 2,
         half: 34,
         high: 18.0,
@@ -277,7 +282,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: hat_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cap.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("cap"))),
         rest: 2,
         half: 30,
         high: 26.0,
@@ -291,7 +296,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: cap_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ticket.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("ticket"))),
         rest: 2,
         half: 60,
         high: 20.0,
@@ -305,7 +310,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: ticket_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/harp.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("harp"))),
         rest: 2,
         half: 36,
         high: 40.0,
@@ -319,7 +324,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: harp_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/kettle.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("kettle"))),
         rest: 2,
         half: 44,
         high: 22.0,
@@ -333,7 +338,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: kettle_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lamp.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("lamp"))),
         rest: 2,
         half: 42,
         high: 20.0,
@@ -347,7 +352,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: lamp_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/bellows.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("bellows"))),
         rest: 7,
         half: 48,
         high: 19.0,
@@ -361,7 +366,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: bellows_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("level"))),
         rest: 2,
         half: 32,
         high: 18.0,
@@ -375,7 +380,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: level_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("needle"))),
         rest: 2,
         half: 40,
         high: 26.0,
@@ -389,7 +394,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: needle_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("cage"))),
         rest: 4,
         half: 38,
         high: 32.0,
@@ -403,7 +408,7 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: cage_moves,
     },
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/plug.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(poses!("plug"))),
         rest: 2,
         half: 38,
         high: 26.0,
@@ -1174,11 +1179,12 @@ impl Poses {
         &self.pixels[pose * all..][..all]
     }
 
-    fn unpack(file: &[u8]) -> Poses {
+    fn unpack(file: &'static [u8]) -> Poses {
         Self::sized(SIZE, file)
     }
 
-    fn sized(size: [i32; 2], file: &[u8]) -> Poses {
+    fn sized(size: [i32; 2], file: &'static [u8]) -> Poses {
+        let file = packed::open(file);
         let all = (size[0] * size[1]) as usize;
         let n = usize::from(file[0]);
         let (steps, rest) = file[1..].split_at(14);

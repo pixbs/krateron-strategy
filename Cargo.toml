@@ -37,6 +37,12 @@ opt-level = 3
 [profile.dev.package.rivals]
 opt-level = 3
 
+# Build scripts pack the large files: `crates/kit/src/packed.rs`.
+[profile.dev.build-override]
+opt-level = 3
+[profile.release.build-override]
+opt-level = 3
+
 [profile.release]
 lto = true
 codegen-units = 1

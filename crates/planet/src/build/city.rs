@@ -5,6 +5,8 @@
 use std::ops::Range;
 use std::sync::LazyLock;
 
+use kit::packed;
+
 use super::materials::Stuff;
 use super::mesh::{Maker, Stroke, Top};
 use super::sphere::{Point2, Point3, Tile, add, length, lerp, mul, sides};
@@ -154,10 +156,18 @@ fn middle(points: &[Point2]) -> Point2 {
 
 // ---- the shapes
 
+/// A file of `crates/planet/shapes`, as the build has packed it.
+macro_rules! shapes {
+    ($name:literal) => {
+        include_bytes!(concat!(env!("OUT_DIR"), "/", $name, ".txt"))
+    };
+}
+pub(super) use shapes;
+
 /// The base, then the layouts of a drill.
-static MODELS: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/cities.txt")));
+static MODELS: LazyLock<Vec<Model>> = LazyLock::new(|| read(shapes!("cities")));
 /// A base and a drill for each of the five races.
-static RACES: LazyLock<Vec<Model>> = LazyLock::new(|| read(include_str!("../../shapes/races.txt")));
+static RACES: LazyLock<Vec<Model>> = LazyLock::new(|| read(shapes!("races")));
 
 #[derive(Default)]
 pub(super) struct Model {
@@ -206,9 +216,10 @@ struct Trace {
 }
 
 /// The head of the file says what its lines mean.
-pub(super) fn read(text: &str) -> Vec<Model> {
+pub(super) fn read(file: &'static [u8]) -> Vec<Model> {
+    let file = packed::open(file);
     let mut models: Vec<Model> = Vec::new();
-    for line in text.lines().filter(|line| !line.starts_with('#')) {
+    for line in str::from_utf8(&file).expect("shapes are text").lines() {
         let words: Vec<&str> = line.split(' ').collect();
         if words[0] == "shape" {
             let [reach, widest] = [words[1], words[2]].map(units);

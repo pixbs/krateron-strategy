@@ -8,7 +8,7 @@ mod read;
 use std::cell::Cell;
 use std::sync::{LazyLock, OnceLock};
 
-use kit::text;
+use kit::{packed, text};
 
 /// The words with this name, in the language of the game. What the text needs is given with its place:
 /// `word!("key.end")`, `word!("lost.units", units = 3)`. A name that no file has, or a place that is not given,
@@ -140,9 +140,9 @@ pub(crate) struct Words {
     lines: Vec<Vec<read::Line<'static>>>,
 }
 
-/// Each language and its files. In a page only English has some, the others come by [`bring`]. Whoever adds one names it
-/// on both phones too, a test asks for it.
-const LANGUAGES: &[(&str, &[(&str, &str)])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
+/// Each language and all its words, packed. In a page only English has some, the others come by [`bring`]. Whoever adds
+/// one names it on both phones too, a test asks for it.
+const LANGUAGES: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/languages.rs"));
 
 /// What each of [`LANGUAGES`] calls itself: `language.name` of its file.
 const OWN: &[&str] = include!(concat!(env!("OUT_DIR"), "/own.rs"));
@@ -153,14 +153,14 @@ fn number(language: &str) -> Option<usize> {
     LANGUAGES.iter().position(|(name, _)| *name == language)
 }
 
-/// A language is read when somebody first wants it. None: its words are not here.
+/// A language is unpacked and read when somebody first wants it. None: its words are not here.
 fn read(language: &str) -> Option<&'static Words> {
     let at = number(language)?;
-    let (language, files) = LANGUAGES[at];
-    if files.is_empty() {
+    let (language, file) = LANGUAGES[at];
+    if file.is_empty() {
         return ALL[at].get();
     }
-    Some(ALL[at].get_or_init(|| Words::new(language, files.iter().map(|(_, text)| *text))))
+    Some(ALL[at].get_or_init(|| Words::new(language, packed::text(file))))
 }
 
 /// Ends the words in what [`pack`] makes, behind it come the characters.
@@ -168,8 +168,7 @@ const END: char = '\u{c}';
 
 /// A language in one text, for a page: its two letters, all its words, its characters.
 pub fn pack(language: &str) -> String {
-    let files = number(language).map_or(&[][..], |at| LANGUAGES[at].1);
-    let words: String = files.iter().map(|(_, text)| read::bare(text)).collect();
+    let words = number(language).map_or("", |at| packed::text(LANGUAGES[at].1));
     format!("{language}\n{words}{END}{}", text::letters(language))
 }
 
@@ -181,7 +180,7 @@ pub(crate) fn bring(pack: String) -> Option<bool> {
     if let Some((words, letters)) = rest.split_once(END).filter(|(words, _)| read::read(words).is_ok()) {
         let at = number(language)?;
         text::bring(language, letters);
-        ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, [words]));
+        ALL[at].get_or_init(|| Words::new(LANGUAGES[at].0, words));
     }
     let waits = LACKS.get().filter(|lacks| *lacks == language)?;
     choose(waits);
@@ -198,15 +197,13 @@ fn english() -> &'static Words {
 }
 
 impl Words {
-    fn new(language: &'static str, files: impl IntoIterator<Item = &'static str>) -> Self {
+    fn new(language: &'static str, file: &'static str) -> Self {
         let mut lines: Vec<Vec<_>> = NAMES.iter().map(|_| Vec::new()).collect();
-        for file in files {
-            let read = read::read(file).unwrap_or_else(|(line, why)| panic!("{language}, {line}: {why}"));
-            for (_, line) in read {
-                // A line that is left over is told by the proof.
-                if let Some(at) = place(line.name) {
-                    lines[at].push(line);
-                }
+        let read = read::read(file).unwrap_or_else(|(line, why)| panic!("{language}, {line}: {why}"));
+        for (_, line) in read {
+            // A line that is left over is told by the proof.
+            if let Some(at) = place(line.name) {
+                lines[at].push(line);
             }
         }
         Self { language, lines }
@@ -347,8 +344,7 @@ pub fn about() -> [&'static str; 3] {
 pub fn speak_long() {
     static LONG: LazyLock<Words> = LazyLock::new(|| {
         let file = long::long(include_str!("../words/en.txt"));
-        let file: &str = Box::leak(file.into_boxed_str());
-        Words::new("long", [file])
+        Words::new("long", file.leak())
     });
     take_words(Some(&LONG));
 }
@@ -612,7 +608,7 @@ mod tests {
 
     #[test]
     fn a_pack_holds_all_that_a_language_says_and_nobody_waits_here() {
-        for (language, files) in LANGUAGES {
+        for (language, files) in proof::SOURCES {
             let pack = pack(language);
             let (name, rest) = pack.split_once('\n').unwrap();
             let (words, letters) = rest.split_once(END).unwrap();

@@ -2,8 +2,11 @@
 
 use kit::text;
 
+use super::NAMES;
 use super::read::{self, Line};
-use super::{LANGUAGES, NAMES};
+
+/// Each language and its files as they are, with comments. Only who proves them asks, so no app and no page has them.
+pub(super) const SOURCES: &[(&str, &[(&str, &str)])] = include!(concat!(env!("OUT_DIR"), "/sources.rs"));
 
 /// The most letters of something that is said. More does not fit on the sheet of a small phone.
 const SAID: usize = 136;
@@ -21,7 +24,7 @@ pub struct Proof {
 
 /// Looks through a language of the game. One that the game does not have misses all.
 pub fn prove(language: &str) -> Proof {
-    let files = LANGUAGES.iter().find(|(name, _)| *name == language).map_or(&[][..], |(_, files)| files);
+    let files = SOURCES.iter().find(|(name, _)| *name == language).map_or(&[][..], |(_, files)| files);
     look(language, files)
 }
 
@@ -34,7 +37,7 @@ fn all<'a>(files: &'a [(&str, &'a str)]) -> impl Iterator<Item = (&'a str, usize
 }
 
 fn look(language: &str, files: &[(&str, &str)]) -> Proof {
-    let (_, english) = LANGUAGES.iter().find(|(name, _)| *name == "en").expect("the build has read it");
+    let (_, english) = SOURCES.iter().find(|(name, _)| *name == "en").expect("the build has read it");
     let (english, lines): (Vec<_>, Vec<_>) = (all(english).collect(), all(files).collect());
     // Its characters, and how wide they are.
     let before = text::speak(language);

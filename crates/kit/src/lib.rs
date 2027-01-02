@@ -6,6 +6,7 @@ pub mod character;
 pub mod column;
 pub mod key;
 pub mod motion;
+pub mod packed;
 mod picture;
 pub mod plate;
 mod script;

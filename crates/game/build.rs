@@ -5,6 +5,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::{env, fs, process};
 
+#[path = "../kit/src/packed.rs"]
+mod packed;
 #[path = "src/words/read.rs"]
 mod read;
 
@@ -37,17 +39,13 @@ fn main() {
     };
     // `en/flint` is English too.
     let language = |file: &str| file.split('/').next().unwrap_or(file).to_owned();
-    // A page has only English inside and no comments. It loads the language it speaks: `pack`.
-    let is_web = env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|arch| arch == "wasm32");
-    let mut texts: BTreeMap<String, String> = BTreeMap::new();
+    // All that a language says, in one file without comments. The files as they are, for the proof.
+    let mut texts: BTreeMap<String, [String; 2]> = BTreeMap::new();
     for (file, text) in &files {
-        let texts = texts.entry(language(file)).or_default();
-        if !is_web {
-            let path = folder.join(format!("{file}.txt"));
-            *texts += &format!("({file:?}, include_str!({path:?})), ");
-        } else if language(file) == "en" {
-            *texts += &format!("({file:?}, {:?}), ", read::bare(text));
-        }
+        let [bare, sources] = texts.entry(language(file)).or_default();
+        *bare += &read::bare(text);
+        let path = folder.join(format!("{file}.txt"));
+        *sources += &format!("({file:?}, include_str!({path:?})), ");
     }
     let read = files.iter().map(|(file, text)| {
         let lines = read::read(text).unwrap_or_else(|why| wrong(file, why));
@@ -86,12 +84,23 @@ fn main() {
         format!("    {:?},\n", line.text)
     };
     let own = texts.keys().map(own).collect();
-    let texts = texts.iter().map(|(language, texts)| format!("    ({language:?}, &[{texts}]),\n"));
     let out = env::var("OUT_DIR").expect("cargo says where");
+    // A page has only English inside. It loads the language it speaks: `pack`.
+    let is_web = env::var("CARGO_CFG_TARGET_ARCH").is_ok_and(|arch| arch == "wasm32");
+    let languages = texts.iter().map(|(language, [bare, _])| {
+        packed::keep(
+            &format!("{language}.words"),
+            if is_web && language != "en" { b"" } else { bare.as_bytes() },
+        );
+        format!("    ({language:?}, include_bytes!({:?})),\n", format!("{out}/{language}.words"))
+    });
+    let languages = languages.collect();
+    let sources = texts.iter().map(|(language, [_, sources])| format!("    ({language:?}, &[{sources}]),\n"));
     let write = |file: &str, list: String| {
         fs::write(format!("{out}/{file}"), format!("&[\n{list}]")).expect("the list can be written");
     };
     write("names.rs", list.collect());
-    write("languages.rs", texts.collect());
+    write("languages.rs", languages);
+    write("sources.rs", sources.collect());
     write("own.rs", own);
 }
