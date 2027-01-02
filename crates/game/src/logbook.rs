@@ -168,9 +168,11 @@ impl Plan {
         let is_figure = !matches!(page, Page::People(_));
         // As high as the longest words need, so nothing jumps from page to page.
         let high = |wide| all().into_iter().map(|words| plate::height(words, wide)).max().unwrap_or(0);
-        let x = match is_figure && !upright {
-            true => character::WIDTH - 20,
-            false => 12,
+        let x = match page {
+            _ if upright || !is_figure => 12,
+            // Ring is narrower than the others, and the name of a galaxy is long.
+            Page::Planets => character::WIDTH - 32,
+            _ => character::WIDTH - 20,
         };
         let wide = if upright { width - 2 * x } else { left - 8 - x };
         let (first, last) = if upright { (top + 34, above - 8) } else { (12, height - 12.max(zones.bottom)) };
