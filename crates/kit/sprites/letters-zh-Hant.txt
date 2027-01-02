@@ -4783,6 +4783,21 @@ nnnnnnnnnnn
 nn.......nn
 ...........
 
+色 11 13
+...........
+..n........
+..nnnnnn...
+.nn....n...
+nnnnnnnnnnn
+.nn..nn..nn
+.nn..nn..nn
+.nnnnnnnnnn
+.nn........
+.nn......nn
+.nn......nn
+..nnnnnnnnn
+...........
+
 花 11 13
 ...........
 ..nn...nn..
@@ -4871,6 +4886,21 @@ nnn.....nn.
 .nn.....nn.
 .nn.....nn.
 .nn...nnnn.
+...........
+
+表 11 13
+...........
+.....nn....
+.nnnnnnnnn.
+.....nn....
+.nnnnnnnnn.
+.....nn....
+nnnnnnnnnnn
+....n.nn...
+...n..nn..n
+nnn....n.n.
+.nn.nn..n..
+.nnn.....nn
 ...........
 
 被 11 13
@@ -6041,6 +6071,21 @@ nnnnn.nnnnn
 .nnn..nnnnn
 n.n.n..n.n.
 ..n...n...n
+...........
+
+顏 11 13
+...........
+..n...nnnnn
+nnnnn...n..
+.n.n..nnnnn
+n.n.n.n...n
+nnnnn.nnnnn
+n..n..n...n
+n.n...nnnnn
+n...n.n...n
+n.nn..nnnnn
+n...n..n.n.
+n.nn..n...n
 ...........
 
 飛 11 13

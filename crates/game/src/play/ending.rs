@@ -114,7 +114,7 @@ pub(crate) struct Ending {
     /// `Level::id`.
     level: u32,
     hard: bool,
-    /// How it begins again where several people played.
+    /// How it begins again in free play.
     again: Option<Terms>,
     won: bool,
     state: State,
@@ -516,9 +516,10 @@ impl Ending {
             shared.output.sounds.push(Sound::Win);
             return Some(new);
         }
+        let again = (level.id >= FREE).then(|| game.terms().clone());
         if winner != PLAYER {
             shared.output.sounds.push(Sound::Loss);
-            return Some(Self::lost(&level, game, winner));
+            return Some(Self { again, ..Self::lost(&level, game, winner) });
         }
         let (state, own) = (game.state().clone(), game.scenery().looks[PLAYER as usize].buildings);
         let known = match shared.save.unheard {
@@ -538,7 +539,7 @@ impl Ending {
         let more = ring_tells(shared);
         shared.output.save = Some(shared.save.to_string());
         shared.output.sounds.push(Sound::Win);
-        let mut new = Self::won(&level, state, win, hard, brought);
+        let mut new = Self { again, ..Self::won(&level, state, win, hard, brought) };
         new.says.extend(more);
         Some(new)
     }
@@ -1038,10 +1039,13 @@ impl Ending {
                 let next = rules::Free::of(self.level);
                 let next = next.map(|free| rules::Free { planet: (free.planet + 1) % 10_000, ..free });
                 shared.set_free(next);
-                next.is_some_and(|next| begin(shared, next.number(), false, false))
+                let next = next.zip(self.again.take());
+                next.is_some_and(|(next, terms)| begin_with(shared, next.number(), terms))
             }
             Item::Hard { .. } => begin(shared, self.level, true, false),
-            Item::Again if let Some(terms) = self.again.take() => begin_with(shared, self.level, terms),
+            Item::Again | Item::Easier if let Some(terms) = self.again.take() => {
+                begin_with(shared, self.level, Terms { easier: item == Item::Easier, ..terms })
+            }
             Item::Again | Item::Easier => begin(shared, self.level, self.hard, item == Item::Easier),
         };
         if begun { Ended::Begun } else { Ended::Go(Go::Map) }

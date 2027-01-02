@@ -424,14 +424,15 @@ In the pause, and from the map. One page for each thing: a small real scene that
 
 ## Free play
 
-A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device. The stolen base opens it with size 4 and 5, one or two rivals, sharp 1 and 2. The garden, The terrace and The best view give the rest. Who had it in 1.1 keeps all of it.
+A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `table::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
-- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
+- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is near for four sides: the table below. Three rivals sit there too, for who wants that: 2.0.0.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
-- Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it.
-- Every number stands on ice, until a planet of another race is bought and chosen in the store: then every new match stands on that one. Free play has no key for it. The number does not hold it: the same number stays the same match.
+- Red has the look he has chosen. **Three places stand against him**, yellow, green and blue, each with a seat of its own: a rival as sharp as chosen, each for itself, a person, or nobody, at least one is somebody: `Seat`, `Table` in `crates/game/src/match_.rs`. As many as sit there is the second digit of the number; who sits where changes the names of the sides, never the land. Units and buildings of each place are chosen apart and cost nothing. 60, 80 or 40 percent of the land win. The save keeps all of it for the next planet.
+- A kept match keeps its seats, its looks and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it, until something of it is changed.
+- Every number stands on ice, until a planet of another race is bought in the store. Then ground and colours are chosen here too, and can be mixed, but for pairs on which nobody can read: `Home::is_unread`. The number does not hold them: the same number stays the same land.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
 60 planets of each kind (bot, 2026-12-28). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
@@ -455,7 +456,6 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
 
-- Red has three places against it, of yellow, green and blue. At each sits a rival as sharp as chosen, each for itself, a person, or nobody: `Seat`. As many as the number of the planet says; who sits where changes only the names of the sides, never the land.
 - **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the land of that side comes into the middle of what the plate leaves of the planet, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
 - Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
 - What was lost since the own turn is told to the one who lost it.

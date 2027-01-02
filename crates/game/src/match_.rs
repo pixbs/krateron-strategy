@@ -4,17 +4,18 @@ use std::cell::OnceCell;
 use std::collections::{BTreeSet, VecDeque};
 
 use planet::Home;
-use planet::build::world::{Dress, Look, Looks};
+use planet::build::world::{Dress, Look, Looks, Race};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Free, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill, State,
-    Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets, price,
-    range, reach, realms, useful,
+    Command, Cover, Event, Forecast, Free, Goal, Level, Purchase, Rank, Realm, Refusal, Rival, Side, Skill,
+    State, Tile, TileId, Unit, Useful, apply, forecast, go_on, is_whole, learnable, living, needs, planets,
+    price, range, reach, realms, useful,
 };
 
 use crate::achievements::Feats;
 use crate::free::scenery;
 use crate::place::Shared;
+use crate::save::Save;
 use crate::week;
 
 /// Who holds the device. Where several people play that is another side each turn, and the match is seen with red in its
@@ -42,11 +43,42 @@ impl Scenery {
 
 /// Who sits at one of the three places for rivals in free play: that of yellow, of green and of blue.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(crate) enum Seat {
+pub enum Seat {
     Nobody,
     Person,
     /// As sharp as this: 1 to 3.
     Rival(u32),
+}
+
+/// How free play is set up around its planet, whichever planet that is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Table {
+    pub seats: [Seat; 3],
+    /// What those look like who sit there, also while nobody does.
+    pub looks: [Look; 3],
+    /// Percent of the land that wins.
+    pub land: u32,
+}
+
+impl Default for Table {
+    fn default() -> Self {
+        let looks = [Race::Keep, Race::Saucer, Race::Tether].map(Look::from);
+        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, land: 60 }
+    }
+}
+
+impl Table {
+    /// Against so many red plays: a part of the number of the planet.
+    pub fn count(&self) -> u32 {
+        self.seats.iter().filter(|seat| **seat != Seat::Nobody).count() as u32
+    }
+
+    /// How a match begins at it. `own`: the look of red.
+    pub(crate) fn terms(&self, own: Look, home: Home) -> Terms {
+        let [yellow, green, blue] = self.looks;
+        let scenery = Scenery { looks: [own, yellow, green, blue], home, ..Scenery::default() };
+        Terms { seats: Some(self.seats), land: Some(self.land), scenery, ..Terms::default() }
+    }
 }
 
 /// How a match begins, besides its level.
@@ -54,6 +86,8 @@ pub(crate) enum Seat {
 pub(crate) struct Terms {
     /// Who plays against red, as many as the number of the planet says. None: as the level says.
     pub seats: Option<[Seat; 3]>,
+    /// Percent of the land that wins, in place of what the level says.
+    pub land: Option<u32>,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -194,6 +228,11 @@ pub(crate) fn colour(state: &State, side: Side) -> u8 {
 /// `easier`: with 5 more ore.
 pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) -> bool {
     let Some(level) = find(&shared.levels, number) else { return false };
+    let Save { table, look, home, .. } = &shared.save;
+    if Free::of(number).is_some_and(|free| free.rivals == table.count()) {
+        let terms = Terms { easier, ..table.terms(*look, *home) };
+        return begin_with(shared, number, terms);
+    }
     // On a planet of the map the player can learn what was found. The list in its file is the least it needs.
     let found = level.hard.is_some().then(|| {
         let mut found = shared.save.found();
@@ -206,7 +245,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    begin_with(shared, number, Terms { seats: None, hard, easier, found, scenery })
+    begin_with(shared, number, Terms { seats: None, land: None, hard, easier, found, scenery })
 }
 
 /// The same, where it is known how it begins.
@@ -281,6 +320,9 @@ impl Match {
                     _ => state.people.push(side),
                 }
             }
+        }
+        if let (Some(land), Goal::Land { percent, .. }) = (terms.land, &mut state.goal) {
+            *percent = land;
         }
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;
@@ -702,7 +744,6 @@ mod tests {
     use rules::Logic;
 
     use super::*;
-    use crate::save::Save;
 
     /// Two people, and a bot between them as sharp as this.
     fn three(sharp: u32) -> Save {

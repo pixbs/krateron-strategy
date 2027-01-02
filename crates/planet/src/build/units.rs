@@ -12,7 +12,7 @@ use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
-use super::world::{Dress, Kind, Race, World};
+use super::world::{Dress, Kind, Pose, Race, World};
 use crate::maths::{cos, sin};
 use crate::{Head, Mesh, Only, Point};
 
@@ -165,6 +165,9 @@ fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
 /// The three on a tile.
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
+    if site.unit.is_some_and(|unit| unit.pose == Pose::Alone) {
+        return stand([(0., 0., 0.); 3], 1.);
+    }
     site.squad.unwrap_or_else(|| {
         let guests = if site.is_own() { None } else { guests(site.kind, site.race, site.variant) };
         let places = guests.unwrap_or_else(|| match (site.kind, site.race) {
@@ -559,7 +562,9 @@ pub(super) fn figure(
         [x + east, y + north, z + up]
     };
     let wind = wind(ground, Feet { turned: looks, ..feet }.ahead(ground));
-    maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
+    if !stance.bare {
+        maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
+    }
     if stance.small >= 1. {
         return;
     }

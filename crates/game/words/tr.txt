@@ -68,10 +68,17 @@ key.galaxies: Galaksiler
 key.page-before: Önceki
 key.next-page: Sonraki
 key.find: Bul
-key.size: Boyut
-key.rivals: Rakip
-key.sharp: Kurnazlık
 key.new: Yeni
+key.small: Küçük
+key.middle: Orta
+key.large: Büyük
+key.land: %{percent} toprak
+key.ground: Zemin
+key.colours: Renkler
+seat.sharp: Kurnazlık {sharp}
+seat.person: Oyuncu
+seat.none: Boş
+seat.ai: Bilgisayar
 key.unit: Birim
 key.rank-up: Yükselt
 key.panels: Panel
@@ -478,8 +485,6 @@ store.short: {coins} jeton eksik
 store.price: {coins} jeton
 
 # FREE PLAY
-free.planet: Gezegen {number}
-free.number: Bu numara hep aynı gezegeni açar.
 free.size: Önce boyutu.
 free.rivals: Sonra kaç rakip olduğu.
 free.sharp: Sonra rakiplerin kurnazlığı.
@@ -583,9 +588,6 @@ said.gives: {gift} verir
 said.coins: Jeton, {now}
 said.page-before: Önceki sayfa
 said.next-page: Sonraki sayfa
-said.size: Boyut {size}
-said.rivals: Rakip {rivals}
-said.sharp: Kurnazlık {sharp}
 said.number: Numara {number}
 
 # The web page

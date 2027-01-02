@@ -13,11 +13,12 @@ use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
 use crate::story::Page;
+use crate::table::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
-    speed, store, test, title,
+    Control, Input, Output, Player, Screen, Service, anew, guide, languages, map, play, settings, speed, store,
+    test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -386,12 +387,12 @@ pub(crate) enum Go {
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
-        Go::Free => Box::new(free::FreePlay::new(shared)),
+        Go::Free => Box::new(Tabs::new(shared)),
         // A free match leads back to where it was set up.
         Go::All => Box::new(map::Map::all(shared)),
         Go::Week => Box::new(map::Map::week(shared)),
         Go::Map if shared.last.and_then(week::of).is_some() => Box::new(map::Map::week(shared)),
-        Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
+        Go::Map if shared.free().is_some() => Box::new(Tabs::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),

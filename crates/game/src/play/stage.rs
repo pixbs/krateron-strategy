@@ -324,6 +324,12 @@ impl Stage {
         self.control.heads().zoom <= WHOLE
     }
 
+    /// As somebody has turned another one.
+    pub fn lie(&mut self, view: View) {
+        self.untouched = false;
+        self.control.jump(view);
+    }
+
     /// Somebody has moved it.
     pub fn is_taken(&self) -> bool {
         !self.untouched

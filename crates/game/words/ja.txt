@@ -83,13 +83,20 @@ key.galaxies: 銀河
 key.page-before: 前へ
 key.next-page: 次へ
 key.find: 探す
-key.size: サイズ
 # How many.
-key.rivals: 相手の数
 # How cleverly they play.
-key.sharp: 賢さ
 # Another planet.
 key.new: 別の星
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 土地{percent}%
+key.ground: 地表
+key.colours: 星の色
+seat.sharp: 賢さ{sharp}
+seat.person: 人間
+seat.none: なし
+seat.ai: CPU
 key.unit: ユニット
 key.panels: パネル
 key.drill: ドリル
@@ -479,8 +486,6 @@ store.short: コイン{coins}枚不足
 store.price: コイン{coins}枚
 
 # FREE PLAY
-free.planet: 星{number}
-free.number: この番号なら、いつも同じ星になる。
 free.size: まず星のサイズを入力。
 free.rivals: 次は相手の数を入力。
 free.sharp: 次は相手の賢さを入力。
@@ -584,9 +589,6 @@ said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚
 said.page-before: 前のページ
 said.next-page: 次のページ
-said.size: サイズ{size}
-said.rivals: 相手の数{rivals}
-said.sharp: 賢さ{sharp}
 said.number: 番号{number}
 
 # The web page
