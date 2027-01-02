@@ -2,11 +2,12 @@
 
 use kit::{Picture, Tone};
 use planet::build::sphere::{Point3, Tile, dot, length, sphere, sub, tile_at};
-use planet::{Vec3, between};
+use planet::{Known, Vec3, between};
 use rules::{Cover, Logic, Rival, State, campaign};
 
 use crate::match_::PLAYER;
 use crate::place::{Place, Still};
+use crate::play::fog;
 use crate::scenes::Scene;
 
 /// A pixel, right of and below the middle of the ball.
@@ -25,6 +26,8 @@ impl Ball {
     /// `view`: right, up and the middle of what is seen, as from `Stage::view` or [`opens`]. `radius`: pixels from
     /// the middle to the edge. The night side and the line of the air lie up to 4 pixels outside.
     pub fn spots(&self, state: &State, view: [Vec3; 3], radius: i32) -> Vec<Spot> {
+        let state = &*fog::known(state);
+        let clouds = fog::veil(state);
         let [right, up, middle] = view.map(point);
         let size = f64::from(radius) + 0.5;
         let core = self.tiles[0].room / self.tiles[0].ground.radius * 0.6;
@@ -44,6 +47,7 @@ impl Ball {
             }
             let tile = &state.tiles[near.id];
             let tone = match tile.side {
+                _ if clouds.get(near.id) == Some(&Known::Never) => Tone::Pale,
                 _ if !tile.land && sun(a, b) > 0.66 && (0.8..0.92).contains(&a.hypot(b)) => Tone::Glacier,
                 _ if !tile.land => Tone::Night,
                 // Only its heart is dark, and it keeps its colour at night: so one sees whose it is, even at the sea.
@@ -116,12 +120,13 @@ pub(crate) fn sky(picture: &mut Picture, seconds: f64, is_sky: impl Fn(i32, i32)
 
 /// The side a planet shows at its start: between all bases, the player's below.
 pub(crate) fn opens(state: &State, ball: &Ball) -> [Vec3; 3] {
+    let state = &*fog::known(state);
     let ups = |is: &dyn Fn(&rules::Tile) -> bool| -> Vec<Vec3> {
         let tiles = ball.tiles.iter().filter(|tile| is(&state.tiles[tile.id]));
         tiles.map(|tile| tile.ground.up.map(|v| v as f32)).map(|[x, y, z]| Vec3::new(x, y, z)).collect()
     };
     let bases = ups(&|tile| tile.cover == Cover::Base);
-    let land = ups(&|tile| tile.land);
+    let land = ups(&|tile| fog::is_home(state, tile));
     let middle = between(if bases.len() > 1 { &bases } else { &land }).unwrap_or(Vec3::new(0., 0., 1.));
     let own = between(&ups(&|tile| tile.cover == Cover::Base && tile.side == Some(PLAYER)));
     let up = (middle - own.unwrap_or(middle)).along(middle);

@@ -13,10 +13,11 @@ use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
 use crate::story::Page;
+use crate::tabs::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
+    Control, Input, Output, Player, Screen, Service, anew, guide, languages, logbook, map, play, settings,
     speed, store, test, title,
 };
 
@@ -366,6 +367,8 @@ pub(crate) enum Go {
     Left,
     /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
     Guide(Option<Skill>),
+    /// Whom one has met and where one was. The pause of the map waits as it is.
+    Logbook,
     /// Where coins buy looks. The map waits as it is.
     Store,
     /// The settings. The pause they were opened from waits as it is.
@@ -386,12 +389,12 @@ pub(crate) enum Go {
 pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
     match go {
         Go::Title => Box::new(title::Title::new(shared)),
-        Go::Free => Box::new(free::FreePlay::new(shared)),
+        Go::Free => Box::new(Tabs::new(shared)),
         // A free match leads back to where it was set up.
         Go::All => Box::new(map::Map::all(shared)),
         Go::Week => Box::new(map::Map::week(shared)),
         Go::Map if shared.last.and_then(week::of).is_some() => Box::new(map::Map::week(shared)),
-        Go::Map if shared.free().is_some() => Box::new(free::FreePlay::new(shared)),
+        Go::Map if shared.free().is_some() => Box::new(Tabs::new(shared)),
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
@@ -401,6 +404,7 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Connect(opens) => Box::new(anew::Page::connect(shared, opens)),
         Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
+        Go::Logbook => Box::new(logbook::Logbook::default()),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Test => Box::new(test::Test::default()),
@@ -538,8 +542,8 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
                     let lines = lines.max((count + 3) / 4);
                     (count + lines - 1) / lines
                 }
-                // In pairs, if they fit one above the other.
-                () if low - 125 - (count - 1) / 2 * 54 >= 2 => 2,
+                // In pairs, if they fit one above the other. On the map a head stands above them.
+                () if low - 125 - (count - 1) / 2 * 54 >= if in_match { 2 } else { 18 } => 2,
                 // A match keeps the planet in the middle, the map can move.
                 () if in_match && low - 125 - (count - 1) / 3 * 54 >= 2 => 3,
                 () => 4,

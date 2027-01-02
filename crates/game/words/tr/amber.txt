@@ -13,6 +13,11 @@ planet.51.claim.1.officer: Lütfen çizginin gerisinde bekleyin. Çizginin geris
 planet.51.win.1.officer: Buraya öylece giremezsiniz.
 planet.51.win.2.ring: Girdik bile.
 planet.51.win.3.officer: O hâlde lütfen bir gişeye başvurun. Hangisi olursa olsun.
+planet.51.again.1.officer: İstasyona yeniden hoş geldiniz. İzin belgeniz, lütfen. Geçen seferki gibi öylece girmek belge sayılmıyor.
+planet.51.hardstart.1.officer: Yeniden hoş geldiniz. Siz geleli beri çizginin bir kuralı var. Bir de iki yeni bekçisi.
+planet.51.hardstart.2.ring: Kural nedir?
+planet.51.hardstart.3.officer: Lütfen çizginin gerisinde bekleyin. Kural hep buydu. Artık yazılı.
+planet.51.visit.1.officer: Varışınız dosyalandı.|Konu: Beklemediler.
 
 planet.36: 1. gişe
 planet.36.card: 1. gişeden bir damga.|İki masa, tek memur.
@@ -24,6 +29,11 @@ planet.36.win.1.ticket: Buyurun damganız. Lütfen 2. gişeye söylemeyin.
 planet.36.win.2.hood: Bir kalem aldım.
 planet.36.win.3.ring: Yerine koy.
 planet.36.win.4.hood: İki kalemi de mi?
+planet.36.again.1.ticket: Burası 1. gişe. Damganız tek ziyaret için geçerli. Bu ikinci ziyaretiniz.
+planet.36.hardstart.1.ticket: Burası 1. gişe. Ziyaretinizden beri iki kalem kayıp. Artık her masada iki memur var.
+planet.36.hardstart.2.ticket: Biri damgalıyor. Öbürü de kalemi gözlüyor.
+planet.36.hardstart.3.hood: Ama çok iyi bir kalemdi.
+planet.36.visit.1.ticket: 1. gişede iki kalem eksik.|Formu doldurmaya kalem gerek.
 
 planet.37: 2. gişe
 planet.37.card: 2. gişeden bir damga.|Aynı sırada iki kez bekliyorsun.
@@ -34,6 +44,11 @@ planet.37.start.4.ring: İki üs iki kat cevher verir. Topraklarımızı birleş
 planet.37.win.1.ticket: Gişeyi olduğu gibi aldınız. Bunun için formumuz yok.
 planet.37.win.2.hood: Yapıver bir tane.
 planet.37.win.3.ticket: Yeni bir form. Yıllardır bunu bekliyordum.
+planet.37.again.1.ticket: Burası 2. gişe. Yine siz. Bu sefer sizi 1. gişe mi gönderdi?
+planet.37.hardstart.1.ticket: Burası 2. gişe. Gişe almak için artık yeni form gerekiyor. Formu bu gişeden alabilirsiniz.
+planet.37.hardstart.2.hood: Yani gişeyi almak için formu, formu almak için gişeyi alacağız.
+planet.37.hardstart.3.ticket: Doğru. Formu yazan memurlar terfi etti. Artık 2. rütbeyi biliyorlar.
+planet.37.visit.1.ticket: Yeni form: Gişe alındı.|Bir kez kullanıldı. Sağ olun.
 
 planet.35: Son kapı
 planet.35.card: Sonraki gezegenlerin kapısı.|Yolda 3. rütbe bir birim duruyor.
@@ -48,3 +63,7 @@ planet.35.win.3.hood: Çember, nefes al.
 planet.35.win.4.ring: Ben nefes almam.
 planet.35.win.5.officer: Doğrusunu 1. gişeden alabilirsiniz.
 planet.35.win.6.ring: Kapı açık. Sen öne geç, başka bir form daha çıkmadan.
+planet.35.again.1.officer: Yine son kapı. Yeni sıra numaranız 9.215. Lütfen sıranızı bekleyin.
+planet.35.hardstart.1.officer: Kapı kapatmak için formumuz yok. Bu yüzden kapıda 3. rütbe iki memur duruyor. Neredeyse kapalı sayılır.
+planet.35.hardstart.2.ring: 3. rütbe iki birim. Onları doyuracak cevheri de daha çok. Her biri yine turda 2 enerji ve 1 cevher yer.
+planet.35.visit.1.officer: Kapı açık duruyor. Kapatmak|için formumuz yok.

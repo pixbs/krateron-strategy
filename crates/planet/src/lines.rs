@@ -8,6 +8,7 @@ use crate::scene::Part;
 use crate::sight::Sight;
 use crate::solid::Figure;
 use crate::steps::{Field, GLACIER, NIGHT, SHADE, SNOW, TONE, colour};
+use crate::veil::Veil;
 use crate::{Colour, Head, Line, State, Style, Vec3};
 
 /// What the lines are drawn over.
@@ -17,6 +18,7 @@ pub struct Canvas<'a> {
     pub inked: &'a Field<u8>,
     pub out: &'a mut Field<u8>,
     pub stood: &'a mut Vec<(usize, u16)>,
+    pub veil: &'a Veil,
 }
 
 /// An end of a line, in the middle of a pixel.
@@ -50,6 +52,9 @@ impl Canvas<'_> {
         let camera = sight.camera;
         let style = sight.scene.planet.home.style();
         for border in &sight.scene.planet.borders {
+            if border.tiles.iter().any(|t| self.veil.hides(usize::from(*t))) {
+                continue;
+            }
             let [one, two] = border.tiles.map(|t| &sight.tiles[usize::from(t)]);
             // at the rim the lines would lie on each other
             if one.near || two.near || one.up.dot(one.look).min(two.up.dot(two.look)) < 0.14 {
@@ -84,7 +89,12 @@ impl Canvas<'_> {
         }
         let i = self.looks.at(x, y);
         let l = self.looks.cells[i];
-        if l.is == 0 || l.is & (RIM | WAY) != 0 || l.high() > 0.1 || (l.high() < -1.) != sea {
+        if self.veil.covers(i)
+            || l.is == 0
+            || l.is & (RIM | WAY) != 0
+            || l.high() > 0.1
+            || (l.high() < -1.) != sea
+        {
             return;
         }
         let tone = self.inked.cells[i] & TONE;
@@ -119,7 +129,7 @@ impl Canvas<'_> {
             self.line(sight, line, 0);
         }
         for line in lines.iter().filter(|l| l.net) {
-            if let Some((ends, tone)) = place(sight, line, 0) {
+            if let Some((ends, tone)) = place(sight, line, 0).filter(|_| !self.veil.hides(line.tile.into())) {
                 for end in ends {
                     self.dot(sight, line, end, tone);
                 }
@@ -144,6 +154,9 @@ impl Canvas<'_> {
     }
 
     fn line(&mut self, sight: &Sight, line: &Line, down: i32) {
+        if self.veil.hides(line.tile.into()) {
+            return;
+        }
         if let Some(([a, b], tone)) = place(sight, line, down) {
             for p in steps(a, b) {
                 self.dot(sight, line, p, tone);
@@ -157,7 +170,9 @@ impl Canvas<'_> {
         }
         let [near, along, sun] = p.values;
         let i = self.near.at(p.x, p.y);
-        if near < self.near.cells[i] || sun < sight.dusk + 0.04 {
+        // what lies on the ground is under the clouds, what stands is not
+        let low = || line.ends.iter().all(|end| end.length() < sight.radius + 1.5);
+        if near < self.near.cells[i] || sun < sight.dusk + 0.04 || self.veil.covers(i) && low() {
             return;
         }
         let scene = sight.scene;

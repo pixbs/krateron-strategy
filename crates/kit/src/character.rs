@@ -10,7 +10,23 @@ use crate::{Picture, Tone};
 
 pub const WIDTH: i32 = 208;
 pub const HEIGHT: i32 = 256;
-const PIXELS: usize = (WIDTH * HEIGHT) as usize;
+const SIZE: [i32; 2] = [WIDTH, HEIGHT];
+
+/// The six peoples of free play, carved anew to sit around its planet: `art/source/interface/seated.mjs`.
+const SEATED: [Who; 6] = [Who::Ring, Who::Hood, Who::Lid, Who::Hat, Who::Cap, Who::Harp];
+pub const MIDDLE: [i32; 2] = [78, 96];
+pub const SMALL: [i32; 2] = [52, 64];
+
+macro_rules! seated {
+    ($size:expr, $folder:literal: $($name:literal)*) => {
+        [$(LazyLock::new(|| {
+            Poses::sized($size, include_bytes!(concat!("../sprites/characters/", $folder, "/", $name, ".bin")))
+        })),*]
+    };
+}
+/// In the order of [`SEATED`].
+static MIDDLES: [LazyLock<Poses>; 6] = seated!(MIDDLE, "middle": "ring" "hood" "lid" "hat" "cap" "harp");
+static SMALLS: [LazyLock<Poses>; 6] = seated!(SMALL, "small": "ring" "hood" "lid" "hat" "cap" "harp");
 
 /// In the order of [`FIGURES`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -30,6 +46,10 @@ pub enum Who {
     Kettle,
     Lamp,
     Bellows,
+    Level,
+    Needle,
+    Cage,
+    Plug,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -143,7 +163,7 @@ struct Figure {
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
 /// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
-static FIGURES: [Figure; Who::Bellows as usize + 1] = [
+static FIGURES: [Figure; Who::Plug as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
@@ -339,6 +359,62 @@ static FIGURES: [Figure; Who::Bellows as usize + 1] = [
         ink: Tone::Snow,
         wave: bellows_wave,
         moves: bellows_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
+        rest: 2,
+        half: 44,
+        high: 13.0,
+        bend: 6.0,
+        seed: 0,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: level_wave,
+        moves: level_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
+        rest: 6,
+        half: 50,
+        high: 20.0,
+        bend: 12.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: needle_wave,
+        moves: needle_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
+        rest: 4,
+        half: 38,
+        high: 32.0,
+        bend: 10.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: cage_wave,
+        moves: cage_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/plug.bin"))),
+        rest: 2,
+        half: 38,
+        high: 30.0,
+        bend: 8.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: plug_wave,
+        moves: plug_moves,
     },
 ];
 
@@ -599,6 +675,91 @@ fn bellows_moves(play: &mut Play, now: &Now) -> usize {
     swing(now.seconds / stroke, 3) * 5 + five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2)
 }
 
+/// A rule: one column of three is a mark, every fifth a long one. They rise by quarters, from the middle to both ends
+/// alike.
+fn level_wave(q: f64, t: f64) -> f64 {
+    let column = (q * 2.0).abs();
+    if column % 3.0 != 0.0 {
+        return 0.0;
+    }
+    let runs = (column * 0.25 - t * 6.0).sin().abs() * (0.65 + 0.35 * (column * 0.1 + t * 2.3).sin().abs());
+    (runs * 4.0).ceil() / 4.0 * if column % 15.0 == 0.0 { 1.0 } else { 0.7 }
+}
+
+/// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
+fn level_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
+    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
+}
+
+/// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps
+/// back and runs the same way again.
+fn needle_wave(q: f64, t: f64) -> f64 {
+    let line = q + (t * 15.0 - (t / 2.0).floor() * 9.0).floor();
+    let (note, past) = ((line / 9.0).floor(), (line / 9.0).rem_euclid(1.0));
+    let thread = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    thread * (0.1 + 0.9 * (1.0 - past).powf(1.4) * (0.4 + 0.6 * chance(note * 2.7)))
+}
+
+/// The record turns without end, and the head sways over its needle: five turns × three of the label.
+fn needle_moves(play: &mut Play, now: &Now) -> usize {
+    let speaks = now.speech.loud.is_some();
+    let every = match now.mood {
+        Mood::Low => 5,
+        _ if speaks => 2,
+        _ => 3,
+    };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    let sways = match now.mood {
+        Mood::Glad => (now.seconds / if speaks { 0.4 } else { 1.2 }) as usize % 2,
+        Mood::Low => 0,
+        _ => five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.3),
+    };
+    sways * 3 + play.turn % 3
+}
+
+/// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
+fn cage_wave(q: f64, t: f64) -> f64 {
+    let chime = (q / 4.0).floor();
+    let rings = t * 2.2 + chance(chime * 5.1);
+    let line = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    let round = ((q / 4.0).fract().abs() * std::f64::consts::PI).sin().sqrt();
+    let loud = 0.25 + 0.75 * (1.0 - rings.fract()).powf(1.3);
+    line * (0.15 + 0.85 * round) * loud * (0.55 + 0.45 * chance(chime + rings.floor() * 2.9))
+}
+
+/// The empty swing goes to and fro, faster while it speaks: three turns × three places of the swing.
+fn cage_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let speaks = now.speech.loud.is_some();
+    let sways = whole((now.seconds * 0.4).sin() * 0.8) + 1;
+    let to = if speaks { pick(now.seconds / 1.4, 3) } else { sways as usize };
+    play.lean(1, to, 4) * 3 + swing(now.seconds / if speaks { 0.25 } else { 0.7 }, 3)
+}
+
+/// A call: it rings along the wire from the socket to the plug, then nothing, then it rings again.
+fn plug_wave(q: f64, t: f64) -> f64 {
+    let rings = (q * 0.07 - t * 2.4).rem_euclid(1.0) < 0.6;
+    if rings { 0.35 + 0.65 * (q * 1.7 + t * 23.0).sin().abs() } else { 0.04 }
+}
+
+/// The plug looks around on its cord, and reaches out on some words: five turns, drawn back and reaching.
+fn plug_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let reaches = now.speech.loud.is_some() && now.speech.words % 3 == 1;
+    five_turns(play, now, 0.8, (now.seconds * 0.6).sin() * 1.6) + if reaches { 5 } else { 0 }
+}
+
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.
 fn five_turns(play: &mut Play, now: &Now, turn: f64, sways: f64) -> usize {
     let speaks = now.speech.loud.is_some();
@@ -661,6 +822,8 @@ const STILL: (f64, f64) = (4.25, 0.75);
 #[derive(Clone, Debug)]
 pub struct Character {
     who: Who,
+    /// Width and height.
+    size: [i32; 2],
     mood: Option<Mood>,
     /// The poses between two moods, the last one first.
     way: Vec<usize>,
@@ -679,6 +842,7 @@ impl Character {
     pub fn new(who: Who) -> Character {
         Character {
             who,
+            size: SIZE,
             mood: None,
             way: Vec::new(),
             pose: 0,
@@ -690,19 +854,38 @@ impl Character {
         }
     }
 
+    /// One of the six peoples as large as [`MIDDLE`] or [`SMALL`].
+    pub fn seated(who: Who, size: [i32; 2]) -> Character {
+        Character { size, ..Character::new(who) }
+    }
+
+    pub fn is(&self, who: Who, size: [i32; 2]) -> bool {
+        (self.who, self.size) == (who, size)
+    }
+
+    fn poses(&self) -> &'static Poses {
+        let seat = SEATED.iter().position(|who| *who == self.who);
+        match (self.size, seat) {
+            (MIDDLE, Some(seat)) => &MIDDLES[seat],
+            (SMALL, Some(seat)) => &SMALLS[seat],
+            _ => &FIGURES[self.who as usize].poses,
+        }
+    }
+
     /// With its upper left corner at `x`, `y`. It is [`WIDTH`] × [`HEIGHT`] and stands on its lower edge. `left`: it
     /// looks to the left. `sky`: what one sees through it and around it.
     pub fn draw(&mut self, picture: &mut Picture, [x, y]: [i32; 2], left: bool, sky: Tone, now: &Now) {
         let figure = &FIGURES[self.who as usize];
         self.go(figure, now);
-        let pixels = figure.poses.pixels(self.pose);
+        let (poses, [wide, high]) = (self.poses(), self.size);
+        let pixels = poses.pixels(self.pose);
         let (_, solid) = match self.solid.take_if(|(pose, _)| *pose == self.pose) {
             Some(solid) => self.solid.insert(solid),
-            None => self.solid.insert((self.pose, solid(pixels))),
+            None => self.solid.insert((self.pose, solid(pixels, wide as usize, high as usize))),
         };
         let lamp = lamp(now);
-        let across = |column: i32| x + if left { WIDTH - 1 - column } else { column };
-        for (row, line) in (y..).zip(solid.as_chunks::<{ WIDTH as usize }>().0) {
+        let across = |column: i32| x + if left { wide - 1 - column } else { column };
+        for (row, line) in (y..).zip(solid.chunks_exact(wide as usize)) {
             for (column, number) in (0..).zip(line) {
                 let tone = match *number {
                     LAMP if !lamp => Some(Tone::Shade),
@@ -717,17 +900,17 @@ impl Character {
             }
         }
         let mut wave = Vec::new();
-        figure.waves(self.pose, now, |column, row| {
-            let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
-            if inside && stands(pixels[(row * WIDTH + column) as usize]) {
+        figure.waves(poses, self.pose, now, |column, row| {
+            let inside = (0..wide).contains(&column) && (0..high).contains(&row);
+            if inside && stands(pixels[(row * wide + column) as usize]) {
                 wave.push([column, row]);
             }
         });
         // In the open it has a line of sky as the figure has.
         for [column, row] in &wave {
             for (column, row) in AROUND.map(|[u, v]| (column + u, row + v)) {
-                let inside = (0..WIDTH).contains(&column) && (0..HEIGHT).contains(&row);
-                if inside && is_open(solid[(row * WIDTH + column) as usize]) {
+                let inside = (0..wide).contains(&column) && (0..high).contains(&row);
+                if inside && is_open(solid[(row * wide + column) as usize]) {
                     picture.set(across(column), y + row, sky);
                 }
             }
@@ -748,7 +931,7 @@ impl Character {
         if now.still {
             self.way.clear();
             self.mood = Some(now.mood);
-            self.pose = figure.poses.steps(now.mood).map_or(figure.rest, |(step, _)| step + 2);
+            self.pose = self.poses().steps(now.mood).map_or(figure.rest, |(step, _)| step + 2);
         } else if self.beat != Some(beat) {
             self.pose = self.next(figure, now);
         }
@@ -758,7 +941,7 @@ impl Character {
     /// From one mood to the next through the step between them.
     fn next(&mut self, figure: &Figure, now: &Now) -> usize {
         self.play.count += 1;
-        let poses = &figure.poses;
+        let poses = self.poses();
         if let Some(before) = self.mood.replace(now.mood)
             && before != now.mood
         {
@@ -809,7 +992,7 @@ enum Column {
 
 impl Figure {
     /// Every pixel of the wave, from the upper left corner of the figure.
-    fn waves(&self, pose: usize, now: &Now, mut put: impl FnMut(i32, i32)) {
+    fn waves(&self, poses: &Poses, pose: usize, now: &Now, mut put: impl FnMut(i32, i32)) {
         let (t, loud) = if now.still { (STILL.0, Some(STILL.1)) } else { (now.seconds, now.speech.loud) };
         let (fast, high, bend) = match now.mood {
             Mood::Glad => (1.15, 1.1, 1.0),
@@ -817,23 +1000,25 @@ impl Figure {
             _ => (1.0, 1.0, 0.0),
         };
         let swings = high * loud.map_or(0.05, |loud| 0.18 + 0.95 * loud);
-        let aside = if self.upright { -bend * self.bend } else { 0.0 };
-        let lifted = if now.mood == Mood::Low { self.lifted } else { 0 };
-        let (x, y, slope) = self.poses.waves[pose];
+        let k = f64::from(poses.size[0]) / f64::from(WIDTH);
+        let (own_half, own_high, own_bend) = (whole(f64::from(self.half) * k), self.high * k, self.bend * k);
+        let aside = if self.upright { -bend * own_bend } else { 0.0 };
+        let lifted = if now.mood == Mood::Low { whole(f64::from(self.lifted) * k) } else { 0 };
+        let (x, y, slope) = poses.waves[pose];
         let mut round = 0;
-        for i in -self.half..=self.half {
-            let (d, q) = (f64::from(i) / f64::from(self.half), f64::from(i) / 2.0 + f64::from(self.seed));
-            let edge = 1.0 - (f64::from(i) - aside).abs() / (f64::from(self.half + 2) + aside.abs());
-            let swing = self.high * 1.5 * edge.max(0.0).powf(0.7) * (self.wave)(q, t * fast) * swings;
+        for i in -own_half..=own_half {
+            let (d, q) = (f64::from(i) / f64::from(own_half), f64::from(i) / 2.0 + f64::from(self.seed));
+            let edge = 1.0 - (f64::from(i) - aside).abs() / (f64::from(own_half + 2) + aside.abs());
+            let swing = own_high * 1.5 * edge.max(0.0).powf(0.7) * (self.wave)(q, t * fast) * swings;
             let middle = whole(f64::from(i) * slope) - lifted;
             let mut dot =
                 |k| if self.upright { put(x + middle + k, y + i) } else { put(x + i, y + middle + k) };
             let column = match now.mood {
                 Mood::Calm | Mood::Glad | Mood::Low if self.upright => Column::Swing(swing, 0.0),
                 Mood::Calm | Mood::Glad | Mood::Low => {
-                    Column::Swing(swing, -f64::from(whole(bend * self.bend * d * d)))
+                    Column::Swing(swing, -f64::from(whole(bend * own_bend * d * d)))
                 }
-                mood => self.form(mood, d, q, t, swing, loud),
+                mood => self.form(mood, [d, k], q, t, swing, loud),
             };
             match column {
                 Column::Swing(high, lower) => {
@@ -856,7 +1041,7 @@ impl Figure {
     }
 
     /// The moods that have a form of their own.
-    fn form(&self, mood: Mood, d: f64, q: f64, t: f64, swing: f64, loud: Option<f64>) -> Column {
+    fn form(&self, mood: Mood, [d, k]: [f64; 2], q: f64, t: f64, swing: f64, loud: Option<f64>) -> Column {
         let (speaks, loud) = (loud.is_some(), loud.unwrap_or(0.0));
         match mood {
             // Three humps, one after the other.
@@ -865,31 +1050,31 @@ impl Figure {
                     (-((d - middle) / 0.13).powi(2)).exp() * (t * 3.6 - late).sin().max(0.0)
                 };
                 let hump = [(-0.5, 0.0), (0.0, 1.15), (0.5, 2.3)].map(hump).into_iter().fold(0.0, f64::max);
-                Column::Swing(hump * (self.high * (0.34 + 0.5 * loud) + swing * 0.4), 0.0)
+                Column::Swing(hump * (self.high * k * (0.34 + 0.5 * loud) + swing * 0.4), 0.0)
             }
             Mood::Surprised => {
                 let wide = 0.46 + 0.08 * loud;
                 if d.abs() >= wide {
                     return Column::Swing(0.0, 0.0);
                 }
-                Column::Round((1.0 - (d / wide).powi(2)).sqrt() * self.high * (0.62 + 0.38 * loud))
+                Column::Round((1.0 - (d / wide).powi(2)).sqrt() * self.high * k * (0.62 + 0.38 * loud))
             }
             // It trembles as a whole.
             Mood::Worried => {
                 let trembles = (1.4 + 1.2 * loud) * (q * 0.8 + t * 31.0).sin();
-                Column::Swing(swing * 0.5, self.bend * 0.45 * d * d + trembles)
+                Column::Swing(swing * 0.5, self.bend * k * 0.45 * d * d + trembles)
             }
             // A V like drawn brows, with teeth. As a mouth it stands on its head.
             Mood::Angry => {
-                let tooth = q.rem_euclid(5.0) / 4.0 * self.high * (1.0 - d.abs()) * (0.1 + 0.75 * loud);
-                let brow = self.bend * (0.3 - 1.15 * d.abs());
+                let tooth = q.rem_euclid(5.0) / 4.0 * self.high * k * (1.0 - d.abs()) * (0.1 + 0.75 * loud);
+                let brow = self.bend * k * (0.3 - 1.15 * d.abs());
                 Column::Swing(swing * 0.35 + tooth, if self.mouth { -brow } else { brow })
             }
             // Full swing, on and off.
             _ => {
                 let on = if (t * 6.5) as i64 % 2 == 1 { 0.95 } else { 0.2 };
                 let rough = 0.35 + 0.65 * (q * 1.1 + t * 20.0).sin().abs();
-                let high = (1.0 - d.abs()).powf(0.45) * self.high * on * rough;
+                let high = (1.0 - d.abs()).powf(0.45) * self.high * k * on * rough;
                 Column::Swing(if speaks { high } else { high * 0.45 }, 0.0)
             }
         }
@@ -927,10 +1112,10 @@ fn is_open(number: u8) -> bool {
 }
 
 /// A pose without holes: its gaps are sky, and so is a line around it.
-fn solid(pose: &[u8]) -> Vec<u8> {
-    let (wide, high) = (WIDTH as usize, HEIGHT as usize);
+fn solid(pose: &[u8], wide: usize, high: usize) -> Vec<u8> {
+    let (pixels, row) = (wide * high, wide as i32);
     let mut solid: Vec<u8> = pose.iter().map(|number| if is_open(*number) { SKY } else { *number }).collect();
-    let rim = (0..wide).flat_map(|x| [x, PIXELS - 1 - x]);
+    let rim = (0..wide).flat_map(|x| [x, pixels - 1 - x]);
     let mut open: Vec<usize> = rim.chain((0..high).flat_map(|y| [y * wide, y * wide + wide - 1])).collect();
     // From outside through all that is open.
     while let Some(at) = open.pop() {
@@ -941,15 +1126,15 @@ fn solid(pose: &[u8]) -> Vec<u8> {
         let x = at % wide;
         let beside = [(x > 0, 1), (at >= wide, wide)].into_iter().filter(|(is, _)| *is).map(|(_, n)| at - n);
         open.extend(beside);
-        let beside = [(x + 1 < wide, 1), (at + wide < PIXELS, wide)];
+        let beside = [(x + 1 < wide, 1), (at + wide < pixels, wide)];
         open.extend(beside.into_iter().filter(|(is, _)| *is).map(|(_, n)| at + n));
     }
-    for at in (0..PIXELS).filter(|at| !is_open(pose[*at])) {
+    for at in (0..pixels).filter(|at| !is_open(pose[*at])) {
         let (x, y) = ((at % wide) as i32, (at / wide) as i32);
         for [u, v] in AROUND {
             let (x, y) = (x + u, y + v);
-            if (0..WIDTH).contains(&x) && (0..HEIGHT).contains(&y) {
-                let near = &mut solid[(y * WIDTH + x) as usize];
+            if (0..row).contains(&x) && (0..high as i32).contains(&y) {
+                let near = &mut solid[(y * row + x) as usize];
                 if is_open(*near) {
                     *near = SKY;
                 }
@@ -957,13 +1142,9 @@ fn solid(pose: &[u8]) -> Vec<u8> {
         }
     }
     let dark = |at: usize| TONES[usize::from(pose[at])] == Some(Tone::Night);
-    for at in (0..PIXELS).filter(|at| dark(*at)) {
-        let beside = [
-            (at % wide > 0, -1),
-            ((at + 1) % wide > 0, 1),
-            (at >= wide, -WIDTH),
-            (at + wide < PIXELS, WIDTH),
-        ];
+    for at in (0..pixels).filter(|at| dark(*at)) {
+        let beside =
+            [(at % wide > 0, -1), ((at + 1) % wide > 0, 1), (at >= wide, -row), (at + wide < pixels, row)];
         for (_, way) in beside.into_iter().filter(|(is, _)| *is) {
             let near = &mut solid[at.strict_add_signed(way as isize)];
             if *near == SKY {
@@ -980,6 +1161,7 @@ fn stands(number: u8) -> bool {
 }
 
 struct Poses {
+    size: [i32; 2],
     /// The step on the way into each mood but calm, and how many poses its loop has after it.
     steps: [(usize, usize); 7],
     /// For each pose the middle of the wave and its slope.
@@ -993,19 +1175,25 @@ impl Poses {
     }
 
     fn pixels(&self, pose: usize) -> &[u8] {
-        &self.pixels[pose * PIXELS..][..PIXELS]
+        let all = (self.size[0] * self.size[1]) as usize;
+        &self.pixels[pose * all..][..all]
     }
 
     fn unpack(file: &[u8]) -> Poses {
+        Self::sized(SIZE, file)
+    }
+
+    fn sized(size: [i32; 2], file: &[u8]) -> Poses {
+        let all = (size[0] * size[1]) as usize;
         let n = usize::from(file[0]);
         let (steps, rest) = file[1..].split_at(14);
         let (waves, runs) = rest.split_at(4 * n);
         let mut runs = runs.iter().copied();
-        let mut pixels = vec![SAME; n * PIXELS];
+        let mut pixels = vec![SAME; n * all];
         let mut at = 0;
         while let Some(run) = runs.next() {
-            if at % PIXELS == 0 && at > 0 {
-                pixels.copy_within(at - PIXELS..at, at);
+            if at % all == 0 && at > 0 {
+                pixels.copy_within(at - all..at, at);
             }
             let long = match run & 15 {
                 0 => 16 + usize::from(runs.next().unwrap_or(0)),
@@ -1017,6 +1205,7 @@ impl Poses {
             at += long;
         }
         Poses {
+            size,
             steps: std::array::from_fn(|i| (steps[2 * i].into(), steps[2 * i + 1].into())),
             waves: (waves.as_chunks().0.iter())
                 .map(|[x, y, low, high]| {
@@ -1045,11 +1234,11 @@ mod tests {
     fn nothing_is_seen_through_a_figure_and_a_line_of_sky_runs_around_it() {
         let at = |x: usize, y: usize| y * WIDTH as usize + x;
         // A frame with a hole.
-        let mut pose = vec![4; PIXELS];
+        let mut pose = vec![4; (WIDTH * HEIGHT) as usize];
         for (x, y) in (50..60).flat_map(|x| (50..60).map(move |y| (x, y))) {
             pose[at(x, y)] = if (52..58).contains(&x) && (52..58).contains(&y) { 5 } else { 0 };
         }
-        let solid = solid(&pose);
+        let solid = solid(&pose, WIDTH as usize, HEIGHT as usize);
         assert_eq!([at(55, 55), at(48, 55), at(61, 55), at(49, 49)].map(|at| solid[at]), [SKY; 4]);
         assert_eq!([at(47, 55), at(62, 55), at(48, 48), at(50, 50)].map(|at| solid[at]), [4, 4, 4, 0]);
     }

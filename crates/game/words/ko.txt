@@ -7,7 +7,7 @@
 #   Hood 후드            the hood of a coat. Not 두건: that is a kerchief, or worn at a funeral
 #   Machine 기계          Officer 담당자, at a counter too      Lady 귀부인        Commander 사령관
 #   Siren 사이렌          the one that warns     Knight 기사         Pilot 조종사
-# Galaxies: the six rocks by their Korean names.
+# Solar systems: the six rocks by their Korean names.
 #   Tuff 응회암          Obsidian 흑요석            Galena 방연석
 #   Amber 호박석          Flint 부싯돌                Granite 화강암
 # Things: one word each.
@@ -19,7 +19,7 @@
 #   ore 광석              energy 전기                 store 창고            skill 기술, learn 배우다
 #   tile 칸               land 땅, empty 빈 땅        turn 턴               rival 상대
 #   leader 대장: only the one of the other half. Nobody calls the player so
-#   planet 별             galaxy 은하                 free play 자유 대전
+#   planet 별             galaxy 은하, solar system 행성계                 free play 자유 대전
 #   people 우리, once 겨레       the people who left the machines 주민
 #   troop 부대: only Hood's      counter 창구          stamp 도장            form 양식
 #   the line of panels and of the waiting room (51) 선         the two gates: 문 at home, 관문 at the station
@@ -78,17 +78,24 @@ key.hard: 두 번째 방문
 key.title: Krateron
 key.play: 시작
 key.free: 자유 대전
-key.galaxies: 은하
+key.galaxy: 은하
 key.page-before: 이전
 key.next-page: 다음
 key.find: 찾기
-key.size: 크기
 # How many.
-key.rivals: 상대 수
 # How cleverly they play.
-key.sharp: 똑똑함
 # Another planet.
 key.new: 새 별
+key.small: 작음
+key.middle: 중간
+key.large: 큼
+key.land: 땅 {percent}%
+key.ground: 지형
+key.colours: 색상
+seat.sharp: 똑똑함 {sharp}
+seat.person: 사람
+seat.none: 없음
+seat.ai: AI
 key.unit: 유닛
 key.panels: 패널
 key.drill: 드릴
@@ -124,6 +131,7 @@ key.sound: 소리
 key.music: 음악
 key.language: 언어
 key.guide: 도움말
+key.logbook: 일지
 # From the start.
 key.again: 처음부터
 key.map: 지도
@@ -132,7 +140,8 @@ key.motion: 화면 효과
 key.speed-1: 속도 1
 key.speed-2: 속도 2
 key.speed-3: 속도 3
-key.follow: 따라가기
+key.follow: 상대 따라가기
+key.north: 북쪽을 위로
 key.talks-once: 대화 한 번만
 key.talks-every: 대화 매번
 key.unhear: 다시 듣기
@@ -247,6 +256,9 @@ guarded.tower: 바로 옆에 탑이 있다.
 guarded.high-tower: 바로 옆에 높은 탑이 있다.
 guarded.needs: 랭크 {rank} 유닛이 필요하다.
 guarded.never: 전기가 있는 동안은 아무도 못 들어간다.
+fog.name: 안개
+fog.text: 아직 가 보지 않은 곳이다. 안개가 걷혀야 유닛이 들어갈 수 있다.
+fog.before: 마지막으로 본 모습이다. 다시 보일 때까지 유닛은 못 들어간다.
 guarded.nobody: 못 들어감
 missed.name: 거기엔 못 짓는다
 missed.text: 아무것도 사지 않았다.
@@ -275,6 +287,7 @@ stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
 rival.lost-base-text ore=0: 상대는 새 기지를 세웠다.
 rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
+rival.lost-base-fog: 상대가 새 기지를 세웠다면, 안개 속에 있다.
 rival.cut: {side}의 땅이 둘로 끊겼다
 rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
 rival.cut-ore: 손해다. 새 기지가 상대에게 광석을 1 더 준다.
@@ -408,11 +421,13 @@ gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
 gift.fog: 안개
+gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
 gift-text.fog: 자유 대전에서 안개를 고를 수 있다.
+gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
 end.name: {planet},|{side}이 차지
@@ -445,8 +460,8 @@ advice.ore: 광석을 쌓아 두기만 했다. 쓰지 않으면 소용없다.
 advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 차지하자.
 
 # THE MAP
-map.galaxies: 은하
-map.tap-galaxy: 내 별 {won}/{all}. 은하를 누르자.
+map.tap-system: 내 별 {won}/{all}. 행성계를 누르자.
+map.swipe: 내 별 {won}/{all}. 밀면 다른 은하로 간다.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
 map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.
@@ -456,6 +471,11 @@ map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
 map.you-have: 받은 보상
 map.you-get: 보상
+cloud.home: 고향
+cloud.lost: 잃어버린 것들
+cloud.swapped: 뒤바뀐 집
+cloud.far: 유난히 먼 곳
+cloud.sky: 끝없는 하늘
 
 # THE WEEKLY PLANET
 week.name: 이번 주의 별
@@ -464,9 +484,9 @@ week.ready: 오늘의 도전 준비 완료
 week.is-open: 진행 중인 도전 있음
 week.best: 내 이번 주 최고 점수: {score}
 week.last: 내 지난주 최고 점수: {score}
-week.new: 모두에게 같은 별
+week.new: 모두에게 같은, 떠도는 별
 week.a-day: 도전은 하루 한 번. 가장 높은 점수만 남는다.
-week.ends: {days}일 뒤에 끝난다.
+week.ends: {days}일 뒤면 멀리 떠난다.
 week.next: 다음 도전은 {hours}시간 뒤.
 week.open ago=0: 오늘의 도전이 아직 안 끝났다.
 week.open ago=1: 어제의 도전이 아직 안 끝났다.
@@ -517,8 +537,6 @@ store.short: 코인 {coins}개 부족
 store.price: 코인 {coins}개
 
 # FREE PLAY
-free.planet: 별 {number}
-free.number: 번호가 같으면 별도 같다.
 free.size: 첫 숫자는 별의 크기.
 free.rivals: 다음 숫자는 상대 수.
 free.sharp: 다음 숫자는 상대의 똑똑함.
@@ -546,6 +564,32 @@ guide.towers: 탑은 제 칸과 옆의 내 칸을 지켜 랭크 1과 2를 막는
 guide.win: 목표 선까지 땅을 차지해 보통 3턴 지키거나, 상대의 기지를 모두 없앤다. 그러면 이기거나 계속할 수 있다. 상대가 먼저 그렇게 하거나 내 기지가 다 없어지면 진다. 더는 아무도 나아갈 수 없으면 진다.
 guide.hold-out: 버티면 이기는 별도 있다. 마지막 턴까지 기지를 하나라도 지키자. 별 둘레의 막대가 지난 턴을 보여 준다. 표시된 칸에는 다음 턴에 상대 유닛이 온다. 그 칸에 유닛이나 건물이 먼저 있으면 못 온다.
 
+# THE LOGBOOK
+logbook.title: 일지
+logbook.nobody: 아직 만난 적이 없다.
+logbook.nowhere: 아직 가 본 적이 없다.
+logbook.ring.1: 숫자는 내가 챙길게요. 별은 그쪽이 챙기세요.
+logbook.ring.2: 우리 현무암은 다시 하나예요. 이제 저 밖에 또 누가 있는지 보죠.
+logbook.ring.3: 이제 후드도 같이 다녀요. 나한테는 아무도 묻지 않았어요.
+logbook.ring.4: 다들 그쪽한테 바라는 게 있었어요. 목록은 내가 갖고 있어요.
+logbook.hood.1: 나 보지 마. 자연스럽게 굴어.
+logbook.hood.2: 싫다고는 안 했잖아. 그래서 나 왔어.
+logbook.hood.3: 내가 얘기하면, 거의 다 내가 한 일이 돼.
+logbook.machine.1: 심기. 물 주기. 거두기. 창고 가득 참.
+logbook.machine.2: 불 하나 켜 둠. 누가 집에 돌아올지도 모름.
+logbook.officer.1: 허가증을 보여 주십시오.
+logbook.officer.2: 양식이 거의 맞습니다. 거의 맞을 때 쓰는 양식은 따로 있습니다.
+logbook.lady.1: 여러분만 안 계시면, 더 많이 보이겠군요.
+logbook.lady.2: 조금만 왼쪽으로. 네, 거기요. 여러분도 보다 보니 익숙해지는군요.
+logbook.commander.1: 저희 성벽은 보셨습니까? 부디 천천히 보십시오.
+logbook.commander.2: 아흔 장 중 둘째 장입니다. 어느 탑이 가장 마음에 드셨습니까?
+logbook.basalt: 현무암은 짓지 않는다. 바위를 들어 올려 늘 평평하게 둔다.
+logbook.keep: 뭐든지 숨긴다. 아무도 안 찾는 것까지 숨긴다.
+logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한다.
+logbook.tether: 담당자는 양식에 도장을 찍는다. 도장을 찍기 위한 양식도 있다.
+logbook.shell: 전망을 늘 깔끔하게 지킨다. 그런데 한가운데에 내가 서 있다.
+logbook.fortress: 백 년 동안 성벽을 쌓아 놓고, 손님을 기다린다.
+
 # WHO SPEAKS
 who.ring: 고리
 who.hood: 후드
@@ -560,6 +604,10 @@ who.pilot: 조종사
 who.kettle: 주전자
 who.lamp: 랜턴
 who.bellows: 풀무
+who.level: 수평계
+who.needle: 바늘
+who.cage: 새장
+who.plug: 플러그
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}
@@ -627,9 +675,6 @@ said.gives: 얻는 것: {gift}
 said.coins: 코인 {now}개
 said.page-before: 이전 쪽
 said.next-page: 다음 쪽
-said.size: 크기 {size}
-said.rivals: 상대 수 {rivals}
-said.sharp: 똑똑함 {sharp}
 said.number: 번호 {number}
 
 # The web page

@@ -7,7 +7,7 @@
 #   Lady       Dame                  Commander  Kommandant
 #   Siren      Sirene, `sie`         Knight     Ritter             Pilot  Pilot
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
@@ -75,18 +75,26 @@ key.easier: Leichter +{ore}
 key.hard: Zweiter Besuch
 key.language: Sprache
 key.guide: Hilfe
+key.logbook: Logbuch
 key.title: Krateron
 key.play: Spielen
 key.free: Freies Spiel
-key.galaxies: Galaxien
+key.galaxy: Galaxie
 # A page: Vorige, Nächste.
 key.page-before: Vorige
 key.next-page: Nächste
 key.find: Suchen
-key.size: Größe
-key.rivals: Gegner
-key.sharp: Schläue
 key.new: Neu
+key.small: Klein
+key.middle: Mittel
+key.large: Groß
+key.land: Land {percent} %
+key.ground: Boden
+key.colours: Farben
+seat.sharp: Schläue {sharp}
+seat.person: Mensch
+seat.none: Niemand
+seat.ai: KI
 key.unit: Einheit
 key.rank-up: Befördern
 key.panels: Solar
@@ -124,7 +132,8 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Folgen
+key.follow: Gegnern folgen
+key.north: Norden oben
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
@@ -248,6 +257,9 @@ guarded.tower: Daneben steht ein Turm.
 guarded.high-tower: Daneben steht ein Hochturm.
 guarded.needs: Hier brauchst du einen Rang {rank}.
 guarded.never: Solange er Energie hat, kommt niemand hinein.
+fog.name: Nebel
+fog.text: Hier war noch niemand. Erst ohne Nebel kann eine Einheit hin.
+fog.before: So sah es zuletzt aus. Keine Einheit geht hin, bevor du es wieder siehst.
 guarded.nobody: Niemand
 missed.name: Daneben
 missed.text: Es wurde nichts gekauft.
@@ -281,6 +293,7 @@ stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
 rival.lost-base-text ore=0: Sie gründen eine neue.
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
+rival.lost-base-fog: Falls sie eine neue haben, dann im Nebel.
 rival.cut: {side} ist geteilt
 rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.
 rival.cut-ore: Schlecht für dich: Die neue Basis gibt ihnen 1 Erz mehr.
@@ -425,11 +438,13 @@ gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
 gift.sharp: Schlau
 gift.fog: Nebel
+gift.end: Alle
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
 gift-text.sharp: Die schlausten Gegner im freien Spiel.
 gift-text.fog: Nebel im freien Spiel.
+gift-text.end: Einheiten und Gebäude aller Völker, im Shop.
 
 # THE END of a match
 end.name: {planet}|gehört {side}
@@ -462,9 +477,8 @@ advice.ore: Du hast dein Erz gespart. Im Lager nützt es nichts.
 advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nimm zuerst die leere Seite.
 
 # THE MAP
-map.galaxies: Galaxien
-map.tap-galaxy won=1: {won} von {all} Planeten gehört dir. Tipp auf eine Galaxie.
-map.tap-galaxy: {won} von {all} Planeten gehören dir. Tipp auf eine Galaxie.
+map.tap-system: Du hast {won} von {all} Planeten. Tipp auf ein Sonnensystem.
+map.swipe: Du hast {won} von {all} Planeten. Wisch zu anderen Galaxien.
 map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt
@@ -475,6 +489,11 @@ map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}
 map.you-have: Du hast
 map.you-get: Belohnung
+cloud.home: Heimat
+cloud.lost: Verlorene Dinge
+cloud.swapped: Häusertausch
+cloud.far: Weit draußen
+cloud.sky: Offener Himmel
 
 # THE WEEKLY PLANET
 week.name: Wochenplanet
@@ -484,10 +503,10 @@ week.ready: Versuch für heute bereit
 week.is-open: Ein Versuch ist offen
 week.best: Dein Rekord diese Woche: {score}
 week.last: Dein Rekord letzte Woche: {score}
-week.new: Derselbe Planet für alle
+week.new: Ein Wanderplanet, derselbe für alle
 week.a-day: Ein Versuch am Tag. Die beste Punktzahl zählt.
-week.ends days=one: Endet in {days} Tag.
-week.ends: Endet in {days} Tagen.
+week.ends days=one: In {days} Tag ist er fort.
+week.ends: In {days} Tagen ist er fort.
 week.next hours=one: Nächster Versuch in {hours} Stunde.
 week.next: Nächster Versuch in {hours} Stunden.
 week.open ago=0: Der Versuch von heute ist noch offen.
@@ -542,8 +561,6 @@ store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze
 store.price: {coins} Münzen
 
-free.planet: Planet {number}
-free.number: Diese Nummer ergibt immer diesen Planeten.
 free.size: Zuerst seine Größe.
 free.rivals: Dann, wie viele Gegner.
 free.sharp: Dann, wie schlau sie sind.
@@ -571,6 +588,32 @@ guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 
 guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt. Kommt keiner weiter, verlierst du.
 guide.hold-out: Manchmal reicht es, eine Basis bis zum Schluss zu halten. Der Balken um den Planeten zeigt, wie viele Züge vorbei sind. Ist ein markiertes Feld leer, kommt dort nächsten Zug eine Einheit der Gegner.
 
+# THE LOGBOOK
+logbook.title: Logbuch
+logbook.nobody: Ihr kennt euch noch nicht.
+logbook.nowhere: Hier warst du noch nicht.
+logbook.ring.1: Ich führe Buch. Du führst uns.
+logbook.ring.2: Basalt ist wieder ein einziges Volk. Mal sehen, wer noch da draußen ist.
+logbook.ring.3: Kapuze reist jetzt mit. Mich hat niemand gefragt.
+logbook.ring.4: Alle wollten etwas von dir. Ich habe eine Liste geführt.
+logbook.hood.1: Sieh mich nicht an. Tu ganz normal.
+logbook.hood.2: Du hast nie Nein gesagt. Da bin ich.
+logbook.hood.3: In meiner Version mache ich das meiste.
+logbook.machine.1: Säen. Gießen. Ernten. Lager ist voll.
+logbook.machine.2: Ein Licht ist an. Es könnte jemand heimkommen.
+logbook.officer.1: Ihren Passierschein, bitte.
+logbook.officer.2: Ihr Formular stimmt fast. Für „fast“ gibt es ein eigenes.
+logbook.lady.1: Ohne Sie sähe man mehr.
+logbook.lady.2: Ein wenig weiter links. Ja. Man gewöhnt sich an Sie.
+logbook.commander.1: Haben Sie unsere Mauern gesehen? Bitte, in aller Ruhe.
+logbook.commander.2: Seite zwei von neunzig. Welcher Turm gefiel Ihnen am besten?
+logbook.basalt: Sie bauen nicht: Sie heben den Fels an und halten ihn eben.
+logbook.keep: Sie verstecken alles, auch was niemand sucht.
+logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.
+logbook.tether: Sie stempeln Formulare. Für den Stempel gibt es auch eins.
+logbook.shell: Sie halten die Aussicht frei, und du stehst mittendrin.
+logbook.fortress: Sie bauen seit hundert Jahren Mauern und hoffen auf Besuch.
+
 # WHO SPEAKS
 who.ring: Ring
 who.hood: Kapuze
@@ -585,6 +628,10 @@ who.pilot: Pilot
 who.kettle: Teekessel
 who.lamp: Laterne
 who.bellows: Blasebalg
+who.level: Wasserwaage
+who.needle: Nadel
+who.cage: Käfig
+who.plug: Stecker
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -659,9 +706,6 @@ said.gives: gibt {gift}
 said.coins: Münzen, {now}
 said.page-before: Vorige Seite
 said.next-page: Nächste Seite
-said.size: Größe {size}
-said.rivals: Gegner {rivals}
-said.sharp: Schläue {sharp}
 said.number: Nummer {number}
 
 # The web page

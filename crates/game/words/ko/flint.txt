@@ -14,6 +14,11 @@ planet.52.start.6.ring: 귀부인의 땅은 길게 한 줄로 우리를 둘러�
 planet.52.win.1.lady: 아직도 있군요.
 planet.52.win.2.hood: 오히려 더 커졌는데.
 planet.52.win.3.lady: 곧 편지를 받으실 거예요. 아름다운 글씨로요.
+planet.52.again.1.lady: 실례지만, 또 저거군요. 이제 겨우 눈에 안 띄던 참이었는데요.
+planet.52.hardstart.1.lady: 저희가 편지를 드렸어요. 손으로 써서요. 답장은 없더군요. 한마디도요.
+planet.52.hardstart.2.ring: 원래 그렇습니다. 편지를 받은 분은 지금껏 한마디도 한 적이 없습니다.
+planet.52.hardstart.3.lady: 그럼 더 분명히 말씀드리지요. 그러려고 랭크 2를 배웠답니다.
+planet.52.visit.1.lady: 아직도 계시는군요.|고개 돌리고 있기도 힘들답니다.
 
 planet.42: 정원
 planet.42.card: 검은 기둥이 정원에 그늘을 드리운다.|상대는 양쪽에서 온다.
@@ -28,6 +33,11 @@ planet.42.win.1.lady: 제 정원을 밟고 지나가셨군요.
 planet.42.win.2.hood: 난 길로만 다녔어.
 planet.42.win.3.lady: 길 같은 건 없어요.
 planet.42.win.4.hood: 이젠 있어.
+planet.42.again.1.lady: 또 제 정원에 오셨군요. 네 시네요. 그럼 그렇지요.
+planet.42.hardstart.1.lady: 길이 생긴 뒤로, 노랑과 초록이 벤치를 어느 쪽에 놓을지로 다툰답니다.
+planet.42.hardstart.2.lady: 다투느라 둘 다 랭크 2를 배우고 광석을 다 썼어요. 이번에도 보지 마세요.
+planet.42.hardstart.3.ring: 둘 다 랭크 2는 있고 광석은 없어요. 이번엔 땅이 더 많이 필요해요.
+planet.42.visit.1.lady: 제 정원에 길이 나 버렸군요.|저희가 반듯하게 폈답니다.
 
 planet.43: 테라스
 planet.43.card: 아무것도 안 보여서 좋던 곳.|이제 우리가 보인다.
@@ -39,6 +49,11 @@ planet.43.win.1.lady: 저녁 빛을 받으니, 댁의 기둥도 거의...
 planet.43.win.1.lady bought=1: 저녁 빛을 받으니, 댁의 기지도 거의...
 planet.43.win.2.ring: 거의... 뭡니까?
 planet.43.win.3.lady: 아무것도 아니에요. 그만 가 보세요.
+planet.43.again.1.lady: 또 오셨군요. 잠깐이나마 아무것도 안 보였는데. 참 좋았답니다.
+planet.43.hardstart.1.lady: 제가 저녁마다 여기 앉아 댁을 바라본다는 말이 있더군요. 사실이 아니에요.
+planet.43.hardstart.2.lady: 그 증거로 노랑과 초록이 랭크 2를 하나씩 보내요. 저녁 전에는 떠나시겠지요.
+planet.43.hardstart.3.ring: 둘 다 랭크 2 하나로 시작하지만 우리는 없어요. 이번엔 땅 절반이 필요해요.
+planet.43.visit.1.lady: 의자가 그쪽을 향해 있네요.|바람이 그런 거예요.
 
 planet.45: 최고의 전망
 planet.45.card: 최고의 전망. 차지하면|저쪽도 얘기할 수밖에 없다.
@@ -56,3 +71,8 @@ planet.45.win.5.lady bought=1: 보세요. 댁의 기지가 이제 전망을 가�
 planet.45.win.6.hood: 그럼 난 어디 서?
 planet.45.win.7.lady: 기둥 뒤에요.
 planet.45.win.7.lady bought=1: 기지 뒤에요.
+planet.45.again.1.lady: 오셨군요. 조금만 왼쪽으로 가 주세요. 지난번엔 딱 맞았는데요.
+planet.45.hardstart.1.lady: 파랑을 손님으로 불러 전망을 보여 줬어요. 댁이 너무 왼쪽에 있다는군요.
+planet.45.hardstart.2.lady: 노랑도 초록도 생각이 달라요. 이제 셋이 댁을 제각각 밀고 당겨요. 어수선하군요.
+planet.45.hardstart.3.ring: 세 번째 상대가 가운데 있어요. 이번엔 땅을 더 차지해서 3턴 동안 지켜야 해요.
+planet.45.visit.1.lady: 이제 손님께 댁을 보여 드려요.|부디 움직이지 마세요.

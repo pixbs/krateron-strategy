@@ -22,6 +22,8 @@ pub(crate) struct Near {
     here: Option<usize>,
     /// The fingers on it.
     fingers: Vec<u32>,
+    /// North comes up again after somebody has turned it.
+    pub north_up: bool,
     /// Degrees to the east from how it opens, and how many more in a second.
     pub turned: f64,
     speed: f64,
@@ -60,6 +62,22 @@ impl Near {
     pub fn stage(&mut self) -> Option<&mut Stage> {
         let here = self.here?;
         self.stages.iter_mut().find(|(known, _)| *known == here).map(|(_, stage)| stage)
+    }
+
+    /// The one that is here looks another way. It stays as it was turned.
+    pub fn dress(&mut self, mut new: Stage) {
+        if let Some(stage) = self.stage() {
+            if stage.is_taken() {
+                new.lie(stage.view());
+            }
+            *stage = new;
+        }
+    }
+
+    /// Only the one that is here stays.
+    pub fn tidy(&mut self) {
+        let here = self.here;
+        self.stages.retain(|(known, _)| Some(*known) == here);
     }
 
     /// The one that is here and somebody touched: it does nothing by itself any more.
@@ -185,7 +203,9 @@ impl Near {
             self.comes(Some(planet), 0.);
         }
         let (seconds, east) = (std::mem::take(&mut self.passed), (self.turned * 2.).round() / 2.);
+        let north_up = self.north_up;
         if let Some(stage) = self.stage() {
+            stage.keep_north(north_up);
             stage.aside(east, 0.);
             stage.step(seconds, room, still);
             stage.draw_over(picture);
@@ -408,6 +428,19 @@ mod tests {
             hand.lift(1, AT);
             let touched = hand.view();
             assert_eq!(hand.view(), touched, "{scene}");
+        }
+    }
+
+    #[test]
+    fn with_north_up_it_comes_up_again_on_every_screen() {
+        for scene in ALL {
+            let mut hand = Hand::of(scene);
+            hand.shared.save.settings.north = true;
+            hand.drag(AT, [150., 260.]);
+            hand.place.input(&mut hand.shared, Input::Release { id: 1, x: AT[0] + 150., y: AT[1] + 260. });
+            hand.wait(4.);
+            let view = hand.view();
+            assert!(view.roll.abs() < 0.5, "{scene}: {view:?}");
         }
     }
 

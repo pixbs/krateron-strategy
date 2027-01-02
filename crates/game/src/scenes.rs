@@ -23,8 +23,8 @@ use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::{
-    Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, speed,
-    test, title,
+    Control, Input, anew, ball, controls, free, guide, languages, logbook, map, play, score, settings, shown,
+    speed, test, title,
 };
 
 /// A name, and what stands there.
@@ -78,6 +78,10 @@ const PARTS: &[Scene] = &[
     ("character-kettle", || Moods::of(Who::Kettle)),
     ("character-lamp", || Moods::of(Who::Lamp)),
     ("character-bellows", || Moods::of(Who::Bellows)),
+    ("character-level", || Moods::of(Who::Level)),
+    ("character-needle", || Moods::of(Who::Needle)),
+    ("character-cage", || Moods::of(Who::Cage)),
+    ("character-plug", || Moods::of(Who::Plug)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
@@ -86,8 +90,9 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         title::SCENES,
         map::SCENES,
         crate::store::SCENES,
-        free::SCENES,
+        crate::tabs::SCENES,
         guide::SCENES,
+        logbook::SCENES,
         languages::SCENES,
         settings::SCENES,
         anew::SCENES,
@@ -101,6 +106,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::skills::SCENES,
         play::motion::SCENES,
         play::rival::SCENES,
+        play::fog::SCENES,
         play::lost::SCENES,
         play::pause::SCENES,
         play::people::SCENES,

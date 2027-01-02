@@ -8,7 +8,7 @@
 #   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
-# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan, Siren, Şövalye, Pilot. The galaxies are the rocks: tr-story.txt.
+# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan, Siren, Şövalye, Pilot. The solar systems are the rocks: tr-story.txt.
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
@@ -61,17 +61,25 @@ key.easier: Kolay +{ore}
 key.hard: İkinci ziyaret
 key.language: Dil
 key.guide: Rehber
+key.logbook: Seyir defteri
 key.title: Krateron
 key.play: Oyna
 key.free: Serbest
-key.galaxies: Galaksiler
+key.galaxy: Galaksi
 key.page-before: Önceki
 key.next-page: Sonraki
 key.find: Bul
-key.size: Boyut
-key.rivals: Rakip
-key.sharp: Kurnazlık
 key.new: Yeni
+key.small: Küçük
+key.middle: Orta
+key.large: Büyük
+key.land: Hedef %{percent}
+key.ground: Zemin
+key.colours: Renkler
+seat.sharp: Kurnaz {sharp}
+seat.person: Oyuncu
+seat.none: Boş
+seat.ai: Bilgisayar
 key.unit: Birim
 key.rank-up: Yükselt
 key.panels: Panel
@@ -109,7 +117,8 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
-key.follow: Takip
+key.follow: Rakibi izle
+key.north: Kuzey üstte
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -232,6 +241,9 @@ guarded.tower: Yanında bir kule var.
 guarded.high-tower: Yanında bir yüksek kule var.
 guarded.needs: {rank}. rütbe birim gerekir.
 guarded.never: Enerjisi varken kimse giremez.
+fog.name: Sis
+fog.text: Buraya hiç gelmedin. Sis dağılmadan hiçbir birim giremez.
+fog.before: Son gördüğünde böyleydi. Sen burayı yeniden görmeden hiçbir birim giremez.
 guarded.nobody: Girilmez
 missed.name: Orası olmaz
 missed.text: Hiçbir şey satın alınmadı.
@@ -261,6 +273,7 @@ stuck.open: Bir birimi geri çek, oyun devam etsin.
 rival.lost-base: {side} bir üs yitirdi
 rival.lost-base-text ore=0: Yeni bir üs kurdular.
 rival.lost-base-text: Güzel: onların cevherinden bir kısmı senin. Yeni bir üs kurdular.
+rival.lost-base-fog: Yeni bir üs kurdularsa sisin içindedir.
 rival.cut: {side} ikiye bölündü
 rival.cut-energy: Yeni üs onlara fazladan 1 cevher verir. Ama oradaki birimleri aç kalırsa işine gelir.
 rival.cut-ore: Senin için kötü: yeni üs onlara fazladan 1 cevher verir.
@@ -390,11 +403,13 @@ gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
 gift.fog: Sis
+gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
 gift-text.fog: Serbest oyunda sis.
+gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
 # THE END of a match
 end.name: {planet}:|{side} kazandı
@@ -427,9 +442,10 @@ advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 
 # THE MAP
-map.galaxies: Galaksiler
-map.tap-galaxy: {all} gezegenden {won} tanesi senin. Bir galaksiye dokun.
-map.tap-galaxy won=0: {all} gezegenden hiçbiri senin değil. Bir galaksi seç.
+map.tap-system: {all} gezegenden {won} tanesi senin. Bir güneş sistemi seç.
+map.tap-system won=0: {all} gezegen seni bekliyor. Bir güneş sistemi seç.
+map.swipe: {all} gezegenden {won} tanesi senin. Diğer galaksilere kaydır.
+map.swipe won=0: {all} gezegen seni bekliyor. Diğer galaksilere kaydır.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
 map.tap-planet: {all} gezegenden {won} tanesi senin. Bir gezegene dokun.
 map.closed: Kilitli
@@ -441,6 +457,11 @@ map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
 map.you-have: Sende
 map.you-get: Ödül
+cloud.home: Memleket
+cloud.lost: Kayıp eşyalar
+cloud.swapped: Ev takası
+cloud.far: Uzak diyarlar
+cloud.sky: Sonsuz gökyüzü
 
 # THE WEEKLY PLANET
 week.name: Haftalık gezegen
@@ -450,10 +471,10 @@ week.ready: Bugünkü deneme hazır
 week.is-open: Bir deneme sürüyor
 week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
-week.new: Herkese aynı gezegen
+week.new: Gezgin bir gezegen, herkese aynı
 week.a-day: Günde tek deneme. En iyi puan geçerli.
-week.ends days=one: {days} gün sonra bitiyor.
-week.ends: {days} gün sonra bitiyor.
+week.ends days=one: {days} gün sonra gidiyor.
+week.ends: {days} gün sonra gidiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
 week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.
@@ -507,8 +528,6 @@ store.short: {coins} jeton eksik
 store.price: {coins} jeton
 
 # FREE PLAY
-free.planet: Gezegen {number}
-free.number: Bu numara hep aynı gezegeni açar.
 free.size: Önce boyutu.
 free.rivals: Sonra kaç rakip olduğu.
 free.sharp: Sonra rakiplerin kurnazlığı.
@@ -536,6 +555,32 @@ guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rü
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Kimse ilerleyemezse kaybedersin.
 guide.hold-out: Bazı gezegenlerde dayanman gerekir: son tur bitene kadar bir üssünü ayakta tut. Gezegenin çevresindeki çubuk geçen turları gösterir. İşaretli karoya sonraki tur bir rakip birim gelir. Karo doluysa gelmez.
 
+# THE LOGBOOK: three rows at most.
+logbook.title: Seyir defteri
+logbook.nobody: Onunla henüz tanışmadın.
+logbook.nowhere: Oraya henüz gitmedin.
+logbook.ring.1: Hesabı ben tutarım, gezegenleri sen.
+logbook.ring.2: Bazalt halkı yeniden bir. Bakalım dışarıda başka kimler var.
+logbook.ring.3: Kukuleta artık bizimle geliyor. Bana soran olmadı.
+logbook.ring.4: Hepsi senden bir şey istedi. Listesini tuttum.
+logbook.hood.1: Bana bakma. Normal davran.
+logbook.hood.2: Hiç hayır demedin. Ben de geldim işte.
+logbook.hood.3: Benim hikâyemde işin çoğunu ben yaptım.
+logbook.machine.1: Ek. Sula. Biç. Depo dolu.
+logbook.machine.2: Bir ışık açık. Eve dönen olabilir.
+logbook.officer.1: İzin belgeniz, lütfen.
+logbook.officer.2: Formunuz neredeyse doğru. “Neredeyse” için ayrı form var.
+logbook.lady.1: Siz olmasanız daha çok şey görünürdü.
+logbook.lady.2: Biraz sola. Evet. Size de alışılıyor.
+logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
+logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
+logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
+logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
+logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.
+logbook.tether: Form damgalarlar. Damganın da bir formu var.
+logbook.shell: Manzarayı temiz tutarlar. Sen de tam ortasındasın.
+logbook.fortress: Yüz yıldır duvar örüyor, bir misafir bekliyorlar.
+
 # WHO SPEAKS
 who.ring: Çember
 who.hood: Kukuleta
@@ -550,6 +595,10 @@ who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
 who.bellows: Körük
+who.level: Su terazisi
+who.needle: İğne
+who.cage: Kafes
+who.plug: Fiş
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe
@@ -617,9 +666,6 @@ said.gives: {gift} verir
 said.coins: Jeton, {now}
 said.page-before: Önceki sayfa
 said.next-page: Sonraki sayfa
-said.size: Boyut {size}
-said.rivals: Rakip {rivals}
-said.sharp: Kurnazlık {sharp}
 said.number: Numara {number}
 
 # The web page
