@@ -117,7 +117,8 @@ key.motion: Анимация
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.follow: Следить
+key.follow: Следить за ходом
+key.north: Север сверху
 key.talks-once: Диалоги один раз
 key.talks-every: Диалоги всегда
 key.unhear: Повторить диалоги
@@ -679,6 +680,7 @@ who.bellows: Мехи
 who.level: Ватерпас
 who.needle: Игла
 who.cage: Клетка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

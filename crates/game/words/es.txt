@@ -135,7 +135,8 @@ key.motion: Animación
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
-key.follow: Seguir
+key.follow: Seguir rivales
+key.north: Norte arriba
 key.talks-once: Diálogos una vez
 key.talks-every: Diálogos cada vez
 key.unhear: Oír de nuevo
@@ -645,6 +646,7 @@ who.bellows: Fuelle
 who.level: Nivel
 who.needle: Aguja
 who.cage: Jaula
+who.plug: Clavija
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}

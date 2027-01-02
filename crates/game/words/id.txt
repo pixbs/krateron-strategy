@@ -116,7 +116,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Ikuti
+key.follow: Ikuti lawan
+key.north: Utara di atas
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -568,6 +569,7 @@ who.bellows: Ububan
 who.level: Waterpas
 who.needle: Jarum
 who.cage: Sangkar
+who.plug: Colokan
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

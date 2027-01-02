@@ -118,7 +118,8 @@ key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
-key.follow: Стежити
+key.follow: Стежити за ходом
+key.north: Північ угорі
 key.talks-once: Діалоги один раз
 key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги
@@ -686,6 +687,7 @@ who.bellows: Міх
 who.level: Ватерпас
 who.needle: Голка
 who.cage: Клітка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

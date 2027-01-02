@@ -174,7 +174,9 @@ key.speed-1: Speed 1
 key.speed-2: Speed 2
 key.speed-3: Speed 3
 # Whether the planet turns to each move of a rival, or stays as the player left it. Room: 62 pixels, 2 rows.
-key.follow: Follow
+key.follow: Follow rivals
+# Whether north comes up again after the planet was turned. Off, it stays as it was turned. Room: 59 pixels, 2 rows.
+key.north: North up
 # To the list of languages, below the usual sign, 文A. It is the title of that list too: one word. Room: 59 pixels.
 key.language: Language
 # How often the figures of the story talk, below a speech bubble. One of the two stands there and says how it is set:
@@ -775,6 +777,8 @@ who.level: Level
 who.needle: Needle
 # A cage for a bird, with a dome. He keeps the rarest bird, and it is gone.
 who.cage: Cage
+# The plug at the end of a cord, in an old telephone exchange. It.
+who.plug: Plug
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
