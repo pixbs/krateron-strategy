@@ -505,6 +505,7 @@ advice.faster: Byli szybsi. Obejrzyj całą planetę i zacznij od pustej strony.
 
 # THE MAP
 map.tap-system: Twoje planety: {won} z {all}. Dotknij układu słonecznego.
+map.swipe: Twoje planety: {won} z {all}. Przesuń do innych galaktyk.
 map.tap-planet: Twoje planety: {won} z {all}. Dotknij planety.
 map.closed: Zamknięte
 map.win-first: Najpierw zdobądź: {planets}.

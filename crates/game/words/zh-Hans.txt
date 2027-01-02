@@ -425,6 +425,7 @@ advice.faster: 他们更快。先看看整颗星球，从没人的一边占起�
 
 # The map.
 map.tap-system: 已赢下{won}/{all}颗。请选择恒星系。
+map.swipe: 已赢下{won}/{all}颗。滑动可前往其他银河。
 map.tap-planet: 已赢下{won}/{all}颗。请选择星球。
 map.closed: 未开放
 map.win-first: 先赢下{planets}。

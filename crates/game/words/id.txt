@@ -433,6 +433,7 @@ advice.faster: Mereka lebih cepat. Lihat seluruh planet dan ambil sisi yang koso
 
 # THE MAP
 map.tap-system: {won} dari {all} planet milikmu. Ketuk satu tata surya.
+map.swipe: {won} dari {all} planet milikmu. Geser ke galaksi lain.
 map.tap-planet: {won} dari {all} planet milikmu. Ketuk salah satu.
 map.closed: Terkunci
 map.win-first: Menangkan {planets} dulu.

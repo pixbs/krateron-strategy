@@ -431,6 +431,7 @@ advice.faster: 相手のほうが速かった。星全体を見て、空いて�
 
 # THE MAP
 map.tap-system: 獲得した星 {won}/{all}。星系をタップ。
+map.swipe: 獲得した星 {won}/{all}。スワイプでほかの銀河へ。
 map.tap-planet: 獲得した星 {won}/{all}。星をタップ。
 map.closed: まだ行けない
 map.win-first: 先に{planets}で勝とう。

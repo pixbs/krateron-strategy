@@ -427,6 +427,7 @@ advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開�
 
 # The map.
 map.tap-system: 已攻下{won}/{all}顆。請選擇恆星系。
+map.swipe: 已攻下{won}/{all}顆。滑動可前往其他銀河。
 map.tap-planet: 已攻下{won}/{all}顆。請選擇星球。
 map.closed: 尚未開放
 map.win-first: 先攻下{planets}。

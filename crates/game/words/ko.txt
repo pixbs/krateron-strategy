@@ -440,6 +440,7 @@ advice.faster: 상대가 더 빨랐다. 별을 한 바퀴 보고, 빈 쪽부터 
 
 # THE MAP
 map.tap-system: 내 별 {won}/{all}. 행성계를 누르자.
+map.swipe: 내 별 {won}/{all}. 밀면 다른 은하로 간다.
 map.tap-planet: 내 별 {won}/{all}. 별을 누르자.
 map.closed: 잠김
 map.win-first: 먼저 이길 별: {planets}.

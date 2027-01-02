@@ -423,6 +423,8 @@ advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 # THE MAP
 map.tap-system: {all} gezegenden {won} tanesi senin. Bir güneş sistemi seç.
 map.tap-system won=0: {all} gezegen seni bekliyor. Bir güneş sistemi seç.
+map.swipe: {all} gezegenden {won} tanesi senin. Diğer galaksilere kaydır.
+map.swipe won=0: {all} gezegen seni bekliyor. Diğer galaksilere kaydır.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
 map.tap-planet: {all} gezegenden {won} tanesi senin. Bir gezegene dokun.
 map.closed: Kilitli

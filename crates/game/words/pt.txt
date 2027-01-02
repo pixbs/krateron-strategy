@@ -460,6 +460,7 @@ advice.ore: Você guardou seu minério. Parado no estoque, ele não serve para n
 advice.faster: Ele foi mais rápido. Olhe o planeta inteiro e tome primeiro o lado vazio.
 
 map.tap-system: Seus planetas: {won} de {all}. Toque num sistema solar.
+map.swipe: Seus planetas: {won} de {all}. Deslize para outras galáxias.
 map.tap-planet: Seus planetas: {won} de {all}. Toque num planeta.
 map.closed: Bloqueado
 map.win-first: Vença {planets} primeiro.

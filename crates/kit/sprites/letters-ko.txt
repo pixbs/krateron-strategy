@@ -2158,6 +2158,21 @@ nnnnnnnn.nn
 .........nn
 ...........
 
+밀 11 13
+...........
+nnnnnnn..nn
+nn...nn..nn
+nn...nn..nn
+nn...nn..nn
+nnnnnnn..nn
+...........
+.nnnnnnnnn.
+.........n.
+.nnnnnnnnn.
+.n.........
+.nnnnnnnnn.
+...........
+
 바 11 13
 ...........
 nn....nn.n.

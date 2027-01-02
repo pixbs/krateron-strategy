@@ -459,6 +459,7 @@ advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a nien
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
 
 map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
+map.swipe: Pianeti tuoi: {won} su {all}. Scorri verso altre galassie.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.

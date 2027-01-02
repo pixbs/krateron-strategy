@@ -456,6 +456,7 @@ advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nim
 
 # THE MAP
 map.tap-system: Du hast {won} von {all} Planeten. Tipp auf ein Sonnensystem.
+map.swipe: Du hast {won} von {all} Planeten. Wisch zu anderen Galaxien.
 map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt

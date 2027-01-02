@@ -41,6 +41,12 @@ const DUSK: f64 = 400.;
 const BEATS: [f64; 2] = [12., 24.];
 /// From so many pixels on a pull leads to the next cloud.
 const SWIPE: f64 = 24.;
+/// What the save keeps of the first one, among what was heard.
+const SWIPED: &str = "swiped";
+/// A cloud nobody has swiped yet goes aside so many pixels for so many seconds, each time after so many.
+const ASIDE_BY: f64 = 22.;
+const ASIDE_FOR: f64 = 0.9;
+const ASIDE_EACH: f64 = 3.5;
 /// The place of the star in [`seats`].
 const STAR: usize = 2;
 /// Between the name of a sun and what it says below.
@@ -140,6 +146,9 @@ pub(crate) struct Map {
     near: Near,
     /// So many pixels the finger has pulled the clouds along their way.
     pull: f64,
+    /// Somebody has swiped: until then a cloud goes aside by itself. Seconds it has been at rest.
+    swiped: bool,
+    rested: f64,
     /// The finger, and what it holds.
     finger: Option<(Finger, Option<Item>)>,
     /// Under the pointer or with the focus of the keys.
@@ -396,6 +405,8 @@ impl Map {
             balls: worlds.iter().map(|_| None).collect(),
             near: Near::default(),
             pull: 0.,
+            swiped: save.heard.contains(SWIPED),
+            rested: 0.,
             finger: None,
             over: None,
             shaken: None,
@@ -546,6 +557,11 @@ impl Map {
         clouds().get(cloud).is_some_and(|cloud| self.gates[cloud.galaxies.start].is_none())
     }
 
+    /// Whether one stands at a cloud and there is more than one.
+    fn goes_on(&self) -> bool {
+        matches!(self.at, At::Cloud(_)) && self.is_there(1)
+    }
+
     /// The galaxy that is meant where one comes to a cloud: that of the planet that comes next, else the first open one
     /// that is not won.
     fn meant_in(&self, cloud: usize) -> usize {
@@ -603,8 +619,11 @@ impl Map {
     fn space(&self, zones: &Zones) -> Space {
         // As the higher plate of a cloud and of a sun: that of a closed galaxy may be higher, where only the first sun is.
         let all = planets().len();
-        let told =
-            [word!("map.tap-planet", won = all, all = all), word!("map.tap-system", won = all, all = all)];
+        let told = [
+            word!("map.tap-planet", won = all, all = all),
+            word!("map.tap-system", won = all, all = all),
+            word!("map.swipe", won = all, all = all),
+        ];
         let high = |words: &String| Told { words, ..Told::default() }.size(zones.width - 28)[1];
         let low = seats(zones)[STAR][1] - 18 - told.iter().map(high).max().unwrap_or(0);
         let Plan { middle, radius, .. } = Plan::of(zones);
@@ -718,7 +737,7 @@ impl Map {
     fn camera(&self, space: &Space) -> Camera {
         match &self.flight {
             Some(flight) => space.flies(flight, self.time),
-            None => space.pulled(space.stand(self.at, self.time), self.pull),
+            None => space.pulled(space.stand(self.at, self.time), self.pull + self.nudge(space)),
         }
     }
 
@@ -782,6 +801,20 @@ impl Map {
         })
     }
 
+    /// So many pixels a cloud goes aside by itself and comes back, towards the next one or the one before.
+    fn nudge(&self, space: &Space) -> f64 {
+        let (At::Cloud(cloud), part) = (self.at, (self.rested - 1.).rem_euclid(ASIDE_EACH) / ASIDE_FOR)
+        else {
+            return 0.;
+        };
+        if self.rested < 1. || part > 1. {
+            return 0.;
+        }
+        let far = (part * std::f64::consts::PI).sin() * ASIDE_BY;
+        // Upright the next one lies above, lying at the right.
+        if self.is_there(cloud + 1) == space.is_upright() { far } else { -far }
+    }
+
     /// Whether a pull of so many pixels along the way leads to another cloud, and to which.
     fn pulls_to(&self, zones: &Zones, pull: f64) -> Option<usize> {
         let At::Cloud(cloud) = self.at else { return None };
@@ -799,6 +832,8 @@ impl Map {
         let to = self.pulls_to(zones, self.pull).filter(|_| self.pull.abs() > SWIPE);
         if to.is_some() {
             shared.output.sounds.push(Sound::Step);
+            shared.save.heard.insert(SWIPED.into());
+            self.swiped = true;
         }
         self.fly(At::Cloud(to.unwrap_or(cloud)), zones);
     }
@@ -1015,7 +1050,11 @@ impl Map {
             return moved;
         }
         self.time += ms / 1000.;
-        let mut moves = self.shaken.is_some() || self.dusk.is_some() || turns;
+        let before = self.nudge(space);
+        let nudges = self.goes_on() && !self.swiped && self.flight.is_none() && self.finger.is_none();
+        self.rested = if nudges { self.rested + ms / 1000. } else { 0. };
+        let aside = before != 0. || self.nudge(space) != 0.;
+        let mut moves = self.shaken.is_some() || self.dusk.is_some() || turns || aside;
         self.shaken = self.shaken.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 240.);
         self.dusk = self.dusk.map(|before| before + ms).filter(|ms| *ms < DUSK);
         if let Some(flight) = &mut self.flight {
@@ -1508,7 +1547,11 @@ impl Map {
                 let cloud = &clouds()[cloud_of(self.galaxy)];
                 let own = || cloud.galaxies.clone().flat_map(within);
                 let (won, all) = (won(&mut own()), own().count());
-                [story::cloud(cloud).into(), word!("map.tap-system", won = won, all = all)]
+                let says = match self.goes_on() && !self.swiped {
+                    true => word!("map.swipe", won = won, all = all),
+                    false => word!("map.tap-system", won = won, all = all),
+                };
+                [story::cloud(cloud).into(), says]
             }
             At::Week => {
                 let (first, more) = self.week.words();
@@ -1523,6 +1566,31 @@ impl Map {
                 let world = &self.worlds[planet];
                 [if self.is_open(planet) { "" } else { word!("map.closed") }.into(), world.words.clone()]
             }
+        }
+    }
+
+    /// A dot for each cloud there is, as on the home screen of a phone: beside the plate, in the way the clouds lie.
+    fn draw_dots(&self, picture: &mut Picture, zones: &Zones) {
+        /// So many at most, and from one to the next.
+        const MOST: usize = 5;
+        const APART: i32 = 12;
+        let (At::Cloud(here), Some([x, y, wide, high])) = (self.at, self.plate(zones)) else { return };
+        let count = (0..clouds().len()).filter(|cloud| self.is_there(*cloud)).count();
+        if count < 2 {
+            return;
+        }
+        let first = here.saturating_sub(MOST / 2).min(count.saturating_sub(MOST));
+        let dots = first..count.min(first + MOST);
+        let half = (dots.len() as i32 - 1) * APART / 2;
+        for (i, cloud) in (0..).zip(dots) {
+            let far = i * APART - half;
+            let at = if zones.upright {
+                [i32::midpoint(x + wide, zones.width), y + high / 2 - far]
+            } else {
+                [x + wide / 2 + far, y + high + 11]
+            };
+            let (radius, tone) = if cloud == here { (3., Tone::Snow) } else { (2., Tone::Glacier) };
+            space::disc(picture, at, radius, tone);
         }
     }
 
@@ -1623,6 +1691,7 @@ impl Map {
                 self.draw_name(picture, zones);
             }
             self.draw_about(picture, zones);
+            self.draw_dots(picture, zones);
         }
         if self.dusk.is_none() {
             draw_head(picture, zones, self.coins);
@@ -2555,6 +2624,32 @@ mod tests {
                 flew |= map.flight.is_some_and(|flight| flight.over);
             }
             assert_eq!((flew, map.at, map.galaxy), (true, At::Cloud(1), 6));
+        });
+    }
+
+    #[test]
+    fn a_cloud_goes_aside_by_itself_until_somebody_swipes() {
+        crate::unwritten::on_whole_map(|| {
+            let goes = |(map, shared, picture): &mut (Map, Shared, Picture)| {
+                let zones = Zones::new(&shared.screen);
+                let mut most = 0_f64;
+                for _ in 0..200 {
+                    map.frame(shared, 0.04, picture);
+                    most = most.max(map.nudge(&map.space(&zones)).abs());
+                }
+                most
+            };
+            let won = |galaxies: usize| shown((0..galaxies).flat_map(within).count(), 0);
+            assert!(goes(&mut begin(won(5), PHONE, far)) == 0., "there is no other one");
+            let mut all = begin(won(6), PHONE, far);
+            assert!(goes(&mut all) > 20.);
+            assert!(all.0.about()[1].ends_with("Swipe to other galaxies."));
+            all.0.pull = -60.;
+            all.0.let_go(&Zones::new(&PHONE), &mut all.1);
+            wait(&mut all);
+            assert!(all.0.at == At::Cloud(0) && goes(&mut all) == 0.);
+            let kept = Shared::new(Some(&all.1.save.to_string()));
+            assert!(goes(&mut begin(kept, PHONE, far)) == 0., "never again");
         });
     }
 

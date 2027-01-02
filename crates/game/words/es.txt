@@ -502,6 +502,7 @@ advice.faster: Fueron más rápidos. Mira todo el planeta y toma primero el lado
 
 # THE MAP.
 map.tap-system: Tienes {won} de {all} planetas. Toca un sistema solar.
+map.swipe: Tienes {won} de {all} planetas. Desliza a otras galaxias.
 map.tap-planet: Tienes {won} de {all} planetas. Toca un planeta.
 map.closed: Cerrado
 map.win-first: Gana antes: {planets}.

@@ -509,6 +509,8 @@ advice.faster: Ils ont été plus rapides. Regarde toute la planète et prends d
 # THE MAP.
 map.tap-system: Tu as {won} planètes sur {all}. Touche un système solaire.
 map.tap-system won=one: Tu as {won} planète sur {all}. Touche un système solaire.
+map.swipe: Tu as {won} planètes sur {all}. Glisse vers d’autres galaxies.
+map.swipe won=one: Tu as {won} planète sur {all}. Glisse vers d’autres galaxies.
 map.tap-planet: {won} planètes sur {all} sont à toi. Touche une planète.
 map.tap-planet won=one: {won} planète sur {all} est à toi. Touche une planète.
 map.closed: Fermée

@@ -868,6 +868,21 @@ nnnnnnnnnnn
 nn.......nn
 ...........
 
+其 11 13
+...........
+..nn....nn.
+nnnnnnnnnnn
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
+..nnnnnnnn.
+..nn....nn.
+nnnnnnnnnnn
+...........
+..n.....n..
+nn.......nn
+...........
+
 内 11 13
 ...........
 .....nn....
@@ -4091,6 +4106,21 @@ n..n..n....
 .n.n.n..nn.
 n..n.n..nn.
 n.n.nn.nnn.
+...........
+
+滑 11 13
+...........
+.n..nnnnnn.
+..n.n...nn.
+....nnn.nn.
+n...n.n.nn.
+.n.nnnnnnnn
+...n......n
+....nnnnnn.
+.n..nn...n.
+.n..nnnnnn.
+n...nn...n.
+n...nn..nn.
 ...........
 
 灭 11 13

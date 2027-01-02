@@ -535,6 +535,7 @@ advice.faster: Вони були швидші. Оглянь усю планет�
 
 # THE MAP
 map.tap-system: Твої планети: {won} з {all}. Торкнись сонячної системи.
+map.swipe: Твої планети: {won} з {all}. Гортай до інших галактик.
 map.tap-planet: Твої планети: {won} з {all}. Торкнись планети.
 map.closed: Закрито
 map.win-first: Спершу здобудь: {planets}.

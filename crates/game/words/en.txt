@@ -563,6 +563,9 @@ advice.faster: They were faster. Look at the whole planet and take the empty sid
 # On a plate, small on a desktop. Room: 118 pixels, 3 rows.
 map.tap-system: {won} of {all} planets are yours. Tap a solar system.
 map.tap-planet: {won} of {all} planets are yours. Tap a planet.
+# In place of the first one as long as nobody has swiped: a finger pulls the next galaxy onto the screen. Room: 118
+# pixels, 3 rows.
+map.swipe: {won} of {all} planets are yours. Swipe to other galaxies.
 # How a closed one opens.
 map.closed: Closed
 map.win-first: Win {planets} first.
