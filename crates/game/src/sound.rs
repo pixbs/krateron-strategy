@@ -24,6 +24,7 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
     (Who::Kettle, "kettle", HEIGHTS + 1),
+    (Who::Cage, "cage", HEIGHTS),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.

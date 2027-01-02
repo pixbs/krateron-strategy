@@ -513,6 +513,7 @@ who.siren: 警笛
 who.knight: 騎士
 who.pilot: 飛行員
 who.kettle: 水壺
+who.cage: 鳥籠
 
 # Screen reader.
 said.unit: {rank}級小隊

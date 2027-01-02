@@ -26,6 +26,7 @@ pub enum Who {
     Ticket,
     Harp,
     Kettle,
+    Cage,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -136,7 +137,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 11] = [
+static FIGURES: [Figure; 12] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -290,6 +291,20 @@ static FIGURES: [Figure; 11] = [
         ink: Tone::Snow,
         wave: kettle_wave,
         moves: kettle_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
+        rest: 4,
+        half: 38,
+        high: 28.0,
+        bend: 10.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: cage_wave,
+        moves: cage_moves,
     },
 ];
 
@@ -514,6 +529,26 @@ fn kettle_moves(play: &mut Play, now: &Now) -> usize {
     let (beat, of) = if now.speech.loud.is_some() { (0.2, 2) } else { (0.3, 14) };
     let hops = (now.seconds / beat) as usize % of == 1;
     five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + if hops { 5 } else { 0 }
+}
+
+/// Thin wires, each touched for itself: a line, then air, and every one rings out.
+fn cage_wave(q: f64, t: f64) -> f64 {
+    let wire = (q / 2.0).floor();
+    let rings = t * 2.2 + chance(wire * 5.1);
+    let column = if (q * 2.0).rem_euclid(4.0) == 0.0 { 1.0 } else { 0.12 };
+    column * (1.0 - rings.fract()).powf(1.3) * (0.4 + 0.6 * chance(wire + rings.floor() * 2.9))
+}
+
+/// The empty swing goes to and fro, faster while it speaks: three turns × three places of the swing.
+fn cage_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let speaks = now.speech.loud.is_some();
+    let sways = whole((now.seconds * 0.4).sin() * 0.8) + 1;
+    let to = if speaks { pick(now.seconds / 1.4, 3) } else { sways as usize };
+    play.lean(1, to, 4) * 3 + swing(now.seconds / if speaks { 0.25 } else { 0.7 }, 3)
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

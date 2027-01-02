@@ -105,11 +105,11 @@ Larger planets, three and four sides. Marble is first, Krateron last and the end
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
-| Kettle | Salt | `kettle`, #901 |
+| Kettle | Salt | yes, `kettle` |
 | Level | Chalk | `level`, #900 |
 | Needle | Quartz | `needle`, #902 |
 | Bellows | Clay: a smith of heavy armour | `bellows` |
-| Cage | Agate: the guard of a bird that is out | `cage` |
+| Cage | Agate: the guard of a bird that is out | yes, `cage` |
 | Plug | Coral: the exchange | `plug` |
 | The other Ring | Garnet: the other half of basalt | as Ring, its light blue |
 

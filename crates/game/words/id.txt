@@ -520,6 +520,7 @@ who.siren: Sirene
 who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
+who.cage: Sangkar
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}

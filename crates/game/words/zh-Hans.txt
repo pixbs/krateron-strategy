@@ -511,6 +511,7 @@ who.siren: 警笛
 who.knight: 骑士
 who.pilot: 飞行员
 who.kettle: 水壶
+who.cage: 鸟笼
 
 # Screen reader.
 said.unit: {rank}级小队

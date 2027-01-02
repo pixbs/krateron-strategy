@@ -517,6 +517,7 @@ who.siren: Siren
 who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
+who.cage: Kafes
 
 # SCREEN READER
 said.unit: birim, {rank}. rütbe

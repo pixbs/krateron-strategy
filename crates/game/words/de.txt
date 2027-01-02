@@ -551,6 +551,7 @@ who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
+who.cage: Käfig
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

@@ -19,6 +19,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Ticket => ticket(note),
         Who::Harp => harp(note),
         Who::Kettle => kettle(note),
+        Who::Cage => cage(note),
     }
 }
 
@@ -284,5 +285,29 @@ fn kettle(note: u8) -> Vec<f64> {
         }
     }
     tone(&mut tape, 0.0, 0.17, |_| low / 2.0, |t| 0.3 * (t / 0.02).min(1.0) * fade(t / 0.05));
+    tape
+}
+
+/// Thin wire, touched in a whisper: a breath, a tone that beats, one above it that does not fit, and an echo. 412 to
+/// 1980 Hz in the one scale.
+fn cage(note: u8) -> Vec<f64> {
+    let mut tape = tape(0.34);
+    let step = usize::from(note) + 2;
+    let pitch = 330.0 * f64::from(1 << (step / 5)) * SCALE[step % 5];
+    hiss(&mut tape, 0.0, 0.14, 0.0, |t| 1.6 * (t / 0.02).min(1.0) * fade(t / 0.035));
+    band(&mut tape, 1900.0, 2.5);
+    for (ratio, share, length) in [(1.0, 0.5, 0.07), (2.76, 0.2, 0.035), (1.007, 0.3, 0.09)] {
+        // Above that it would be shrill.
+        if pitch * ratio < 3_600.0 {
+            tone(
+                &mut tape,
+                0.01,
+                0.33,
+                |_| pitch * ratio,
+                |t| share * (t / 0.004).min(1.0) * fade(t / length),
+            );
+        }
+    }
+    echo(&mut tape, 0.13, 0.35, 0.5);
     tape
 }
