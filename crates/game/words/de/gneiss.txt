@@ -2,9 +2,9 @@
 galaxy.gneiss: Gneis
 galaxy.gneiss.loss.1.officer: Das Haus geht an das andere Formular. Widerspruch ist innerhalb von vierzig Jahren möglich.
 
-planet.97: Die Schlüsselausgabe
+planet.97: Das Schlüsselamt
 planet.97.card: Das falsche Formular ist hier|richtig. Und der Schlüssel?
-planet.97.start.1.officer: Willkommen bei der Schlüssel~ausgabe. Ihr Formular, bitte.
+planet.97.start.1.officer: Willkommen im Schlüsselamt. Ihr Formular, bitte.
 planet.97.start.2.ring: Wir haben nur dieses. An Ihrem letzten Tor hieß es, das sei das falsche.
 planet.97.start.3.officer: Für das Tor, ja. Hier ist es das richtige. Ihr Schlüssel: eine Festung in den Dünen, für das Tauschjahr.
 planet.97.start.4.hood: Das hier ist eine Festung im Moos. Und da ist jemand drin.
@@ -64,7 +64,7 @@ planet.99.hardstart.1.officer: Wir haben das Schloss versetzt. Es ist jetzt drin
 planet.99.hardstart.2.ring: Um hinten aufzuschließen, müssen wir also erst vorn hinein. Und seine Einheiten stehen an beiden Türen.
 planet.99.visit.1.officer: Vorn zu, hinten offen.|Das steht jetzt in den Akten.
 
-planet.100: Der richtige Schlüssel
+planet.100: Der Schlüssel
 planet.100.card: Eine Festung in den Dünen und|der letzte Schlüssel am Brett.
 planet.100.start.1.officer: Der letzte Schlüssel am Brett. Wenn der nicht passt, haben wir keinen mehr. Dafür gibt es ein Formular.
 planet.100.start.2.ring: Eine Festung in den Dünen. Ausnahmsweise passt der Boden zum Haus.

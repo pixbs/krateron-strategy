@@ -8,8 +8,8 @@ use planet::build::world::{Dress, Look, Looks, Race};
 use planet::{Colours, Home};
 use rivals::Mind;
 use rules::{
-    Command, Cover, Event, Forecast, Free, Goal, Level, Purchase, Rank, Realm, Refusal, Rival, Seen, Side,
-    Skill, State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, lacks_ore,
+    Command, Cover, Event, Fog, Forecast, Free, Goal, Level, Purchase, Rank, Realm, Refusal, Rival, Seen,
+    Side, Skill, State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, lacks_ore,
     learnable, living, needs, planets, price, range, reach, realms, seen, useful,
 };
 
@@ -71,6 +71,8 @@ pub struct Table {
     pub looks: [Look; 3],
     /// What wins: a share of the land, or holding out.
     pub goal: Goal,
+    /// The planet lies in fog.
+    pub fog: bool,
 }
 
 /// What wins in free play as long as nothing else is chosen.
@@ -79,7 +81,7 @@ pub const LAND: Goal = Goal::Land { percent: 60, turns: 3 };
 impl Default for Table {
     fn default() -> Self {
         let looks = [Race::Keep, Race::Saucer, Race::Tether].map(Look::from);
-        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, goal: LAND }
+        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, goal: LAND, fog: false }
     }
 }
 
@@ -93,7 +95,8 @@ impl Table {
     pub(crate) fn terms(&self, own: Look, home: Home) -> Terms {
         let [yellow, green, blue] = self.looks;
         let scenery = Scenery { looks: [own, yellow, green, blue], home, ..Scenery::default() };
-        Terms { seats: Some(self.seats), goal: Some(self.goal), scenery, ..Terms::default() }
+        let Self { seats, goal, fog, .. } = *self;
+        Terms { seats: Some(seats), goal: Some(goal), fog, scenery, ..Terms::default() }
     }
 }
 
@@ -104,6 +107,8 @@ pub(crate) struct Terms {
     pub seats: Option<[Seat; 3]>,
     /// What wins, in place of what the level says.
     pub goal: Option<Goal>,
+    /// It lies in fog, also where the level does not say so.
+    pub fog: bool,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -289,7 +294,7 @@ pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) 
         Some(_) => shared.save.free_scenery(level),
         None => scenery(played(level, hard)).with(shared.save.look),
     };
-    begin_with(shared, number, Terms { seats: None, goal: None, hard, easier, found, scenery })
+    begin_with(shared, number, Terms { hard, easier, found, scenery, ..Terms::default() })
 }
 
 /// The same, where it is known how it begins.
@@ -375,6 +380,9 @@ impl Match {
         }
         if let Some(found) = &terms.found {
             state.own_skills[PLAYER as usize] = Some(found.clone());
+        }
+        if terms.fog {
+            Fog::lay(&mut state);
         }
         let mut new = Match {
             knew: state.learnt[PLAYER as usize].len(),

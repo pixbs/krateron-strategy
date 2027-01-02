@@ -185,7 +185,9 @@ impl Stage {
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(globe(stands), state.n, places, ids, middle)
+        let mut stage = Self::with(globe(stands), state.n, places, ids, middle);
+        stage.veil(state);
+        stage
     }
 
     /// The look of a level that cannot be played yet.
@@ -257,11 +259,16 @@ impl Stage {
         self.globe.play(stands, marks, moves);
     }
 
-    fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
-        let state = &*fog::known(state);
+    /// The clouds over all that the player does not see.
+    fn veil(&mut self, state: &State) {
         let veil = fog::veil(state);
         let veil: Vec<_> = self.ids.iter().filter_map(|id| veil.get(*id).copied()).collect();
         self.globe.veil(&veil);
+    }
+
+    fn turned(&mut self, state: &State, marks: &Marks) -> (Vec<Stand>, Marks) {
+        let state = &*fog::known(state);
+        self.veil(state);
         let stands = self.ids.iter().map(|id| stand(state, *id)).collect();
         let runs = |id: &TileId| {
             let tile = &state.tiles[*id];

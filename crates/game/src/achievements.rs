@@ -70,8 +70,8 @@ impl Save {
             ("land", is_whole(game.state())),
             ("late", game.was_late()),
             ("moved", game.tally().bases > 0),
-            ("hold", matches!(first.goal, Goal::Hold(_))),
-            ("fog", first.fog.is_some()),
+            ("hold", matches!(game.terms().goal.unwrap_or(first.goal), Goal::Hold(_))),
+            ("fog", game.terms().fog || first.fog.is_some()),
             ("rivals3", free.is_some_and(|free| free.rivals == 3)),
             ("sharp3", free.is_some() && is_sharp),
         ];
@@ -133,7 +133,7 @@ mod tests {
     use rules::{Galaxy, Level, Skill, read_levels};
 
     use super::*;
-    use crate::match_::Terms;
+    use crate::match_::{LAND, Terms};
     use crate::place::Shared;
     use crate::{Game, Input, words::word};
 
@@ -348,6 +348,15 @@ mod tests {
         assert_eq!(of(LEVEL), [0, 0]);
         assert_eq!(of(&LEVEL.replace("land 100 turns 3", "hold 4")), [1, 0]);
         assert_eq!(of(&format!("{LEVEL}\nfog")), [0, 1]);
+        // In free play the table asks for it.
+        let free = Free { size: 4, rivals: 1, sharp: 1, planet: 1 }.level();
+        for (goal, fog, done) in
+            [(LAND, false, [0, 0]), (LAND, true, [0, 1]), (Goal::Hold(20), false, [1, 0])]
+        {
+            let (goal, mut save) = (Some(goal), Save::default());
+            save.note_win(&Match::with(&free, Terms { goal, fog, ..Terms::default() }), &free);
+            assert_eq!(["hold", "fog"].map(|id| far(&save, id)), done);
+        }
     }
 
     #[test]
