@@ -173,9 +173,7 @@ impl Play {
         // The planet lies as at the start of its level, however far the match is.
         let (first, scenery) = match self.begin.take() {
             None => return,
-            Some(Begin::Left) => {
-                return self.again(shared);
-            }
+            Some(Begin::Left) => return self.again(shared),
             Some(Begin::Told(game)) => {
                 shared.save.playing = Some(*game);
                 return self.again(shared);
