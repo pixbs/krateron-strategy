@@ -143,8 +143,8 @@ struct Figure {
 /// Two are drawn from it.
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
-/// In the order of [`Who`].
-static FIGURES: [Figure; 14] = [
+/// In the order of [`Who`], and its last one counts them: two that come at once are a conflict, no wrong number.
+static FIGURES: [Figure; Who::Cage as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
