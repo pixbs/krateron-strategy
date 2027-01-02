@@ -616,13 +616,15 @@ fn play_weeks(games: u32) -> Outcome {
 
 /// Size, rivals and how sharp they are on a planet of the open sky: a step farther on the ladder every second galaxy, and
 /// the later ones of a galaxy and of a system are farther. Where all has to be taken they are fewer and not the sharpest,
-/// or it takes too long. The smallest planet has no room for the panels where energy wins.
+/// or it takes too long. The smallest planet has no room for the panels where energy wins, and not with four sides. In fog
+/// the sharpest win too often.
 fn kind(place: Place) -> (u32, u32, u32) {
     let far = place.galaxy.min(8) / 2 + u32::from(place.system > 0) + place.system / 3 + 2 * place.planet;
     let (size, rivals, sharp) = LADDER[(far as usize).min(LADDER.len() - 1)];
     match place.wish().aim {
         Aim::Base => (size.min(5), rivals.min(2), 2),
-        Aim::Energy => (size.max(5), rivals, sharp),
+        Aim::Energy => (size.max(5), rivals.min(2), sharp),
+        _ if place.wish().fog => (size, rivals, 2),
         _ => (size, rivals, sharp),
     }
 }

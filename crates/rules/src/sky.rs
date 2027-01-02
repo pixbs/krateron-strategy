@@ -64,7 +64,7 @@ pub struct Wish {
     ground: &'static str,
     /// Who lives there.
     people: &'static str,
-    fog: bool,
+    pub fog: bool,
 }
 
 struct Theme {
