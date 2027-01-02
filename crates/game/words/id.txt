@@ -556,6 +556,7 @@ who.kettle: Ceret
 who.lamp: Lentera
 who.bellows: Ububan
 who.level: Waterpas
+who.needle: Jarum
 who.plug: Colokan
 
 # SCREEN READER

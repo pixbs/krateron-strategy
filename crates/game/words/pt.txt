@@ -588,6 +588,7 @@ who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
 who.level: Nível
+who.needle: Agulha
 who.plug: Plugue
 
 said.unit: unidade, patente {rank}

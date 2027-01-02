@@ -588,6 +588,7 @@ who.kettle: Teekessel
 who.lamp: Laterne
 who.bellows: Blasebalg
 who.level: Wasserwaage
+who.needle: Nadel
 who.plug: Stecker
 
 # SCREEN READER

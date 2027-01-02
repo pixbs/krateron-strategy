@@ -667,6 +667,7 @@ who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
 who.level: Ватерпас
+who.needle: Игла
 who.plug: Штекер
 
 # SCREEN READER

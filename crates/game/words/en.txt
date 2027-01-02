@@ -743,6 +743,8 @@ who.lamp: Lamp
 who.bellows: Bellows
 # The tool of a builder: a bar with a bubble in a glass. Not a level of a game, not a pair of scales. He.
 who.level: Level
+# The needle of a gramophone, not one to sew with. He.
+who.needle: Needle
 # The plug at the end of a cord, in an old telephone exchange. It.
 who.plug: Plug
 

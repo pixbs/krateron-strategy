@@ -20,6 +20,7 @@ The figures of the stories:
 | Lamp | the keeper of a lighthouse | the lantern of a lighthouse on a seaman's jumper, the voice in the beam that falls inwards on his book | Jet |
 | Bellows | the smith | the bellows of a forge on shoulders of heavy plate, the voice in the folds of the leather | Clay |
 | Level | a surveyor | a spirit level of an old instrument on its tripod: a bent glass on a ruled bar, the voice in the bubble | Chalk |
+| Needle | a collector of sounds | the sound box of an old gramophone on its bent arm, over a record. The voice stands in the groove under the needle | Quartz |
 | Plug | an operator | a plug on its cord over an old telephone exchange, the voice is the bare wire between cord and plug | Coral |
 
 ![the figures of the stories, calm](look/calm-story.png)
@@ -70,6 +71,7 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Lamp | 45 | 15: three turns of the lens × five turns |
 | Bellows | 45 | 15: it breathes, three steps from narrow to wide × five turns |
 | Level | 40 | 10: five turns, level and tilted a little. The bubble runs to where the glass is highest, so the wave stays level |
+| Needle | 46 | 15: five turns × three of the label |
 | Plug | 40 | 10: five turns, drawn back and reaching out |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
@@ -97,6 +99,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Lamp | 18 | 11 | 3 | 6 | on glass, the beam in the lantern | light on fine lines of glass, it swells along them: `(.06 + .94 sin(1.05q)²) · (.35 + .65 abs(sin(.11q - 3t)))` |
 | Bellows | 26 | 13 | 4 | 6 | on glass, the leather between the boards | gusts that run to the nozzle, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
 | Level | 22 | 6.5 | 0 | 3 | on glass, the bubble | a rule. One column of three is a mark, each fifth mark a long one, the rest .7 as high. They rise by quarters, from the middle to both ends alike: `i = abs(2q)`, `abs(sin(.25i - 6t)) · (.65 + .35 abs(sin(.1i + 2.3t)))` |
+| Needle | 25 | 10 | 3 | 6 | on glass, the record | each note bites at its front and fades behind it. They run past the needle, every two seconds it jumps back: `k = q + floor(15t - 9 floor(t/2))`, `(1 or .4) · (.1 + .9 (1 - part of k/9 after the point)^1.4 · (.4 + .6 hash(2.7 floor(k/9))))` |
 | Plug | 19 | 15 | 3 | 4 | in the open | a call that rings, then nothing, along the wire to the plug: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
@@ -146,6 +149,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 | Lamp | the low hum of a mantle lamp. At each full stop the lens clicks on |
 | Bellows | a stroke of air, and under it iron that rings low. At the end the hammer on the anvil |
 | Level | taps, dry and at once over: glass for a vowel, wood for the rest |
+| Needle | a short string out of a small horn, dust in the groove. Every 14 letters the same few notes again. After four words it skids |
 | Plug | a call that rings in the receiver, two tones close together. A click at the start and the end: it is in, it is out |
 
 ## A new character
@@ -153,7 +157,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 1. Where does the wave live? It is a part of the body, never stuck on. The best ones have no usual head.
 2. Look at a real thing: a helm, a mask, a horn. Nothing made up.
 3. Give it a file, `figures/<name>.mjs`: `yaw`, `pit`, `K` pixels to a unit, `CX`, `CY` the middle, `waves`, and `f(x, y, z, st)`, the solid. One unit is about half a head. Materials: 1 white shell, 2 glass, 3 dark cloth, 4 grey plate, 7 black, 8 lamp.
-4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
+4. Look at it at the size of a phone, beside the city. In a window of 585 × 745 the sheet leaves only its upper 145 rows of 256 in sight: the wave stands there, all of it. No movement before the look is approved.
 5. Then its poses in the same file, its wave in `crates/kit/src/character.rs`, its voice in `crates/x/src/voices.rs`. The scene `character-<name>` shows and plays all eight moods.
 
 Night, shade, glacier and snow only. No colour of a side, no human face, no eyes. One wave is blue: that of the other Ring, for its light is all that tells it from ours.

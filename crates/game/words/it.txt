@@ -587,6 +587,7 @@ who.kettle: Bollitore
 who.lamp: Lanterna
 who.bellows: Mantice
 who.level: Livella
+who.needle: Puntina
 who.plug: Spinotto
 
 said.unit: unità, grado {rank}
