@@ -1,5 +1,5 @@
 // Still pictures of the characters: modelled as solids, set into the game's four tones. node carve.mjs out.png scale a,b,c
-import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';import {STORY} from './story.mjs';
+import {Worker,isMainThread,workerData,parentPort} from 'worker_threads';import fs from 'fs';import {read,write} from './png.mjs';import {ROBOTS} from './robots.mjs';import {STORY} from './story.mjs';import {FIGURES} from './figures.mjs';
 // Twice as large as the solids are measured, 208 x 256. No picture is ever stretched.
 export const BIG=+process.env.BIG||2,W=104*BIG,H=128*BIG;
 const {hypot,abs,max,min,sin,cos,atan2,sqrt,PI,round,floor}=Math;
@@ -43,9 +43,9 @@ function helm(s,x,y,z,open){const X=abs(x);
   // neck
   add(s,cylY(x,y+1.02,z+.18,.62,.16,.05),7);add(s,cylY(x,y+1.22,z+.20,.80,.075,.03),1);add(s,cylY(x,y+1.36,z+.20,.86,.07,.03),4);
   if(!open)add(s,hose(x,y,z,[[-.52,-.72,.70],[-.74,-1.02,.74],[-.82,-1.45,.66],[-.66,-2.0,.62]],.10,7),7)}
-const DESIGN={},VIEW={};for(const[k,v]of Object.entries({...ROBOTS({sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm}),...STORY({sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm})}))DESIGN[k]=v.f,VIEW[k]=v;
+const TOOLS={sm,el,cap,box,cylX,cylY,rot,add,hose,suit,helm},DESIGN={};export const VIEW={};for(const[k,v]of Object.entries({...ROBOTS(TOOLS),...STORY(TOOLS),...Object.fromEntries(Object.entries(FIGURES).map(([n,own])=>[n,own.solid(TOOLS)]))}))DESIGN[k]=v.f,VIEW[k]=v;
 const norm=a=>{const l=hypot(...a);return a.map(v=>v/l)},dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
-const RAMP={12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9,7]],15:[[.14,0],[.36,2],[.52,4],[9,7]],9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
+const RAMP={16:[[9,7]],12:[[.20,0],[.60,2],[.78,4],[9,7]],13:[[.30,0],[.86,2],[9,7]],14:[[9,7]],15:[[.14,0],[.36,2],[.52,4],[9,7]],9:[[.17,0],[.50,2],[.62,4],[9,7]],1:[[.17,2],[.27,4],[9,7]],3:[[.36,0],[.985,2],[9,7]],4:[[.18,0],[.72,2],[9,4]],5:[[.045,0],[.36,2],[.43,4],[9,7]],6:[[.40,0],[.74,2],[9,7]],7:[[.62,0],[9,2]],8:[[9,7]],10:[[9,0]]};
 const brush=(o,mat,dep,dx=0,warp=null)=>{const put=(t,x,y)=>{x=round(x+dx);y=round(y);if(x>=0&&y>=0&&x<W&&y<H){o[y*W+x]=t;mat[y*W+x]=3}};
   let put2=put;
   // a soft curve through points; "!" after a point keeps it sharp
