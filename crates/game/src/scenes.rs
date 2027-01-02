@@ -286,14 +286,14 @@ impl Place for Grounds {
             picture.palette = colours.palette();
             for (row, (ground, globe)) in self.globes.iter_mut().enumerate() {
                 let home = Home { ground: *ground, colours };
-                for (near, zoom) in [0., 0.8].into_iter().enumerate() {
+                for (near, zoom) in [0., 0.55].into_iter().enumerate() {
                     let view = View { lon: EAST, lat: SOUTH[near], zoom, roll: 0. };
                     let mut whole = globe.paint(view, frame, 0., false, true);
                     whole.palette = picture.palette;
                     if near == 0 {
                         let [ink, _] = whole.ink();
                         let name =
-                            if home.is_unread() { format!("{}: no", home.name()) } else { home.name() };
+                            if home.is_refused() { format!("{}: no", home.name()) } else { home.name() };
                         text::line(&mut whole, &name, 3, 2, false, ink);
                     }
                     let at = 2 * row + near;
@@ -738,7 +738,7 @@ const FLAT: [&str; 30] = [
     "win",
     "play",
     "again",
-    "hard",
+    "visit",
     "map",
     "galaxies",
     "galaxy",
@@ -825,7 +825,8 @@ fn moments(picture: &mut Picture) {
     cells.put(240, 50, |cell| {
         for (i, ms) in [0.0, 40.0, 160.0, 240.0].into_iter().enumerate() {
             let place = [4 + 58 * i as i32 + motion::shake(ms), 2, 52, 46];
-            Key { sign: "hard", word: "Hard", state: key::State::Dear, ..Key::default() }.draw(cell, place);
+            Key { sign: "visit", word: "Second visit", state: key::State::Dear, ..Key::default() }
+                .draw(cell, place);
         }
     });
     cells.put(240, 20, |cell| {

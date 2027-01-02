@@ -480,6 +480,18 @@ nnnnnnnnnn
 nnnnnnnnnn
 nnnnnnnnnn
 
+visit 10 10
+....nnnn..
+....nnnnnn
+....nnnnnn
+....nnnn..
+....nn....
+....nn....
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+
 gate 10 9
 nn..nn..nn
 nnnnnnnnnn

@@ -38,7 +38,7 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
     }
 }
 
-pub(super) fn name(who: Figure) -> &'static str {
+pub(crate) fn name(who: Figure) -> &'static str {
     known(who).0
 }
 
