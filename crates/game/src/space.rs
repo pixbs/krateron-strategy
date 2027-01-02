@@ -331,7 +331,7 @@ impl Space {
             let own = match form {
                 // In a low window they have no room below each other, or their names beside the suns at the edges.
                 0 if is_low => [[-0.38, 0.], [0.38, 0.]],
-                2 if is_low => [[-0.6, 0.], [0.15, 1.]],
+                2 if is_low => [[-0.6, 0.], [0.26, 1.]],
                 _ => OWN[form],
             };
             let [free, week] = own.map(spot);
