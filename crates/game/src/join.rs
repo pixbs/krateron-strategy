@@ -386,7 +386,7 @@ mod tests {
         assert_eq!(joined(&new, &old).progress(), old.progress());
         assert_eq!((new.sky, old.sky), (10, 10));
         assert_eq!(old.coins(), new.coins() + 3, "nothing counts twice");
-        assert!(old.later == Later::default(), "{:?}", old.later);
+        assert!(old.later == Default::default(), "{:?}", old.later);
     }
 
     #[test]

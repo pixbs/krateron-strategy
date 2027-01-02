@@ -1018,6 +1018,21 @@ mod tests {
         save.win(&level).unwrap()
     }
 
+    /// There it was the last planet of Home, and who has won that one has it in the save.
+    #[test]
+    fn the_end_of_1_5_does_not_take_the_end_away() {
+        let last = planets().iter().find(|planet| planet.gives.as_deref() == Some("end")).unwrap();
+        let others = planets().iter().filter(|planet| planet.id != last.id);
+        let won: String = others.map(|planet| format!("best {} 90\n", planet.id)).collect();
+        let mut save = Save::read(&format!("map 2\nfound rank2 free end\n{won}"), &[]);
+        assert!(save.given().contains(&"free") && !save.given().contains(&"end"));
+        let mut level = last.clone();
+        level.first.winner = Some(PLAYER);
+        save.playing = Some(Match::with(&level, Terms::default()));
+        assert_eq!(save.win(last).unwrap().gives, Some("end"));
+        assert!(Save::read(&save.to_string(), &[]).given().contains(&"end"));
+    }
+
     #[test]
     fn the_open_sky_begins_after_the_last_planet_and_is_kept_in_numbers() {
         let by_hand = planets().len();
