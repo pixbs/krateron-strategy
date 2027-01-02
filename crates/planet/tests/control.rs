@@ -82,8 +82,11 @@ fn the_ground_stays_under_the_finger() {
 fn a_drag_goes_over_each_pole_and_the_ground_stays_under_the_finger() {
     for (zoom, way) in [0., 0.5, 1.].into_iter().flat_map(|zoom| [(zoom, 1.), (zoom, -1.)]) {
         let mut control = open(6, View::default());
-        control.jump(control.upright(Vec3::new(0., 0.77 * way, 0.64), zoom));
-        let (mut is_over, scale) = (false, camera(6, &control).scale);
+        let scale = camera(6, &open(6, View { zoom, ..View::default() })).scale;
+        // So far before the pole that half of the drag ends there.
+        let (before, up) = (60. / (radius(6) as f32 * scale)).sin_cos();
+        control.jump(control.upright(Vec3::new(0., up * way, before), zoom));
+        let mut is_over = false;
         let ground = |control: &Control, [x, y]: [f32; 2]| control.ground([x.into(), y.into()]).unwrap();
         control.press(1, MIDDLE[0], MIDDLE[1] - 60. * way, true);
         let held = ground(&control, [MIDDLE[0], MIDDLE[1] - 60. * way]);
@@ -92,8 +95,10 @@ fn a_drag_goes_over_each_pole_and_the_ground_stays_under_the_finger() {
             control.shift(1, to[0], to[1]);
             control.step(1. / 60.);
             let off = (ground(&control, to) - held).length() * radius(6) as f32 * scale;
-            assert!(off < 1., "zoom {zoom}, {way}, step {i}: {off} pixels off");
-            is_over |= camera(6, &control).up.y < 0.;
+            // Until it has gone ten points it may still be a tap.
+            assert!(off < 1. || i < 6, "zoom {zoom}, {way}, step {i}: {off} pixels off");
+            // It began on this side of the pole.
+            is_over |= ground(&control, MIDDLE).z < 0.;
         }
         assert!(is_over, "zoom {zoom}, {way}: {:?}", control.view());
     }
