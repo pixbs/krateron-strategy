@@ -65,6 +65,7 @@ const PARTS: &[Scene] = &[
     ("squads-rank", || Box::new(Still(|picture| strips(picture, &[(2, Pose::Growing), (3, Pose::Growing)])))),
     ("squads-lost", || Box::new(Still(|picture| strips(picture, &[(3, struck), (3, dark)])))),
     ("character-ring", || Moods::of(Who::Ring)),
+    ("character-other", || Moods::of(Who::Other)),
     ("character-pilot", || Moods::of(Who::Pilot)),
     ("character-hood", || Moods::of(Who::Hood)),
     ("character-siren", || Moods::of(Who::Siren)),
@@ -76,6 +77,7 @@ const PARTS: &[Scene] = &[
     ("character-harp", || Moods::of(Who::Harp)),
     ("character-kettle", || Moods::of(Who::Kettle)),
     ("character-lamp", || Moods::of(Who::Lamp)),
+    ("character-bellows", || Moods::of(Who::Bellows)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
@@ -692,7 +694,7 @@ fn stores(picture: &mut Picture) {
         (&[(0.6, Some(0))], &[(1.0, None)], Tone::Night),
     ];
     for (parts, goals, border) in bars {
-        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, border };
+        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, steps: 0, border };
         cells.put(220, 90, |cell| bar.draw(cell, |_, _| true));
     }
 }

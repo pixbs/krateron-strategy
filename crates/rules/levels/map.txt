@@ -26,7 +26,7 @@
 #   say start hood calm               who speaks and his mood. Several of one moment follow each other. Without a
 #                                     name it is ring, in the mood of the moment. `say start ring calm drill`: the
 #                                     planet turns to a drill of the rival
-#                                     Who: ring hood machine officer ticket lady commander siren knight pilot kettle lamp
+#                                     Who: ring hood machine officer ticket lady commander siren knight pilot kettle lamp bellows
 #                                     Moods: calm glad low thinking surprised worried angry alarm
 #                                     Moments: start claim ore skill energy dark rival base falls warn holds count
 #                                     hold win, and those below. Only ring speaks at warn, count and hold
@@ -37,6 +37,7 @@
 #                                       land 40           red has 40 % of the land or more
 #                                       base 31 falls     somebody takes the base that stands there from the start
 #                                       tile 12 taken     red takes this tile
+#                                       land 40 or round 12   whichever comes first
 #                                     Then, one thing in a line. Lines with the same `when` happen at once, in whatever
 #                                     order they stand:
 #                                       spires 12 14      they grow on free tiles
@@ -52,7 +53,9 @@
 #                                       nothing           somebody only speaks
 #   say midway machine calm           what is said then: `midway` with the first `when` of the planet, `midway2` with the
 #                                     second, `midway3` with the third. The planet turns to the place first
-#   wave 4 blue rank1 12 14           when round 4 begins these units stand there, as with `when`. Nobody speaks of it
+#   wave 4 blue rank1 12 14           when round 4 begins these units stand there, as with `when`. Nobody speaks of it, but a
+#                                     mark shows it a round before. Who stands there first keeps it out
+#   goal hold 12                      a base of red still stands after 12 rounds. Its `par` is 13 by itself
 #   say again hood calm               in place of `start` on a planet that was won
 #   say hardstart hood worried        in place of `start` on the second visit, which is hard. No `hard` before it
 #   say visit hood calm               one line in place of the card of a planet that was won, by who lives there
@@ -62,6 +65,7 @@
 #   fog                               it lies in fog, for the player and for the rivals
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
 #   race yellow saucer keep           the buildings of the first race, the units of the second
+#   race red fortress                 the player lives in that house on this planet. His units stay as they are
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
 #                                     home of the first rival that is not basalt decides
 #   colours sand                      its colours, by the same words, or deep, ash, ink, violet, rust, brass, copper,
@@ -72,7 +76,8 @@
 #                                     word. Where a side, a rank or a moment comes next, that is the same too:
 #                                     `hard blue rank1 4` leaves the tiles of blue and its other units as they are.
 #                                     No such line: it is one more. All hard lines may stand in any order. One line
-#                                     `hard when` takes the place of all lines `when`, and so does `hard wave`
+#                                     `hard when` takes the place of all lines `when`, and so does `hard wave`.
+#                                     `hard when never`: nothing happens
 #
 # Played hard, every rival is one step sharper by itself. A `hard rival` line is taken as it stands.
 

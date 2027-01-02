@@ -5,8 +5,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::{self, Write as _};
 
-use planet::Home;
 use planet::build::world::{Dress, Look, Race};
+use planet::{Colours, Home};
 use rules::{Command, FREE, Free, GIFTS, Galaxy, Level, Skill, State, galaxies, planets, weekly};
 
 use crate::achievements::Feats;
@@ -102,6 +102,8 @@ pub struct Settings {
     pub motion: Option<bool>,
     /// Speed of the rival, 1 to 3.
     pub rival: u8,
+    /// The camera goes to each of his moves.
+    pub follow: bool,
     /// None: that of the system.
     pub language: Option<&'static str>,
     /// Each match tells all of its planet again.
@@ -117,6 +119,7 @@ impl Default for Settings {
             music: true,
             motion: None,
             rival: 1,
+            follow: true,
             language: None,
             retold: false,
             service: None,
@@ -201,6 +204,7 @@ impl Save {
                     let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
                     save.settings.rival = speed.unwrap_or(Settings::default().rival);
                 }
+                ("follow", _) => save.settings.follow = value != "off",
                 ("language", _) => {
                     save.settings.language = languages().find(|language| *language == value);
                 }
@@ -239,6 +243,9 @@ impl Save {
                 save.choose(ware.skin);
             }
         }
+        let mixed =
+            chosen.split(' ').filter_map(|word| Colours::named(word.strip_prefix("colours-")?)).next_back();
+        save.home.colours = mixed.filter(|one| save.has_colours(*one)).unwrap_or(save.home.colours);
         let words = || found.iter().flat_map(|words| words.split_whitespace());
         save.parts = GIFTS.into_iter().filter(|part| words().any(|word| word == *part)).collect();
         let is_known =
@@ -466,7 +473,19 @@ impl Save {
             Skin::Units(units) => self.look.units = units,
             Skin::Buildings(buildings) => self.look.buildings = buildings,
             Skin::Planet(home) => self.home = home,
+            Skin::Colours(colours) => self.home.colours = colours,
         }
+    }
+
+    /// Those of ice are there for nothing, those of a race come with its planet.
+    pub fn has_colours(&self, colours: Colours) -> bool {
+        let gives = |ware: &&Ware| match ware.skin {
+            Skin::Planet(home) => home.colours == colours,
+            Skin::Colours(one) => one == colours,
+            _ => false,
+        };
+        colours == Colours::default()
+            || WARES.iter().filter(gives).any(|ware| self.bought.contains_key(ware.name))
     }
 
     /// Whether it is the one that is chosen.
@@ -474,7 +493,8 @@ impl Save {
         match skin {
             Skin::Units(units) => self.look.units == units,
             Skin::Buildings(buildings) => self.look.buildings == buildings,
-            Skin::Planet(home) => self.home == home,
+            Skin::Planet(home) => self.home.ground == home.ground,
+            Skin::Colours(colours) => self.home.colours == colours,
         }
     }
 
@@ -506,13 +526,16 @@ impl Save {
         u32::from(best || hard) * coins + u32::from(hard)
     }
 
-    /// The skills among it, in the order of the tree.
+    /// The skills among it, in the order of the tree. Each brings those before it in its chain: the galaxy that gives
+    /// them may have been left out.
     pub fn found(&self) -> Vec<Skill> {
         if let Some(skills) = &self.tested.skills {
             return skills.clone();
         }
         let given = self.given().into_iter().filter_map(|word| word.parse().ok());
-        given.chain(self.kept.iter().copied()).collect::<BTreeSet<Skill>>().into_iter().collect()
+        let whole = |skill| std::iter::successors(Some(skill), |skill: &Skill| skill.before());
+        let found: BTreeSet<Skill> = given.chain(self.kept.iter().copied()).flat_map(whole).collect();
+        found.into_iter().collect()
     }
 
     /// Ends the match on this level, if the player has won it, and keeps all it brought.
@@ -751,6 +774,7 @@ impl fmt::Display for Save {
         writeln!(f, "music {}", word(self.settings.music))?;
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
+        writeln!(f, "follow {}", word(self.settings.follow))?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;
@@ -767,8 +791,11 @@ impl fmt::Display for Save {
         if let Some((language, words)) = &self.said {
             writeln!(f, "said {language} {}", words.join(" "))?;
         }
-        let chosen = WARES.iter().filter(|ware| self.uses(ware.skin)).map(|ware| ware.name);
-        write_list(f, "chosen", chosen)?;
+        let is_colours = |ware: &&Ware| matches!(ware.skin, Skin::Colours(_));
+        let chosen = WARES.iter().filter(|ware| !is_colours(ware) && self.uses(ware.skin));
+        let mixed =
+            (self.home != self.home.ground.home()).then(|| format!("colours-{}", self.home.colours.name()));
+        write_list(f, "chosen", chosen.map(|ware| ware.name.to_owned()).chain(mixed))?;
         f.write_str(&self.progress())?;
         for (key, game) in [("left", &self.aside), ("match", &self.playing)] {
             game.iter().try_for_each(|game| write_match(f, key, game))?;
@@ -838,7 +865,6 @@ mod tests {
     use super::*;
     use crate::match_::begin;
     use crate::place::Shared;
-    use planet::Colours;
     use rules::{Side, campaign, read_levels};
 
     const LEVEL: &str = "level 18
@@ -981,8 +1007,16 @@ mod tests {
             save.choose(ware.skin);
             let read = Save::read(&save.to_string(), &[]);
             assert_eq!((read.look, read.home), (save.look, save.home), "{}", ware.name);
-            assert!(read.uses(ware.skin) && galaxies().iter().any(|galaxy| galaxy.id == ware.after));
+            assert!(read.uses(ware.skin), "{}", ware.name);
+            let is_later = matches!(ware.skin, Skin::Colours(_));
+            assert!(is_later || galaxies().iter().any(|galaxy| galaxy.id == ware.after), "{}", ware.name);
         }
+        let mix =
+            |more: &str| read(&format!("chosen saucer-planet colours-lava\nbought saucer-planet 4\n{more}"));
+        let mixed = mix("bought keep-planet 4\n");
+        assert_eq!(mixed.home, Home { colours: Colours::Lava, ..Home::MOSS });
+        assert_eq!(Save::read(&mixed.to_string(), &[]).home, mixed.home);
+        assert_eq!(mix("").home, Home::MOSS, "the colours of a planet that was not bought");
     }
 
     #[test]
@@ -1166,7 +1200,7 @@ mod tests {
 
     #[test]
     fn nobody_loses_a_skill_whose_planet_gives_another_now() {
-        use Skill::{Panels, Rank2};
+        use Skill::{Landing, Panels, Ram, Rank2, Walk};
         let found = |text: &str| Save::read(text, &campaign()).found();
         let state = &planets()[0].first;
         for won in ["best 31 90\n", "hard 31 90\n", &format!("won 1\n{state}.\n")] {
@@ -1175,6 +1209,7 @@ mod tests {
         }
         assert_eq!(found("best 31 90\nbest 32 90\n"), [Rank2, Panels]);
         assert_eq!(found(""), []);
+        assert_eq!(found("found landing\n"), [Walk, Ram, Landing], "with all before it in its chain");
         let new = Save { best: [(31, 90)].into(), ..Save::default() };
         assert_eq!(found(&new.to_string()), [Rank2], "who begins now finds the panels on Garni");
     }
