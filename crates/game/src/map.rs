@@ -1353,13 +1353,11 @@ impl Map {
                     one
                 };
                 let rooms = if galaxy >= free { &[LEAST, NARROW, SAYS, 0][..] } else { &[SAYS, NARROW] };
-                let others = rooms.iter().flat_map(|&room| {
-                    [0, -3, 3, -6, 6, -9, 9, -12, 12, -15, 15, -18, 18]
-                        .map(|by| (room, false, by))
-                        .into_iter()
-                        .chain([(room, true, 0)])
-                });
-                let others = others.chain([(SAYS, false, -24), (SAYS, false, 24)]);
+                // The nearest first.
+                let steps = [0, -3, 3, -6, 6, -9, 9, -12, 12, -15, 15, -18, 18, -21, 21, -24, 24];
+                let others = rooms
+                    .iter()
+                    .flat_map(|&room| steps.map(|by| (room, false, by)).into_iter().chain([(room, true, 0)]));
                 if let Some(other) = others.map(aside).find(|one| is_free(&labels, one)) {
                     labels[galaxy] = other;
                 }
