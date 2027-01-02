@@ -653,7 +653,7 @@ colours.rose: Rose
 colours.bone: Bone
 colours.mint: Mint
 colours.ember: Ember
-colours.garnet: Garnet red
+colours.garnet: Dark red
 # In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
 store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.

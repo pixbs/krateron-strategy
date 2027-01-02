@@ -227,7 +227,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | Tuff to Granite, 21 planets | 46 | units 6, buildings 10 and planet 4 of five races | 100 |
 | Jet, Slate, Mica, Pyrite, Pumice, Onyx | 2 or more a planet | deep blue, ash, ink, violet, rust, brass: 12 each | 72 |
 | Salt, Chalk, Opal, Jasper, Gneiss, Quartz | 2 or more a planet | copper, rose, bone and mint: 18 each | 72 |
-| Marble, Clay, Agate, Coral, Garnet, Krateron | 2 or more a planet | ember and garnet red: 24 each | 48 |
+| Marble, Clay, Agate, Coral, Garnet, Krateron | 2 or more a planet | ember and dark red: 24 each | 48 |
 
 - The map shows the coins that can be spent, the receipt all that were earned. A tap on the coins of the map leads to the store, and from there back to the map as it was: `docs/interface.md`, "The store". `Save::buy` is the only way to buy: it asks for the coins, the galaxy, and whether it is there already.
 - The save keeps by name what was bought, what was paid and what is chosen.

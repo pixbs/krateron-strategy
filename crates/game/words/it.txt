@@ -504,6 +504,26 @@ key.store: Negozio
 store.units: Unità
 store.buildings: Edifici
 store.planet: Pianeta
+store.colours: Colori
+colours.ice: Ghiaccio
+colours.pearl: Madreperla
+colours.moss: Muschio
+colours.lava: Lava
+colours.sand: Sabbia
+colours.moor: Torbiera
+colours.deep: Blu profondo
+colours.ash: Cenere
+colours.ink: Inchiostro
+colours.violet: Viola
+colours.rust: Ruggine
+colours.brass: Ottone
+colours.copper: Rame
+colours.rose: Rosa
+colours.bone: Osso
+colours.mint: Menta
+colours.ember: Brace
+colours.garnet: Granata
+store.unfit: Non si abbina a questo suolo
 store.buy: Compra
 store.use: Usa
 store.in-use: In uso

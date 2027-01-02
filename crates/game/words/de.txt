@@ -503,6 +503,26 @@ key.store: Shop
 store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
+store.colours: Farben
+colours.ice: Eis
+colours.pearl: Perlmutt
+colours.moss: Moos
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Tiefblau
+colours.ash: Asche
+colours.ink: Tinte
+colours.violet: Violett
+colours.rust: Rost
+colours.brass: Messing
+colours.copper: Kupfer
+colours.rose: Rose
+colours.bone: Knochen
+colours.mint: Minze
+colours.ember: Glut
+colours.garnet: Granatrot
+store.unfit: Passt nicht zu diesem Boden
 store.buy: Kaufen
 store.use: Wählen
 store.in-use: Gewählt

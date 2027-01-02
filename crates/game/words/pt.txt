@@ -505,6 +505,26 @@ key.store: Loja
 store.units: Unidades
 store.buildings: Edifícios
 store.planet: Planeta
+store.colours: Cores
+colours.ice: Gelo
+colours.pearl: Madrepérola
+colours.moss: Musgo
+colours.lava: Lava
+colours.sand: Areia
+colours.moor: Brejo
+colours.deep: Azul intenso
+colours.ash: Cinzas
+colours.ink: Tinta
+colours.violet: Violeta
+colours.rust: Ferrugem
+colours.brass: Latão
+colours.copper: Cobre
+colours.rose: Rosa
+colours.bone: Osso
+colours.mint: Menta
+colours.ember: Brasa
+colours.garnet: Grená
+store.unfit: Não combina com este solo
 store.buy: Comprar
 store.use: Usar
 store.in-use: Em uso

@@ -473,6 +473,26 @@ key.store: Toko
 store.units: Unit
 store.buildings: Gedung
 store.planet: Planet
+store.colours: Warna
+colours.ice: Es
+colours.pearl: Mutiara
+colours.moss: Lumut
+colours.lava: Lava
+colours.sand: Pasir
+colours.moor: Rawa
+colours.deep: Safir
+colours.ash: Abu
+colours.ink: Tinta
+colours.violet: Violet
+colours.rust: Karat
+colours.brass: Kuningan
+colours.copper: Tembaga
+colours.rose: Mawar
+colours.bone: Tulang
+colours.mint: Mint
+colours.ember: Bara
+colours.garnet: Delima
+store.unfit: Tak cocok dengan tanah ini
 store.buy: Beli
 store.use: Pakai
 store.in-use: Dipakai
