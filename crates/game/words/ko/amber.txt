@@ -13,6 +13,11 @@ planet.51.claim.1.officer: 선 뒤에서 기다려 주십시오. 선 뒤에서!
 planet.51.win.1.officer: 이렇게 그냥 들어오시면 안 됩니다.
 planet.51.win.2.ring: 벌써 들어왔습니다.
 planet.51.win.3.officer: 그러시면 창구로 가 주십시오. 아무 창구나 괜찮습니다.
+planet.51.again.1.officer: 또 뵙습니다. 허가증을 보여 주십시오. "벌써 들어왔습니다"는 허가증이 아닙니다.
+planet.51.hardstart.1.officer: 또 오셨군요. 그 뒤로 선에 규칙이 생겼습니다. 경비도 둘 늘었습니다.
+planet.51.hardstart.2.ring: 무슨 규칙입니까?
+planet.51.hardstart.3.officer: 선 뒤에서 기다려 주십시오. 원래 있던 규칙입니다. 이번에 문서로 만들었습니다.
+planet.51.visit.1.officer: 고객님의 입국이 기록되었습니다.|분류: 기다리지 않으심.
 
 planet.36: 1번 창구
 planet.36.card: 1번 창구에서 도장 받기.|책상은 둘, 담당자는 하나.
@@ -24,6 +29,11 @@ planet.36.win.1.ticket: 도장 찍어 드렸습니다. 2번 창구에는 말씀�
 planet.36.win.2.hood: 나 펜 하나 가져왔어.
 planet.36.win.3.ring: 도로 갖다 놔.
 planet.36.win.4.hood: 두 자루 다?
+planet.36.again.1.ticket: 1번 창구입니다. 고객님 도장은 1회 방문용입니다. 이번이 2회째입니다.
+planet.36.hardstart.1.ticket: 1번 창구입니다. 그날 이후 펜 두 자루가 없습니다. 이제 책상마다 담당자가 둘입니다.
+planet.36.hardstart.2.ticket: 한 명은 도장을 찍고, 한 명은 펜을 지킵니다.
+planet.36.hardstart.3.hood: 진짜 좋은 펜이었단 말이야.
+planet.36.visit.1.ticket: 1번 창구, 펜 두 자루 부족.|신고는 펜으로 써 주십시오.
 
 planet.37: 2번 창구
 planet.37.card: 2번 창구에서 도장 받기.|줄을 두 번 선다.
@@ -34,6 +44,11 @@ planet.37.start.4.ring: 기지가 둘이면 광석도 두 배예요. 우리 땅�
 planet.37.win.1.ticket: 창구를 통째로 가져가셨습니다. 그런 경우의 양식은 없습니다.
 planet.37.win.2.hood: 그럼 만들어.
 planet.37.win.3.ticket: 새 양식이라니. 이날을 몇 년이나 기다렸습니다.
+planet.37.again.1.ticket: 2번 창구입니다. 또 오셨군요. 이번에는 1번 창구에서 보내서 오셨습니까?
+planet.37.hardstart.1.ticket: 2번 창구입니다. 창구를 가져가시려면 새 양식이 필요합니다. 여기서 드립니다.
+planet.37.hardstart.2.hood: 그러니까 창구를 가져갈 양식을 받으려면 창구를 가져가야 하는 거네.
+planet.37.hardstart.3.ticket: 맞습니다. 양식을 만든 담당자들은 승진했습니다. 이제 랭크 2를 배웠습니다.
+planet.37.visit.1.ticket: 새 양식: 창구 인수서.|사용 1건. 감사합니다.
 
 planet.35: 마지막 관문
 planet.35.card: 다음 별들로 가는 관문.|랭크 3 하나가 막고 있다.
@@ -48,3 +63,7 @@ planet.35.win.3.hood: 고리, 숨 쉬어.
 planet.35.win.4.ring: 나는 숨 안 쉬어.
 planet.35.win.5.officer: 맞는 양식은 1번 창구에서 드립니다.
 planet.35.win.6.ring: 관문이 열렸어요. 앞장서 주세요. 다른 양식이 또 나오기 전에요.
+planet.35.again.1.officer: 또 오셨군요. 고객님은 9215번입니다. 번호를 부를 때까지 기다려 주십시오.
+planet.35.hardstart.1.officer: 관문을 닫는 양식이 없어 랭크 3 둘을 세웠습니다. 거의 닫힌 셈입니다.
+planet.35.hardstart.2.ring: 랭크 3이 둘이고, 저쪽 광석도 늘었어요. 하나가 턴마다 전기 2, 광석 1을 먹어요.
+planet.35.visit.1.officer: 관문은 열려 있습니다.|닫는 양식이 없습니다.

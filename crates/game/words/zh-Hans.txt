@@ -447,9 +447,9 @@ week.ready: 今天的机会还在
 week.is-open: 有一局没打完
 week.best: 你本周的最高分：{score}
 week.last: 你上周的最高分：{score}
-week.new: 大家同玩一颗星球
+week.new: 流浪星球，大家玩的是同一颗
 week.a-day: 每天一次机会。取最高得分。
-week.ends: {days}天后结束。
+week.ends: 再过{days}天，它就飘远了。
 week.next: {hours}小时后可再试一次。
 week.open ago=0: 今天的这局还没打完。
 week.open ago=1: 昨天的那局还没打完。

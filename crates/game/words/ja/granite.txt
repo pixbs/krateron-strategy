@@ -13,6 +13,10 @@ planet.40.start.2.ring: 塔は、そのマスと隣のマスを守る。すき�
 planet.40.claim.1.commander: すばらしい。今のを記録せよ。
 planet.40.win.1.commander: 1ページ目が埋まりました。もう一度、今度はゆっくりお願いできますか。
 planet.40.win.2.ring: お断りします。
+planet.40.again.1.commander: またですか。すばらしい。今度こそ、ゆっくりお願いします。次のページです。
+planet.40.hardstart.1.commander: お戻りですね。前と同じようにどうぞ。手帳の者は鍛錬し、書く速さは倍です。
+planet.40.hardstart.2.ring: 司令官も賢くなり、ランク2も習得できる。ただし、鉱石は手帳に消えた。
+planet.40.visit.1.commander: 毎晩、1ページ目を読んでいます。|すき間のところが、好きでして。
 
 planet.44: 裏口
 planet.44.card: 広い道は、壁が守っている。|細い道は、誰も守っていない。
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: それは……ありなのですか。
 planet.44.win.1.commander: 百年分の壁です。それが、ぜんぶ表側に。
 planet.44.win.2.ring: 次の壁をどこに築くか、これでおわかりでしょう。
 planet.44.win.3.commander: もう百年分の仕事ができました。感謝いたします。
+planet.44.again.1.commander: また裏口ですか。あれから確かめました。ありだそうです。……残念です。
+planet.44.hardstart.1.commander: 裏口はご勘弁を。新しい壁はまだ石ひとつの高さです。あと九十九年要ります。
+planet.44.hardstart.2.commander: 今は裏口に精鋭が立っております。ランク2です。どうか押さないでください。
+planet.44.hardstart.3.ring: 歩く壁だ。しかもランク2。そして鉱石は、どちらも前より少ない。
+planet.44.visit.1.commander: 裏の壁に着手いたしました。|石ひとつ。急ぎはしません。
 
 planet.41: 本丸
 planet.41.card: 高い塔は電力を食う。|パネルと土地が養っている。
@@ -37,3 +46,8 @@ planet.41.win.4.ring: 質問はひとつだけです。壁を破った本人に�
 planet.41.win.5.commander: どの壁が、いちばんお気に召しましたか。
 planet.41.win.6.hood: 何も言わないよ。いつものことなんだ。
 planet.41.win.7.commander: 言葉もない、と。記録せよ。
+planet.41.again.1.commander: また本丸ですね。よくお休みになれましたか。我々は楽しみで寝ておりません。
+planet.41.hardstart.1.commander: お戻りですね。質問があと89ページ。それとも、また攻めていただけますか。
+planet.41.hardstart.2.hood: 何も言わないね。「攻める」ってことだよ。
+planet.41.hardstart.3.commander: すばらしい。我々はランク2を習得済み。公平に、鉱石をお届けしました。
+planet.41.visit.1.commander: お答えは、額に入れました。|実に、きれいなページです。
