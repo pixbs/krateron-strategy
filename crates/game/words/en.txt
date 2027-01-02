@@ -320,7 +320,7 @@ base.gives-both: Gives 1 ore and 1 energy a turn.
 base.gives-ore: Gives 1 ore a turn.
 base.seat: The seat of your land.
 base.units: Units come from here.
-base.new-unit: On your land it can still move. On new land it has moved.
+base.new-unit: A new unit on your land can still move. On new land it has moved.
 # In place of base.new-unit, for who has the skill Landing. "It": the new unit.
 base.lands: On your land and on new land it can still move.
 panels.text: Give {energy} energy a turn.
@@ -365,34 +365,42 @@ climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.
 starves.name: Too little energy
-starves.text units=one: {units} unit goes dark at the end of this turn.
-starves.text: {units} units go dark at the end of this turn.
+starves.text units=one: {units} unit goes dark after this turn, and is gone.
+starves.text: {units} units go dark after this turn, and are gone.
 wins.name: {side} wins in {turns} turns
 wins.name turns=1: {side} wins next turn
 wins.text: Take more land than they can take back.
 can-win.name: You can win
-can-win.text: Win now, or play on until the whole planet is yours.
+can-win.text: Win now, or play on for the whole planet. More turns cost no points.
 hold.name: Enough land
 hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.
 cut.name: Your land is cut
 cut.text: Each part has its own base and store. Join them.
+# The tile the player has just taken joins two parts of his land. One of the two bases gave way to the other.
+joins.name: Your land is one again
+joins.text: One base is enough: the other is gone. Their stores are one too.
+# The same, and an own drill that was cut off has energy again. {ore}, {energy}: what it makes and eats each turn.
+wakes.name: Your drill works again
+wakes.text: Each turn it makes {ore} ore out of {energy} energy.
 # Nobody can take a tile any more, now or later: the player loses after this turn. A plate: its name, its text, and
 # behind it what still helps, if a step back of one of his units lets a rival in.
 stuck.name: Nobody can go on
 stuck.text: You lose after this turn.
 stuck.open: Pull a unit back, and it goes on.
 rival.lost-base: {side} lost a base
-rival.lost-base-text ore=0: They found a new one.
-rival.lost-base-text: Good: some of their ore is yours. They found a new one.
+# "Free": a tile of theirs without a unit. So the way to end it is to leave them none.
+rival.lost-base-text ore=0: They build a new one as long as one of their tiles is free.
+rival.lost-base-text: Some of their ore is yours. They build a new one as long as one of their tiles is free.
 # A planet in fog: you took their base and do not see what came of it.
 rival.lost-base-fog: If they have a new one, it is in the fog.
 rival.cut: {side} is cut in two
-rival.cut-energy: 1 ore more for them. Good if their units starve there.
+# Each part founds a base, which gives 1 ore and 1 energy a turn, and has to feed its own units from now on.
+rival.cut-energy: Each part has its own base now. Where energy is short, units go dark.
 rival.cut-ore: Bad for you: the new base gives them 1 ore more.
 rival.lost-units units=one: {side} lost {units} unit
 rival.lost-units: {side} lost {units} units
-rival.lost-units-text: Cut off, with no room for a base.
+rival.lost-units-text: Cut off, with no free tile for a base.
 
 # What wins: on the plate, and on the pause in two rows.
 goal.name: Goal
@@ -435,12 +443,12 @@ lost.took: {side}'s rank {rank} took them.
 lost.took-two: {side}'s rank {rank} and {other}'s rank {other_rank} took them.
 lost.took-many: {units} units took them.
 # Who cut off the land your units stood on. It was too small for a base of its own, so they fell.
-lost.cut: {side}'s rank {rank} cut them off, with no room for a base.
-lost.cut-two: {side}'s rank {rank} and {other}'s rank {other_rank} cut them off, with no room for a base.
-lost.cut-many: {units} units cut them off, with no room for a base.
+lost.cut: {side}'s rank {rank} cut them off, with no free tile for a base.
+lost.cut-two: {side}'s rank {rank} and {other}'s rank {other_rank} cut them off, with no free tile for a base.
+lost.cut-many: {units} units cut them off, with no free tile for a base.
 # Only some of the lost units fell that way.
-lost.cut-some units=one: {units} unit was cut off, with no room for a base.
-lost.cut-some: {units} units were cut off, with no room for a base.
+lost.cut-some units=one: {units} unit was cut off, with no free tile for a base.
+lost.cut-some: {units} units were cut off, with no free tile for a base.
 # Your units that had no energy: all that is gone, or some of it.
 lost.dark count=1: It had no energy.
 lost.dark: They had no energy.
@@ -456,7 +464,7 @@ since.it-took-unit: It took your rank {lost}.
 since.it-took-both: It took your rank {lost} and {thing}.
 since.base: Your base fell. A new one stands here.
 since.dark: Your unit had no energy.
-since.cut-off: Your unit was cut off, with no room for a base.
+since.cut-off: Your unit was cut off, with no free tile for a base.
 since.land: It was yours a turn ago.
 
 # LESSONS: a plate with a small scene. A name, and four rows of about 22 letters.
@@ -467,7 +475,7 @@ lesson-name.skills: Skills
 lesson-name.bases: Bases
 lesson.land: A unit takes one tile a turn. Tap it, then a bright tile.
 lesson.unit: Your base sells units for ore. Each one takes a tile a turn.
-lesson.energy: Units eat it, land gives it. Take land, or a unit goes dark.
+lesson.energy: Units eat it, land gives it. Take land, or a unit goes dark and is gone.
 lesson.skills: Pay ore to learn one. It lasts for this planet.
 lesson.bases: Rank 2 walks into a base. A quarter of its ore is yours.
 # Those of the skills have their names, `skill.rank-2`.
@@ -616,7 +624,7 @@ map.win: Win {galaxy}
 map.win-of: Win {needs} of {all}
 # Over what a planet gives: it is won, or not yet. Room: 58 pixels.
 map.you-have: You have
-map.you-get: You get
+map.you-get: The prize
 
 # The galaxies, one after the other: on the plate, and on the key that leads from one to the next. Home: where one's own
 # people live, not the home screen. Lost things: everybody there has lost something and does not admit it. Swapped
@@ -722,6 +730,9 @@ store.use: Use
 # On the plate, beside the name of a solar system: his side looks so now, it is his, so many coins are missing.
 # Room: 136 pixels.
 store.in-use: In use
+# The same place, for a planet and for its colours: they are seen in free play and on the weekly planet, never on a planet of
+# the story.
+store.free: For free play
 store.yours: Yours
 store.short coins=one: {coins} coin short
 store.short: {coins} coins short

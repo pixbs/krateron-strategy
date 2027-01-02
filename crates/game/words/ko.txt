@@ -237,7 +237,7 @@ base.gives-both: 턴마다 광석 1과 전기 1을 준다.
 base.gives-ore: 턴마다 광석 1을 준다.
 base.seat: 내 땅의 중심.
 base.units: 유닛은 여기서 나온다.
-base.new-unit: 새 유닛은 내 땅에 놓으면 바로 움직인다. 새 땅에 놓으면 다음 턴부터 움직인다.
+base.new-unit: 새 유닛은 내 땅에 놓으면 바로 움직일 수 있다. 내 땅 밖에 놓으면 다음 턴부터다.
 base.lands: 새 유닛은 내 땅이든 새 땅이든 놓으면 바로 움직인다.
 panels.text: 턴마다 전기 {energy}를 준다.
 drill.text: 턴마다 전기 3을 광석 {ore}로 바꾼다.
@@ -271,28 +271,33 @@ turn.name: {side} 차례
 climbs.name: 값이 오른다
 climbs.text: 다음 {thing} 값은 광석 {price}. 하나 가질 때마다 1씩 오른다.
 starves.name: 전기 부족
-starves.text: 이번 턴이 끝나면 유닛 {units}개의 불이 꺼진다.
+starves.text: 이번 턴이 끝나면 불이 꺼져 유닛 {units}개를 잃는다.
 wins.name: {turns}턴 뒤 {side} 승리
 wins.name turns=1: 다음 턴 {side} 승리
 wins.text: 상대가 다 되찾지 못할 만큼 땅을 빼앗자.
 can-win.name: 이길 수 있다
-can-win.text: 지금 끝내도 되고, 별을 다 차지할 때까지 계속해도 된다.
+can-win.text: 지금 이겨도 되고, 별을 다 차지할 때까지 계속해도 된다. 더 해도 점수는 줄지 않는다.
 hold.name: 땅은 충분하다
 hold.text: {turns}턴만 더 지키면 이긴다.
 cut.name: 땅이 끊겼다
 cut.text: 이제 땅마다 기지도 광석도 따로다. 다시 잇자.
+joins.name: 땅이 다시 이어졌다
+joins.text: 두 기지 중 하나만 남고, 창고도 하나로 합쳐졌다.
+wakes.name: 드릴이 다시 움직인다
+wakes.text: 턴마다 전기 {energy}을 광석 {ore}로 바꾼다.
+wakes.text ore=3: 턴마다 전기 {energy}을 광석 {ore}으로 바꾼다.
 stuck.name: 더는 아무도 나아갈 수 없다
 stuck.text: 이번 턴이 끝나면 진다.
 stuck.open: 유닛 하나를 경계에서 빼면 계속된다.
 rival.lost-base: {side}이 기지를 잃었다
-rival.lost-base-text ore=0: 상대는 새 기지를 세웠다.
-rival.lost-base-text: 잘됐다. 광석 일부를 얻었다. 상대는 새 기지를 세웠다.
+rival.lost-base-text ore=0: 상대는 유닛 없는 빈 칸이 하나라도 있으면 기지를 다시 세운다.
+rival.lost-base-text: 광석 일부를 얻었다. 상대는 유닛 없는 빈 칸이 하나라도 있으면 기지를 다시 세운다.
 rival.lost-base-fog: 상대가 새 기지를 세웠다면, 안개 속에 있다.
 rival.cut: {side}의 땅이 둘로 끊겼다
-rival.cut-energy: 상대는 광석을 1 더 얻지만, 거기 유닛의 전기가 떨어지면 내게 이득이다.
+rival.cut-energy: 이제 두 땅은 기지도 전기도 따로다. 전기가 모자란 쪽은 유닛을 잃는다.
 rival.cut-ore: 손해다. 새 기지가 상대에게 광석을 1 더 준다.
 rival.lost-units: {side}이 유닛 {units}개를 잃었다
-rival.lost-units-text: 끊긴 땅에 기지를 세울 자리가 없었다.
+rival.lost-units-text: 끊긴 땅에 기지를 세울 빈 칸이 없었다.
 
 goal.name: 목표
 goal.hold: {land}칸 중 {wanted}칸을 {turns}턴 동안 지키면 이긴다.
@@ -318,10 +323,10 @@ lost.bases: 기지 {bases}곳
 lost.took: {side} 랭크 {rank} 유닛에게 빼앗겼다.
 lost.took-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛에게 빼앗겼다.
 lost.took-many: 유닛 {units}개에게 빼앗겼다.
-lost.cut: {side} 랭크 {rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 자리가 없었다.
-lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 자리가 없었다.
+lost.cut: {side} 랭크 {rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-two: {side} 랭크 {rank} 유닛과 {other} 랭크 {other_rank} 유닛 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-many: 유닛 {units}개 때문에 땅이 끊겼다. 기지를 세울 빈 칸이 없었다.
+lost.cut-some: 유닛 {units}개는 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 lost.dark: 전기가 없어서 불이 꺼졌다.
 lost.dark-some: 유닛 {units}개는 전기가 없어서 불이 꺼졌다.
 
@@ -342,7 +347,7 @@ since.it-took-both thing=base: 이 유닛이 여기 있던 랭크 {lost} 유닛�
 since.it-took-both thing=spires: 이 유닛이 여기 있던 랭크 {lost} 유닛과 {thing}를 빼앗았다.
 since.base: 내 기지가 무너졌다. 여기 새 기지가 섰다.
 since.dark: 전기가 없어서 내 유닛의 불이 꺼졌다.
-since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 자리가 없었다.
+since.cut-off: 내 유닛의 땅이 끊겼고, 기지를 세울 빈 칸이 없었다.
 since.land: 한 턴 전에는 내 땅이었다.
 
 # LESSONS
@@ -353,7 +358,7 @@ lesson-name.skills: 기술
 lesson-name.bases: 기지
 lesson.land: 유닛은 턴마다 한 칸을 차지한다. 유닛을 누르고, 밝은 칸을 누르자.
 lesson.unit: 기지에서 광석으로 유닛을 산다. 유닛마다 턴당 한 칸씩 차지한다.
-lesson.energy: 유닛은 전기를 먹고, 땅은 전기를 낸다. 땅을 늘리지 않으면 유닛의 불이 꺼진다.
+lesson.energy: 유닛은 전기를 먹고, 땅은 낸다. 땅을 늘리지 않으면 불이 꺼져 유닛을 잃는다.
 lesson.skills: 광석을 내고 배운다. 이 별에 있는 동안 남는다.
 lesson.bases: 랭크 2는 기지에 들어간다. 광석의 4분의 1을 얻는다.
 lesson.rank-2: 유닛의 랭크를 올리자. 랭크 1, 드릴, 기지를 빼앗는다.
@@ -470,7 +475,7 @@ map.of-all: {now}/{all}
 map.win: {galaxy}에서 승리
 map.win-of: {all}곳 중 {needs}곳
 map.you-have: 받은 보상
-map.you-get: 보상
+map.you-get: 승리 보상
 cloud.home: 고향
 cloud.lost: 잃어버린 것들
 cloud.swapped: 뒤바뀐 집
@@ -532,6 +537,7 @@ store.unfit: 지금 지형과 안 어울림
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
+store.free: 자유 대전용
 store.yours: 보유 중
 store.short: 코인 {coins}개 부족
 store.price: 코인 {coins}개

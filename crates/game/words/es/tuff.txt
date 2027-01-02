@@ -22,9 +22,9 @@ planet.32: La puerta cerrada
 planet.32.card: Un taladro azul bloquea la puerta.|Bajo el hielo, paneles solares.
 planet.32.start.1.ring: Un taladro azul bloquea tu única salida. Un rango 1 no puede tomarlo. Un rango 2, sí.
 planet.32.start.2.ring: Paga con mineral para aprender el Rango 2 y asciende una unidad. Lo que aprendes solo vale en este planeta.
-planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes tus dos unidades, a una se le apaga la luz.
+planet.32.start.3.ring: Las unidades comen energía, el terreno la da. Si asciendes tus dos unidades, falta energía: una se apaga y la pierdes.
 planet.32.skill.1.ring: Tienes mineral para una habilidad. El botón Habilidades las abre.
-planet.32.energy.1.ring: Mira el rayo. El próximo turno se acaba la energía, y una unidad se apaga.
+planet.32.energy.1.ring: El rayo, tu energía, se agota el próximo turno, y una unidad se apaga. Despeja las agujas, la roca salvaje: así ganas terreno.
 planet.32.dark.1.ring: Esa luz se apagó. Menos unidades, o más terreno.
 planet.32.count.1.ring turns=1: {who} ganan el próximo turno. Toma más terreno del que puedan recuperar.
 planet.32.count.1.ring: {who} ganan en {turns} turnos. Toma más terreno del que puedan recuperar.
