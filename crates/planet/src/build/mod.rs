@@ -46,8 +46,8 @@ use tower::{Moments, Turning};
 use world::{Kind, Look, Looks, Stand, World, small};
 
 use crate::{
-    Blanket, Camera, Control, Detail, Frame, Fresh, Home, Joints, Mesh, Only, Painter, Planet, Scene, Vec3,
-    View,
+    Blanket, Camera, Control, Detail, Frame, Fresh, Ground, Home, Joints, Mesh, Only, Painter, Planet, Scene,
+    Vec3, View,
 };
 
 /// A planet with all that stands on it and the picture of it. Builds and keeps the three layers.
@@ -114,12 +114,12 @@ impl Globe {
 
     /// The same where something else lies on the ground and the buildings.
     pub fn covered(blanket: Blanket, n: usize, stands: Vec<Stand>, looks: [impl Into<Look>; 4]) -> Self {
-        Self::laid(blanket, Home::Ice, n, stands, looks.map(Into::into))
+        Self::laid(blanket, Home::ICE, n, stands, looks.map(Into::into))
     }
 
     /// The same on the planet of another race.
     pub fn at_home(home: Home, n: usize, stands: Vec<Stand>, looks: [impl Into<Look>; 4]) -> Self {
-        let blanket = if home == Home::Ice { Blanket::Snow } else { Blanket::Nothing };
+        let blanket = if home.ground == Ground::Ice { Blanket::Snow } else { Blanket::Nothing };
         Self::laid(blanket, home, n, stands, looks.map(Into::into))
     }
 
@@ -129,7 +129,7 @@ impl Globe {
         let ice = homes::water(&world, &mut sea);
         let mut globe = Self::empty(world, ice);
         globe.sea = sea;
-        globe.storm = (home == Home::Moor).then(|| Storm::new(&globe.world));
+        globe.storm = (home.ground == Ground::Moor).then(|| Storm::new(&globe.world));
         (globe.stands, globe.looks) = (stands, looks);
         globe.lay();
         globe

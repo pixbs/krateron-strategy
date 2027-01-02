@@ -32,6 +32,9 @@ pub(crate) trait Place {
     /// more.
     fn reword(&mut self, _shared: &Shared, _again: bool) {}
 
+    /// The words of another language have come, or not: `Game::bring`.
+    fn brought(&mut self, _shared: &mut Shared, _came: bool) {}
+
     /// One of the controls is pressed by its name.
     fn press(&mut self, shared: &mut Shared, control: usize) {
         touch(self, shared, control);
@@ -87,6 +90,8 @@ pub(crate) struct Shared {
     pub asks: Vec<String>,
     /// `Game::time`.
     pub now: f64,
+    /// `Game::took`.
+    pub took: Option<f64>,
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
     /// How often something came from outside: who keeps what the save says looks again.
@@ -117,6 +122,7 @@ impl Shared {
             service: None,
             asks: Vec::new(),
             now: 0.0,
+            took: None,
             stranger: false,
             came: 0,
             news: None,

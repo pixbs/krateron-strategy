@@ -19,7 +19,14 @@ pub fn build() -> Outcome {
     let copy = |from: PathBuf, name: &str| {
         fs::copy(&from, dist.join(name)).map(drop).map_err(|why| format!("{}: {why}", from.display()))
     };
-    fs::create_dir_all(dist.join("sounds")).map_err(|why| why.to_string())?;
+    for folder in ["sounds", "words"] {
+        fs::create_dir_all(dist.join(folder)).map_err(|why| why.to_string())?;
+    }
+    // English is inside.
+    for language in game::languages().filter(|language| *language != "en") {
+        let file = dist.join(format!("words/{language}.txt"));
+        fs::write(file, game::pack(language)).map_err(|why| why.to_string())?;
+    }
     copy(target.join("wasm32-unknown-unknown/release/web.wasm"), "krateron.wasm")?;
     for (from, to) in [("shell/web", ""), ("shell/sounds", "sounds/")] {
         for file in fs::read_dir(root().join(from)).map_err(|why| why.to_string())?.flatten() {
@@ -70,8 +77,12 @@ fn stamp(dist: &Path, worker: &Path) -> std::io::Result<()> {
         (name, fs::read(dist.join(name))?).hash(&mut sum);
     }
     // Asked for as the folder: hosts send `index.html` on to it, and a start may not be sent on.
-    let files: Vec<&str> =
-        names.iter().map(|name| if name == "index.html" { "./" } else { name.as_str() }).collect();
+    // Of the languages it keeps only those that were spoken.
+    let files: Vec<&str> = names
+        .iter()
+        .filter(|name| !name.starts_with("words/"))
+        .map(|name| if name == "index.html" { "./" } else { name.as_str() })
+        .collect();
     let script = script
         .replace("const VERSION = ''", &format!("const VERSION = '{:016x}'", sum.finish()))
         .replace("const FILES = []", &format!("const FILES = {files:?}"));
@@ -114,6 +125,7 @@ fn answer(mut stream: TcpStream) -> std::io::Result<()> {
         Some("wasm") => "application/wasm",
         Some("webmanifest") => "application/manifest+json",
         Some("png") => "image/png",
+        Some("txt") => "text/plain",
         _ => "application/octet-stream",
     };
     let file = if name.contains("..") { None } else { fs::read(root().join("dist").join(name)).ok() };
