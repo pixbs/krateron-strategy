@@ -15,6 +15,26 @@ const GOOD: Rival = Rival { side: PLAYER, hostility: 50, logic: Logic::Greedy };
 const SUN: f64 = 1_798_959_600. + 3_600.;
 const DAY: f64 = 86_400.;
 
+/// Something that is ready does something it can, at random. `End` when nothing is.
+fn follow(game: &crate::match_::Match, random: &mut rules::Random) -> Command {
+    use rules::{Event, State, apply, legal};
+    let state = game.state();
+    let ready = &game.answers().useful;
+    let gains = |to: usize| state.tiles[to].side != Some(PLAYER) || state.tiles[to].unit.is_some();
+    let dark = |state: &State| {
+        rules::forecast(state).events.iter().filter(|event| matches!(event, Event::Dark { .. })).count()
+    };
+    let mut commands = legal(state);
+    commands.retain(|&command| match command {
+        Command::Move { from, to } => ready.units.contains(&from) && gains(to),
+        Command::Rank(at) => ready.units.contains(&at),
+        Command::Learn(..) => true,
+        Command::End | Command::Again(..) => false,
+        _ => !ready.bases.is_empty() && dark(&apply(state, command).unwrap().0) <= dark(state),
+    });
+    if commands.is_empty() { Command::End } else { random.pick(&commands) }
+}
+
 fn write(name: &str, text: &str) {
     let folder = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../.look/old");
     fs::create_dir_all(&folder).unwrap();
@@ -26,6 +46,7 @@ fn play(shared: &mut Shared, turn: u32, more: usize, seed: u32) {
     let game = shared.save.playing.as_mut().unwrap();
     let mut mind = Mind::new(game.state(), GOOD, seed);
     let mut given = 0;
+    let mut random = rules::Random(seed as i32);
     while game.winner().is_none() {
         if game.rival().is_some() {
             if game.state().side == PLAYER {
@@ -36,7 +57,8 @@ fn play(shared: &mut Shared, turn: u32, more: usize, seed: u32) {
         if game.state().turn >= turn && given >= more {
             break;
         }
-        let command = mind.choose(game.state());
+        let command =
+            if game.level() <= 33 { follow(game, &mut random) } else { mind.choose(game.state()) };
         if command == Command::End {
             if game.state().turn >= turn {
                 break;
