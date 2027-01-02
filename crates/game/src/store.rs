@@ -64,9 +64,9 @@ struct Thing {
 }
 
 /// A race and all it has: units, then buildings, then planets. The last shelf has the colours of all planets.
-struct Shelf {
+pub(crate) struct Shelf {
     /// The race is called by its galaxy: `Galaxy::id`. Nothing: the colours.
-    galaxy: &'static str,
+    pub galaxy: &'static str,
     things: Vec<Thing>,
 }
 
@@ -126,7 +126,7 @@ impl Thing {
 }
 
 impl Shelf {
-    fn name(&self) -> &'static str {
+    pub fn name(&self) -> &'static str {
         match () {
             () if self.is_colours() => word!("store.colours"),
             () if self.race() == Race::Every => word!("gift.end"),
@@ -156,8 +156,20 @@ impl Shelf {
         self.things.iter().any(|thing| thing.state(save) == State::Used)
     }
 
+    /// How its units and buildings look.
+    pub fn look(&self) -> Look {
+        let dress = |thing: &Thing| if let Skin::Units(units) = thing.skin { Some(units) } else { None };
+        Look { units: self.things.iter().find_map(dress).unwrap_or_default(), ..self.race().into() }
+    }
+
+    /// The planet it comes from.
+    pub fn home(&self) -> Home {
+        let home = |thing: &Thing| if let Skin::Planet(home) = thing.skin { Some(home) } else { None };
+        self.things.iter().find_map(home).unwrap_or_default()
+    }
+
     /// Whose base stands for the race.
-    fn race(&self) -> Race {
+    pub fn race(&self) -> Race {
         let race = |thing: &Thing| if let Skin::Buildings(race) = thing.skin { Some(race) } else { None };
         self.things.iter().find_map(race).unwrap_or_default()
     }
@@ -188,7 +200,7 @@ fn name(colours: Colours) -> &'static str {
 
 /// Basalt, then all races in the order of the list, then the colours: of ice, of the planets of the races, of the other
 /// solar systems. What belongs to a system that is not on the map is not there.
-fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
+pub(crate) fn shelves(wares: &'static [Ware]) -> Vec<Shelf> {
     let basalt = [Skin::Units(Dress::Basalt), Skin::Buildings(Race::Basalt), Skin::Planet(Home::ICE)];
     let things = basalt.map(|skin| Thing { skin, ware: None }).into();
     let mut all = vec![Shelf { galaxy: &galaxies()[0].id, things }];
@@ -399,7 +411,7 @@ impl Plan {
 }
 
 /// The own side on a planet, as the window shows it.
-struct Scenery {
+pub(crate) struct Scenery {
     look: Look,
     home: Home,
     globe: Globe,
@@ -413,7 +425,7 @@ struct Scenery {
 
 impl Scenery {
     /// Red with one of each thing.
-    fn new(look: Look, home: Home) -> Self {
+    pub fn new(look: Look, home: Home) -> Self {
         let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels].map(|kind| (kind, None));
         let units = [1, 3, 2].map(|rank| (Kind::Empty, Some(Unit { rank, pose: Pose::Ready })));
         Self::with(look, home, 1, Kind::Base, &[built, units].concat())
@@ -468,7 +480,7 @@ impl Scenery {
     }
 
     /// Units from near, buildings, or the whole planet, in the middle of a window of this size.
-    fn draw(&mut self, picture: &mut Picture, window: Area, kind: usize, time: Option<f64>) {
+    pub fn draw(&mut self, picture: &mut Picture, window: Area, kind: usize, time: Option<f64>) {
         let ([x, y, width, height], kind) = (window, kind.min(2));
         // Nothing grows little by little from the view before.
         let time = time.filter(|_| self.seen == Some((kind, [width, height])));
