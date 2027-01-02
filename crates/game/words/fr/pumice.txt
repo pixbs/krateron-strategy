@@ -1,0 +1,70 @@
+# Pumice: the Pilot, who has lost the way and never says so. He says `vous` to all, Ring `vous` to him, Hood `tu`.
+galaxy.pumice: Ponce
+galaxy.pumice.loss.1.pilot: Ici votre pilote. Nous avons un léger retard. Nous vous remercions de votre patience.
+
+planet.71: Le cap est bon
+planet.71.card: Avion dans un champ, rivière|en travers. Le cap est bon.
+planet.71.start.1.pilot: Ici votre pilote. Nous nous sommes posés exactement où je l’avais prévu. Veuillez garder votre calme.
+planet.71.start.2.ring: Votre avion est tombé en plein sur notre route. Et les propriétaires du champ n’en veulent pas.
+planet.71.start.3.pilot: Une courte halte. J’ai un colis à bord, et il sera livré aujourd’hui. Le cap est bon.
+planet.71.start.4.hood: Alors décolle.
+planet.71.start.5.pilot: Il me faut une piste : 60 % de cette planète, pendant 3 tours. J’aime avoir droit à trois essais.
+planet.71.start.6.ring: Un colis, ça doit arriver. Mais attention à la rivière : eux, ils traversent une case d’eau. Pas nous.
+planet.71.midway.1.pilot: J’ai testé les freins. Ils fonctionnent. Nous nous sommes arrêtés juste derrière la serre.
+planet.71.midway.2.ring: C’étaient leurs panneaux. Il n’en reste rien : il a roulé dessus.
+planet.71.midway.3.pilot: Cette serre n’était pas sur ma carte. Donc elle n’était pas là.
+planet.71.win.1.pilot: Troisième essai. Nous avons décollé. À l’heure, comme toujours.
+planet.71.win.2.hood: Et tu vas où ?
+planet.71.win.3.pilot: À l’adresse du colis. Je la connais par cœur. Je n’ai pas besoin de la lire.
+planet.71.win.4.ring: Vous avez fait trois fois le tour de cette rivière à pied. Eux, ils l’ont enjambée.
+planet.71.win.5.pilot: Un pilote reste au sec.
+planet.71.again.1.pilot: Ici votre pilote. Nous revoilà, pour un deuxième atterrissage prévu de longue date.
+planet.71.hardstart.1.pilot: Un retour prévu. J’ai laissé ma casquette dans leur champ. Elle est sous la nouvelle serre.
+planet.71.hardstart.2.ring: Ils l’ont construite sur sa piste, et une unité de rang 2 garde le pont. Ils se souviennent de lui.
+planet.71.visit.1.pilot: Ils vous envoient le bonjour.|Et la facture d’une serre.
+
+planet.72: Une courte escale
+planet.72.card: Panne sèche. Il dit : escale.|Produis 22 d’énergie par tour.
+planet.72.start.1.pilot: Ici votre pilote. Nous faisons une courte escale. Elle a toujours fait partie du plan de vol.
+planet.72.start.2.ring: C’est du sable. Votre colis est pour une planète de sable ?
+planet.72.start.3.pilot: Non. Mais le réservoir est vide. L’avion a besoin de 22 d’énergie par tour, sinon il reste ici.
+planet.72.start.4.hood: Demande aux gens d’ici où tu es.
+planet.72.start.5.pilot: Je ne demande pas. Je sais où je suis. Je suis ici.
+planet.72.start.6.ring: Ils traversent les étangs pour prendre nos panneaux. Mais ils s’arrêtent sur la rive : laisse une case entre l’eau et les panneaux.
+planet.72.midway.1.pilot: Bonne nouvelle. J’ai trouvé le bidon de secours. Il est vide, mais il vaut 5 de minerai. Il était sous mon siège.
+planet.72.midway.2.ring: Vous êtes resté assis dessus pendant deux planètes.
+planet.72.midway.3.pilot: Un pilote garde toujours ses réserves à portée de main.
+planet.72.win.1.pilot: Le plein est fait. Nous partons à l’heure.
+planet.72.win.2.hood: À l’heure pour quoi ? Tu ne sais même pas où tu es.
+planet.72.win.3.pilot: Je suis en avance. À ne pas confondre avec perdu.
+planet.72.win.4.ring: Lisez-nous l’adresse. Nous vous indiquerons le chemin.
+planet.72.win.5.pilot: Inutile. Je reconnaîtrai la planète en la voyant. Il y a de la glace.
+planet.72.again.1.pilot: Ici votre pilote. Encore une courte escale. La même.
+planet.72.hardstart.1.pilot: Encore une courte escale. Le réservoir a une petite fuite. C’était prévu.
+planet.72.hardstart.2.ring: Il lui faut donc 24 d’énergie par tour, maintenant. Et le bidon de secours est de nouveau sous son siège.
+planet.72.visit.1.pilot: Le plein est fait. Vérifié.|Je vérifie tous les matins.
+
+planet.73: On y est presque
+planet.73.card: De la glace, comme chez nous.|Pas d’eau. Il dit : c’est ici.
+planet.73.start.1.pilot: Ici votre pilote. Nous sommes arrivés. De la glace, des colonnes de roche, du froid. C’est bien l’adresse.
+planet.73.start.2.ring: C’est vrai, on se croirait chez nous.
+planet.73.start.3.pilot: Les gens d’ici refusent de signer pour le colis. Ils disent n’avoir rien commandé.
+planet.73.start.4.hood: C’est peut-être vrai.
+planet.73.start.5.pilot: C’est la bonne planète. Ce sont donc les bonnes personnes. Aidez-moi à les faire signer.
+planet.73.start.6.ring: Tiens la moitié du terrain pendant 3 tours, et ils signeront peut-être. Ici, pas d’eau du tout : ils peuvent venir de partout.
+planet.73.midway.1.pilot: J’ai annoncé à toute la planète que le colis était arrivé. Tout le monde vient le voir.
+planet.73.midway.2.ring: En effet. De l’autre côté aussi. Sur cette planète, on a toujours quelqu’un dans le dos.
+planet.73.win.1.pilot: Ils refusent toujours de signer. C’est pourtant écrit ici, noir sur blanc. Je vais le leur lire.
+planet.73.win.2.pilot: Adresse : planète Premiers pas.
+planet.73.win.3.ring: Ici, ce n’est pas Premiers pas. Premiers pas, c’est notre planète, loin d’ici. C’est là que nous avons commencé.
+planet.73.win.4.pilot: Alors c’est vous. Je vous ai cherchés dans toute la galaxie.
+planet.73.win.5.ring: Nous étions à côté de vous depuis le début.
+planet.73.win.6.pilot: Vous auriez pu le dire.
+planet.73.win.7.hood: Je signe. J’ai une très belle signature.
+planet.73.win.8.ring: Dedans, il y a une technique : Gué. Nos unités traversent maintenant une case d’eau.
+planet.73.win.9.hood: Il a promené ça autour de chaque lac. Et ici, il n’y a pas une goutte d’eau.
+planet.73.win.10.pilot: Il arrive donc sans avoir servi. En parfait état.
+planet.73.again.1.pilot: Ici votre pilote. Je passe souvent ici, désormais. C’est sur toutes mes routes.
+planet.73.hardstart.1.pilot: Un deuxième colis, pour les gens d’ici. Cette fois, il est vraiment pour eux. Ils ne me croient pas.
+planet.73.hardstart.2.ring: Ils connaissent sa voix, maintenant. Cette fois, ils font tout de suite le tour de la planète.
+planet.73.visit.1.pilot: Le cap est bon. Je passe ici,|quelle que soit la route.

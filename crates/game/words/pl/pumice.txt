@@ -1,0 +1,70 @@
+# The Pilot has lost the way and says so to nobody. He speaks as «kapitan» to his passengers, «Państwo». Ring says «pan» to him.
+galaxy.pumice: Pumeks
+galaxy.pumice.loss.1.pilot: Mówi kapitan. Mamy niewielkie opóźnienie. Dziękuję Państwu za cierpliwość.
+
+planet.71: Kurs bez zmian
+planet.71.card: Samolot w polu, na drodze|rzeka. Kurs bez zmian.
+planet.71.start.1.pilot: Szanowni Państwo, mówi kapitan. Wylądowaliśmy dokładnie tam, gdzie planowałem. Proszę zachować spokój.
+planet.71.start.2.ring: Wylądował pan dokładnie na naszej drodze. A właściciele pola nie chcą tu samolotu.
+planet.71.start.3.pilot: To tylko krótkie lądowanie. Wiozę jedną paczkę i dostarczę ją dzisiaj. Kurs bez zmian.
+planet.71.start.4.hood: To startuj.
+planet.71.start.5.pilot: Potrzebuję pasa startowego. 60% tej planety przez 3 tury. Lubię mieć trzy podejścia.
+planet.71.start.6.ring: Paczka powinna dotrzeć. Ale uważaj na rzekę: oni przechodzą przez jedno pole wody. My nie.
+planet.71.midway.1.pilot: Sprawdziłem hamulce. Działają. Stanęliśmy tuż za szklarnią.
+planet.71.midway.2.ring: Ta szklarnia to były ich panele. Już ich nie ma: przejechał po nich.
+planet.71.midway.3.pilot: Na mojej mapie nie ma szklarni. Czyli jej tam nie było.
+planet.71.win.1.pilot: Trzecie podejście. Jesteśmy w powietrzu. Punktualnie, jak zawsze.
+planet.71.win.2.hood: A dokąd lecisz?
+planet.71.win.3.pilot: Pod adres z paczki. Znam go na pamięć. Nie muszę go czytać.
+planet.71.win.4.ring: Trzy razy obszedł pan tę rzekę dookoła. Oni po prostu przez nią przeszli.
+planet.71.win.5.pilot: Nie znając brodu, pilot nie wchodzi do wody.
+planet.71.again.1.pilot: Mówi kapitan. Wróciliśmy na planowe drugie lądowanie.
+planet.71.hardstart.1.pilot: Planowy powrót. Zostawiłem na ich polu czapkę. Leży pod nową szklarnią.
+planet.71.hardstart.2.ring: Szklarnię postawili na jego pasie, a na moście stoi oddział rangi 2. Pamiętają go.
+planet.71.visit.1.pilot: Przesyłają pozdrowienia.|I rachunek za szklarnię.
+
+planet.72: Krótki postój
+planet.72.card: Pusty zbiornik. On to nazywa|postojem. 22 energii na turę.
+planet.72.start.1.pilot: Mówi kapitan. Mamy krótki postój. Był w planie lotu od samego początku.
+planet.72.start.2.ring: Tu jest sam piasek. Czy pana paczka ma trafić na planetę z piasku?
+planet.72.start.3.pilot: Nie. Ale zbiornik jest pusty. Samolot potrzebuje 22 energii na turę, inaczej tu zostanie.
+planet.72.start.4.hood: To zapytaj miejscowych, gdzie jesteś.
+planet.72.start.5.pilot: Ja nie pytam. Wiem, gdzie jestem. Jestem tutaj.
+planet.72.start.6.ring: Idą przez stawy po nasze panele. Na brzegu muszą się zatrzymać, więc buduj o jedno pole dalej od wody.
+planet.72.midway.1.pilot: Dobra wiadomość. Znalazł się zapasowy kanister. Jest pusty, ale wart 5 rudy. Był pod moim fotelem.
+planet.72.midway.2.ring: Siedział pan na nim przez dwie planety.
+planet.72.midway.3.pilot: Rezerwę pilot ma zawsze pod ręką.
+planet.72.win.1.pilot: Zbiornik pełny. Odlatujemy punktualnie.
+planet.72.win.2.hood: Punktualnie na co? Nie wiesz nawet, gdzie jesteś.
+planet.72.win.3.pilot: Jestem przed czasem. To nie to samo, co zabłądzić.
+planet.72.win.4.ring: Proszę nam przeczytać adres. Wskażemy panu drogę.
+planet.72.win.5.pilot: Nie ma potrzeby. Poznam tę planetę, jak ją zobaczę. Jest tam lód.
+planet.72.again.1.pilot: Mówi kapitan. Znowu krótki postój. Ten sam co ostatnio.
+planet.72.hardstart.1.pilot: Krótki postój, ponownie. Zbiornik lekko przecieka. To też było w planie.
+planet.72.hardstart.2.ring: Czyli teraz potrzebuje 24 energii na turę. A zapasowy kanister znów leży pod jego fotelem.
+planet.72.visit.1.pilot: Zbiornik pełny. Sprawdziłem.|Teraz sprawdzam codziennie.
+
+planet.73: Prawie na miejscu
+planet.73.card: Lód jak w domu i ani kropli|wody. On jest pewny: to tu.
+planet.73.start.1.pilot: Mówi kapitan. Jesteśmy na miejscu. Lód, skalne kolumny, zimno. Adres się zgadza.
+planet.73.start.2.ring: Faktycznie wygląda jak u nas.
+planet.73.start.3.pilot: Miejscowi nie chcą pokwitować odbioru paczki. Mówią, że nic nie zamawiali.
+planet.73.start.4.hood: Może nie zamawiali.
+planet.73.start.5.pilot: Planeta jest właściwa. Więc ludzie też są właściwi. Proszę mi tylko pomóc z ich podpisem.
+planet.73.start.6.ring: Utrzymaj połowę ziemi przez 3 tury, to może podpiszą. Wody tu nie ma wcale: mogą przyjść z każdej strony.
+planet.73.midway.1.pilot: Ogłosiłem całej planecie, że paczka jest na miejscu. Wszyscy idą ją obejrzeć.
+planet.73.midway.2.ring: Owszem, idą. Z drugiej strony też. Ta planeta nie ma tyłów.
+planet.73.win.1.pilot: Nadal nie chcą pokwitować. A tu jest napisane czarno na białym. Przeczytam im.
+planet.73.win.2.pilot: Adres: planeta Pierwsze kroki.
+planet.73.win.3.ring: To nie są Pierwsze kroki. Pierwsze kroki to nasza planeta, daleko stąd. Tam zaczynaliśmy.
+planet.73.win.4.pilot: Czyli to Państwo. Szukałem Państwa po całej galaktyce.
+planet.73.win.5.ring: Cały czas staliśmy obok pana.
+planet.73.win.6.pilot: Można było coś powiedzieć.
+planet.73.win.7.hood: Ja podpiszę. Podpis mam bardzo ładny.
+planet.73.win.8.ring: W środku jest zdolność: Bród. Nasze oddziały przejdą teraz przez jedno pole wody.
+planet.73.win.9.hood: Nosił bród dookoła każdego jeziora. A tu w ogóle nie ma wody.
+planet.73.win.10.pilot: Dzięki temu dociera nieużywany. Stan idealny.
+planet.73.again.1.pilot: Mówi kapitan. Często teraz tu bywam. Dokądkolwiek lecę, mam po drodze.
+planet.73.hardstart.1.pilot: Druga paczka, dla tutejszych. Tym razem naprawdę jest do nich. Nie wierzą mi.
+planet.73.hardstart.2.ring: Znają już jego głos. Teraz od razu ruszają dookoła planety.
+planet.73.visit.1.pilot: Kurs bez zmian. Bywam często.|Zawsze mi tu po drodze.

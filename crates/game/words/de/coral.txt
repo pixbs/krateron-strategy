@@ -1,0 +1,79 @@
+# The exchange. Plug says `Sie`, and always the same: `Man sagt mir`, `Einen Augenblick. Ich verbinde.`, `Sie sind verbunden.`
+galaxy.coral: Koralle
+galaxy.coral.begin.1.ring: Wir sind weit draußen. Ich möchte zu Hause anrufen und sagen, dass es uns gut geht.
+galaxy.coral.begin.2.plug: Hier Vermittlung. Ich verbinde alle mit allen. Welche Nummer, bitte? Einen Augenblick. Ich verbinde.
+galaxy.coral.loss.1.plug: Man sagt mir: Danke für Ihren Besuch. Ich habe gesagt, Sie versuchen es noch einmal. Sie sind verbunden.
+
+planet.121: Die Statue
+planet.121.card: Eine Statue war bestellt.|Das bist du. Halt still.
+planet.121.start.1.plug: Sie sind verbunden. Man sagt mir: Na endlich, kommen Sie runter. Die Statue ist zwei Wochen überfällig, der Garten ist voller Gäste.
+planet.121.start.2.ring: Wir sind keine Statue. Falsch verbunden.
+planet.121.start.3.plug: Falsch verbunden gibt es nicht. Es gibt nur falsche Leute. Man sagt mir: Stellen Sie sich in die Mitte und halten Sie still.
+planet.121.start.4.ring: Stecker verbindet erst nach diesem Gespräch neu. Also stehen wir Modell. Halte eine Basis 10 Züge lang. Lass die Gäste aufeinander los.
+planet.121.midway.1.plug: Ein Anruf für die Statue. Die Kunstkritiker sind unterwegs. Ich habe gesagt, Sie freuen sich schon.
+planet.121.midway.2.ring: Einer davon hat Rang 3 und nimmt jede Einheit. Lass ihn herein, dann mach hinter ihm die Brücke zu. Was abgeschnitten ist, ist weg.
+planet.121.win.1.plug: Man sagt mir, Sie sind die beste Statue, die es hier je gab. So still. So stumm.
+planet.121.win.2.hood: Mich hat keiner angesehen.
+planet.121.win.3.plug: Man fragt mich, was Sie kosten. Einen Augenblick. Ich verbinde Sie mit jemandem, der es weiß.
+planet.121.win.4.ring: Nein. Mit zu Hause. Nur mit zu Hause.
+planet.121.again.1.plug: Man sagt mir, die Statue ist wieder da. Der Sockel wurde freigehalten. Ich habe gesagt, Sie sind entzückt.
+planet.121.hardstart.1.plug: Man sagt mir, die Ausstellung ist verlängert. Doppelt so viele Gäste. Und diesmal kommen die Kritiker zuerst.
+planet.121.visit.1.plug: Ihr Sockel ist noch frei.|Sonst steht niemand so still.
+
+planet.122: Die Besichtigung
+planet.122.card: Planet zu verkaufen, an dich.|Der Preis: 12 Erz pro Zug.
+planet.122.start.1.plug: Sie sind verbunden. Man sagt mir: Zu verkaufen, aus erster Hand, lange leer. Sie sind die Käufer und spät dran für die Besichtigung.
+planet.122.start.2.hood: Wir kaufen einen Planeten?
+planet.122.start.3.plug: Man sagt mir, der Preis ist 12 Erz pro Zug. Und es gibt noch einen Interessenten. Den gibt es immer.
+planet.122.start.4.ring: Man zeigt uns das Land Stück für Stück. Bau Bohrer darauf, und Solarzellen, die sie füttern. 12 Erz pro Zug.
+planet.122.midway.1.plug: Man sagt mir: Das ist der Acker. Er gehört ganz Ihnen, zum Ansehen. Stören Sie sich nicht am Unkraut.
+planet.122.midway.2.hood: Das Unkraut ist der Acker.
+planet.122.midway2.1.plug: Man sagt mir: Die Werkstatt bekommt der andere Interessent, die alte Zentrale niemand. Da brennt noch Licht, falls der Besitzer kommt.
+planet.122.win.1.plug: 12 Erz pro Zug. Man sagt mir: Verkauft. Der Planet gehört Ihnen. Bitte hier unterschreiben.
+planet.122.win.2.ring: Wir wollen keinen Planeten. Wir wollen zu Hause anrufen.
+planet.122.win.3.plug: Dann hätten Sie nicht zur Besichtigung kommen dürfen.
+planet.122.win.4.hood: Behalten wir ihn?
+planet.122.again.1.plug: Man sagt mir: Ah, die Besitzer. Es tropft irgendwo. Ich habe gesagt, Sie sehen mal nach.
+planet.122.hardstart.1.plug: Man sagt mir, der Preis ist gestiegen. 15 pro Zug. Und diesmal wird der andere Interessent zuerst herumgeführt.
+planet.122.visit.1.plug: Ihr Planet. Niemand gießt ihn.|Das Licht brennt noch.
+
+planet.123: Auswärtsspiel
+planet.123.card: Du bist die Gastmannschaft.|Vier Seiten, Kapuze pfeift.
+planet.123.start.1.plug: Sie sind verbunden. Man sagt mir: Na endlich, die Gastmannschaft. Vier spielen um den Pokal, und drei warten schon.
+planet.123.start.2.plug: Man fragt mich, wer pfeift.
+planet.123.start.3.hood: Ich.
+planet.123.start.4.ring: Vier Seiten, alle gleich. Die Basis, mit der jede beginnt, ist ein Tor. Fällt sie, gibt Kapuze das Tor uns, egal, wer schießt: 5 Erz.
+planet.123.midway.1.hood: Tor. Für uns. 5 Erz.
+planet.123.midway.2.ring: Wofür?
+planet.123.midway.3.hood: Ich kenne die Regeln nicht.
+planet.123.midway.1.plug: Man sagt mir: Tor. Deren Schiedsrichter hat die Regeln gelesen. Es zählt für alle anderen.
+planet.123.midway2.1.hood: Tor. Für uns. Da bin ich sehr streng.
+planet.123.midway3.1.hood: Der ging in unser Tor. Also ist es unser Tor. 5 Erz.
+planet.123.win.1.plug: Man sagt mir, der Pokal gehört Ihnen. Es ist eine Tasse. Nächstes Jahr will man sie zurück.
+planet.123.win.2.hood: Ein faires Spiel. Ich habe alles gesehen.
+planet.123.win.3.plug: Man fragt mich, wie der Schiedsrichter heißt. Für einen Brief.
+planet.123.win.4.hood: Sag, es war Ring.
+planet.123.again.1.plug: Man sagt mir, die Pokalsieger sind wieder da. Für den Schiedsrichter liegt ein Brief bereit. Er ist lang.
+planet.123.hardstart.1.plug: Man sagt mir: Rückspiel. Diesmal bringt man einen eigenen Schiedsrichter mit. Er kann lesen.
+planet.123.visit.1.plug: Man putzt die Tasse. Man übt.|Man fragt, wo Ring wohnt.
+
+planet.124: Die Vermittlung
+planet.124.card: Drei Gespräche hängen fest,|mitten in der Vermittlung.
+planet.124.start.1.plug: Kommen Sie von der Störungsstelle? Man sagt mir, ich verbinde falsch. Davon ist mir nichts bekannt.
+planet.124.start.2.ring: Nein. Aber wir sehen es uns an. Und dann verbinden Sie uns mit zu Hause.
+planet.124.start.3.plug: Drei Gespräche hängen in meinen Leitungen. Die Statue, die Besichtigung und der Pokal. Alle auf einmal.
+planet.124.start.4.ring: Jedes Gespräch sitzt in zwei Buchsen, verbunden durch ein Feld Kabel. Eine Einheit darauf, und beide Teile sind ärmer. Kapp alle drei.
+planet.124.midway.1.plug: Der Garten ist aus der Leitung. Man sagt mir, die Statue hat sich bewegt. Ich habe gesagt, das kommt vor.
+planet.124.midway2.1.plug: Die Besichtigung ist aus der Leitung. Man sagt mir, der Preis ist gerade gefallen.
+planet.124.midway3.1.plug: Der Pokal ist aus der Leitung. Man fragt mich, wer gewonnen hat. Ich habe Ja gesagt.
+planet.124.win.1.plug: Alle Leitungen sind frei. Zum ersten Mal. Es ist so still hier.
+planet.124.win.2.plug: So. Sie wollten zu Hause anrufen. Einen Augenblick. Ich verbinde.
+planet.124.win.3.ring: Endlich.
+planet.124.win.4.plug: Sie sind verbunden. Die richtige Nummer, ich habe zweimal nachgesehen. Bitte sprechen. Nein, nicht Ring. Wer hier das Sagen hat.
+planet.124.win.5.hood: Oh nein.
+planet.124.win.6.plug: Hallo? Ist da jemand? Ich höre nichts. Niemand dran.
+planet.124.win.7.plug: Falsch verbunden.
+planet.124.win.8.ring: Diesmal nicht.
+planet.124.again.1.plug: Alle Leitungen sind frei. Seitdem hat niemand angerufen. Ich verbinde mich mit mir selbst, um eine Stimme zu hören.
+planet.124.hardstart.1.plug: Jemand hat alles wieder eingesteckt. Alle drei sind in der Leitung, und sie haben Freunde mitgebracht.
+planet.124.visit.1.plug: Die Leitung nach Hause steht.|Niemand spricht. Ich höre zu.
