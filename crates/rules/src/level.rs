@@ -184,8 +184,9 @@ pub struct Level {
     /// The one new thing it teaches.
     pub idea: Option<String>,
     pub rivals: Vec<Rival>,
-    /// What sides look like, by the words of the planet that draws them. The rules never ask for it.
-    pub races: Vec<(Side, String)>,
+    /// What the buildings and the units of sides look like, by the words of the planet that draws them. The rules never
+    /// ask for it.
+    pub races: Vec<(Side, [String; 2])>,
     /// What the planet is made of and which colours it has, by its words too. None: the races of the rivals decide.
     pub ground: Option<String>,
     pub colours: Option<String>,
@@ -458,8 +459,11 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
             let (logic, hostility) = (named(&LOGICS, logic)?, number(hostility)?);
             level.rivals.push(Rival { side, hostility, logic });
         }
-        ["race", word, race] => level.races.push((side(word)?, race.to_string())),
-        ["race", ..] => return Err("a race is `race yellow saucer`".into()),
+        ["race", word, race] => level.races.push((side(word)?, [race; 2].map(|race| race.to_string()))),
+        ["race", word, buildings, units] => {
+            level.races.push((side(word)?, [buildings, units].map(|race| race.to_string())));
+        }
+        ["race", ..] => return Err("a race is `race yellow saucer` or `race yellow saucer keep`".into()),
         ["ground", ground] => level.ground = Some(ground.to_string()),
         ["ground", ..] => return Err("a ground is `ground moss`".into()),
         ["colours", colours] => level.colours = Some(colours.to_string()),

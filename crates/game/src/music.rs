@@ -1,6 +1,6 @@
 //! Which song plays where: `docs/play.md`, "Music".
 
-use planet::build::world::Race;
+use planet::build::world::Dress;
 
 use crate::Output;
 
@@ -19,15 +19,15 @@ pub enum Song {
 }
 
 impl Song {
-    /// Against a first rival of this race.
-    pub(crate) fn of(race: Race) -> Self {
-        match race {
-            Race::Basalt => Self::Thaw,
-            Race::Keep => Self::Cloak,
-            Race::Saucer => Self::Routine,
-            Race::Tether => Self::Hold,
-            Race::Shell => Self::Even,
-            Race::Fortress => Self::Welcome,
+    /// Against a first rival with these units.
+    pub(crate) fn of(units: Dress) -> Self {
+        match units {
+            Dress::Basalt => Self::Thaw,
+            Dress::Keep => Self::Cloak,
+            Dress::Saucer => Self::Routine,
+            Dress::Tether => Self::Hold,
+            Dress::Shell => Self::Even,
+            Dress::Fortress => Self::Welcome,
         }
     }
 
@@ -106,8 +106,8 @@ mod tests {
         }
         for planet in 0..10 {
             let level = Free { size: 5, rivals: 3, sharp: 1, planet }.level();
-            let race = crate::free::scenery(&level).looks[level.rivals[0].side as usize].buildings;
-            assert_eq!(song(Game::level(&level, false)), format!("{} 144", Song::of(race).name()));
+            let units = crate::free::scenery(&level).looks[level.rivals[0].side as usize].units;
+            assert_eq!(song(Game::level(&level, false)), format!("{} 144", Song::of(units).name()));
         }
         let mut alone = planets()[0].clone();
         alone.rivals.clear();

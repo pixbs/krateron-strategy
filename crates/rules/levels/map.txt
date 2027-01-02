@@ -36,6 +36,7 @@
 #                                     Red's is what is found for certain: in the game all that was found takes its place
 #   tower 12 14, high 15              towers on a tile
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
+#   race yellow saucer keep           the buildings of the first race, the units of the second
 #   ground moss                       what the planet is made of: ice, pearl, moss, lava, sand or moor. No line: the
 #                                     home of the first rival that is not basalt decides
 #   colours sand                      its colours, by the same words. No line: the same
