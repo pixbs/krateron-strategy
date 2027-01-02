@@ -267,7 +267,7 @@ mod tests {
         /// The ground there, in pixels from the middle of the planet.
         fn ground(&mut self, [x, y]: [f32; 2]) -> planet::Vec3 {
             let spot = Zones::new(&PHONE).pixel(x, y);
-            self.place.planet().unwrap().ground(spot).expect("the planet lies there")
+            self.place.stands().unwrap().ground(spot).expect("the planet lies there")
         }
 
         fn drag(&mut self, [x, y]: [f32; 2], [right, down]: [f32; 2]) {
@@ -302,9 +302,9 @@ mod tests {
             hand.drag(AT, [-120., 100.]);
             hand.place.input(&mut hand.shared, Input::Release { id: 1, x: AT[0] - 120., y: AT[1] + 100. });
             hand.wait(2.);
-            let view = hand.place.planet().unwrap().view();
+            let view = hand.place.stands().unwrap().view();
             hand.wait(10.);
-            assert_eq!(hand.place.planet().unwrap().view(), view, "{scene}");
+            assert_eq!(hand.place.stands().unwrap().view(), view, "{scene}");
         }
     }
 }

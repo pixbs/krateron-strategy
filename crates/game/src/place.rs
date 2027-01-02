@@ -49,7 +49,7 @@ pub(crate) trait Place {
 
     /// The planet that a hand can turn here.
     #[cfg(test)]
-    fn planet(&mut self) -> Option<&mut crate::play::stage::Stage> {
+    fn stands(&mut self) -> Option<&mut crate::play::stage::Stage> {
         None
     }
 }

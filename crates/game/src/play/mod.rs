@@ -1142,4 +1142,9 @@ impl Place for Play {
             None => Vec::new(),
         }
     }
+
+    #[cfg(test)]
+    fn stands(&mut self) -> Option<&mut Stage> {
+        self.stage.as_mut()
+    }
 }

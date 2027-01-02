@@ -1086,7 +1086,7 @@ impl Place for Shown {
     }
 
     #[cfg(test)]
-    fn planet(&mut self) -> Option<&mut Stage> {
+    fn stands(&mut self) -> Option<&mut Stage> {
         Some(&mut self.end().1)
     }
 
