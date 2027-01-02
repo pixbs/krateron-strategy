@@ -285,31 +285,35 @@ climbs.name: Os preços sobem
 climbs.text: A próxima {thing} custa {price} de minério. Cada uma que você tem soma 1.
 climbs.text thing=panels: Os próximos {thing} custam {price} de minério. Cada um que você tem soma 1.
 starves.name: Falta energia
-starves.text units=one: {units} unidade se apaga no fim deste turno.
-starves.text: {units} unidades se apagam no fim deste turno.
+starves.text units=one: {units} unidade se apaga no fim deste turno e some do planeta.
+starves.text: {units} unidades se apagam no fim deste turno e somem do planeta.
 wins.name: O {side} vence em {turns} turnos
 wins.name turns=1: O {side} vence no próximo turno
 wins.text: Tome mais terra do que ele consegue retomar.
 can-win.name: Você pode vencer
-can-win.text: Vença agora ou jogue até o planeta ser todo seu.
+can-win.text: Vença agora ou jogue até o planeta ser todo seu. Mais turnos não custam pontos.
 hold.name: Terra suficiente
 hold.text turns=one: Segure por mais {turns} turno e você vence.
 hold.text: Segure por mais {turns} turnos e você vence.
 cut.name: Terra dividida
 cut.text: Cada parte tem base e estoque próprios. Junte as partes.
+joins.name: Terra unida de novo
+joins.text: Basta uma base: a outra sumiu. Os estoques também viraram um só.
+wakes.name: Sua broca voltou a funcionar
+wakes.text: Transforma {energy} de energia em {ore} de minério por turno.
 stuck.name: Ninguém avança mais
 stuck.text: Após este turno, você perde.
 stuck.open: Recue uma unidade e o jogo continua.
 rival.lost-base: O {side} perdeu uma base
-rival.lost-base-text ore=0: Ele funda outra.
-rival.lost-base-text: Bom: parte do minério é sua. Ele funda outra.
+rival.lost-base-text ore=0: Ele constrói outra base enquanto tiver uma casa livre.
+rival.lost-base-text: Parte do minério é sua. Ele constrói outra base enquanto tiver uma casa livre.
 rival.lost-base-fog: Se ele fundou outra, ela está na névoa.
 rival.cut: O {side} foi dividido em dois
-rival.cut-energy: Mais 1 de minério para ele. Bom, se as unidades de lá ficarem sem energia.
+rival.cut-energy: Agora cada parte tem a própria base. Onde faltar energia, ele perde unidades.
 rival.cut-ore: Ruim para você: a nova base dá a ele mais 1 de minério.
 rival.lost-units units=one: O {side} perdeu {units} unidade
 rival.lost-units: O {side} perdeu {units} unidades
-rival.lost-units-text: Unidades isoladas, sem espaço para uma base.
+rival.lost-units-text: Terra isolada, sem casa livre para uma base.
 
 goal.name: Objetivo
 goal.hold: Segure {wanted} de {land} casas por {turns} turnos.
@@ -341,11 +345,11 @@ lost.took: Foram tomadas por uma patente {rank} do {side}.
 lost.took count=1: Foi tomada por uma patente {rank} do {side}.
 lost.took-two: Foram tomadas por uma patente {rank} do {side} e uma patente {other_rank} do {other}.
 lost.took-many: Foram tomadas por {units} unidades.
-lost.cut: Uma patente {rank} do {side} isolou as suas unidades. Não havia espaço para outra base.
-lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} isolaram as suas unidades. Não havia espaço para outra base.
-lost.cut-many: {units} unidades isolaram as suas. Não havia espaço para outra base.
-lost.cut-some units=one: {units} unidade ficou isolada, sem espaço para uma base.
-lost.cut-some: {units} unidades ficaram isoladas, sem espaço para uma base.
+lost.cut: Uma patente {rank} do {side} isolou as suas unidades, sem casa livre para uma base.
+lost.cut-two: Uma patente {rank} do {side} e uma patente {other_rank} do {other} isolaram as suas unidades, sem casa livre para uma base.
+lost.cut-many: {units} unidades isolaram as suas, sem casa livre para uma base.
+lost.cut-some units=one: {units} unidade ficou isolada, sem casa livre para uma base.
+lost.cut-some: {units} unidades ficaram isoladas, sem casa livre para uma base.
 lost.dark: Elas ficaram sem energia.
 lost.dark count=1: Ela ficou sem energia.
 lost.dark-some units=one: Faltou energia para {units} delas.
@@ -367,7 +371,7 @@ since.it-took-both thing=high-tower: Tomou sua patente {lost} e seu {thing}.
 since.it-took-both: Tomou sua patente {lost} e sua {thing}.
 since.base: Sua base caiu. Há uma nova aqui.
 since.dark: Faltou energia para sua unidade.
-since.cut-off: Sua unidade ficou isolada, sem espaço para uma base.
+since.cut-off: Sua unidade ficou isolada, sem casa livre para uma base.
 since.land: Era sua um turno atrás.
 
 lesson-name.land: Terra
@@ -377,7 +381,7 @@ lesson-name.skills: Técnicas
 lesson-name.bases: Bases
 lesson.land: Uma unidade toma uma casa por turno. Toque nela, depois numa casa acesa.
 lesson.unit: Sua base vende unidades por minério. Cada uma toma uma casa por turno.
-lesson.energy: As unidades comem energia, a terra dá. Tome terra, ou uma unidade se apaga.
+lesson.energy: As unidades comem energia, a terra dá. Tome terra, ou uma se apaga e some.
 lesson.skills: Pague minério para aprender uma. Ela vale neste planeta.
 lesson.bases: A patente 2 entra em bases. Um quarto do minério fica com você.
 lesson.rank-2: Promova uma unidade. Ela toma patente 1, brocas e bases.
@@ -558,6 +562,7 @@ store.unfit: Não combina com este solo
 store.buy: Comprar
 store.use: Usar
 store.in-use: Em uso
+store.free: Para o jogo livre
 store.yours: Você já tem
 store.short coins=one: Falta {coins} moeda
 store.short: Faltam {coins} moedas

@@ -97,3 +97,7 @@ cloud lost after home
 galaxy slate
 
 galaxy mica
+
+cloud far after lost
+
+galaxy marble
