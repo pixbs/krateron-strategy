@@ -1,0 +1,84 @@
+# Level, a surveyor: Poziomica, «geodeta». He is he against the word, so he says no verb in the past of himself. Pierścień says «pan» to him.
+# Even: parzysta, odd: nieparzysta, both of «liczba». One too many: zbędne pole. Level, shared evenly: równo. His people: ekipa.
+galaxy.chalk: Kreda
+galaxy.chalk.loss.1.level: Dziękuję za Państwa pola. Już liczę od nowa.
+
+planet.84: Zawiadomienie
+planet.84.card: Jedno pole jest tu zbędne.|Ktoś zabiera nasze i liczy.
+planet.84.start.1.ring: List od tych, którzy mieszkają w naszych domach na Kredzie. „Państwa planeta jest o jedno pole za szeroka. Już ją naprawiamy”.
+planet.84.start.2.level: Dzień dobry. Jestem Poziomica, z zawodu geodeta. Państwa planeta ma 53 pola, a 53 nie dzieli się równo na dwie strony.
+planet.84.start.3.ring: Ma rację. Nie ma czegoś takiego jak pół pola.
+planet.84.start.4.hood: Nie pomagaj mu.
+planet.84.start.5.level: Jedno pole jest więc zbędne i nikt nie wie które. Zabieram po jednym i za każdym razem liczę od nowa.
+planet.84.claim.1.ring: Jego oddziały przechodzą po swojej ziemi 6 pól, nasze 4. Ten wąski pas przejdą jednym ruchem od końca do końca.
+planet.84.rival.1.level: W tym roku przypadły nam Państwa domy. Sześć boków, wszystkie równe. Zmierzone. Dobre domy.
+planet.84.rival.2.ring: Dziękuję.
+planet.84.rival.3.hood: Pierścieniu.
+planet.84.midway.1.level: Biorę to. Chwileczkę. 53. To nie było to.
+planet.84.midway.2.ring: Zabrał je pan nam i zatrzymał sobie. Pól na planecie jest tyle samo co przedtem.
+planet.84.midway.3.level: To prawda. Trzeba je będzie wynosić dalej.
+planet.84.win.1.level: Większość planety należy teraz do Państwa. A razem to wciąż 53.
+planet.84.win.2.hood: Czyli to zbędne mamy teraz my.
+planet.84.win.3.level: Możliwe. Poszukam na następnych planetach. Każda jest o jedno pole za szeroka.
+planet.84.again.1.level: Dzień dobry. Są Państwo z powrotem. Pól od tego nie przybyło. Sprawdzone.
+planet.84.hardstart.1.level: Nocne liczenie: wciąż 53. Zaczynam więc od nowa, z większą ekipą i wcześniej.
+planet.84.hardstart.2.ring: Jest ich więcej i grają zachłannie. W drugiej turze zabierze nam jedno pole, a w piątej następne.
+planet.84.visit.1.level: 53 pola. Liczę jeszcze raz.|Wciąż 53.
+
+planet.85: Sito
+planet.85.card: Zabrał każde niepewne pole.|Ziemia wisi na włosku.
+planet.85.start.1.level: Tu już byłem. Zabrałem każde pole, którego nie byłem pewien.
+planet.85.start.2.hood: Przecież to same dziury.
+planet.85.start.3.level: Takich pól było sporo. Zostało 45. To wciąż liczba nieparzysta.
+planet.85.start.4.ring: Tyle zostawia z naszej planety: nitki między dziurami. Całe części wiszą na jednym polu, jego i nasze. Pilnuj tych łączeń.
+planet.85.midway.1.level: Może właśnie to.
+planet.85.midway.2.ring: Jedno pole, a z naszej ziemi zrobiły się dwie. Każda ma teraz własną bazę i własne zapasy.
+planet.85.midway.3.ring: Jego ziemia też wisi na pojedynczych polach. Weź jedno, a wszystko za nim będzie odcięte.
+planet.85.win.1.level: Jednym polem przecięli Państwo moją ziemię. Jednym polem.
+planet.85.win.2.level: Zawsze powtarzam, że jedno pole ma znaczenie. Nikt nie słucha.
+planet.85.win.3.hood: Jest z ciebie dumny.
+planet.85.again.1.level: Dzień dobry. Nic nie wróciło na miejsce. Pewności nadal brak.
+planet.85.hardstart.1.level: Zeszłej nocy znowu tu byłem. Kolejne dwa pola wydały mi się podejrzane.
+planet.85.hardstart.2.ring: Dlatego nasza ziemia od początku jest w dwóch częściach. A jego ekipa gra zachłannie.
+planet.85.visit.1.level: 45 pól i 10 dziur.|Dziury też już liczę.
+
+planet.86: Pół na pół
+planet.86.card: Linia dzieli planetę na pół.|Na linii leży jedno pole.
+planet.86.start.1.level: Oto linia. 18 pól dla Państwa, 18 dla mnie i jedno na linii. To jedno jest zbędne.
+planet.86.start.2.hood: To ja je wezmę.
+planet.86.start.3.level: Zabiorę je osobiście. I jeszcze jedno, na wszelki wypadek.
+planet.86.start.4.ring: Jedno i jedno na wszelki wypadek. To dwa. Liczba nieparzysta minus dwa to znowu nieparzysta.
+planet.86.start.5.level: Można i tak na to spojrzeć.
+planet.86.claim.1.ring: Nie ma tu wolnych pól. Wygrywa ten, kto zajmie ponad połowę i ją utrzyma. Wystarczy przewaga jednego pola.
+planet.86.midway.1.level: Mają Państwo więcej niż ja. Tak nie jest równo. Jedno biorę z powrotem.
+planet.86.midway.2.ring: Wyrównał. Zdobądź dwa pola przewagi. Wtedy jedno może sobie zabrać.
+planet.86.win.1.level: Państwo mają więcej. Ja mam mniej. Nic tu nie jest równo.
+planet.86.win.2.ring: Nigdy nie było. Na ostatniej planecie policzę razem z panem.
+planet.86.win.3.level: Razem ze mną?
+planet.86.win.4.hood: Ja też umiem liczyć. Nikt nie pyta.
+planet.86.again.1.level: Dzień dobry. Linia jest tam, gdzie była. Narysowana jeszcze raz, dla pewności.
+planet.86.hardstart.1.level: Linia jest narysowana od nowa. Równiej. Biegnie teraz trochę bliżej Państwa bazy.
+planet.86.hardstart.2.ring: Zaczyna z przewagą pięciu pól. I wyrówna dwa razy.
+planet.86.visit.1.level: 18 i 18, i jedno.|To jedno wciąż tu jest.
+
+planet.87: Ostatnie pole
+planet.87.card: Najmniejsza. Każda droga|wiedzie przez jego pole.
+planet.87.start.1.level: Ostatnia. 21 pól. Więcej zabrać się nie da, a liczba dalej jest nieparzysta.
+planet.87.start.2.ring: Tym razem liczę razem z panem.
+planet.87.start.3.hood: Pierścieniu. Znowu zaczynasz.
+planet.87.start.4.ring: Wszystkie drogi prowadzą tu przez jedno pole, a na nim stoi jego baza. Do bazy wejdzie tylko oddział rangi 2.
+planet.87.midway.1.level: Stoją Państwo na moim polu. Pierwszy raz widzę je z zewnątrz.
+planet.87.midway.2.ring: A to pole pan policzył?
+planet.87.midway.3.level: Pola pod sobą się nie liczy. Na nim się stoi.
+planet.87.win.1.ring: Proszę policzyć jeszcze raz. Razem z polem, na którym pan stał.
+planet.87.win.2.level: Chwileczkę. 19, 20, 21. 22.
+planet.87.win.3.level: 22. Liczba parzysta. Cały czas była parzysta. Na każdej planecie.
+planet.87.win.4.hood: A te wszystkie pola, które wyniosłeś?
+planet.87.win.5.level: Odniosę je na miejsce. Po jednym. Będę liczyć na głos.
+planet.87.win.6.level: Moja ekipa mierzy ziemię krokami, od krańca do krańca: 6 pól w ruchu, nie 4. Proszę wziąć Daleki marsz. Daleko Państwo zajdą.
+planet.87.win.7.ring: Dokładny rachunek. Dobrze mi się z nim pracowało.
+planet.87.win.8.hood: Wiem. Byłem przy tym.
+planet.87.again.1.level: Dzień dobry. Proszę się nie ruszać. Liczę. 22. Dziękuję.
+planet.87.hardstart.1.level: Moje własne pole jest policzone. I nagle myśl: a statyw mojego przyrządu? 23.
+planet.87.hardstart.2.ring: Znowu nieparzysta. Więc zaczyna od nowa, a dwa jego oddziały mają już rangę 2.
+planet.87.visit.1.level: 22. Liczę każdego ranka.|To dobra liczba.
