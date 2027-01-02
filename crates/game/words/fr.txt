@@ -727,6 +727,8 @@ logbook.ring.1: Je tiens le compte. Toi, tu tiens les planètes.
 logbook.ring.2: Le basalte ne fait plus qu’un seul peuple. Voyons qui d’autre vit là-bas.
 logbook.ring.3: Capuche voyage avec nous. On ne m’a rien demandé.
 logbook.ring.4: Tous voulaient quelque chose de toi. J’ai tenu la liste.
+logbook.other.1: Je tiens le compte. Je l’ai dit en premier.
+logbook.other.2: Aucun de nous deux n’échangerait. Ça aussi, je l’ai dit en premier.
 logbook.hood.1: Ne me regarde pas. Fais comme si de rien n’était.
 logbook.hood.2: Tu n’as jamais dit non. Alors me voilà.
 logbook.hood.3: Dans ma version, j’ai presque tout fait.

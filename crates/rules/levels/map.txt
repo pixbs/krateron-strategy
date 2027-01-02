@@ -109,8 +109,9 @@ galaxy chalk after salt
 galaxy opal after salt
 galaxy gneiss after salt
 
-# Still to come: clay, agate, garnet, krateron. Then clay, agate, coral, garnet stand after marble, and krateron after 3 of these four.
+# Still to come: clay, agate, krateron. Then clay, agate, coral, garnet stand after marble, and krateron after 3 of these four.
 cloud far after swapped
 
 galaxy marble
 galaxy coral after marble
+galaxy garnet after marble

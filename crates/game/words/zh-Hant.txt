@@ -637,6 +637,8 @@ logbook.ring.1: 數數交給我，星球交給你。
 logbook.ring.2: 玄武岩的族人又是一家人了。現在去看看，外面還有誰。
 logbook.ring.3: 兜帽現在跟著我們了。沒有人問過我。
 logbook.ring.4: 他們每個都有事找你。我列了一張清單。
+logbook.other.1: 數數交給我。這句話是我先說的。
+logbook.other.2: 我們兩個都不換。這句話也是我先說的。
 logbook.hood.1: 不要看我。自然一點。
 logbook.hood.2: 你又沒說不行。所以我就來啦。
 logbook.hood.3: 在我講的故事裡，大部分都是我做的喔。

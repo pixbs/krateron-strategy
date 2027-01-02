@@ -66,6 +66,7 @@ fn lines(who: Figure) -> Vec<(&'static str, &'static str)> {
             ("obsidian", word!("logbook.ring.3")),
             ("granite", word!("logbook.ring.4")),
         ],
+        Figure::Other => vec![("", word!("logbook.other.1")), ("garnet", word!("logbook.other.2"))],
         Figure::Hood => vec![
             ("", word!("logbook.hood.1")),
             ("obsidian", word!("logbook.hood.2")),

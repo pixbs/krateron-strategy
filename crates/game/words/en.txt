@@ -900,6 +900,10 @@ logbook.ring.2: Basalt is one people again. Now we see who else is out there.
 logbook.ring.3: Hood travels with us now. Nobody asked me.
 # All six peoples were met, and each of them wanted something: a base, a form, a view, an attack.
 logbook.ring.4: All of them wanted something from you. I kept a list.
+# The other Ring, on Garnet, just as dry. The first words are those of logbook.ring.1, and it says it has said them first.
+logbook.other.1: I keep the count. I said so first.
+# After Garnet: the one thing the two agree on is that neither would trade its leader.
+logbook.other.2: Neither of us would trade. I said that first too.
 # His first words on The meeting: he wants to be a secret.
 logbook.hood.1: Do not look at me. Look normal.
 # The player never speaks, so never said that he cannot come.

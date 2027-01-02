@@ -673,6 +673,8 @@ logbook.ring.1: Io tengo il conto. Tu tieni i pianeti.
 logbook.ring.2: Il basalto è di nuovo un popolo solo. Ora vediamo chi altro c'è là fuori.
 logbook.ring.3: Cappuccio viene con noi. Nessuno mi ha chiesto niente.
 logbook.ring.4: Tutti volevano qualcosa da te. Ho tenuto una lista.
+logbook.other.1: Io tengo il conto. L'ho detto prima io.
+logbook.other.2: Nessuno dei due farebbe cambio. Anche questo l'ho detto prima io.
 logbook.hood.1: Non guardarmi. Fai finta di niente.
 logbook.hood.2: Non hai mai detto di no. Ed eccomi qui.
 logbook.hood.3: Nella mia versione ho fatto quasi tutto io.

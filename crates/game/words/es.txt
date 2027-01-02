@@ -719,6 +719,8 @@ logbook.ring.1: Yo llevo la cuenta. Tú te llevas los planetas.
 logbook.ring.2: El basalto vuelve a ser un solo pueblo. Veamos quién más anda por ahí.
 logbook.ring.3: Capucha viaja con nosotros. A mí nadie me preguntó.
 logbook.ring.4: Todos querían algo de ti. Yo llevé la lista.
+logbook.other.1: Yo llevo la cuenta. Lo dije yo primero.
+logbook.other.2: Ninguno de los dos haría el cambio. También eso lo dije yo primero.
 logbook.hood.1: No me mires. Tú, como si nada.
 logbook.hood.2: Nunca dijiste que no. Y aquí me tienes.
 logbook.hood.3: En mi versión, casi todo lo hice yo.
