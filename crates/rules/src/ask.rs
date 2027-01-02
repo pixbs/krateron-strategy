@@ -2,6 +2,7 @@
 
 use crate::act::{Command, Event, Refusal, apply};
 use crate::board::neighbours;
+use crate::fog::sees;
 use crate::skill::{CALLUP, Skill, barters, energy, exists, knows, lessons, steps};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Tile, TileId, Unit, realm, realms};
 
@@ -131,6 +132,9 @@ pub(crate) fn touches(state: &State, realm: &Realm, at: TileId) -> bool {
 
 /// Whether what stands on the tile lets the unit in.
 pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal> {
+    if !sees(state, unit.side, to) {
+        return Err(Refusal::Unseen);
+    }
     if state.tiles[to].unit.is_some_and(|other| other.side == unit.side) {
         return Err(Refusal::Occupied);
     }
@@ -144,7 +148,7 @@ pub(crate) fn enter(state: &State, unit: Unit, to: TileId) -> Result<(), Refusal
 }
 
 /// Whether the side's own base or tower leaves no room for a unit here: R-UNIT-11.
-pub(crate) fn shut(tile: Tile, side: Side) -> bool {
+fn shut(tile: Tile, side: Side) -> bool {
     tile.side == Some(side) && matches!(tile.cover, Cover::Base | Cover::Tower | Cover::High)
 }
 

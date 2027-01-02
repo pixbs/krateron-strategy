@@ -9,8 +9,8 @@ use game::{Score, first_view};
 use rivals::Mind;
 use rules::{
     Command, Cover, Event, Fog, Free, Goal, Level, Logic, Purchase, Random, Rival, Seen, Side, Skill, State,
-    TileId, Useful, apply, forecast, galaxies, known, learnable, legal, neighbours, planets, realm, recruits,
-    seen, start, useful, weeks,
+    Tile, TileId, Useful, apply, forecast, galaxies, known, learnable, legal, neighbours, planets, realm,
+    recruits, seen, start, useful, weeks,
 };
 
 use crate::{Outcome, planet, screen};
@@ -354,7 +354,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
         if level.first.fog.is_some() {
             let found = shared(FREE, None, |game| finds(level, seed(level.id, game), false));
             lines.push((
-                format!("fog: who looks for a base finds one in turn {}", between(found)),
+                format!("fog: who looks for a base finds one after turn {}", between(found)),
                 Vec::new(),
                 false,
             ));
@@ -384,7 +384,7 @@ fn play_planets(levels: &[&Level], games: Option<u32>, seconds: u64) -> Outcome 
 }
 
 fn first_picture(level: &Level) -> (String, Vec<String>) {
-    let view = first_view(&level.first, &screen("phone").expect("a phone is known"));
+    let view = first_view(level, &screen("phone").expect("a phone is known"));
     let mut faults = Vec::new();
     if !view.seen && level.first.fog.is_none() {
         faults.push("a base is out of sight".into());
@@ -416,13 +416,13 @@ fn play_free(planets: u32) -> Outcome {
         let mut lands = Vec::new();
         let (mut farthest, mut tile) = (0f64, f64::MAX);
         for planet in 0..planets {
-            let first = level(3, planet).first;
-            let (land, all) = in_reach(&first);
+            let level = level(3, planet);
+            let (land, all) = in_reach(&level.first);
             if land != all {
-                return Err(format!("{}: {land} of {all} tiles in reach", level(3, planet).id));
+                return Err(format!("{}: {land} of {all} tiles in reach", level.id));
             }
             lands.push(all);
-            let view = first_view(&first, &phone);
+            let view = first_view(&level, &phone);
             farthest = if view.seen { farthest.max(view.farthest) } else { f64::MAX };
             tile = tile.min(view.tile);
         }
@@ -464,7 +464,9 @@ fn play_free(planets: u32) -> Outcome {
 /// So many free planets of each kind, in fog and without: when a base is found, and how often the good bot wins against
 /// the sharpest rivals.
 fn play_fog(planets: u32) {
-    println!("size sides  a base is found in turn, walking  with all ore     good bot wins in fog, without");
+    println!(
+        "size sides  a base is found after turn, walking  with all ore     good bot wins in fog, without"
+    );
     for (size, rivals) in [(4, 1), (4, 2), (5, 1), (5, 2), (6, 1), (6, 2)] {
         let level = |planet| Free { size, rivals, sharp: 3, planet }.level();
         let in_fog = |planet| {
@@ -479,7 +481,7 @@ fn play_fog(planets: u32) {
                 Played::of(shared(planets, None, |planet| one_game(&level(planet), Bot::Good, planet, MOST)));
             format!("{} % in {} turns", all.percent(&all.won), middle(&all.won).unwrap_or(0))
         };
-        println!("{size:>4} {:>5}  {walks:<32}  {buys:<15}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
+        println!("{size:>4} {:>5}  {walks:<35}  {buys:<15}  {}, {}", rivals + 1, wins(&in_fog), wins(&level));
     }
 }
 
@@ -493,25 +495,19 @@ fn between(mut found: Vec<Option<u32>>) -> String {
     format!("{} ({} to {})", at(5), at(1), at(9))
 }
 
-/// The own turn in which red has the base of a rival in sight, if it does nothing but look for it: its units walk, and if
+/// After which own turn red has the base of a rival in sight, if it does nothing but look for it: its units walk, and if
 /// it `buys` all ore goes into a chain of new ones.
 fn finds(level: &Level, seed: u32, buys: bool) -> Option<u32> {
     let mut state = start(level, seed as i32);
     for turn in 1..=SEARCH {
-        loop {
-            let sees = seen(&state, Side::Red);
-            let rival = |at: &TileId| {
-                let tile = state.tiles[*at];
-                sees[*at] == Seen::Now && tile.cover == Cover::Base && tile.side != Some(Side::Red)
-            };
-            if (0..sees.len()).any(|at| rival(&at)) {
-                return Some(turn);
-            }
-            let command = look_for(&known(&state, Side::Red), &sees, buys);
-            state = apply(&state, command).expect("the command is legal").0;
-            if command == Command::End {
-                break;
-            }
+        while state.side == Side::Red && state.winner.is_none() {
+            let command = look_for(&known(&state, Side::Red), buys);
+            state = apply(&state, command).expect("what it knows to be legal is legal").0;
+        }
+        let sees = seen(&state, Side::Red);
+        let rival = |tile: &Tile| tile.cover == Cover::Base && tile.side != Some(Side::Red);
+        if state.tiles.iter().zip(sees).any(|(tile, sees)| sees == Seen::Now && rival(tile)) {
+            return state.winner.is_none().then_some(turn);
         }
         while state.side != Side::Red && state.winner.is_none() {
             let rival =
@@ -521,15 +517,13 @@ fn finds(level: &Level, seed: u32, buys: bool) -> Option<u32> {
                 state = apply(&state, mind.choose(&state)).expect("a rival gives legal commands").0;
             }
         }
-        if state.winner.is_some() {
-            return None;
-        }
     }
     None
 }
 
 /// A step or a new unit towards what was never seen.
-fn look_for(state: &State, sees: &[Seen], buys: bool) -> Command {
+fn look_for(state: &State, buys: bool) -> Command {
+    let sees = seen(state, state.side);
     let mut steps = vec![usize::MAX; sees.len()];
     let mut met: Vec<TileId> = (0..sees.len()).filter(|&at| sees[at] == Seen::Never).collect();
     met.iter().for_each(|&at| steps[at] = 0);
@@ -565,7 +559,7 @@ fn play_weeks(games: u32) -> Outcome {
         let good = Played::of(ends.drain(..games as usize).collect());
         let (won, turns) = (good.percent(&good.won), middle(&good.won).unwrap_or(0));
         let (land, all) = in_reach(&level.first);
-        let view = first_view(&level.first, &phone);
+        let view = first_view(level, &phone);
         let (line, mut faults) = par(level, quarter(&good.won));
         for (is_wrong, fault) in [
             (won < 60, "wins too few"),

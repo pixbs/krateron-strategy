@@ -31,8 +31,6 @@ const LOGICS: [(&str, Logic); 4] =
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
 pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
-/// What fog can look like.
-const FOGS: [&str; 4] = ["dark", "dust", "mist", "cloud"];
 /// When somebody speaks.
 const MOMENTS: [&str; 18] = [
     "begin", "start", "claim", "ore", "skill", "energy", "dark", "rival", "base", "falls", "warn", "holds",
@@ -187,13 +185,14 @@ pub struct Level {
     /// The one new thing it teaches.
     pub idea: Option<String>,
     pub rivals: Vec<Rival>,
-    /// What sides look like, by the words of the planet that draws them. The rules never ask for it.
-    pub races: Vec<(Side, String)>,
-    /// What its fog looks like, by its word. None: as the ground has it. The rules never ask for it.
-    pub fog: Option<String>,
+    /// What the buildings and the units of sides look like, by the words of the planet that draws them. The rules never
+    /// ask for it.
+    pub races: Vec<(Side, [String; 2])>,
     /// What the planet is made of and which colours it has, by its words too. None: the races of the rivals decide.
     pub ground: Option<String>,
     pub colours: Option<String>,
+    /// It opens with north up and its land in the middle. Else the base of the player lies low.
+    pub north: bool,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -420,9 +419,9 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         idea: None,
         rivals: Vec::new(),
         races: Vec::new(),
-        fog: None,
         ground: None,
         colours: None,
+        north: false,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -464,17 +463,16 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
             let (logic, hostility) = (named(&LOGICS, logic)?, number(hostility)?);
             level.rivals.push(Rival { side, hostility, logic });
         }
-        ["race", word, race] => level.races.push((side(word)?, race.to_string())),
-        ["fog", look] if FOGS.contains(look) => {
-            level.fog = Some(look.to_string());
-            read_line(&mut level.first, &words[..1])?;
+        ["race", word, race] => level.races.push((side(word)?, [race; 2].map(|race| race.to_string()))),
+        ["race", word, buildings, units] => {
+            level.races.push((side(word)?, [buildings, units].map(|race| race.to_string())));
         }
-        ["fog", _, ..] => return Err(format!("fog looks like one of: {}", FOGS.join(", "))),
-        ["race", ..] => return Err("a race is `race yellow saucer`".into()),
+        ["race", ..] => return Err("a race is `race yellow saucer` or `race yellow saucer keep`".into()),
         ["ground", ground] => level.ground = Some(ground.to_string()),
         ["ground", ..] => return Err("a ground is `ground moss`".into()),
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
+        ["north"] => level.north = true,
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }

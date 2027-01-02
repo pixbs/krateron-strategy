@@ -7,7 +7,7 @@ use std::ops::RangeInclusive;
 use std::str::FromStr;
 
 use crate::board::SIZES;
-use crate::fog::Fog;
+use crate::fog::{Fog, Sight};
 use crate::random::Random;
 use crate::skill::{Skill, learnable};
 use crate::state::{Cover, Goal, Purchase, Rank, Side, State, Store, Tile, TileId, Unit};
@@ -196,7 +196,7 @@ fn each(
     Ok(())
 }
 
-/// What a side has seen of a tile: first `land` or `water`, then whose it was and what stood there.
+/// What a side knows of a tile: first `land` or `water`, then whose it was and what stood there.
 fn remember(known: &mut Option<Tile>, key: &str) -> Result<(), String> {
     match (key, known) {
         ("water", known) => *known = Some(WATER),
@@ -262,19 +262,21 @@ pub(crate) fn read_line(state: &mut State, words: &[&str]) -> Result<(), String>
         "streak" => state.streak = numbers(rest)?,
         "since" => [state.since] = numbers(rest)?,
         "shut" => state.shut = true,
+        "fog" if !rest.is_empty() => return Err("`fog` stands alone".into()),
         "fog" => state.fog = Some(Fog::blank(state.tiles.len())),
         "known" => {
             let [word, key, rest @ ..] = rest else { return Err("a side, what it knows and where".into()) };
             let side = side(word)?;
-            let Some(Fog::Lies(mut memory)) = state.fog.take() else {
+            let Some(Fog::Lies(mut all)) = state.fog.take() else {
                 return Err("the line `fog` comes before what is known".into());
             };
+            let sight = &mut all[side as usize];
             for word in rest {
                 for at in entry(state, word)?.tiles {
-                    remember(&mut memory[side as usize][at], key)?;
+                    if *key == "now" { sight.now[at] = true } else { remember(&mut sight.last[at], key)? }
                 }
             }
-            state.fog = Some(Fog::Lies(memory));
+            state.fog = Some(Fog::Lies(all));
         }
         "again" => {
             let [at, given] = numbers::<u32, 2>(rest)?;
@@ -439,16 +441,15 @@ impl fmt::Display for State {
         for (at, given) in &self.again {
             writeln!(f, "again {at} {given}")?;
         }
-        if let Some(Fog::Lies(memory)) = &self.fog {
+        if let Some(Fog::Lies(all)) = &self.fog {
             writeln!(f, "fog")?;
             for (word, side) in SIDES {
+                let Sight { now, last } = &all[side as usize];
+                write_spans(f, &format!("known {word} now"), now, |now| *now)?;
                 let mut write = |key: &str, fits: &dyn Fn(&Tile) -> bool| {
-                    write_spans(
-                        f,
-                        &format!("known {word} {key}"),
-                        &memory[side as usize],
-                        |known: &Option<Tile>| known.as_ref().is_some_and(fits),
-                    )
+                    write_spans(f, &format!("known {word} {key}"), last, |last| {
+                        last.as_ref().is_some_and(fits)
+                    })
                 };
                 write("water", &|tile| !tile.land)?;
                 write("land", &|tile| tile.land)?;

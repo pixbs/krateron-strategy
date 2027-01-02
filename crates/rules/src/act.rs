@@ -2,7 +2,7 @@
 
 use crate::ask::{enter, order, range, touches};
 use crate::base::{root, settle};
-use crate::fog::{look, stop};
+use crate::fog::look;
 use crate::skill::{HARVEST, SALVAGE, Skill, again, barter, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
 use crate::turn::end;
@@ -123,10 +123,6 @@ pub enum Event {
     Won {
         side: Side,
     },
-    /// A unit did not get onto this tile: what nobody of its side had seen stood in the way.
-    Stopped {
-        at: TileId,
-    },
 }
 
 /// Why a command is not legal. The first that fits, in the order of `tests/golden/README.md`.
@@ -140,6 +136,8 @@ pub enum Refusal {
     /// The unit has its move still.
     NotActed,
     OutOfRange,
+    /// The side does not see this tile: R-FOG-03.
+    Unseen,
     Occupied,
     /// No unit stands on a base or a tower of its own side.
     NoRoom,
@@ -169,17 +167,12 @@ pub enum Refusal {
 
 /// The new state and what happened.
 pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
-    match act(state, command) {
-        Ok((mut next, events)) => {
-            look(&mut next);
-            Ok((next, events))
-        }
-        Err(refusal) => stop(state, command).ok_or(refusal),
-    }
+    let (mut next, events) = act(state, command)?;
+    look(&mut next, (command == Command::End).then_some(state.side));
+    Ok((next, events))
 }
 
-/// The same without a thought of fog.
-pub(crate) fn act(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
+fn act(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     if state.winner.is_some() {
         return Err(Refusal::GameOver);
     }

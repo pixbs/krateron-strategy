@@ -49,7 +49,7 @@ pub(crate) fn end(state: &State) -> (State, Vec<Event>) {
 /// The end of a turn of red that does not take the win: R-VIC-05.
 pub fn go_on(state: &State) -> (State, Vec<Event>) {
     let (mut next, events) = finish(state, true);
-    look(&mut next);
+    look(&mut next, Some(state.side));
     (next, events)
 }
 

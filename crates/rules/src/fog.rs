@@ -3,39 +3,83 @@
 use std::borrow::Cow;
 use std::collections::BTreeMap;
 
-use crate::act::{Command, Event, act};
-use crate::ask::{lit, range, shut};
+use crate::ask::lit;
 use crate::board::neighbours;
 use crate::random::Random;
-use crate::state::{Cover, Side, State, Tile, TileId, Unit, realm};
+use crate::state::{Cover, Side, State, Tile, TileId, realm};
 
-/// So many tiles around it see own land and a unit. A tower sees one more: R-FOG-01.
+/// So many tiles around it see own land, a unit and a tower: R-FOG-01.
 const SIGHT: usize = 2;
 /// Nobody knows what it is. Who thinks about it takes it for free land.
 const NEVER: Tile = Tile { land: true, side: None, cover: Cover::Empty, base_born: None, unit: None };
 
-/// By tile, as it was seen last, without its unit. None where it never was.
-type Memory = Vec<Option<Tile>>;
+/// What one side has of the planet, by tile.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Sight {
+    /// What is in sight since its last turn ended.
+    pub(crate) now: Vec<bool>,
+    /// As it was known last, without its unit. None where it was never seen.
+    pub(crate) last: Vec<Option<Tile>>,
+}
 
 /// A state without it is all to be seen.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Fog {
-    /// What each side has seen, by side.
-    Lies(Box<[Memory; 4]>),
-    /// The state is only what one side knows, and what it has of each tile. The base of a rival's land may stand where
-    /// that side never looked.
-    Known(Vec<Seen>),
+    /// By side.
+    Lies(Box<[Sight; 4]>),
+    /// The state is only what this side knows, and what it has of each tile. The base of a rival's land may stand where
+    /// it never looked.
+    Known { side: Side, seen: Vec<Seen> },
 }
 
 impl Fog {
     pub(crate) fn blank(tiles: usize) -> Fog {
-        Fog::Lies(Box::new(std::array::from_fn(|_| vec![None; tiles])))
+        let blank = || Sight { now: vec![false; tiles], last: vec![None; tiles] };
+        Fog::Lies(Box::new(std::array::from_fn(|_| blank())))
     }
 
-    /// From now on this state lies in fog, and each side knows what it has in sight.
+    /// From now on this state lies in fog, and each side has in sight what its turn would have ended with.
     pub fn lay(state: &mut State) {
         state.fog = Some(Fog::blank(state.tiles.len()));
-        look(state);
+        state.sides.clone().into_iter().for_each(|side| look(state, Some(side)));
+    }
+}
+
+impl Sight {
+    /// R-FOG-01.
+    fn open(&mut self, state: &State, side: Side) {
+        let sees = |tile: &Tile| tile.side == Some(side) || tile.unit.is_some_and(|unit| unit.side == side);
+        let mut left: Vec<usize> =
+            state.tiles.iter().map(|tile| if sees(tile) { SIGHT + 1 } else { 0 }).collect();
+        for now in (2..=SIGHT + 1).rev() {
+            for at in 0..left.len() {
+                if left[at] == now {
+                    for &near in neighbours(state.n, at) {
+                        left[near] = left[near].max(now - 1);
+                    }
+                }
+            }
+        }
+        self.now = left.into_iter().map(|left| left > 0).collect();
+        self.remember(state);
+    }
+
+    /// R-FOG-02, and R-FOG-04: what guards a tile in sight, or did.
+    fn remember(&mut self, state: &State) {
+        let guards = |tile: Tile, at: TileId| {
+            matches!(tile.cover, Cover::Tower | Cover::High)
+                && neighbours(state.n, at)
+                    .iter()
+                    .any(|&near| self.now[near] && state.tiles[near].side == tile.side)
+        };
+        let knows = |at: TileId, last: Option<Tile>| {
+            self.now[at] || guards(state.tiles[at], at) || last.is_some_and(|last| guards(last, at))
+        };
+        let last = self.last.iter().enumerate().map(|(at, &last)| match knows(at, last) {
+            true => Some(Tile { unit: None, base_born: None, ..state.tiles[at] }),
+            false => last,
+        });
+        self.last = last.collect();
     }
 }
 
@@ -50,33 +94,46 @@ pub enum Seen {
 
 /// What this side has of each tile: R-FOG-01, R-FOG-02.
 pub fn seen(state: &State, side: Side) -> Vec<Seen> {
-    let memory = match &state.fog {
-        None => return vec![Seen::Now; state.tiles.len()],
-        Some(Fog::Known(seen)) => return seen.clone(),
-        Some(Fog::Lies(memory)) => memory,
-    };
-    let before = memory[side as usize].iter().map(|known| known.map_or(Seen::Never, |_| Seen::Before));
-    sight(state, side)
-        .into_iter()
-        .zip(before)
-        .map(|(now, before)| if now { Seen::Now } else { before })
-        .collect()
+    match &state.fog {
+        None => vec![Seen::Now; state.tiles.len()],
+        Some(Fog::Known { seen, .. }) => seen.clone(),
+        Some(Fog::Lies(all)) => {
+            let Sight { now, last } = &all[side as usize];
+            let has = |(now, last): (&bool, &Option<Tile>)| match (now, last) {
+                (true, _) => Seen::Now,
+                (false, Some(_)) => Seen::Before,
+                (false, None) => Seen::Never,
+            };
+            now.iter().zip(last).map(has).collect()
+        }
+    }
 }
 
-/// The state as this side knows it. All questions of a player or a rival go here: R-FOG-03.
+/// Whether a unit of this side may be sent there: R-FOG-03. What others see nobody knows.
+pub(crate) fn sees(state: &State, side: Side, at: TileId) -> bool {
+    match &state.fog {
+        None => true,
+        Some(Fog::Lies(all)) => all[side as usize].now[at],
+        Some(Fog::Known { side: knows, seen }) => side != *knows || seen[at] == Seen::Now,
+    }
+}
+
+/// The state as this side knows it: R-FOG-05. All questions of a player and of a rival go here, and what is legal here is
+/// legal.
 pub fn known(state: &State, side: Side) -> Cow<'_, State> {
-    let Some(Fog::Lies(memory)) = &state.fog else { return Cow::Borrowed(state) };
-    let seen = seen(state, side);
-    let now: Vec<bool> = seen.iter().map(|seen| *seen == Seen::Now).collect();
-    let tile =
-        |at: TileId| if now[at] { state.tiles[at] } else { memory[side as usize][at].unwrap_or(NEVER) };
+    let Some(Fog::Lies(all)) = &state.fog else { return Cow::Borrowed(state) };
+    let Sight { now, last } = &all[side as usize];
+    let tile = |at: TileId| if now[at] { state.tiles[at] } else { last[at].unwrap_or(NEVER) };
     let mut known = State {
-        tiles: (0..state.tiles.len()).map(tile).collect(),
+        tiles: (0..now.len()).map(tile).collect(),
         stores: BTreeMap::new(),
         random: Random(0),
-        fog: Some(Fog::Known(seen)),
+        fog: Some(Fog::Known { side, seen: seen(state, side) }),
         ..state.clone()
     };
+    for other in Side::ALL.into_iter().filter(|other| *other != side) {
+        known.learnt[other as usize].clear();
+    }
     for at in (0..now.len()).filter(|at| known.tiles[*at].cover == Cover::Base) {
         let store = state.stores.get(&at).filter(|_| now[at]).copied();
         known.stores.insert(at, store.unwrap_or_default());
@@ -115,88 +172,18 @@ pub fn share(state: &State, side: Side) -> Share {
     share
 }
 
-/// Which tiles this side has in sight: R-FOG-01.
-fn sight(state: &State, side: Side) -> Vec<bool> {
-    let far = |tile: &Tile| match tile.cover {
-        Cover::Tower | Cover::High if tile.side == Some(side) => SIGHT + 2,
-        _ if tile.side == Some(side) || tile.unit.is_some_and(|unit| unit.side == side) => SIGHT + 1,
-        _ => 0,
-    };
-    let mut left: Vec<usize> = state.tiles.iter().map(far).collect();
-    for now in (2..=SIGHT + 2).rev() {
-        for at in 0..left.len() {
-            if left[at] == now {
-                for &near in neighbours(state.n, at) {
-                    left[near] = left[near].max(now - 1);
-                }
-            }
-        }
-    }
-    left.into_iter().map(|left| left > 0).collect()
-}
-
-/// Each side remembers what it has in sight: R-FOG-02. A match that is over has no fog: R-FOG-07.
-pub(crate) fn look(state: &mut State) {
-    let Some(Fog::Lies(mut memory)) = state.fog.take_if(|fog| matches!(fog, Fog::Lies(_))) else { return };
+/// After a command: each side knows what became of the tiles in sight. `over`: the turn of this one has ended, and only
+/// then it sees farther. A match that is over has no fog: R-FOG-07.
+pub(crate) fn look(state: &mut State, over: Option<Side>) {
+    let Some(Fog::Lies(mut all)) = state.fog.take_if(|fog| matches!(fog, Fog::Lies(_))) else { return };
     if state.winner.is_some() {
         return;
     }
     for &side in &state.sides {
-        let now = sight(state, side);
-        for (at, known) in memory[side as usize].iter_mut().enumerate() {
-            let own = |tile: &Tile| tile.side == Some(side);
-            let lost = known.as_ref().is_some_and(own) && !own(&state.tiles[at]);
-            if now[at] || lost {
-                *known = Some(remembered(state, at));
-            }
+        all[side as usize].remember(state);
+        if over == Some(side) {
+            all[side as usize].open(state, side);
         }
     }
-    state.fog = Some(Fog::Lies(memory));
-}
-
-fn remembered(state: &State, at: TileId) -> Tile {
-    Tile { unit: None, base_born: None, ..state.tiles[at] }
-}
-
-/// A command that is legal as far as its side knows, where something unseen stands in the way: R-FOG-04.
-pub(crate) fn stop(state: &State, command: Command) -> Option<(State, Vec<Event>)> {
-    if !matches!(state.fog, Some(Fog::Lies(_))) || act(&known(state, state.side), command).is_err() {
-        return None;
-    }
-    let (mut next, mut events) = (state.clone(), Vec::new());
-    let at = match command {
-        Command::Move { from, to } => {
-            let unit = Unit { acted: true, ..next.tiles[from].unit.take()? };
-            let stop = before(state, from, to);
-            next.tiles[stop].unit = Some(unit);
-            events.extend((stop != from).then_some(Event::Moved { from, to: stop, unit }));
-            to
-        }
-        // Nobody pays for a unit that does not get there.
-        Command::Beyond { at, .. } => at,
-        _ => return None,
-    };
-    events.push(Event::Stopped { at });
-    if let Some(Fog::Lies(memory)) = &mut next.fog {
-        for &near in neighbours(state.n, at).iter().chain([&at]) {
-            memory[state.side as usize][near] = Some(remembered(state, near));
-        }
-    }
-    Some((next, events))
-}
-
-/// The own tile from which a unit would have taken its last step, or where it stands if no such tile has room.
-fn before(state: &State, from: TileId, to: TileId) -> TileId {
-    let near = |at: TileId| neighbours(state.n, at);
-    let beside = |at: &TileId| {
-        let over = |&water: &TileId| !state.tiles[water].land && near(water).contains(&to);
-        near(*at).contains(&to) || near(*at).iter().any(over)
-    };
-    let free = |at: &TileId| {
-        let tile = state.tiles[*at];
-        *at == from || (tile.unit.is_none() && tile.cover != Cover::Spires && !shut(tile, state.side))
-    };
-    let own =
-        range(state, from, state.side).into_iter().filter(|at| state.tiles[*at].side == Some(state.side));
-    [from].into_iter().chain(own).filter(free).find(beside).unwrap_or(from)
+    state.fog = Some(Fog::Lies(all));
 }

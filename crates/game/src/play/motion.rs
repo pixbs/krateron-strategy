@@ -109,7 +109,7 @@ impl Motion {
                 | Event::Made { at, .. }
                 | Event::Spread { to: at, .. } => (vec![*at], 6),
                 Event::Idle { .. } | Event::Income { .. } => (Vec::new(), 6),
-                Event::Turn { .. } | Event::Won { .. } | Event::Stopped { .. } => continue,
+                Event::Turn { .. } | Event::Won { .. } => continue,
             };
             let struck = strikes(slice::from_ref(event));
             let clears = matches!(event, Event::Cleared { at, .. } if target == Some(*at));
@@ -377,7 +377,7 @@ impl Motion {
                 state.tiles[at].unit = None;
                 moves.push(stand(at, rank, Pose::Growing(i as u8)));
             }
-            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } | Event::Stopped { .. } => {}
+            Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
         }
     }
 }
@@ -426,11 +426,7 @@ fn finish(state: &mut State, event: &Event) {
             tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });
         }
         Event::Spread { to, .. } => tiles[to].cover = Cover::Spires,
-        Event::Idle { .. }
-        | Event::Income { .. }
-        | Event::Turn { .. }
-        | Event::Won { .. }
-        | Event::Stopped { .. } => {}
+        Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
     }
 }
 

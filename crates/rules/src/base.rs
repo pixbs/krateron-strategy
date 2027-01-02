@@ -51,7 +51,7 @@ fn split(state: &mut State, at: TileId, side: Side, taken: Option<Store>, events
 
     // Units that crossed water alone never had a base that could be cut off: R-SKL-07.
     let cut = taken.is_some() || heir.is_some();
-    if !cut && matches!(state.fog, Some(Fog::Known(_))) {
+    if !cut && matches!(state.fog, Some(Fog::Known { .. })) {
         return;
     }
 

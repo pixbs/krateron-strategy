@@ -342,11 +342,7 @@ fn places(ahead: &Ahead) -> Vec<TileId> {
             | Event::Dark { at, .. }
             | Event::Spread { to: at, .. } => places.push(at),
             Event::Fell { ref tiles, .. } => places.extend(tiles),
-            Event::Idle { .. }
-            | Event::Income { .. }
-            | Event::Turn { .. }
-            | Event::Won { .. }
-            | Event::Stopped { .. } => {}
+            Event::Idle { .. } | Event::Income { .. } | Event::Turn { .. } | Event::Won { .. } => {}
         }
     }
     places

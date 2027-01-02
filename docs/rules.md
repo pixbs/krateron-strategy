@@ -27,7 +27,7 @@ One word for one thing, in the code, the interface and the issues.
 | tier | none | how dear a skill is: 1, 2, 3 |
 | guarded | none | land a tower keeps closed (R-GRD-01) |
 | fog | none | what hides land from a side. Only a few planets have it |
-| in sight, seen before | none | what a side sees now, and what it saw last of a tile (R-FOG-01, R-FOG-02) |
+| in sight, seen before | none | what a side sees now, and what it knows of a tile from before (R-FOG-01, R-FOG-02) |
 | score, coins | none | how well a match was won, and what it is worth |
 | hard | none | a planet once more, sharper |
 | achievement | none | a deed that Game Center and Play Games know by its name |
@@ -146,18 +146,17 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 
 ## Fog
 
-Only in a level that has it. Each side has its own, rivals too.
+Only in a level that has it. Each side has its own.
 
 | Id | Rule |
 |---|---|
-| R-FOG-01 | A side has in sight all that lies 2 tiles or nearer to its land and its units, water counted, and 3 tiles to its towers, high ones too. |
-| R-FOG-02 | A tile was never seen, or seen before, or is in sight. Seen before: the side knows its ground, whose it was and what was built there when it was last in sight, and no units. Who loses a tile knows what became of it. |
-| R-FOG-03 | A side chooses by what it knows, rivals and the lights for the player alike. Land that was never seen counts as free. |
-| R-FOG-04 | A unit whose way is shut by something its side never saw, such as a tower behind one tile of water, stops before it and has used its move. A new unit is not bought and costs nothing. Now the side knows all tiles around the one it was sent to. |
-| R-FOG-05 | A high tower in sight shows whether it has energy. One seen before is taken to have it. |
+| R-FOG-01 | A side has in sight all that lies 2 tiles or nearer to its land, its units and its towers, water counted. That is brought up to date only when its own turn ends, and before the first turn. So nobody walks out, looks and takes the move back. |
+| R-FOG-02 | A tile was never seen, or seen before, or is in sight. In sight: the side sees all that happens there, in the turns of others too. Seen before: it knows the ground, whose it was and what was built there when it was last in sight, and no units. |
+| R-FOG-03 | No unit goes to a tile that its side does not have in sight, and none is bought there. |
+| R-FOG-04 | A rival's tower that guards a tile in sight is known, also where it stands out of sight. So a side always knows why it cannot enter. |
+| R-FOG-05 | Rivals plan by what they know, as the player does. Land that was never seen counts as free. What others have learnt and what they have in store is known to nobody, but for the store of a base in sight. A high tower in sight shows whether it has energy, one out of sight is taken to have it. |
 | R-FOG-06 | Who wins is checked with all land, seen or not. The bar shows what the player knows of each side, and how much land was never seen. |
 | R-FOG-07 | The match over, the fog is gone. |
-| R-FOG-08 | Undo takes back what was seen, too. |
 
 ## Winning
 
@@ -186,7 +185,7 @@ Size of the planet, tiles, the store of each side (`stock`), which actions exist
 - `skills rank2 rank3 panels`: what can be learnt here (R-SKL-01). No such line: no skills.
 - `skills blue rank2 rank3`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
 - `learnt blue rank2 rank3`: what a side has at the start (R-SKL-05). It stands after `skills`.
-- `fog`: it lies in fog (R-FOG-01). `fog dark`, `dust`, `mist` or `cloud`: how that looks. Without the word the ground decides.
+- `fog`: it lies in fog (R-FOG-01).
 - `tower 12 14`, `high 15`: towers on the map, as `panels` and `drill`.
 - `gives`, `coins`, `par`, `say`, `was`, `hard`: `docs/play.md`, "A level as text". They change nothing in the rules but which level is played.
 
