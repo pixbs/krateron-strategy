@@ -618,7 +618,7 @@ guide.bases: Загін рангу 2 бере бази. Земля, що втр�
 guide.towers: Вежа стереже свою клітинку й твої поруч: загони рангів 1 і 2 не зайдуть. Висока спиняє всіх за 3 енергії на хід. Без енергії не спинить нікого.
 guide.win: Набери землі до позначки й утримай її, зазвичай 3 ходи, або забери в суперників усі бази. Тоді вигравай або грай далі. Суперник виграє так само. Якщо далі нікому не пройти, ти програєш.
 
-# WHO SPEAKS. Обруч, Каптур, the officer and the commander are he, the machine and the lady she.
+# WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце
 who.hood: Каптур
 who.machine: Машина
@@ -626,6 +626,9 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Пані
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Лицар
+who.pilot: Пілот
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

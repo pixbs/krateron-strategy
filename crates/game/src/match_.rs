@@ -343,6 +343,18 @@ impl Match {
         &self.tally
     }
 
+    /// For the test menu: changes the state by hand. Nothing leads back before it, and the text of the save does not know.
+    pub(crate) fn force(&mut self, change: impl FnOnce(&mut State)) {
+        change(&mut self.state);
+        self.answers.take();
+        self.undo.clear();
+        self.before = None;
+        if self.mind.is_none() || self.state.winner.is_some() {
+            self.ahead.clear();
+            self.begin();
+        }
+    }
+
     /// As if the player had played so many turns: for scenes and tests.
     pub(crate) fn set_turns(&mut self, turns: u32) {
         self.tally.turns = turns;
