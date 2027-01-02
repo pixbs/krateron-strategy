@@ -24,13 +24,15 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
     (Who::Kettle, "kettle", HEIGHTS + 1),
+    (Who::Lamp, "lamp", HEIGHTS + 1),
     (Who::Needle, "needle", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
-/// the whistle of the kettle, the jump of the record.
+/// the whistle of the kettle, the lens of the lamp as it clicks on,
+/// the jump of the record.
 const MARK: u8 = HEIGHTS;
 /// After so many letters the needle is back where it was.
 const JUMPS: usize = 14;
@@ -157,7 +159,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let word = || text.chars().take(index).filter(|is| *is == ' ').count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
-        Who::Cap | Who::Kettle => ".?!".contains(letter),
+        Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
         Who::Ticket => last,
         Who::Needle => letter == ' ' && word() % 5 == 3,
         _ => false,
@@ -368,7 +370,8 @@ mod tests {
                 |at: &usize| super::note(who, Mood::Calm, text, *at) == Some(Sound::Voice(who, super::MARK));
             (0..text.len()).filter(is).collect::<Vec<_>>()
         };
-        assert_eq!((marks(Who::Cap), marks(Who::Ticket)), (vec![10, 16], vec![16]));
+        assert_eq!([Who::Cap, Who::Lamp].map(marks), [[10, 16]; 2]);
+        assert_eq!(marks(Who::Ticket), [16]);
     }
 
     #[test]

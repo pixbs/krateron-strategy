@@ -12,7 +12,7 @@
 #   side            красные, жёлтые, зелёные, синие      rival     соперник
 #   raise           повысить (a unit), надстроить (a tower)
 #   take            взять, брать         cut off         отрезать
-#   planet that is won   пройти          hard            сложно
+#   planet that is won   пройти          hard            второй визит
 #   sharp           хитрость             harvest         добыча
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
@@ -59,7 +59,7 @@ key.next-line: Дальше
 key.next-planet: Дальше
 key.again: Ещё раз
 key.easier: Легче +{ore}
-key.hard: Сложно
+key.hard: Второй визит
 key.language: Язык
 key.guide: Справка
 key.title: Krateron
@@ -629,6 +629,7 @@ who.siren: Сирена
 who.knight: Рыцарь
 who.pilot: Пилот
 who.kettle: Чайник
+who.lamp: Фонарь
 who.needle: Игла
 
 # SCREEN READER
@@ -685,7 +686,7 @@ said.off: {what}: выключено
 said.go-on: Дальше
 said.skip: Пропустить
 said.easier: Легче, руда +{ore}
-said.hard-coin: Сложно, монета +1
+said.hard-coin: Второй визит, монета +1
 said.another-planet: Другая планета
 said.speaks: {who}: {words}
 said.count: {what}, счёт {less}.
@@ -694,7 +695,7 @@ said.points: Счёт {score}
 said.closed: закрыта
 said.open: открыта
 said.won: пройдена
-said.won-hard: пройдена на сложном
+said.won-hard: пройдена во второй визит
 said.final: последняя
 said.gives: даёт: {gift}
 said.coins: Монеты, {now}

@@ -4,7 +4,7 @@
 #   base üs            panels panel        drill matkap       tower kule         high tower yüksek kule
 #   spires sivri kaya  unit birim          rank rütbe         ore cevher         energy enerji
 #   skill beceri       coin jeton          realm, land toprak turn tur           tile karo
-#   move yürümek, hamle raise yükseltmek   goes dark söner    guard korumak      sharp kurnaz      hard zor
+#   move yürümek, hamle raise yükseltmek   goes dark söner    guard korumak      sharp kurnaz      hard ikinci ziyaret
 #   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
@@ -58,7 +58,7 @@ key.next-line: Devam
 key.next-planet: Sonraki
 key.again: Tekrar
 key.easier: Kolay +{ore}
-key.hard: Zor
+key.hard: İkinci ziyaret
 key.language: Dil
 key.guide: Rehber
 key.title: Krateron
@@ -517,6 +517,7 @@ who.siren: Siren
 who.knight: Şövalye
 who.pilot: Pilot
 who.kettle: Çaydanlık
+who.lamp: Fener
 who.needle: İğne
 
 # SCREEN READER
@@ -569,7 +570,7 @@ said.off: {what} kapalı
 said.go-on: Devam et
 said.skip: Atla
 said.easier: Daha kolay, cevher +{ore}
-said.hard-coin: Zor, jeton +1
+said.hard-coin: İkinci ziyaret, jeton +1
 said.another-planet: Başka bir gezegen
 said.speaks: {who}: {words}
 said.count: {what}: {less}.
@@ -578,7 +579,7 @@ said.points: Puan {score}
 said.closed: kapalı
 said.open: açık
 said.won: kazanıldı
-said.won-hard: zorda kazanıldı
+said.won-hard: ikinci ziyarette kazanıldı
 said.final: final
 said.gives: {gift} verir
 said.coins: Jeton, {now}

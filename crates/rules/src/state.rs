@@ -1,8 +1,11 @@
 //! A match at one moment, and the realms in it.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::board::neighbours;
+use crate::fog::Fog;
+use crate::midway::Midway;
 use crate::random::Random;
 use crate::skill::Skill;
 
@@ -165,6 +168,10 @@ pub struct State {
     /// Chance in percent that spires spread, per tile and round.
     pub spires: u32,
     pub goal: Goal,
+    /// What the level lets happen between its start and its end, in the order of its file.
+    pub midway: Arc<Vec<Midway>>,
+    /// The places in that list of what has happened, in the order it did.
+    pub happened: Vec<usize>,
     /// By side: units taken, units lost, ore ever earned, own turns in a row with the share of land.
     pub taken: [u32; 4],
     pub lost: [u32; 4],
@@ -176,6 +183,8 @@ pub struct State {
     pub shut: bool,
     pub winner: Option<Side>,
     pub random: Random,
+    /// None: all of it is to be seen.
+    pub fog: Option<Fog>,
 }
 
 impl State {
@@ -197,6 +206,9 @@ impl State {
             again: _,
             spires: _,
             goal: _,
+            // Only in the campaign, where one plays alone.
+            midway: _,
+            happened: _,
             taken,
             lost,
             earned,
@@ -205,6 +217,7 @@ impl State {
             shut: _,
             winner,
             random: _,
+            fog,
         } = self;
         for tile in tiles {
             tile.swap(one, other);
@@ -219,6 +232,9 @@ impl State {
         lost.swap(one, other);
         earned.swap(one, other);
         streak.swap(one, other);
+        if let Some(fog) = fog {
+            fog.swap(Side::ALL[one], Side::ALL[other]);
+        }
     }
 }
 

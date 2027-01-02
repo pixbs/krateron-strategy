@@ -26,6 +26,7 @@ pub enum Who {
     Ticket,
     Harp,
     Kettle,
+    Lamp,
     Needle,
 }
 
@@ -137,7 +138,7 @@ struct Figure {
 }
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 12] = [
+static FIGURES: [Figure; 13] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
         rest: 6,
@@ -291,6 +292,20 @@ static FIGURES: [Figure; 12] = [
         ink: Tone::Snow,
         wave: kettle_wave,
         moves: kettle_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/lamp.bin"))),
+        rest: 2,
+        half: 36,
+        high: 22.0,
+        bend: 12.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: lamp_wave,
+        moves: lamp_moves,
     },
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/needle.bin"))),
@@ -529,6 +544,23 @@ fn kettle_moves(play: &mut Play, now: &Now) -> usize {
     let (beat, of) = if now.speech.loud.is_some() { (0.2, 2) } else { (0.3, 14) };
     let hops = (now.seconds / beat) as usize % of == 1;
     five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2) + if hops { 5 } else { 0 }
+}
+
+/// Light on fine lines of glass: they stand, and it swells along them.
+fn lamp_wave(q: f64, t: f64) -> f64 {
+    let line = (q * 1.05).sin();
+    (0.06 + 0.94 * line * line) * (0.35 + 0.65 * (q * 0.11 - t * 3.0).sin().abs())
+}
+
+/// The lantern turns on its neck, and the lens turns in it: three steps of the lens × five turns.
+fn lamp_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let every = if now.speech.loud.is_some() { 2 } else { 7 };
+    play.turn += usize::from(play.count.is_multiple_of(every));
+    play.turn % 3 * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
 }
 
 /// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps
