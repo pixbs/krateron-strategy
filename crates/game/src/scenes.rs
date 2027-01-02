@@ -275,6 +275,7 @@ impl Place for Grounds {
             let columns = [2, 4, 6].into_iter().max_by_key(least).expect("three ways");
             let cell = [picture.width / columns, picture.height / (2 * self.globes.len()).div_ceil(columns)];
             let frame = planet::Frame { width: cell[0], height: cell[1], above: 0., below: 0., point: 1.5 };
+            picture.clear(Tone::Night);
             picture.palette = colours.palette();
             for (row, (ground, globe)) in self.globes.iter_mut().enumerate() {
                 let home = Home { ground: *ground, colours };
