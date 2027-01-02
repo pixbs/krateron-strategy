@@ -1,0 +1,50 @@
+# Tether
+galaxy.amber: Bernstein
+galaxy.amber.loss.1.officer: Ihr Besuch ist beendet. Bitte bewerten Sie uns.
+
+planet.51: Die Ankunft
+planet.51.card: Der Weg weiter führt hier durch.|Eine Linie Solarzellen sperrt ihn.
+planet.51.start.1.officer: Willkommen auf der Station. Ihren Passierschein, bitte.
+planet.51.start.2.ring: Wir wollen nur durch.
+planet.51.start.3.officer: Dann brauchen Sie den Passierschein für die Durchreise.
+planet.51.start.4.hood: Ich habe einen Bibliotheks~ausweis.
+planet.51.start.5.ring: Die Solarzellen auf der Linie füttern seine Bohrer. Nimm sie, und seine Bohrer stehen still.
+planet.51.claim.1.officer: Bitte warten Sie hinter der Linie. Hinter der Linie!
+planet.51.win.1.officer: Sie können hier nicht einfach herein~spazieren.
+planet.51.win.2.ring: Das haben wir gerade getan.
+planet.51.win.3.officer: Dann gehen Sie bitte an einen Schalter. An irgendeinen.
+
+planet.36: Schalter 1
+planet.36.card: Ein Stempel von Schalter 1.|Ein Beamter an zwei Schaltern.
+planet.36.start.1.ticket: Hier ist Schalter 1. Wir stempeln nur, was Schalter 2 gestempelt hat.
+planet.36.start.2.ring: Und was stempelt Schalter 2?
+planet.36.start.3.ticket: Nur, was wir gestempelt haben.
+planet.36.start.4.ring: Er hat zwei Basen, jede mit eigenem Erz. Schließ erst den einen Schalter, dann den anderen.
+planet.36.win.1.ticket: Hier ist Ihr Stempel. Bitte sagen Sie Schalter 2 nichts davon.
+planet.36.win.2.hood: Ich habe einen Stift mitgenommen.
+planet.36.win.3.ring: Leg ihn zurück.
+planet.36.win.4.hood: Beide Stifte?
+
+planet.37: Schalter 2
+planet.37.card: Ein Stempel von Schalter 2.|Du stehst zweimal an.
+planet.37.start.1.ticket: Hier ist Schalter 2. Hat Schalter 1 Sie geschickt?
+planet.37.start.2.hood: Ja.
+planet.37.start.3.ticket: Schalter 1 hat noch nie jemanden geschickt.
+planet.37.start.4.ring: Zwei Basen geben doppelt so viel Erz. Verbinde unser Land nicht, sonst bleibt nur eine Basis.
+planet.37.win.1.ticket: Sie haben den ganzen Schalter mitgenommen. Dafür gibt es kein Formular.
+planet.37.win.2.hood: Dann mach eins.
+planet.37.win.3.ticket: Ein neues Formular. Darauf warte ich seit Jahren.
+
+planet.35: Das letzte Tor
+planet.35.card: Das Tor zu den nächsten Planeten.|Ein Rang 3 steht im Weg.
+planet.35.start.1.officer: Zwei Stempel, sehr gut. Das Tor öffnet sich für Sie in vierzig Jahren.
+planet.35.start.2.hood: Ich habe Zeit.
+planet.35.start.3.ring: Wir nicht. Das Tor wird von der Hauptbasis hier bedient. Nimm sie und öffne es selbst.
+planet.35.start.4.ring: Kämpf nicht gegen den Rang 3. Er frisst 2 Energie und 1 Erz pro Zug. Schneide das schmale Land hinter ihm durch.
+planet.35.claim.1.officer: Sie haben die Nummer 9.214. Bitte warten Sie, bis Ihre Nummer aufgerufen wird.
+planet.35.win.1.officer: Sie haben es selbst geöffnet. Dann muss ich nur noch Ihr Formular prüfen.
+planet.35.win.2.officer: Oh. Das ist das falsche Formular.
+planet.35.win.3.hood: Ring. Tief durchatmen.
+planet.35.win.4.ring: Ich atme nicht.
+planet.35.win.5.officer: Das richtige bekommen Sie an Schalter 1.
+planet.35.win.6.ring: Das Tor ist offen. Führ uns hindurch, bevor es noch ein Formular gibt.

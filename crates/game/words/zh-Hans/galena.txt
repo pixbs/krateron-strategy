@@ -1,0 +1,44 @@
+galaxy.galena: 方铅矿
+galaxy.galena.begin.1.ring: 这里从前有主人。后来他们走了，忘了跟机器说一声。
+galaxy.galena.begin.2.hood: 家里没人？我可不喜欢。这也太整齐了。
+galaxy.galena.begin.3.ring: 它们占的地一天比一天多。得有人去关掉它们。
+galaxy.galena.loss.1.machine: 请再来。位置已保留。
+
+planet.38: 田地
+planet.38.card: 机器种了又种，|田地一天比一天大。
+planet.38.start.1.machine: 播种。浇水。收割。仓库已满。倒掉。播种。
+planet.38.start.2.hood: 有人吗？
+planet.38.start.3.machine: 12号田发现不明物体。判定：杂草。清除杂草。
+planet.38.start.4.ring: 它认不出你，兜帽。它干完一步干下一步，全干完了再从头来。
+planet.38.start.5.ring: 它每清掉一片石林，就赚2块矿石。抢在它前面清掉。
+planet.38.claim.1.machine: 播种。浇水。发现杂草。发现大量杂草。
+planet.38.win.1.machine: 田地丢失。前往田地。田地丢失。前往田地。
+planet.38.win.2.ring: 它会一直这么说，直到有人让它停下。
+planet.38.win.3.hood: 它管我叫杂草。
+
+planet.39: 工坊
+planet.39.card: 没有坏的，它就弄坏了再修。|每回合赚12块矿石就能赢。
+planet.39.start.1.machine: 发现坏零件。修理。未发现坏零件。制造坏零件。
+planet.39.start.2.hood: 刚才那个，是它自己弄坏的吧？
+planet.39.start.3.ring: 它必须修东西，所以得有东西坏掉。这么多年，它一直这样。
+planet.39.start.4.ring: 这里靠矿石取胜，每回合12块。每台钻机吃3点能量，所以先占地。
+planet.39.claim.1.machine: 发现坏零件。发现坏零件。发现坏零件。
+planet.39.win.1.machine: 未发现零件。搜索。未发现零件。搜索。
+planet.39.win.2.hood: 我的斗篷破了个洞。
+planet.39.win.3.machine: 发现坏零件。
+
+planet.50: 主楼
+planet.50.card: 命令都从这里发出。|拿下它，机器就会听话。
+planet.50.start.1.machine: 请示主人：够了吗？无人回答。继续。
+planet.50.start.2.ring: 原来是这样。有人吩咐它们一直干下去，直到有人喊停。
+planet.50.start.3.hood: 停！
+planet.50.start.4.machine: 声音并非来自主楼。继续。
+planet.50.start.5.ring: 谁占着主楼，它就听谁的。所以得你来占。
+planet.50.start.6.ring: 光能板养着它的钻机。拿下光能板，钻机就停了。
+planet.50.claim.1.machine: 门口发现不明物体。是主人吗？无人回答。继续。
+planet.50.win.1.machine: 请示主人：够了吗？
+planet.50.win.2.ring: 主楼是你的了。它在问你。
+planet.50.win.3.machine: 收到回答。够了。
+planet.50.win.4.machine: 田地，关闭。工坊，关闭。灯，关闭。
+planet.50.win.5.machine: 保留一盏灯。原因：也许有人回家。
+planet.50.win.6.hood: 我面罩里进沙子了。别看我。

@@ -1,0 +1,39 @@
+# Desert fortress. It has waited for visitors for a hundred years.
+galaxy.granite: Granito
+galaxy.granite.begin.1.commander: Bom dia. Há cem anos estamos construindo muralhas.
+galaxy.granite.begin.2.commander: Nunca veio ninguém.
+galaxy.granite.begin.3.commander: Poderiam nos atacar, por favor? Um ataque de verdade, com tudo o que têm.
+galaxy.granite.begin.4.hood: Gostei dele.
+galaxy.granite.loss.1.commander: Já? Voltem amanhã, por favor.
+
+planet.40: Muralha externa
+planet.40.card: Muralha de ponta a ponta. Ache|a única brecha, e entre.
+planet.40.start.1.commander: A muralha externa. Não liguem para o soldado do bloquinho.
+planet.40.start.2.ring: Uma torre protege a própria casa e as casas ao lado. Procure uma brecha.
+planet.40.claim.1.commander: Maravilha. Anote isso, soldado.
+planet.40.win.1.commander: A página um já encheu. Poderiam repetir, só que mais devagar?
+planet.40.win.2.ring: Não.
+
+planet.44: Porta dos fundos
+planet.44.card: A entrada larga tem muralhas.|A estreita não tem ninguém.
+planet.44.start.1.commander: Esperem. As muralhas ficam do outro lado. Aqui não há nada para atacar.
+planet.44.start.2.ring: Por isso viemos. Ele quer um ataque de verdade, e este lado está aberto.
+planet.44.start.3.hood: Eu sempre entro pelos fundos.
+planet.44.falls.1.commander: Isso pode?
+planet.44.win.1.commander: Cem anos de muralhas. E todas na frente.
+planet.44.win.2.ring: Agora o comandante sabe onde vai a próxima.
+planet.44.win.3.commander: Trabalho para mais cem anos. Obrigado.
+
+planet.41: Coração
+planet.41.card: Torreões comem energia.|Painéis e terra os alimentam.
+planet.41.start.1.commander: O coração da fortaleza. Ninguém jamais pisou lá dentro.
+planet.41.start.2.commander: Descansou? Dormiu bem? Quero que seja uma luta justa.
+planet.41.start.3.ring: Ele está falando com você. Acho que chegou a hora.
+planet.41.start.4.ring: Um torreão barra todas as patentes enquanto tem energia. Ela vem dos painéis e da terra. Tome os dois.
+planet.41.win.1.commander: Vocês entraram. É o melhor dia em cem anos.
+planet.41.win.2.commander: Tenho algumas perguntas. Esta é a página um de noventa.
+planet.41.win.3.hood: Corre.
+planet.41.win.4.ring: Uma pergunta só. Faça a quem tomou as suas muralhas.
+planet.41.win.5.commander: De qual muralha você mais gostou?
+planet.41.win.6.hood: Nunca diz nada. É normal.
+planet.41.win.7.commander: Sem palavras. Anote isso.

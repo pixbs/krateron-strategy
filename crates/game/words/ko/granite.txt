@@ -1,0 +1,39 @@
+# Desert fortress
+galaxy.granite: 화강암
+galaxy.granite.begin.1.commander: 좋은 아침입니다. 저희는 백 년 동안 성벽을 쌓았습니다.
+galaxy.granite.begin.2.commander: 아무도 오지 않았습니다.
+galaxy.granite.begin.3.commander: 부디 저희를 공격해 주시겠습니까. 봐주지 마시고, 전력으로 부탁드립니다.
+galaxy.granite.begin.4.hood: 난 이 양반 마음에 들어.
+galaxy.granite.loss.1.commander: 벌써 가십니까? 내일 또 와 주십시오.
+
+planet.40: 외벽
+planet.40.card: 어디나 성벽, 틈은 하나.|찾으면 바로 안쪽이다.
+planet.40.start.1.commander: 여기가 외벽입니다. 수첩 든 병사는 신경 쓰지 마십시오.
+planet.40.start.2.ring: 탑은 제 칸과 옆 칸을 지켜요. 빈틈을 찾아보세요.
+planet.40.claim.1.commander: 훌륭합니다. 받아 적어라.
+planet.40.win.1.commander: 첫 장이 다 찼습니다. 한 번 더 해 주시겠습니까? 이번엔 천천히.
+planet.40.win.2.ring: 사양합니다.
+
+planet.44: 뒷문
+planet.44.card: 넓은 길은 성벽이 지킨다.|좁은 길은 아무도 안 지킨다.
+planet.44.start.1.commander: 잠깐만요. 성벽은 반대쪽입니다. 여기는 공격할 것이 없습니다.
+planet.44.start.2.ring: 그래서 온 거예요. 사령관은 진짜 공격을 바라고, 이쪽은 뚫려 있어요.
+planet.44.start.3.hood: 난 언제나 뒷문으로 다녀.
+planet.44.falls.1.commander: 그래도 되는 겁니까?
+planet.44.win.1.commander: 백 년 쌓은 성벽입니다. 그런데 전부 앞쪽에 있습니다.
+planet.44.win.2.ring: 다음 성벽은 어디에 쌓으셔야 할지 아시겠지요.
+planet.44.win.3.commander: 백 년 치 일이 또 생겼습니다. 감사합니다.
+
+planet.41: 심장부
+planet.41.card: 높은 탑은 전기를 먹는다.|패널과 땅이 먹여 살린다.
+planet.41.start.1.commander: 요새의 심장부입니다. 아직 아무도 저 안에 선 적이 없습니다.
+planet.41.start.2.commander: 푹 쉬셨습니까? 잠은 잘 주무셨습니까? 공정하게 겨루고 싶습니다.
+planet.41.start.3.ring: 그쪽한테 묻는 거예요. 내가 보기엔 준비된 것 같아요.
+planet.41.start.4.ring: 높은 탑은 전기가 있는 동안 모든 랭크를 막아요. 전기는 패널과 땅에서 나와요. 둘 다 차지하세요.
+planet.41.win.1.commander: 들어오셨군요. 백 년 만에 가장 좋은 날입니다.
+planet.41.win.2.commander: 몇 가지 여쭙겠습니다. 전부 아흔 장인데, 이게 첫 장입니다.
+planet.41.win.3.hood: 도망가자.
+planet.41.win.4.ring: 질문은 하나만 받겠습니다. 성벽을 뚫은 분께 하십시오.
+planet.41.win.5.commander: 어느 성벽이 가장 마음에 드셨습니까?
+planet.41.win.6.hood: 말이 없지. 원래 그래.
+planet.41.win.7.commander: 할 말을 잃음. 받아 적어라.

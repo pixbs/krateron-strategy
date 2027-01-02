@@ -1,0 +1,39 @@
+# The story in Turkish: the names of planets, the cards and all that is said.
+# The moments and their order: the top of en/story.txt. Who the figures are: docs/story.md.
+#
+# Ring and Hood say "sen" to the player and to each other. The officers, the lady and the commander say "siz", and Ring
+# says it to them. The machine speaks in short commands, only after a loss like the desk of a hotel.
+# "Orders" of the commander like "Yaz bunu" go to the one with the notepad, not to the player.
+#
+# Decided for this language:
+#   Ring       Çember. Not "Halka": that is also "to the people", and Ring speaks of "halkımız"
+#   Hood       Kukuleta, he                 Machine    Makine
+#   Officer    Memur, the same at both counters           Lady  Hanımefendi       Commander  Komutan
+#   Galaxies   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Sileks (çakmak taşı is too wide for the map), Granit
+#   leader     lider                        the owners who left the machines: sakinler
+#   Kukuleta says "sen" to everybody, at a counter too.
+
+# Real places with columns of rock. Seen only in a match that was left in version 1.1.
+planet.1: Stolpen
+planet.2: Garni
+planet.3: Fingal
+planet.4: Hirtstein
+planet.5: Hofsos
+planet.6: Detunata
+planet.7: Penghu
+planet.8: Genbudo
+planet.9: Causeway
+planet.10: Boyabat
+planet.11: Huasca
+planet.12: Svartifoss
+planet.13: Postpile
+planet.14: Aldeyjar
+planet.15: Sheepeater
+planet.16: Postpile
+planet.17: Jusangjeolli
+planet.18: Panska
+planet.19: Tojinbo
+planet.20: Studlagil
+planet.21: Takachiho
+planet.22: Alcantara
+planet.23: Reynisfjara

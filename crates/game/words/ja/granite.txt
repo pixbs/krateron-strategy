@@ -1,0 +1,39 @@
+# Desert fortress
+galaxy.granite: 花崗岩
+galaxy.granite.begin.1.commander: おはようございます。我々は百年、壁を築いてまいりました。
+galaxy.granite.begin.2.commander: ただのひとりも、来ませんでした。
+galaxy.granite.begin.3.commander: どうか、攻めていただけませんか。本物の攻撃を。持てる力のすべてで。
+galaxy.granite.begin.4.hood: この人、好きだな。
+galaxy.granite.loss.1.commander: もうお帰りですか。どうか、明日もお越しください。
+
+planet.40: 外壁
+planet.40.card: どこまでも壁。すき間はひとつ。|見つければ、もう中だ。
+planet.40.start.1.commander: こちらが外壁です。手帳を持った者のことは、お気になさらず。
+planet.40.start.2.ring: 塔は、そのマスと隣のマスを守る。すき間を探そう。
+planet.40.claim.1.commander: すばらしい。今のを記録せよ。
+planet.40.win.1.commander: 1ページ目が埋まりました。もう一度、今度はゆっくりお願いできますか。
+planet.40.win.2.ring: お断りします。
+
+planet.44: 裏口
+planet.44.card: 広い道は、壁が守っている。|細い道は、誰も守っていない。
+planet.44.start.1.commander: お待ちを。壁は反対側です。こちらには、攻めるものが何もありません。
+planet.44.start.2.ring: だから、こちらに来たんだ。司令官の望みは本物の攻撃だ。こちら側はがら空きだ。
+planet.44.start.3.hood: ぼくはいつも裏口から入るよ。
+planet.44.falls.1.commander: それは……ありなのですか。
+planet.44.win.1.commander: 百年分の壁です。それが、ぜんぶ表側に。
+planet.44.win.2.ring: 次の壁をどこに築くか、これでおわかりでしょう。
+planet.44.win.3.commander: もう百年分の仕事ができました。感謝いたします。
+
+planet.41: 本丸
+planet.41.card: 高い塔は電力を食う。|パネルと土地が養っている。
+planet.41.start.1.commander: 要塞の本丸です。中に立った者は、まだひとりもおりません。
+planet.41.start.2.commander: お疲れではありませんか。よくお休みになれましたか。公平に戦いたいのです。
+planet.41.start.3.ring: あなたに聞いている。準備は、もうできていると思う。
+planet.41.start.4.ring: 高い塔は電力があるかぎり全ランクを止める。電力を生むのはパネルと土地。どちらも取ろう。
+planet.41.win.1.commander: ついに、お入りになりました。この百年で、いちばんの日です。
+planet.41.win.2.commander: いくつか質問がございます。こちらが、90ページのうちの1ページ目です。
+planet.41.win.3.hood: 逃げよう。
+planet.41.win.4.ring: 質問はひとつだけです。壁を破った本人に、お聞きください。
+planet.41.win.5.commander: どの壁が、いちばんお気に召しましたか。
+planet.41.win.6.hood: 何も言わないよ。いつものことなんだ。
+planet.41.win.7.commander: 言葉もない、と。記録せよ。

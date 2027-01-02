@@ -1,0 +1,42 @@
+# Home
+galaxy.tuff: Tüf
+
+planet.31: İlk adımlar
+planet.31.card: Halkının yarısı gitti.|İlk gezegeni geri kazan.
+planet.31.start.1.ring: Güzel, uyandın. Ben Çember. Halkımıza önderlik ederken yanındayım.
+planet.31.start.2.ring: Yarısı artık başka bir liderin peşinde. Mavi ışığı ara.
+planet.31.start.3.ring: Bu senin birimin. Ona dokun. Her parlak karoya gidebilir.
+planet.31.claim.1.ring: Orası artık senin. Bir birim turda bir kez yürür.
+planet.31.claim.2.ring: Gezegeni sürükle, dönsün. Arka tarafta da toprak var.
+planet.31.ore.1.ring: Bu üs senin. Turda 1 cevher verir, cevherle de birim alınır.
+planet.31.rival.1.ring: Mavi de toprak alıyor. Onlardan önce 14 karonun 9'unu tut.
+planet.31.warn.1.ring: Toprakları yetmek üzere. Hemen ellerinden geri al.
+planet.31.win.1.ring: İlk gezegen yine bizim. Artık 2. rütbeyi öğrenebilirsin.
+planet.31.win.2.ring: Kaldı iki. Geldiğimizi artık biliyorlar.
+
+planet.32: Kapalı kapı
+planet.32.card: Onların matkabı kapıyı kapamış.|Paneller buzun altında uyuyor.
+planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe birim onu alamaz. 2. rütbe alır.
+planet.32.start.2.ring: Cevherle 2. rütbeyi öğren, birim yükselt. Beceri bu gezegende kalır.
+planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimini de yükseltirsen birinin ışığı söner.
+planet.32.skill.1.ring: Bir beceriye yetecek cevherin var. Beceriler tuşuna bas.
+planet.32.energy.1.ring: Şimşeğe bak. Gelecek tur enerji bitiyor, bir birim sönecek.
+planet.32.dark.1.ring: O ışık söndü. Ya daha az birim ya daha çok toprak.
+planet.32.count.1.ring turns=1: {who} gelecek tur kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.
+planet.32.count.1.ring: {who} {turns} turda kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.
+planet.32.hold.1.ring: Bu kadar toprak yeter. Şimdi kazanana dek elinde tut.
+planet.32.hold.2.ring: {turns} tur daha tut, sonra kazanırsın.
+planet.32.founds.1.ring: O üssü kimse kurmadı. Üssü olmayan toprak kendine bir tane kurar, seninki de.
+planet.32.win.1.ring: Bu buzun altında paneller uyuyormuş. Her biri iki birim doyurur. Al, yanında götür.
+planet.32.win.2.ring: Onların birimlerinden birkaçı bize geçti. Bu kavgadan bıkmışlar.
+
+planet.33: Öteki lider
+planet.33.card: Liderlerinin üssü burada.|Onu al, yoksa seninki gider.
+planet.33.start.1.ring: Liderlerinin ana üssü burada. 2. rütbe birim üslere girer. Onlarınki de seninkine.
+planet.33.start.2.ring: 2. rütbeyi burada da öğren, bir birimi yükselt ve onların üssünü önce sen al.
+planet.33.start.3.ring: Matkap 3 enerjiyi 2 cevher yapar. Paneli biliyorsun: iki birim doyurur.
+planet.33.base.1.ring: Üssün düştü. Yerine yenisi kuruldu, daha yoksulu. Onu iyi koru.
+planet.33.poor.1.ring: Enerjin bol, cevherin az. Bir matkap her tur 3 enerjiyi 2 cevhere çevirir.
+planet.33.win.1.ring: Bazalt halkı yeniden bir. Matkap artık senin.
+planet.33.win.2.ring: Liderleri iş istedi. Git sivri kayaları say, dedim.
+planet.33.win.3.ring: Bir mesaj var. Kukuleta diye biri. Çok acilmiş, bir de çok üzücüymüş.
