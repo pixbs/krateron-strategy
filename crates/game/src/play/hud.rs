@@ -10,8 +10,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, shape, text};
 use rules::{
-    Command, Event, Goal, Level, Purchase, Rank, Refusal, State, Store, TileId, apply, campaign, forecast,
-    learnable,
+    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Skill, State, Store, TileId, apply,
+    campaign, forecast, learnable,
 };
 
 use super::hand::{Hand, sells};
@@ -157,6 +157,8 @@ pub(crate) enum Press {
     Buy(Purchase),
     /// The unit there gets its move back.
     Again(TileId),
+    /// Energy of the base there becomes ore.
+    Barter(TileId),
     Skills,
 }
 
@@ -297,6 +299,17 @@ impl View<'_> {
         Some(Stand { form: Form::Energy(price), look, ..stand })
     }
 
+    /// For a base: the energy that an ore costs.
+    fn barter(&self, at: TileId) -> Option<Stand> {
+        let look = match apply(self.game.state(), Command::Barter(at)) {
+            Ok(_) => Look::Ready,
+            Err(Refusal::LacksEnergy { .. }) => Look::Dear,
+            Err(_) => return None,
+        };
+        let stand = Stand::new(skills::drawing(Skill::Barter), word!("key.barter"), Press::Barter(at));
+        Some(Stand { form: Form::Energy(BARTER), look, ..stand })
+    }
+
     /// A thing in this realm and what it costs.
     fn purchase(&self, what: Purchase, at: TileId) -> Option<Stand> {
         let holding = self.game.answers().holding(at)?;
@@ -333,7 +346,7 @@ impl View<'_> {
             },
             Chosen::Tile(at) if state.tiles[at].side == Some(PLAYER) => {
                 let sold = sells(&state.tiles[at]).into_iter().flatten();
-                sold.filter_map(|what| self.purchase(what, at)).collect()
+                sold.filter_map(|what| self.purchase(what, at)).chain(self.barter(at)).collect()
             }
             Chosen::Tile(_) => Vec::new(),
         }
