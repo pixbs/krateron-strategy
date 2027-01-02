@@ -1007,7 +1007,7 @@ mod tests {
                     for other in 0..clouds().len() {
                         let suns = clouds()[other].galaxies.clone().map(|galaxy| space.sun(galaxy));
                         let [free, week] = space.own(other);
-                        for sun in suns.chain([free]).chain(Some(week).filter(|_| other != cloud)) {
+                        for sun in suns.chain([free]).chain((other != cloud).then_some(week)) {
                             let at = space.seen(&out, sun);
                             let fits = if other == cloud { inside(at) } else { is_far(at) };
                             assert!(fits, "{other} from {cloud} at {width} x {height}: {at:?}");
