@@ -37,7 +37,7 @@ planet.129.win.5.ring: You all asked the one who leads us. That one has never sa
 planet.129.win.6.hood: I asked once too. I am still here.
 # The player comes back after a win.
 planet.129.again.1.officer: Good day. You were at the front once. That was noted. Please join the line at the back.
-# The second visit, harder: a tower stands on each side of the front neck from the start.
+# The second visit, harder: towers stand on all the necks of the line from the start.
 planet.129.hardstart.1.officer: The line was formed again. There were complaints about pushing. You are last, and there are barriers.
 # On the card of the planet that was won. He calls the next number, nobody comes.
 planet.129.visit.1.officer: Number 9,216, please.|Nobody? Next.
@@ -70,7 +70,7 @@ planet.130.visit.1.lamp: Three lights, all yours.|I read by a fourth.
 
 # The day on which everybody changes houses.
 planet.131: Moving day
-# "The next one": the neighbour who comes next in the round.
+# "The next one": the neighbour who comes next around the pond.
 planet.131.card: Today all change houses.|Yours goes to the next one.
 # She has an inn. Close "you", as to guests at her table.
 planet.131.start.1.kettle: Sit down, sit down. Everybody waits here for Krateron. And once a year everybody changes houses: that is today. Soup?
@@ -79,7 +79,7 @@ planet.131.start.2.level: Good day. I survey. I counted Krateron, and I asked if
 # The rule of this planet. "House": the land beside the home with what is built on it. A tile with a unit on it does not change.
 planet.131.start.3.ring: When turn 5 begins, each house goes to the next side, with all that is built on it. Only where a unit stands it stays.
 # Red's garden has panels, Blue's house three drills. After the change Red has the drills, and they need energy.
-planet.131.start.4.ring: Our garden goes to Yellow, and Blue's drills come to us. Leave them whole, and build panels at home: drills need energy.
+planet.131.start.4.ring: Our garden goes to Yellow, and Blue's three drills come to us. Leave them whole.
 # Now it happens: she hands out the keys.
 planet.131.midway.1.kettle: Keys, everybody. Each house goes to the next guest. No pushing. There is soup after.
 # The player has 35 % of the land and gets 6 energy.
