@@ -73,10 +73,10 @@ key.new: Новая
 key.small: Малая
 key.middle: Средняя
 key.large: Большая
-key.land: Земля {percent}%
+key.land: Цель {percent}%
 key.ground: Грунт
 key.colours: Цвета
-seat.sharp: Хитрость {sharp}
+seat.sharp: Хитрый {sharp}
 seat.person: Человек
 seat.none: Никто
 seat.ai: ИИ

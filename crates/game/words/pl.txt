@@ -73,7 +73,7 @@ key.new: Nowa
 key.small: Mała
 key.middle: Średnia
 key.large: Duża
-key.land: Ziemia {percent}%
+key.land: Cel {percent}%
 key.ground: Podłoże
 key.colours: Kolory
 seat.sharp: Spryt {sharp}

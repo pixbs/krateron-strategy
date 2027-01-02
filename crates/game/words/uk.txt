@@ -74,10 +74,10 @@ key.new: Інша
 key.small: Мала
 key.middle: Середня
 key.large: Велика
-key.land: Земля {percent}%
+key.land: Мета {percent}%
 key.ground: Ґрунт
 key.colours: Кольори
-seat.sharp: Хитрість {sharp}
+seat.sharp: Хитрий {sharp}
 seat.person: Людина
 seat.none: Ніхто
 seat.ai: ШІ

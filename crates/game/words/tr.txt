@@ -72,10 +72,10 @@ key.new: Yeni
 key.small: Küçük
 key.middle: Orta
 key.large: Büyük
-key.land: %{percent} toprak
+key.land: Hedef %{percent}
 key.ground: Zemin
 key.colours: Renkler
-seat.sharp: Kurnazlık {sharp}
+seat.sharp: Kurnaz {sharp}
 seat.person: Oyuncu
 seat.none: Boş
 seat.ai: Bilgisayar

@@ -92,7 +92,7 @@ key.new: Autre
 key.small: Petite
 key.middle: Moyenne
 key.large: Grande
-key.land: Terre {percent} %
+key.land: But {percent} %
 key.ground: Sol
 key.colours: Couleurs
 seat.sharp: Ruse {sharp}

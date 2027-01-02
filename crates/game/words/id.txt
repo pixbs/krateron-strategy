@@ -73,7 +73,7 @@ key.small: Kecil
 key.middle: Sedang
 key.large: Besar
 key.land: Lahan {percent}%
-key.ground: Permukaan
+key.ground: Medan
 key.colours: Warna
 seat.sharp: Tangguh {sharp}
 seat.person: Pemain
