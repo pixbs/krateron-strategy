@@ -374,7 +374,9 @@ mod tests {
         let jumps = |at: &usize| note(text, *at) == Some(Sound::Voice(Who::Needle, super::MARK));
         assert_eq!((0..text.len()).filter(jumps).collect::<Vec<_>>(), [15]);
         let same = "a".repeat(3 * super::JUMPS);
-        assert!(note(&same, 0) != note(&same, super::JUMPS - 1) && note(&same, 0) == note(&same, super::JUMPS));
+        assert!(
+            note(&same, 0) != note(&same, super::JUMPS - 1) && note(&same, 0) == note(&same, super::JUMPS)
+        );
     }
 
     #[test]

@@ -275,7 +275,13 @@ fn needle(note: u8) -> Vec<f64> {
         // The higher ones are gone first, as on a string that a finger damps.
         let length = 0.24 / above.sqrt();
         let share = through(pitch * above, 950.0, 1.1) / above;
-        tone(&mut tape, 0.0, LONG, |_| pitch * above, |t| share * (t / 0.002).min(1.0) * fade(t / length * 6.5));
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| pitch * above,
+            |t| share * (t / 0.002).min(1.0) * fade(t / length * 6.5),
+        );
     }
     hiss(&mut tape, 0.0, 0.008, 0.0, |t| 0.3 * fade(t / 0.006 * 6.0));
     hiss(&mut tape, 0.0, LONG, 0.0, |_| 0.02);
