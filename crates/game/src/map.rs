@@ -3221,14 +3221,18 @@ mod tests {
 
     #[test]
     fn a_card_without_room_for_its_rows_runs_on_as_one_text() {
+        let narrow = Plan::of(&Zones::new(&WINDOW)).room;
         let card = "She paints a home that is not|hers, and asks what you think.";
         assert_eq!(rows(card, 222), ["She paints a home that is not", "hers, and asks what you think."]);
-        assert_eq!(rows(card, 152), ["She paints a home", "that is not hers, and", "asks what you think."]);
+        assert_eq!(
+            rows(card, narrow),
+            ["She paints a home", "that is not hers, and", "asks what you think."]
+        );
         let card = "Five walls, all the way round.|He thought of everything.";
-        assert_eq!(rows(card, 152), ["Five walls, all the way", "round. He thought", "of everything."]);
+        assert_eq!(rows(card, narrow), ["Five walls, all the way", "round. He thought", "of everything."]);
         // In a script without blanks no word is cut.
         let card = "湿原、湖、そして細道。|霧の中。でも道は知っている。";
-        assert_eq!(rows(card, 152), ["湿原、湖、そして細道。", "霧の中。", "でも道は知っている。"]);
+        assert_eq!(rows(card, narrow), ["湿原、湖、そして細道。", "霧の中。", "でも道は知っている。"]);
     }
 
     #[test]
