@@ -657,6 +657,7 @@ logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus 
 logbook.tether: Ils tamponnent des formulaires, et il en faut un pour le tampon.
 logbook.shell: Ils gardent la vue dégagée, et tu es en plein milieu.
 logbook.fortress: Depuis cent ans, ils construisent des murs et espèrent une visite.
+logbook.planets: Planètes
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau

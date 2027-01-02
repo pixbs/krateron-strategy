@@ -785,6 +785,8 @@ logbook.tether: They stamp forms, and there is a form for the stamp.
 # White, round houses. All for the view.
 logbook.shell: They keep the view clean, and you stand in it.
 logbook.fortress: They have built walls for a hundred years and hope for a guest.
+# The name of the last page: below it each galaxy with `7 of 21`, and a dot for each planet.
+logbook.planets: Planets
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.

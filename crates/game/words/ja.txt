@@ -570,6 +570,7 @@ logbook.saucer: もう誰もいないのに、機械は仕事を続けている�
 logbook.tether: 係員は用紙にハンコを押す。ハンコを押すための用紙もある。
 logbook.shell: 眺めをきれいに保つ民。その真ん中に、こちらが立っている。
 logbook.fortress: 百年、壁を築いてきた民。客が来るのを、ずっと待っている。
+logbook.planets: 星
 
 # WHO SPEAKS
 who.ring: リング
