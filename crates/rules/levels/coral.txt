@@ -39,31 +39,32 @@ race yellow shell
 race blue shell
 ground pearl
 colours pearl
-land 0 4 6-9 11-12 15 22-23 25-28 30-31 33 35-37 42 45-46 49-51 66-67 70 76-78 81-82 85 88 150 247-248 250
-red 22-23 26-28 30-31
-yellow 0 6-7 51 66-67 70
-blue 25 76-77 81-82 247-248
-base 27 51 82
-red rank1 23 31
-yellow rank1 0 7
-blue rank1 25 81
-wave 2 yellow rank1 70 67
-wave 4 yellow rank1 70 67
-wave 6 yellow rank1 70 67
-wave 6 blue rank2 247
-wave 6 blue rank3 49
-wave 8 blue rank3 88
+north
+land 78-80 84 139-140 144 147 156-157 162-164 166-167 169 198 202-205 207-208 210 212-214 216-220 225-227 240-241 243 247 249-250
+red 213-214 216-220
+yellow 80 84 166 169 225-227
+blue 140 204-205 207-208 240 243
+base 217 84 207
+red rank1 220 216
+yellow rank1 80 166
+blue rank1 140 204
+wave 2 yellow rank1 226 225
+wave 4 yellow rank1 226 225
+wave 6 yellow rank1 226 225
+wave 6 blue rank2 243
+wave 6 blue rank3 147
+wave 8 blue rank3 202
 when round 5
 hard when round 2
 hard goal hold 12
-hard wave 2 yellow rank1 70 67
-hard wave 4 yellow rank1 70 67
-hard wave 6 yellow rank1 70 67
-hard wave 8 yellow rank1 70 67
-hard wave 2 blue rank2 247
-hard wave 4 blue rank2 247
-hard wave 6 blue rank3 49
-hard wave 9 blue rank3 88
+hard wave 2 yellow rank1 226 225
+hard wave 4 yellow rank1 226 225
+hard wave 6 yellow rank1 226 225
+hard wave 8 yellow rank1 226 225
+hard wave 2 blue rank2 243
+hard wave 4 blue rank2 243
+hard wave 6 blue rank3 147
+hard wave 9 blue rank3 202
 
 level 122
 after 121
@@ -154,7 +155,7 @@ race green keep
 race blue keep
 ground lava
 colours lava
-land 102 107-111 113-116 118-120 122 193-195 197-200 202-204 206-207 209 223-226 228-230 232-236 278-281 283-286 288-290 292 297-311 321 342 352-361
+land 107-111 113-116 118-120 122 193-195 197-200 202-204 206-207 209 223-226 228-230 232-236 278-281 283-286 288-290 292 297-311 321 342 352-361
 red 224-226 228-230 232-233
 blue 279-280 283-285 288-289 292
 green 197-199 202-204 206-207
