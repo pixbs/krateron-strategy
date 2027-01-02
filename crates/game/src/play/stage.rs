@@ -841,8 +841,7 @@ impl Stage {
         let (up, from) = (self.globe.up(self.places[id]), self.heads());
         let misses = |view: &View| {
             let (faces, [x, y]) = self.lies(up, &self.camera(*view, room), room);
-            (faces > 0.4)
-                .then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
+            (faces > 0.4).then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
         };
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
@@ -852,21 +851,6 @@ impl Stage {
         let to = to.map_or_else(|| self.control.facing(from, up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
-    }
-
-    #[cfg(test)]
-    pub fn report(&self) -> String {
-        let (room, south) = self.south.unwrap();
-        let low = |south: f64| {
-            let opens = self.control.upright(self.middle, 0.);
-            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
-            let all = self.own.iter().map(|id| {
-                let (well, [x, y]) = self.lies(self.globe.up(*id), &camera, room);
-                format!("{x},{y} {well:.2}")
-            });
-            all.collect::<Vec<_>>().join("; ")
-        };
-        format!("south {south} of {:.0} | {} | {}", self.control.upright(self.middle, 0.).lat, low(0.), low(south))
     }
 
     fn camera(&self, view: View, room: Room) -> Camera {
@@ -915,7 +899,7 @@ impl Stage {
         View { lat: view.lat - self.south.map_or(0., |(_, south)| south), ..view }
     }
 
-    /// A match opens in this room as little farther south as it takes until the own bases and units stand above what lies
+    /// In this room a match opens as little farther south as it takes until the own bases and units stand above what lies
     /// over the planet there. `plate`: its upper edge, if something does. Before the first step.
     pub fn clears(&mut self, room: Room, plate: impl FnOnce() -> Option<i32>) {
         if self.south.is_none_or(|(known, _)| known != room) {
@@ -925,17 +909,19 @@ impl Stage {
 
     fn farther(&self, room: Room, plate: i32) -> f64 {
         let opens = Control::new(View::default(), radius(self.n) as f32, room.frame).upright(self.middle, 0.);
-        let up = |id: usize| self.globe.up(id);
-        let edges = |id: usize| neighbours(self.n, id).iter().map(move |beside| (up(id) + up(*beside)).unit());
-        let edges: Vec<Vec3> = self.own.iter().flat_map(|id| edges(*id)).collect();
-        let most = (opens.lat + 89.).max(0.) as i32;
-        let clear = |south: &f64| {
-            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
-            let stands = |up: usize| self.lies(self.globe.up(up), &camera, room).0 > SEEN;
-            edges.iter().all(|edge| self.lies(*edge, &camera, room).1[1] < plate)
-                && self.own.iter().all(|id| stands(*id))
+        let edges = |id: &usize| {
+            let middle = self.globe.up(*id);
+            neighbours(self.n, *id).iter().map(move |beside| (middle + self.globe.up(*beside)).unit())
         };
-        (0..=most).map(f64::from).find(clear).unwrap_or(0.)
+        let (own, edges) = (self.ups(&self.own), self.own.iter().flat_map(edges).collect::<Vec<_>>());
+        let is_clear = |south: &f64| {
+            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
+            let lies = |up: &Vec3| self.lies(*up, &camera, room);
+            edges.iter().all(|up| lies(up).1[1] < plate) && own.iter().all(|up| lies(up).0 > SEEN)
+        };
+        // Not over the pole. Where nothing helps it lies as on a phone.
+        let most = (opens.lat + 89.).max(0.) as i32;
+        (0..=most).map(f64::from).find(is_clear).unwrap_or(0.)
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -1344,9 +1330,13 @@ pub(crate) const SCENES: &[Scene] = &[
 
 #[cfg(test)]
 mod tests {
+    use std::cell::RefCell;
+
     use rules::{Free, Random, Side, Tile as Ground, start};
 
     use super::*;
+    use crate::play::table::Table;
+    use crate::play::{Play, covers};
 
     const HAND: Screen = Screen { width: 780, height: 1688, density: 2., covered: [47., 0., 34., 0.] };
 
@@ -1609,6 +1599,53 @@ mod tests {
             stage.middle
         };
         assert_eq!(opens("54", "94"), opens("94", "54"));
+    }
+
+    #[test]
+    fn in_a_low_window_the_own_land_stands_above_the_goal_as_a_match_opens() {
+        let window = Screen { width: 585, height: 745, density: 1., covered: [0.; 4] };
+        let (zones, room) = (Zones::new(&window), Room::of(&Zones::new(&window)));
+        let south =
+            |screen| Table::on(screen, None, Play::start(80, false)).play.stage.unwrap().south.unwrap().1;
+        assert!(south(window) > 0. && south(HAND) == 0.);
+        for level in rules::planets() {
+            let game = Match::start(level);
+            let stage = RefCell::new(Stage::of(&level.first, game.scenery()));
+            crate::words::in_widest(|| {
+                let (mut stage, plate) = (stage.borrow_mut(), covers(&game, &zones).unwrap());
+                (stage.south, stage.room) = (None, None);
+                stage.clears(room, || Some(plate));
+                stage.step(0., room, true);
+                for (id, tile) in level.first.tiles.iter().enumerate() {
+                    if tile.side != Some(PLAYER) || tile.unit.is_none() && tile.cover != Cover::Base {
+                        continue;
+                    }
+                    let figures = stage.figures(id).into_iter().map(|[_, _, _, low]| low);
+                    let ground = stage.spots(id).into_iter().map(|[_, y]| y);
+                    let low = figures.chain(ground).max();
+                    let case = format!("{id} on planet {}: {low:?}, and the plate at {plate}", level.id);
+                    assert!(low.is_some_and(|low| low <= plate), "{case}");
+                }
+            });
+        }
+    }
+
+    #[test]
+    fn a_planet_in_fog_opens_as_the_others_with_its_land_and_tells_of_no_rival() {
+        let opens = |state: &State, north| {
+            let Opening { places, middle } = Opening::of(&fog::known(state), &sphere(state.n), north);
+            (places, middle)
+        };
+        let planet = |id: u32| rules::planets().iter().find(|level| level.id == id).unwrap();
+        let [first, .., last] = [66, 67, 68].map(|id| opens(&planet(id).first, planet(id).north));
+        assert_eq!(first, last);
+        for level in rules::planets().iter().filter(|level| level.first.fog.is_some()) {
+            let mut alone = level.first.clone();
+            for tile in alone.tiles.iter_mut().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)) {
+                (tile.side, tile.cover, tile.unit) = (None, Cover::Empty, None);
+            }
+            assert_eq!(opens(&alone, level.north), opens(&level.first, level.north), "planet {}", level.id);
+        }
     }
 
     #[test]

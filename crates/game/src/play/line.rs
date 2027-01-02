@@ -33,10 +33,6 @@ pub(crate) struct Words {
 }
 
 impl Words {
-    pub fn told(&self) -> Told<'_> {
-        Told { name: &self.name, words: &self.text, changes: &self.changes }
-    }
-
     pub fn new(name: impl Into<String>, text: impl Into<String>) -> Self {
         Self { name: name.into(), text: text.into(), changes: Vec::new() }
     }
@@ -98,8 +94,8 @@ impl Line {
 
     /// `place`: where a plate with these words stands.
     pub fn draw(&self, picture: &mut Picture, place: impl FnOnce(&Told) -> [i32; 4]) {
-        if let Some(words) = &self.shown {
-            let told = words.told();
+        if let Some(Words { name, text, changes }) = &self.shown {
+            let told = Told { name, words: text, changes };
             told.draw(picture, place(&told));
         }
     }

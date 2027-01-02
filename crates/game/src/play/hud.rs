@@ -1260,25 +1260,4 @@ mod tests {
             }
         }
     }
-
-    #[test]
-    fn report() {
-        let window = Screen { width: 585, height: 745, density: 1.0, covered: [0.0; 4] };
-        let zones = Zones::new(&window);
-        crate::words::in_widest(|| {
-            for hard in [false, true] {
-                for level in planets() {
-                    let level = crate::match_::played(level, hard);
-                    let game = Match::start(&level);
-                    let mut stage = Stage::of(&level.first, game.scenery());
-                    let plate = Hand::default().view(&game).plate(&zones, &super::super::line::goal(&game).told())[1];
-                    stage.clears(Room::of(&zones), || Some(plate));
-                    stage.step(0.0, Room::of(&zones), true);
-                    let [_, y, r] = stage.air().unwrap();
-                    let lies = stage.report();
-                    println!("{} {hard} north {} n {} plate {plate} planet {y:.0} {r:.0}: {lies}", level.id, game.scenery().north, level.first.n);
-                }
-            }
-        });
-    }
 }
