@@ -15,7 +15,7 @@ planet.97.start.4.hood: This is a fortress in the moss. And somebody is in it.
 # "Form 60-3" is the rule by which one wins, as a number of a form: 60 per cent of the land for 3 turns.
 planet.97.start.5.officer: With a valid form. Then form 60-3 holds: who has 60 per cent for 3 turns is the tenant. Only a tenant may hand a house back.
 # To the player. "The mushrooms": the one tile of wild spires, which are mushrooms on this planet.
-planet.97.claim.1.ring: A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone.
+planet.97.start.6.ring: A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone.
 # To the player. "His": Blue, the officers.
 planet.97.rival.1.ring: His towers are gates. A unit of his steps from one of his towers to the other in one move. Watch both.
 planet.97.midway.1.officer: Your key fits. Not the house. The cash box of counter 2.
@@ -69,11 +69,12 @@ planet.99.start.1.officer: A fortress in the moor. Perhaps this is the one. You 
 planet.99.start.2.ring: The front door stands open. Why would we need a key?
 # The planet turns to the panels, a tile of his before the front door.
 planet.99.start.3.officer: A door that is open without a key is not in order. The lock is there, at the panels. Please.
-# "The form": that of this house. "Once": only one time.
-planet.99.start.4.ring: I have read the form. Here the key shuts the front door and opens the back, once. His units stand at the front. Choose the moment.
+# "The form": that of this house. "Once": only one time. The planet turns to the tower in the back door. "Round": the long way to the back.
+planet.99.start.4.ring: I have read the form. The key shuts the front for us and opens the back, once. His units stand in front. Send one of ours round first.
 planet.99.midway.1.officer: It fits. The front door is locked, the back door is open. One key, two locks. We save on keys.
 planet.99.midway.2.hood: We were standing at the front.
-planet.99.midway.3.officer: Then please walk around.
+# "Staff": his own units walk through the locked door, ours do not.
+planet.99.midway.3.officer: Then please walk around. Staff may still use the front.
 planet.99.win.1.officer: You are the tenant. Is it the right house?
 planet.99.win.2.ring: It stands in a moor. The key says dunes.
 planet.99.win.3.officer: A moor is dunes that were rained on. There is a form that says so.
@@ -94,7 +95,7 @@ planet.100.start.3.officer: It is also counter 1. We were assigned this house ou
 planet.100.start.4.hood: And?
 planet.100.start.5.officer: We have not answered yet.
 # To the player. The planet turns to the panels. "The lock": a keyhole, not a castle.
-planet.100.claim.1.ring: Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens.
+planet.100.start.6.ring: Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens.
 planet.100.midway.1.officer: The master lock. It opens only with the first key, and that one has been missing since your first visit to our station.
 # He took the key at the first visit, in the second solar system, and confesses. "It": the key in his hand.
 planet.100.midway.2.hood: Is it this one? It was shiny. I was going to put it back.

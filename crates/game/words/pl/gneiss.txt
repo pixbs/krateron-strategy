@@ -9,7 +9,7 @@ planet.97.start.2.ring: Mamy tylko ten. Przy ostatniej bramie usłyszeliśmy od 
 planet.97.start.3.officer: Do bramy nie ten. Tutaj właśnie ten. Oto klucz: twierdza na wydmach, na rok zamiany.
 planet.97.start.4.hood: Ta twierdza stoi w mchu. I ktoś w niej siedzi.
 planet.97.start.5.officer: Z ważnym formularzem. Tu obowiązuje formularz 60-3: kto przez 3 tury ma 60 procent ziemi, jest najemcą. Tylko najemca może zwrócić dom.
-planet.97.claim.1.ring: Drzwi tym kluczem nie otworzysz. Pasuje więc do czegoś innego. Dziurka od klucza jest na jednym polu: w grzybach, które stoją osobno.
+planet.97.start.6.ring: Drzwi tym kluczem nie otworzysz. Pasuje więc do czegoś innego. Dziurka od klucza jest na jednym polu: w grzybach, które stoją osobno.
 planet.97.rival.1.ring: Jego wieże działają jak bramy. Jego oddział jednym ruchem przechodzi z jednej wieży do drugiej. Pilnuj obu.
 planet.97.midway.1.officer: Klucz pasuje. Nie do domu. Do kasetki okienka 2.
 planet.97.midway.2.hood: Osiem rudy.
@@ -50,10 +50,10 @@ planet.99.card: Drzwi są otwarte. Klucza i tak|trzeba użyć.
 planet.99.start.1.officer: Twierdza na mokradłach. Być może to ta właściwa. Użycie klucza jest obowiązkowe.
 planet.99.start.2.ring: Drzwi frontowe stoją otworem. Po co nam klucz?
 planet.99.start.3.officer: Drzwi otwarte bez klucza to nieprawidłowość. Zamek jest tam, przy panelach. Proszę.
-planet.99.start.4.ring: Czytałem formularz. Klucz zamyka tu drzwi frontowe i otwiera tylne, tylko raz. Jego oddziały stoją od frontu. Wybierz moment.
+planet.99.start.4.ring: Według formularza klucz zamyka nam drzwi frontowe i otwiera tylne, tylko raz. On stoi od frontu. Najpierw wyślij nasz oddział na tyły.
 planet.99.midway.1.officer: Pasuje. Drzwi frontowe zamknięte, tylne otwarte. Jeden klucz, dwa zamki. Oszczędzamy na kluczach.
 planet.99.midway.2.hood: A my staliśmy od frontu.
-planet.99.midway.3.officer: To proszę obejść dom.
+planet.99.midway.3.officer: To proszę obejść dom. Personel nadal może wchodzić od frontu.
 planet.99.win.1.officer: Są Państwo najemcami. Czy to ten dom?
 planet.99.win.2.ring: Stoi na mokradłach. A na kluczu jest napisane „wydmy”.
 planet.99.win.3.officer: Mokradła to wydmy po deszczu. Jest na to formularz.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Twierdza na wydmach. Choć raz grunt pasuje do domu.
 planet.100.start.3.officer: To także okienko 1. Ten dom przydzielono nam samym. Wysłaliśmy sobie wezwanie do opuszczenia lokalu.
 planet.100.start.4.hood: I co?
 planet.100.start.5.officer: Jeszcze sobie nie odpowiedzieliśmy.
-planet.100.claim.1.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest przy panelach przed murem. Weź to pole, a mur się otworzy.
+planet.100.start.6.ring: Jego mur zamykają trzy wieże, przejścia nie ma. Dziurka od klucza jest przy panelach przed murem. Weź to pole, a mur się otworzy.
 planet.100.midway.1.officer: To główny zamek. Otwiera go tylko pierwszy klucz, a tego brakuje od Państwa pierwszej wizyty na naszej stacji.
 planet.100.midway.2.hood: Ten? Błyszczał. Miałem go odwiesić.
 planet.100.midway.3.ring: Kapturze.

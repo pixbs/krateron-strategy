@@ -9,7 +9,7 @@ planet.97.start.2.ring: Solo tenemos este. En la última puerta nos dijeron que 
 planet.97.start.3.officer: Para la puerta, no. Aquí, sí. Su llave: una fortaleza en las dunas, para el año del intercambio.
 planet.97.start.4.hood: Esto es una fortaleza en el musgo. Y hay alguien dentro.
 planet.97.start.5.officer: Con papeles en regla. Formulario 60-3: quien tenga el 60 por ciento durante 3 turnos es inquilino. Solo un inquilino devuelve la casa.
-planet.97.claim.1.ring: Una llave que no abre ninguna puerta abre otra cosa. Aquí una casilla tiene cerradura: la de los hongos solitarios.
+planet.97.start.6.ring: Una llave que no abre ninguna puerta abre otra cosa. Aquí una casilla tiene cerradura: la de los hongos solitarios.
 planet.97.rival.1.ring: Las torres azules son portales. Una unidad azul pasa de una torre a la otra en una sola jugada. Vigila las dos.
 planet.97.midway.1.officer: Su llave funciona. No en la casa. En la caja de la ventanilla 2.
 planet.97.midway.2.hood: Ocho de mineral.
@@ -50,10 +50,10 @@ planet.99.card: La puerta está abierta, y aun|así hay que probar la llave.
 planet.99.start.1.officer: Una fortaleza en el pantano. Quizá sea esta. Es obligatorio probar la llave.
 planet.99.start.2.ring: La puerta principal está abierta. ¿Para qué queremos una llave?
 planet.99.start.3.officer: Una puerta abierta sin llave no está en regla. La cerradura está ahí, en los paneles. Adelante, por favor.
-planet.99.start.4.ring: Según el formulario, la llave cierra la puerta principal y abre la trasera, una sola vez. Los azules están delante. Elige el momento.
+planet.99.start.4.ring: La llave nos cierra la puerta principal y abre la trasera, una sola vez. Los azules están delante. Envía antes una unidad atrás.
 planet.99.midway.1.officer: Funciona. La puerta principal está cerrada y la trasera, abierta. Una llave, dos cerraduras. Ahorramos en llaves.
 planet.99.midway.2.hood: Nosotros estábamos delante.
-planet.99.midway.3.officer: Entonces den la vuelta, por favor.
+planet.99.midway.3.officer: Entonces den la vuelta, por favor. El personal sí puede usar la principal.
 planet.99.win.1.officer: Ya son inquilinos. ¿Es la casa correcta?
 planet.99.win.2.ring: Está en un pantano. En la llave dice: dunas.
 planet.99.win.3.officer: Un pantano es una duna sobre la que ha llovido. Hay un formulario que lo acredita.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Una fortaleza en las dunas. Por una vez, el suelo va co
 planet.100.start.3.officer: Aquí está también la ventanilla 1. Esta casa nos la asignaron a nosotros. Ya nos hemos enviado el aviso de desalojo.
 planet.100.start.4.hood: ¿Y?
 planet.100.start.5.officer: Aún no hemos contestado.
-planet.100.claim.1.ring: Tres torres cierran el muro azul, sin un solo hueco. La cerradura está en los paneles de delante. Toma esa casilla y el muro se abre.
+planet.100.start.6.ring: Tres torres cierran el muro azul, sin un solo hueco. La cerradura está en los paneles de delante. Toma esa casilla y el muro se abre.
 planet.100.midway.1.officer: La cerradura maestra. Solo la abre la primera llave, y esa falta desde su primera visita a nuestra estación.
 planet.100.midway.2.hood: ¿Es esta? Brillaba mucho. Pensaba devolverla.
 planet.100.midway.3.ring: Capucha.

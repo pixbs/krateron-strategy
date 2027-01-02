@@ -9,7 +9,7 @@ planet.97.start.2.ring: Nous n’avons que celui-ci. À votre dernière porte, v
 planet.97.start.3.officer: Pour la porte, en effet. Ici, c’est le bon. Votre clé : une forteresse dans les dunes, pour l’année de l’échange.
 planet.97.start.4.hood: Ça, c’est une forteresse dans la mousse. Et il y a quelqu’un dedans.
 planet.97.start.5.officer: En règle, lui aussi. Donc, formulaire 60-3 : qui tient 60 pour cent pendant 3 tours est locataire. Seul un locataire rend sa maison.
-planet.97.claim.1.ring: Une clé qui n’ouvre aucune porte ouvre forcément autre chose. Ici, une case a une serrure : les champignons isolés.
+planet.97.start.6.ring: Une clé qui n’ouvre aucune porte ouvre forcément autre chose. Ici, une case a une serrure : les champignons isolés.
 planet.97.rival.1.ring: Ses bastions sont des portails. Une de ses unités passe de l’un à l’autre en un seul coup. Surveille les deux.
 planet.97.midway.1.officer: Votre clé fonctionne. Pas pour la maison. Pour la caisse du guichet 2.
 planet.97.midway.2.hood: Huit de minerai.
@@ -50,10 +50,10 @@ planet.99.card: La porte est ouverte. Il faut|quand même essayer la clé.
 planet.99.start.1.officer: Une forteresse dans la tourbière. C’est peut-être la bonne. L’essai de la clé est obligatoire.
 planet.99.start.2.ring: La porte d’entrée est ouverte. Pourquoi nous faudrait-il une clé ?
 planet.99.start.3.officer: Une porte ouverte sans clé n’est pas en règle. La serrure est là, près des panneaux. Je vous en prie.
-planet.99.start.4.ring: Selon le formulaire, la clé ferme l’entrée et ouvre l’arrière, une seule fois. Ses unités sont devant. Choisis bien ton moment.
+planet.99.start.4.ring: La clé nous ferme l’entrée et ouvre l’arrière, une seule fois. Ses unités sont devant. Envoie d’abord une des nôtres derrière.
 planet.99.midway.1.officer: Elle fonctionne. L’entrée est fermée, l’arrière est ouvert. Une clé, deux serrures. Nous économisons sur les clés.
 planet.99.midway.2.hood: On était devant.
-planet.99.midway.3.officer: Alors veuillez faire le tour.
+planet.99.midway.3.officer: Alors veuillez faire le tour. Le personnel, lui, peut encore passer par l’entrée.
 planet.99.win.1.officer: Vous voilà locataires. Est-ce la bonne maison ?
 planet.99.win.2.ring: Elle est dans une tourbière. Sur la clé, il est écrit « dunes ».
 planet.99.win.3.officer: Une tourbière, ce sont des dunes sur lesquelles il a plu. Un formulaire l’atteste.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Une forteresse dans les dunes. Pour une fois, le sol va
 planet.100.start.3.officer: C’est aussi le guichet 1. Cette maison nous a été attribuée, à nous. Nous nous sommes envoyé un avis d’expulsion.
 planet.100.start.4.hood: Et alors ?
 planet.100.start.5.officer: Nous n’avons pas encore répondu.
-planet.100.claim.1.ring: Trois bastions ferment son mur, sans une brèche. La serrure est aux panneaux, juste devant. Prends cette case, et le mur s’ouvre.
+planet.100.start.6.ring: Trois bastions ferment son mur, sans une brèche. La serrure est aux panneaux, juste devant. Prends cette case, et le mur s’ouvre.
 planet.100.midway.1.officer: La serrure principale. Seule la première clé l’ouvre, et elle manque depuis votre première visite à notre station.
 planet.100.midway.2.hood: C’est celle-ci ? Elle brillait. J’allais la remettre à sa place.
 planet.100.midway.3.ring: Capuche.

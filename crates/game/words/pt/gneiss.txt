@@ -9,7 +9,7 @@ planet.97.start.2.ring: Só temos este. No último portão, o senhor disse que e
 planet.97.start.3.officer: Para o portão, era. Aqui é o certo. Sua chave: uma fortaleza nas dunas, válida pelo ano da troca de moradia.
 planet.97.start.4.hood: Isto é uma fortaleza no musgo. E tem gente dentro.
 planet.97.start.5.officer: Com formulário válido. Vale o formulário 60-3: 60 por cento da terra por 3 turnos garantem o contrato. Sem contrato, não há devolução.
-planet.97.claim.1.ring: Chave que não serve em porta nenhuma serve em outra coisa. Uma casa do tabuleiro tem fechadura: a dos cogumelos isolados.
+planet.97.start.6.ring: Chave que não serve em porta nenhuma serve em outra coisa. Uma casa do tabuleiro tem fechadura: a dos cogumelos isolados.
 planet.97.rival.1.ring: As torres dele são portais. Uma unidade dele vai de uma torre à outra em uma só jogada. Fique de olho nas duas.
 planet.97.midway.1.officer: Sua chave serviu. Não no imóvel. No cofre do guichê 2.
 planet.97.midway.2.hood: Oito de minério.
@@ -50,10 +50,10 @@ planet.99.card: Porta aberta. Mesmo assim,|a chave tem que ser testada.
 planet.99.start.1.officer: Uma fortaleza no brejo. Talvez seja esta. O teste da chave é obrigatório.
 planet.99.start.2.ring: A porta da frente está aberta. Para que uma chave?
 planet.99.start.3.officer: Porta aberta sem chave é uma irregularidade. A fechadura fica ali, nos painéis. Por favor.
-planet.99.start.4.ring: Li o formulário. Aqui a chave tranca a frente e abre os fundos, uma vez só. As unidades dele estão na frente. Escolha bem a hora.
+planet.99.start.4.ring: A chave tranca a frente para nós e abre os fundos, uma vez só. As unidades dele estão na frente. Mande antes uma das nossas aos fundos.
 planet.99.midway.1.officer: Serviu. A porta da frente está trancada, a dos fundos está aberta. Uma chave, duas fechaduras. Economizamos em chaves.
 planet.99.midway.2.hood: Nós estávamos na frente.
-planet.99.midway.3.officer: Então deem a volta, por favor.
+planet.99.midway.3.officer: Então deem a volta, por favor. Funcionários ainda podem usar a porta da frente.
 planet.99.win.1.officer: O contrato é de vocês. É o imóvel certo?
 planet.99.win.2.ring: Ele fica num brejo. Na chave está escrito dunas.
 planet.99.win.3.officer: Brejo é duna depois da chuva. Temos um formulário que atesta isso.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Uma fortaleza nas dunas. Pela primeira vez, o terreno c
 planet.100.start.3.officer: Aqui também é o guichê 1. Este imóvel foi destinado a nós. Já enviamos a ordem de despejo a nós mesmos.
 planet.100.start.4.hood: E aí?
 planet.100.start.5.officer: Ainda não respondemos.
-planet.100.claim.1.ring: Três torres fecham a muralha dele, sem nenhuma brecha. A fechadura fica nos painéis da frente. Tome essa casa, e a muralha se abre.
+planet.100.start.6.ring: Três torres fecham a muralha dele, sem nenhuma brecha. A fechadura fica nos painéis da frente. Tome essa casa, e a muralha se abre.
 planet.100.midway.1.officer: A fechadura principal. Só abre com a primeira chave, e essa está sumida desde a primeira visita de vocês à nossa estação.
 planet.100.midway.2.hood: É esta aqui? Ela brilhava. Eu ia devolver.
 planet.100.midway.3.ring: Capuz.

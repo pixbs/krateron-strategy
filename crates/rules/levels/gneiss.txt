@@ -15,7 +15,7 @@ say start ring low
 say start officer glad
 say start hood thinking
 say start officer calm
-say claim ring calm
+say start ring calm
 say rival ring thinking
 say midway officer surprised
 say midway hood glad
@@ -126,7 +126,7 @@ north
 say start officer calm
 say start ring thinking
 say start officer calm panels
-say start ring calm
+say start ring calm tower
 say midway officer glad
 say midway hood thinking
 say midway officer calm
@@ -186,7 +186,7 @@ say start ring thinking
 say start officer calm
 say start hood calm
 say start officer low
-say claim ring thinking panels
+say start ring thinking panels
 say midway officer surprised
 say midway hood worried
 say midway ring angry

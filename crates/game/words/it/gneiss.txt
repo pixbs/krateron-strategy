@@ -9,7 +9,7 @@ planet.97.start.2.ring: Abbiamo solo questo. All'ultimo cancello ci avete detto 
 planet.97.start.3.officer: Per il cancello, sì. Qui è quello giusto. La vostra chiave: una fortezza tra le dune, per l'anno dello scambio.
 planet.97.start.4.hood: Questa è una fortezza nel muschio. E dentro c'è qualcuno.
 planet.97.start.5.officer: Con un modulo in regola. Vale il modulo 60-3: chi ha il 60 per cento per 3 turni è l'inquilino. Solo l'inquilino può restituire la casa.
-planet.97.claim.1.ring: Una chiave che non apre nessuna porta apre qualcos'altro. Qui una casella ha una serratura: i funghi che stanno da soli.
+planet.97.start.6.ring: Una chiave che non apre nessuna porta apre qualcos'altro. Qui una casella ha una serratura: i funghi che stanno da soli.
 planet.97.rival.1.ring: Le sue torri sono varchi. Una sua unità passa da una torre all'altra in una sola mossa. Tienile d'occhio tutte e due.
 planet.97.midway.1.officer: La chiave funziona. Non con la casa. Con la cassa dello sportello 2.
 planet.97.midway.2.hood: Otto di minerale.
@@ -50,10 +50,10 @@ planet.99.card: La porta è aperta. La chiave|va provata lo stesso.
 planet.99.start.1.officer: Una fortezza nella palude. Forse è questa. La prova della chiave è obbligatoria.
 planet.99.start.2.ring: La porta d'ingresso è aperta. A che ci serve una chiave?
 planet.99.start.3.officer: Una porta aperta senza chiave non è in regola. La serratura è lì, ai pannelli. Prego.
-planet.99.start.4.ring: Secondo il modulo la chiave chiude l'ingresso e apre il retro, una volta sola. Le sue unità sono davanti. Scegli il momento.
+planet.99.start.4.ring: La chiave ci chiude l'ingresso e apre il retro, una volta sola. Le sue unità sono davanti. Manda prima una delle nostre sul retro.
 planet.99.midway.1.officer: Funziona. L'ingresso è chiuso, il retro è aperto. Una chiave, due serrature. Sulle chiavi si risparmia.
 planet.99.midway.2.hood: Noi eravamo davanti.
-planet.99.midway.3.officer: Allora fate il giro, prego.
+planet.99.midway.3.officer: Allora fate il giro, prego. Il personale può ancora usare l'ingresso.
 planet.99.win.1.officer: Ora siete gli inquilini. È la casa giusta?
 planet.99.win.2.ring: È in una palude. Sulla chiave c'è scritto: dune.
 planet.99.win.3.officer: La palude è una duna su cui ha piovuto. C'è un modulo che lo attesta.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Una fortezza tra le dune. Per una volta casa e terreno 
 planet.100.start.3.officer: È anche lo sportello 1. Questa casa è stata assegnata a noi. Ci siamo già mandati lo sfratto.
 planet.100.start.4.hood: E quindi?
 planet.100.start.5.officer: Non abbiamo ancora risposto.
-planet.100.claim.1.ring: Tre torri chiudono il suo muro, senza neanche un buco. La serratura è ai pannelli lì davanti. Prendi quella casella, e il muro si apre.
+planet.100.start.6.ring: Tre torri chiudono il suo muro, senza neanche un buco. La serratura è ai pannelli lì davanti. Prendi quella casella, e il muro si apre.
 planet.100.midway.1.officer: La serratura principale. Si apre solo con la prima chiave, e quella manca dalla vostra prima visita alla stazione.
 planet.100.midway.2.hood: È questa? Luccicava. L'avrei rimessa a posto.
 planet.100.midway.3.ring: Cappuccio.

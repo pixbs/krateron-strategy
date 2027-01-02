@@ -9,7 +9,7 @@ planet.97.start.2.ring: 我们只有这一张。在最后一道门，您说过�
 planet.97.start.3.officer: 在那里不对，在这里对。这是您的钥匙。今年是换房年，您分到一座沙丘要塞。
 planet.97.start.4.hood: 可这座要塞在苔原上啊。再说，它已经有主了。
 planet.97.start.5.officer: 对方的表格也有效。按60-3号表，占地60%守住3回合，就是住户。只有住户能退房。
-planet.97.claim.1.ring: 开不了门的钥匙，总能开点别的。有一格蘑菇单独长着，锁就在那里。
+planet.97.start.6.ring: 开不了门的钥匙，总能开点别的。有一格蘑菇单独长着，锁就在那里。
 planet.97.rival.1.ring: 他的哨塔就是通道。他的小队一步就能从一座哨塔走到另一座。两座都要盯住。
 planet.97.midway.1.officer: 钥匙对上了。不是这座房子，是2号窗口的小金库。
 planet.97.midway.2.hood: 有8块矿石呢。
@@ -50,10 +50,10 @@ planet.99.card: 门本来就开着。|他还是要你试试钥匙。
 planet.99.start.1.officer: 这是一座湿地要塞。也许就是这座。按规定，您必须试一下钥匙。
 planet.99.start.2.ring: 正门开着。要钥匙做什么？
 planet.99.start.3.officer: 没用钥匙就开着的门，不合规定。锁就在那边的光能板上。您请。
-planet.99.start.4.ring: 表格上写着，钥匙只能用一次：锁上正门，打开后门。他的小队在正门。选好时机。
+planet.99.start.4.ring: 表格上写着，钥匙只能用一次：正门对我们锁上，后门打开。他的小队在正门。先派一队绕到后门。
 planet.99.midway.1.officer: 对上了。正门已锁，后门已开。一把钥匙两把锁，这样省钥匙。
 planet.99.midway.2.hood: 我们就站在正门口啊。
-planet.99.midway.3.officer: 那么，请绕行。
+planet.99.midway.3.officer: 那么，请绕行。办事员仍可走正门。
 planet.99.win.1.officer: 您现在是住户了。房子对吗？
 planet.99.win.2.ring: 这里是湿地。钥匙上写的是沙丘。
 planet.99.win.3.officer: 湿地就是下过雨的沙丘。有表格为证。
@@ -71,7 +71,7 @@ planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年还是第一�
 planet.100.start.3.officer: 这里也是1号窗口今年分到的房子。本窗口已经通知自己搬走。
 planet.100.start.4.hood: 然后呢？
 planet.100.start.5.officer: 本窗口还没有回信。
-planet.100.claim.1.ring: 他的墙有三座哨塔守着，没有缺口。锁就在墙前的光能板上。拿下那一格，墙就开了。
+planet.100.start.6.ring: 他的墙有三座哨塔守着，没有缺口。锁就在墙前的光能板上。拿下那一格，墙就开了。
 planet.100.midway.1.officer: 这是总锁，只有第一把钥匙能开。从各位第一次来空间站那天起，它就不见了。
 planet.100.midway.2.hood: 是这把吗？谁叫它亮闪闪的。我本来想放回去的。
 planet.100.midway.3.ring: 兜帽。

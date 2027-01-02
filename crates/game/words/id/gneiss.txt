@@ -9,7 +9,7 @@ planet.97.start.2.ring: Kami cuma punya yang ini. Di gerbang terakhir, Anda bila
 planet.97.start.3.officer: Untuk gerbang, memang salah. Di sini benar. Ini kunci Anda: benteng di bukit pasir, untuk tahun tukar rumah.
 planet.97.start.4.hood: Ini benteng di tengah lumut. Dan ada penghuninya.
 planet.97.start.5.officer: Formulirnya sah. Formulir 60-3: pemegang 60 persen lahan selama 3 giliran jadi penyewa. Hanya penyewa yang boleh mengembalikan rumah.
-planet.97.claim.1.ring: Kunci yang tidak cocok di pintu mana pun pasti cocok di tempat lain. Satu petak di sini bergembok: jamur yang berdiri sendiri.
+planet.97.start.6.ring: Kunci yang tidak cocok di pintu mana pun pasti cocok di tempat lain. Satu petak di sini bergembok: jamur yang berdiri sendiri.
 planet.97.rival.1.ring: Menaranya itu gerbang. Unitnya bisa pindah dari menara yang satu ke yang lain dalam sekali jalan. Awasi dua-duanya.
 planet.97.midway.1.officer: Kunci Anda cocok. Bukan untuk rumahnya. Untuk kotak uang loket 2.
 planet.97.midway.2.hood: Delapan bijih.
@@ -50,10 +50,10 @@ planet.99.card: Pintunya terbuka. Kamu tetap|diminta mencoba kuncimu.
 planet.99.start.1.officer: Benteng di tengah rawa. Mungkin ini yang benar. Anda wajib mencoba kuncinya.
 planet.99.start.2.ring: Pintu depannya terbuka lebar. Untuk apa pakai kunci?
 planet.99.start.3.officer: Pintu yang terbuka tanpa kunci itu menyalahi prosedur. Gemboknya di sana, di panel itu. Silakan.
-planet.99.start.4.ring: Formulirnya sudah kubaca. Kunci ini mengunci pintu depan dan membuka yang belakang, sekali saja. Unitnya di depan. Pilih saat yang pas.
+planet.99.start.4.ring: Menurut formulir, kunci ini menutup pintu depan bagi kita dan membuka yang belakang, sekali saja. Kirim dulu satu unit kita ke belakang.
 planet.99.midway.1.officer: Cocok. Pintu depan terkunci, pintu belakang terbuka. Satu kunci, dua gembok. Kami berhemat kunci.
 planet.99.midway.2.hood: Tapi kami ada di depan.
-planet.99.midway.3.officer: Kalau begitu, silakan memutar.
+planet.99.midway.3.officer: Kalau begitu, silakan memutar. Petugas tetap boleh lewat depan.
 planet.99.win.1.officer: Anda penyewanya. Apakah ini rumah yang benar?
 planet.99.win.2.ring: Ini di tengah rawa. Di kuncinya tertulis bukit pasir.
 planet.99.win.3.officer: Rawa itu bukit pasir yang kehujanan. Ada formulir yang menyatakan begitu.
@@ -71,7 +71,7 @@ planet.100.start.2.ring: Benteng di bukit pasir. Akhirnya ada rumah yang tempatn
 planet.100.start.3.officer: Ini juga loket 1. Rumah ini jatah kami. Surat pengosongannya sudah kami kirim kepada diri kami sendiri.
 planet.100.start.4.hood: Lalu?
 planet.100.start.5.officer: Belum kami jawab.
-planet.100.claim.1.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya ada di panel di depannya. Rebut petak itu, dan temboknya terbuka.
+planet.100.start.6.ring: Tiga menara menutup temboknya, tanpa celah. Gemboknya ada di panel di depannya. Rebut petak itu, dan temboknya terbuka.
 planet.100.midway.1.officer: Gembok utama. Hanya kunci pertama yang bisa membukanya, dan kunci itu hilang sejak Anda pertama kali ke stasiun kami.
 planet.100.midway.2.hood: Yang ini, ya? Habisnya berkilau. Tadinya mau kukembalikan.
 planet.100.midway.3.ring: Tudung.

@@ -25,7 +25,7 @@ Each planet but 98 has one lock, a single tile that is seen from far. Red takes 
 |---|---|---|---|
 | 97 The key office | His towers are gates: a unit of his steps from one to the other in one move. Two valid forms for one house: who holds 60 % for 3 turns is the tenant. Your key fits one thing here, the cash box: the lock pays 8 ore | 4, 39 | One open hall. His land is a bow around the far side, a tower at each end of it, beside yours. The lock in the middle |
 | 98 Opening hours | One door between his half and yours, and in it his shutter: a tower. His units walk through, yours do not. It is open from round 4, and in round 7 it comes down again, unless somebody stands in the door: a tower needs a free tile. Who holds the door then has the shutter | 4, 35 | Two halves, one door tile between them, his tower in it. No lock here: a counter has hours |
-| 99 Please try your key | The key is a switch, and it turns once: it shuts the front door and opens the back one. Before, you get in at the front, where his units stand. After, only at the back, where nobody is. You choose the moment | 5, 34 | His fortress behind water with two doors. The front one, at the left, is open. The back one, at the right, is shut by a tower. The lock stands before the front door |
+| 99 Please try your key | The key is a switch, and it turns once: it shuts the front door and opens the back one. Before, you get in at the front, where his units stand. After, only at the back, where nobody is: his own units walk through the front as before. You choose the moment, best with one of yours at the back already | 5, 34 | His fortress behind water with two doors. The front one, at the left, is open. The back one, at the right, is shut by a tower. The lock stands before the front door |
 | 100 The right key, final | A wall of three towers without a gap: no unit of rank 1 or 2 gets through, and he comes out as he likes. The lock stands before the wall. Take that tile, and all three towers are gone | 5, 43 | His fortress takes the far half, shut by the wall. Before it open land with the lock, then yours |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
@@ -56,7 +56,7 @@ Card: The wrong form is right here. / It gets you a key. To what?
 | start | Officer, glad | For the gate, yes. Here it is the right one. Your key: a fortress in the dunes, for the swap year. |
 | start | Hood, thinking | This is a fortress in the moss. And somebody is in it. |
 | start | Officer, calm | With a valid form. Then form 60-3 holds: who has 60 per cent for 3 turns is the tenant. Only a tenant may hand a house back. |
-| claim | Ring, calm | A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone. |
+| start | Ring, calm | A key that fits no door fits something. One tile here has a lock: the mushrooms that stand alone. |
 | rival | Ring, thinking | His towers are gates. A unit of his steps from one of his towers to the other in one move. Watch both. |
 | midway | Officer, surprised | Your key fits. Not the house. The cash box of counter 2. |
 | midway | Hood, glad | Eight ore. |
@@ -106,10 +106,10 @@ Card: The door is open. He asks / you to try your key anyway.
 | start | Officer, calm | A fortress in the moor. Perhaps this is the one. You are required to try your key. |
 | start | Ring, thinking | The front door stands open. Why would we need a key? |
 | start | Officer, calm `panels` | A door that is open without a key is not in order. The lock is there, at the panels. Please. |
-| start | Ring, calm | I have read the form. Here the key shuts the front door and opens the back, once. His units stand at the front. Choose the moment. |
+| start | Ring, calm `tower` | I have read the form. The key shuts the front for us and opens the back, once. His units stand in front. Send one of ours round first. |
 | midway | Officer, glad | It fits. The front door is locked, the back door is open. One key, two locks. We save on keys. |
 | midway | Hood, thinking | We were standing at the front. |
-| midway | Officer, calm | Then please walk around. |
+| midway | Officer, calm | Then please walk around. Staff may still use the front. |
 | win | Officer, calm | You are the tenant. Is it the right house? |
 | win | Ring, low | It stands in a moor. The key says dunes. |
 | win | Officer, thinking | A moor is dunes that were rained on. There is a form that says so. |
@@ -131,7 +131,7 @@ Card: A fortress in the dunes, and / the last key on the board.
 | start | Officer, calm | It is also counter 1. We were assigned this house ourselves. We have sent ourselves a notice to leave. |
 | start | Hood, calm | And? |
 | start | Officer, low | We have not answered yet. |
-| claim | Ring, thinking `panels` | Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens. |
+| start | Ring, thinking `panels` | Three towers shut his wall, and there is no gap. The lock is at the panels before it. Take that tile, and the wall opens. |
 | midway | Officer, surprised | The master lock. It opens only with the first key, and that one has been missing since your first visit to our station. |
 | midway | Hood, worried | Is it this one? It was shiny. I was going to put it back. |
 | midway | Ring, angry | Hood. |

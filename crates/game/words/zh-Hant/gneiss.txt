@@ -9,7 +9,7 @@ planet.97.start.2.ring: 我們只有這一張。在最後一道門，您說過�
 planet.97.start.3.officer: 在那裡不對，在這裡對。這是您的鑰匙。今年是換屋年，您分到一座沙丘要塞。
 planet.97.start.4.hood: 可是這座要塞在苔原上耶。而且已經有主了啦。
 planet.97.start.5.officer: 對方的表格也有效。依表格60-3，佔地60%守住3回合，就是住戶。只有住戶能退房。
-planet.97.claim.1.ring: 開不了門的鑰匙，總能開點別的。有一格蘑菇單獨長著，鎖就在那裡。
+planet.97.start.6.ring: 開不了門的鑰匙，總能開點別的。有一格蘑菇單獨長著，鎖就在那裡。
 planet.97.rival.1.ring: 他的哨塔就是通道。他的小隊一步就能從一座哨塔走到另一座。兩座都要盯住。
 planet.97.midway.1.officer: 鑰匙對上了。不是這間房子，是2號櫃檯的小金庫。
 planet.97.midway.2.hood: 有8塊礦石喔。
@@ -50,10 +50,10 @@ planet.99.card: 門本來就開著。|他還是要你試試鑰匙。
 planet.99.start.1.officer: 這是一座濕地要塞。也許就是這間。依規定，您一定得試一下鑰匙。
 planet.99.start.2.ring: 正門開著。要鑰匙做什麼？
 planet.99.start.3.officer: 沒用鑰匙就開著的門，不合規定。鎖就在那邊的光能板上。請。
-planet.99.start.4.ring: 表格上寫著，鑰匙只能用一次：鎖上正門，打開後門。他的小隊在正門。選好時機。
+planet.99.start.4.ring: 表格上寫著，鑰匙只能用一次：正門對我們鎖上，後門打開。他的小隊在正門。先派一隊繞到後門。
 planet.99.midway.1.officer: 對上了。正門已鎖，後門已開。一把鑰匙兩道鎖，這樣省鑰匙。
 planet.99.midway.2.hood: 我們就站在正門口耶。
-planet.99.midway.3.officer: 那麼，請繞道。
+planet.99.midway.3.officer: 那麼，請繞道。辦事員仍可走正門。
 planet.99.win.1.officer: 您現在是住戶了。房子對嗎？
 planet.99.win.2.ring: 這裡是濕地。鑰匙上寫的是沙丘。
 planet.99.win.3.officer: 濕地就是下過雨的沙丘。有表格為證。
@@ -71,7 +71,7 @@ planet.100.start.2.ring: 沙丘要塞，真的在沙丘上。今年還是第一�
 planet.100.start.3.officer: 這裡也是1號櫃檯今年分到的房子。本櫃已經通知自己搬走。
 planet.100.start.4.hood: 然後呢？
 planet.100.start.5.officer: 本櫃還沒有回信。
-planet.100.claim.1.ring: 他的牆有三座哨塔守著，沒有缺口。鎖就在牆前的光能板上。拿下那一格，牆就開了。
+planet.100.start.6.ring: 他的牆有三座哨塔守著，沒有缺口。鎖就在牆前的光能板上。拿下那一格，牆就開了。
 planet.100.midway.1.officer: 這是總鎖，只有第一把鑰匙能開。從各位第一次蒞臨太空站那天起，它就不見了。
 planet.100.midway.2.hood: 是這把嗎？誰叫它亮閃閃的嘛。我本來要放回去的啦。
 planet.100.midway.3.ring: 兜帽。
