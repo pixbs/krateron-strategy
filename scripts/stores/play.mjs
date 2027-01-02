@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Brings a bundle to the closed test on Google Play, with what is new in all languages: docs/google-play.md.
 //   play.mjs news <version>                     stops if new.txt is not whole or tells of another version
+//   play.mjs page                               the texts of the page as one file for "Import a file", in .look/stores
 //   play.mjs <bundle> <build> <name> [--send]   without --send Google checks all of it, and nothing changes
 // GOOGLE_TOKEN is a token for the Google Play Developer API.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { APPLE, news, page } from './texts.mjs';
 
 const API = process.env.PLAY_API ?? 'https://androidpublisher.googleapis.com';
 const EDITS = 'androidpublisher/v3/applications/co.dimm.krateron/edits';
@@ -20,16 +22,28 @@ function stop(why) {
   process.exit(1);
 }
 
-function news(version) {
-  const lines = readFileSync(new URL('new.txt', import.meta.url), 'utf8').split(/\r?\n/);
-  const said = Object.fromEntries(lines.filter((line) => line && !line.startsWith('#')).map((line) => line.split(/: (.*)/)));
-  const wrong = Object.keys(LANGUAGES).flatMap((language) => {
-    if (!said[language]) return `${language} is missing`;
-    return [...said[language]].length > 500 ? `${language} has more than 500 letters` : [];
-  });
-  if (version && said.version !== version) wrong.unshift(`it tells of ${said.version}, not of ${version}`);
-  if (wrong.length) stop(`scripts/stores/new.txt: ${wrong.join(', ')}`);
+function notes(version) {
+  const wrong = [];
+  const said = news(version, Object.keys(LANGUAGES), wrong);
+  if (wrong.length) stop(wrong.join(', '));
   return Object.entries(LANGUAGES).flatMap(([from, codes]) => codes.map((language) => ({ language, text: said[from] })));
+}
+
+// The console takes the texts of all languages in one file: docs/google-play.md.
+function texts() {
+  const wrong = [];
+  const all = Object.entries(LANGUAGES).flatMap(([from, codes]) => {
+    const file = `docs/google-play/${from}.txt`;
+    const [short, full] = page(file, wrong).split(/\n\n(.*)/s);
+    if ([...short].length > 80 || [...full].length > 4000) wrong.push(`${file}: 80 letters at most, then 4000`);
+    if (APPLE.test(short + full)) wrong.push(`${file} names another store or system`);
+    return codes.map((code) => [code, { app_name: 'Krateron', short_description: short, full_description: full }]);
+  });
+  if (wrong.length) stop(wrong.join(', '));
+  const folder = new URL('../../.look/stores/', import.meta.url);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(new URL('google-play.json', folder), JSON.stringify(Object.fromEntries(all), null, 2));
+  console.log(`.look/stores/google-play.json: ${all.length} languages`);
 }
 
 async function call(method, path, body, type = 'application/json') {
@@ -41,7 +55,7 @@ async function call(method, path, body, type = 'application/json') {
 }
 
 async function bring(bundle, build, name, send) {
-  const releaseNotes = news();
+  const releaseNotes = notes();
   const edit = `${EDITS}/${(await call('POST', EDITS)).id}`;
 
   const { bundles = [] } = await call('GET', `${edit}/bundles`);
@@ -70,5 +84,6 @@ async function bring(bundle, build, name, send) {
 }
 
 const [first, build, name, flag] = process.argv.slice(2);
-if (first === 'news') news(build);
+if (first === 'news') notes(build);
+else if (first === 'page') texts();
 else await bring(first, Number(build), name, flag === '--send').catch((error) => stop(error.message));

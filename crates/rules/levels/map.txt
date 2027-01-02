@@ -97,3 +97,7 @@ cloud lost after home
 galaxy jet
 
 galaxy slate after jet
+
+cloud far after lost
+
+galaxy marble

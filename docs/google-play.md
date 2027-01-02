@@ -31,17 +31,17 @@ An app from the releases on GitHub has another key. Who has it removes it first,
 
 - **Name**: Krateron, in all languages
 - **Category**: game, strategy. Tags: strategy, tactics
-- **Texts**: `docs/google-play`, one file for each language: the short description, 80 letters at most, then the full one. Spanish stands there twice, es-ES and es-419. "Import a file" on the page of the listing takes them all at once
+- **Texts**: `docs/google-play`, one file for each language: the short description, 80 letters at most, then the full one. `node scripts/stores/play.mjs page` counts galaxies, solar systems and planets from the map into them and writes `.look/stores/google-play.json`, Spanish twice, es-ES and es-419. "Import a file" on the page of the listing takes it, all languages at once
 - **What is new**: `scripts/stores/new.txt`
 
 ## The pictures
 
-All from `.look`, drawn by the game.
+All from `.look`, drawn by the game. Which ones, in which order: `PAGE` in `crates/x/src/pictures.rs`.
 
 | What | Command |
 |---|---|
-| Eight pictures for phones, 1080 x 1920, in each language, in this order | `cargo x look <scene> play 4 de` with `turn`, `home-fortress`, `fight`, `home-shell`, `talk`, `home-saucer`, `skills`, `home-tether` |
-| The same eight for tablets, 2560 x 1440, for 7 and for 10 inches | `cargo x look <scene> play-wide 5 de` |
+| Eight pictures for phones, 1080 x 1920, in each language | `cargo x pictures page`, then `.look/stores/google-play/<language>/phone` |
+| The same eight for tablets, 2560 x 1440, for 7 and for 10 inches | the same, `tablet` beside it |
 | Banner, 1024 x 500 | `cargo x look title-done banner 2`, then `magick .look/title-done-banner.png -crop 1024x500+92+0 +repage PNG24:.look/banner.png` |
 | Icon, 512 x 512 | `magick shell/ios/Krateron/Assets.xcassets/AppIcon.appiconset/icon.png -filter point -resize 512x512 PNG32:.look/icon-512.png` |
 

@@ -1,16 +1,17 @@
-promotion: Strategi bergiliran di planet kecil. Rebut lahan, gali bijih, ambil markas.
+promotion: Strategi bergiliran di planet kecil. Rebut lahan, gali bijih, ambil markas. Sendirian, atau bersama hingga tiga orang lain di perangkat yang sama.
 
-Setiap permainan adalah satu planet kecil, dan semua lahannya bisa direbut.
+Setiap permainan adalah satu planet kecil. Ada yang tinggal di sana, dan semua lahannya bisa direbut.
 
 Unitmu melangkah ke petak baru, dan petak itu jadi milikmu. Lahan dan panel memberi energi, markas dan bor memberi bijih. Bijih untuk membeli unit, energi membuat unit tetap menyala. Kalau terlalu boros, satu unit akan padam.
 
-- Enam galaksi dengan 21 planet. Planet-planet pertama kecil dan mengajarkan satu hal setiap kali.
-- Enam kaum, masing-masing punya bangunan, unit, dan planet sendiri.
-- Tujuh tokoh yang punya cerita, dari Cincin, pemandumu, sampai mesin yang terjebak dalam putaran tanpa akhir.
-- Sepuluh keahlian. Planet yang kamu menangkan bisa memberimu satu untuk selamanya.
-- Permainan bebas: selalu planet baru. Dengan nomornya, temanmu bisa main di planet yang sama.
+- {galaxies} galaksi, {systems} tata surya, {planets} planet. Planet-planet pertama kecil dan mengajarkan satu hal setiap kali.
+- Setiap planet punya cerita. Temui penjaga mercusuar yang lampunya menyorot ke dalam, pemilik penginapan yang tamunya terlalu kenyang untuk berdiri, dan mesin yang terjebak dalam putaran tanpa akhir.
+- Enam kaum, masing-masing punya bangunan dan unit sendiri. Beberapa di antaranya sudah bertukar rumah.
+- Sebagian planet tertutup kabut. Di planet lain, kamu harus bertahan sampai giliran terakhir selesai.
+- Keahlian: planet yang kamu menangkan bisa memberimu satu untuk selamanya.
+- Permainan bebas: selalu planet baru, untuk satu sampai empat orang di satu perangkat. Dengan nomornya, temanmu bisa main di planet yang sama. Tempat yang kosong diisi oleh game.
 - Planet pekan ini: sama untuk semua, sehari satu kali coba, planet baru setiap hari Minggu.
-- 32 pencapaian, dua papan peringkat, dan satu kemajuan di semua perangkatmu, dengan Game Center dan iCloud.
+- Pencapaian, dua papan peringkat, dan kemajuan yang sama di semua perangkatmu, dengan Game Center dan iCloud.
 - “Batal” menarik kembali semua langkah di giliranmu.
 - Skor untuk setiap planet, dan mode sulit untuk planet yang sudah kamu kenal.
 
