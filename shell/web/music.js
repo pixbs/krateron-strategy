@@ -12,24 +12,26 @@ function begin(context, text, seconds) {
     all = new GainNode(context, { gain: LOUD })
     all.connect(context.destination)
   }
-  const gain = new GainNode(context, { gain: 0 }), start = context.currentTime + SOON
+  const gain = new GainNode(context, { gain: 0 }), now = context.currentTime
   gain.connect(all)
-  gain.gain.setValueAtTime(0, start)
-  gain.gain.linearRampToValueAtTime(1, start + FADE)
-  // `start` is when its first sample sounds. So many samples are made, so many are laid to be heard.
-  return { text, gain, start, buffer: room(seconds * RATE), made: 0, laid: 0, sources: new Set() }
+  gain.gain.setValueAtTime(0, now)
+  gain.gain.linearRampToValueAtTime(1, now + FADE)
+  // All in samples: when its first one sounds, and how many are made and laid to be heard.
+  return { text, gain, start: soon(context), buffer: room(seconds * RATE), made: 0, laid: 0, sources: new Set() }
 }
+
+/** The next sample that can still be laid. Whole ones only: then no seam is heard. */
+const soon = (context) => Math.ceil((context.currentTime + SOON) * RATE)
 
 const room = (length) => new AudioBuffer({ numberOfChannels: 2, length, sampleRate: RATE })
 
 /** Lays what is made behind what sounds already. Once all of it is made, the whole song goes on from there in a loop. */
 function lay(context, song) {
   const { buffer, made, laid, gain, sources } = song, whole = made === buffer.length
-  let due = song.start + laid / RATE
-  if (!whole && due - context.currentTime > AHEAD) return
-  // The next part was not there in time: what follows comes later.
-  const late = context.currentTime + SOON - due
-  if (laid && late > SOON) { song.start += late; due += late }
+  const due = song.start + laid, next = soon(context)
+  if (!whole && due - next > AHEAD * RATE) return
+  // The next part was not there in time: all that follows comes later.
+  if (due < next) song.start += next - due
   let part = buffer
   if (!whole) {
     part = room(made - laid)
@@ -40,7 +42,7 @@ function lay(context, song) {
   sources.add(source)
   // A song takes 32 MB: nothing holds it once it is over.
   source.onended = () => { if (sources.delete(source) && !sources.size && song !== playing) gain.disconnect() }
-  source.start(due, whole ? laid / RATE : 0)
+  source.start((song.start + laid) / RATE, whole ? laid / RATE : 0)
   song.laid = made
 }
 
@@ -66,7 +68,8 @@ export function sing(text, context) {
   const [name, seconds] = text.split(' '), worker = maker = new Worker('song.js', { name })
   let song
   worker.onmessage = ({ data: sides }) => {
-    if (worker !== maker) return
+    // What an ended worker had sent already.
+    if (worker !== maker || text !== asked) return
     if (!song) {
       stop(context, FADE)
       // Without a song the game is silent, not broken.
