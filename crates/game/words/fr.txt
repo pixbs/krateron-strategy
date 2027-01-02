@@ -78,7 +78,7 @@ key.next-line: Suite
 key.next-planet: Suivante
 key.again: Rejouer
 key.easier: Plus facile +{ore}
-key.hard: Difficile
+key.hard: Deuxième visite
 key.language: Langue
 key.guide: Guide
 key.title: Krateron
@@ -603,6 +603,7 @@ who.commander: Commandant
 who.siren: Sirène
 who.knight: Chevalier
 who.pilot: Pilote
+who.kettle: Bouilloire
 who.lamp: Lanterne
 who.bellows: Soufflet
 
@@ -667,7 +668,7 @@ said.off: {what} : non
 said.go-on: Continuer
 said.skip: Passer
 said.easier: Plus facile, minerai +{ore}
-said.hard-coin: Difficile, pièce +1
+said.hard-coin: Deuxième visite, pièce +1
 said.another-planet: Une autre planète
 said.speaks: {who} : {words}
 said.count: {what} : {less}.
@@ -676,7 +677,7 @@ said.points: Score {score}
 said.closed: fermée
 said.open: ouverte
 said.won: gagnée
-said.won-hard: gagnée en difficile
+said.won-hard: gagnée à la deuxième visite
 said.final: finale
 said.gives: donne {gift}
 said.coins: Pièces, {now}

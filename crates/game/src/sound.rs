@@ -23,14 +23,15 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Cap, "cap", HEIGHTS + 1),
     (Who::Ticket, "ticket", HEIGHTS + 1),
     (Who::Harp, "harp", HEIGHTS),
+    (Who::Kettle, "kettle", HEIGHTS + 1),
     (Who::Lamp, "lamp", HEIGHTS + 1),
     (Who::Bellows, "bellows", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
 /// seven of its own.
 const HEIGHTS: u8 = 12;
-/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine, the
-/// lens of the lamp as it clicks on, the hammer of the smith.
+/// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
+/// the whistle of the kettle, the lens of the lamp as it clicks on, the hammer of the smith.
 const MARK: u8 = HEIGHTS;
 /// Which of five notes a letter has, from a to z. Any will do, but always the same.
 const LETTERS: &[u8; 26] = b"00214002412341300222424134";
@@ -154,7 +155,7 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let last = index + 1 == text.chars().count();
     let marks = match who {
         Who::Pilot => index == 0 || last,
-        Who::Cap | Who::Lamp => ".?!".contains(letter),
+        Who::Cap | Who::Kettle | Who::Lamp => ".?!".contains(letter),
         Who::Ticket | Who::Bellows => last,
         _ => false,
     };
@@ -191,12 +192,22 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     let (first, run) = match who {
         Who::Harp if bow > 0.0 => (first * 4 / 7, 3.0 * far),
         Who::Harp => (first * 4 / 7, 3.0 * (1.0 - far)),
+        // The kettle comes to the boil in every sentence, and whistles.
+        Who::Kettle => (first - 1, 3.0 * through(text, index)),
         _ => (first, bow * far),
     };
     let note = first + i32::from(own) + run.round() as i32 + moved;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
     let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
     Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
+}
+
+/// How far the letter at `index` is through its sentence, 0 to 1.
+fn through(text: &str, index: usize) -> f64 {
+    let goes_on = |is: &char| !".?!".contains(*is);
+    let (said, rest) = text.split_at(text.char_indices().nth(index).map_or(text.len(), |(at, _)| at));
+    let said = said.chars().rev().take_while(goes_on).count() as f64;
+    said / (said + rest.chars().take_while(goes_on).count() as f64).max(1.0)
 }
 
 /// A machine knows two tones in each mood, one for vowels and one for the rest: no rise and no fall.
@@ -344,7 +355,7 @@ mod tests {
     }
 
     #[test]
-    fn a_stamp_falls_at_each_full_stop_as_the_lens_clicks_and_a_bell_rings_at_the_end() {
+    fn a_stamp_falls_at_each_full_stop_and_a_bell_rings_at_the_end() {
         let text = "Two stamps. Next.";
         let marks = |who| {
             let is =
@@ -360,6 +371,14 @@ mod tests {
         let run = |mood| [0, 28].map(|at| super::note(Who::Harp, mood, &"a".repeat(29), at));
         let notes = |from, to| [from, to].map(|note| Some(Sound::Voice(Who::Harp, note)));
         assert_eq!((run(Mood::Glad), run(Mood::Low)), (notes(3, 6), notes(3, 0)));
+    }
+
+    #[test]
+    fn the_kettle_boils_up_and_whistles_in_every_sentence() {
+        let text = "aaaaaaaaaaaa. aaaaaaaaaaaa.";
+        let notes = [0, 11, 12, 14, 25, 26].map(|at| super::note(Who::Kettle, Mood::Calm, text, at));
+        let sentence = [3, 6, super::MARK].map(|note| Some(Sound::Voice(Who::Kettle, note)));
+        assert_eq!((&notes[..3], &notes[3..]), (&sentence[..], &sentence[..]));
     }
 
     #[test]

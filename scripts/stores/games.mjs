@@ -39,9 +39,9 @@ const WEEK = 7 * 24 * 60 * 60 * 1000;
 const A_SUNDAY = Date.UTC(2026, 0, 4, 7);
 const nextSunday = () => new Date(A_SUNDAY + Math.ceil((Date.now() - A_SUNDAY) / WEEK) * WEEK).toISOString().replace('.000', '');
 
-// `score` has 200 for each planet of the map: a new galaxy raises it, before it ships.
+// `score` gets 200 from each planet of the map. Its limit is far above all that is planned: Apple deletes what lies above it.
 const BOARDS = [
-  { id: 'score', from: 10, to: 4200 },
+  { id: 'score', from: 10, to: 100000 },
   { id: 'week', from: 0, to: 150, weekly: true },
 ];
 
@@ -294,12 +294,12 @@ async function differences(items, words) {
       const newest = old.versions[0];
       const state = newest?.attributes.state;
       const lacks = newest ? await compare(item, newest.id, words) : [{ say: 'has no version' }];
+      if (newest && ![...OPEN, ...LIVE].includes(state) && (lacks.length || Object.keys(attributes).length)) stops.push(`${label} differs and is with the review, ${state}. Wait, or take it out there`);
       if (!lacks.length) continue;
       if (OPEN.includes(state)) {
         changes.push(...lacks.map(({ say, run }) => ({ say: `${label} ${say}`, run })));
         continue;
       }
-      if (newest && !LIVE.includes(state)) stops.push(`${label} differs and is with the review, ${state}. Wait, or take it out there`);
       const create = async () => {
         const made = await call('POST', `${api}/${one}Versions`, { type: `${one}Versions`, relationships: { [kind]: ref(type, old.id) } });
         await fill(item, made.data.id, words);
