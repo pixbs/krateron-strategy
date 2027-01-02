@@ -4,13 +4,13 @@ You fight its defenders, because they asked for it. No entrance: the first plane
 
 ## The planets
 
-Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander asks for a real attack. Rank 3 is never needed here, who left out the galaxy that gives it can win all three. Each planet has one line of the ring, all words stand below; on The heart that line is about the energy.
+Opens after any two of Galena, Amber and Flint. `granite.txt`. The commander asks for a real attack. Rank 3 is never needed here, who left out the solar system that gives it can win all three. Each planet has one line of the ring, all words stand below; on The heart that line is about the energy.
 
 | Planet | New idea | It gives | n, land | Rivals: how they play, hostility, has | Won by | How it is lost | Turns |
 |---|---|---|---|---|---|---|---|
 | 40 The outer wall | A tower guards its tile and those beside it. Two towers close the middle and one end, the other end is open | Tower | 4, 36 | blue random 80, 16 ore, two towers | 60 % for 3 turns | Red stands before the wall while Blue comes out through the gap | 10 |
 | 44 The back door | A ring around a sea. Two towers close the wide way, nobody guards the thin one, and it ends at the base | Nothing | 5, 39 | blue short 0, two towers | 60 % for 3 turns | Red holds the wide way only, 15 tiles of the 24 needed | 9 |
-| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9. Blue's base, three panels and seven empty tiles give 14, two units eat 2: 3 are left each turn, and he saves them. Without the panels he loses 3 a turn, with three empty tiles more nothing. So who wants the towers out takes both, and they go out when the store is empty | High tower | 4, 34, the base in the middle | blue greedy 40, Rank 2, three high towers | 72 % for 3 turns, one tile more than lies outside | Blue buys Rank 2 and takes the land outside: it feeds the towers without panels too | 16 |
+| 41 The heart (final) | A high tower stops every rank, but eats 3 energy. Three of them eat 9. Blue's base, three panels and seven empty tiles give 14, two units eat 2: 3 are left each turn, and he saves them. Without the panels he loses 3 a turn, with three empty tiles more nothing. So who wants the towers out takes both, and they go out when the store is empty | High tower | 4, 34, the base in the middle | blue greedy 40, three high towers; he can learn Rank 2 | 72 % for 3 turns, one tile more than lies outside | Blue buys Rank 2 and takes the land outside: it feeds the towers without panels too | 16 |
 
 | Planet | Card | The ring says |
 |---|---|---|

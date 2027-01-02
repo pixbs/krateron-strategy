@@ -468,6 +468,8 @@ impl Play {
         // Lying, Win has its corner.
         let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
         let lesson = || self.lessons.words().filter(|_| !waits);
+        // No lesson speaks of it: that of energy would name the wrong thing.
+        let ore = || line::dark(game).filter(|_| !waits && line::lacks_ore(game));
         let help = || self.teach.says(self.hand.chosen.is_some()).map(Words::help);
         let first = || !self.tapped && game.kept().is_empty();
         let goal = || first().then(|| line::goal(game));
@@ -481,6 +483,7 @@ impl Play {
             .or_else(pressed)
             .or_else(turn)
             .or_else(offer)
+            .or_else(ore)
             .or_else(lesson)
             .or_else(help)
             .or_else(goal)
@@ -545,8 +548,8 @@ impl Play {
         // What is in hand goes where it can go: that tap is no look at the planet.
         let goes = |at| self.hand.chosen.is_some() && self.hand.stops(game).contains(&at);
         let sees = |at| fog::has(game.state(), at) == Seen::Now;
-        if tile.is_some_and(|at| !goes(at) && sees(at) && stage.nearer(at)) {
-            return;
+        if let Some(at) = tile.filter(|at| !goes(*at) && sees(*at)) {
+            stage.nearer(at);
         }
         self.hand.focus = None;
         self.hand(shared, tile);
@@ -785,7 +788,8 @@ fn means(game: &Match, stage: &Stage, hand: &Hand, teach: &Teach, tap: Tap) -> O
     let hides = |at: &TileId| goes && hand.chosen == Some(Chosen::Unit(*at));
     let ready = signs::ready(stage, game, &signs, teach.high(), tap.spot).filter(|at| !hides(at));
     let hangs = || signs::hangs(stage, &signs, teach.high(), tap.spot).filter(|_| !goes);
-    ready.or_else(hangs).or(tap.tile)
+    let missed = || signs::missed(stage, game, tap.spot).filter(|_| !goes);
+    ready.or_else(hangs).or_else(missed).or(tap.tile)
 }
 
 fn keep(shared: &mut Shared) {

@@ -18,6 +18,8 @@ use crate::match_::{Match, PLAYER, colour, knows};
 const ABOVE: i32 = 3;
 /// Units above the ground where most needles end.
 const NEEDLES: f64 = 18.;
+/// A finger that misses a unit by so many pixels means it.
+const MISSES: i32 = 2;
 /// Half as wide as a lamp.
 const LAMP: i32 = 4;
 /// What spires take. It has no drawing of its own.
@@ -251,6 +253,19 @@ pub(crate) fn ready(
     sign.map(|sign| sign.at).or_else(|| stage.body(spot).filter(|at| units.contains(at)))
 }
 
+/// The unit that is ready and that a finger at this pixel has just missed. None if it has met another one.
+pub(crate) fn missed(stage: &Stage, game: &Match, [x, y]: [i32; 2]) -> Option<TileId> {
+    if stage.body([x, y]).is_some() {
+        return None;
+    }
+    let ways = (-MISSES..=MISSES).flat_map(|down| (-MISSES..=MISSES).map(move |right| [right, down]));
+    let near = ways.filter_map(|[right, down]| {
+        let at = stage.body([x + right, y + down])?;
+        game.answers().useful.units.contains(&at).then_some((right * right + down * down, at))
+    });
+    near.min().map(|(_, at)| at)
+}
+
 /// The tile whose target, or whose unit that comes down, is seen at a pixel: it hangs before the land behind it.
 pub(crate) fn hangs(stage: &Stage, signs: &[Sign], high: i32, spot: [i32; 2]) -> Option<TileId> {
     let hangs = |sign: &&Sign| sign.name == "target" || sign.moves == Moves::Lands;
@@ -323,6 +338,31 @@ mod tests {
         let [x, top] = stage.top(at).unwrap();
         let tap = stage.under([x, top - 5]).unwrap();
         assert_eq!(means(table.game(), stage, &Hand::default(), &table.play.teach, tap), Some(at));
+    }
+
+    #[test]
+    fn a_finger_that_misses_a_unit_by_two_pixels_means_it() {
+        let table = Table::on(PHONE, None, Play::start(58, false));
+        let stage = table.play.stage.as_ref().unwrap();
+        let units = &table.game().answers().useful.units;
+        let mut seen = 0;
+        for &at in units {
+            for [left, top, _, bottom] in stage.figures(at) {
+                let y = (top + bottom) / 2;
+                let Some(edge) = (left - 4..left + 8).find(|x| stage.body([*x, y]) == Some(at)) else {
+                    continue;
+                };
+                let spot = [edge - MISSES, y];
+                if stage.body(spot).is_some() {
+                    continue;
+                }
+                let tap = stage.under(spot).unwrap();
+                let meant = means(table.game(), stage, &Hand::default(), &table.play.teach, tap);
+                assert!(meant.is_some_and(|at| units.contains(&at)), "{at}: {spot:?} is {meant:?}");
+                seen += 1;
+            }
+        }
+        assert!(seen > 2, "{seen}");
     }
 
     #[test]
