@@ -7,7 +7,7 @@ say begin ring worried
 say loss officer calm
 
 level 129
-coins 2
+coins 1
 par 9
 say start officer calm
 say start ring angry
@@ -68,11 +68,11 @@ hard stock red 8 8
 hard rival green greedy hostility 60
 hard stock green 12 10
 hard stock blue 12 10
-hard par 11
+hard par 12
 
 level 130
 after 129
-coins 2
+coins 1
 par 10
 say start pilot calm
 say start siren alarm
@@ -125,7 +125,7 @@ hard par 11
 
 level 131
 after 129
-coins 2
+coins 1
 par 12
 say start kettle glad
 say start level calm
@@ -194,7 +194,7 @@ hard par 10
 
 level 132
 after 129
-coins 2
+coins 1
 par 9
 say start plug glad
 say start hood thinking
@@ -259,7 +259,7 @@ level 46
 after 130 131 132
 gives end
 coins 2
-par 28
+par 20
 say start ring low
 say start lady calm
 say start officer calm
@@ -294,12 +294,12 @@ learnt green drill harvest deep
 learnt blue rank2 rank3
 spread 10
 goal land 60 turns 3
-stock red 8 8
+stock red 12 8
 stock yellow 5 8
-rival yellow greedy hostility 20
+rival yellow random hostility 20
 stock green 5 8
-rival green greedy hostility 20
-stock blue 31 16
+rival green random hostility 20
+stock blue 17 16
 rival blue greedy hostility 50
 land 1-5 8-11 13-17 22 24-26 29 31-32 34-35 38-40 42-44 46-47 50-52 55-58 60-69 71-73 76-78 81 85 91-104 106-109 112-115 117-125 128-130 133-136 138-147 313-315 318 320
 red 55-56 60-61 64
@@ -318,10 +318,13 @@ hard goal land 60 turns 5
 hard stock yellow 1 8
 hard stock green 1 8
 hard stock blue 42 20
+hard rival yellow short hostility 20
+hard rival green short hostility 20
+hard stock red 12 8
 race yellow shell
 race green saucer
 race blue tether
 ground ice
 when land 30
 when land 45
-hard par 31
+hard par 24
