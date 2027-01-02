@@ -2,7 +2,7 @@
 # 80: a guest of rank 2 eats 2 and his chair gives 1. Five of them, their chairs, two panels and the base: 10 eaten, 10 given.
 # 82: a patch has two tiles. Whichever is taken first, the one who sat there stands up on the other.
 checked
-star two 15
+star two 11
 
 say loss kettle glad
 
