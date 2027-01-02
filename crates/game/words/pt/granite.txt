@@ -13,6 +13,10 @@ planet.40.start.2.ring: Uma torre protege a própria casa e as casas ao lado. Pr
 planet.40.claim.1.commander: Maravilha. Anote isso, soldado.
 planet.40.win.1.commander: A página um já encheu. Poderiam repetir, só que mais devagar?
 planet.40.win.2.ring: Não.
+planet.40.again.1.commander: De novo? Maravilha. Desta vez mais devagar, por favor. O soldado já virou a página.
+planet.40.hardstart.1.commander: Vocês voltaram. Como da outra vez, por favor. O do bloquinho treinou. Agora escreve no dobro da velocidade.
+planet.40.hardstart.2.ring: Não treinaram só a escrita. O comandante joga com mais astúcia e pode aprender a Patente 2. Mas gastou o minério em bloquinhos.
+planet.40.visit.1.commander: Toda noite lemos a página um.|Adoro a parte da brecha.
 
 planet.44: Porta dos fundos
 planet.44.card: A entrada larga tem muralhas.|A estreita não tem ninguém.
@@ -23,6 +27,11 @@ planet.44.falls.1.commander: Isso pode?
 planet.44.win.1.commander: Cem anos de muralhas. E todas na frente.
 planet.44.win.2.ring: Agora o comandante sabe onde vai a próxima.
 planet.44.win.3.commander: Trabalho para mais cem anos. Obrigado.
+planet.44.again.1.commander: A porta dos fundos de novo. Andei perguntando. Pode, sim. Que pena.
+planet.44.hardstart.1.commander: A porta dos fundos de novo, não. A muralha nova tem uma pedra de altura. Faltam noventa e nove anos.
+planet.44.hardstart.2.commander: Até lá, os nossos melhores soldados fazem de muralha. Eles têm a Patente 2. Não empurrem, por favor.
+planet.44.hardstart.3.ring: Uma muralha que anda, com a Patente 2. E aqui há menos minério para os dois lados.
+planet.44.visit.1.commander: Começou a muralha dos fundos.|Uma pedra. Não há pressa.
 
 planet.41: Coração
 planet.41.card: Torreões comem energia.|Painéis e terra os alimentam.
@@ -37,3 +46,8 @@ planet.41.win.4.ring: Uma pergunta só. Faça a quem tomou as suas muralhas.
 planet.41.win.5.commander: De qual muralha você mais gostou?
 planet.41.win.6.hood: Nunca diz nada. É normal.
 planet.41.win.7.commander: Sem palavras. Anote isso.
+planet.41.again.1.commander: O coração, mais uma vez. Dormiu bem? Eu não. Estava ansioso por isto.
+planet.41.hardstart.1.commander: Vocês voltaram. Faltam oitenta e nove páginas de perguntas. Ou preferem atacar de novo?
+planet.41.hardstart.2.hood: Não diz nada. Quer dizer que é ataque.
+planet.41.hardstart.3.commander: Esplêndido. Agora temos a Patente 2, então deixei um pouco de minério na sua porta. Quero que seja uma luta justa.
+planet.41.visit.1.commander: Emolduramos a sua resposta.|É uma página muito limpa.

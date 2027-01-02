@@ -13,6 +13,11 @@ planet.31.rival.1.ring: Niebiescy też zajmują ziemię. Utrzymaj 9 z 14 pól, z
 planet.31.warn.1.ring: Mają już prawie dość ziemi. Odbierz im ją, i to już.
 planet.31.win.1.ring: Pierwsza planeta znów jest nasza. Od teraz możesz odblokować rangę 2.
 planet.31.win.2.ring: Zostały dwie. Teraz już wiedzą, że idziemy.
+planet.31.again.1.ring: Pierwsza planeta, jeszcze raz. Wiesz, czego dotknąć.
+planet.31.hardstart.1.ring: O, już nie śpisz. Dobrze. Tym razem oni też nie śpią.
+planet.31.hardstart.2.ring: Część tutejszych wróciła do niebieskiego światła. Mówią, że w czerwonym im nie do twarzy.
+planet.31.hardstart.3.ring: Na początku mają więcej ziemi i o jeden oddział więcej. Za to my przywieźliśmy więcej rudy.
+planet.31.visit.1.ring: Znów czerwone światła. Jedno|z nawyku miga na niebiesko.
 
 planet.32: Zamknięta brama
 planet.32.card: Ich świder zamyka bramę.|Pod lodem śpią panele.
@@ -32,6 +37,10 @@ planet.32.hold.2.ring: Utrzymaj ją jeszcze {turns} tur i wygrywasz.
 planet.32.founds.1.ring: Tej bazy nikt nie budował. Ziemia bez bazy sama stawia sobie nową, twoja też.
 planet.32.win.1.ring: Pod tym lodem spały panele. Wyżywią dwa oddziały. Zabierz panele ze sobą.
 planet.32.win.2.ring: Część ich oddziałów przeszła do nas. Mają już tego wszystkiego dość.
+planet.32.again.1.ring: Znowu brama. Zamknięta tak samo jak za pierwszym razem. Ranga 2 nadal ją otwiera.
+planet.32.hardstart.1.ring: Oddziały, które przeszły do nas, już odpoczęły. Wróciły do swoich i zabrały nasz świder.
+planet.32.hardstart.2.ring: Więc brama znów jest zamknięta, a my prawie nie mamy rudy. Ale rangę 2 znasz od początku.
+planet.32.visit.1.ring: Ci, którzy przeszli do nas,|śpią tam, gdzie spały panele.
 
 planet.33: Drugi przywódca
 planet.33.card: Tu jest baza ich przywódcy.|Weź ją albo stracisz swoją.
@@ -43,3 +52,8 @@ planet.33.poor.1.ring: Energii masz w nadmiarze, a rudy mało. Świder co turę 
 planet.33.win.1.ring: Lud bazaltu znów jest jeden. Świder jest twój.
 planet.33.win.2.ring: Ich przywódca poprosił o pracę. Powiedziałem: licz iglice.
 planet.33.win.3.ring: Wiadomość. Od jakiegoś Kaptura. Pisze, że to pilne i bardzo smutne.
+planet.33.again.1.ring: Ich przywódca podniósł głowę na twój widok i stracił rachubę. Mówi, że to twoja wina.
+planet.33.hardstart.1.ring: Ich przywódca rzucił liczenie iglic. Twierdzi, że rosną mu za plecami.
+planet.33.hardstart.2.ring: Teraz chce odzyskać dawną pracę. Zna rangę 2, a jeden z jego oddziałów już ją ma.
+planet.33.hardstart.3.ring: Tym razem trzeba utrzymać dość ziemi przez 3 tury.
+planet.33.visit.1.ring: Ich przywódca liczy iglice.|Rosną szybciej, niż on liczy.

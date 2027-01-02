@@ -585,7 +585,8 @@ map.you-have: You have
 map.you-get: You get
 
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
-# counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
+# counts. It is a wanderer: a planet that belongs to no sun and passes by, until Sunday.
+# Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
 # Room: 118 pixels.
 week.name: Weekly planet
 # Below its name on the map: so long it can be played. Room: 74 pixels, 2 rows.
@@ -598,12 +599,13 @@ week.is-open: A try is open
 # as long as no try has begun, else what the planet is. Room: 200 pixels, 2 rows.
 week.best: Your best score this week: {score}
 week.last: Your best score last week: {score}
-week.new: The same planet for everybody
+week.new: A wanderer, the same for everybody
 # Below it, one or two of these. A day begins at 07:00 UTC: tomorrow is after that. The best score: of all tries of a
-# week it is the one that counts, on the leaderboards too.
+# week it is the one that counts, on the leaderboards too. `week.ends`: so long the wanderer is still near, then it
+# is gone.
 week.a-day: One try a day. The best score counts.
-week.ends days=one: Ends in {days} day.
-week.ends: Ends in {days} days.
+week.ends days=one: Gone in {days} day.
+week.ends: Gone in {days} days.
 week.next hours=one: Next try in {hours} hour.
 week.next: Next try in {hours} hours.
 # A try that was left before its end: it goes first. {ago}: it began today, 0, or yesterday, 1, or earlier.
