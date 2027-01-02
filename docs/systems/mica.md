@@ -54,7 +54,7 @@ The Machine reports to itself: no "I", no "you". "Reason: somebody came home" at
 | start | Hood, calm | Then stop the order. |
 | start | Machine, calm | To stop order: use switch. Switch is not lost. Place of switch: not known. |
 | start | Machine, calm | New light found. Colour: red. Order: lights off. Crew is sent. |
-| start | Ring, thinking `high` | We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets near that hill for 5 rounds. |
+| start | Ring, thinking `high` | We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 5 rounds. And to its crew we are one more. |
 | midway | Machine, calm | Lights off. Order carried out. Good. |
 | midway | Machine, worried | Towers report: no light. Reason: lights are off. Order was: lights off. Good. |
 | midway | Ring, calm | Their panels are gone, and no tower stops us. Now take the hill. |

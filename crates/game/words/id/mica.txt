@@ -9,13 +9,13 @@ planet.62.start.2.machine: Perintah ditemukan: matikan lampu. Perintah berjalan.
 planet.62.start.3.hood: Kalau begitu, batalkan perintahnya.
 planet.62.start.4.machine: Untuk membatalkan perintah: gunakan sakelar. Sakelar tidak hilang. Letak sakelar: tidak diketahui.
 planet.62.start.5.machine: Lampu baru ditemukan. Warna: merah. Perintah: matikan lampu. Regu dikirim.
-planet.62.start.6.ring: Kita mau lampu itu tetap menyala. Bagi regunya, kita lampu berikutnya. Ia memasok dua menara tinggi: 5 giliran bukit tak bisa didekati.
+planet.62.start.6.ring: Lampu itu harus tetap menyala, tapi memasok dua menara tinggi: 5 giliran bukit tak bisa didekati. Dan regu itu mau mematikan kita juga.
 planet.62.midway.1.machine: Matikan lampu: sudah dijalankan. Bagus.
 planet.62.midway.2.machine: Laporan menara: gelap. Alasan: lampu mati. Perintahnya: matikan lampu. Bagus.
 planet.62.midway.3.ring: Panelnya habis, dan tak ada menara yang menahan kita. Sekarang rebut bukitnya.
 planet.62.win.1.machine: Lampu mati. Mungkin ada yang pulang dan tidak melihat apa-apa.
 planet.62.win.2.ring: Di planet-planet berikutnya masih ada lampu menyala. Tak akan lama juga. Kita bantu ia mencari sakelarnya.
-planet.62.win.3.machine: Di bawah panel gelap ditemukan: panel terang. Memberi 3. Ambil. Alasan: perlu cahaya.
+planet.62.win.3.machine: Di bawah panel gelap ditemukan: panel terang. Memberi 3 energi. Ambil. Alasan: perlu cahaya.
 planet.62.win.4.hood: Kita diberi sesuatu. Kurasa dia suka pada kita.
 planet.62.win.5.machine: Benda tak dikenal ditemukan. Bentuk: jubah. Itu bukan sakelar.
 planet.62.again.1.machine: Dulu lampu menyala. Sekarang lampu mati. Tamunya sama.

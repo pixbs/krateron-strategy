@@ -9,7 +9,7 @@ planet.62.start.2.machine: 偵測到命令：關燈。命令執行中。此燈�
 planet.62.start.3.hood: 那把命令取消掉就好啦。
 planet.62.start.4.machine: 如需取消命令，請使用開關。開關並未遺失。開關位置：不明。
 planet.62.start.5.machine: 偵測到新的燈。顏色：紅。命令：關燈。派出工班。
-planet.62.start.6.ring: 我們是來保住那盞燈的。可是它養著兩座高塔，5回合內誰都靠近不了山丘。
+planet.62.start.6.ring: 我們是來保住那盞燈的。可是它養著兩座高塔，5回合內誰都靠近不了山丘。在工班眼裡，我們也是一盞燈。
 planet.62.midway.1.machine: 關燈。命令已完成。一切正常。
 planet.62.midway.2.machine: 高塔回報：沒有燈。原因：燈已關閉。命令：關燈。一切正常。
 planet.62.midway.3.ring: 它們的光能板沒了，高塔也擋不住我們了。現在去拿下山丘。
@@ -73,13 +73,13 @@ planet.65.card: 最後一盞燈熄了。|換你當燈：每回合22點能量。
 planet.65.start.1.machine: 最後一盞燈已熄滅。可能有人回家，什麼都看不見。
 planet.65.start.2.machine: 繼續搜尋開關。搜尋用的燈：無。
 planet.65.start.3.hood: 我連自己的面罩都看不到啦。
-planet.65.start.4.ring: 我們身上有光，站到哪裡，哪裡的地就亮。在這裡，這是唯一的燈。
-planet.65.start.5.ring: 每回合產出22點能量，這個家就亮了。工班看到亮的就關，要建在土地深處。
+planet.65.start.4.ring: 我們身上有光，站到哪裡，哪裡的地就亮。在這裡，這是唯一的光。
+planet.65.start.5.ring: 每回合產出22點能量，這個家就亮了。工班看到亮的就關，要建在我們土地的最裡面。
 planet.65.midway.1.machine: 偵測到一盞燈。光源：不是路燈。顏色：紅。
 planet.65.midway.2.machine: 沒有開燈的命令。燈還是亮著。
 planet.65.win.1.machine: 家裡亮了。光源：訪客。請問：有人在家嗎？
 planet.65.win.2.ring: 它在問你。
-planet.65.win.3.machine: 收到回應。有人在家。命令取消：關燈。原因：已經沒有原因。
+planet.65.win.3.machine: 收到回應。有人在家。已取消命令：關燈。原因：已經沒有原因。
 planet.65.win.4.hood: 那開關呢？
 planet.65.win.5.machine: 找到開關。位置：蓋子底下。蓋子未搜查。原因：負責搜查的就是蓋子。
 planet.65.win.6.hood: 原來一直在它頭上喔。

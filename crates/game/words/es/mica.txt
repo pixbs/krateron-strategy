@@ -5,22 +5,22 @@ galaxy.mica.loss.1.machine: Luz encontrada, color rojo. Luces apagadas. Orden cu
 planet.62: La ventana
 planet.62.card: Queda una luz encendida por si|alguien vuelve. Por ahora.
 planet.62.start.1.machine: Hay una luz encendida. Motivo: alguien puede volver a casa.
-planet.62.start.2.machine: Orden encontrada: luces apagadas. Orden en marcha. Tiempo restante de esta luz: 5 turnos.
+planet.62.start.2.machine: Orden encontrada: apagar las luces. Orden en marcha. Tiempo restante de esta luz: 5 turnos.
 planet.62.start.3.hood: Pues cancela la orden.
 planet.62.start.4.machine: Para cancelar la orden: usar interruptor. El interruptor no está perdido. Lugar del interruptor: desconocido.
-planet.62.start.5.machine: Luz nueva encontrada. Color: rojo. Orden: luces apagadas. Cuadrilla enviada.
-planet.62.start.6.ring: Esa luz debe seguir encendida. Alimenta dos torres altas: nadie se acerca a la colina en 5 turnos. Y para la cuadrilla somos otra luz.
+planet.62.start.5.machine: Luz nueva encontrada. Color: rojo. Orden: apagar las luces. Cuadrilla enviada.
+planet.62.start.6.ring: Esa luz debe seguir encendida, pero alimenta dos torres altas: en 5 turnos nadie llega a la colina. Y para la cuadrilla somos otra luz.
 planet.62.midway.1.machine: Luces apagadas. Orden cumplida. Bien.
-planet.62.midway.2.machine: Las torres informan: no hay luz. Motivo: luces apagadas. La orden era: luces apagadas. Bien.
+planet.62.midway.2.machine: Las torres informan: no hay luz. Motivo: luces apagadas. La orden era: apagar las luces. Bien.
 planet.62.midway.3.ring: Se quedó sin paneles, y ya no nos detiene ninguna torre. Ahora toma la colina.
 planet.62.win.1.machine: Luz apagada. Alguien puede volver a casa y no ver nada.
 planet.62.win.2.ring: En los próximos planetas quedan luces encendidas. No por mucho tiempo. Vamos a ayudar a la máquina a buscar el interruptor.
-planet.62.win.3.machine: Objeto encontrado bajo paneles oscuros: pleno sol. Con él, los paneles dan 3. Para llevar. Motivo: hace falta luz.
+planet.62.win.3.machine: Objeto encontrado bajo paneles oscuros: pleno sol. Con él, los paneles dan 3 de energía. Para llevar. Motivo: hace falta luz.
 planet.62.win.4.hood: Nos hizo un regalo. Creo que le caemos bien.
 planet.62.win.5.machine: Objeto desconocido encontrado. Forma: capa. No es el interruptor.
 planet.62.again.1.machine: La luz estaba encendida. La luz está apagada. Las visitas son las mismas.
 planet.62.hardstart.1.machine: Luz reparada. Luz encendida.
-planet.62.hardstart.2.machine: Orden en marcha: luces apagadas. Tiempo restante: 8 turnos.
+planet.62.hardstart.2.machine: Orden en marcha: apagar las luces. Tiempo restante: 8 turnos.
 planet.62.hardstart.3.ring: Reparó la luz y se quedó con la orden. Esta vez la colina está cerrada 8 turnos.
 planet.62.visit.1.machine: Luz: apagada. Visitas: hubo.|Nota: dejar la puerta abierta.
 
@@ -40,7 +40,7 @@ planet.63.win.1.machine: Búsqueda terminada. Resultado: cuerda, más cuerda, un
 planet.63.win.2.ring: ¿Qué dice la nota?
 planet.63.win.3.machine: La nota dice: el interruptor no está aquí.
 planet.63.win.4.hood: ¿Y eso quién lo escribió?
-planet.63.win.5.machine: La letra es letra propia. Fecha: desconocida. La nota vuelve a su sitio.
+planet.63.win.5.machine: Letra: propia. Fecha: desconocida. La nota vuelve a su sitio.
 planet.63.again.1.machine: Buscar otra vez. Motivo: las cosas pueden haberse movido. Las cosas no se mueven.
 planet.63.hardstart.1.machine: Todo quedó guardado. La regla dice: guardar las cosas. La regla no dice dónde.
 planet.63.hardstart.2.ring: Así que la caja ya no está donde estaba. Puede estar justo a nuestro lado, y la cuadrilla de dentro es más fuerte.
@@ -49,13 +49,13 @@ planet.63.visit.1.machine: Cobertizo: cuerda. Pozo: ídem.|Caja: abierta. Nota: 
 planet.64: Tres lámparas
 planet.64.card: Tus taladros viven de lámparas.|Se apagan, una tras otra.
 planet.64.start.1.machine: Tres lámparas encontradas. Todas encendidas. La búsqueda continúa con buena luz.
-planet.64.start.2.machine: Orden en marcha: luces apagadas. Lámpara 1: turno 3. Lámpara 2: turno 5. Lámpara 3: turno 7.
+planet.64.start.2.machine: Orden en marcha: apagar las luces. Lámpara 1: turno 3. Lámpara 2: turno 5. Lámpara 3: turno 7.
 planet.64.start.3.hood: ¿Y después?
 planet.64.start.4.machine: Después, la búsqueda continúa con mala luz.
 planet.64.start.5.ring: Aquí las lámparas son nuestros paneles. Cada una alimenta un taladro, que da 2 de mineral. Si se apaga, lo alimenta nuestro territorio.
 planet.64.midway.1.machine: Lámpara 1 apagada. Orden cumplida. Dos lámparas encontradas.
 planet.64.midway2.1.machine: Lámpara 2 apagada. Una lámpara encontrada.
-planet.64.midway2.2.hood: ¿Hace falta que las cuente?
+planet.64.midway2.2.hood: ¿De verdad tiene que contarlas?
 planet.64.midway3.1.machine: Lámpara 3 apagada. Ninguna lámpara encontrada. La búsqueda continúa a tientas.
 planet.64.midway3.2.ring: Ahora está oscuro. A los taladros los alimentan nuestro territorio y los paneles que construyamos.
 planet.64.win.1.machine: Búsqueda terminada. Interruptor no encontrado. Lámparas: ninguna.
@@ -79,7 +79,7 @@ planet.65.midway.1.machine: Luz encontrada. Fuente: no es una lámpara. Color: r
 planet.65.midway.2.machine: Nadie ordenó esta luz. La luz está encendida de todos modos.
 planet.65.win.1.machine: Casa iluminada. Fuente: las visitas. Pregunta: ¿hay alguien en casa?
 planet.65.win.2.ring: Te lo pregunta a ti.
-planet.65.win.3.machine: Respuesta encontrada. Hay alguien en casa. Orden cancelada: luces apagadas. Motivo: ya no hay motivo.
+planet.65.win.3.machine: Respuesta encontrada. Hay alguien en casa. Orden cancelada: apagar las luces. Motivo: ya no hay motivo.
 planet.65.win.4.hood: ¿Y el interruptor?
 planet.65.win.5.machine: Interruptor encontrado. Lugar: bajo la tapa. La tapa no fue revisada. Motivo: la que buscaba era la tapa.
 planet.65.win.6.hood: Lo tuvo todo el tiempo en la cabeza.

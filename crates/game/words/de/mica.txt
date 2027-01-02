@@ -9,13 +9,13 @@ planet.62.start.2.machine: Befehl gefunden: Licht aus. Befehl läuft. Restzeit f
 planet.62.start.3.hood: Dann stopp den Befehl.
 planet.62.start.4.machine: Zum Stoppen: Schalter benutzen. Schalter ist nicht verloren. Ort des Schalters: unbekannt.
 planet.62.start.5.machine: Neues Licht gefunden. Farbe: Rot. Befehl: Licht aus. Trupp ist unterwegs.
-planet.62.start.6.ring: Das Licht soll anbleiben. Es füttert zwei Hochtürme: 5 Runden kommt niemand an den Hügel heran. Für ihren Trupp sind wir das nächste.
+planet.62.start.6.ring: Das Licht soll anbleiben, aber es füttert zwei Hochtürme: 5 Runden lang kommt keiner an den Hügel. Der Trupp hält auch uns für Licht.
 planet.62.midway.1.machine: Licht aus. Befehl ausgeführt. Gut.
 planet.62.midway.2.machine: Türme melden: kein Licht. Grund: Licht ist aus. Befehl war: Licht aus. Gut.
 planet.62.midway.3.ring: Ihre Solarzellen sind weg, und kein Turm hält uns mehr auf. Jetzt nimm den Hügel.
 planet.62.win.1.machine: Licht ist aus. Es könnte jemand heimkommen und nichts sehen.
 planet.62.win.2.ring: Auf den nächsten Planeten sind noch Lichter an. Nicht mehr lange. Wir helfen ihr, den Schalter zu suchen.
-planet.62.win.3.machine: Unter dunklen Solarzellen gefunden: volle Sonne. Solarzellen geben damit 3. Mitnehmen. Grund: Licht wird gebraucht.
+planet.62.win.3.machine: Unter dunklen Solarzellen gefunden: volle Sonne. Sie geben damit 3 Energie. Mitnehmen. Grund: Licht wird gebraucht.
 planet.62.win.4.hood: Sie hat uns etwas geschenkt. Ich glaube, sie mag uns.
 planet.62.win.5.machine: Unbekanntes Ding gefunden. Form: Umhang. Es ist nicht der Schalter.
 planet.62.again.1.machine: Licht war an. Licht ist aus. Besucher sind dieselben.
@@ -69,10 +69,10 @@ planet.64.hardstart.2.machine: Befehl läuft schneller, dank Übung. Lampe 1: Ru
 planet.64.visit.1.machine: Lampen: 0. Solarzellen: rote.|Davon weiß der Befehl nichts.
 
 planet.65: Das dunkle Haus
-planet.65.card: Das letzte Licht ist aus.|Sei eins: 22 Energie pro Zug.
+planet.65.card: Das letzte Licht ist aus.|Leuchte du: 22 Energie pro Zug.
 planet.65.start.1.machine: Letztes Licht ist aus. Es könnte jemand heimkommen und nichts sehen.
 planet.65.start.2.machine: Suche nach Schalter geht weiter. Licht für die Suche: keins.
-planet.65.start.3.hood: Ich sehe das eigene Visier vor Augen nicht.
+planet.65.start.3.hood: Ich sehe mein eigenes Visier nicht.
 planet.65.start.4.ring: Wir haben Licht dabei. Wo wir stehen, leuchtet unser Land. Ein anderes Licht gibt es hier nicht.
 planet.65.start.5.ring: Mach 22 Energie pro Zug, dann ist das Haus hell. Die Trupps schalten aus, was sie sehen: Bau tief in unserem Land.
 planet.65.midway.1.machine: Licht gefunden. Quelle: keine Lampe. Farbe: Rot.

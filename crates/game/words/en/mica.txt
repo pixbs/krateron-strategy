@@ -15,8 +15,8 @@ planet.62.start.3.hood: Then stop the order.
 planet.62.start.4.machine: To stop order: use switch. Switch is not lost. Place of switch: not known.
 # The new light is the player.
 planet.62.start.5.machine: New light found. Colour: red. Order: lights off. Crew is sent.
-# "One more": one more light to switch off. "It": the light, four panels on the hill.
-planet.62.start.6.ring: We came to keep that light on. To its crew we are one more. It feeds two high towers: nobody gets near that hill for 5 rounds.
+# "It": the light, four panels on the hill. "Its crew": that of the Machine, which comes to switch us off too.
+planet.62.start.6.ring: We came to keep that light on. But it feeds two high towers: nobody gets near that hill for 5 rounds. And to its crew we are one more.
 # Round 5: the panels and the high towers of its own crew are gone.
 planet.62.midway.1.machine: Lights off. Order carried out. Good.
 planet.62.midway.2.machine: Towers report: no light. Reason: lights are off. Order was: lights off. Good.

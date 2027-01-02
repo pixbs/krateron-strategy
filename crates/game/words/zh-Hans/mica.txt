@@ -9,7 +9,7 @@ planet.62.start.2.machine: 发现命令：关灯。开始执行。此灯剩余�
 planet.62.start.3.hood: 那就把命令停了呗。
 planet.62.start.4.machine: 停止命令，须用开关。开关并未丢失。开关位置：不明。
 planet.62.start.5.machine: 发现新的灯。颜色：红。命令：关灯。派出工作组。
-planet.62.start.6.ring: 我们是来保住那盏灯的。可它养着两座高塔，5回合内谁也靠近不了山丘。
+planet.62.start.6.ring: 我们是来保住那盏灯的。可它养着两座高塔，5回合内谁也靠近不了山丘。在工作组眼里，我们也是一盏灯。
 planet.62.midway.1.machine: 关灯。命令已执行。一切正常。
 planet.62.midway.2.machine: 高塔报告：没有灯。原因：灯已关。命令：关灯。一切正常。
 planet.62.midway.3.ring: 它们的光能板没了，也没有高塔拦着了。现在去拿下山丘。
@@ -73,13 +73,13 @@ planet.65.card: 最后一盏灯灭了。|你来当灯：每回合22点能量。
 planet.65.start.1.machine: 最后一盏灯已灭。也许有人回家，什么也看不见。
 planet.65.start.2.machine: 继续搜索开关。搜索用灯：无。
 planet.65.start.3.hood: 我连自己的面罩都看不见了。
-planet.65.start.4.ring: 我们自己带着光，站到哪里，哪里的地就亮。在这里，这是唯一的灯。
+planet.65.start.4.ring: 我们自己带着光，站到哪里，哪里的地就亮。在这里，这是唯一的光。
 planet.65.start.5.ring: 每回合产出22点能量，家里就亮了。工作组见亮就关，要建在我们土地深处。
 planet.65.midway.1.machine: 发现一盏灯。光源：并非路灯。颜色：红。
 planet.65.midway.2.machine: 无人下令开灯。灯还是亮着。
 planet.65.win.1.machine: 家里亮了。光源：来客。请问：家里有人吗？
 planet.65.win.2.ring: 它在问你。
-planet.65.win.3.machine: 收到回答。家里有人。命令停止：关灯。原因：已经没有原因。
+planet.65.win.3.machine: 收到回答。家里有人。已停止命令：关灯。原因：已经没有原因。
 planet.65.win.4.hood: 那开关呢？
 planet.65.win.5.machine: 发现开关。位置：盖子底下。盖子未搜查。原因：负责搜查的是盖子。
 planet.65.win.6.hood: 原来一直在它头上啊。

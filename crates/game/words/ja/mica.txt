@@ -9,11 +9,11 @@ planet.62.start.2.machine: 命令、発見：明かり、消す。実行する�
 planet.62.start.3.hood: じゃあ、その命令を止めてよ。
 planet.62.start.4.machine: 命令を止める方法：スイッチ。スイッチ、なくしていない。場所、不明。
 planet.62.start.5.machine: 新しい明かり、発見。色：赤。命令：明かり、消す。作業班、出動。
-planet.62.start.6.ring: 守りに来た明かりが、高い塔2つを養う。5ターンは誰も丘に近づけない。
+planet.62.start.6.ring: 守りたい明かりが、高い塔2つを養っている。5ターンは誰も丘に近づけない。
 planet.62.midway.1.machine: 明かり、消す。命令、完了。よし。
 planet.62.midway.2.machine: 塔から報告：明かりなし。理由：消したため。命令：明かり、消す。よし。
 planet.62.midway.3.ring: 相手のパネルはなくなり、塔も止まった。今のうちに丘を取ろう。
-planet.62.win.1.machine: 明かり、消えた。誰か、帰ってくるかもしれない。何も見えない。
+planet.62.win.1.machine: 明かり、消えた。誰か帰ってきても、何も見えない。
 planet.62.win.2.ring: 次の星にも、まだ明かりがある。長くはもたない。スイッチ探しを手伝おう。
 planet.62.win.3.machine: 暗いパネルの下に、明るいパネル。電力3を生む。渡す。理由：明かりが必要。
 planet.62.win.4.hood: プレゼントだよ。ぼくたち、好かれてるね。
@@ -30,7 +30,7 @@ planet.63.start.1.machine: スイッチを探す。探す場所：物置、井�
 planet.63.start.2.machine: 探し方：星の60%を3ターン見る。それで出なければ、ないものとする。
 planet.63.start.3.hood: 探し物は得意だよ。物のほうから、ぼくのところに来るんだ。
 planet.63.start.4.machine: マントの中、確認。ペン2本、発見。スイッチではない。
-planet.63.start.5.ring: 3か所とも、細長い土地の先だ。何か入っているが、何かは機械も知らない。
+planet.63.start.5.ring: 3か所とも、細長い土地の先だ。何か入っているが、中身は機械も知らない。
 planet.63.midway.1.machine: 物置、確認。鉱石5、発見。スイッチではない。返さなくてよい。
 planet.63.midway2.1.machine: 井戸、確認。電力6、発見。少しぬれている。スイッチではない。
 planet.63.midway3.1.machine: 箱、開けた。停止中の作業班、発見。今は、停止中ではない。
@@ -52,7 +52,7 @@ planet.64.start.1.machine: ランプ、三つ発見。全部ついている。�
 planet.64.start.2.machine: 実行中：明かり、消す。ランプ1は3ターン目。ランプ2は5。ランプ3は7。
 planet.64.start.3.hood: そのあとは？
 planet.64.start.4.machine: そのあとは、暗い中、探し続ける。
-planet.64.start.5.ring: ランプ一つでドリル1台、鉱石2だ。ランプが消えたら、土地で養うしかない。
+planet.64.start.5.ring: ランプ一つがドリル1台を養い、鉱石2になる。消えたら土地で養うしかない。
 planet.64.midway.1.machine: ランプ1、消えた。命令、完了。ランプ、二つ発見。
 planet.64.midway2.1.machine: ランプ2、消えた。ランプ、一つ発見。
 planet.64.midway2.2.hood: それ、いちいち数えるの？
@@ -70,7 +70,7 @@ planet.64.visit.1.machine: ランプ：0。赤いパネル：いくつか。|そ
 
 planet.65: 暗い家
 planet.65.card: 最後の明かりが消えた。|明かりになろう。毎ターン電力22。
-planet.65.start.1.machine: 最後の明かり、消えた。誰か、帰ってくるかもしれない。何も見えない。
+planet.65.start.1.machine: 最後の明かり、消えた。誰か帰ってきても、何も見えない。
 planet.65.start.2.machine: スイッチ、探し続ける。探すための明かり、なし。
 planet.65.start.3.hood: ぼくのバイザーも見えないよ。
 planet.65.start.4.ring: 私たちが立つ土地は明るい。ここでは、ほかに明かりはひとつもない。

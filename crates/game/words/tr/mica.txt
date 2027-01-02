@@ -9,12 +9,12 @@ planet.62.start.2.machine: Emir bulundu: Işıkları kapat. Emir uygulanıyor. B
 planet.62.start.3.hood: O zaman emri iptal et.
 planet.62.start.4.machine: Emri iptal etmek için: şalter. Şalter kayıp değil. Şalterin yeri: bilinmiyor.
 planet.62.start.5.machine: Yeni ışık bulundu. Renk: kırmızı. Emir: Işıkları kapat. Ekip gönderildi.
-planet.62.start.6.ring: Bu ışık sönmesin diye geldik. Ekibin gözünde biz de bir ışığız. Işık iki yüksek kule besliyor: O tepeye 5 tur kimse yaklaşamaz.
+planet.62.start.6.ring: Bu ışık sönmesin diye geldik ama iki yüksek kuleyi o besliyor: 5 tur kimse tepeye yaklaşamaz. Ekibin gözünde biz de bir ışığız.
 planet.62.midway.1.machine: Işıkları kapat: Emir yerine getirildi. Güzel.
 planet.62.midway.2.machine: Kulelerden rapor: Işık yok. Sebep: Işıklar kapalı. Verilen emir: Işıkları kapat. Güzel.
 planet.62.midway.3.ring: Panelleri gitti, bizi durduracak kule kalmadı. Şimdi tepeyi al.
 planet.62.win.1.machine: Işık kapalı. Eve dönen olabilir. Hiçbir şey göremez.
-planet.62.win.2.ring: Sonraki gezegenlerde ışıklar yanıyor. Onlar da uzun sürmez. Şalteri aramasına yardım edelim.
+planet.62.win.2.ring: Sonraki gezegenlerde ışıklar hâlâ yanıyor. O da uzun sürmez. Şalteri aramasına yardım edelim.
 planet.62.win.3.machine: Karanlık panellerin altında bulundu: parlak panel. 3 enerji verir. Alınsın. Sebep: Işık gerek.
 planet.62.win.4.hood: Bize bir şey verdi. Galiba bizi sevdi.
 planet.62.win.5.machine: Bilinmeyen cisim bulundu. Şekil: pelerin. Şalter değil.
@@ -72,7 +72,7 @@ planet.65: Karanlık ev
 planet.65.card: Son ışık da söndü.|Işık sen ol: Turda 22 enerji.
 planet.65.start.1.machine: Son ışık kapalı. Eve dönen olabilir. Hiçbir şey göremez.
 planet.65.start.2.machine: Şalteri arama sürüyor. Arama için ışık: yok.
-planet.65.start.3.hood: Kendi vizörümü göremiyorum.
+planet.65.start.3.hood: Kendi vizörümü bile göremiyorum.
 planet.65.start.4.ring: Işığı biz taşıyoruz. Nerede dursak toprağımız aydınlık. Burada başka ışık yok.
 planet.65.start.5.ring: Turda 22 enerjiye ulaş, bu ev aydınlansın. Ekipler ne görürse kapatıyor: Toprağımızın iç kısımlarına kur.
 planet.65.midway.1.machine: Işık bulundu. Kaynak: lamba değil. Renk: kırmızı.
