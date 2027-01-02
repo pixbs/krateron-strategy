@@ -448,10 +448,10 @@ week.ready: Bugünkü deneme hazır
 week.is-open: Bir deneme sürüyor
 week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
-week.new: Herkese aynı gezegen
+week.new: Gezgin bir gezegen, herkese aynı
 week.a-day: Günde tek deneme. En iyi puan geçerli.
-week.ends days=one: {days} gün sonra bitiyor.
-week.ends: {days} gün sonra bitiyor.
+week.ends days=one: {days} gün sonra gidiyor.
+week.ends: {days} gün sonra gidiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
 week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.
@@ -548,6 +548,7 @@ who.pilot: Pilot
 who.kettle: Çaydanlık
 who.lamp: Fener
 who.bellows: Körük
+who.level: Su terazisi
 who.needle: İğne
 
 # SCREEN READER

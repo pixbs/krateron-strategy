@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
 
-      # The same things are built by the job "web" of ci.yml, so main has a new one after each merge.
+      # The same things are built by the job "crates" of ci.yml, so main has a new one after each merge.
       - name: What was built before
         id: target
         uses: ./.github/actions/built

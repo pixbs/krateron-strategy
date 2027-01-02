@@ -484,10 +484,10 @@ week.ready: Tentativa de hoje pronta
 week.is-open: Tentativa em aberto
 week.best: Seu recorde desta semana: {score}
 week.last: Seu recorde da semana passada: {score}
-week.new: O mesmo planeta para todo mundo
+week.new: Um planeta errante, o mesmo para todo mundo
 week.a-day: Uma tentativa por dia. Vale a melhor pontuação.
-week.ends days=one: Termina em {days} dia.
-week.ends: Termina em {days} dias.
+week.ends days=one: Vai embora em {days} dia.
+week.ends: Vai embora em {days} dias.
 week.next hours=one: Próxima tentativa em {hours} hora.
 week.next: Próxima tentativa em {hours} horas.
 week.open ago=0: A tentativa de hoje ainda está aberta.
@@ -583,6 +583,7 @@ who.pilot: Piloto
 who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
+who.level: Nível
 who.needle: Agulha
 
 said.unit: unidade, patente {rank}

@@ -26,10 +26,11 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Kettle, "kettle", HEIGHTS + 1),
     (Who::Lamp, "lamp", HEIGHTS + 1),
     (Who::Bellows, "bellows", HEIGHTS + 1),
+    (Who::Level, "level", 2 * HEIGHTS),
     (Who::Needle, "needle", HEIGHTS + 1),
 ];
-/// How many heights a voice has. The siren has each twice: it glides down, and up. The machine has two tones for
-/// seven of its own.
+/// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass.
+/// The machine has two tones for seven of its own.
 const HEIGHTS: u8 = 12;
 /// The last note of some, no letter: the key of the radio, the stamp of the officer, the bell of the ticket machine,
 /// the whistle of the kettle, the lens of the lamp as it clicks on, the hammer of the smith,
@@ -213,8 +214,12 @@ fn note(who: Who, mood: Mood, text: &str, index: usize) -> Option<Sound> {
     };
     let note = first + i32::from(own) + run.round() as i32 + moved - lower;
     let note = note.clamp(0, i32::from(HEIGHTS) - 1) as u8;
-    let rises = who == Who::Siren && !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry);
-    Some(Sound::Voice(who, if rises { note + HEIGHTS } else { note }))
+    let second = match who {
+        Who::Siren => !matches!(mood, Mood::Low | Mood::Worried | Mood::Angry),
+        Who::Level => "aeiouy".contains(letter),
+        _ => false,
+    };
+    Some(Sound::Voice(who, if second { note + HEIGHTS } else { note }))
 }
 
 /// How far the letter at `index` is through its sentence, 0 to 1.
@@ -401,6 +406,13 @@ mod tests {
         let note = |who| super::note(who, Mood::Calm, "a", 0);
         let notes = [4, 3].map(|note| Some(Sound::Voice(Who::Ring, note)));
         assert_eq!([note(Who::Ring), note(Who::Other)], notes);
+    }
+
+    #[test]
+    fn the_level_taps_glass_for_a_vowel_and_wood_for_the_rest() {
+        let note = |letter| super::note(Who::Level, Mood::Calm, letter, 0);
+        assert_eq!(note("a"), Some(Sound::Voice(Who::Level, 16)));
+        assert_eq!(note("b"), Some(Sound::Voice(Who::Level, 4)));
     }
 
     #[test]

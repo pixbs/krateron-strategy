@@ -455,9 +455,9 @@ week.ready: Percobaan hari ini siap
 week.is-open: Belum selesai
 week.best: Skor terbaikmu pekan ini: {score}
 week.last: Skor terbaikmu pekan lalu: {score}
-week.new: Planet yang sama untuk semua
+week.new: Planet pengembara, sama untuk semua
 week.a-day: Coba sekali sehari. Skor terbaik yang dihitung.
-week.ends: Berakhir {days} hari lagi.
+week.ends: Pergi dalam {days} hari.
 week.next: Bisa coba lagi dalam {hours} jam.
 week.open ago=0: Percobaan hari ini belum selesai.
 week.open ago=1: Percobaan kemarin belum selesai.
@@ -551,6 +551,7 @@ who.pilot: Pilot
 who.kettle: Ceret
 who.lamp: Lentera
 who.bellows: Ububan
+who.level: Waterpas
 who.needle: Jarum
 
 # SCREEN READER

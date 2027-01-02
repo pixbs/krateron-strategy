@@ -533,10 +533,10 @@ week.ready: L’essai du jour est prêt
 week.is-open: Un essai est en cours
 week.best: Ton record de la semaine : {score}
 week.last: Ton record de la semaine passée : {score}
-week.new: La même planète pour tout le monde
+week.new: Une planète errante, la même pour tous
 week.a-day: Un essai par jour. Le meilleur score compte.
-week.ends days=one: Fin dans {days} jour.
-week.ends: Fin dans {days} jours.
+week.ends days=one: Partie dans {days} jour.
+week.ends: Partie dans {days} jours.
 week.next hours=one: Prochain essai dans {hours} heure.
 week.next: Prochain essai dans {hours} heures.
 week.open ago=0: L’essai d’aujourd’hui est encore en cours.
@@ -635,6 +635,7 @@ who.pilot: Pilote
 who.kettle: Bouilloire
 who.lamp: Lanterne
 who.bellows: Soufflet
+who.level: Niveau
 who.needle: Aiguille
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
