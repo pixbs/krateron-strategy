@@ -286,7 +286,7 @@ impl Place for Grounds {
                     if near == 0 {
                         let [ink, _] = whole.ink();
                         let name =
-                            if home.is_unread() { format!("{}: no", home.name()) } else { home.name() };
+                            if home.is_refused() { format!("{}: no", home.name()) } else { home.name() };
                         text::line(&mut whole, &name, 3, 2, false, ink);
                     }
                     let at = 2 * row + near;
