@@ -47,7 +47,7 @@ impl Rank {
     }
 }
 
-/// How far a unit walks through own land before its last step: R-UNIT-04.
+/// How far a unit walks through own land before its last step: R-UNIT-04. Ask `steps`: a side may have learnt more.
 pub const STEPS: u32 = 4;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -82,6 +82,8 @@ pub struct Unit {
     /// The turn it was made in. Older units go dark first.
     pub born: u32,
     pub acted: bool,
+    /// It had no energy the last time, and glows on: R-SKL-16.
+    pub ember: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

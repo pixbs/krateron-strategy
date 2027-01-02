@@ -541,7 +541,7 @@ map.you-get: You get
 
 # The galaxies. Home: where one's own people live, not the home screen. Lost things: everybody there has lost something
 # and does not admit it. Swapped houses: once a year all peoples change houses, and somebody has mixed up the keys. Far
-# out: the farthest away, and a little odd. Room: 92 pixels.
+# out: the farthest away, and a little odd. Room: 100 pixels.
 cloud.home: Home
 cloud.lost: Lost things
 cloud.swapped: Swapped houses

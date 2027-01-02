@@ -497,7 +497,7 @@ advice.faster: Они тебя опередили. Осмотри всю пла�
 # THE MAP
 map.galaxies: Галактики
 map.tap-galaxy: Твои планеты: {won} из {all}. Выбери галактику.
-map.tap-system: Твои планеты: {won} из {all}. Выбери солнечную систему.
+map.tap-system: Твои планеты: {won} из {all}. Выбери систему.
 map.tap-planet: Твои планеты: {won} из {all}. Выбери планету.
 map.closed: Закрыто
 map.win-first: Сначала пройди: {planets}.

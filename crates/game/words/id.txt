@@ -419,7 +419,7 @@ map.win-of: Raih {needs}/{all}
 map.win-all: Menangkan semua {all}
 map.you-have: Punyamu
 map.you-get: Hadiah
-cloud.home: Kampung halaman
+cloud.home: Kampung kita
 cloud.lost: Barang hilang
 cloud.swapped: Tukar rumah
 cloud.far: Antah berantah

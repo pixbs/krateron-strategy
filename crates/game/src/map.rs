@@ -251,8 +251,8 @@ impl Plan {
         let [beside, _, star] = seats(zones);
         if !upright {
             let left = beside[0] - 12 - 156;
-            let y = height * 2 / 5;
-            let radius = f64::from(((height - 100) * 9 / 20).min(92).min(left / 2 - 12));
+            let y = height * 3 / 8;
+            let radius = f64::from(((height - 118) * 9 / 20).min(92).min(left / 2 - 12));
             let name = y + (radius * 1.1) as i32 + 10;
             let card = [left, 156, height / 2 - 8];
             let column = left / 2;
@@ -797,14 +797,12 @@ impl Map {
         }
         let away = |item: &Item| {
             let [x, y, wide, high] = self.place(*item, zones);
-            // How far outside of it, and of two that are as near the one whose middle is nearer.
-            let off = |at: i32, from: i32, long: i32| f64::from((from - at).max(at - from - long).max(0));
-            let middle = |at: i32, from: i32, long: i32| f64::from((at - from - long / 2).abs()) / 1000.;
-            off(spot.0, x, wide).hypot(off(spot.1, y, high))
-                + middle(spot.0, x, wide)
-                + middle(spot.1, y, high)
+            let off = |at: i32, from: i32, long: i32| f64::from((from - at).max(at - from - long));
+            // How far outside of it. Inside it is less than nothing: the nearer to an edge, the more.
+            let [aside, down] = [off(spot.0, x, wide), off(spot.1, y, high)];
+            if aside.max(down) < 0. { aside.max(down) } else { aside.max(0.).hypot(down.max(0.)) }
         };
-        let near = |item: &Item| away(item) < f64::from(22. / zones.points - 8.);
+        let near = |item: &Item| away(item) < f64::from((22. / zones.points - 8.).max(0.));
         self.things().filter(near).min_by(|a, b| away(a).total_cmp(&away(b)))
     }
 
@@ -1748,7 +1746,7 @@ impl Map {
                 let last = if is_final(world.level) { word!("said.final") } else { "" };
                 let lit = world.lights.iter().filter(|lit| **lit).count();
                 let lights = if lit > 0 { word!("said.lights", lit = lit) } else { String::new() };
-                words::commas(&[story::planet(world.level.id), last, stands, &lights, &gives])
+                words::commas(&[story::planet(world.level.id), last, stands, &gives, &lights])
             }
             Item::Cloud(_) | Item::Sky => {
                 let (name, gate) = match item {

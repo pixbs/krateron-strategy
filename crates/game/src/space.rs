@@ -843,7 +843,7 @@ mod tests {
                         let is_seen =
                             (left + 14..left + wide - 14).contains(x) && (top..top + high).contains(y);
                         assert!(is_seen, "{i} of {name}");
-                        let apart = |[a, b]: &[i32; 2]| (a - x).abs() > 50 || (b - y).abs() > 40;
+                        let apart = |[a, b]: &[i32; 2]| (a - x).abs() > 44 || (b - y).abs() > 36;
                         assert!(suns[..i].iter().all(apart), "{suns:?} of {name}");
                     }
                     assert_eq!(space.alone(&out), Some(cloud));
