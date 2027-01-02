@@ -92,7 +92,8 @@ fn a_drag_goes_over_each_pole_and_the_ground_stays_under_the_finger() {
             control.shift(1, to[0], to[1]);
             control.step(1. / 60.);
             let off = (ground(&control, to) - held).length() * radius(6) as f32 * scale;
-            assert!(off < 1., "zoom {zoom}, {way}, step {i}: {off} pixels off");
+            // Until it has gone ten points it may still be a tap.
+            assert!(off < 1. || i < 6, "zoom {zoom}, {way}, step {i}: {off} pixels off");
             is_over |= camera(6, &control).up.y < 0.;
         }
         assert!(is_over, "zoom {zoom}, {way}: {:?}", control.view());

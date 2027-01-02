@@ -332,11 +332,18 @@ impl Control {
 
     /// The view so near that has this ground in the middle of what is free, by the shortest turn from another one.
     pub fn facing(&self, from: View, ground: Vec3, zoom: f64) -> View {
-        // what lies in the middle stays there while it comes nearer
-        let rises = [from.zoom, zoom].map(|zoom| self.camera(zoom).rises.to_radians());
-        let axes = turn::turned(turn::of(from), [rises[0] - rises[1], 0., 0.]);
+        let axes = turn::of(self.nearby(from, zoom));
         let way = turn::between(turn::parts(exact(ground), axes), self.free(zoom));
         turn::view(turn::turned(axes, way), zoom)
+    }
+
+    /// A view nearer or farther, with the same ground in the middle.
+    fn nearby(&self, view: View, zoom: f64) -> View {
+        if view.zoom == zoom {
+            return view;
+        }
+        let rises = [view.zoom, zoom].map(|zoom| self.camera(zoom).rises.to_radians());
+        turn::view(turn::turned(turn::of(view), [rises[0] - rises[1], 0., 0.]), zoom)
     }
 
     /// The same with north up.
@@ -379,7 +386,7 @@ impl Control {
         let middle = between(tiles)?;
         let zooms = (0..=20).map(|i| from.zoom * (1. - f64::from(i) / 20.));
         let to = zooms.map(|zoom| self.facing(from, middle, zoom)).find(|v| self.sees(*v, tiles))?;
-        let from = View { zoom: to.zoom, ..from };
+        let from = self.nearby(from, to.zoom);
         (0..50).map(|i| turn::part(from, to, f64::from(i) / 50.)).find(|v| self.sees(*v, tiles)).or(Some(to))
     }
 
