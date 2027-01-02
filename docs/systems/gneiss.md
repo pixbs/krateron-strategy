@@ -15,6 +15,8 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | Units tether, houses fortress, colours mint. The ground never fits the house: 97 a fortress in the moss, 98 on the ice, 99 in the moor. On 100 the right key is found, and the fortress stands in the dunes |
 | Order | 97 first, then 98 and 99 in any order, 100 last |
 
+In a level: `ground moss` for 97, `ice` for 98, `moor` for 99, `sand` for 100, and `colours mint` on all four. The new sets of colours come with #898.
+
 Each planet has one lock: a single tile of spires that stands alone, so that it is seen from far. Red takes that tile, and the key turns. What it opens is never what one thought.
 
 ## The planets

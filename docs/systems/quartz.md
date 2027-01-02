@@ -15,6 +15,8 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | Units keep, houses shell, ground ice, colours violet. The same planet five times, to the tile: one map for all five. What differs is the one thing in the table below, and nothing else |
 | Order | 102 first, then 103, 104 and 105 in any order, 106 last |
 
+In a level: `ground ice` and `colours violet` on all five. The new sets of colours come with #898.
+
 ## The one map
 
 n 4, land 34. A ring of land around one long lake, two tiles wide everywhere, so that nobody steps over it. The west shore: 6 tiles, a base. The east shore: 8 tiles, a base and three panels: the better one. Two ways round, north and south.

@@ -15,6 +15,8 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | One set of colours: rust. 93 and 95 on dunes: the fortress, with her in it, and the Commander asks. 94 on white skin: the shell, with him in it, and the Lady asks. 96 has both houses on one planet, on dunes (assumed) |
 | Order | 93 first, then 94 and 95 in any order, 96 last |
 
+In a level: `ground sand` for 93, 95 and 96, `ground pearl` for 94, and `colours rust` on all four. The new sets of colours come with #898.
+
 Who asks for an attack is never the one who is attacked, and each of them helps the house they left: that is the same joke on 93, 94 and 95, told from three sides. Nobody answers it twice in the same words.
 
 ## The planets

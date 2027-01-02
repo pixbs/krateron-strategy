@@ -15,6 +15,8 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | Units basalt, houses tether, one set of colours: copper. Four rooms of one inn, so four grounds: the kitchen on hot black plates, the stove itself. The cellar in ice, cold and dark. The garden in moss. The hall on white skin, one smooth laid table (assumed; ice if that pair fails its test) |
 | Order | 80 first, then 81 and 82 in any order, 83 last |
 
+In a level: `ground lava` for 80, `ice` for 81, `moss` for 82, `pearl` for 83, and `colours copper` on all four. The new sets of colours come with #898.
+
 ## The planets
 
 | Planet | Idea of its own | n, land | The map in words |

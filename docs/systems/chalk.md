@@ -15,6 +15,8 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | The look | Units shell, houses basalt, ground white skin, colours rose: all four alike. Each is smaller than the last and has more water where tiles were: he was there already. 84 a whole band, 85 full of holes, 86 cut by his line, 87 three scraps |
 | Order | 84 first, then 85 and 86 in any order, 87 last |
 
+In a level: `ground pearl` and `colours rose` on all four. The new sets of colours come with #898.
+
 His count is always one short: he never counts the tile under his own base. The land below is the true number, and what he says is one less.
 
 ## The planets
