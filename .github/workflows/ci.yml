@@ -13,10 +13,10 @@ on:
 
 permissions: {}
 
-# On main only the newest commit counts: it cancels the run before it.
+# On main the run that has begun ends, and of those that wait only the newest stays.
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always

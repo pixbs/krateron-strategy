@@ -8,6 +8,7 @@ use crate::shadow::ShadowMap;
 use crate::sight::Sight;
 use crate::solid::Solids;
 use crate::steps::{self, Field, Sky};
+use crate::veil::Veil;
 use crate::{Scene, Style};
 
 /// What is new in a scene since the last one.
@@ -38,6 +39,8 @@ pub struct Painter {
     sky: Sky,
     /// The pixels of what stands upright and the tile of each, the nearest last.
     stood: Vec<(usize, u16)>,
+    /// What lies over tiles that nobody has seen.
+    pub(crate) veil: Veil,
 }
 
 impl Painter {
@@ -52,7 +55,8 @@ impl Painter {
 
     /// The same; calls `done` with the name of each step after it.
     pub fn draw_timed(&mut self, scene: &Scene, fresh: Fresh, mut done: impl FnMut(&'static str)) -> Picture {
-        let sight = Sight::new(scene);
+        let mut sight = Sight::new(scene);
+        self.veil.cover(&mut sight);
         if fresh != Fresh::Glow {
             let again = fresh == Fresh::Figures;
             self.solids.draw(&sight, again);
@@ -68,6 +72,8 @@ impl Painter {
         done("ink");
         steps::finish(&sight, &self.looks, &self.inked, &mut self.sky, &mut self.colours);
         done("finish");
+        self.veil.draw(&sight, &self.looks, &mut self.colours);
+        done("veil");
 
         self.stood.clear();
         let mut canvas = Canvas {
@@ -76,6 +82,7 @@ impl Painter {
             inked: &self.inked,
             out: &mut self.colours,
             stood: &mut self.stood,
+            veil: &self.veil,
         };
         if !scene.camera.near || scene.detail.changing() {
             canvas.net(&sight);
@@ -105,10 +112,21 @@ impl Painter {
         let [land, reach] = [style.land, style.reach].map(|colour| steps::tone(colour as u8));
         // behind a head lies the ground, but its line of night is no ground
         let heads: HashSet<usize> = self.stood.iter().map(|(at, _)| *at).filter(|_| land != reach).collect();
+        // in fog a head that is seen stays bright before a tile that is not
+        let stood = self.stood.iter().filter(|_| !self.veil.tiles.is_empty());
+        let before =
+            stood.filter(|(at, _)| self.looks.cells[*at].is != 0 && !lit[self.looks.cells[*at].tile()]);
+        let heads_before: Vec<(usize, Tone, bool)> = before
+            .map(|&(at, tile)| {
+                let (x, y) = self.looks.pixel(at);
+                let at = (self.looks.height - 1 - y) as usize * picture.width + x as usize;
+                (at, picture.tones[at], lit[usize::from(tile)])
+            })
+            .collect();
         for (y, row) in picture.tones.chunks_exact_mut(picture.width).enumerate() {
             let from = self.looks.at(0, self.looks.height - 1 - y as i32);
             for (at, (tone, look)) in (from..).zip(row.iter_mut().zip(&self.looks.cells[from..])) {
-                if look.is == 0 {
+                if look.is == 0 || self.veil.covers(at) {
                     continue;
                 }
                 if lit[look.tile()] {
@@ -119,15 +137,12 @@ impl Painter {
                         *tone = land;
                     }
                 } else {
-                    *tone = match *tone {
-                        Tone::Snow | Tone::Frost => Tone::Steel,
-                        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
-                        Tone::Shade => Tone::Dusk,
-                        Tone::Dusk => Tone::Night,
-                        other => other,
-                    };
+                    *tone = dim(*tone);
                 }
             }
+        }
+        for (at, tone, lit) in heads_before {
+            picture.tones[at] = if lit { tone } else { dim(tone) };
         }
     }
 
@@ -212,6 +227,17 @@ impl Painter {
             return Some(look.tile() as u16);
         }
         self.stood.iter().rev().find(|(stood, _)| *stood == at).map(|(_, tile)| *tile)
+    }
+}
+
+/// One step darker. The colours of the sides stay.
+fn dim(tone: Tone) -> Tone {
+    match tone {
+        Tone::Snow | Tone::Frost => Tone::Steel,
+        Tone::Pale | Tone::Glacier | Tone::Steel => Tone::Shade,
+        Tone::Shade => Tone::Dusk,
+        Tone::Dusk => Tone::Night,
+        other => other,
     }
 }
 

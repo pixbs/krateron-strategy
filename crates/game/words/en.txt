@@ -323,6 +323,11 @@ guarded.high-tower: A high tower stands beside it.
 guarded.needs: Needs rank {rank}.
 guarded.never: Nobody gets in while it has energy.
 # On a small plate over a tile that no unit can enter.
+# A tile under the clouds of a planet in fog. No unit goes there before the clouds are gone.
+fog.name: Fog
+fog.text: You have not been here yet. No unit goes in before it clears.
+# Behind what is known of a tile that the player has seen before and does not see now: a base, a drill, free land.
+fog.before: As you last saw it. No unit goes there before you see it again.
 # Short for: nobody gets in.
 guarded.nobody: Nobody
 missed.name: Not there
@@ -360,6 +365,8 @@ stuck.open: Pull a unit back, and it goes on.
 rival.lost-base: {side} lost a base
 rival.lost-base-text ore=0: They found a new one.
 rival.lost-base-text: Good: some of their ore is yours. They found a new one.
+# A planet in fog: you took their base and do not see what came of it.
+rival.lost-base-fog: If they have a new one, it is in the fog.
 rival.cut: {side} is cut in two
 rival.cut-energy: 1 ore more for them. Good if their units starve there.
 rival.cut-ore: Bad for you: the new base gives them 1 ore more.
@@ -843,6 +850,8 @@ who.kettle: Kettle
 who.lamp: Lamp
 # The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
 who.bellows: Bellows
+# The tool of a builder: a bar with a bubble in a glass. Not a level of a game, not a pair of scales. He.
+who.level: Level
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".

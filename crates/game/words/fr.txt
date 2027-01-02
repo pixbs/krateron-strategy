@@ -279,6 +279,9 @@ guarded.tower: Il y a un bastion à côté.
 guarded.high-tower: Il y a un haut bastion à côté.
 guarded.needs: Il faut un rang {rank}.
 guarded.never: Personne n’entre tant qu’il a de l’énergie.
+fog.name: Brouillard
+fog.text: Personne n’est venu ici. Une unité n’y entre que s’il se dissipe.
+fog.before: C’était ainsi la dernière fois. Il faut revoir la case pour y entrer.
 guarded.nobody: Personne
 missed.name: Pas là
 missed.text: Rien n’a été acheté.
@@ -316,6 +319,7 @@ stuck.open: Recule une unité, et la partie continue.
 rival.lost-base: {side} ont perdu une base
 rival.lost-base-text ore=0: Ils en fondent une autre.
 rival.lost-base-text: Bien : une part de leur minerai est à toi. Ils en fondent une autre.
+rival.lost-base-fog: S’ils en ont fondé une, le brouillard la cache.
 rival.cut: {side} sont coupés en deux
 rival.cut-energy: 1 de minerai de plus pour eux. Tant mieux si leurs unités y manquent d’énergie.
 rival.cut-ore: Mauvais pour toi : la nouvelle base leur donne 1 de minerai de plus.
@@ -704,6 +708,7 @@ who.pilot: Pilote
 who.kettle: Bouilloire
 who.lamp: Lanterne
 who.bellows: Soufflet
+who.level: Niveau
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, sous garde`, `panneaux, à prendre`.
 said.unit: unité, rang {rank}
