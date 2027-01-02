@@ -325,11 +325,11 @@ impl Scenery {
     fn new(look: Look, home: Home) -> Self {
         let built = [Kind::Drill, Kind::Tower { high: false }, Kind::Panels].map(|kind| (kind, None));
         let units = [1, 3, 2].map(|rank| (Kind::Empty, Some(Unit { rank, pose: Pose::Ready })));
-        Self::with(look, home, 1, &[built, units].concat())
+        Self::with(look, home, 1, Kind::Base, &[built, units].concat())
     }
 
-    /// The land of a side, 1 to 4, with its base, and around it these things from the north to the south.
-    fn with(look: Look, home: Home, side: u8, things: &[(Kind, Option<Unit>)]) -> Self {
+    /// The land of a side, 1 to 4: what stands in its middle, and around it these things from the north to the south.
+    fn with(look: Look, home: Home, side: u8, middle: Kind, things: &[(Kind, Option<Unit>)]) -> Self {
         let level = find(&[], GROUND).expect("a planet of the map");
         let tiles = sphere(level.first.n);
         let mut stands: Vec<Stand> = (0..tiles.len()).map(|id| stand(&level.first, id)).collect();
@@ -341,7 +341,7 @@ impl Scenery {
                 one.kind = Kind::Empty;
             }
         }
-        stands[base] = Stand { kind: Kind::Base, side, unit: None };
+        stands[base] = Stand { kind: middle, side, unit: None };
         let mut ring = tiles[base].beside.clone();
         ring.sort_by(|a, b| tiles[*b].ground.up[1].total_cmp(&tiles[*a].ground.up[1]));
         for id in &ring {
@@ -409,7 +409,7 @@ impl Scenery {
 
 /// The base of a race as it looks out of its hexagon.
 fn house(race: Race) -> Picture {
-    let mut scenery = Scenery::with(race.into(), Home::ICE, 1, &[]);
+    let mut scenery = Scenery::with(race.into(), Home::ICE, 1, Kind::Base, &[]);
     let whole = scenery.paint([0., -16., 0.12], [260; 2], None);
     let [x, y] = scenery.globe.at(scenery.base, 0.).unwrap_or([130; 2]);
     cut(&whole, [x, y - 5])
@@ -437,15 +437,15 @@ pub(crate) enum Close {
 /// One unit without its head, or a base, in the colour of a side, 1 to 4. From the front: from above nobody sees what
 /// a unit wears.
 pub(crate) fn close(thing: Close, side: u8) -> Picture {
-    let (look, things, view, at) = match thing {
+    let (look, middle, things, view, at) = match thing {
         Close::Units(units) => {
             let alone = Unit { rank: 1, pose: Pose::Alone };
             let things = [[(Kind::Empty, None); 3].to_vec(), vec![(Kind::Empty, Some(alone))]].concat();
-            (Look { units, ..Look::default() }, things, [0., -58., 2.8], [0, -17])
+            (Look { units, ..Look::default() }, Kind::Empty, things, [0., -47., 3.6], [0, -21])
         }
-        Close::Buildings(race) => (race.into(), Vec::new(), [0., -42., 1.], [0, -12]),
+        Close::Buildings(race) => (race.into(), Kind::Base, Vec::new(), [0., -42., 1.], [0, -12]),
     };
-    let mut scenery = Scenery::with(look, Home::ICE, side, &things);
+    let mut scenery = Scenery::with(look, Home::ICE, side, middle, &things);
     let id = if matches!(thing, Close::Units(_)) { scenery.units[0] } else { scenery.base };
     // Right above it, or to the north of that: so it stands upright.
     let up = scenery.globe.up(id);
