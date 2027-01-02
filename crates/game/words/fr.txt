@@ -128,6 +128,7 @@ key.motion: Animation
 key.speed-1: Allure 1
 key.speed-2: Allure 2
 key.speed-3: Allure 3
+key.follow: Suivre
 key.talks-once: Dialogues une fois
 key.talks-every: Dialogues toujours
 key.unhear: Réécouter

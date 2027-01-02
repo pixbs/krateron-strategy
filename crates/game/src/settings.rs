@@ -39,6 +39,8 @@ enum Item {
     Music,
     Motion,
     Rival,
+    /// The camera goes along with the rivals.
+    Follow,
     Language,
     /// Once, or at every visit.
     Talks,
@@ -77,16 +79,17 @@ type Seat = (Item, Group, [Cell; 2]);
 const GRID_GAP: i32 = 8;
 
 /// All keys but the star as Tab goes through them.
-const KEYS: [Seat; 9] = [
+const KEYS: [Seat; 10] = [
     (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
     (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
     (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
-    (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
-    (Item::Language, Group::Words, [[1, 1], [1, 1]]),
-    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
-    (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
-    (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
-    (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
+    (Item::Rival, Group::Picture, [[1, 1], [0, 6]]),
+    (Item::Follow, Group::Picture, [[1, 3], [0, 8]]),
+    (Item::Language, Group::Words, [[2, 0], [1, 1]]),
+    (Item::Talks, Group::Words, [[2, 2], [1, 3]]),
+    (Item::Unhear, Group::Words, [[2, 4], [1, 5]]),
+    (Item::Anew, Group::Game, [[3, 1], [1, 9]]),
+    (Item::Privacy, Group::About, [[3, 3], [1, 11]]),
 ];
 
 /// The same on a device with a [`Service`].
@@ -94,9 +97,9 @@ fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
     let [before @ .., _, _] = KEYS;
     let more = [
-        (Item::Service(service), Group::Game, [[2, 0], [0, 10]]),
-        (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
-        (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
+        (Item::Service(service), Group::Game, [[3, 0], [1, 9]]),
+        (Item::Anew, Group::Game, [[3, 2], [1, 11]]),
+        (Item::Privacy, Group::About, [[3, 4], [0, 12]]),
     ];
     before.into_iter().chain(more).collect()
 }
@@ -129,6 +132,8 @@ impl Item {
                 2 => ("fast-2", word!("key.speed-2"), true),
                 3.. => ("fast-3", word!("key.speed-3"), true),
             },
+            Item::Follow if settings.follow => ("follow", word!("key.follow"), true),
+            Item::Follow => ("follow-off", word!("key.follow"), false),
             Item::Language => ("language", word!("key.language"), true),
             Item::Talks if settings.retold => ("talk", word!("key.talks-every"), true),
             Item::Talks => ("talk-once", word!("key.talks-once"), true),
@@ -153,6 +158,7 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::Follow => named!("key.follow"),
             Item::Service(service) => Named::new("", service.name()),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
@@ -168,6 +174,7 @@ impl Item {
             Item::Music => &[word!("key.music")],
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
+            Item::Follow => &[word!("key.follow")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
             Item::Unhear => &[word!("key.unhear")],
@@ -288,7 +295,8 @@ impl Plan {
 
         let head = |group: Group| {
             let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
-            let ([line, left], [_, right]) = (own().min()?, own().max()?);
+            let [line, left] = own().min()?;
+            let [_, right] = own().filter(|[row, _]| *row == line).max()?;
             Some((group.head(), [(x(left) + x(right)) / 2, y(line)]))
         };
         let key = |(item, _, [line, half]): (Item, Group, Cell)| {
@@ -348,6 +356,7 @@ impl Page {
             Item::Motion => settings.motion = Some(still),
             Item::Talks => settings.retold = !settings.retold,
             Item::Rival => settings.rival = settings.rival % 3 + 1,
+            Item::Follow => settings.follow = !settings.follow,
         }
         shared.settle();
         shared.output.save = Some(shared.save.to_string());
@@ -603,14 +612,15 @@ mod tests {
             game.input(Input::Key(key));
             game.frame(0.02).save.unwrap_or_default()
         };
-        let mut lines = ["sound on", "music on", "motion system", "rival 1"];
-        for (at, words) in ["sound off", "music off", "motion off", "rival 2"].into_iter().enumerate() {
+        let mut lines = ["sound on", "music on", "motion system", "rival 1", "follow on"];
+        let changed = ["sound off", "music off", "motion off", "rival 2", "follow off"];
+        for (at, words) in changed.into_iter().enumerate() {
             press(Key::Next);
             lines[at] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
-        for words in ["rival 3", "rival 1"] {
-            lines[3] = words;
+        for words in ["follow on", "follow off"] {
+            lines[4] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
     }
@@ -738,6 +748,7 @@ mod tests {
                 "Music on",
                 "Motion off",
                 "Speed 1",
+                "Follow on",
                 "Language",
                 "Talks once",
                 word!("said.unheard"),
@@ -772,12 +783,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..9).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..10).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));
