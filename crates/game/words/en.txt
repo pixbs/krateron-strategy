@@ -629,6 +629,32 @@ key.store: Store
 store.units: Units
 store.buildings: Buildings
 store.planet: Planet
+# In the store, below the last hexagon and under the star: the colours of his own planet, whatever its ground is. One word.
+# Room: 60 pixels.
+store.colours: Colours
+# The sets of colours a planet can have, each called by a real thing of that colour: ice, mother-of-pearl, moss, lava,
+# desert sand, a wet moor, a deep blue stone, volcanic ash, writing ink, violet, rust on iron, brass, copper, a rose, bone,
+# mint, glowing embers, the dark red of a garnet. Beside what the store says of it. Room: 76 pixels.
+colours.ice: Ice
+colours.pearl: Pearl
+colours.moss: Moss
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Deep blue
+colours.ash: Ash
+colours.ink: Ink
+colours.violet: Violet
+colours.rust: Rust
+colours.brass: Brass
+colours.copper: Copper
+colours.rose: Rose
+colours.bone: Bone
+colours.mint: Mint
+colours.ember: Ember
+colours.garnet: Garnet red
+# In the place of the star: these colours do not go with the ground his planet has now. Room: 100 pixels, 2 rows.
+store.unfit: Not on this ground
 # Under the star: pay the coins for it. Then: his side looks so from now on. Room: 60 pixels.
 store.buy: Buy
 store.use: Use
