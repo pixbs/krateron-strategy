@@ -1,5 +1,6 @@
 //! Commands for working on the game: `cargo x <command>`.
 
+mod open;
 mod pictures;
 mod play;
 mod png;
@@ -73,6 +74,13 @@ fn main() -> ExitCode {
         ["serve", ref rest @ ..] => web::serve(rest.first().unwrap_or(&"8080")),
         ["pictures"] => pictures::run(),
         ["pictures", "page", ref rest @ ..] => pictures::page(rest.first().copied()),
+        ["scenes", "end", size, language] => open::end(size, Box::leak(language.to_owned().into_boxed_str())),
+        ["scenes", "sky", size, language, galaxy] => {
+            open::sky(size, Box::leak(language.to_owned().into_boxed_str()), galaxy.parse().unwrap_or(0))
+        }
+        ["scenes", "open", size, language, ref ids @ ..] => {
+            open::run(size, Box::leak(language.to_owned().into_boxed_str()), ids)
+        }
         ["scenes"] => {
             println!("{}", scenes().join("\n"));
             Ok(())

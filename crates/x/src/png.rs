@@ -76,3 +76,16 @@ fn crc(data: &[u8]) -> u32 {
         )
     })
 }
+
+/// Any colours, three bytes a pixel, each row with a 0 before it.
+pub fn colours(width: usize, height: usize, rows: &[u8]) -> Vec<u8> {
+    let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+    let mut head = Vec::new();
+    head.extend((width as u32).to_be_bytes());
+    head.extend((height as u32).to_be_bytes());
+    head.extend([8, 2, 0, 0, 0]);
+    chunk(&mut out, b"IHDR", &head);
+    chunk(&mut out, b"IDAT", &stored(rows));
+    chunk(&mut out, b"IEND", &[]);
+    out
+}
