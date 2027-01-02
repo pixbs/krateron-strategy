@@ -467,7 +467,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 
 ## Free play
 
-A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `table::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
+A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `tabs::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 four sides sit close: whoever begins wins 40 % there, the other three 13 to 30 %. It is allowed all the same, as on every size.

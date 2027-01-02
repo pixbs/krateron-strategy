@@ -13,7 +13,7 @@ use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
 use crate::story::Page;
-use crate::table::Tabs;
+use crate::tabs::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{

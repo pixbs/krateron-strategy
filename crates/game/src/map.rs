@@ -21,7 +21,7 @@ use crate::score::WARES;
 use crate::settings;
 use crate::space::{self, At, Camera, Flight, Space, Sun, of, within};
 use crate::story;
-use crate::table::Tabs;
+use crate::tabs::Tabs;
 use crate::week;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Player, Service, Sound};

@@ -40,6 +40,7 @@ impl<'a> Line<'a> {
     pub fn is_on_key(name: &str) -> bool {
         name.starts_with("key.")
             || name.starts_with("skill.")
+            || name.starts_with("seat.")
             || ["store.units", "store.buildings", "store.planet"].contains(&name)
     }
 
