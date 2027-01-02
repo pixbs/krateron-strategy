@@ -281,6 +281,7 @@ impl Globe {
 
     /// The picture of a view. `glow`: whether light runs and the sea sways. `still`: nothing changes little by little.
     pub fn paint(&mut self, view: View, frame: Frame, time: f32, glow: bool, still: bool) -> kit::Picture {
+        self.painter.veil.near = view.zoom as f32;
         let camera = Camera::new(view, self.planet.radius, frame, self.camera.as_ref());
         self.detail.follow(&camera, &self.planet, !still && self.camera.is_some());
         let same = !std::mem::take(&mut self.changed)
@@ -303,14 +304,7 @@ impl Globe {
             let claimed = |step: &Move| if let Move::Claim { at, .. } = step { Some(*at) } else { None };
             let open: Vec<usize> = self.moves.iter().filter_map(claimed).collect();
             marks(&self.world, &mut self.top, &self.marks, camera.scale.into(), &open);
-            // What is not seen lies on one level, or its steps would tell land from water.
-            for tile in self.world.tiles.iter().filter(|tile| self.painter.veil.hides(tile.id)) {
-                if self.world.sites[tile.id].kind == Kind::Sea {
-                    let lid: Vec<Point3> =
-                        inset(&tile.outline, -0.02).iter().map(|[x, y]| [*x, *y, 0.]).collect();
-                    self.top.on(tile).face(&lid, Stuff::Ice, Top::default());
-                }
-            }
+            self.painter.veil.lay(&self.world, &mut self.top);
             let wind = (!still && camera.near).then_some(time);
             moving::top(&self.world, &mut self.top, &self.moves, wind);
             units::squads(&self.world, &mut self.top, &self.stances);
@@ -364,7 +358,9 @@ impl Globe {
             for (lit, known) in lit.iter_mut().zip(veil.map_or(&[][..], |veil| &veil.tiles)) {
                 *lit &= *known == Known::Seen;
             }
-            self.painter.darken(picture, &lit, &style);
+            // the ground keeps its tone as long as nothing is chosen
+            let calm = crate::Style { reach: style.land, ..style };
+            self.painter.darken(picture, &lit, if marks.reach.is_empty() { &calm } else { &style });
         }
         let tone = Tone::side(marks.side.max(1) - 1);
         let mut colour = |id: usize, lines: &dyn Fn(f32) -> Vec<Range<f32>>| {

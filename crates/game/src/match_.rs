@@ -73,6 +73,8 @@ pub struct Match {
     /// The match that was left for this one, until the first turn is over.
     before: Option<Box<Match>>,
     answers: OnceCell<Answers>,
+    /// By tile: the player does not see it, so no unit goes there. Empty without fog.
+    shut: Vec<bool>,
 }
 
 /// What a rival has chosen but not done yet.
@@ -260,6 +262,7 @@ impl Match {
             feats: Feats::default(),
             before: None,
             answers: OnceCell::new(),
+            shut: Vec::new(),
         };
         new.begin();
         new
@@ -345,7 +348,28 @@ impl Match {
 
     /// Computed at the first question about a state, then kept until it changes.
     pub fn answers(&self) -> &Answers {
-        self.answers.get_or_init(|| Answers::new(&self.state))
+        self.answers.get_or_init(|| {
+            let mut answers = Answers::new(&self.state);
+            if self.state.side == PLAYER {
+                for ways in answers.ways.iter_mut().flatten() {
+                    for list in [&mut ways.walk, &mut ways.claim, &mut ways.fight] {
+                        list.retain(|at| !self.is_shut(*at));
+                    }
+                }
+            }
+            answers
+        })
+    }
+
+    pub(crate) fn is_shut(&self, at: TileId) -> bool {
+        self.shut.get(at) == Some(&true)
+    }
+
+    pub(crate) fn shut(&mut self, shut: Vec<bool>) {
+        if self.shut != shut {
+            self.shut = shut;
+            self.answers.take();
+        }
     }
 
     /// A command of the side whose turn it is. The end of the turn goes on where the player has met the goal.

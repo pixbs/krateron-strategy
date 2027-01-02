@@ -84,7 +84,7 @@ impl Hand {
         let base = self.tile().filter(|at| game.state().tiles[*at].cover == Cover::Base);
         let holding = base.and_then(|at| game.answers().holding(at));
         let Some(holding) = holding else { return Vec::new() };
-        let fits = |at: &TileId| apply(game.state(), self.order(game, what, *at)).is_ok();
+        let fits = |at: &TileId| !game.is_shut(*at) && apply(game.state(), self.order(game, what, *at)).is_ok();
         let beyond = if what == Purchase::Unit { beside(game.state(), &holding.realm) } else { Vec::new() };
         holding.realm.tiles.iter().copied().chain(beyond).filter(fits).collect()
     }

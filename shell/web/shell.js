@@ -23,8 +23,8 @@ function speak() {
 speak()
 
 // ---- the switches beside the game
-const chosen = { cloth: 1, range: 0, home: 0 }
-const switches = () => [chosen.cloth, chosen.range + 2, chosen.home]
+const chosen = { cloth: 0, home: 0 }
+const switches = () => [chosen.cloth, 2, chosen.home]
 const row = (name) => [...document.querySelectorAll(`#${name} button`)]
 function mark() {
   for (const name in chosen) row(name).forEach((button, i) => button.setAttribute('aria-pressed', i === chosen[name]))

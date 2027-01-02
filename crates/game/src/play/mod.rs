@@ -208,6 +208,7 @@ impl Play {
             self.hand = Hand::default();
             self.changed = true;
         }
+        game.shut(known.shut());
     }
 
     fn ready(&mut self, shared: &mut Shared) {

@@ -16,7 +16,7 @@ use crate::scenes::Scene;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Switches {
     pub cloth: Cloth,
-    /// So many tiles one sees from the own land. From a tower it is one more.
+    /// So many tiles one sees from the own land.
     pub range: usize,
     pub home: Home,
 }
@@ -44,13 +44,15 @@ pub(crate) struct Fog {
     seen: Vec<bool>,
     /// Each tile as it was seen last, without its unit.
     known: Vec<Option<Tile>>,
+    /// The own turn for which this was found. It stays until that is over: who takes a move back has seen nothing new.
+    turn: Option<u32>,
     /// Something is shown that is not there: nothing is learnt from it.
     pub holds: bool,
 }
 
 impl Fog {
     pub fn new(tiles: usize, Switches { cloth, range, .. }: Switches) -> Self {
-        Self { cloth, range, seen: vec![false; tiles], known: vec![None; tiles], holds: false }
+        Self { cloth, range, seen: vec![false; tiles], known: vec![None; tiles], turn: None, holds: false }
     }
 
     /// The own light reaches so far now.
@@ -58,13 +60,12 @@ impl Fog {
         if self.holds {
             return;
         }
-        let light = |tile: &Tile| match tile.cover {
-            _ if tile.side != Some(PLAYER) => 0,
-            Cover::Tower | Cover::High => self.range + 2,
-            _ => self.range + 1,
-        };
+        let own = state.side == PLAYER;
+        let stays = own && self.turn == Some(state.turn);
+        self.turn = own.then_some(state.turn);
+        let light = |tile: &Tile| if tile.side == Some(PLAYER) { self.range + 1 } else { 0 };
         let mut left: Vec<usize> = state.tiles.iter().map(light).collect();
-        for now in (2..=self.range + 2).rev() {
+        for now in (2..=self.range + 1).rev() {
             for at in 0..left.len() {
                 if left[at] == now {
                     for near in neighbours(state.n, at) {
@@ -74,7 +75,9 @@ impl Fog {
             }
         }
         for (at, tile) in state.tiles.iter().enumerate() {
-            self.seen[at] = left[at] > 0;
+            if !stays {
+                self.seen[at] = left[at] > 0;
+            }
             // Who loses land knows it, however dark it is there now.
             let lost = self.known[at].is_some_and(|known| known.side == Some(PLAYER)) && tile.side != Some(PLAYER);
             if self.seen[at] || lost {
@@ -85,6 +88,11 @@ impl Fog {
 
     pub fn sees(&self, at: TileId) -> bool {
         self.cloth == Cloth::Off || self.seen[at]
+    }
+
+    /// The tiles where the player cannot go: nobody steps into the fog.
+    pub fn shut(&self) -> Vec<bool> {
+        (0..self.seen.len()).map(|at| !self.sees(at)).collect()
     }
 
     pub fn knows(&self, at: TileId) -> bool {
@@ -108,7 +116,7 @@ impl Fog {
             () if self.knows(*at) => Known::Before,
             () => Known::Never,
         };
-        Veil { cloth: self.cloth, tiles: ids.iter().map(known).collect() }
+        Veil { cloth: self.cloth, tiles: ids.iter().map(known).collect(), near: 0. }
     }
 
     /// Whether a movement is seen.
@@ -128,7 +136,7 @@ impl Fog {
 /// By number, as the page gives them.
 pub(crate) fn read([cloth, range, home]: [u32; 3]) -> Switches {
     Switches {
-        cloth: [Cloth::Dark, Cloth::Cloud, Cloth::Dust, Cloth::Off][cloth as usize % 4],
+        cloth: [Cloth::Both, Cloth::Cloud, Cloth::Off][cloth as usize % 3],
         range: range.clamp(1, 4) as usize,
         home: [Home::Lava, Home::Ice, Home::Moor][home as usize % 3],
     }
@@ -166,37 +174,57 @@ macro_rules! scenes {
 }
 
 pub(crate) const SCENES: &[Scene] = scenes! {
-    "fog-dark-lava" 4120007 1 [0 2 0] false;
-    "fog-dark-ice" 4120007 1 [0 2 1] false;
-    "fog-dark-moor" 4120007 1 [0 2 2] false;
-    "fog-cloud-lava" 4120007 1 [1 2 0] false;
-    "fog-cloud-ice" 4120007 1 [1 2 1] false;
-    "fog-cloud-moor" 4120007 1 [1 2 2] false;
-    "fog-dust-lava" 4120007 1 [2 2 0] false;
-    "fog-dust-ice" 4120007 1 [2 2 1] false;
-    "fog-dust-moor" 4120007 1 [2 2 2] false;
-    "fog-dark-lava-whole" 5220007 3 [0 2 0] true;
-    "fog-dark-ice-whole" 5220007 3 [0 2 1] true;
-    "fog-dark-moor-whole" 5220007 3 [0 2 2] true;
+    "fog-both-lava" 4120007 2 [0 2 0] false;
+    "fog-both-lava-whole" 5220007 3 [0 2 0] true;
+    "fog-both-ice" 4120007 2 [0 2 1] false;
+    "fog-both-ice-whole" 5220007 3 [0 2 1] true;
+    "fog-both-moor" 4120007 2 [0 2 2] false;
+    "fog-both-moor-whole" 5220007 3 [0 2 2] true;
+    "fog-cloud-lava" 4120007 2 [1 2 0] false;
     "fog-cloud-lava-whole" 5220007 3 [1 2 0] true;
+    "fog-cloud-ice" 4120007 2 [1 2 1] false;
     "fog-cloud-ice-whole" 5220007 3 [1 2 1] true;
+    "fog-cloud-moor" 4120007 2 [1 2 2] false;
     "fog-cloud-moor-whole" 5220007 3 [1 2 2] true;
-    "fog-dust-lava-whole" 5220007 3 [2 2 0] true;
-    "fog-dust-ice-whole" 5220007 3 [2 2 1] true;
-    "fog-dust-moor-whole" 5220007 3 [2 2 2] true;
-    "fog-start" 4120007 0 [1 2 0] false;
+    "fog-start" 4120007 0 [0 2 0] false;
 };
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_move_shows_nothing_new_until_the_turn_ends_and_none_goes_into_the_fog() {
+        for planet in 1..=12 {
+            let (mut game, seen) = midway(Free { size: 4, rivals: 1, sharp: 2, planet }.number(), 2);
+            let mut fog = Fog::new(seen[0].tiles.len(), read([0, 2, 0]));
+            seen.iter().for_each(|state| fog.look(state));
+            fog.look(game.state());
+            let before = fog.seen.clone();
+            loop {
+                game.shut(fog.shut());
+                let units = game.answers().useful.units.clone();
+                let ways = |at: &usize| game.answers().ways(*at).unwrap().claim.clone();
+                assert!(units.iter().flat_map(ways).all(|to| fog.sees(to)));
+                let step = units.iter().find_map(|at| Some((*at, *ways(at).first()?)));
+                let Some((from, to)) = step else { break };
+                game.send(rules::Command::Move { from, to }).unwrap();
+                fog.look(game.state());
+                assert_eq!(fog.seen, before, "planet {planet}: a move lifts the fog");
+            }
+            assert!(game.can_undo());
+            game.send(rules::Command::End).unwrap();
+            fog.look(game.state());
+            assert_ne!(fog.seen, before, "planet {planet}: the end of the turn lifts it");
+        }
+    }
+
     /// Not a test but a count: in which turn a base of a rival comes into sight, while a bot plays for red.
     #[test]
     #[ignore = "a count, run by hand"]
     fn when_is_a_base_found() {
         for (size, rivals) in [(4, 1), (5, 2)] {
-            for range in [2, 3] {
+            for range in [2] {
                 let mut turns: Vec<Option<u32>> = (1..=40)
                     .map(|planet| {
                         let number = Free { size, rivals, sharp: 2, planet }.number();

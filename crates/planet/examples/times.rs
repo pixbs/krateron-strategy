@@ -355,7 +355,7 @@ fn fog() {
             let stands: Vec<Stand> =
                 manned().sites.iter().map(|s| Stand { kind: s.kind, side: s.side, unit: s.unit }).collect();
             // in turns, for others work on the machine, too
-            let mut globes = [Cloth::Off, Cloth::Dark, Cloth::Cloud, Cloth::Dust].map(|cloth| {
+            let mut globes = [Cloth::Off, Cloth::Cloud, Cloth::Both].map(|cloth| {
                 let mut globe = Globe::at_home(home, 4, stands.clone(), Looks::default());
                 let known = |id: usize| match globe.up(id).z {
                     z if z > 0.93 => Known::Seen,
@@ -363,7 +363,7 @@ fn fog() {
                     _ => Known::Never,
                 };
                 let tiles = (0..stands.len()).map(known).collect();
-                globe.veil(Veil { cloth, tiles });
+                globe.veil(Veil { cloth, tiles, near: 0. });
                 (cloth, globe, [f64::MAX; 2])
             });
             for beat in 0..120_u8 {

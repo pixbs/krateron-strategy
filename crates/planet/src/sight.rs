@@ -70,7 +70,7 @@ fn heights(scene: &Scene) -> Vec<f32> {
 }
 
 /// The direction of the ground that a ray meets, or of the place where it passes the planet; and whether it meets it.
-fn meet(eye: Vec3, radius: f32, ray: Vec3) -> (Vec3, bool) {
+pub(crate) fn meet(eye: Vec3, radius: f32, ray: Vec3) -> (Vec3, bool) {
     let s = -eye.dot(ray);
     let d = radius * radius - eye.dot(eye) + s * s;
     ((eye + ray * if d > 0. { s - d.sqrt() } else { s }).unit(), d > 0.)
