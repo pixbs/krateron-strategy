@@ -32,7 +32,7 @@ planet.54.start.1.lamp: Doucement, je vous prie. Pour aller à mon escalier, on 
 planet.54.start.2.hood: Elle dort ? Depuis quand ?
 planet.54.start.3.lamp: Elle commence quand il fait jour. Elle attend depuis quatre-vingt-dix ans. Très fidèle.
 planet.54.start.4.lamp: Elle se réveille si l’on prend deux cinquièmes de la planète ou si l’on s’attarde. C’est arrivé une fois. Elle était de mauvaise humeur.
-planet.54.start.5.ring: Deux cinquièmes, c’est 14 cases. Choisis-les bien. Ensuite, elle nous attaquera, de trois endroits à la fois.
+planet.54.start.5.ring: Deux cinquièmes font 14 cases. N’attends pas : au début du tour 12, elle se réveille quand même, et arrive de trois endroits à la fois.
 planet.54.midway.1.lamp: Et voilà. Vous l’avez réveillée.
 planet.54.midway.2.hood: Ils demandent si c’est le matin. Que quelqu’un leur réponde.
 planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Défends ce qu’on a pris.
@@ -41,7 +41,7 @@ planet.54.win.2.hood: Il y en a eu combien, des matins ?
 planet.54.win.3.lamp: Deux. Elle dit que celui-ci était pire.
 planet.54.again.1.lamp: Doucement. L’équipe de jour vient à peine de se rendormir.
 planet.54.hardstart.1.lamp: L’équipe de jour a le sommeil léger, maintenant. Il y en a toujours un qui veille.
-planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller : 9 cases, et non 14. Et si on s’attarde, elle se réveillera plus tôt qu’avant.
+planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller : 9 cases, et non 14. Et au début du tour 10, elle se réveille de toute façon.
 planet.54.visit.1.lamp: Ils parlent de ce matin-là.|Encore. En dormant.
 
 planet.55: L’escalier

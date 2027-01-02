@@ -4,14 +4,14 @@ galaxy.onyx: 縞瑪瑙
 galaxy.onyx.loss.1.knight: 守住了。就一點點。請您再試一次。
 
 planet.75: 誓言
-planet.75.card: 四個小哨所，各有一座哨塔。|他每個都守一點點。
+planet.75.card: 四座高高的基地，後面是小哨塔。|他每座都守一點點。
 planet.75.start.1.knight: 請止步。這顆星球由我守護。我發過誓，要全心全意守護一顆星球。
 planet.75.start.2.ring: 是這一顆嗎？
 planet.75.start.3.knight: 我幾乎可以確定。它是圓的。所以我每一顆都守。一點點。
 planet.75.start.4.hood: 你根本忘了是哪一顆嘛。
 planet.75.start.5.knight: 我沒有忘。我只是做事周全。
 planet.75.start.6.ring: 發過誓的騎士，自己的星球一失守，胸口就會痛。這顆我們拿下，您就知道了。
-planet.75.start.7.ring: 四個小哨所，各有一座基地。他還會用4點能量換1塊礦石。一個一個來。
+planet.75.start.7.ring: 四座高的是基地，後面小的是哨塔。他會用4點能量換1塊礦石。一處一處來。
 planet.75.claim.1.knight: 您這樣很失禮。請繼續。
 planet.75.midway.1.knight: 礦石不夠了。我拿廚房的熱氣去換了一些。今天晚餐是冷的。
 planet.75.midway.2.ring: 他把能量換成礦石了。那幾個哨所會有新的小隊。

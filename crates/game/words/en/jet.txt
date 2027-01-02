@@ -51,8 +51,8 @@ planet.54.start.2.hood: Asleep? Since when?
 planet.54.start.3.lamp: They start work when it is day. They have waited ninety years. Very loyal.
 # "Two fifths": 40 % of the land. Or round 12 begins, whichever comes first. "They were cross": in a bad mood, like somebody woken too early.
 planet.54.start.4.lamp: Take two fifths of the planet, and they wake. Stay too long, and they wake too. It happened once. They were cross.
-# The exact one gives the number.
-planet.54.start.5.ring: Two fifths are 14 tiles. Choose them well. After that they come for us, from three places at once.
+# The exact one gives the numbers. "Turn 12": of the player, whatever he holds then. Nobody should wait for it.
+planet.54.start.5.ring: Two fifths are 14 tiles. As turn 12 begins they wake anyway, so do not wait. Then they come from three places at once.
 # A quiet reproach.
 planet.54.midway.1.lamp: Now you have done it. They are up.
 planet.54.midway.2.hood: They ask if it is morning. Somebody tell them.
@@ -63,8 +63,8 @@ planet.54.win.2.hood: How many mornings were there?
 planet.54.win.3.lamp: Two. They say this one was worse.
 planet.54.again.1.lamp: Softly. They have only just gone back to sleep.
 planet.54.hardstart.1.lamp: They sleep lightly now. One of them always keeps watch.
-# "A quarter": 25 % of the land. "Sooner": in round 10, not 12.
-planet.54.hardstart.2.ring: Then a quarter of the planet will wake them: 9 tiles, not 14. And if we stay too long, they wake sooner than before.
+# "A quarter": 25 % of the land. "Turn 10": on the first visit it was 12.
+planet.54.hardstart.2.ring: Then a quarter of the planet will wake them: 9 tiles, not 14. And as turn 10 begins they wake anyway.
 # Two rows of 30 letters. They talk in their sleep.
 planet.54.visit.1.lamp: They still talk of that|morning. In their sleep.
 

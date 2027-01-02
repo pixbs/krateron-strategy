@@ -7,7 +7,7 @@ galaxy.onyx.loss.1.knight: It holds. A little. Do try again.
 # The oath of a knight.
 planet.75: The oath
 # "He": the Knight. "It": the planet.
-planet.75.card: Four small posts, a tower at|each. He guards it a little.
+planet.75.card: Four tall bases, a small tower|behind each. A little guarded.
 planet.75.start.1.knight: Halt. This planet is under my guard. I swore to guard one planet, with my whole heart.
 planet.75.start.2.ring: This one?
 # "It was round": all he remembers of it, and all planets are round.
@@ -18,7 +18,7 @@ planet.75.start.5.knight: I have not forgotten. I am being thorough.
 # To the Knight, a polite offer.
 planet.75.start.6.ring: A sworn knight feels it in his chest when his planet falls. We take this one from you. Then you will know.
 # To the player. "Trades": the skill Barter.
-planet.75.start.7.ring: Four small posts, each with a base of its own. And he trades 4 energy for 1 ore. One post at a time.
+planet.75.start.7.ring: The four tall points are his bases, the small towers stand behind them. He trades 4 energy for 1 ore. Take one post at a time.
 # After the first tile is taken. Polite to an attacker.
 planet.75.claim.1.knight: Most improper. Do go on.
 # Energy is heat and food, ore pays for units.

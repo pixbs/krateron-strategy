@@ -58,6 +58,7 @@ planet.110.start.1.commander: 넷째 질문입니다. 성벽은 얼마나 가까
 planet.110.start.2.hood: 근데 우린 원래 아무 말 안 해.
 planet.110.start.3.commander: 압니다. 그래서 흥미로운 겁니다.
 planet.110.start.4.ring: 성벽은 우리 네 번째, 일곱 번째 턴이 시작될 때 뾰족바위 사이에 서요. 우리 유닛이 있는 자리엔 못 쌓아요.
+planet.110.start.5.ring: 여기선 충차와 강행군을 이미 배웠어요. 랭크 2 유닛은 탑에 들어가고, 우리 땅에서는 모두 6칸까지 움직여요.
 planet.110.midway.1.commander: 둘째 성벽입니다. 너무 가깝습니까? 그러면 말씀해 주시겠지요?
 planet.110.midway2.1.hood: 그만. 그만! 왜 아무도 안 적어?
 planet.110.midway2.2.commander: 죄송합니다만, 조용하신 분께 여쭙는 중입니다.

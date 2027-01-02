@@ -58,6 +58,7 @@ planet.110.start.1.commander: 第四題。牆可以蓋到多近？這是第一�
 planet.110.start.2.hood: 可是我們從來都不講話的嘛。
 planet.110.start.3.commander: 對。所以才這麼有意思。
 planet.110.start.4.ring: 第4和第7回合一開始，他會在石林之間蓋牆。我們有小隊站著的格子，他就蓋不了。
+planet.110.start.5.ring: 攻城槌和遠行已經學會了。2級小隊能走進哨塔，每支小隊在我們的地上都能走6格。
 planet.110.midway.1.commander: 第二道牆。這樣會太近嗎？太近的話，您會告訴我們吧？
 planet.110.midway2.1.hood: 停。停！為什麼都沒有人記下來？
 planet.110.midway2.2.commander: 不好意思，不是問您。我們問的是安靜的那位。

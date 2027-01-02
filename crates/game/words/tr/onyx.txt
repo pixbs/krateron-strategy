@@ -4,14 +4,14 @@ galaxy.onyx: Oniks
 galaxy.onyx.loss.1.knight: Dayandı. Biraz. Buyurun, bir daha deneyin.
 
 planet.75: Yemin
-planet.75.card: Dört küçük karakol, dört kule.|Hepsini biraz koruyor.
+planet.75.card: Dört yüksek üs, arkalarında|küçük kuleler. Biraz koruyor.
 planet.75.start.1.knight: Durun. Bu gezegen benim korumam altında. Bir gezegeni bütün kalbimle korumaya yemin ettim.
 planet.75.start.2.ring: Bu gezegeni mi?
 planet.75.start.3.knight: Neredeyse eminim. Yuvarlaktı. Bu yüzden hepsini koruyorum. Biraz.
 planet.75.start.4.hood: Hangisi olduğunu unuttun.
 planet.75.start.5.knight: Unutmadım. İşi sağlama alıyorum.
 planet.75.start.6.ring: Yeminli bir şövalye, kendi gezegeni düştüğünde bunu göğsünde hisseder. Bu gezegeni sizden alalım. O zaman anlarsınız.
-planet.75.start.7.ring: Dört küçük karakol, her birinde ayrı bir üs. Şövalye de 4 enerji verip 1 cevher alıyor. Karakolları tek tek al.
+planet.75.start.7.ring: O dört yüksek yapı Şövalyenin üsleri, küçük kuleler de arkalarında. 4 enerji verip 1 cevher alıyor. Karakolları tek tek al.
 planet.75.claim.1.knight: Hiç yakışık almıyor. Buyurun, devam edin.
 planet.75.midway.1.knight: Cevherim azaldı. Mutfağımın ısısını verip cevher aldım. Bu akşam yemek soğuk.
 planet.75.midway.2.ring: Enerjisini cevhere çevirdi. Karakollarında yeni birimler göreceksin.

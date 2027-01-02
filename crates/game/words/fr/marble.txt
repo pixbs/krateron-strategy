@@ -58,6 +58,7 @@ planet.110.start.1.commander: Question quatre. Jusqu’où un mur peut-il venir�
 planet.110.start.2.hood: Mais on ne dit jamais rien, nous.
 planet.110.start.3.commander: Justement. C’est ce qui rend la chose si intéressante.
 planet.110.start.4.ring: Des murs arrivent au début de tes tours 4 et 7, entre les aiguilles. Là où se tient une de nos unités, il ne peut pas construire.
+planet.110.start.5.ring: Ici, tu as déjà le Bélier et la Marche forcée. Un rang 2 entre dans un bastion, et toutes nos unités font 6 cases sur notre territoire.
 planet.110.midway.1.commander: Le deuxième mur. Est-ce trop près ? Vous me le diriez, n’est-ce pas ?
 planet.110.midway2.1.hood: Stop. Stop ! Pourquoi personne ne note ça ?
 planet.110.midway2.2.commander: Pas vous, je vous prie. Je demande à la personne qui ne dit rien.

@@ -31,7 +31,7 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 
 | Planet | Card | The map in words |
 |---|---|---|
-| 75 | Four small posts, a tower at / each. He guards it a little. | A cross: a middle field of seven tiles with Red's base, and four arms, each two tiles wide and seven tiles large. In the middle of each arm a base, and two tiles behind it, at the sea, a tower: near enough to look like a guard, too far to be one. It guards its own tile |
+| 75 | Four tall bases, a small tower / behind each. A little guarded. | A cross: a middle field of seven tiles with Red's base, and four arms, each two tiles wide and seven tiles large. In the middle of each arm a base, and two tiles behind it, at the sea, a tower: near enough to look like a guard, too far to be one. It guards its own tile |
 | 76 | A joust has rules. Four units / each, and nobody buys more. | Two lanes, each two to three tiles wide, left and right of a row of three towers that stand alone in the lava. The lanes meet at both ends: Red's base at the south end, Blue's at the north end. Nobody reaches the towers, the lava is between |
 | 77 | Two towers shut the way north. / He forgets things. Wait. | Two halves, joined by two ways of one tile, with a hole between them. A tower of Blue in each way. Red in the south, Blue in the north |
 | 78 | Only a moon. No tower, hardly / a guard. Take it in passing. | Size 2: eighteen tiles of land in one piece, with a bay in the west. The bases lie three tiles apart |
@@ -54,7 +54,7 @@ Red has Rank 2 at the start on 75, 77 and 78. No planet needs more than Rank 2, 
 | start | Hood, glad | You forgot which. |
 | start | Knight, calm | I have not forgotten. I am being thorough. |
 | start | Ring, calm | A sworn knight feels it in his chest when his planet falls. We take this one from you. Then you will know. |
-| start | Ring, thinking `base` | Four small posts, each with a base of its own. And he trades 4 energy for 1 ore. One post at a time. |
+| start | Ring, thinking `base` | The four tall points are his bases, the small towers stand behind them. He trades 4 energy for 1 ore. Take one post at a time. |
 | claim | Knight, calm | Most improper. Do go on. |
 | midway | Knight, calm | I am short of ore. I have traded the heat of my kitchens for it. Dinner is cold tonight. |
 | midway | Ring, thinking | He has turned energy into ore. Expect new units at his posts. |

@@ -82,6 +82,8 @@ planet.110.start.2.hood: But we never say anything.
 planet.110.start.3.commander: No. That makes it so interesting.
 # Ring to the player. "He": the Commander.
 planet.110.start.4.ring: Walls come as your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build.
+# Ring to the player: two skills that are learnt here from the start, by their names, `skill.ram` and `skill.long-walk`.
+planet.110.start.5.ring: Ram and Long walk are learnt already. Our rank 2 walks into towers, and all units walk 6 tiles through our land.
 planet.110.midway.1.commander: The second wall. Is that too near? You would say so, would you not?
 # Hood shouts it at the Commander. Nobody has asked him.
 planet.110.midway2.1.hood: Stop. Stop! Why does nobody write that down?

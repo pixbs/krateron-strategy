@@ -58,6 +58,7 @@ planet.110.start.1.commander: Pergunta quatro. Quão perto pode ficar uma muralh
 planet.110.start.2.hood: Mas a gente nunca diz nada.
 planet.110.start.3.commander: Pois é. Por isso é tão interessante.
 planet.110.start.4.ring: As muralhas surgem no começo dos seus turnos 4 e 7, entre as agulhas. Onde há uma unidade nossa, ele não pode construir.
+planet.110.start.5.ring: Aqui você já conhece o Aríete e o Passo largo. Nossa patente 2 entra em torres, e toda unidade anda 6 casas na nossa terra.
 planet.110.midway.1.commander: A segunda muralha. Ficou perto demais? Vocês me diriam, não é?
 planet.110.midway2.1.hood: Pare. Pare! Por que ninguém anota isso?
 planet.110.midway2.2.commander: O senhor não, por favor. Estou perguntando a quem nunca fala.

@@ -74,7 +74,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Hood, thinking | Asleep? Since when? |
 | start | Lamp, calm | They start work when it is day. They have waited ninety years. Very loyal. |
 | start | Lamp, thinking | Take two fifths of the planet, and they wake. Stay too long, and they wake too. It happened once. They were cross. |
-| start | Ring, calm | Two fifths are 14 tiles. Choose them well. After that they come for us, from three places at once. |
+| start | Ring, calm | Two fifths are 14 tiles. As turn 12 begins they wake anyway, so do not wait. Then they come from three places at once. |
 | midway | Lamp, low | Now you have done it. They are up. |
 | midway | Hood, worried | They ask if it is morning. Somebody tell them. |
 | midway | Ring, calm | It is not, and they are cross. Hold what we took. |
@@ -83,7 +83,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | win | Lamp, calm | Two. They say this one was worse. |
 | again | Lamp, calm | Softly. They have only just gone back to sleep. |
 | hardstart | Lamp, calm | They sleep lightly now. One of them always keeps watch. |
-| hardstart | Ring, thinking | Then a quarter of the planet will wake them: 9 tiles, not 14. And if we stay too long, they wake sooner than before. |
+| hardstart | Ring, thinking | Then a quarter of the planet will wake them: 9 tiles, not 14. And as turn 10 begins they wake anyway. |
 | visit | Lamp | They still talk of that / morning. In their sleep. |
 
 ### 55. The stairs

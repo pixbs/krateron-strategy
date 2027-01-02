@@ -4,14 +4,14 @@ galaxy.onyx: Onyx
 galaxy.onyx.loss.1.knight: Es hält. Ein wenig. Versucht es ruhig noch einmal.
 
 planet.75: Der Schwur
-planet.75.card: Vier Posten, jeder mit Turm.|Er bewacht alles ein wenig.
+planet.75.card: Vier hohe Basen, kleine Türme|dahinter. Ein wenig bewacht.
 planet.75.start.1.knight: Halt. Dieser Planet steht unter meinem Schutz. Ich habe geschworen, einen Planeten zu bewachen, mit ganzem Herzen.
 planet.75.start.2.ring: Diesen?
 planet.75.start.3.knight: Ich bin fast sicher. Er war rund. Also bewache ich alle. Ein wenig.
 planet.75.start.4.hood: Du hast vergessen, welchen.
 planet.75.start.5.knight: Ich habe nichts vergessen. Ich bin gründlich.
 planet.75.start.6.ring: Wer geschworen hat, spürt es in der Brust, wenn sein Planet fällt. Wir nehmen Ihnen diesen ab. Dann wissen Sie es.
-planet.75.start.7.ring: Vier kleine Posten, jeder mit eigener Basis. Und er tauscht 4 Energie gegen 1 Erz. Nimm einen nach dem anderen.
+planet.75.start.7.ring: Die vier hohen Spitzen sind seine Basen, die kleinen Türme stehen dahinter. Er tauscht 4 Energie gegen 1 Erz. Nimm Posten für Posten.
 planet.75.claim.1.knight: Das gehört sich nicht. Aber bitte, fahrt fort.
 planet.75.midway.1.knight: Mir fehlt Erz. Ich habe die Wärme meiner Küchen dafür eingetauscht. Das Abendessen bleibt heute kalt.
 planet.75.midway.2.ring: Er hat Energie zu Erz gemacht. Rechne mit neuen Einheiten an seinen Posten.

@@ -733,6 +733,21 @@ nnnnnnnnnnn
 .nn.....nn.
 ...........
 
+높 11 13
+...........
+.nn........
+.nn........
+.nn........
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+...........
+.nnnnnnnnn.
+...nn..nn..
+...nn..nn..
+.nnnnnnnnn.
+...........
+
 누 11 13
 ...........
 .nn........
@@ -1091,6 +1106,21 @@ nnnnnnnnnnn
 .n.......n.
 .n.......n.
 ..nnnnnnn..
+...........
+
+뒤 11 13
+...........
+.nnnnnn..nn
+.nn......nn
+.nn......nn
+.nn......nn
+.nnnnnn..nn
+.........nn
+nnnnnnnn.nn
+....nn...nn
+....nn...nn
+....nn...nn
+....nn...nn
 ...........
 
 드 11 13

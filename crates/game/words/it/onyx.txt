@@ -4,14 +4,14 @@ galaxy.onyx: Onyx
 galaxy.onyx.loss.1.knight: Ha retto. Un po'. Riprovate, vi prego.
 
 planet.75: Giuramento
-planet.75.card: Quattro avamposti con torre.|Lui protegge tutto, un po'.
+planet.75.card: Quattro basi alte con piccole|torri dietro. Un po' protette.
 planet.75.start.1.knight: Alt. Questo pianeta è sotto la mia protezione. Ho giurato di proteggere un pianeta, con tutto il cuore.
 planet.75.start.2.ring: Questo?
 planet.75.start.3.knight: Ne sono quasi certo. Era rotondo. Così li proteggo tutti. Un po'.
 planet.75.start.4.hood: Hai dimenticato quale.
 planet.75.start.5.knight: Non ho dimenticato nulla. Sono scrupoloso.
 planet.75.start.6.ring: Un cavaliere che ha giurato lo sente nel petto, quando il suo pianeta cade. Le prendiamo questo, così lo saprà.
-planet.75.start.7.ring: Quattro piccoli avamposti, ognuno con la sua base. E lui scambia 4 di energia con 1 di minerale. Prendili uno alla volta.
+planet.75.start.7.ring: Le quattro punte alte sono le sue basi, le torri piccole stanno dietro. Scambia 4 di energia con 1 di minerale. Un avamposto alla volta.
 planet.75.claim.1.knight: Che modi. Continuate pure.
 planet.75.midway.1.knight: Mi mancava il minerale. L'ho pagato con il calore delle mie cucine. Stasera si mangia freddo.
 planet.75.midway.2.ring: Ha trasformato energia in minerale. Aspettati nuove unità nei suoi avamposti.
