@@ -1,4 +1,4 @@
-# The open sky in Portuguese. Figures without a name in pt.txt so far: Fole (bellows), Gaiola (cage), Telefonista (plug),
+# The open sky in Portuguese. Figures without a name in pt.txt so far: Fole (bellows), Gaiola (cage), Plugue (plug),
 # Nível (level), Agulha (needle; the spires are "agulhas" too). All with an article but Anel and Capuz. Fog is "neblina".
 
 sky.begin.1.ring: Depois da última galáxia, o céu continua. Ninguém fez um mapa dele. E lá em casa cada um tem um pequeno pedido.
@@ -318,18 +318,18 @@ sky.small-bell.win.1.cage: O sino tocou de noite. Uma vez. Eu não olhei. Nunca 
 
 sky.never-calls.name.1: O fio comprido
 sky.never-calls.name.2: Postes ao vento
-sky.never-calls.card: Sua outra metade nunca liga.|A Telefonista puxa uma linha.
+sky.never-calls.card: Sua outra metade nunca liga.|O Plugue puxa uma linha.
 sky.never-calls.start.1.plug: A sua outra metade mora aqui e nunca liga para casa. Diz que não tem linha. Vou puxar uma por quase todo o planeta: tomem esse tanto.
 sky.never-calls.win.1.plug: Ligação completada. A linha está de pé. Dizem que vão ligar na semana que vem. Eu disse: vocês já estão ligando. Está chamando.
 
 sky.new-socket.name.1: Ainda sem número
 sky.new-socket.name.2: Uma tomada nova
-sky.new-socket.card: Aqui o povo se esconde.|A Telefonista põe na linha.
+sky.new-socket.card: Aqui o povo se esconde.|O Plugue põe na linha.
 sky.new-socket.start.1.plug: O povo daqui não tem linha e diz que gosta assim. Está enganado. Uma tomada nova pede corrente: painéis, e muita energia por turno.
 sky.new-socket.win.1.plug: Já estão na linha. Eles dizem: quem deu este número a vocês? Eu disse: de nada. Um momento. Eles têm mais a dizer.
 
-sky.a-call-for-plug.name.1: Para a Telefonista
+sky.a-call-for-plug.name.1: Para o Plugue
 sky.a-call-for-plug.name.2: Aguarde na linha
-sky.a-call-for-plug.card: Vão ligar para a Telefonista.|Os funcionários atendem antes.
+sky.a-call-for-plug.card: Vão ligar para o Plugue.|Os funcionários atendem antes.
 sky.a-call-for-plug.start.1.plug: Alguém vai me ligar de volta, dizem. Para mim. Os funcionários atendem tudo o que toca na terra deles. Tomem a maior parte, e toca aqui.
 sky.a-call-for-plug.win.1.plug: Tocou, e era para mim. Dizem que foi engano. Segurei na linha por uma hora. Vão ligar de novo: eu tenho o número deles.

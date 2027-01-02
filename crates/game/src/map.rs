@@ -8,7 +8,7 @@ use rules::sky::{self, clouds, galaxies, planets};
 use rules::{Cover, Figure, Galaxy, Level, Skill, State, Tile, TileId, neighbours, weekly};
 
 use crate::ball::{self, Ball, Spot};
-use crate::free::{Finger, FreePlay, NEARER, eased, inside, nearer, scenery};
+use crate::free::{Finger, NEARER, eased, inside, nearer, scenery};
 use crate::match_::{Match, PLAYER, Scenery, played};
 use crate::near::{self, Near};
 use crate::place::{Frame, Go, Joined, Main, News, Place, Row, Shared, make_room, places};
@@ -23,6 +23,7 @@ use crate::score::WARES;
 use crate::settings;
 use crate::space::{self, At, Camera, Flight, Space, Sun, cloud_of, of, within};
 use crate::story;
+use crate::tabs::Tabs;
 use crate::week;
 use crate::words::{self, word};
 use crate::{Control, Input, Key, Player, Service, Sound};
@@ -130,7 +131,7 @@ pub(crate) struct Map {
     /// `Shared::came` when it was last looked at.
     came: u32,
     /// The screen of free play as it opens: the flight ends on its planet.
-    free: FreePlay,
+    free: Tabs,
     /// Where one stands, or will stand after the flights.
     at: At,
     flight: Option<Flight>,
@@ -397,7 +398,7 @@ impl Map {
             trial: save.trial().map(|game| (game.state().clone(), game.scenery())),
             joined: shared.joined(),
             came: shared.came,
-            free: FreePlay::new(shared),
+            free: Tabs::new(shared),
             at: At::Sun(of(next)),
             flight: None,
             galaxy: of(next),
@@ -658,7 +659,7 @@ impl Map {
         }
         self.coins = save.purse();
         if self.free.is_old(save) {
-            self.free = FreePlay::new(shared);
+            self.free = Tabs::new(shared);
             self.near.forget();
         }
         if self.look != save.look {

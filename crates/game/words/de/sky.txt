@@ -1,5 +1,5 @@
-# Die Namen ohne Artikel: Blasebalg (bellows), Käfig (cage), Stöpsel (plug), Wasserwaage (level), Nadel (needle), alle `er`.
-# Blasebalg und Teekessel sagen `du`, die anderen vier `Sie`. Stöpsel gibt weiter, was andere sagen: `Man sagt`.
+# Die Namen ohne Artikel: Blasebalg (bellows), Käfig (cage), Stecker (plug), Wasserwaage (level), Nadel (needle), alle `er`.
+# Blasebalg und Teekessel sagen `du`, die anderen vier `Sie`. Stecker gibt weiter, was andere sagen: `Man sagt`.
 sky.begin.1.ring: Hinter der letzten Galaxie geht der Himmel weiter. Niemand hat eine Karte davon. Und zu Hause haben alle einen kleinen Wunsch.
 sky.begin.2.hood: Kleine Wünsche sind die schlimmsten. Dazu kann niemand Nein sagen. Und du sagst es ja sowieso nie.
 
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: In der Nacht hat das Glöckchen geklingelt. Einmal. I
 
 sky.never-calls.name.1: Die lange Leitung
 sky.never-calls.name.2: Masten im Wind
-sky.never-calls.card: Deine andere Hälfte ruft nie|an. Stöpsel legt eine Leitung.
+sky.never-calls.card: Deine andere Hälfte ruft nie|an. Stecker legt eine Leitung.
 sky.never-calls.start.1.plug: Ihre andere Hälfte hier ruft nie an. Man sagt, es fehlt die Leitung. Ich lege eine, quer über den Planeten: Nehmen Sie das meiste davon.
 sky.never-calls.win.1.plug: Sie sind verbunden. Die Leitung steht. Man sagt, man ruft nächste Woche an. Ich habe gesagt: Sie rufen gerade an. Es klingelt.
 
 sky.new-socket.name.1: Noch ohne Nummer
 sky.new-socket.name.2: Neuer Anschluss
-sky.new-socket.card: Die Leute verstecken sich.|Stöpsel will sie verbinden.
+sky.new-socket.card: Die Leute verstecken sich.|Stecker will sie verbinden.
 sky.new-socket.start.1.plug: Hier hat keiner Anschluss. Man sagt, so ist es schön. Man irrt sich. Ein Anschluss braucht Strom: Solarzellen und viel Energie pro Zug.
 sky.new-socket.win.1.plug: Alle sind verbunden. Man sagt: Wer hat Ihnen diese Nummer gegeben? Ich sagte: gern geschehen. Moment. Man hat noch mehr zu sagen.
 
-sky.a-call-for-plug.name.1: Anruf für Stöpsel
+sky.a-call-for-plug.name.1: Anruf für Stecker
 sky.a-call-for-plug.name.2: Bleiben Sie dran
-sky.a-call-for-plug.card: Jemand ruft Stöpsel zurück.|Die Beamten heben zuerst ab.
+sky.a-call-for-plug.card: Jemand ruft Stecker zurück.|Die Beamten heben zuerst ab.
 sky.a-call-for-plug.start.1.plug: Man sagt, man ruft mich zurück. Mich. Auf ihrem Land heben aber die Beamten ab. Nehmen Sie das meiste, damit es bei mir klingelt.
 sky.a-call-for-plug.win.1.plug: Es klingelte, und es war für mich. Man sagt: verwählt. Wir sprachen eine Stunde. Man ruft bestimmt wieder an: Ich habe die Nummer.

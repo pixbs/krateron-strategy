@@ -1,4 +1,4 @@
-# Names first needed here: Level 水準器, Needle 針, Bellows ふいご (俺, close), Cage 鳥かご, Plug 交換台. Kettle is close, うちの, わよ.
+# Names first needed here: Level 水準器, Needle 針, Bellows ふいご (俺, close), Cage 鳥かご, Plug プラグ. Kettle is close, うちの, わよ.
 # First words: Siren お知らせします。 Pilot 機長です。 Knight 止まれ。 Cage しっ。 All these but Kettle and Bellows say です and ます.
 sky.begin.1.ring: 最後の銀河の先にも空は続く。地図はない。そして家には、小さな願いがひとりにひとつ。
 sky.begin.2.hood: 小さな願いが一番やっかいなんだ。誰も断れない。まあ、きみは何だって断らないけど。
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: 夜、鈴が鳴りました。一度だけ。見ま�
 
 sky.never-calls.name.1: 長い電話線
 sky.never-calls.name.2: 風の中の電柱
-sky.never-calls.card: もう半分の仲間は電話しない。|交換台が線を引く。
+sky.never-calls.card: もう半分の仲間は電話しない。|プラグが線を引く。
 sky.never-calls.start.1.plug: お仲間の半分が電話してきません。線がないそうです。今引きますので、大半をお願いします。
 sky.never-calls.win.1.plug: つながりました。来週かけるとのこと。もうかかっています、と申しました。鳴っています。
 
 sky.new-socket.name.1: 番号はまだ
 sky.new-socket.name.2: 新しい差込口
-sky.new-socket.card: ここの者たちは隠れている。|交換台は、つなぎたい。
+sky.new-socket.card: ここの者たちは隠れている。|プラグは、つなぎたい。
 sky.new-socket.start.1.plug: 電話はいらないとのこと。いけません。差込口を増やします。パネルで毎ターン大量の電力を。
 sky.new-socket.win.1.plug: つながりました。「なぜこの番号を」と。「いえいえ」とお答えしました。まだお話し中です。
 
-sky.a-call-for-plug.name.1: 交換台に電話
+sky.a-call-for-plug.name.1: プラグに電話
 sky.a-call-for-plug.name.2: 少々お待ちを
-sky.a-call-for-plug.card: 誰かが交換台にかけ直すという。|でも、係員が先に出てしまう。
+sky.a-call-for-plug.card: 誰かがプラグにかけ直すという。|でも、係員が先に出てしまう。
 sky.a-call-for-plug.start.1.plug: 誰かがかけ直してくれます。私にです。係員が先に出てしまうので、大半を取ってください。
 sky.a-call-for-plug.win.1.plug: 鳴りました、私に。番号違いで、一時間お話ししました。次もあります。番号は控えました。

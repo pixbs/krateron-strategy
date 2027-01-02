@@ -1,5 +1,5 @@
 # The open sky in Indonesian. Names: Ububan (bellows, a smith), Sangkar (cage),
-# Operator (plug), Waterpas (level), Jarum (needle). Only Ububan and Ceret say "aku" and "kamu". Fog is "kabut".
+# Colokan (plug), Waterpas (level), Jarum (needle). Only Ububan and Ceret say "aku" and "kamu". Fog is "kabut".
 
 sky.begin.1.ring: Di balik galaksi terakhir, langit masih berlanjut. Belum ada petanya. Dan di rumah, semuanya punya satu permintaan kecil.
 sky.begin.2.hood: Permintaan kecil itu yang paling gawat. Tak ada yang tega menolaknya. Kamu memang tak pernah menolak.
@@ -318,18 +318,18 @@ sky.small-bell.win.1.cage: Semalam loncengnya berbunyi. Sekali. Saya tidak melih
 
 sky.never-calls.name.1: Kabel panjang
 sky.never-calls.name.2: Tiang dan angin
-sky.never-calls.card: Separuh kaummu tak menelepon.|Operator memasang kabelnya.
+sky.never-calls.card: Separuh kaummu tak menelepon.|Colokan memasang kabelnya.
 sky.never-calls.start.1.plug: Separuh kaum Anda tinggal di sini dan tidak pernah menelepon. Katanya belum ada kabel. Saya pasang di sebagian besar planet: rebutlah.
 sky.never-calls.win.1.plug: Sudah tersambung. Kabelnya terpasang. Kata mereka, minggu depan mereka menelepon. Saya jawab: Anda sedang menelepon. Berdering.
 
 sky.new-socket.name.1: Belum ada nomor
 sky.new-socket.name.2: Colokan baru
-sky.new-socket.card: Penghuninya sembunyi. Operator|mau mereka tersambung.
+sky.new-socket.card: Penghuninya sembunyi. Colokan|mau mereka tersambung.
 sky.new-socket.start.1.plug: Penghuni di sini tidak tersambung, katanya suka begitu. Mereka keliru. Colokan baru perlu arus: panel, dan banyak energi per giliran.
 sky.new-socket.win.1.plug: Mereka tersambung. Kata mereka: siapa yang memberi Anda nomor ini? Saya jawab: sama-sama. Sebentar. Mereka masih ingin bicara.
 
-sky.a-call-for-plug.name.1: Untuk Operator
+sky.a-call-for-plug.name.1: Untuk Colokan
 sky.a-call-for-plug.name.2: Harap tunggu
-sky.a-call-for-plug.card: Operator akan ditelepon balik.|Petugas mengangkat duluan.
+sky.a-call-for-plug.card: Colokan akan ditelepon balik.|Petugas mengangkat duluan.
 sky.a-call-for-plug.start.1.plug: Katanya ada yang akan menelepon balik: mencari saya. Di lahan petugas, petugas yang mengangkat. Rebut sebagian besar, agar saya dapat.
 sky.a-call-for-plug.win.1.plug: Berdering, dan itu untuk saya. Katanya salah sambung. Saya tahan di telepon satu jam. Nanti mereka menelepon lagi: saya punya nomornya.

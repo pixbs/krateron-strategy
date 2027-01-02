@@ -111,12 +111,12 @@ Everybody stayed on Krateron, it is full, and nobody said no. At home each of th
 | Siren | Slate | yes, `siren` |
 | Pilot | Pumice | yes, `pilot` |
 | Knight | Onyx | yes, `knight` |
-| Kettle | Salt | `kettle`, #901 |
+| Kettle | Salt | yes, `kettle` |
 | Level | Chalk | yes, `level` |
 | Needle | Quartz | yes, `needle` |
 | Bellows | Clay: a smith of heavy armour | yes, `bellows` |
-| Cage | Agate: the guard of a bird that is out | `cage` |
-| Plug | Coral: the exchange | `plug` |
+| Cage | Agate: the guard of a bird that is out | yes, `cage` |
+| Plug | Coral: the exchange | yes, `plug` |
 | The other Ring | Garnet: the other half of basalt | yes, `other`: as Ring, its light blue |
 
 The four names are working names. The drawings: `art/source/characters`.
@@ -142,7 +142,7 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Needle, he | the sound box of an old gramophone on its bent arm, over a record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
 | Bellows, he | the bellows of a forge on shoulders of heavy plate: folds of leather between two boards, a nozzle | a smith, proud and worried. Short, plain, kind. Weighs everything, and "safe" is his highest praise. Sees that nothing ever happens to anybody and calls it the good part | rough, loud, a fool |
 | Cage, he | a bird cage with a dome, its small door open, nobody in it | whispers, in every mood. Formal and anxious: a guard who has lost what he guards and says it is only out. Proud of a bird that nobody has seen twice | loud, sly, hard on the bird |
-| Plug, it | an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
+| Plug, it | a plug that looks around on its cord, over an old exchange: a board of sockets, cords with plugs | a cheerful operator. Passes on what the other end says: "They say". Words of the trade: one moment, I connect, you are through. Never doubts a connection: if it is wrong, the people are | sorry, in doubt, spiteful |
 | The other Ring, it | as Ring. Over its words stands Ring | as Ring, word for word: calm, exact, dry. Counts everything and has said everything first. Never louder than Ring and never less right | a villain, a worse copy, a voice put on |
 
 ### Who says which "you"

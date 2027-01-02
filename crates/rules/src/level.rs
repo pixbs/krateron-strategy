@@ -86,9 +86,11 @@ pub enum Figure {
     Bellows,
     Level,
     Needle,
+    Cage,
+    Plug,
 }
 
-pub(crate) const FIGURES: &[(&str, Figure)] = &[
+const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
     ("other", Figure::Other),
     ("hood", Figure::Hood),
@@ -105,6 +107,8 @@ pub(crate) const FIGURES: &[(&str, Figure)] = &[
     ("bellows", Figure::Bellows),
     ("level", Figure::Level),
     ("needle", Figure::Needle),
+    ("cage", Figure::Cage),
+    ("plug", Figure::Plug),
 ];
 
 impl fmt::Display for Figure {

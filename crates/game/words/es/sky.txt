@@ -1,4 +1,4 @@
-# Los nombres, sin artículo: Fuelle (bellows), Jaula (cage), Enchufe (plug), Nivel (level), Aguja (needle), todos `él`.
+# Los nombres, sin artículo: Fuelle (bellows), Jaula (cage), Clavija (plug), Nivel (level), Aguja (needle), todos `él`.
 # Fuelle y Tetera dicen `tú`, los otros cuatro `usted`, `ustedes`. Un hongo, nunca una seta: así vale en todas partes.
 sky.begin.1.ring: Tras la última galaxia, el cielo sigue. Nadie ha hecho un mapa de él. Y en casa todos tienen un pequeño deseo.
 sky.begin.2.hood: Los pequeños deseos son los peores. Nadie sabe decirles que no. Y tú, además, no lo dices nunca.
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: La campanita sonó de noche. Una vez. No miré. Nunca
 
 sky.never-calls.name.1: El cable largo
 sky.never-calls.name.2: Postes al viento
-sky.never-calls.card: Tu otra mitad nunca llama.|Enchufe le tiende una línea.
+sky.never-calls.card: Tu otra mitad nunca llama.|Clavija le tiende una línea.
 sky.never-calls.start.1.plug: Su otra mitad vive aquí y nunca llama a casa. Dicen que no hay línea. Yo tiendo una, por casi todo el planeta: tomen todo eso.
 sky.never-calls.win.1.plug: Están en línea. El cable aguanta. Dicen que llamarán la semana que viene. Les dije: están llamando ahora. Ya suena.
 
 sky.new-socket.name.1: Aún sin número
 sky.new-socket.name.2: Conexión nueva
-sky.new-socket.card: Aquí la gente se esconde.|Enchufe la quiere en línea.
+sky.new-socket.card: Aquí la gente se esconde.|Clavija la quiere en línea.
 sky.new-socket.start.1.plug: Aquí nadie tiene línea, y dicen que así están bien. Se equivocan. Una conexión pide corriente: paneles, y mucha energía cada turno.
 sky.new-socket.win.1.plug: Ya están en línea. Dicen: ¿quién le dio este número? Les dije: de nada. Un momento. Tienen más cosas que decir.
 
-sky.a-call-for-plug.name.1: Llaman a Enchufe
+sky.a-call-for-plug.name.1: Llaman a Clavija
 sky.a-call-for-plug.name.2: No cuelguen
-sky.a-call-for-plug.card: Alguien va a llamar a Enchufe.|Pero contesta un funcionario.
+sky.a-call-for-plug.card: Alguien va a llamar a Clavija.|Pero contesta un funcionario.
 sky.a-call-for-plug.start.1.plug: Dicen que me van a devolver la llamada. A mí. En su terreno contestan los funcionarios. Tomen la mayor parte, para que me suene a mí.
 sky.a-call-for-plug.win.1.plug: Sonó, y era para mí. Dicen que se equivocaron de número. Los tuve una hora al teléfono. Volverán a llamar: tengo su número.

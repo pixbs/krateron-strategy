@@ -1,5 +1,5 @@
-# New names: Ватерпас (not Уровень: that is a level of a game), Игла, Мехи (plural, the figure is he: no verb next to the name), Клетка, Штепсель. Игла and Клетка are he, Чайник is she, against the
-# word: none of them, nor Штепсель, says a verb in the past of itself. Дама says «мы» or no person for "one". Мехи praise with one word: «Безопасно.»
+# New names: Ватерпас (not Уровень: that is a level of a game), Игла, Мехи (plural, the figure is he: no verb next to the name), Клетка, Штекер. Игла and Клетка are he, Чайник is she, against the
+# word: none of them, nor Штекер, says a verb in the past of itself. Дама says «мы» or no person for "one". Мехи praise with one word: «Безопасно.»
 sky.begin.1.ring: За последней галактикой небо не кончается. Карты его никто не составлял. А дома у каждого есть одно маленькое желание.
 sky.begin.2.hood: Маленькие желания хуже всего. Им никто не может отказать. Хотя ты и так никогда не отказываешь.
 
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: Колокольчик звякнул ночью. О�
 
 sky.never-calls.name.1: Длинный провод
 sky.never-calls.name.2: Столбы на ветру
-sky.never-calls.card: Вторая половина не звонит.|Штепсель тянет к ней линию.
+sky.never-calls.card: Вторая половина не звонит.|Штекер тянет к ней линию.
 sky.never-calls.start.1.plug: Ваша вторая половина живёт здесь и никогда не звонит. Говорит, нет линии. Тяну её через большую часть планеты: возьмите столько.
 sky.never-calls.win.1.plug: Есть связь. Линия стоит. Говорят, что позвонят на той неделе. Говорю им: вы уже звоните. Вот, звонит.
 
 sky.new-socket.name.1: Пока без номера
 sky.new-socket.name.2: Новая розетка
-sky.new-socket.card: Здешние прячутся. Штепсель|хочет вывести их на связь.
+sky.new-socket.card: Здешние прячутся. Штекер|хочет вывести их на связь.
 sky.new-socket.start.1.plug: У здешних нет линии, и они говорят, что им так хорошо. Ошибаются. Новой розетке нужен ток: панели и много энергии за ход.
 sky.new-socket.win.1.plug: Есть связь. Спрашивают: откуда у вас этот номер? Говорю: не за что. Минутку. Они ещё не всё сказали.
 
-sky.a-call-for-plug.name.1: Звонок Штепселю
+sky.a-call-for-plug.name.1: Звонок Штекеру
 sky.a-call-for-plug.name.2: Не кладите трубку
-sky.a-call-for-plug.card: Штепселю должны перезвонить.|Трубку берут чиновники.
+sky.a-call-for-plug.card: Штекеру должны перезвонить.|Трубку берут чиновники.
 sky.a-call-for-plug.start.1.plug: Мне должны перезвонить. Именно мне. На своей земле трубку всегда берут чиновники. Возьмите большую часть, чтобы зазвонило у меня.
 sky.a-call-for-plug.win.1.plug: Зазвонило, и просили меня. Говорят, ошиблись номером. Мы проговорили целый час. Ещё позвонят: их номер у меня есть.

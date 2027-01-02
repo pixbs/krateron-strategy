@@ -1,4 +1,4 @@
-# Names first needed here: Level 水平尺, Needle 唱針, Bellows 風箱, Cage 鳥籠, Plug 總機. 水壺 and 風箱 say 你, the others 您. The bird is 牠.
+# Names first needed here: Level 水平尺, Needle 唱針, Bellows 風箱, Cage 鳥籠, Plug 插頭. 水壺 and 風箱 say 你, the others 您. The bird is 牠.
 # First words: Siren 注意。 Pilot 機長報告。 Knight 請留步。 Cage 噓。 Peridot is 橄欖石 in Chinese and so is olivine: that one is 橄欖岩 here.
 sky.begin.1.ring: 最後一個星系後面還有天空，沒有地圖。家裡呢，每一位都有一個小願望。
 sky.begin.2.hood: 小願望最麻煩了啦。誰都不好意思說不。不過你也從來沒說過不。
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: 半夜鈴鐺響了。一聲。我沒有看。我從�
 
 sky.never-calls.name.1: 長長的電話線
 sky.never-calls.name.2: 風中的電線桿
-sky.never-calls.card: 另一半族人從來不打電話。|總機幫他們拉一條線。
+sky.never-calls.card: 另一半族人從來不打電話。|插頭幫他們拉一條線。
 sky.never-calls.start.1.plug: 您那一半族人從來不打電話，說沒有線。我現在就拉，會經過大半顆星球，麻煩拿下。
 sky.never-calls.win.1.plug: 幫您接通了。對方說下禮拜會打給您。我說：您現在就在打了。您聽，又響了。
 
 sky.new-socket.name.1: 還沒有號碼
 sky.new-socket.name.2: 新的插孔
-sky.new-socket.card: 這裡的都躲起來了。|總機想幫他們接上線。
+sky.new-socket.card: 這裡的都躲起來了。|插頭想幫他們接上線。
 sky.new-socket.start.1.plug: 這裡沒電話，說這樣比較好。怎麼會呢。新插孔要能量，每回合要很多，請蓋光能板。
 sky.new-socket.win.1.plug: 接通了。對方問：你怎麼有這支電話？我說：不客氣。請稍等，對方還有話要說。
 
-sky.a-call-for-plug.name.1: 有人找總機
+sky.a-call-for-plug.name.1: 有人找插頭
 sky.a-call-for-plug.name.2: 請不要掛斷
-sky.a-call-for-plug.card: 有人要回電給總機。|辦事員都會先接走。
+sky.a-call-for-plug.card: 有人要回電給插頭。|辦事員都會先接走。
 sky.a-call-for-plug.start.1.plug: 有人會回電給我，是找我的。電話都被辦事員接走了。請拿下大半，讓它在我這裡響。
 sky.a-call-for-plug.win.1.plug: 電話響了，找我的。對方說打錯了。我們聊了一小時。還會再打來：我有對方的號碼。

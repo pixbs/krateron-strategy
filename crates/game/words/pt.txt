@@ -85,10 +85,17 @@ key.galaxy: Galáxia
 key.page-before: Anterior
 key.next-page: Próxima
 key.find: Buscar
-key.size: Tamanho
-key.rivals: Rivais
-key.sharp: Astúcia
 key.new: Sortear
+key.small: Pequeno
+key.middle: Médio
+key.large: Grande
+key.land: Terra {percent}%
+key.ground: Terreno
+key.colours: Cores
+seat.sharp: Astúcia {sharp}
+seat.person: Pessoa
+seat.none: Ninguém
+seat.ai: IA
 key.unit: Unidade
 key.rank-up: Promover
 key.panels: Painéis
@@ -551,8 +558,6 @@ store.short: Faltam {coins} moedas
 store.price coins=one: {coins} moeda
 store.price: {coins} moedas
 
-free.planet: Planeta {number}
-free.number: Este número sempre gera o mesmo planeta.
 free.size: Primeiro, o tamanho.
 free.rivals: Depois, quantos rivais.
 free.sharp: Depois, a astúcia deles.
@@ -594,6 +599,8 @@ who.lamp: Farol
 who.bellows: Fole
 who.level: Nível
 who.needle: Agulha
+who.cage: Gaiola
+who.plug: Plugue
 
 said.unit: unidade, patente {rank}
 said.free: livre
@@ -664,9 +671,6 @@ said.gives: dá {gift}
 said.coins: Moedas, {now}
 said.page-before: Página anterior
 said.next-page: Próxima página
-said.size: Tamanho {size}
-said.rivals: Rivais {rivals}
-said.sharp: Astúcia {sharp}
 said.number: Número {number}
 
 page.name: Krateron

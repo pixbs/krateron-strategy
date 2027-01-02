@@ -1,5 +1,5 @@
-# The open sky in Turkish. Figures without a name in tr.txt so far: Körük (bellows), Kafes (cage), Santral (plug, the old
-# exchange: "Santral'e"), Su Terazisi (level), İğne (needle). Of these only Körük says "sen", as Çaydanlık does.
+# The open sky in Turkish. Figures without a name in tr.txt so far: Körük (bellows), Kafes (cage), Fiş (plug, the old
+# exchange: "Fiş'e"), Su terazisi (level), İğne (needle). Of these only Körük says "sen", as Çaydanlık does.
 
 sky.begin.1.ring: Son galaksinin ardında gökyüzü devam ediyor. Haritasını çıkaran olmamış. Evde de herkesin küçük bir dileği var.
 sky.begin.2.hood: Küçük dilekler en beteri. Kimse hayır diyemez. Gerçi sen zaten hiç demezsin.
@@ -246,19 +246,19 @@ sky.she-sits.win.1.kettle: Koca bir kâse, hem de oturarak. Sulu ve biraz soğuk
 
 sky.one-bed-short.name.1: Bir yatak eksik
 sky.one-bed-short.name.2: Düz levha
-sky.one-bed-short.card: Evde bir yatak eksik.|Su Terazisi düz yer arıyor.
+sky.one-bed-short.card: Evde bir yatak eksik.|Su terazisi düz yer arıyor.
 sky.one-bed-short.start.1.level: İyi günler. Evde bir yatak eksik, yatak da düz durmalı. Bu levhalar düz: en düzünü bulmak için çoğu gerekiyor.
 sky.one-bed-short.win.1.level: En düz levhayı buldum. Kontrol için yatağa uzandım. Düz. Uyumuşum. Bu planda yoktu.
 
 sky.the-bubble.name.1: Ağır taraf
 sky.the-bubble.name.2: Yana yatan ev
-sky.the-bubble.card: Ev yana yatıyor, kabarcık da.|Su Terazisi ağırlık arıyor.
+sky.the-bubble.card: Ev yana yatıyor, kabarcık da.|Su terazisi ağırlık arıyor.
 sky.the-bubble.start.1.level: İyi günler. Evde herkes aynı tarafta oturuyor, ev yana yatıyor, kabarcığım da. Öbür tarafa ağırlık lazım: her tur bol cevher.
 sky.the-bubble.win.1.level: Kabarcık tam ortada. Bir dakika. Hepsi bakmaya bu tarafa geldi. Şimdi öbür yana yatıyor.
 
 sky.no-remainder.name.1: Kalansız
 sky.no-remainder.name.2: Küsuratsız gezegen
-sky.no-remainder.card: Su Terazisi küsurat sevmez.|Tek sahip, sıfır kalan.
+sky.no-remainder.card: Su terazisi küsurat sevmez.|Tek sahip, sıfır kalan.
 sky.no-remainder.start.1.level: İyi günler. Paylaşılan gezegende hesap hiç tam çıkmaz, tek sahiplide hep çıkar. Hepsini alır mısınız, son üsse kadar?
 sky.no-remainder.win.1.level: Tek sahip, sıfır kalan. Hesap tam. Bir dakika. Geri gelebilir miyiz diye soruyorlar. O zaman yine küsurat çıkar. Evet dedim.
 
@@ -318,18 +318,18 @@ sky.small-bell.win.1.cage: Gece zil çaldı. Bir kez. Bakmadım. Hiçbir ses ben
 
 sky.never-calls.name.1: Uzun kablo
 sky.never-calls.name.2: Rüzgârda direkler
-sky.never-calls.card: Halkının öbür yarısı aramıyor.|Santral onlara hat çekiyor.
+sky.never-calls.card: Halkının öbür yarısı aramıyor.|Fiş onlara hat çekiyor.
 sky.never-calls.start.1.plug: Halkınızın öbür yarısı burada yaşıyor, evi hiç aramıyor. Hat yokmuş. Ben çekiyorum, gezegenin çoğundan geçecek: o kadarını alın.
 sky.never-calls.win.1.plug: Bağlandınız. Hat sağlam. Haftaya ararız diyorlar. Dedim ki: şu anda arıyorsunuz. Çalıyor.
 
 sky.new-socket.name.1: Henüz numarasız
 sky.new-socket.name.2: Yeni hat
-sky.new-socket.card: Buradakiler saklanıyor.|Santral hepsini bağlayacak.
+sky.new-socket.card: Buradakiler saklanıyor.|Fiş hepsini bağlayacak.
 sky.new-socket.start.1.plug: Buradakilerin hattı yok, böyle iyiymiş. Yanılıyorlar. Yeni hat akım ister: panel, her tur da bol bol enerji.
 sky.new-socket.win.1.plug: Bağlandılar. Bu numarayı size kim verdi diyorlar. Dedim ki: rica ederim. Bir dakika. Diyecekleri bitmemiş.
 
-sky.a-call-for-plug.name.1: Santral'e telefon
+sky.a-call-for-plug.name.1: Fiş'e telefon
 sky.a-call-for-plug.name.2: Hatta kalın
-sky.a-call-for-plug.card: Santral'i biri arayacak. Önce|memurlar açıyor.
+sky.a-call-for-plug.card: Fiş'i biri arayacak. Önce|memurlar açıyor.
 sky.a-call-for-plug.start.1.plug: Biri geri arayacakmış: beni. Buradaki memurlar kendi toprağında çalan her telefonu açıyor. Çoğunu alın da bende çalsın.
 sky.a-call-for-plug.win.1.plug: Çaldı, telefon banaydı. Yanlış numaraymış. Bir saat hatta tuttum. Yine arayacaklar: numaraları bende.

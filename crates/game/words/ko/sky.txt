@@ -1,4 +1,4 @@
-# Names first needed here: Level 수평계, Needle 바늘, Bellows 풀무, Cage 새장, Plug 교환원. Kettle and Bellows say 반말, Needle 해요,
+# Names first needed here: Level 수평계, Needle 바늘, Bellows 풀무, Cage 새장, Plug 플러그. Kettle and Bellows say 반말, Needle 해요,
 # the Knight 하오체: 맹세했소. The others 합니다. First words: Siren 알립니다. Pilot 기장입니다. Knight 멈추시오. Cage 쉿. A hook is 옷걸이: 고리 is Ring.
 sky.begin.1.ring: 마지막 은하 뒤에도 하늘이 있어요. 지도는 없어요. 그리고 집에선 다들 작은 소원이 하나씩 있대요.
 sky.begin.2.hood: 작은 소원이 제일 골치야. 아무도 싫다고 못 하거든. 하긴, 넌 뭐든 싫다고 한 적이 없지.
@@ -317,18 +317,18 @@ sky.small-bell.win.1.cage: 밤에 종이 울렸습니다. 한 번. 보지 않았
 
 sky.never-calls.name.1: 긴 전화선
 sky.never-calls.name.2: 바람 속 전봇대
-sky.never-calls.card: 나머지 절반은 전화를 안 한다.|교환원이 선을 놓는다.
+sky.never-calls.card: 나머지 절반은 전화를 안 한다.|플러그가 선을 놓는다.
 sky.never-calls.start.1.plug: 나머지 절반이 전화를 안 하십니다. 선이 없으시답니다. 제가 놓을 테니 대부분 차지해 주십시오.
 sky.never-calls.win.1.plug: 연결됐습니다. 다음 주에 거시겠답니다. 지금 거신 거라고 말씀드렸습니다. 벨이 울립니다.
 
 sky.new-socket.name.1: 아직 번호 없음
 sky.new-socket.name.2: 새 단자
-sky.new-socket.card: 여기 이들은 숨어 산다.|교환원은 연결하고 싶다.
+sky.new-socket.card: 여기 이들은 숨어 산다.|플러그는 연결하고 싶다.
 sky.new-socket.start.1.plug: 전화 없는 게 좋으시답니다. 그럴 리 없습니다. 새 단자에 쓸 전기를 패널로 턴마다 많이 주십시오.
 sky.new-socket.win.1.plug: 연결됐습니다. 번호를 누가 줬느냐십니다. 천만에요, 했습니다. 잠시만요. 하실 말씀이 더 있답니다.
 
-sky.a-call-for-plug.name.1: 교환원 찾는 전화
+sky.a-call-for-plug.name.1: 플러그 찾는 전화
 sky.a-call-for-plug.name.2: 끊지 마세요
-sky.a-call-for-plug.card: 누가 교환원에게 전화한단다.|담당자들이 먼저 받는다.
+sky.a-call-for-plug.card: 누가 플러그에게 전화한단다.|담당자들이 먼저 받는다.
 sky.a-call-for-plug.start.1.plug: 누가 저한테 전화를 주신답니다. 저한테요. 그런데 담당자가 먼저 받습니다. 대부분 차지해 주십시오.
 sky.a-call-for-plug.win.1.plug: 울렸습니다. 저한테요. 잘못 거셨답니다. 한 시간 통화했습니다. 또 하실 겁니다. 번호를 아니까요.
