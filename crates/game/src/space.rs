@@ -291,7 +291,8 @@ impl Space {
 
     /// The other clouds, as large as the first one, each one screen behind the one before: upwards, lying to the right.
     fn lay_clouds(&mut self, [width, height]: [f64; 2]) {
-        let Camera { at: first, zoom } = self.all;
+        let (Camera { at: first, zoom }, name) = (self.all, self.name_below());
+        let upright = self.upright;
         // Half of a cloud, in pixels.
         let half = if self.upright {
             [((width - 84.) / 2.).min(100.), (height - 86.) / 2.]
@@ -308,8 +309,8 @@ impl Space {
             let (form, side) = form(cloud);
             let spot = |[x, y]: [f64; 2]| {
                 let x = x * side;
-                let [x, y] = if self.upright { [x, y] } else { [-y, x] };
-                let y = y * half[1] - self.name_below();
+                let [x, y] = if upright { [x, y] } else { [-y, x] };
+                let y = y * half[1] - name;
                 [first[0] + hub[0] + x * half[0] / zoom, first[1] + hub[1] + y / zoom]
             };
             // Fewer suns leave out places between the first and the last one.
