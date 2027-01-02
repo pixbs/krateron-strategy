@@ -259,7 +259,7 @@ impl Plan {
             let beside = learn[0] - 2 - left;
             let is_free = beside >= 110;
             let wide = if is_free { beside } else { width - 10 - left }.min(130);
-            return Self {
+            let mut plan = Self {
                 field: [0, 28, left - 6, height - 32 - zones.bottom],
                 plate: [left, 34 + lower, wide],
                 floor: if is_free { height - 8.max(zones.bottom) } else { back[1] - 4 },
@@ -269,6 +269,9 @@ impl Plan {
                 back,
                 learn,
             };
+            // Where long words need the height the scene is lower.
+            plan.scene[1] -= (plan.most() - (plan.floor - 28)).clamp(0, 44);
+            return plan;
         }
         let head = zones.top + 6;
         let side = ((width - 340) / 2).max(12);
@@ -284,13 +287,7 @@ impl Plan {
                 learn,
             };
             // The sky never moves, whatever is learnt: the plate has room for the longest words.
-            let most = |skill: Skill| {
-                let all = [State::Dear(99), State::Missing, State::Learnt].into_iter();
-                let all = all.chain(skill.before().map(State::Closed));
-                let theirs = Some((3, word!("skill.have-it")));
-                all.map(|state| plan.plate(skill, state, theirs)[0][3]).max().unwrap_or(0)
-            };
-            let most = Skill::ALL.into_iter().map(most).max().unwrap_or(0);
+            let most = plan.most();
             // What is left on a high screen stands above the sky and below the plate.
             let rest = (plan.floor - most - 6 - plan.field[1] - sky::HIGH).max(0) / 3;
             plan.field[1] += rest;
@@ -301,6 +298,17 @@ impl Plan {
         // Where long words leave the sky too little room the scene is smaller, and then there is none.
         let scenes = [if zones.low() { [68, 64] } else { [96, 76] }, [44, 64], [0; 2]];
         scenes.into_iter().map(with).find(|plan| plan.field[3] >= sky::LOW).unwrap_or_else(|| with([0; 2]))
+    }
+
+    /// How high the plate is at most, whatever is in hand.
+    fn most(&self) -> i32 {
+        let high = |skill: Skill| {
+            let all = [State::Dear(99), State::Missing, State::Learnt].into_iter();
+            let all = all.chain(skill.before().map(State::Closed));
+            let theirs = Some((3, word!("skill.have-it")));
+            all.map(|state| self.plate(skill, state, theirs)[0][3]).max().unwrap_or(0)
+        };
+        Skill::ALL.into_iter().map(high).max().unwrap_or(0)
     }
 
     /// How wide the words on the plate can be.

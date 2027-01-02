@@ -966,7 +966,12 @@ impl Place for Play {
         let before = beat(self.time);
         self.time += seconds;
         let flies = !paused && self.tree.fly(seconds, still);
-        let room = self.tree.room(game, self.stage.as_ref(), &zones, self.pause.room(&zones));
+        let near = self.pause.room(&zones);
+        // Far away it lies as it lay in the match, so that has to be known first.
+        if self.tree.is_far() && self.stage.as_ref().is_some_and(|stage| stage.air().is_none()) {
+            self.planet(game, 0.0, near, still);
+        }
+        let room = self.tree.room(game, self.stage.as_ref(), &zones, near);
         let mut fresh = self.planet(game, seconds, room, still) || flies;
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, room, still);
