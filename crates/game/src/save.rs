@@ -103,6 +103,8 @@ pub struct Settings {
     pub motion: Option<bool>,
     /// Speed of the rival, 1 to 3.
     pub rival: u8,
+    /// The camera goes to each of his moves.
+    pub follow: bool,
     /// None: that of the system.
     pub language: Option<&'static str>,
     /// Each match tells all of its planet again.
@@ -118,6 +120,7 @@ impl Default for Settings {
             music: true,
             motion: None,
             rival: 1,
+            follow: true,
             language: None,
             retold: false,
             service: None,
@@ -203,6 +206,7 @@ impl Save {
                     let speed = value.parse().ok().filter(|speed| (1..=3).contains(speed));
                     save.settings.rival = speed.unwrap_or(Settings::default().rival);
                 }
+                ("follow", _) => save.settings.follow = value != "off",
                 ("language", _) => {
                     save.settings.language = languages().find(|language| *language == value);
                 }
@@ -807,6 +811,7 @@ impl fmt::Display for Save {
         writeln!(f, "music {}", word(self.settings.music))?;
         writeln!(f, "motion {}", self.settings.motion.map_or("system", word))?;
         writeln!(f, "rival {}", self.settings.rival)?;
+        writeln!(f, "follow {}", word(self.settings.follow))?;
         writeln!(f, "language {}", self.settings.language.unwrap_or("system"))?;
         writeln!(f, "talks {}", if self.settings.retold { "every" } else { "once" })?;
         writeln!(f, "service {}", self.settings.service.map_or("never", word))?;

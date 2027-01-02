@@ -656,6 +656,35 @@ nnnnn.....nnnnn.....nnnnn.....
 nnnn......nnnn......nnnn......
 nnn.......nnn.......nnn.......
 
+follow 22 14
+.......nnnnnnnn.......
+....nnnnnnnnnnnnnn....
+..nnnnnnn....nnnnnnn..
+.nnnnn..........nnnnn.
+.nnnn....nnnn....nnnn.
+nnnn....nnnnnn....nnnn
+nnn.....nnnnnn.....nnn
+nnn.....nnnnnn.....nnn
+nnnn....nnnnnn....nnnn
+.nnnn....nnnn....nnnn.
+.nnnnn..........nnnnn.
+..nnnnnnn....nnnnnnn..
+....nnnnnnnnnnnnnn....
+.......nnnnnnnn.......
+
+follow-off 22 11
+nnn................nnn
+nnnn..............nnnn
+.nnnnn..........nnnnn.
+..nnnnnnn....nnnnnnn..
+...nnnnnnnnnnnnnnnn...
+..nnnnnnnnnnnnnnnnnn..
+.nnnn..nnnnnnnn..nnnn.
+nnnn....nnnnnn....nnnn
+.nn.....nn..nn.....nn.
+.......nnn..nnn.......
+.......nn....nn.......
+
 dark 26 30
 nnnnnnnnnnnnnnnnnnnnnnnnnn
 nnnnnnnnnnnnnnnnnnnnnnnnnn

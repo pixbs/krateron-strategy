@@ -5368,6 +5368,21 @@ n...nnnnnnn
 n.....nnnnn
 ...........
 
+跟 11 13
+...........
+nnnn.nnnnnn
+nn.n.n...nn
+nn.n.nnnnnn
+nnnn.n...nn
+..n..n...nn
+..n..nnnnnn
+n.nn.n.nn..
+n.n..n.nn.n
+n.n..n...n.
+n.nn.n.n.n.
+nn...nn...n
+...........
+
 跨 11 13
 ...........
 nnnn...n...
@@ -5891,6 +5906,21 @@ nnn..n.n.n.
 .n..nnnnnnn
 .nn....n...
 .n...nnnnn.
+...........
+
+镜 11 13
+...........
+.n.....n...
+.nn.nnnnnn.
+n....n..n..
+nnnnnnnnnnn
+.n..n....n.
+.n..nnnnnn.
+nnn.n....n.
+.n..nnnnnn.
+.n...n.nn..
+.nn.n..nn.n
+.n.n...nnnn
 ...........
 
 长 11 13

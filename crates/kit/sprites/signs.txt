@@ -360,6 +360,23 @@ nnnn.nnnn.nnnn.
 nnn..nnn..nnn..
 nn...nn...nn...
 
+follow 11 7
+...nnnnn...
+.nnn...nnn.
+nn..nnn..nn
+nn..nnn..nn
+nn..nnn..nn
+.nnn...nnn.
+...nnnnn...
+
+follow-off 11 6
+n.........n
+nnn.....nnn
+.nnnnnnnnn.
+..nnnnnnn..
+.n..n.n..n.
+n...n.n...n
+
 dark 13 15
 nnnnnnnnnnnnn
 nwwwwwwwwwwwn
