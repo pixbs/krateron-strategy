@@ -352,6 +352,11 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("talk-two", || Box::new(tale(&two()))),
     ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
+    ("talk-other", || {
+        let words = story::line("planet.31.start.1.ring");
+        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
+        Box::new(Answered(tale(&says), 1))
+    }),
     ("talk-bought", || {
         let level = find(&[], 52).expect("a planet of the map");
         let scenery = scenery(level).with(Race::Keep.into());
