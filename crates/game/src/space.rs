@@ -300,6 +300,8 @@ impl Space {
             [((width - 100.) / 2.).min(195.), ((height - 80.) / 2.).min(92.)]
         };
         let is_low = upright && half[1] < 85.;
+        // As far as the name of the last sun leaves room.
+        let up = (half[1] - 48.).clamp(0., 6.) / half[1];
         for (cloud, one) in clouds().iter().enumerate() {
             let far = cloud as f64 * self.page / zoom;
             let hub = if self.upright { [0., -far] } else { [far, 0.] };
@@ -320,7 +322,7 @@ impl Space {
             self.suns.extend((0..count).map(|i| spot(FORMS[form][(i * last + steps / 2) / steps])));
             let own = match form {
                 // Where a window is low they have no room below each other, or above the second sun.
-                0 if is_low => [[-0.38, -0.08], [0.38, -0.08]],
+                0 if is_low => [[-0.38, -up], [0.38, -up]],
                 2 if is_low => [OWN[form][0], [0.15, 1.]],
                 _ => OWN[form],
             };
