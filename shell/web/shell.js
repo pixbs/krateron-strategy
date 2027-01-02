@@ -114,9 +114,22 @@ canvas.addEventListener('pointercancel', hand(3))
 canvas.addEventListener('contextmenu', (event) => event.preventDefault())
 canvas.addEventListener('wheel', (event) => {
   event.preventDefault()
-  game.wheel(...point(event), -event.deltaY / (event.deltaMode ? 3 : 100))
+  // The mode first: Firefox tells lines only to who asks for it.
+  const kind = event.deltaMode ? 1 : event.ctrlKey ? 2 : 0
+  game.wheel(...point(event), event.deltaX, event.deltaY, event.wheelDeltaX ?? 0, event.wheelDeltaY ?? 0, kind, event.timeStamp)
   wake()
 }, { passive: false })
+// Safari tells of two fingers that pinch on a trackpad in its own way. On a phone the pointers have told it already.
+let wide = 1
+const pinch = (event) => {
+  event.preventDefault()
+  if (matchMedia('(pointer: coarse)').matches) return
+  game.wheel(...point(event), 0, -100 * Math.log(event.scale / wide), 0, 0, 2, event.timeStamp)
+  wide = event.scale
+  wake()
+}
+canvas.addEventListener('gesturestart', (event) => { wide = event.scale; event.preventDefault() })
+canvas.addEventListener('gesturechange', pinch)
 
 const KEYS = { ArrowLeft: 0, ArrowRight: 1, ArrowUp: 2, ArrowDown: 3, Enter: 4, Escape: 5, Backspace: 6, Tab: 7, ' ': 8 }, LETTERS = { m: 9, h: 10 }
 canvas.addEventListener('keydown', (event) => {

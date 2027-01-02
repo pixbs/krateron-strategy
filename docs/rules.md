@@ -27,7 +27,8 @@ One word for one thing, in the code, the interface and the issues.
 | tier | none | how dear a skill is: 1, 2, 3 |
 | guarded | none | land a tower keeps closed (R-GRD-01) |
 | score, coins | none | how well a match was won, and what it is worth |
-| hard | none | a planet once more, sharper |
+| hard, second visit | none | a planet once more, sharper. The player reads "Second visit" |
+| midway | none | what a level lets happen between its start and its end |
 | achievement | none | a deed that Game Center and Play Games know by its name |
 
 Nobody's land is bare snow or spires. A map never holds panels, drills or towers without an owner.
@@ -143,6 +144,18 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 | R-CAP-04 | Realms of one side that join keep one base: the one nearest to the claimed tile, then the older, then the one of the larger realm before joining, then the lower tile id. |
 | R-CAP-05 | Joined realms pool their stores. |
 
+## Midway
+
+| Id | Rule |
+|---|---|
+| R-MID-01 | A level may let something happen between its start and its end: `docs/play.md`, "A level as text". Each once in a match. It is looked at after every command, the end of a turn too, in the order of the level's file, and once more after each thing that happened. Not once somebody has won. It is part of the match: undo takes it back, replaying brings it again. Nobody is told before, no rival either. |
+| R-MID-02 | When: a round begins, after all of R-TURN-02 and before its first turn. Red has so many percent of the land. The base that stands on a tile from the start is taken (R-CAP-01), by whomever; one that gives way to another (R-CAP-04) has not fallen. A tile is red's. |
+| R-MID-03 | What happens at one moment comes in this order: what is cleared, units, land, spires, towers, then ore and energy. |
+| R-MID-04 | Cleared: panels, drills, towers and spires are gone, units and bases stay. Spires and towers come only onto an empty tile without a unit, a tower only onto land of a side. |
+| R-MID-05 | A unit comes as if it was bought there, without a price: its tile is its side's, with all that follows (R-UNIT-10). Not where a unit or anything built stands, nor where a tower keeps its rank out. Spires are no hindrance. It has its move. |
+| R-MID-06 | Land changes its side with what stands on it, tile by tile in the order of the level, as if it was claimed: realms are cut, join, or found a base (R-CAP-02 to R-CAP-05), a base falls. A tile with a unit stays. |
+| R-MID-07 | Ore and energy go to the base of the side's largest realm, of two alike that with the lowest tile. They are not earned (R-STAT-01). |
+
 ## Winning
 
 | Id | Rule |
@@ -153,7 +166,7 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 | R-VIC-04 | A planet of the campaign can be lost: a rival wins, nobody can go on (R-VIC-07, R-VIC-08), or the last own base falls and none can be founded (R-CAP-02). |
 | R-VIC-05 | For the player R-VIC-01 to R-VIC-03 are an offer. While the end of the turn would meet the goal, he may win: that ends the turn and the match. Or he ends the turn without it and plays on, also when no rival is left. A goal that is lost again takes the offer with it. A rival wins at once, and so do bots that play red. |
 | R-VIC-06 | All land is the player's: he has won at once, in the middle of his turn. Only in levels that started with two sides or more. |
-| R-VIC-07 | Nobody can go on: no side with a base can ever take a tile that is not its own, an empty one, spires or a rival's. Looked at when a round is complete, after the other wins. Is it so for the second time in a row, the match ends and red has lost, however many tiles each side holds: a level can be won, and who gets stuck has not won it. The winner is the rival with the most tiles, of several with as many the first in turn order. Reckoned with all the ore there is, each rank and skill the side has or can learn, at every tile beside its land. A unit that will go dark and a high tower that will be without energy, be it for one turn, do not stand in the way, and spires count as grown wherever they can. All other units count as staying. Not where ore or energy wins (R-VIC-03), and not while another side than this winner holds the share of land that wins (R-VIC-02). Where several people play nobody has lost by being stuck: it is over once none of them can take a tile, and the side with the most tiles wins, whoever plays it. |
+| R-VIC-07 | Nobody can go on: no side with a base can ever take a tile that is not its own, an empty one, spires or a rival's. Looked at when a round is complete, after the other wins. Is it so for the second time in a row, the match ends and red has lost, however many tiles each side holds: a level can be won, and who gets stuck has not won it. The winner is the rival with the most tiles, of several with as many the first in turn order. Reckoned with all the ore there is, each rank and skill the side has or can learn, at every tile beside its land. A unit that will go dark and a high tower that will be without energy, be it for one turn, do not stand in the way, and spires count as grown wherever they can. All other units count as staying. Not while a round is to come in which the planet changes by itself (R-MID-01). Not where ore or energy wins (R-VIC-03), and not while another side than this winner holds the share of land that wins (R-VIC-02). Where several people play nobody has lost by being stuck: it is over once none of them can take a tile, and the side with the most tiles wins, whoever plays it. |
 | R-VIC-08 | Red can take nothing, now or ever, as R-VIC-07 reckons it, but a rival still could: after ten rounds in a row in which no tile has changed its side red has lost as in R-VIC-07, and it is known a round before. A tile that changes its side, or a round after which red could take one, starts the count anew. Where several people play, red stands for all of them. |
 | R-STAT-01 | Counted for the end: rounds, units taken and lost by side, all ore ever earned. A unit that falls with its land (R-CAP-02) is lost, and nobody has taken it. |
 | R-STAT-02 | A match is its level and its list of commands. Replaying them gives the same end. |
@@ -165,7 +178,7 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 
 ## What a level can set
 
-Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays. Nothing else bends the rules.
+Size of the planet, tiles, the store of each side (`stock`), which actions exist (`allow`, for all sides), the chance of spires, the goal, how each rival plays, what happens midway (R-MID-01). Nothing else bends the rules.
 
 - `skills rank2 rank3 panels`: what can be learnt here (R-SKL-01). No such line: no skills.
 - `skills blue rank2 rank3`: the same for one side, in place of the line for all. `skills blue` alone: it can learn nothing. In the campaign red can learn what it has found: the game writes that line when a match begins.
