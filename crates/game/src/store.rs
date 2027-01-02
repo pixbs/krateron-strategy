@@ -876,17 +876,17 @@ impl Store {
         } else if let Some(gate) = self.gate(save) {
             // Lying the other key stands beside these words.
             let beside = plan.back[0] + plan.back[2] / 2 + (text::width(word, false) / 2).max(20) + 4;
-            let (room, low) = match zones.upright {
-                true => (plan.star[2], 13),
-                false if self.inside => ((zones.width - 6 - beside).min(100), 9),
-                false => (100, 9),
+            let (room, low, from) = match zones.upright {
+                true => (plan.star[2], 13, 0),
+                false if self.inside => ((zones.width - 6 - beside).min(100), 9, beside),
+                false => (100, 9, 0),
             };
             let [x, y, width, height] = plan.star;
             let rows = text::split(&gate, room, false);
             let top = y + height - low - (rows.len() as i32 - 1) * SECOND;
             for (i, row) in (0..).zip(rows) {
                 let half = text::width(row, false) / 2;
-                let x = (x + width / 2).min(zones.width - 6 - half);
+                let x = (x + width / 2).min(zones.width - 6 - half).max(from + half);
                 text::centred(picture, row, x, top + i * SECOND, false, Tone::Snow);
             }
         }
