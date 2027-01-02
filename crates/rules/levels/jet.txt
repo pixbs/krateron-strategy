@@ -95,13 +95,13 @@ when land 40 or round 12 give blue 22 19 20
 when land 40 or round 12 give blue 55 52 56
 when land 40 or round 12 blue rank1 10 55
 when land 40 or round 12 blue rank2 22
-when land 40 or round 12 ore blue 6
+when land 40 or round 12 ore blue 5
 hard when land 25 or round 10 give blue 10 6 9
 hard when land 25 or round 10 give blue 22 19 20
 hard when land 25 or round 10 give blue 55 52 56
 hard when land 25 or round 10 blue rank2 22 10
 hard when land 25 or round 10 blue rank1 55
-hard when land 25 or round 10 ore blue 3
+hard stock red 7 8
 hard par 9
 
 level 55
