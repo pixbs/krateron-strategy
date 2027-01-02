@@ -12,7 +12,7 @@ planet.93.start.4.commander: Sama sekali tidak. Tapi menara-menara saya dia sing
 planet.93.start.5.commander: Sudikah Anda menyerang benteng itu? Harus ada yang menunjukkan padanya apa gunanya tembok.
 planet.93.claim.1.ring: Tak ada menara, dan ada jalan pendek ke dalam. Ini tak mirip benteng. Masuklah sebelum ada yang membetulkannya.
 planet.93.midway.1.commander: Maafkan saya. Saya tidak tega melihatnya. Tiga menara sudah saya kirim kembali, ke jalan pendek. Yang kecil-kecil.
-planet.93.midway.2.ring: Anda sendiri yang meminta kami menyerang.
+planet.93.midway.2.ring: Anda sendiri yang meminta kami menyerang. Sekarang jalan pendeknya tertutup.
 planet.93.midway.3.commander: Serangan sungguhan. Kalau tidak ada yang melawan, itu cuma jalan-jalan.
 planet.93.win.1.commander: Anda sudah di dalam. Dan dia sama sekali tidak melawan. Satu perintah pun tidak ada.
 planet.93.win.2.lady: Di rumah sendiri orang tidak berteriak-teriak.
@@ -52,6 +52,7 @@ planet.95.start.2.commander: Saya tidak. Sudikah Anda menjaganya dari mereka? Se
 planet.95.start.3.hood: Waktu itu kamu malah minta kami menyerangnya.
 planet.95.start.4.commander: Betul. Dan benteng itu jatuh, temboknya tidak dijaga siapa pun. Sekarang saya ingin melihatnya bertahan. Sekali dalam seratus tahun.
 planet.95.start.5.ring: Satu markas harus bertahan 10 giliran. Menaranya milik kita: dua menahan pangkat 1 dan 2, yang tinggi menahan semua selama ada energi.
+planet.95.start.6.ring: Jaga juga tiga petak di depan celahnya. Kalau mereka menguasai sebagian besar lahan selama 3 giliran, mereka juga menang.
 # What a maid says at the door.
 planet.95.rival.1.lady: Nyonya sedang tidak di rumah. Kalau mereka bertanya: Nyonya sedang tidak di rumah.
 planet.95.midway.1.commander: Jadi begini rupanya kalau benteng bertahan. Luar biasa. Seratus tahun, dan tidak ada yang datang melihatnya.

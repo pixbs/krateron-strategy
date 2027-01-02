@@ -12,7 +12,7 @@ planet.93.start.4.commander: Söz konusu bile olamaz. Ama kulelerimi kaldırttı
 planet.93.start.5.commander: Rica etsem kaleye saldırır mısınız? Birinin ona duvarın ne işe yaradığını göstermesi gerek.
 planet.93.claim.1.ring: Tek bir kule yok, giriş yolu da kısa. Kaleye benzemiyor. Biri bunu düzeltmeden içeri gir.
 planet.93.midway.1.commander: Kusura bakmayın. Seyretmeye dayanamadım. Kısa yola üç kule geri gönderdim. Küçük olanlardan.
-planet.93.midway.2.ring: Saldırmamızı siz istediniz.
+planet.93.midway.2.ring: Saldırmamızı siz istediniz. Şimdi kısa yol kapandı.
 planet.93.midway.3.commander: Gerçek bir saldırı istedim. Karşı koyan yoksa bu sadece bir gezinti.
 planet.93.win.1.commander: İçeridesiniz. O ise hiç karşı koymadı. Tek bir emir bile vermedi.
 planet.93.win.2.lady: Biz kendi evimizde bağırmayız.
@@ -51,6 +51,7 @@ planet.95.start.2.commander: Ben istemiyorum. Zahmet olmazsa kaleyi onlara karş
 planet.95.start.3.hood: Geçen sefer saldırmamızı istemiştin.
 planet.95.start.4.commander: Evet. Kale de düştü, çünkü duvarların başında kimse yoktu. Şimdi dayandığını görmek istiyorum. Yüz yılda bir kere olsun.
 planet.95.start.5.ring: Bir üssünü 10 tur ayakta tut. Kuleler bizim: ikisi 1. ve 2. rütbeyi durdurur, yüksek kule enerjisi varken hepsini.
+planet.95.start.6.ring: Boşlukların önündeki üç karoyu da tut. Toprağın çoğu 3 tur onlarda kalırsa yine kazanırlar.
 planet.95.rival.1.lady: Evde yokuz. Sorarlarsa: evde yokuz.
 planet.95.midway.1.commander: Demek dayanınca böyle görünüyormuş. Harika. Yüz yıldır bunu görmeye gelen olmadı.
 planet.95.midway.2.commander: Yüksek kulenizin ışığı titredi. Enerji gönderdim. Duvar dediğin sönmez.

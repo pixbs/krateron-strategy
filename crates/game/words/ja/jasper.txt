@@ -12,7 +12,7 @@ planet.93.start.4.commander: それは論外です。ただ、塔をぜんぶ片
 planet.93.start.5.commander: どうか、攻めていただけませんか。壁が何のためにあるか、あの方も知るべきです。
 planet.93.claim.1.ring: 塔はなく、近道まである。要塞らしくない。誰かが直す前に、中へ入ろう。
 planet.93.midway.1.commander: お許しを。見ていられませんでした。近道に、塔を三つ戻しました。ほんの小さいのを。
-planet.93.midway.2.ring: 攻めてほしいとおっしゃったのは、そちらです。
+planet.93.midway.2.ring: 攻めてほしいとおっしゃったのは、そちらです。もう近道は通れません。
 planet.93.midway.3.commander: 本物の攻撃を、です。守りのない所を攻めても、ただの散歩です。
 planet.93.win.1.commander: お入りになりましたね。あの方は守りもせず、号令ひとつかけませんでした。
 planet.93.win.2.lady: 自分の家で大声など、はしたないですわ。
@@ -51,6 +51,7 @@ planet.95.start.2.commander: 帰りたいのは、兵だけです。守ってい
 planet.95.start.3.hood: この前は、攻めてって言ったよね。
 planet.95.start.4.commander: はい。誰も守らず、落ちました。今度は、守りきるところが見たいのです。百年に一度は。
 planet.95.start.5.ring: 基地を10ターン守ろう。塔は味方。ふたつはランク2まで、高い塔は電力があれば全部止める。
+planet.95.start.6.ring: すき間の前の3マスも守ろう。土地の多くを3ターン押さえられても負ける。
 planet.95.rival.1.lady: わたくし、留守ですの。聞かれたら、留守だとおっしゃってくださいな。
 planet.95.midway.1.commander: 守りきるとは、こういう姿ですか。すばらしい。百年、誰も見に来ませんでした。
 planet.95.midway.2.commander: そちらの高い塔がちらついたので、電力をお送りしました。壁を暗くはできません。

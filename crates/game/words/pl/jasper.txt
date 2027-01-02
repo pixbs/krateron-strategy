@@ -12,7 +12,7 @@ planet.93.start.4.commander: Wykluczone. Ale ona kazała zabrać moje wieże. Za
 planet.93.start.5.commander: Czy mogliby Państwo zaatakować tę twierdzę? Ktoś musi damie pokazać, do czego służy mur.
 planet.93.claim.1.ring: Ani jednej wieży i krótka droga do środka. Jak na twierdzę to dziwne. Wejdź, zanim ktoś to naprawi.
 planet.93.midway.1.commander: Proszę wybaczyć. Nie mogłem na to patrzeć. Trzy wieże posłałem z powrotem, na krótką drogę. Takie małe.
-planet.93.midway.2.ring: Sam pan prosił, żebyśmy zaatakowali.
+planet.93.midway.2.ring: Sam pan prosił, żebyśmy zaatakowali. A teraz krótka droga jest zamknięta.
 planet.93.midway.3.commander: Prosiłem o prawdziwy atak. Kiedy nikt się nie broni, to tylko spacer.
 planet.93.win.1.commander: Są Państwo w środku. A ona wcale się nie broniła. Ani jednego rozkazu.
 planet.93.win.2.lady: We własnym domu się nie krzyczy.
@@ -51,6 +51,7 @@ planet.95.start.2.commander: Ja nie. Czy mogliby Państwo jej przed nimi bronić
 planet.95.start.3.hood: Ostatnio chciałeś, żebyśmy ją zaatakowali.
 planet.95.start.4.commander: Tak. I padła, bo na murach nikt nie stał. A ja chcę zobaczyć, jak się trzyma. Chociaż raz na sto lat.
 planet.95.start.5.ring: Utrzymaj choć jedną bazę przez 10 tur. Wieże są nasze: dwie zatrzymują rangę 1 i 2, a wysoka wszystkie, póki ma energię.
+planet.95.start.6.ring: Trzymaj też trzy pola przed lukami w murze. Jeśli przez 3 tury będą mieć większość ziemi, też wygrają.
 planet.95.rival.1.lady: Nie ma nas w domu. Gdyby pytali: nie ma nas w domu.
 planet.95.midway.1.commander: Więc tak to wygląda, kiedy się trzyma. Wspaniale. Sto lat i nikt nie przyszedł popatrzeć.
 planet.95.midway.2.commander: Państwa wysoka wieża zamigotała. Posłałem jej energię. Porządny mur nie gaśnie.

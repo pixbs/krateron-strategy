@@ -12,7 +12,7 @@ planet.93.start.4.commander: 绝对不行。不过，她把我的哨塔全拆了
 planet.93.start.5.commander: 能不能请您去攻打一下？总得有人让她看看，城墙是干什么用的。
 planet.93.claim.1.ring: 没有哨塔，还有条近路。这哪像要塞。趁还没人补上，赶紧进去。
 planet.93.midway.1.commander: 请您原谅。我实在看不下去，送了三座哨塔回去，就在近路上。都是小的。
-planet.93.midway.2.ring: 是您请我们来攻打的。
+planet.93.midway.2.ring: 是您请我们来攻打的。现在近路堵上了。
 planet.93.midway.3.commander: 我说的是动真格的。没人守，那只能算散步。
 planet.93.win.1.commander: 您进来了。她居然一点都没守，一道命令也没下。
 planet.93.win.2.lady: 在自己家里，哪有大喊大叫的。
@@ -50,6 +50,7 @@ planet.95.start.2.commander: 我可不想。能不能请您守住要塞？守满
 planet.95.start.3.hood: 上回你还让我们打它呢。
 planet.95.start.4.commander: 是的。没人守，就丢了。这回我想看它守住。一百年，总得看上一回。
 planet.95.start.5.ring: 守住基地，撑满10回合。哨塔归我们：两座挡1级和2级，高塔有能量时全都挡。
+planet.95.start.6.ring: 缺口前面的三格也要守住。他们占住大部分土地3回合，也算赢。
 planet.95.rival.1.lady: 我不在家。他们要是问起来，就说我不在家。
 planet.95.midway.1.commander: 原来守住了是这个样子。精彩。一百年了，都没人来看过。
 planet.95.midway.2.commander: 您的高塔刚才闪了闪，我送了能量过去。城墙可不能黑着。

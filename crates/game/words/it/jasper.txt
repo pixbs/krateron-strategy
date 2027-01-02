@@ -12,7 +12,7 @@ planet.93.start.4.commander: Non se ne parla. Ma la Signora ha fatto togliere le
 planet.93.start.5.commander: Attacchereste la fortezza, per favore? Qualcuno deve pur spiegare alla Signora a che cosa serve un muro.
 planet.93.claim.1.ring: Nessuna torre, e una scorciatoia per entrare. Strano, per una fortezza. Entra prima che qualcuno rimedi.
 planet.93.midway.1.commander: Perdonatemi. Non riuscivo a guardare. Ho fatto rimettere tre torri, sulla scorciatoia. Piccole piccole.
-planet.93.midway.2.ring: Ma è stato Lei a chiederci di attaccare.
+planet.93.midway.2.ring: Ma è stato Lei a chiederci di attaccare. E adesso la scorciatoia è chiusa.
 planet.93.midway.3.commander: Un attacco vero. Senza torri è solo una passeggiata.
 planet.93.win.1.commander: Siete dentro. E la Signora non si è nemmeno difesa. Neanche un ordine.
 planet.93.win.2.lady: In casa propria non si alza la voce.
@@ -51,6 +51,7 @@ planet.95.start.2.commander: Io no. La difendereste da loro? Dieci turni, poi si
 planet.95.start.3.hood: L'altra volta dovevamo attaccarla.
 planet.95.start.4.commander: Sì. Ed è caduta, senza nessuno sulle mura. Adesso vorrei vederla resistere. Una volta in cent'anni.
 planet.95.start.5.ring: Tieni in piedi una base per 10 turni. Le torri sono nostre: due fermano i gradi 1 e 2, il torrione ferma tutti finché ha energia.
+planet.95.start.6.ring: Tieni anche le tre caselle davanti ai varchi. Se hanno la maggior parte della terra per 3 turni, vincono lo stesso.
 planet.95.rival.1.lady: La Signora non è in casa. Se chiedono: la Signora non è in casa.
 planet.95.midway.1.commander: Allora è così, quando resiste. Magnifico. Cent'anni, e nessuno è mai venuto a vederlo.
 planet.95.midway.2.commander: Il vostro torrione tremolava. Gli ho mandato energia. Un muro non si lascia al buio.

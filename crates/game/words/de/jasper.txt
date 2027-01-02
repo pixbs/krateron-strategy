@@ -12,7 +12,7 @@ planet.93.start.4.commander: Kommt nicht infrage. Aber sie hat meine Türme entf
 planet.93.start.5.commander: Würden Sie die Festung bitte angreifen? Jemand muss der Dame zeigen, wozu eine Mauer da ist.
 planet.93.claim.1.ring: Kein Turm, und ein kurzer Weg hinein. Das passt nicht zu einer Festung. Sei drin, bevor es jemand in Ordnung bringt.
 planet.93.midway.1.commander: Verzeihen Sie. Ich konnte nicht zusehen. Ich habe drei Türme zurück~geschickt, auf den kurzen Weg. Ganz kleine.
-planet.93.midway.2.ring: Sie wollten doch, dass wir angreifen.
+planet.93.midway.2.ring: Sie wollten doch, dass wir angreifen. Jetzt ist der kurze Weg zu.
 planet.93.midway.3.commander: Ein richtiger Angriff sollte es sein. Ohne Türme ist es nur ein Spaziergang.
 planet.93.win.1.commander: Sie sind drin. Und die Dame hat sich nicht einmal gewehrt. Kein einziger Befehl.
 planet.93.win.2.lady: Im eigenen Haus schreit man nicht.
@@ -52,6 +52,7 @@ planet.95.start.2.commander: Ich nicht. Würden Sie die Festung gegen sie halten
 planet.95.start.3.hood: Letztes Mal sollten wir die Festung noch angreifen.
 planet.95.start.4.commander: Ja. Und sie fiel, weil niemand auf den Mauern stand. Jetzt möchte ich sehen, wie sie hält. Einmal in hundert Jahren.
 planet.95.start.5.ring: Halte eine Basis 10 Züge lang. Die Türme gehören uns: Zwei stoppen Rang 1 und 2, der Hochturm stoppt alle, solange er Energie hat.
+planet.95.start.6.ring: Halte auch die drei Felder vor den Lücken. Halten sie 3 Züge lang das meiste Land, gewinnen sie auch so.
 planet.95.rival.1.lady: Man ist nicht zu Hause. Falls jemand fragt: Man ist nicht zu Hause.
 planet.95.midway.1.commander: So sieht das also aus, wenn sie hält. Großartig. Hundert Jahre, und niemand ist gekommen, um das zu sehen.
 planet.95.midway.2.commander: Ihr Hochturm hat geflackert. Ich habe ihm Energie geschickt. Eine Mauer lässt man nicht im Dunkeln stehen.

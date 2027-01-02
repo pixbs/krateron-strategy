@@ -16,11 +16,11 @@ planet.93.start.2.ring: Then change back.
 planet.93.start.3.lady: Certainly not.
 # Both answer at once and mean it: they agree, for the only time.
 planet.93.start.4.commander: Out of the question. But she had my towers taken away. They stood in her view.
-planet.93.start.5.commander: Would you attack it, please? Somebody has to show her what a wall is for.
+planet.93.start.5.commander: Would you attack the fortress, please? Somebody has to show her what a wall is for.
 planet.93.claim.1.ring: No tower, and a short way in. That is not like a fortress. Be inside before somebody mends it.
-# He sends towers to the house he has asked you to attack. "Small ones" is his excuse.
+# He sends towers to the house he has asked you to attack, and the short way is hers again. "Small ones" is his excuse.
 planet.93.midway.1.commander: Forgive me. I could not watch. I have sent three towers back, to the short way. Small ones.
-planet.93.midway.2.ring: You asked us to attack.
+planet.93.midway.2.ring: You asked us to attack. Now the short way is shut.
 planet.93.midway.3.commander: A real attack. Against nothing it is only a walk.
 planet.93.win.1.commander: You are in. And she did not defend it at all. Not one order.
 # "One's own house": she means the fortress.
@@ -72,6 +72,8 @@ planet.95.start.3.hood: Last time you wanted us to attack it.
 # "Once in a hundred years": in a hundred years nobody has ever attacked it, so he never saw it hold.
 planet.95.start.4.commander: Yes. And it fell, with nobody at the walls. Now I want to see it hold. Once in a hundred years.
 planet.95.start.5.ring: Keep a base standing for 10 rounds. The towers are ours: two stop rank 1 and 2, the high one stops all while it has energy.
+# The fortress has a gap between each two towers, and a tile of ours lies before each. They win as anywhere, by land.
+planet.95.start.6.ring: Hold the three tiles before your gaps too. With most of the land for 3 turns they win as well.
 # She lives there and hides: what one lets a servant say at the door.
 planet.95.rival.1.lady: One is not at home. If they ask: one is not at home.
 planet.95.midway.1.commander: So that is how it looks when it holds. Magnificent. A hundred years, and nobody came to see this.

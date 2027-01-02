@@ -11,7 +11,7 @@ planet.93.start.4.commander: Fora de questão. Mas ela mandou tirar as minhas to
 planet.93.start.5.commander: Poderiam atacar a fortaleza, por favor? Alguém tem que mostrar a ela para que serve uma muralha.
 planet.93.claim.1.ring: Nenhuma torre, e um caminho curto até lá dentro. Isso nem parece fortaleza. Entre antes que alguém conserte.
 planet.93.midway.1.commander: Perdoem-me. Não aguentei ficar olhando. Mandei três torres de volta, para o caminho curto. Das pequenas.
-planet.93.midway.2.ring: Foi o comandante que nos pediu para atacar.
+planet.93.midway.2.ring: Foi o comandante que nos pediu para atacar. E agora o caminho curto está fechado.
 planet.93.midway.3.commander: Um ataque de verdade. Sem nada pela frente, é só um passeio.
 planet.93.win.1.commander: Vocês entraram. E ela não moveu uma palha. Nem uma única ordem.
 planet.93.win.2.lady: Não se grita na própria casa.
@@ -50,6 +50,7 @@ planet.95.start.2.commander: Eu não. Poderiam defendê-la deles, por favor? Dez
 planet.95.start.3.hood: Da outra vez você queria que a gente atacasse.
 planet.95.start.4.commander: Sim. E ela caiu, sem ninguém nas muralhas. Agora quero vê-la resistir. Uma vez em cem anos.
 planet.95.start.5.ring: Mantenha uma base de pé por 10 turnos. As torres são nossas: duas barram as patentes 1 e 2. O torreão, com energia, barra todas.
+planet.95.start.6.ring: Segure também as três casas diante das brechas. Com a maior parte da terra por 3 turnos, eles também vencem.
 # What a maid says at the door: "A senhora não está em casa."
 planet.95.rival.1.lady: A Senhora não está em casa. Se perguntarem: a Senhora não está em casa.
 planet.95.midway.1.commander: Então é assim quando ela resiste. Magnífico. Cem anos, e ninguém veio ver isto.

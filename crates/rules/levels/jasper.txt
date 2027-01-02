@@ -6,7 +6,7 @@ say loss commander glad
 
 level 93
 coins 2
-par 6
+par 8
 say start commander calm
 say start ring calm
 say start lady calm
@@ -34,22 +34,25 @@ ground sand
 colours rust
 spread 5
 goal land 55 turns 3
-stock red 5 8
+stock red 6 8
 stock blue 6 8
-rival blue random hostility 40
+rival blue random hostility 30
 land 0-10 15-16 19-20 22 24 61 60 148 62 59 147 149 56 57 54 52 53 143 51 160 18 100 34 98 17
 red 148 61 60 62 59
 blue 2 1 6 7 3 22 19 5 15 10 20 0 8 4 24
 base 148 2
 red rank1 60 61
 blue rank1 1 7 22 10
+when round 4 give blue 8 4 24
 when round 4 tower 8 4 24
+hard when round 2 give blue 8 4 24
 hard when round 2 tower 8 4 24
 hard learnt blue rank2
 hard blue rank1 7 10
 hard blue rank2 1 22
 hard rival blue random hostility 80
-hard par 12
+hard stock red 7 8
+hard par 11
 
 level 94
 after 93
@@ -113,6 +116,7 @@ say start commander calm
 say start hood surprised
 say start commander glad
 say start ring calm
+say start ring thinking
 say rival lady calm
 say midway commander glad
 say midway commander worried
@@ -141,23 +145,25 @@ goal hold 10
 stock red 7 6
 stock blue 4 6
 rival blue short hostility 80
-land 0-11 15-16 19-20 22-24 12-14 68 46 47 70 17 21 18 55 32 34 51
-red 2 1 6 7 3 22 19 0 11 23
-blue 14 12 13 47 70 18 17 21 34 51
+land 0-11 15-16 19-20 22-24 12-14 68 46 70 17 21 18 55 32 34
+red 2 1 6 7 3 22 19 0 11 23 9 16 4
+blue 14 12 13 70 18 17 21 34
 base 2 12 21
 tower 11 23 13 17
 high 0
+drill 1
 red rank1 6 19 3
-blue rank1 14 47 18 51
+blue rank1 14 70 18 34
 wave 3 blue rank1 9 16 46 32
 wave 5 blue rank1 5 15 4
 wave 5 blue rank2 10 20
 wave 7 blue rank2 9 16 4
-wave 7 blue rank3 46
+wave 7 blue rank3 46 32
 wave 9 blue rank2 5 15 8 24
-wave 9 blue rank3 46 32
+wave 9 blue rank3 46 32 4
 when round 6 energy red 9
 hard goal hold 12
+hard stock red 9 8
 hard wave 3 blue rank1 9 16 46 32 4 68
 hard wave 5 blue rank1 5 15 4 46 32
 hard wave 5 blue rank2 10 20
