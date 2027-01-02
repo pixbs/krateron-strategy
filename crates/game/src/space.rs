@@ -173,8 +173,9 @@ fn soft(part: f64) -> f64 {
 }
 
 impl Space {
-    /// `ends`: how far a lying map goes to the right, and where the words begin that stand below an upright one.
-    pub fn new(zones: &Zones, [right, low]: [i32; 2], stands: [i32; 2], grand: f64) -> Self {
+    /// `ends`: how far a lying map goes to the right, and where the words begin that stand below an upright one. `plate`:
+    /// where the plate of a lying one begins, and how far down it reaches.
+    pub fn new(zones: &Zones, [right, low]: [i32; 2], plate: [i32; 2], stands: [i32; 2], grand: f64) -> Self {
         let upright = zones.upright;
         let narrow = upright && !zones.low();
         let window = if upright {
@@ -224,7 +225,7 @@ impl Space {
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
         };
         new.lay_galaxies([width, height]);
-        new.lay_clouds([width, height]);
+        new.lay_clouds([width, height], plate.map(f64::from));
         for galaxy in 0..galaxies().len() {
             new.lay_planets(galaxy);
         }
@@ -290,31 +291,39 @@ impl Space {
     }
 
     /// The other clouds, as large as the first one, each one screen behind the one before: upwards, lying to the right.
-    fn lay_clouds(&mut self, [width, height]: [f64; 2]) {
+    fn lay_clouds(&mut self, [width, height]: [f64; 2], [plate, under]: [f64; 2]) {
         let (Camera { at: first, zoom }, name) = (self.all, self.name_below());
-        let upright = self.upright;
-        // Half of a cloud, in pixels.
-        let half = if self.upright {
-            [((width - 84.) / 2.).min(100.), (height - 86.) / 2.]
-        } else {
-            [((width - 100.) / 2.).min(195.), ((height - 80.) / 2.).min(92.)]
-        };
-        let is_low = upright && half[1] < 85.;
+        let (upright, middle) = (self.upright, self.middle);
+        let high = if upright { (height - 86.) / 2. } else { ((height - 80.) / 2.).min(92.) };
+        let is_low = upright && high < 85.;
         // As far as the name of the last sun leaves room.
-        let up = (half[1] - 48.).clamp(0., 6.) / half[1];
+        let up = (high - 48.).clamp(0., 6.) / high;
         for (cloud, one) in clouds().iter().enumerate() {
             let far = cloud as f64 * self.page / zoom;
-            let hub = if self.upright { [0., -far] } else { [far, 0.] };
+            let hub = if upright { [0., -far] } else { [far, 0.] };
             self.hubs.push(hub);
             if cloud == 0 {
                 continue;
             }
             let (form, side) = form(cloud);
-            let spot = |[x, y]: [f64; 2]| {
+            // So many pixels from the middle of what one sees, where there is room as far as this to the right.
+            let pixels = |[x, y]: [f64; 2], right: f64| {
                 let x = x * side;
-                let [x, y] = if upright { [x, y] } else { [-y, x] };
-                let y = y * half[1] - name;
-                [first[0] + hub[0] + x * half[0] / zoom, first[1] + hub[1] + y / zoom]
+                if upright {
+                    [x * ((width - 84.) / 2.).min(100.), y * high - name]
+                } else {
+                    [(right - width) / 2. - y * ((right - 100.) / 2.).min(195.), x * high - name]
+                }
+            };
+            // A sun that would stand at the plate moves all of them to its left.
+            let is_hidden = |spot: &[f64; 2]| {
+                let [x, y] = pixels(*spot, width);
+                !upright && middle[0] + x > plate - 20. && middle[1] + y < under + 14.
+            };
+            let right = if FORMS[form].iter().any(is_hidden) { plate } else { width };
+            let spot = |at: [f64; 2]| {
+                let [x, y] = pixels(at, right);
+                [first[0] + hub[0] + x / zoom, first[1] + hub[1] + y / zoom]
             };
             // Fewer suns leave out places between the first and the last one.
             let (count, last) = (one.galaxies.len(), FORMS[form].len() - 1);
@@ -324,7 +333,7 @@ impl Space {
                 // Where a window is low they have no room below each other, or above the second sun.
                 0 if is_low => [[-0.45, -up], [0.45, -up]],
                 1 if is_low => [[-0.1, 0.52], OWN[form][1]],
-                2 if is_low => [OWN[form][0], [0.15, 1.]],
+                2 if is_low => [[-0.6, 0.], [0.15, 1.]],
                 _ => OWN[form],
             };
             let [free, week] = own.map(spot);
@@ -914,7 +923,8 @@ mod tests {
         for (width, height) in [(780, 1688), (640, 1136), (1640, 2360), (1440, 900), (2796, 1290)] {
             let density = if width == 1440 { 1. } else { 2.5 };
             let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-            let space = Space::new(&zones, [zones.width - 126, zones.height - 100], [100; 2], 80.);
+            let space =
+                Space::new(&zones, [zones.width - 126, zones.height - 100], [zones.width, 0], [100; 2], 80.);
             let all = space.stand(At::Cloud(0), 0.);
             let suns =
                 space.suns[clouds()[0].galaxies.clone()].iter().chain([&space.frees[0], &space.weeks[0]]);
@@ -959,7 +969,13 @@ mod tests {
             for (width, height) in [(780, 1688), (1640, 2360), (585, 745), (1440, 900), (2796, 1290)] {
                 let density = if width == 1440 || width == 585 { 1. } else { 2.5 };
                 let zones = Zones::new(&Screen { width, height, density, covered: [0.; 4] });
-                let space = Space::new(&zones, [zones.width - 126, zones.height - 155], [100; 2], 80.);
+                let space = Space::new(
+                    &zones,
+                    [zones.width - 126, zones.height - 155],
+                    [zones.width, 0],
+                    [100; 2],
+                    80.,
+                );
                 let [left, top, wide, high] = space.window;
                 let inside = |[x, y]: [i32; 2]| {
                     (left + 20..left + wide - 20).contains(&x) && (top..top + high - 20).contains(&y)
