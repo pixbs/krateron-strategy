@@ -23,11 +23,13 @@ cargo x look <scene> [size] [language] [scale]
                                       a picture of a scene in .look; size: phone, lying, tablet, window, desktop, play, play-wide, banner
 cargo x look all [size] [language]    every scene
                                       language: its two letters, or long, a made-up one a third wider
+                                      whole behind it: the map with the solar systems that nobody has written yet
 cargo x words <language>              what is missing or wrong in a language, each with its line
 cargo x words                         one line for each language
 cargo x play [planet] [matches]       bots play a galaxy, a planet or all that are finished: is it fair?
 cargo x play free|skills [matches]    the same for free play, and for what its rivals learn
 cargo x play weeks [matches]          the same for the planets of the weeks
+cargo x play fog [matches]            free planets in fog and without: when a base is found, who wins
 THREADS=8 cargo x play ...            with more threads than 3
 cargo x tap <planet> [hard] <taps>    plays by hand from the terminal
 cargo x times                         milliseconds for each step of a picture
@@ -161,6 +163,7 @@ fn look(scene: &str, rest: &[&str]) -> Outcome {
     for word in rest {
         match word.parse() {
             Ok(scale) => enlarge = scale,
+            Err(_) if *word == "whole" => game::take_whole_map(),
             Err(_) if *word == "long" => {
                 game::speak_long();
                 spoken = word;

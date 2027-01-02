@@ -22,7 +22,7 @@ impl Song {
     /// Against a first rival with these units.
     pub(crate) fn of(units: Dress) -> Self {
         match units {
-            Dress::Basalt => Self::Thaw,
+            Dress::Basalt | Dress::Every => Self::Thaw,
             Dress::Keep => Self::Cloak,
             Dress::Saucer => Self::Routine,
             Dress::Tether => Self::Hold,
@@ -44,7 +44,7 @@ impl Song {
         }
     }
 
-    /// From its start to where it starts again, without the second more at both ends of the file.
+    /// From its start to where it starts again.
     pub fn seconds(self) -> u32 {
         if self == Self::Orbit { 126 } else { 144 }
     }

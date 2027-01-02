@@ -8,7 +8,7 @@
 #   Lady       Señora                Commander  Comandante
 #   Siren      Sirena, `ella`        Knight     Caballero          Pilot  Piloto
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Toba (tuff), Obsidiana, Galena, Ámbar, Pedernal (flint), Granito
 #
 # One word for one thing:
@@ -83,14 +83,21 @@ key.guide: Guía
 key.title: Krateron
 key.play: Jugar
 key.free: Juego libre
-key.galaxies: Galaxias
+key.galaxy: Galaxia
 key.page-before: Anterior
 key.next-page: Siguiente
 key.find: Buscar
-key.size: Tamaño
-key.rivals: Rivales
-key.sharp: Astucia
 key.new: Otro
+key.small: Pequeño
+key.middle: Mediano
+key.large: Grande
+key.land: Tierra {percent}%
+key.ground: Suelo
+key.colours: Colores
+seat.sharp: Astucia {sharp}
+seat.person: Persona
+seat.none: Nadie
+seat.ai: IA
 key.unit: Unidad
 key.rank-up: Ascender
 key.panels: Paneles
@@ -128,6 +135,8 @@ key.motion: Animación
 key.speed-1: Ritmo 1
 key.speed-2: Ritmo 2
 key.speed-3: Ritmo 3
+key.follow: Seguir rivales
+key.north: Norte arriba
 key.talks-once: Diálogos una vez
 key.talks-every: Diálogos cada vez
 key.unhear: Oír de nuevo
@@ -287,6 +296,9 @@ guarded.tower: Hay una torre al lado.
 guarded.high-tower: Hay una torre alta al lado.
 guarded.needs: Hace falta un rango {rank}.
 guarded.never: Nadie entra mientras tenga energía.
+fog.name: Niebla
+fog.text: Nadie ha estado aquí. Ninguna unidad entra hasta que se disipe.
+fog.before: Así lo viste la última vez. Nadie entra hasta que vuelvas a verlo.
 guarded.nobody: Nadie
 missed.name: Ahí no
 missed.text: No se compró nada.
@@ -323,6 +335,7 @@ stuck.open: Retira una unidad y la partida sigue.
 rival.lost-base: {side} perdieron una base
 rival.lost-base-text ore=0: Ellos fundan otra.
 rival.lost-base-text: Bien: parte de su mineral es tuyo. Ellos fundan otra.
+rival.lost-base-fog: Si fundaron otra, está en la niebla.
 rival.cut: {side} están partidos en dos
 rival.cut-energy: 1 de mineral más para ellos. Bien, si allí sus unidades se quedan sin energía.
 rival.cut-ore: Malo para ti: la nueva base les da 1 de mineral más.
@@ -342,6 +355,11 @@ goal.take-all: Toma todas las casillas {side}.
 goal.take-all-others: Toma todas las casillas de los demás.
 goal.left: Quedan {tiles}.
 goal.left tiles=1: Queda {tiles}.
+goal.hold-out: Mantén una base en pie durante {turns} turnos.
+goal.turns-left left=0: Aguantaste hasta el final.
+goal.turns-left left=one: Queda {left}.
+goal.turns-left: Quedan {left}.
+wave.text: Llega aquí el próximo turno. Si ya hay algo en la casilla, no viene.
 
 # What is lost is always feminine: una unidad, una casilla, una base.
 lost.name: Tus pérdidas
@@ -457,15 +475,19 @@ skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
 skill.win-planet: Para conseguirla, gana: {planet}.
+skill.has-it: {side} ya la tienen.
+skill.have-it: Ya la tienen.
 
 gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
 gift.sharp: Astucia 3
+gift.end: Todos
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
 gift-text.sharp: Los rivales más astutos en juego libre.
+gift-text.end: Unidades y edificios de todos los pueblos, en la tienda.
 
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
@@ -498,8 +520,8 @@ advice.ore: Guardaste tu mineral. En la reserva no sirve de nada.
 advice.faster: Fueron más rápidos. Mira todo el planeta y toma primero el lado vacío.
 
 # THE MAP.
-map.galaxies: Galaxias
-map.tap-galaxy: Tienes {won} de {all} planetas. Toca una galaxia.
+map.tap-system: Tienes {won} de {all} planetas. Toca un sistema solar.
+map.swipe: Tienes {won} de {all} planetas. Desliza a otras galaxias.
 map.tap-planet: Tienes {won} de {all} planetas. Toca un planeta.
 map.closed: Cerrado
 map.win-first: Gana antes: {planets}.
@@ -509,6 +531,11 @@ map.win: Gana {galaxy}
 map.win-of: Gana {needs} de {all}
 map.you-have: Tienes
 map.you-get: Consigues
+cloud.home: Hogar
+cloud.lost: Cosas perdidas
+cloud.swapped: Casas trocadas
+cloud.far: Lejísimos
+cloud.sky: Cielo abierto
 
 # THE WEEKLY PLANET
 week.name: Planeta semanal
@@ -518,10 +545,10 @@ week.ready: Intento de hoy listo
 week.is-open: Intento abierto
 week.best: Tu récord de esta semana: {score}
 week.last: Tu récord de la semana pasada: {score}
-week.new: El mismo planeta para todos
+week.new: Un planeta errante, el mismo para todos
 week.a-day: Un intento al día. Vale la mejor puntuación.
-week.ends days=one: Termina en {days} día.
-week.ends: Termina en {days} días.
+week.ends days=one: Se va en {days} día.
+week.ends: Se va en {days} días.
 week.next hours=one: Próximo intento en {hours} hora.
 week.next: Próximo intento en {hours} horas.
 week.open ago=0: El intento de hoy sigue abierto.
@@ -547,6 +574,26 @@ key.store: Tienda
 store.units: Unidades
 store.buildings: Edificios
 store.planet: Planeta
+store.colours: Colores
+colours.ice: Hielo
+colours.pearl: Nácar
+colours.moss: Musgo
+colours.lava: Lava
+colours.sand: Arena
+colours.moor: Turbera
+colours.deep: Azul intenso
+colours.ash: Ceniza
+colours.ink: Tinta
+colours.violet: Violeta
+colours.rust: Herrumbre
+colours.brass: Latón
+colours.copper: Cobre
+colours.rose: Rosa
+colours.bone: Hueso
+colours.mint: Menta
+colours.ember: Brasas
+colours.garnet: Rojo granate
+store.unfit: No combina con este suelo
 store.buy: Comprar
 store.use: Usar
 store.in-use: En uso
@@ -557,8 +604,6 @@ store.price coins=one: {coins} moneda
 store.price: {coins} monedas
 
 # FREE PLAY.
-free.planet: Planeta {number}
-free.number: Con este número siempre sale este planeta.
 free.size: Primero, el tamaño.
 free.rivals: Luego, cuántos rivales.
 free.sharp: Luego, su astucia.
@@ -575,6 +620,7 @@ guide-name.skills: Habilidades
 guide-name.bases: Bases
 guide-name.towers: Torres
 guide-name.win: Ganar y perder
+guide-name.hold-out: Aguantar
 guide.land: Una unidad toma una casilla por turno, junto a tu territorio. De camino, cruza hasta 4 de tus casillas.
 guide.ore: Tu base da 1 de mineral por turno, un taladro 2. Cuanto más tienes de algo, más cuesta el siguiente.
 guide.units: Rango 1, una raya: toma terreno vacío, también de un rival. Rango 2, dos rayas: toma rango 1, taladros y bases. Rango 3: toma también torres y cualquier unidad.
@@ -583,6 +629,7 @@ guide.skills: Un planeta ganado da una habilidad para siempre. En la partida pag
 guide.bases: Un rango 2 puede tomar una base. Un territorio que perdió la suya, o quedó cortado, funda otra donde no haya una unidad. Si no puede, se pierde todo, también las unidades.
 guide.towers: Una torre protege su casilla y las tuyas de al lado: los rangos 1 y 2 no entran. Una torre alta detiene a todos a cambio de 3 de energía por turno. Sin energía no detiene a nadie.
 guide.win: Llega con tu terreno hasta la marca, casi siempre 3 turnos, o deja a los rivales sin bases: gana, o sigue jugando. Pierdes si lo hace un rival, o si no te queda ninguna base. Si nadie puede avanzar, pierdes.
+guide.hold-out: A veces basta con mantener una base en pie hasta que acabe el último turno. La barra que rodea el planeta muestra cuántos llevas. Si una casilla marcada está vacía, el próximo turno llega una unidad rival.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anillo
@@ -596,6 +643,12 @@ who.siren: Sirena
 who.knight: Caballero
 who.pilot: Piloto
 who.kettle: Tetera
+who.lamp: Farol
+who.bellows: Fuelle
+who.level: Nivel
+who.needle: Aguja
+who.cage: Jaula
+who.plug: Clavija
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
@@ -634,6 +687,8 @@ said.goal-land: Objetivo: {own} de {wanted} casillas, {held} de {turns} turnos
 said.goal-land turns=1: Objetivo: {own} de {wanted} casillas
 said.goal-ore: Objetivo: {wanted} de mineral más en un turno
 said.goal-energy: Objetivo: {wanted} de energía más en un turno
+said.goal-hold-out left=one: Objetivo: mantén una base en pie durante {turns} turnos, queda {left}
+said.goal-hold-out: Objetivo: mantén una base en pie durante {turns} turnos, quedan {left}
 said.can-win: Puedes ganar
 said.has-it: ya es {side}
 said.costs: {ore} de mineral
@@ -657,7 +712,7 @@ said.speaks: {who}: {words}
 said.count: {what}: {less}.
 said.score: Puntos {score}.
 said.points: Puntos {score}
-# A planet or a galaxy: he or she.
+# A planet, a solar system or a galaxy: he or she.
 said.closed: aún no disponible
 said.open: disponible
 said.won: ganado
@@ -667,9 +722,6 @@ said.gives: da {gift}
 said.coins: Monedas, {now}
 said.page-before: Página anterior
 said.next-page: Página siguiente
-said.size: Tamaño {size}
-said.rivals: Rivales {rivals}
-said.sharp: Astucia {sharp}
 said.number: Número {number}
 
 page.name: Krateron

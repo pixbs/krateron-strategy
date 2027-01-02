@@ -16,6 +16,10 @@ planet.38.claim.1.machine: Posadzić. Podlać. Znaleziono chwast. Znaleziono du�
 planet.38.win.1.machine: Brak pola. Iść na pole. Brak pola. Iść na pole.
 planet.38.win.2.ring: Będzie to powtarzać, póki ktoś jej nie zatrzyma.
 planet.38.win.3.hood: Nazwała mnie chwastem.
+planet.38.again.1.machine: Znany obiekt na polu 12. To ten chwast. Usunąć chwast.
+planet.38.hardstart.1.machine: Utracono pole. Powód: za mało pola. Nowy rozkaz: sadzić dwa razy szybciej.
+planet.38.hardstart.2.ring: Iglice rozrastają się teraz dwa razy szybciej. A na początku i maszyna, i my mamy mniej rudy.
+planet.38.visit.1.machine: Chwast był. Chwastu brak.|Zachować miejsce na chwast.
 
 planet.39: Warsztat
 planet.39.card: Psuje to, co naprawia.|Zdobądź 12 rudy na turę.
@@ -27,6 +31,10 @@ planet.39.claim.1.machine: Znaleziono zepsutą część. Znaleziono zepsutą cz�
 planet.39.win.1.machine: Brak części. Szukać. Brak części. Szukać.
 planet.39.win.2.hood: Mam dziurę w płaszczu.
 planet.39.win.3.machine: Znaleziono zepsutą część.
+planet.39.again.1.machine: Znaleziono znany obiekt. Brak w nim zepsutych części. Zepsuć część.
+planet.39.hardstart.1.machine: Wszystkie części naprawione. Zepsuć część. Część naprawiona za dobrze. Wysłać oddział rangi 2. Zepsuć część.
+planet.39.hardstart.2.ring: Ma już rangę 2. A do wygranej trzeba tym razem 15 rudy na turę.
+planet.39.visit.1.machine: Naprawiono dziurę w płaszczu.|Brak dziury. Zrobić dziurę.
 
 planet.50: Główny budynek
 planet.50.card: Stąd idą wszystkie rozkazy.|Weź go, a będą cię słuchać.
@@ -43,3 +51,8 @@ planet.50.win.3.machine: Znaleziono odpowiedź. Wystarczy.
 planet.50.win.4.machine: Pole wyłączone. Warsztat wyłączony. Światła wyłączone.
 planet.50.win.5.machine: Jedno światło zostaje. Powód: ktoś może wrócić do domu.
 planet.50.win.6.hood: Coś mi wpadło do wizjera. Nie patrz na mnie.
+planet.50.again.1.machine: Ktoś jest przy drzwiach. Ktoś znajomy. Raport: światło paliło się przez cały czas.
+planet.50.hardstart.1.machine: Jedno światło zostaje. Światło je energię. Panele dają energię. Rozkaz: pilnować paneli.
+planet.50.hardstart.2.ring: Postawiła wieżę przy dwóch swoich panelach. Oddziały rangi 1 i 2 już tam nie wejdą.
+planet.50.hardstart.3.hood: Cała wieża dla jednego światełka. Znowu coś mi wpadło do wizjera.
+planet.50.visit.1.machine: Światło jest. Nikt nie wrócił.|Światło zostaje. Powód znany.

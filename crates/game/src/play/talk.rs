@@ -6,8 +6,8 @@ use kit::Picture;
 use planet::View;
 use planet::build::world::Race;
 use rules::{
-    Command, Cover, Figure, Level, MIDWAY, Midway, Mood, Rank, Say, Side, Store, Then, Tile, TileId, Unit,
-    When, neighbours, planets,
+    Command, Cover, Figure, Goal, Level, MIDWAY, Midway, Mood, Rank, Say, Side, Store, Then, Tile, TileId,
+    Unit, When, neighbours, planets,
 };
 
 use super::figure::{self, Turns};
@@ -272,6 +272,15 @@ fn after(planet: u32, change: fn(&mut Level), blue: Option<Command>) -> Begin {
     Begin::Told(Box::new(game))
 }
 
+/// The same on a planet that is no longer the one of the map, in what it says too.
+fn other(planet: u32, change: fn(&mut Level), says: &[(Figure, Mood, &str)]) -> Box<dyn Place> {
+    let mut level = find(&[], planet).expect("a planet of the map").clone();
+    change(&mut level);
+    let begin = after(planet, change, None);
+    let play = if says.is_empty() { Play::new(begin, Hand::default()) } else { tells(begin, says) };
+    settings::once(Box::new(play), move |shared| shared.levels.push(level))
+}
+
 /// The player's base on Fingal, and a tile of blue beside it.
 fn besieged(level: &Level) -> [TileId; 2] {
     let state = &level.first;
@@ -352,6 +361,11 @@ pub(crate) const SCENES: &[Scene] = &[
     }),
     ("talk-two", || Box::new(tale(&two()))),
     ("talk-answer", || Box::new(Answered(tale(&two()), 1))),
+    ("talk-other", || {
+        let words = story::line("planet.31.start.1.ring");
+        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
+        Box::new(Answered(tale(&says), 1))
+    }),
     ("talk-bought", || {
         let level = find(&[], 52).expect("a planet of the map");
         let scenery = scenery(level).with(Race::Keep.into());
@@ -364,6 +378,9 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-siren", || new(Figure::Siren)),
     ("talk-knight", || new(Figure::Knight)),
     ("talk-pilot", || new(Figure::Pilot)),
+    ("talk-lamp", || new(Figure::Lamp)),
+    ("talk-bellows", || new(Figure::Bellows)),
+    ("talk-needle", || new(Figure::Needle)),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");
@@ -413,7 +430,7 @@ pub(crate) const SCENES: &[Scene] = &[
                 |at: &TileId| neighbours(state.n, *at).iter().any(|at| state.tiles[*at].side == Some(PLAYER));
             let at = (0..state.tiles.len()).find(|at| free(at) && near(at)).expect("free land beside his");
             let then = vec![Then::Units(PLAYER, Rank::One, vec![at])];
-            level.first.midway = Arc::new(vec![Midway { when: When::Round(2), then }]);
+            level.first.midway = Arc::new(vec![Midway { when: When::Round(2), or: None, then }]);
             level.says.push(Say {
                 moment: MIDWAY[0].into(),
                 who: Figure::GUIDE,
@@ -422,7 +439,20 @@ pub(crate) const SCENES: &[Scene] = &[
             });
         };
         let words = story::line("planet.32.win.2.ring");
-        Box::new(tells(after(31, joins, None), &[(Figure::GUIDE, Mood::Glad, words)]))
+        other(31, joins, &[(Figure::GUIDE, Mood::Glad, words)])
+    }),
+    // Two units of a wave come with the next round, and nobody speaks.
+    ("hold-out", || {
+        let asks = |level: &mut Level| {
+            (level.first.goal, level.hard) = (Goal::Hold(8), None);
+            let free: Vec<TileId> = (0..level.first.tiles.len())
+                .filter(|at| level.first.tiles[*at].land && level.first.tiles[*at].side.is_none())
+                .collect();
+            let unit = |rank, at: usize| Then::Units(Side::Blue, rank, vec![free[at]]);
+            let then = vec![unit(Rank::One, 0), unit(Rank::Two, free.len() / 2)];
+            level.first.midway = Arc::new(vec![Midway { when: When::Wave(3), or: None, then }]);
+        };
+        other(34, asks, &[])
     }),
     ("talk-poor", || {
         let rich = |level: &mut Level| {

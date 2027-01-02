@@ -234,7 +234,7 @@ fn goal(game: &Match) -> String {
             let held = answers.forecast.state.streak[PLAYER as usize].min(turns);
             let rival =
                 state.tiles.iter().filter(|tile| tile.side.is_some_and(|side| side != PLAYER)).count();
-            if percent == 100 && rival > 0 {
+            if percent == 100 && rival > 0 && state.fog.is_none() {
                 word!("said.goal-last", land = rival)
             } else {
                 word!("said.goal-land", own = own, wanted = wanted, held = held, turns = turns)
@@ -242,6 +242,9 @@ fn goal(game: &Match) -> String {
         }
         Goal::Ore(wanted) => word!("said.goal-ore", wanted = wanted),
         Goal::Energy(wanted) => word!("said.goal-energy", wanted = wanted),
+        Goal::Hold(turns) => {
+            word!("said.goal-hold-out", turns = turns, left = turns.saturating_sub(state.turn))
+        }
     };
     let can_win = if answers.forecast.wins { word!("said.can-win") } else { "" };
     words::said(&[goal, can_win.into()])

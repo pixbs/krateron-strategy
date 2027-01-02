@@ -12,7 +12,7 @@ use super::city::seen;
 use super::materials::Stuff;
 use super::mesh::{Maker, Top};
 use super::sphere::{self, Ground, Point2, Point3, add, length, lerp, mul, sides, sub};
-use super::world::{Dress, Kind, Race, World};
+use super::world::{Dress, Kind, Pose, Race, World};
 use crate::maths::{cos, sin};
 use crate::{Head, Mesh, Only, Point};
 
@@ -165,6 +165,16 @@ fn stand(places: [Place; 3], size: f64) -> [Feet; 3] {
 /// The three on a tile.
 pub fn squad(world: &World, id: usize) -> [Feet; 3] {
     let site = &world.sites[id];
+    if site.unit.is_some_and(|unit| unit.pose == Pose::Alone) {
+        // In the middle, and straight to the south: from there he is looked at.
+        let ground = &world.tiles[id].ground;
+        let south = [ground.x, ground.y].map(|way| -sphere::dot(ground.north, way));
+        let turned = [[1., 0.], [0., 1.]].map(|way| {
+            let [x, y] = ahead(way);
+            x * south[0] + y * south[1]
+        });
+        return [Feet { at: seen([0., 0.], 0.), turned }; 3];
+    }
     site.squad.unwrap_or_else(|| {
         let guests = if site.is_own() { None } else { guests(site.kind, site.race, site.variant) };
         let places = guests.unwrap_or_else(|| match (site.kind, site.race) {
@@ -238,6 +248,7 @@ static OUTFITS: [Outfit; 6] = [
 ];
 
 impl Dress {
+    /// Of one people: [`Dress::of`] comes first.
     pub(super) fn outfit(self) -> &'static Outfit {
         &OUTFITS[self as usize]
     }
@@ -292,8 +303,9 @@ pub fn settle(world: &mut World, ground: &Mesh) {
         let feet = |k: &usize| squad(world, *k).map(|feet| world.tiles[*k].ground.at(feet.at));
         let mut others: Vec<Point2> =
             land.flat_map(feet).map(|at| tile.ground.flatten(sphere::unit(at))).collect();
-        for feet in &mut free {
-            let room = world.sites[id].dress.outfit().room;
+        let rank = world.sites[id].unit.map_or(1, |unit| unit.rank);
+        for (k, feet) in free.iter_mut().enumerate() {
+            let room = world.sites[id].dress.of(rank, k).outfit().room;
             *feet = nearest(&tile.outline, (world.home.ground, rock), &things, room, *feet, &others);
             others.push([feet.at[0], feet.at[1]]);
         }
@@ -535,7 +547,7 @@ pub fn squads(world: &World, maker: &mut Maker, stances: &[(usize, u8, [Stance; 
         let ground = world.tiles[*id].ground;
         maker.on(&world.tiles[*id]);
         for (k, (feet, stance)) in squad(world, *id).into_iter().zip(stances).enumerate() {
-            figure(maker, (feet, &ground), (world.sites[*id].dress, *rank), stance, k == 0);
+            figure(maker, (feet, &ground), (world.sites[*id].dress.of(*rank, k), *rank), stance, k == 0);
         }
     }
 }
@@ -559,7 +571,9 @@ pub(super) fn figure(
         [x + east, y + north, z + up]
     };
     let wind = wind(ground, Feet { turned: looks, ..feet }.ahead(ground));
-    maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
+    if !stance.bare {
+        maker.head(feet.at, place(stance.neck(NECK * PIXEL[1])), rank, stance, leads);
+    }
     if stance.small >= 1. {
         return;
     }
@@ -594,8 +608,8 @@ pub(super) fn tops(world: &World, id: usize, rank: u8, stances: &[Stance; 3]) ->
     let feet = squad(world, id).map(|feet| feet.at);
     let over = |k: usize, high: f64| [feet[k][0], feet[k][1], feet[k][2] + high];
     let head = |k: usize| over(k, stances[k].neck(NECK * PIXEL[1])[2] + f64::from(Head::RADIUS));
-    let spear = rank > 1 && world.sites[id].dress.outfit().spear;
-    [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear { SPEAR } else { 0. }))]
+    let spear = |k| rank > 1 && world.sites[id].dress.of(rank, k).outfit().spear;
+    [[0, 1, 2].map(head), [0, 1, 2].map(|k| over(k, if spear(k) { SPEAR } else { 0. }))]
 }
 
 #[cfg(test)]

@@ -17,7 +17,7 @@
 #   again        ще раз (the planet), ще хід (the skill)
 #   eat, feed    їсть, годує (units), живить (drills): the pictures of the game stay
 #
-# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The galaxies are the rocks: uk-story.txt.
+# Names: Кільце, Каптур, Машина, Чиновник, Пані, Комендант. The solar systems are the rocks: uk-story.txt.
 #
 # The player is ти and has no gender: no verb in the past, no `сам`. The sides are teams: Сині, Жовті, Зелені.
 # The apostrophe is ’, quotes are « ». Between "рангом" and its number stands a blank that never breaks.
@@ -66,14 +66,21 @@ key.guide: Довідка
 key.title: Krateron
 key.play: Грати
 key.free: Вільна гра
-key.galaxies: Галактики
+key.galaxy: Галактика
 key.page-before: Раніше
 key.next-page: Далі
 key.find: Знайти
-key.size: Розмір
-key.rivals: Суперники
-key.sharp: Хитрість
 key.new: Інша
+key.small: Мала
+key.middle: Середня
+key.large: Велика
+key.land: Мета {percent}%
+key.ground: Ґрунт
+key.colours: Кольори
+seat.sharp: Хитрий {sharp}
+seat.person: Людина
+seat.none: Ніхто
+seat.ai: ШІ
 key.unit: Загін
 key.rank-up: Підвищити
 key.panels: Панелі
@@ -111,6 +118,8 @@ key.motion: Анімація
 key.speed-1: Темп 1
 key.speed-2: Темп 2
 key.speed-3: Темп 3
+key.follow: Стежити за ходом
+key.north: Північ угорі
 key.talks-once: Діалоги один раз
 key.talks-every: Діалоги щоразу
 key.unhear: Повторити діалоги
@@ -244,6 +253,9 @@ guarded.tower: Поруч стоїть вежа.
 guarded.high-tower: Поруч стоїть висока вежа.
 guarded.needs: Потрібен загін рангу {rank}.
 guarded.never: Поки є енергія, ніхто не зайде.
+fog.name: Туман
+fog.text: Твоїх тут ще не було. Загін не зайде, поки туман не розвіється.
+fog.before: Це останнє, що було видно. Загін не зайде, поки знову не побачиш це місце.
 guarded.nobody: Ніхто
 missed.name: Не туди
 missed.text: Нічого не куплено.
@@ -286,6 +298,7 @@ stuck.open: Відведи загін назад, і гра триватиме.
 rival.lost-base: {side} втратили базу
 rival.lost-base-text ore=0: Вони заснували нову базу.
 rival.lost-base-text: Чудово: частина їхньої руди твоя. Вони заснували нову базу.
+rival.lost-base-fog: Якщо вони заснували нову, то вона в тумані.
 rival.cut: {side} розрізані надвоє
 rival.cut-energy: Їм це дає ще 1 руду. Зате їхнім загонам там може забракнути енергії.
 rival.cut-ore: Кепсько: нова база дає їм ще 1 руду.
@@ -318,6 +331,12 @@ goal.take-all side=green: Забери в зелених усі клітинки
 goal.take-all side=blue: Забери в синіх усі клітинки.
 goal.take-all-others: Забери в суперників усі клітинки.
 goal.left: Лишилося {tiles}.
+goal.hold-out turns=one: Утримуй базу {turns} хід.
+goal.hold-out turns=few: Утримуй базу {turns} ходи.
+goal.hold-out: Утримуй базу {turns} ходів.
+goal.turns-left left=0: База вистояла.
+goal.turns-left: Лишилося ходів: {left}.
+wave.text: Прийде сюди наступного ходу, якщо тут нічого не стоятиме.
 
 # What was lost: "1 загін та 2 клітинки. Напав синій загін рангу 2." Not "Забрав синій ранг 2": that also means somebody took it.
 lost.name: Втрати
@@ -474,15 +493,19 @@ skill.learnt: Вивчено.
 skill.you-have: Маєш {ore}.
 skill.learn-first: Спершу вивчи: {skill}.
 skill.win-planet: Дасть планета «{planet}».
+skill.has-it: {side} її мають.
+skill.have-it: Вони її мають.
 
 gift.free: Вільна гра
 gift.size-6: Розмір 6
 gift.rivals-3: 3 суперники
 gift.sharp: Хитрість
+gift.end: Усі
 gift-text.free: Планети без назви.
 gift-text.size-6: Розмір 6 у вільній грі.
 gift-text.rivals-3: Третій суперник у вільній грі.
 gift-text.sharp: Найхитріші суперники у вільній грі.
+gift-text.end: Загони й будівлі всіх народів, у крамниці.
 
 # THE END
 end.name: {planet}:|виграли {side}
@@ -531,8 +554,8 @@ advice.ore: Твоя руда лежала без діла. Витрачай ї�
 advice.faster: Вони були швидші. Оглянь усю планету й почни з порожнього боку.
 
 # THE MAP
-map.galaxies: Галактики
-map.tap-galaxy: Твої планети: {won} з {all}. Торкнись галактики.
+map.tap-system: Твої планети: {won} з {all}. Торкнись сонячної системи.
+map.swipe: Твої планети: {won} з {all}. Гортай до інших галактик.
 map.tap-planet: Твої планети: {won} з {all}. Торкнись планети.
 map.closed: Закрито
 map.win-first: Спершу здобудь: {planets}.
@@ -542,6 +565,11 @@ map.win: Здобудь: {galaxy}
 map.win-of: Здобудь {needs} з {all}
 map.you-have: Маєш
 map.you-get: Приз
+cloud.home: Домівка
+cloud.lost: Загублені речі
+cloud.swapped: Обмін домами
+cloud.far: На відшибі
+cloud.sky: Безкрає небо
 
 # THE WEEKLY PLANET
 week.name: Планета тижня
@@ -552,11 +580,11 @@ week.ready: Сьогоднішня спроба чекає
 week.is-open: Спроба ще триває
 week.best: Твій рекорд цього тижня: {score}
 week.last: Твій рекорд минулого тижня: {score}
-week.new: Одна планета для всіх
+week.new: Мандрівна планета, одна на всіх
 week.a-day: Одна спроба на день. Зараховується найкраща.
-week.ends days=one: Кінець через {days} день.
-week.ends days=few: Кінець через {days} дні.
-week.ends: Кінець через {days} днів.
+week.ends days=one: Зникне через {days} день.
+week.ends days=few: Зникне через {days} дні.
+week.ends: Зникне через {days} днів.
 week.next hours=one: Наступна спроба через {hours} годину.
 week.next hours=few: Наступна спроба через {hours} години.
 week.next: Наступна спроба через {hours} годин.
@@ -585,6 +613,26 @@ key.store: Крамниця
 store.units: Загони
 store.buildings: Будівлі
 store.planet: Планета
+store.colours: Кольори
+colours.ice: Лід
+colours.pearl: Перламутр
+colours.moss: Мох
+colours.lava: Лава
+colours.sand: Пісок
+colours.moor: Болото
+colours.deep: Сапфір
+colours.ash: Попіл
+colours.ink: Чорнило
+colours.violet: Фіалка
+colours.rust: Іржа
+colours.brass: Латунь
+colours.copper: Мідь
+colours.rose: Троянда
+colours.bone: Кістка
+colours.mint: М’ята
+colours.ember: Жарина
+colours.garnet: Гранатовий
+store.unfit: Не для цієї поверхні
 store.buy: Купити
 store.use: Вибрати
 store.in-use: Вибрано
@@ -597,8 +645,6 @@ store.price coins=few: {coins} монети
 store.price: {coins} монет
 
 # FREE PLAY
-free.planet: Планета {number}
-free.number: За цим номером завжди та сама планета.
 free.size: Спершу її розмір.
 free.rivals: Потім скільки суперників.
 free.sharp: Далі — хитрість суперників.
@@ -615,6 +661,7 @@ guide-name.skills: Навички
 guide-name.bases: Бази
 guide-name.towers: Вежі
 guide-name.win: Перемога й поразка
+guide-name.hold-out: Вистояти
 guide.land: Загін бере одну клітинку за хід, поруч із твоєю землею. Дорогою він проходить до 4 твоїх клітинок.
 guide.ore: База дає 1 руду за хід, бур дає 2. Що більше маєш однакового, то дорожче наступне.
 guide.units: Загін рангу 1, одна смужка, бере порожню землю, чужу теж. Рангу 2, дві смужки, бере загони рангу 1, бури та бази. Рангу 3 бере ще й вежі та будь-який загін.
@@ -623,6 +670,7 @@ guide.skills: Здобута планета дає навичку назавжд
 guide.bases: Загін рангу 2 бере бази. Земля, що втратила базу або відрізана, засновує нову там, де нема загону. Якщо місця нема, ця земля гине разом із загонами.
 guide.towers: Вежа стереже свою клітинку й твої поруч: загони рангів 1 і 2 не зайдуть. Висока спиняє всіх за 3 енергії на хід. Без енергії не спинить нікого.
 guide.win: Набери землі до позначки й утримай її, зазвичай 3 ходи, або забери в суперників усі бази. Тоді вигравай або грай далі. Суперник виграє так само. Якщо далі нікому не пройти, ти програєш.
+guide.hold-out: Інколи треба вистояти: утримуй базу до кінця останнього ходу. Шкала навколо планети показує, скільки минуло. На мітку наступного ходу прийде загін суперника, якщо там буде порожньо.
 
 # WHO SPEAKS. Обруч, Каптур, the officer, the commander, Лицар and Пілот are he, the machine, the lady and Сирена she.
 who.ring: Кільце
@@ -636,6 +684,12 @@ who.siren: Сирена
 who.knight: Лицар
 who.pilot: Пілот
 who.kettle: Чайник
+who.lamp: Ліхтар
+who.bellows: Міх
+who.level: Ватерпас
+who.needle: Голка
+who.cage: Клітка
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
@@ -671,6 +725,7 @@ said.goal-land: Мета: земля {own} з {wanted}, ходи {held} з {turn
 said.goal-land turns=1: Мета: земля {own} з {wanted}
 said.goal-ore: Мета: ще {wanted} руди за один хід
 said.goal-energy: Мета: ще {wanted} енергії за один хід
+said.goal-hold-out: Мета: утримати базу, лишилося ходів {left} з {turns}
 said.can-win: Можна виграти
 said.has-it: {side} її мають
 said.costs: {ore} руди
@@ -703,9 +758,6 @@ said.gives: дає: {gift}
 said.coins: Монети, {now}
 said.page-before: Попередня сторінка
 said.next-page: Наступна сторінка
-said.size: Розмір {size}
-said.rivals: Суперники {rivals}
-said.sharp: Хитрість {sharp}
 said.number: Номер {number}
 
 page.name: Krateron

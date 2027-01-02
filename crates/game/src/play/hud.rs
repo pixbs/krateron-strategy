@@ -1,7 +1,7 @@
 //! What stands on the screen during a turn: stock, goal and pause above, keys below.
 //! A key is there only while it can be used. All in the hand of the player decides which ones.
 
-use kit::bar::Bar;
+use kit::bar::{self, Bar};
 use kit::column::{Place, finger, signed};
 use kit::key::{ALONE, Form, Key, State as Look, Touch as Held};
 use kit::motion::Flaps;
@@ -10,8 +10,8 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::store::{Stock, store};
 use kit::{Picture, Tone, motion, shape, text};
 use rules::{
-    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Skill, State, Store, TileId, apply,
-    campaign, forecast, learnable,
+    BARTER, Command, Event, Goal, Level, Purchase, Rank, Refusal, Share, Side, Skill, State, Store, TileId,
+    apply, campaign, forecast, learnable, share,
 };
 
 use super::hand::{Hand, sells};
@@ -504,8 +504,8 @@ impl View<'_> {
         let state = self.game.state();
         // On the night of a rival's turn a line of night would be lost.
         let border = if picture.sky == Tone::Night { Tone::Shade } else { Tone::Night };
-        let mut draw = |parts: &[_], goals: &[_], cut| {
-            let bar = Bar { circle, parts, goals, cut, border };
+        let mut draw = |parts: &[_], goals: &[_], cut, steps| {
+            let bar = Bar { circle, parts, goals, cut, steps, border };
             bar.draw(picture, |x, y| stage.is_sky([x, y]));
         };
         let mine = Some(colour(state, PLAYER));
@@ -515,14 +515,13 @@ impl View<'_> {
         };
         let (parts, goals) = match state.goal {
             Goal::Land { percent, .. } => {
-                let land = state.tiles.iter().filter(|tile| tile.land).count() as f64;
-                let own = |side| {
-                    let own = state.tiles.iter().filter(|tile| tile.side == Some(side)).count();
-                    own as f64 / land
-                };
+                let Share { land, sides, open } = share(state, PLAYER);
+                let land = land as f64;
+                let own = |side: Side| sides[side as usize] as f64 / land;
                 let rivals = || state.sides.iter().copied().filter(|side| *side != PLAYER);
                 let mut end = 1.0 - rivals().map(own).sum::<f64>();
-                let mut parts = vec![(own(PLAYER), mine), (end, None)];
+                let free = end - open as f64 / land;
+                let mut parts = vec![(own(PLAYER), mine), (free, None), (end, Some(bar::OPEN))];
                 let goal = (f64::from(percent) * land / 100.0).ceil() / land;
                 let mut goals = vec![(goal, mine.filter(|_| own(PLAYER) >= goal))];
                 let counts = super::rival::counts(state).map(|(side, _)| side);
@@ -535,12 +534,14 @@ impl View<'_> {
                     }
                 }
                 // Two are told apart by their ends of the bar, more of them by their cuts too.
-                return draw(&parts, &goals, state.sides.len() > 2);
+                return draw(&parts, &goals, state.sides.len() > 2, 0);
             }
             Goal::Ore(wanted) => fills(wanted, self.comes().ore),
             Goal::Energy(wanted) => fills(wanted, self.comes().energy),
+            Goal::Hold(turns) => fills(turns as i32, state.turn.min(turns) as i32),
         };
-        draw(&parts, &goals, false);
+        let steps = if let Goal::Hold(turns) = state.goal { turns } else { 0 };
+        draw(&parts, &goals, false, steps);
     }
 
     /// What the next end of the player's turn brings to all realms together.

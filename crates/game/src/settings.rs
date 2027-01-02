@@ -39,6 +39,10 @@ enum Item {
     Music,
     Motion,
     Rival,
+    /// The camera goes along with the rivals.
+    Follow,
+    /// North comes up again, or the planet is a free ball.
+    North,
     Language,
     /// Once, or at every visit.
     Talks,
@@ -73,31 +77,31 @@ type Cell = [i32; 2];
 /// A key and its places on the grid, upright and lying.
 type Seat = (Item, Group, [Cell; 2]);
 
-/// Lying, the keys of the game stand behind this half step.
-const GRID_GAP: i32 = 8;
-
 /// All keys but the star as Tab goes through them.
-const KEYS: [Seat; 9] = [
-    (Item::Sound, Group::Picture, [[0, 0], [0, 0]]),
-    (Item::Music, Group::Picture, [[0, 2], [0, 2]]),
-    (Item::Motion, Group::Picture, [[0, 4], [0, 4]]),
-    (Item::Rival, Group::Picture, [[0, 6], [0, 6]]),
-    (Item::Language, Group::Words, [[1, 1], [1, 1]]),
-    (Item::Talks, Group::Words, [[1, 3], [1, 3]]),
-    (Item::Unhear, Group::Words, [[1, 5], [1, 5]]),
-    (Item::Anew, Group::Game, [[2, 2], [0, 10]]),
-    (Item::Privacy, Group::About, [[2, 4], [1, 9]]),
+const KEYS: [Seat; 11] = [
+    (Item::Sound, Group::Picture, [[0, 0], [0, 1]]),
+    (Item::Music, Group::Picture, [[0, 2], [0, 3]]),
+    (Item::Motion, Group::Picture, [[0, 4], [0, 5]]),
+    (Item::Language, Group::Words, [[1, 1], [0, 9]]),
+    (Item::Talks, Group::Words, [[1, 3], [0, 11]]),
+    (Item::Unhear, Group::Words, [[1, 5], [0, 13]]),
+    (Item::Rival, Group::Game, [[2, 0], [1, 0]]),
+    (Item::Follow, Group::Game, [[2, 2], [1, 2]]),
+    (Item::North, Group::Game, [[2, 4], [1, 4]]),
+    (Item::Anew, Group::Game, [[2, 6], [1, 6]]),
+    (Item::Privacy, Group::About, [[0, 6], [1, 10]]),
 ];
 
 /// The same on a device with a [`Service`].
 fn keys(service: Option<Service>) -> Vec<Seat> {
     let Some(service) = service else { return KEYS.into() };
-    let [before @ .., _, _] = KEYS;
-    let more = [
-        (Item::Service(service), Group::Game, [[2, 0], [0, 10]]),
-        (Item::Anew, Group::Game, [[2, 2], [0, 12]]),
-        (Item::Privacy, Group::About, [[2, 6], [1, 11]]),
-    ];
+    let [mut before @ .., privacy] = KEYS;
+    // Upright it is the fourth in the row of the words: no room to stand half a key beside.
+    before
+        .iter_mut()
+        .filter(|(_, group, _)| *group == Group::Words)
+        .for_each(|(.., [[_, half], _])| *half -= 1);
+    let more = [(Item::Service(service), Group::About, [[1, 6], [1, 8]]), privacy];
     before.into_iter().chain(more).collect()
 }
 
@@ -129,6 +133,9 @@ impl Item {
                 2 => ("fast-2", word!("key.speed-2"), true),
                 3.. => ("fast-3", word!("key.speed-3"), true),
             },
+            Item::Follow if settings.follow => ("follow", word!("key.follow"), true),
+            Item::Follow => ("follow-off", word!("key.follow"), false),
+            Item::North => ("north", word!("key.north"), settings.north),
             Item::Language => ("language", word!("key.language"), true),
             Item::Talks if settings.retold => ("talk", word!("key.talks-every"), true),
             Item::Talks => ("talk-once", word!("key.talks-once"), true),
@@ -153,6 +160,8 @@ impl Item {
             Item::Sound => named!("key.sound"),
             Item::Music => named!("key.music"),
             Item::Motion => named!("key.motion"),
+            Item::Follow => named!("key.follow"),
+            Item::North => named!("key.north"),
             Item::Service(service) => Named::new("", service.name()),
             Item::Unhear if state == State::Dear => return word!("said.unheard").into(),
             Item::Privacy => return word!("pause.privacy").into(),
@@ -168,6 +177,8 @@ impl Item {
             Item::Music => &[word!("key.music")],
             Item::Motion => &[word!("key.motion")],
             Item::Rival => &[word!("key.speed-1"), word!("key.speed-2"), word!("key.speed-3")],
+            Item::Follow => &[word!("key.follow")],
+            Item::North => &[word!("key.north")],
             Item::Language => &[word!("key.language")],
             Item::Talks => &[word!("key.talks-once"), word!("key.talks-every")],
             Item::Unhear => &[word!("key.unhear")],
@@ -198,17 +209,22 @@ struct Plan {
 impl Plan {
     fn of(zones: &Zones, service: Option<(Service, Player)>) -> Self {
         let plan = Self::laid(zones, service, false);
-        // Lying, long words get the free place between the groups.
-        let is_tight = service.is_some() && !zones.upright && plan.is_tight;
-        if is_tight { Self::laid(zones, service, true) } else { plan }
+        // Lying, long words get the free places between the groups.
+        if plan.is_tight && !zones.upright { Self::laid(zones, service, true) } else { plan }
     }
 
     fn laid(zones: &Zones, service: Option<(Service, Player)>, close: bool) -> Self {
         let star = places(zones, Main::Outside(1), Row::None, &Told::default()).main[0];
         let lying = usize::from(!zones.upright);
-        let seats = keys(service.map(|(service, _)| service)).into_iter();
-        let nearer = |[row, half]: Cell| [row, if close && half > GRID_GAP { half - 2 } else { half }];
-        let keys: Vec<_> = seats.map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
+        let seats = keys(service.map(|(service, _)| service));
+        let cells: Vec<Cell> = seats.iter().map(|(.., cells)| cells[lying]).collect();
+        let nearer = |[row, half]: Cell| {
+            let before = cells.iter().filter(|[one, at]| *one == row && *at < half).count() as i32;
+            // The star has the end of the lower row, so the upper one stands to the right.
+            if close { [row, 2 * before + 1 - row] } else { [row, half] }
+        };
+        let keys: Vec<_> =
+            seats.into_iter().map(|(item, group, cells)| (item, group, nearer(cells[lying]))).collect();
         // Rows, and half steps from the first key to the last.
         let rows = keys.iter().map(|(.., [row, _])| row + 1).max().unwrap_or(0);
         let span = keys.iter().map(|(.., [_, half])| *half).max().unwrap_or(0);
@@ -219,15 +235,20 @@ impl Plan {
         let pairs = || keys.iter().filter_map(|(item, _, cell)| Some((*item, beside(*cell)?)));
         let pair = |(one, other)| (wide(one) + wide(other) + 1) / 2;
 
-        // Lying, the star stands to the right of all.
-        let (width, edge) = if zones.upright { (zones.width, 6) } else { (star[0] + 12, 10) };
+        // Lying, the star stands to the right of all, but close only to the right of the lower row.
+        let (width, edge) = match () {
+            () if zones.upright => (zones.width, 6),
+            () if close => (star[0] + 32, 8),
+            () => (star[0] + 12, 8),
+        };
         // The widest row of a word that is broken in any case.
         let least_row = |item: Item| {
             let (first, second) = text::whole(item.widest(), 0);
             text::width(first, false).max(second.map_or(0, |row| text::width(row, false)))
         };
-        // The name of a service takes no room from the others.
-        let of_end = |item: Item| if matches!(item, Item::Service(_)) { least_row(item) } else { wide(item) };
+        // The name of a service takes no room from the others, nor do the words of Start anew.
+        let breaks = |item: Item| matches!(item, Item::Service(_) | Item::Anew);
+        let of_end = |item: Item| if breaks(item) { least_row(item) } else { wide(item) };
         let end =
             |half| keys.iter().filter(|(.., [_, at])| *at == half).map(|(item, ..)| of_end(*item)).max();
         // Lying the last word has room above the star.
@@ -236,8 +257,9 @@ impl Plan {
         let most = (width - 2 * edge - ends) * 2 / span;
         // Even, or half a step loses a pixel.
         let apart = (pairs().map(pair).max().unwrap_or(0) + AIR + 1).max(APART).min(most) / 2 * 2;
-        // At the edge of the screen the name of a service breaks in any case.
-        let at_edge = || keys.iter().filter(|(.., [_, half])| *half == 0).map(|(item, ..)| *item);
+        // At the edge of the screen they break in any case.
+        let is_edge = |half: i32| half == 0 || zones.upright && half == span;
+        let at_edge = || keys.iter().filter(|(.., [_, half])| is_edge(*half)).map(|(item, ..)| *item);
         let names = at_edge().filter(|item| of_end(*item) < wide(*item));
         let apart = names.map(|item| (wide(item) + LEAST - 1) / 2 * 2).fold(apart, i32::min);
         let place = apart - LEAST;
@@ -288,7 +310,8 @@ impl Plan {
 
         let head = |group: Group| {
             let own = || keys.iter().filter(|(_, one, _)| *one == group).map(|(.., cell)| *cell);
-            let ([line, left], [_, right]) = (own().min()?, own().max()?);
+            let [line, left] = own().min()?;
+            let [_, right] = own().filter(|[row, _]| *row == line).max()?;
             Some((group.head(), [(x(left) + x(right)) / 2, y(line)]))
         };
         let key = |(item, _, [line, half]): (Item, Group, Cell)| {
@@ -348,6 +371,8 @@ impl Page {
             Item::Motion => settings.motion = Some(still),
             Item::Talks => settings.retold = !settings.retold,
             Item::Rival => settings.rival = settings.rival % 3 + 1,
+            Item::Follow => settings.follow = !settings.follow,
+            Item::North => settings.north = !settings.north,
         }
         shared.settle();
         shared.output.save = Some(shared.save.to_string());
@@ -538,6 +563,8 @@ pub(crate) const SCENES: &[Scene] = &[
             music: false,
             motion: Some(false),
             rival: 3,
+            follow: false,
+            north: true,
             language: None,
             retold: true,
             service: None,
@@ -603,14 +630,23 @@ mod tests {
             game.input(Input::Key(key));
             game.frame(0.02).save.unwrap_or_default()
         };
-        let mut lines = ["sound on", "music on", "motion system", "rival 1"];
-        for (at, words) in ["sound off", "music off", "motion off", "rival 2"].into_iter().enumerate() {
-            press(Key::Next);
+        let mut lines = ["sound on", "music on", "motion system", "rival 1", "follow on", "north off"];
+        // So many keys further on, and its line.
+        let changed = [
+            (1, 0, "sound off"),
+            (1, 1, "music off"),
+            (1, 2, "motion off"),
+            (4, 3, "rival 2"),
+            (1, 4, "follow off"),
+            (1, 5, "north on"),
+        ];
+        for (on, at, words) in changed {
+            (0..on).for_each(|_| _ = press(Key::Next));
             lines[at] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
-        for words in ["rival 3", "rival 1"] {
-            lines[3] = words;
+        for words in ["north off", "north on"] {
+            lines[5] = words;
             assert!(press(Key::Accept).starts_with(&lines.join("\n")), "{words}");
         }
     }
@@ -738,10 +774,12 @@ mod tests {
                 "Sound on",
                 "Music on",
                 "Motion off",
-                "Speed 1",
                 "Language",
                 "Talks once",
                 word!("said.unheard"),
+                "Speed 1",
+                "Follow rivals on",
+                "North up off",
                 "Start anew",
                 "Privacy policy",
                 "Back",
@@ -773,12 +811,12 @@ mod tests {
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();
-        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
+        assert_eq!(links, [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 1]);
         tap(&mut game, "Privacy");
         assert_eq!((game.link(), game.link()), (Some("https://krateron.com/privacy"), None));
         assert_eq!(game.frame(0.1).save, None);
         assert!(names(&game) == before && game.picture().tones == picture);
-        (0..9).for_each(|_| game.input(Input::Key(Key::Next)));
+        (0..11).for_each(|_| game.input(Input::Key(Key::Next)));
         assert_eq!(game.said(), format!("Privacy policy\nSettings\n{}", version()));
         game.input(Input::Key(Key::Accept));
         assert_eq!(game.link(), Some(PRIVACY));

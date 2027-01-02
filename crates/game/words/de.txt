@@ -7,7 +7,7 @@
 #   Lady       Dame                  Commander  Kommandant
 #   Siren      Sirene, `sie`         Knight     Ritter             Pilot  Pilot
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tuff, Obsidian, Bleiglanz (galena), Bernstein (amber), Feuerstein (flint), Granit
 #
 # One word for one thing:
@@ -78,15 +78,22 @@ key.guide: Hilfe
 key.title: Krateron
 key.play: Spielen
 key.free: Freies Spiel
-key.galaxies: Galaxien
+key.galaxy: Galaxie
 # A page: Vorige, Nächste.
 key.page-before: Vorige
 key.next-page: Nächste
 key.find: Suchen
-key.size: Größe
-key.rivals: Gegner
-key.sharp: Schläue
 key.new: Neu
+key.small: Klein
+key.middle: Mittel
+key.large: Groß
+key.land: Land {percent} %
+key.ground: Boden
+key.colours: Farben
+seat.sharp: Schläue {sharp}
+seat.person: Mensch
+seat.none: Niemand
+seat.ai: KI
 key.unit: Einheit
 key.rank-up: Befördern
 key.panels: Solar
@@ -124,6 +131,8 @@ key.motion: Bewegt
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Gegnern folgen
+key.north: Norden oben
 key.talks-once: Dialoge einmal
 key.talks-every: Dialoge jedes Mal
 key.unhear: Nochmal hören
@@ -247,6 +256,9 @@ guarded.tower: Daneben steht ein Turm.
 guarded.high-tower: Daneben steht ein Hochturm.
 guarded.needs: Hier brauchst du einen Rang {rank}.
 guarded.never: Solange er Energie hat, kommt niemand hinein.
+fog.name: Nebel
+fog.text: Hier war noch niemand. Erst ohne Nebel kann eine Einheit hin.
+fog.before: So sah es zuletzt aus. Keine Einheit geht hin, bevor du es wieder siehst.
 guarded.nobody: Niemand
 missed.name: Daneben
 missed.text: Es wurde nichts gekauft.
@@ -280,6 +292,7 @@ stuck.open: Zieh eine Einheit zurück, dann geht es weiter.
 rival.lost-base: {side}: Basis weg
 rival.lost-base-text ore=0: Sie gründen eine neue.
 rival.lost-base-text: Gut: Ein Teil vom Erz gehört dir. Sie gründen eine neue.
+rival.lost-base-fog: Falls sie eine neue haben, dann im Nebel.
 rival.cut: {side} ist geteilt
 rival.cut-energy: 1 Erz mehr für sie. Gut, wenn dort ihre Einheiten erlöschen.
 rival.cut-ore: Schlecht für dich: Die neue Basis gibt ihnen 1 Erz mehr.
@@ -298,6 +311,11 @@ goal.take-all: Nimm {side} jedes Feld ab.
 goal.take-all-others: Nimm den anderen jedes Feld ab.
 goal.left: Noch {tiles} Felder.
 goal.left tiles=1: Noch {tiles} Feld.
+goal.hold-out: Halte eine Basis {turns} Züge lang.
+goal.turns-left left=0: Du hast durchgehalten.
+goal.turns-left left=one: Noch {left} Zug.
+goal.turns-left: Noch {left} Züge.
+wave.text: Kommt im nächsten Zug hierher, außer es steht dann schon etwas da.
 
 # "Deine Verluste: 1 Einheit und 2 Felder. Das war Rang 2 von Blau."
 lost.name: Deine Verluste
@@ -411,15 +429,19 @@ skill.learnt: Gelernt.
 skill.you-have: Du hast {ore}.
 skill.learn-first: Lerne erst {skill}.
 skill.win-planet: Gewinne dafür: {planet}.
+skill.has-it: {side} kann es.
+skill.have-it: Sie können es.
 
 gift.free: Frei
 gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
 gift.sharp: Schlau
+gift.end: Alle
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
 gift-text.sharp: Die schlausten Gegner im freien Spiel.
+gift-text.end: Einheiten und Gebäude aller Völker, im Shop.
 
 # THE END of a match
 end.name: {planet}|gehört {side}
@@ -452,9 +474,8 @@ advice.ore: Du hast dein Erz gespart. Im Lager nützt es nichts.
 advice.faster: Der Gegner war schneller. Sieh dir den ganzen Planeten an und nimm zuerst die leere Seite.
 
 # THE MAP
-map.galaxies: Galaxien
-map.tap-galaxy won=1: {won} von {all} Planeten gehört dir. Tipp auf eine Galaxie.
-map.tap-galaxy: {won} von {all} Planeten gehören dir. Tipp auf eine Galaxie.
+map.tap-system: Du hast {won} von {all} Planeten. Tipp auf ein Sonnensystem.
+map.swipe: Du hast {won} von {all} Planeten. Wisch zu anderen Galaxien.
 map.tap-planet won=1: {won} von {all} Planeten gehört dir. Tipp auf einen Planeten.
 map.tap-planet: {won} von {all} Planeten gehören dir. Tipp auf einen Planeten.
 map.closed: Gesperrt
@@ -465,6 +486,11 @@ map.win: Gewinne {galaxy}
 map.win-of: Gewinne {needs} von {all}
 map.you-have: Du hast
 map.you-get: Belohnung
+cloud.home: Heimat
+cloud.lost: Verlorene Dinge
+cloud.swapped: Häusertausch
+cloud.far: Weit draußen
+cloud.sky: Offener Himmel
 
 # THE WEEKLY PLANET
 week.name: Wochenplanet
@@ -474,10 +500,10 @@ week.ready: Versuch für heute bereit
 week.is-open: Ein Versuch ist offen
 week.best: Dein Rekord diese Woche: {score}
 week.last: Dein Rekord letzte Woche: {score}
-week.new: Derselbe Planet für alle
+week.new: Ein Wanderplanet, derselbe für alle
 week.a-day: Ein Versuch am Tag. Die beste Punktzahl zählt.
-week.ends days=one: Endet in {days} Tag.
-week.ends: Endet in {days} Tagen.
+week.ends days=one: In {days} Tag ist er fort.
+week.ends: In {days} Tagen ist er fort.
 week.next hours=one: Nächster Versuch in {hours} Stunde.
 week.next: Nächster Versuch in {hours} Stunden.
 week.open ago=0: Der Versuch von heute ist noch offen.
@@ -503,6 +529,26 @@ key.store: Shop
 store.units: Einheiten
 store.buildings: Gebäude
 store.planet: Planet
+store.colours: Farben
+colours.ice: Eis
+colours.pearl: Perlmutt
+colours.moss: Moos
+colours.lava: Lava
+colours.sand: Sand
+colours.moor: Moor
+colours.deep: Tiefblau
+colours.ash: Asche
+colours.ink: Tinte
+colours.violet: Violett
+colours.rust: Rost
+colours.brass: Messing
+colours.copper: Kupfer
+colours.rose: Rose
+colours.bone: Knochen
+colours.mint: Minze
+colours.ember: Glut
+colours.garnet: Granatrot
+store.unfit: Passt nicht zu diesem Boden
 store.buy: Kaufen
 store.use: Wählen
 store.in-use: Gewählt
@@ -512,8 +558,6 @@ store.short: {coins} Münzen fehlen
 store.price coins=one: {coins} Münze
 store.price: {coins} Münzen
 
-free.planet: Planet {number}
-free.number: Diese Nummer ergibt immer diesen Planeten.
 free.size: Zuerst seine Größe.
 free.rivals: Dann, wie viele Gegner.
 free.sharp: Dann, wie schlau sie sind.
@@ -530,6 +574,7 @@ guide-name.skills: Techniken
 guide-name.bases: Basen
 guide-name.towers: Türme
 guide-name.win: Sieg und Niederlage
+guide-name.hold-out: Durchhalten
 guide.land: Eine Einheit nimmt 1 Feld pro Zug, direkt neben deinem Land. Vorher geht sie bis zu 4 Felder durch dein eigenes.
 guide.ore: Deine Basis gibt 1 Erz pro Zug, ein Bohrer 2. Alles kostet mehr, je mehr du davon hast.
 guide.units: Rang 1, ein Strich, nimmt leeres Land, auch vom Gegner. Rang 2, zwei Striche, nimmt Rang 1, Bohrer und Basen. Rang 3 nimmt auch Türme und jede Einheit.
@@ -538,6 +583,7 @@ guide.skills: Ein gewonnener Planet gibt dir eine Technik, für immer. In einer 
 guide.bases: Rang 2 kann eine Basis nehmen. Land ohne Basis gründet eine neue, wo keine Einheit steht. Geht das nicht, ist alles verloren, auch die Einheiten.
 guide.towers: Ein Turm bewacht sein Feld und deine Felder daneben: Rang 1 und 2 bleiben draußen. Ein Hochturm hält alle auf, für 3 Energie pro Zug. Ohne Energie hält er niemanden auf.
 guide.win: Halte Land bis zum Strich, meist 3 Züge lang, oder nimm alle Basen der Gegner. Dann gewinne oder spiel weiter. Du verlierst ohne Basis, oder wenn ein Gegner gewinnt. Kommt keiner weiter, verlierst du.
+guide.hold-out: Manchmal reicht es, eine Basis bis zum Schluss zu halten. Der Balken um den Planeten zeigt, wie viele Züge vorbei sind. Ist ein markiertes Feld leer, kommt dort nächsten Zug eine Einheit der Gegner.
 
 # WHO SPEAKS
 who.ring: Ring
@@ -551,6 +597,12 @@ who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
 who.kettle: Teekessel
+who.lamp: Laterne
+who.bellows: Blasebalg
+who.level: Wasserwaage
+who.needle: Nadel
+who.cage: Käfig
+who.plug: Stecker
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}
@@ -592,6 +644,7 @@ said.goal-land: Ziel: {own} von {wanted} Feldern, {held} von {turns} Zügen geha
 said.goal-land turns=1: Ziel: {own} von {wanted} Feldern
 said.goal-ore: Ziel: {wanted} Erz mehr in einem Zug
 said.goal-energy: Ziel: {wanted} Energie mehr in einem Zug
+said.goal-hold-out: Ziel: Halte eine Basis {turns} Züge lang, noch {left}
 said.can-win: Du kannst gewinnen
 said.has-it: {side} kann es
 said.costs: {ore} Erz
@@ -624,9 +677,6 @@ said.gives: gibt {gift}
 said.coins: Münzen, {now}
 said.page-before: Vorige Seite
 said.next-page: Nächste Seite
-said.size: Größe {size}
-said.rivals: Gegner {rivals}
-said.sharp: Schläue {sharp}
 said.number: Nummer {number}
 
 # The web page

@@ -1,9 +1,12 @@
-//! The rivals. A choice depends only on the state, the rival and the seed, never on the match's own random.
+//! The rivals. A choice depends only on what the side knows of the state, the rival and the seed, never on the match's
+//! own random.
 
 mod skill;
 mod value;
 
-use rules::{Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, guard, legal, steps};
+use rules::{
+    Command, Cover, Logic, Random, Rank, Rival, Skill, State, TileId, apply, gate, guard, known, legal, steps,
+};
 
 use crate::value::{EVEN, closes, value};
 
@@ -36,6 +39,8 @@ impl Mind {
 
     /// The next command, `End` when the turn is over. Each is applied before the next is asked for.
     pub fn choose(&mut self, state: &State) -> Command {
+        // In fog it thinks about no more than it has seen: R-FOG-03.
+        let state = &*known(state, state.side);
         match self.rival.logic {
             Logic::Still => Command::End,
             Logic::Random => self.any(state),
@@ -49,6 +54,15 @@ impl Mind {
             legal(state).into_iter().partition(|&command| attacks(state, command));
         if rest.is_empty() {
             return Command::End;
+        }
+        // Once a turn one of his units goes through a gate: who sees it knows what the towers are for.
+        let through = |command: &Command| match *command {
+            Command::Move { from, to } => gate(state, from, to, state.side).is_some(),
+            _ => false,
+        };
+        let gates: Vec<Command> = rest.iter().copied().filter(through).collect();
+        if !gates.is_empty() && !std::mem::replace(&mut self.moved, true) {
+            return self.random.pick(&gates);
         }
         let attack = !attacks.is_empty() && self.random.chance(self.rival.hostility);
         self.random.pick(if attack { &attacks } else { &rest })
@@ -248,6 +262,25 @@ mod tests {
             state = apply(&state, Command::End).unwrap().0;
         }
         false
+    }
+
+    #[test]
+    fn who_plays_at_random_goes_through_a_gate_once_a_turn() {
+        let text = "level 1\nplanet 4\nland 0-60 100-101\nallow unit\nskills blue tower high gate\nlearnt blue tower high gate
+            rival blue random hostility 40\nred 100-101\nblue 0-60\nbase 0 100\ntower 4 38\nred rank1 101\nblue rank1 3";
+        let state = apply(&read_levels(text).unwrap().remove(0).first, Command::End).unwrap().0;
+        for seed in 0..20 {
+            let (mut state, mut mind) = (state.clone(), Mind::new(&state, rival(40, Logic::Random), seed));
+            let mut through = 0;
+            while state.side == Side::Blue {
+                let command = mind.choose(&state);
+                if let Command::Move { from, to } = command {
+                    through += u32::from(gate(&state, from, to, Side::Blue).is_some());
+                }
+                state = apply(&state, command).unwrap().0;
+            }
+            assert!(through >= 1, "seed {seed}");
+        }
     }
 
     #[test]

@@ -9,7 +9,7 @@
 #   Ring       Çember. Not "Halka": that is also "to the people", and Ring speaks of "halkımız"
 #   Hood       Kukuleta, he                 Machine    Makine
 #   Officer    Memur, the same at both counters           Lady  Hanımefendi       Commander  Komutan
-#   Galaxies   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Sileks (çakmak taşı is too wide for the map), Granit
+#   Solar systems   the everyday names of the rocks: Tüf, Obsidyen, Galen, Kehribar, Sileks (çakmak taşı is too wide for the map), Granit
 #   leader     lider                        the owners who left the machines: sakinler
 #   Kukuleta says "sen" to everybody, at a counter too.
 

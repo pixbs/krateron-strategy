@@ -13,6 +13,11 @@ planet.31.rival.1.ring: Blau nimmt auch Land. Sei schneller: Halte 9 von 14 Feld
 planet.31.warn.1.ring: Blau hat fast genug. Nimm Blau Land ab, und zwar jetzt.
 planet.31.win.1.ring: Der erste Planet ist zurück. Ab jetzt kannst du Rang 2 lernen.
 planet.31.win.2.ring: Noch zwei. Jetzt wissen sie, dass wir kommen.
+planet.31.again.1.ring: Noch einmal der erste Planet. Wo du tippen musst, weißt du ja.
+planet.31.hardstart.1.ring: Gut, du bist wach. Diesmal ist auch Blau wach.
+planet.31.hardstart.2.ring: Ein paar von hier sind zum blauen Licht zurückgekehrt. Rot steht ihnen nicht, sagen sie.
+planet.31.hardstart.3.ring: Sie beginnen mit mehr Land und einer Einheit mehr. Wir haben mehr Erz mitgebracht.
+planet.31.visit.1.ring: Alle Lichter sind wieder rot.|Eins blinkt blau. Gewohnheit.
 
 planet.32: Das Tor ist zu
 planet.32.card: Blaus Bohrer versperrt das Tor.|Unterm Eis schlafen Solarzellen.
@@ -30,6 +35,10 @@ planet.32.hold.2.ring: Halte es noch {turns} Züge, dann gewinnst du.
 planet.32.founds.1.ring: Diese Basis hat niemand gebaut. Auf Land ohne Basis entsteht von selbst eine, auch auf deinem.
 planet.32.win.1.ring: Unter diesem Eis schliefen Solarzellen. Sie machen zwei Einheiten satt. Nimm sie mit.
 planet.32.win.2.ring: Ein paar Einheiten von Blau sind zu uns gekommen. Sie sind den Streit leid.
+planet.32.again.1.ring: Wieder das Tor. Es ist genauso zu wie beim ersten Mal. Rang 2 öffnet es noch immer.
+planet.32.hardstart.1.ring: Die Einheiten, die zu uns gekommen sind, haben sich ausgeruht. Jetzt sind sie wieder bei Blau, samt unserem Bohrer.
+planet.32.hardstart.2.ring: Das Tor ist also wieder zu, und wir haben kaum Erz. Aber Rang 2 kannst du von Anfang an.
+planet.32.visit.1.ring: Wer zu uns kam, schläft jetzt,|wo die Solarzellen schliefen.
 
 planet.33: Blaus Anführer
 planet.33.card: Hier sitzt Blaus Anführer.|Seine Basis fällt oder deine.
@@ -41,3 +50,8 @@ planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht pr
 planet.33.win.1.ring: Basalt ist wieder ein einziges Volk. Der Bohrer gehört dir.
 planet.33.win.2.ring: Der Anführer von Blau hat um Arbeit gebeten. Ich habe gesagt: „Zähl die Felsnadeln.“
 planet.33.win.3.ring: Eine Nachricht. Jemand namens Kapuze. Es sei dringend, sagt er, und sehr traurig.
+planet.33.again.1.ring: Als du kamst, hat Blaus Anführer aufgesehen und sich verzählt. Das ist deine Schuld, sagt er.
+planet.33.hardstart.1.ring: Blaus Anführer zählt keine Felsnadeln mehr. Sie wachsen hinter seinem Rücken, sagt er.
+planet.33.hardstart.2.ring: Jetzt will er seine alte Arbeit zurück. Er kann Rang 2, und eine seiner Einheiten hat ihn schon.
+planet.33.hardstart.3.ring: Diesmal musst du genug Land 3 Züge lang halten.
+planet.33.visit.1.ring: Blaus Anführer zählt.|Die Felsnadeln sind schneller.

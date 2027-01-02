@@ -213,7 +213,7 @@ impl Page {
                 rows
             }
             Page::Systems { talks } => {
-                let system = |(system, galaxy): (usize, &Galaxy)| {
+                let system = |(system, galaxy): (usize, &'static Galaxy)| {
                     let more = if talks { String::new() } else { won(&galaxy.planets) };
                     row(story::galaxy(galaxy), more, Act::Open(Page::Planets { system, talks }))
                 };
@@ -235,9 +235,13 @@ impl Page {
             }
             Page::Talks { planet, .. } => {
                 let planet = &planets()[planet];
-                let talk =
-                    |(hard, moment, who)| row(moment, who, Act::Talk { level: planet.id, hard, moment });
-                talks(planet).into_iter().map(talk).collect()
+                let all = talks(planet);
+                // Two columns on a phone have room for the moment, not for who speaks.
+                let who = |who: String| if all.len() > COLUMN { String::new() } else { who };
+                let talk = |(hard, moment, name): (bool, &'static str, String)| {
+                    row(moment, who(name), Act::Talk { level: planet.id, hard, moment })
+                };
+                all.iter().cloned().map(talk).collect()
             }
         }
     }

@@ -65,6 +65,7 @@ const PARTS: &[Scene] = &[
     ("squads-rank", || Box::new(Still(|picture| strips(picture, &[(2, Pose::Growing), (3, Pose::Growing)])))),
     ("squads-lost", || Box::new(Still(|picture| strips(picture, &[(3, struck), (3, dark)])))),
     ("character-ring", || Moods::of(Who::Ring)),
+    ("character-other", || Moods::of(Who::Other)),
     ("character-pilot", || Moods::of(Who::Pilot)),
     ("character-hood", || Moods::of(Who::Hood)),
     ("character-siren", || Moods::of(Who::Siren)),
@@ -75,6 +76,12 @@ const PARTS: &[Scene] = &[
     ("character-ticket", || Moods::of(Who::Ticket)),
     ("character-harp", || Moods::of(Who::Harp)),
     ("character-kettle", || Moods::of(Who::Kettle)),
+    ("character-lamp", || Moods::of(Who::Lamp)),
+    ("character-bellows", || Moods::of(Who::Bellows)),
+    ("character-level", || Moods::of(Who::Level)),
+    ("character-needle", || Moods::of(Who::Needle)),
+    ("character-cage", || Moods::of(Who::Cage)),
+    ("character-plug", || Moods::of(Who::Plug)),
 ];
 
 fn all() -> impl Iterator<Item = &'static Scene> {
@@ -83,7 +90,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         title::SCENES,
         map::SCENES,
         crate::store::SCENES,
-        free::SCENES,
+        crate::tabs::SCENES,
         guide::SCENES,
         languages::SCENES,
         settings::SCENES,
@@ -98,6 +105,7 @@ fn all() -> impl Iterator<Item = &'static Scene> {
         play::skills::SCENES,
         play::motion::SCENES,
         play::rival::SCENES,
+        play::fog::SCENES,
         play::lost::SCENES,
         play::pause::SCENES,
         play::people::SCENES,
@@ -691,7 +699,7 @@ fn stores(picture: &mut Picture) {
         (&[(0.6, Some(0))], &[(1.0, None)], Tone::Night),
     ];
     for (parts, goals, border) in bars {
-        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, border };
+        let bar = Bar { circle: [110.0, 125.0, 108.0], parts, goals, cut: parts.len() > 4, steps: 0, border };
         cells.put(220, 90, |cell| bar.draw(cell, |_, _| true));
     }
 }

@@ -16,7 +16,7 @@ use planet::build::moving::{LEAVES, Move};
 use planet::build::run::{Goes, Times};
 use planet::build::world::{Pose, Unit};
 use rules::{
-    Command, Cover, Event, HARVEST, Purchase, Rank, SALVAGE, Side, Skill, State, Store, TileId, apply,
+    Command, Cover, Event, HARVEST, Purchase, Rank, SALVAGE, Side, Skill, State, Store, TileId, apply, gate,
     neighbours, realm, steps,
 };
 
@@ -32,6 +32,10 @@ const LOST: Pose = Pose::Breaking { done: false, picture: 0 };
 const GONE: Pose = Pose::Out { done: false, picture: 0 };
 /// Less motion: the end is there at once and flashes for so many pictures.
 const FLASH: u32 = 2;
+/// Through a gate a unit sinks beside a tower that lights up, its light flies to the other one, and it comes up there.
+const SINKS: u32 = 4;
+const FLIES: u32 = 3;
+const GATE: u32 = 2 * SINKS + FLIES;
 /// One hop of the ore that a harvest brings.
 const HOP: u32 = 5;
 
@@ -83,13 +87,15 @@ impl Motion {
         new.strikes = strikes(events);
         let target =
             events.iter().find_map(|e| if let Event::Moved { to, .. } = e { Some(*to) } else { None });
-        let walk = events.iter().find_map(|event| match event {
-            Event::Moved { from, to, unit } => {
-                Some(Times::of(way(before, *from, *to, unit.side).len(), new.strikes))
-            }
+        let moved = events.iter().find_map(|event| match event {
+            Event::Moved { from, to, unit } => Some((*from, *to, unit.side)),
             _ => None,
         });
-        let start = walk.map_or(0, Times::all);
+        let is_gate = moved.is_some_and(|(from, to, side)| gate(before, from, to, side).is_some());
+        let walk = moved
+            .filter(|_| !is_gate)
+            .map(|(from, to, side)| Times::of(way(before, from, to, side).len(), new.strikes));
+        let start = if is_gate { GATE } else { walk.map_or(0, Times::all) };
         // What meets on a tile comes one after the other, all else at the same time.
         let mut free: HashMap<TileId, u32> = HashMap::new();
         for event in events {
@@ -324,6 +330,25 @@ impl Motion {
         // The last picture is the one after the movement.
         let share = part(act.to - act.from + 1);
         match *event {
+            Event::Moved { from, to, unit } if let Some(towers) = gate(&self.before, from, to, unit.side) => {
+                state.tiles[from].unit = None;
+                let all = pictures(Pose::Rising(0));
+                let rises = |left: u32| Pose::Rising((left * all / SINKS).saturating_sub(1) as u8);
+                let lit = |at, i: u32| Move::Claim { at, share: f64::from(i + 1) / f64::from(SINKS) };
+                match i {
+                    ..SINKS => moves.extend([stand(from, unit.rank, rises(SINKS - i)), lit(towers[0], i)]),
+                    _ if i < SINKS + FLIES => moves.push(Move::Fly {
+                        from: towers[0],
+                        to: towers[1],
+                        side: colour(&self.before, unit.side) + 1,
+                        share: 1.3 * f64::from(i - SINKS + 1) / f64::from(FLIES) - 0.1,
+                    }),
+                    _ => {
+                        let i = i - SINKS - FLIES;
+                        moves.extend([stand(to, unit.rank, rises(i + 1)), lit(towers[1], i)]);
+                    }
+                }
+            }
             Event::Moved { from, to, unit } => {
                 state.tiles[from].unit = None;
                 let way = way(&self.before, from, to, unit.side);
@@ -629,6 +654,30 @@ mod tests {
         }
         // All but the turn and the end of the game, which the planet does not show.
         assert_eq!(kinds.len(), 15);
+    }
+
+    #[test]
+    fn through_a_gate_a_unit_sinks_at_one_tower_and_comes_up_at_the_other() {
+        let text = "level 1\nplanet 4\nland 0-60 100\nskills tower high gate\nlearnt red tower high gate
+            rival blue greedy hostility 0\nred 0-60\nblue 100\nbase 0 100\ntower 4 38\nred rank1 3";
+        let before = rules::read_levels(text).unwrap().remove(0).first;
+        let side = Side::Red;
+        let to = (0..61).find(|&to| gate(&before, 3, to, side).is_some()).unwrap();
+        assert!(!neighbours(4, 4).contains(&to) && neighbours(4, 38).contains(&to));
+        assert!(neighbours(4, 3).iter().all(|&near| gate(&before, 3, near, side).is_none()));
+        let (after, events) = apply(&before, Command::Move { from: 3, to }).unwrap();
+        let motion = Motion::new(&before, &after, &events, false);
+        assert!(motion.long <= LONGEST);
+        let kinds: Vec<&str> = (0..motion.long)
+            .map(|i| match motion.moment(i).1[..] {
+                [Move::Stand { at: 3, .. }, Move::Claim { at: 4, .. }] => "sinks",
+                [Move::Fly { from: 4, to: 38, .. }] => "flies",
+                [Move::Stand { at, .. }, Move::Claim { at: 38, .. }] if at == to => "rises",
+                _ => "something else",
+            })
+            .collect();
+        assert_eq!(kinds.len(), GATE as usize);
+        assert!(kinds.iter().all(|kind| *kind != "something else") && kinds[GATE as usize - 1] == "rises");
     }
 
     fn picture(stage: &mut Stage) -> Vec<Tone> {

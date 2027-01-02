@@ -9,7 +9,7 @@
 #   Hood 兜帽            the hood of a coat      Machine 機器
 #   Officer 辦事員, at a counter too             Lady 夫人             Commander 指揮官
 #   Siren 警笛            the one that warns, not the one of the sea     Knight 騎士           Pilot 飛行員
-# Galaxies: the six rocks by their Chinese names.
+# Solar systems: the six rocks by their Chinese names.
 #   Tuff 凝灰岩          Obsidian 黑曜石            Galena 方鉛礦
 #   Amber 琥珀            Flint 燧石                  Granite 花崗岩
 # Things: one word each, with the word that counts it.
@@ -20,7 +20,7 @@
 #   ore 礦石 塊           energy 能量 點              store 倉庫            skill 技能, learn 學
 #   tile 格               land 土地, 地, empty 空地. No second word for the land of a side
 #   turn 回合             side 紅方 藍方              rival 對手            leader 首領
-#   planet 星球 顆        galaxy 星系                 free play 自由模式
+#   planet 星球 顆        galaxy 銀河, solar system 恆星系                 free play 自由模式
 #   people 族人           the people who left the machines 主人: owners, not 人, there are no humans
 #   troop 隊伍: only Hood's      counter 櫃檯          stamp 章              form 表格
 #   the line of panels and of the waiting room (51) 線, 等候線
@@ -76,14 +76,21 @@ key.hard: 再次造訪
 key.title: Krateron
 key.play: 開始
 key.free: 自由模式
-key.galaxies: 星系
+key.galaxy: 銀河
 key.page-before: 上一頁
 key.next-page: 下一頁
 key.find: 搜尋
-key.size: 大小
-key.rivals: 對手
-key.sharp: 智力
 key.new: 換一顆
+key.small: 小
+key.middle: 中
+key.large: 大
+key.land: 佔地{percent}%
+key.ground: 地表
+key.colours: 顏色
+seat.sharp: 智力{sharp}
+seat.person: 玩家
+seat.none: 無
+seat.ai: AI
 key.unit: 小隊
 key.panels: 光能板
 key.drill: 鑽機
@@ -126,6 +133,8 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 跟隨對手
+key.north: 北方朝上
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
@@ -239,6 +248,9 @@ guarded.tower: 旁邊有哨塔。
 guarded.high-tower: 旁邊有高塔。
 guarded.needs: 需要{rank}級小隊。
 guarded.never: 它有能量的時候，誰都進不去。
+fog.name: 迷霧
+fog.text: 你還沒到過這裡。迷霧散去前，小隊進不去。
+fog.before: 這是你上次看到的樣子。再次看到這裡之前，小隊進不去。
 guarded.nobody: 進不去
 missed.name: 不能放這裡
 missed.text: 什麼都沒買。
@@ -270,6 +282,7 @@ stuck.open: 讓一支小隊遠離對手，就能繼續。
 rival.lost-base: {side}失去基地
 rival.lost-base-text ore=0: 他們有了一座新基地。
 rival.lost-base-text: 很好，一部分礦石是你的了。他們有了一座新基地。
+rival.lost-base-fog: 就算他們有了新基地，也藏在迷霧裡。
 rival.cut: {side}被切成兩塊
 rival.cut-energy: 他們每回合多1塊礦石。但切出去的小隊要是能量不足，對你就是好事。
 rival.cut-ore: 對你不利：新基地會多給他們1塊礦石。
@@ -287,6 +300,10 @@ goal.you-make-energy: 現在{energy}點。
 goal.take-all: 拿下{side}的每一格土地。
 goal.take-all-others: 拿下對手的每一格土地。
 goal.left: 還剩{tiles}格。
+goal.hold-out: 守住基地{turns}回合就贏。
+goal.turns-left left=0: 守住了。
+goal.turns-left: 還剩{left}回合。
+wave.text: 下回合會來到這裡。要是這裡已經有小隊或建築，就來不了。
 
 # What rivals took since the last turn.
 lost.name: 你的損失
@@ -383,15 +400,19 @@ skill.learnt: 學會了。
 skill.you-have: 你有{ore}塊。
 skill.learn-first: 要先學會{skill}。
 skill.win-planet: 攻下「{planet}」就能得到。
+skill.has-it: {side}學會了。
+skill.have-it: 他們學會了。
 
 gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3個對手
 gift.sharp: 聰明對手
+gift.end: 大家
 gift-text.free: 沒有名字的星球。
 gift-text.size-6: 自由模式裡有大小6的星球。
 gift-text.rivals-3: 自由模式裡可以有第三個對手。
 gift-text.sharp: 自由模式裡有最聰明的對手。
+gift-text.end: 商店裡有大家的小隊和建築。
 
 # The end of a match.
 end.name: {planet}|是{side}的了
@@ -423,8 +444,8 @@ advice.ore: 礦石放著不花，一點用都沒有。
 advice.faster: 他們比較快。先看看整顆星球，從沒人的那邊開始佔。
 
 # The map.
-map.galaxies: 星系
-map.tap-galaxy: 已攻下{won}/{all}顆。請選擇星系。
+map.tap-system: 已攻下{won}/{all}顆。請選擇恆星系。
+map.swipe: 已攻下{won}/{all}顆。滑動可前往其他銀河。
 map.tap-planet: 已攻下{won}/{all}顆。請選擇星球。
 map.closed: 尚未開放
 map.win-first: 先攻下{planets}。
@@ -434,6 +455,11 @@ map.win: 攻下{galaxy}
 map.win-of: {all}個中攻下{needs}個
 map.you-have: 已獲得
 map.you-get: 獎勵
+cloud.home: 家鄉
+cloud.lost: 弄丟的東西
+cloud.swapped: 換來換去的家
+cloud.far: 遠得離譜
+cloud.sky: 無盡的星空
 
 # THE WEEKLY PLANET
 week.name: 每週星球
@@ -442,9 +468,9 @@ week.ready: 今天的機會還在
 week.is-open: 有一局沒打完
 week.best: 你本週的最高分：{score}
 week.last: 你上週的最高分：{score}
-week.new: 大家同玩一顆星球
+week.new: 流浪星球，大家玩的是同一顆
 week.a-day: 每天一次機會。取最高分數。
-week.ends: {days}天後結束。
+week.ends: 再過{days}天，它就飄遠了。
 week.next: {hours}小時後可再試一次。
 week.open ago=0: 今天的這局還沒打完。
 week.open ago=1: 昨天的那局還沒打完。
@@ -467,6 +493,26 @@ key.store: 商店
 store.units: 小隊
 store.buildings: 建築
 store.planet: 星球
+store.colours: 配色
+colours.ice: 冰
+colours.pearl: 珍珠
+colours.moss: 青苔
+colours.lava: 熔岩
+colours.sand: 黃沙
+colours.moor: 濕地
+colours.deep: 青金石
+colours.ash: 火山灰
+colours.ink: 水墨
+colours.violet: 紫水晶
+colours.rust: 鐵鏽
+colours.brass: 黃銅
+colours.copper: 紅銅
+colours.rose: 玫瑰
+colours.bone: 骨頭
+colours.mint: 薄荷
+colours.ember: 餘燼
+colours.garnet: 石榴紅
+store.unfit: 不適合~目前的地面
 store.buy: 購買
 store.use: 使用
 store.in-use: 使用中
@@ -475,8 +521,6 @@ store.short: 還差{coins}枚金幣
 store.price: {coins}枚金幣
 
 # Free play.
-free.planet: 星球{number}
-free.number: 同一個編號，永遠是同一顆星球。
 free.size: 先選星球大小。
 free.rivals: 再選幾個對手。
 free.sharp: 再選對手的智力。
@@ -493,6 +537,7 @@ guide-name.skills: 技能
 guide-name.bases: 基地
 guide-name.towers: 塔
 guide-name.win: 輸贏
+guide-name.hold-out: 堅守
 guide.land: 小隊每回合可以拿下一格，只能拿緊鄰自己土地的格子。在自己的土地上，一次最多走4格。
 guide.ore: 基地每回合產出1塊礦石，鑽機給2塊。同樣的東西，你有越多，下一個就越貴。
 guide.units: 1級，一條線：可以拿下空著的土地，對手的也行。2級，兩條線：可以拿下1級小隊、鑽機和基地。3級還能拿下哨塔和所有小隊。
@@ -501,6 +546,7 @@ guide.skills: 攻下一顆星球，就解鎖它的技能。每一局還是要花
 guide.bases: 2級小隊可以拿下基地。失去基地或被切斷的土地，會在沒有小隊的格子上冒出一座。沒地方冒，就全部失去，小隊也一樣。
 guide.towers: 哨塔守護它那一格，還有旁邊屬於你的格子，1級和2級小隊進不來。高塔讓任何小隊都進不來，每回合要3點能量。能量用完，就什麼都擋不了。
 guide.win: 土地佔到目標線，通常要守3回合，就能獲勝。讓對手一座基地都不剩，也算贏。獲勝後可以繼續玩。對手先做到，或是你一座基地都沒了，你就輸了。誰也無法前進時，你就輸了。
+guide.hold-out: 有的星球，守得住就贏：到最後一回合結束，還剩一座基地就行。守了幾回合，看星球周圍的進度條。有標記的格子，下回合對手的小隊會過來。那裡先有小隊或建築，它就來不了。
 
 who.ring: 小環
 who.hood: 兜帽
@@ -513,6 +559,12 @@ who.siren: 警笛
 who.knight: 騎士
 who.pilot: 飛行員
 who.kettle: 水壺
+who.lamp: 提燈
+who.bellows: 風箱
+who.level: 水平尺
+who.needle: 唱針
+who.cage: 鳥籠
+who.plug: 插頭
 
 # Screen reader.
 said.unit: {rank}級小隊
@@ -547,6 +599,7 @@ said.goal-land: 目標：{wanted}格土地，目前有{own}格。要守{turns}�
 said.goal-land turns=1: 目標：{wanted}格土地，目前有{own}格
 said.goal-ore: 目標：一回合多賺{wanted}塊礦石
 said.goal-energy: 目標：一回合多賺{wanted}點能量
+said.goal-hold-out: 目標：守住基地{turns}回合，還剩{left}回合
 said.can-win: 你可以獲勝了
 said.has-it: {side}已學會
 said.costs: {ore}塊礦石
@@ -579,9 +632,6 @@ said.gives: 給{gift}
 said.coins: 金幣，{now}枚
 said.page-before: 上一頁
 said.next-page: 下一頁
-said.size: 大小{size}
-said.rivals: {rivals}個對手
-said.sharp: 智力{sharp}
 said.number: 編號{number}
 
 page.name: Krateron

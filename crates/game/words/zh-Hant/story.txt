@@ -1,4 +1,4 @@
-# The story in traditional Chinese, for Taiwan: the names of galaxies and planets, the cards and all that is said.
+# The story in traditional Chinese, for Taiwan: the names of solar systems and planets, the cards and all that is said.
 # How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of zh-Hant.txt.
 #
 # How each figure talks, and which "you" it says:

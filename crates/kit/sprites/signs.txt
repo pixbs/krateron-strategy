@@ -360,6 +360,35 @@ nnnn.nnnn.nnnn.
 nnn..nnn..nnn..
 nn...nn...nn...
 
+follow 11 7
+...nnnnn...
+.nnn...nnn.
+nn..nnn..nn
+nn..nnn..nn
+nn..nnn..nn
+.nnn...nnn.
+...nnnnn...
+
+follow-off 11 6
+n.........n
+nnn.....nnn
+.nnnnnnnnn.
+..nnnnnnn..
+.n..n.n..n.
+n...n.n...n
+
+north 8 10
+...nn...
+..nnnn..
+.nnnnnn.
+nnnnnnnn
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+..nnnn..
+
 dark 13 15
 nnnnnnnnnnnnn
 nwwwwwwwwwwwn
@@ -377,17 +406,16 @@ nwwnnnwwwwwwn
 nwwwwwwwwwwwn
 nnnnnnnnnnnnn
 
-skills 11 10
-........nnn
-........nnn
-....nnn.nnn
-....nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
-nnn.nnn.nnn
+skills 13 9
+........nnn..
+......nnnnn..
+......n.nnn..
+nnn...n......
+nnnnnnn......
+nnn...n......
+......n.nnn..
+......nnnnn..
+........nnn..
 
 crossing 10 7
 ..nnnnnn..
@@ -813,6 +841,42 @@ nnn....nnn
 .nnnnnnnn.
 .nn.nn.nn.
 ....nn....
+
+colours 10 10
+....nn....
+....nn....
+...nnnn...
+...nnnn...
+..nnnnnn..
+.nnnnnnnn.
+.nnnnnnnn.
+.nnnnnnnn.
+..nnnnnn..
+...nnnn...
+
+person 10 10
+...nnnn...
+..nnnnnn..
+..nnnnnn..
+..nnnnnn..
+...nnnn...
+..........
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+
+robot 10 10
+....nn....
+....nn....
+.nnnnnnnn.
+.nnnnnnnn.
+nn..nn..nn
+nn..nn..nn
+.nnnnnnnn.
+.nnnnnnnn.
+.nn....nn.
+.nnnnnnnn.
 
 talk 10 10
 .nnnnnnnn.

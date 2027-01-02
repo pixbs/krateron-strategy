@@ -25,6 +25,7 @@ const REACH: i32 = 176;
 fn known(who: Figure) -> (&'static str, Option<Who>) {
     match who {
         Figure::Ring => (word!("who.ring"), Some(Who::Ring)),
+        Figure::Other => (word!("who.ring"), Some(Who::Other)),
         Figure::Hood => (word!("who.hood"), Some(Who::Hood)),
         Figure::Machine => (word!("who.machine"), Some(Who::Lid)),
         Figure::Officer => (word!("who.officer"), Some(Who::Cap)),
@@ -35,6 +36,12 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Knight => (word!("who.knight"), Some(Who::Knight)),
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
         Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
+        Figure::Lamp => (word!("who.lamp"), Some(Who::Lamp)),
+        Figure::Bellows => (word!("who.bellows"), Some(Who::Bellows)),
+        Figure::Level => (word!("who.level"), Some(Who::Level)),
+        Figure::Needle => (word!("who.needle"), Some(Who::Needle)),
+        Figure::Cage => (word!("who.cage"), Some(Who::Cage)),
+        Figure::Plug => (word!("who.plug"), Some(Who::Plug)),
     }
 }
 
@@ -53,12 +60,12 @@ pub(super) fn is_right(says: &[Page]) -> bool {
     last == 1
 }
 
-/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. Its head stays below
-/// the pause.
+/// The upper left corner of a drawing behind this sheet: the one place that says where it stands. At the right its head
+/// stays below the pause, at the left just below the edge, or a low window would hide the wave.
 fn stands(zones: &Zones, sheet: &Sheet, right: bool) -> [i32; 2] {
     let over = if zones.upright { OVER } else { 0 };
     let x = if right { zones.width - character::WIDTH + over } else { -over };
-    [x, (sheet.top - ABOVE).max(zones.top + 30)]
+    [x, (sheet.top - ABOVE).max(zones.top + if right { 30 } else { 4 })]
 }
 
 /// From where to where one sees past him.
