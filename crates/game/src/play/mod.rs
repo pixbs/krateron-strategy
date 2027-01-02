@@ -343,6 +343,7 @@ impl Play {
         self.line = Line::default();
         self.hud = Hud::default();
         self.tree.close();
+        self.tree.hurry();
         self.moving = None;
         self.focus = None;
         self.changed = true;
@@ -357,7 +358,7 @@ impl Play {
 
     /// The skills or the ring have the screen.
     fn covered(&self) -> bool {
-        self.tree.is_open() || self.talk.speaks()
+        self.tree.is_open() || self.tree.is_far() || self.talk.speaks()
     }
 
     /// The ring comes if it is the moment for it, and the planet turns to what it speaks of. True if it does.
@@ -863,6 +864,14 @@ impl Place for Play {
             return;
         }
         let Some(game) = &shared.save.playing else { return };
+        // The planet is on its way back: a tap brings it at once.
+        if !self.tree.is_open() && self.tree.is_far() {
+            if matches!(input, Input::Press { .. } | Input::Key(_)) {
+                self.tree.hurry();
+                self.changed = true;
+            }
+            return;
+        }
         if self.tree.is_open() && !matches!(input, Input::Key(_)) {
             let touched = self.tree.touch(game, &zones, input);
             if self.learn(shared, touched) {
@@ -958,7 +967,8 @@ impl Place for Play {
         let beat = |time: f64| (time * BEAT + 1e-6).floor();
         let before = beat(self.time);
         self.time += seconds;
-        let room = self.pause.room(&zones);
+        let near = self.pause.room(&zones);
+        let room = self.tree.room(near, self.stage.as_ref(), &zones);
         let mut fresh = self.planet(game, seconds, room, still);
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, room, still);
@@ -1022,6 +1032,9 @@ impl Place for Play {
         fresh |= moves || watches;
         self.moved = moves;
         if fresh && let Some(stage) = &self.stage {
+            if self.tree.is_far() {
+                picture.clear(stage.sky());
+            }
             match &self.ghost {
                 Some((_, ghost)) => picture.clone_from(ghost),
                 None => stage.draw(picture),
@@ -1031,6 +1044,9 @@ impl Place for Play {
                     view.draw_goal(picture, stage);
                 }
                 self.pause.draw(picture, shared, &zones);
+            } else if self.tree.is_far() {
+                self.tree.night(picture, stage, &zones);
+                self.tree.draw(picture, game, &zones);
             } else {
                 self.sky.draw(picture, stage);
                 if !self.talk.speaks() {

@@ -215,10 +215,12 @@ fn moment(scene: &str, size: &str, control: &str) -> Outcome {
     let mut game = Game::scene(scene).ok_or("no such scene")?;
     game.input(Input::Screen(screen(size)?));
     if let Ok(way) = std::env::var("WAY") {
-        game.sketch(way.parse().map_err(|_| "a number")?);
+        game.sketch(0, way.parse().map_err(|_| "a number")?);
     }
     (0..20).for_each(|_| drop(game.frame(0.05)));
-    game.input(Input::Control(control.parse().map_err(|_| "a number")?));
+    let names: Vec<String> = game.controls().into_iter().map(|control| control.name).collect();
+    let at = control.parse().ok().or_else(|| names.iter().position(|name| name == control));
+    game.input(Input::Control(at.ok_or(format!("no {control}: {names:?}"))?));
     let mut all: Option<kit::Picture> = None;
     for at in 0..10 {
         let one = game.picture().clone();
@@ -229,7 +231,7 @@ fn moment(scene: &str, size: &str, control: &str) -> Outcome {
             wide.set(x as i32, y as i32, *tone);
         }
         all = Some(wide);
-        (0..4).for_each(|_| drop(game.frame(0.017)));
+        (0..6).for_each(|_| drop(game.frame(0.017)));
     }
     let file =
         root().join(format!(".look/moment-{scene}-{size}-{}.png", std::env::var("WAY").unwrap_or_default()));

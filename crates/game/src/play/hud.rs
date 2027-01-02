@@ -377,7 +377,7 @@ impl View<'_> {
         }
         row.truncate(most);
         let word = word!("key.skills");
-        row.extend(skills.then(|| Stand::thing("skills", word, word, Press::Skills)));
+        row.extend(skills.then(|| Stand::thing(skills::sign(), word, word, Press::Skills)));
         row
     }
 

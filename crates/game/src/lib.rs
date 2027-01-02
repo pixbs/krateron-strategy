@@ -223,9 +223,9 @@ impl Game {
         Some(Self { is_scene: true, ..Self::at(Shared::new(None), scenes::open(name)?, true) })
     }
 
-    /// Another version of the skills. Their screen opens.
-    pub fn sketch(&mut self, look: usize) {
-        play::skills::sketch(look);
+    /// A switch of the sketch: 0 how the skills of rivals are shown, 1 the sign of the key.
+    pub fn sketch(&mut self, what: usize, value: usize) {
+        play::skills::switch(what, value);
         self.shared.stale = true;
     }
 

@@ -103,8 +103,8 @@ pub extern "C" fn start_scene() -> bool {
 
 /// Another version of the skills: `Game::sketch`.
 #[unsafe(no_mangle)]
-pub extern "C" fn sketch(look: usize) {
-    with(|shell| shell.game.sketch(look));
+pub extern "C" fn sketch(what: usize, value: usize) {
+    with(|shell| shell.game.sketch(what, value));
 }
 
 #[unsafe(no_mangle)]

@@ -64,7 +64,7 @@ pub(super) fn trails([left, top, width, height]: [i32; 4]) -> Layout {
     let radius = ((width - 50) / 15).min((height - 8) / 7).clamp(10, 15);
     let planet = (height / 4).clamp(24, 44);
     let first = planet + radius + 9;
-    let apart = f64::from(width - 4 - radius - 5 - first) / (CHAINS.len() as f64 - 1.0);
+    let apart = f64::from(width - 4 - radius - 13 - first) / (CHAINS.len() as f64 - 1.0);
     let spots = std::array::from_fn(|id| {
         let node = &NODES[id];
         let far = f64::from(first) + apart * node.chain as f64;
