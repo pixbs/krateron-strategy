@@ -1125,7 +1125,7 @@ mod tests {
             desk.press(name);
         }
         assert!(desk.has("Land 60%"), "nothing was won that gives it");
-        desk.shared.save.parts.push("hold");
+        desk.shared.save.parts.insert("hold");
         desk.place = open(Go::Free, &desk.shared);
         desk.press("Planet");
         for name in ["Land 60%", "Land 80%", "Land 40%"] {

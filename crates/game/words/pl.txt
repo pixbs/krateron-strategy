@@ -74,7 +74,7 @@ key.small: Mała
 key.middle: Średnia
 key.large: Duża
 key.land: Cel {percent}%
-key.hold-out: Przetrwanie
+key.hold-out: Przetrwaj
 key.ground: Podłoże
 key.colours: Kolory
 seat.sharp: Spryt {sharp}
