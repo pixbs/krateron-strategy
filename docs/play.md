@@ -338,7 +338,7 @@ Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game
 
 | Where | Song |
 |---|---|
-| Title, map, all galaxies, the choice of free play, and the guide opened from there | Orbit |
+| Title, map, the choice of free play, and the guide opened from there | Orbit |
 | A match against basalt, or without a rival | Thaw |
 | Against the stealth keep | Cloak |
 | Against the saucer | Routine |
@@ -388,7 +388,7 @@ A player with two devices has two saves. The game makes one of them that has the
 - `Game::stranger`: what lies outside is somebody else's. Nothing is joined or written until the game was started anew. Then the round is 0, the save was never outside, and all that this person has elsewhere comes.
 - `forgot 1`: how often all talks were wanted anew. What was heard comes from the higher number, the guide keeps the pages of both.
 - **What a version does not know is kept and written back**: a line, a planet, a thing, a word of `found` or `done`, a won planet whose state it cannot read. So a later version brings lines and no new blocks, and reads a line that stands there twice as two saves to be joined.
-- On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
+- On the map the plate of a galaxy says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
 - For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
 ## The test menu
