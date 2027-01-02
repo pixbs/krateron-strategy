@@ -643,7 +643,7 @@ Galaxies behind the last one, one after the other without an end, until more are
 - The units of the rivals are of the people who live there. Every second rival has moved into the houses that belong to the ground.
 - **The maps** are those of free play, one for each planet of the first 13 galaxies, `crates/rules/levels/sky-maps.txt`: its number, its `par`, and how much ore or energy it asks for. Where one holds out, 12 to 16 rounds, it is the ore the others begin with: so much that who does nothing loses. Bots have found them, `cargo x play sky find`, so nobody waits and nothing is reckoned on the device. After them the maps of the last eight galaxies come again.
 - It gets harder slowly: size, rivals and how sharp they are go up a step every second galaxy, from the ninth on they stay. Inside a galaxy the later systems and the last planet of each are harder. Five planets of 48 lie in fog.
-- One coin for each solar system. It counts for no achievement and for no leaderboard.
+- One coin for each solar system. Each planet counts for the achievements that ask for a number of planets, such as One hundred, and for no leaderboard.
 - **In the save** only numbers: `sky 3`, so many galaxies are complete, and the scores of the planets of the galaxy that is open. The level of a planet is 100000, twelve for each galaxy before, and its place.
 - The list of wishes changes: the planets are other ones, so look for the maps anew. A galaxy that is open then keeps its scores.
 
