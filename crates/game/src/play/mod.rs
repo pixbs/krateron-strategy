@@ -1029,6 +1029,11 @@ impl Place for Play {
         self.time += seconds;
         let flies = !paused && self.tree.fly(seconds, still);
         let near = self.pause.room(&zones);
+        // Where several people play, one sees everybody in the first turn.
+        if let Some(stage) = &mut self.stage {
+            let plate = || Hand::default().view(game).plate(&zones, &line::goal(game).told())[1];
+            stage.clears(Room::of(&zones), || (zones.low() && !game.is_shared()).then(plate));
+        }
         // Far away it lies as it lay in the match, so that has to be known first.
         if self.tree.is_far() && self.stage.as_ref().is_some_and(|stage| stage.air().is_none()) {
             self.planet(game, 0.0, near, still);

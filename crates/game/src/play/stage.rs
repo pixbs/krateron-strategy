@@ -46,6 +46,8 @@ const BACK: f64 = 0.7;
 const CALM: f64 = 0.25;
 /// Out for a rival's moves is always so near, not a little farther for each of them. Only one that needs more gets more.
 const HALF: f64 = 0.5;
+/// A tile that is seen less well, 0 at the rim, is not in sight when a match opens.
+const SEEN: f32 = 0.2;
 /// Not so near is the whole planet.
 const WHOLE: f64 = 0.05;
 /// Points across a tile that a finger hits.
@@ -121,6 +123,10 @@ pub(crate) struct Stage {
     n: usize,
     /// What lies in the middle when a match opens.
     middle: Vec3,
+    /// Tiles of the planet with a base or a unit of the player when a match opens.
+    own: Vec<usize>,
+    /// The room of the match, and so many degrees farther south it opens there: see `clears`.
+    south: Option<(Room, f64)>,
     control: Control,
     room: Option<Room>,
     picture: Picture,
@@ -182,10 +188,15 @@ impl Stage {
         let state = &*fog::known(state);
         let tiles = sphere(state.n);
         let Opening { places, middle } = Opening::of(state, &tiles, north);
+        let is_own = |id: &TileId| {
+            let tile = &state.tiles[*id];
+            tile.side == Some(PLAYER) && (tile.cover == Cover::Base || tile.unit.is_some())
+        };
+        let own = (0..places.len()).filter(is_own).map(|id| places[id]).collect();
         let mut ids = vec![0; places.len()];
         places.iter().enumerate().for_each(|(id, place)| ids[*place] = id);
         let stands = ids.iter().map(|id| stand(state, *id)).collect();
-        Self::with(globe(stands), state.n, places, ids, middle)
+        Self { own, ..Self::with(globe(stands), state.n, places, ids, middle) }
     }
 
     /// The look of a level that cannot be played yet.
@@ -204,6 +215,8 @@ impl Stage {
             ids,
             n,
             middle,
+            own: Vec::new(),
+            south: None,
             control: Control::new(View::default(), radius, frame),
             room: None,
             picture: Picture::new(0, 0, Tone::Glacier),
@@ -344,7 +357,7 @@ impl Stage {
 
     /// Out to the whole planet with north up, and around to its land if nothing may move.
     pub fn home(&mut self) {
-        let opens = self.opens(0.);
+        let opens = self.control.upright(self.middle, 0.);
         let lon = if self.still { opens.lon } else { self.control.level(self.control.heads(), 0.).lon };
         self.taken();
         self.control.fly(View { lon, ..opens });
@@ -826,16 +839,10 @@ impl Stage {
     pub fn bring(&mut self, id: TileId, [left, top, right, low]: [i32; 4]) {
         let Some(room) = self.room else { return };
         let (up, from) = (self.globe.up(self.places[id]), self.heads());
-        let radius = radius(self.n) as f32;
         let misses = |view: &View| {
-            let camera = Camera::new(*view, radius, room.frame, None);
-            let way = up * radius - camera.eye;
-            let near = -camera.focal / way.dot(camera.toward);
-            let x = way.dot(camera.right) * near + camera.width as f32 / 2.;
-            let y = camera.height as f32 / 2. - way.dot(camera.up) * near - camera.shift;
-            let (x, y) = (x as i32 + room.x, y as i32 + room.y);
-            let faces = up.dot(way.unit()) < -0.4;
-            faces.then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
+            let (faces, [x, y]) = self.lies(up, &self.camera(*view, room), room);
+            (faces > 0.4)
+                .then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
         };
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
@@ -845,6 +852,34 @@ impl Stage {
         let to = to.map_or_else(|| self.control.facing(from, up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
+    }
+
+    #[cfg(test)]
+    pub fn report(&self) -> String {
+        let (room, south) = self.south.unwrap();
+        let low = |south: f64| {
+            let opens = self.control.upright(self.middle, 0.);
+            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
+            let all = self.own.iter().map(|id| {
+                let (well, [x, y]) = self.lies(self.globe.up(*id), &camera, room);
+                format!("{x},{y} {well:.2}")
+            });
+            all.collect::<Vec<_>>().join("; ")
+        };
+        format!("south {south} of {:.0} | {} | {}", self.control.upright(self.middle, 0.).lat, low(0.), low(south))
+    }
+
+    fn camera(&self, view: View, room: Room) -> Camera {
+        Camera::new(view, radius(self.n) as f32, room.frame, None)
+    }
+
+    /// How well the ground there is seen, 1 from right above, 0 at the rim, and at which pixel of the picture.
+    fn lies(&self, up: Vec3, camera: &Camera, room: Room) -> (f32, [i32; 2]) {
+        let way = up * radius(self.n) as f32 - camera.eye;
+        let near = -camera.focal / way.dot(camera.toward);
+        let x = way.dot(camera.right) * near + camera.width as f32 / 2.;
+        let y = camera.height as f32 / 2. - way.dot(camera.up) * near - camera.shift;
+        (-up.dot(way.unit()), [x as i32 + room.x, y as i32 + room.y])
     }
 
     /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
@@ -876,7 +911,31 @@ impl Stage {
 
     /// Where a match opens, from the whole planet, 0, over Near, 1, to the nearest view.
     fn opens(&self, part: f64) -> View {
-        self.control.upright(self.middle, part.min(self.control.most()))
+        let view = self.control.upright(self.middle, part.min(self.control.most()));
+        View { lat: view.lat - self.south.map_or(0., |(_, south)| south), ..view }
+    }
+
+    /// A match opens in this room as little farther south as it takes until the own bases and units stand above what lies
+    /// over the planet there. `plate`: its upper edge, if something does. Before the first step.
+    pub fn clears(&mut self, room: Room, plate: impl FnOnce() -> Option<i32>) {
+        if self.south.is_none_or(|(known, _)| known != room) {
+            self.south = Some((room, plate().map_or(0., |plate| self.farther(room, plate))));
+        }
+    }
+
+    fn farther(&self, room: Room, plate: i32) -> f64 {
+        let opens = Control::new(View::default(), radius(self.n) as f32, room.frame).upright(self.middle, 0.);
+        let up = |id: usize| self.globe.up(id);
+        let edges = |id: usize| neighbours(self.n, id).iter().map(move |beside| (up(id) + up(*beside)).unit());
+        let edges: Vec<Vec3> = self.own.iter().flat_map(|id| edges(*id)).collect();
+        let most = (opens.lat + 89.).max(0.) as i32;
+        let clear = |south: &f64| {
+            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
+            let stands = |up: usize| self.lies(self.globe.up(up), &camera, room).0 > SEEN;
+            edges.iter().all(|edge| self.lies(*edge, &camera, room).1[1] < plate)
+                && self.own.iter().all(|id| stands(*id))
+        };
+        (0..=most).map(f64::from).find(clear).unwrap_or(0.)
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
@@ -948,6 +1007,8 @@ impl Opening {
             between(&places).map_or([0., 0., 1.], |m| unit([m.x.into(), m.y.into(), m.z.into()]))
         };
         if north {
+            // In fog too: the land is known from the other planets that have it, and who sits where does not count.
+            let land = all(&|tile| tile.land);
             return Self { places: (0..tiles.len()).collect(), middle: small(around(&land)) };
         }
         let mut middle = around(if bases.len() > 1 { &bases } else { &land });
