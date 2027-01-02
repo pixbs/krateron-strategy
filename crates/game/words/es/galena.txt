@@ -1,0 +1,45 @@
+# Saucer.
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Aquí vivía gente. Un día se fue, y nadie avisó a las máquinas.
+galaxy.galena.begin.2.hood: ¿No hay nadie en casa? No me gusta. Está todo demasiado ordenado.
+galaxy.galena.begin.3.ring: Cada día toman más terreno. Alguien tiene que apagarlas.
+galaxy.galena.loss.1.machine: Se ruega volver. Su sitio queda guardado.
+
+planet.38: El campo
+planet.38.card: Las máquinas plantan y plantan.|Cada día, un poco más lejos.
+planet.38.start.1.machine: Plantar. Regar. Cosechar. Almacén lleno. Tirar. Plantar.
+planet.38.start.2.hood: ¿Hola?
+planet.38.start.3.machine: Objeto desconocido en el campo 12. Es mala hierba. Arrancar mala hierba.
+planet.38.start.4.ring: No te ve, Capucha. Hace una cosa, luego la siguiente, y vuelta a empezar.
+planet.38.start.5.ring: Por cada casilla de agujas que despeja gana 2 de mineral. Despéjalas tú antes.
+planet.38.claim.1.machine: Plantar. Regar. Mala hierba encontrada. Mucha mala hierba encontrada.
+planet.38.win.1.machine: No hay campo. Ir al campo. No hay campo. Ir al campo.
+planet.38.win.2.ring: Va a decir eso hasta que alguien la pare.
+planet.38.win.3.hood: Me llamó mala hierba.
+
+planet.39: El taller
+planet.39.card: La máquina rompe lo que repara.|Ganas con 12 de mineral por turno.
+planet.39.start.1.machine: Pieza rota encontrada. Reparar. Ninguna pieza rota encontrada. Romper pieza.
+planet.39.start.2.hood: ¿Esa no la acaba de romper ella misma?
+planet.39.start.3.ring: Tiene que reparar. Así que necesita algo roto. Lleva años haciendo esto.
+planet.39.start.4.ring: Aquí manda el mineral: 12 por turno. Cada taladro come 3 de energía, así que toma terreno primero.
+planet.39.claim.1.machine: Pieza rota encontrada. Pieza rota encontrada. Pieza rota encontrada.
+planet.39.win.1.machine: Ninguna pieza encontrada. Buscar. Ninguna pieza encontrada. Buscar.
+planet.39.win.2.hood: Mi capa tiene un agujero.
+planet.39.win.3.machine: Pieza rota encontrada.
+
+planet.50: El edificio principal
+planet.50.card: Todas las órdenes salen de aquí.|Tómalo, y las máquinas obedecen.
+planet.50.start.1.machine: Pregunta para los habitantes: ¿ya basta? Sin respuesta. Continuar.
+planet.50.start.2.ring: Así que era eso. Les dijeron que siguieran hasta que alguien dijera basta.
+planet.50.start.3.hood: ¡Basta!
+planet.50.start.4.machine: La voz no viene del edificio principal. Continuar.
+planet.50.start.5.ring: Solo escucha a quien tiene el edificio. Tienes que ser tú.
+planet.50.start.6.ring: Los paneles alimentan sus taladros. Tómalos, y los taladros se paran.
+planet.50.claim.1.machine: Objeto desconocido en la puerta. ¿Es un habitante? Sin respuesta. Continuar.
+planet.50.win.1.machine: Pregunta para los habitantes: ¿ya basta?
+planet.50.win.2.ring: El edificio es tuyo. Te lo pregunta a ti.
+planet.50.win.3.machine: Respuesta encontrada. Ya basta.
+planet.50.win.4.machine: Campo apagado. Taller apagado. Luces apagadas.
+planet.50.win.5.machine: Una luz queda encendida. Motivo: alguien puede volver a casa.
+planet.50.win.6.hood: Se me metió algo en la visera. No me mires.

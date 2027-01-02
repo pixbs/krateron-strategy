@@ -1,0 +1,59 @@
+# Tether, a station with officers and counters.
+galaxy.amber: Amber
+galaxy.amber.loss.1.officer: Your visit is over. Please tell us how we did.
+
+planet.51: The arrival
+planet.51.card: The way on goes through here.|A line of panels bars it.
+planet.51.start.1.officer: Welcome to the station. Your permit, please.
+planet.51.start.2.ring: We only want to pass through.
+planet.51.start.3.officer: Then you need the permit for passing through.
+planet.51.start.4.hood: I have a library card.
+# "The line": a row of panels across the map. "His": the officer's, Blue.
+planet.51.start.5.ring: The panels on the line feed his drills. Take them, and his drills stand still.
+# The same line, now that of a waiting room. One word for both where the language has it.
+planet.51.claim.1.officer: Please wait behind the line. Behind the line!
+planet.51.win.1.officer: You cannot just walk in here.
+planet.51.win.2.ring: We just did.
+planet.51.win.3.officer: Then please go to a counter. Any counter.
+
+planet.36: Counter 1
+planet.36.card: A stamp from counter 1.|One officer at two desks.
+planet.36.start.1.ticket: This is counter 1. We only stamp what counter 2 has stamped.
+planet.36.start.2.ring: And what does counter 2 stamp?
+planet.36.start.3.ticket: Only what we have stamped.
+# "Close": take the base, said as one closes a counter. Where no word does both: take.
+planet.36.start.4.ring: He has two bases, and each has its own ore. Close one, then the other.
+planet.36.win.1.ticket: Here is your stamp. Please do not tell counter 2.
+planet.36.win.2.hood: I took a pen.
+planet.36.win.3.ring: Put it back.
+# He took two.
+planet.36.win.4.hood: Both pens?
+
+planet.37: Counter 2
+planet.37.card: A stamp from counter 2.|You stand in line twice.
+planet.37.start.1.ticket: This is counter 2. Did counter 1 send you?
+planet.37.start.2.hood: Yes.
+planet.37.start.3.ticket: Counter 1 has never sent anybody.
+# "Our land": the player's two parts, each with its base.
+planet.37.start.4.ring: Two bases give twice the ore. Do not join our land: then only one base stays.
+planet.37.win.1.ticket: You took the whole counter. There is no form for that.
+planet.37.win.2.hood: Then make one.
+planet.37.win.3.ticket: A new form. I have waited years for this.
+
+planet.35: The last gate
+planet.35.card: The gate to the next planets.|One rank 3 stands in the way.
+planet.35.start.1.officer: Two stamps, very good. The gate opens for you in forty years.
+planet.35.start.2.hood: I have time.
+# "We do not": have time.
+planet.35.start.3.ring: We do not. The gate is worked from the main base here. Take it, and open it yourself.
+# "The rock": the strip of land one tile wide behind the rank 3, not spires. Cut it, and the unit starves.
+planet.35.start.4.ring: Do not fight the rank 3. It eats 2 energy and 1 ore a turn. Cut the rock behind it.
+planet.35.claim.1.officer: You are number 9,214. Please wait for your number.
+planet.35.win.1.officer: You opened it yourself. Then I only have to check your form.
+planet.35.win.2.officer: Oh. This is the wrong form.
+# Hood to Ring: calm down. Ring takes it by the word, as a robot.
+planet.35.win.3.hood: Ring, breathe.
+planet.35.win.4.ring: I do not breathe.
+planet.35.win.5.officer: You get the right one at counter 1.
+# Ring to the player.
+planet.35.win.6.ring: The gate is open. Lead us through, before there is another form.

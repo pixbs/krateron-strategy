@@ -195,16 +195,16 @@ mod tests {
             long.trim()
         );
         let words = "# Wer?\nkey.end: Zug\u{4e00}\nkey.start: Los\nlost.units: Einheiten\nlost.tiles tiles=one: {tiles} {rank}\nlost.tiles: {tiles}\nlost.took side=grau: {side} {rank}\nlost.took: {side} {rank}\n";
-        let proof = look("de", &[("de", words), ("de-story", &story)]);
+        let proof = look("de", &[("de", words), ("de/tuff", &story)]);
         let told = [
             "de.txt:2: `key.end` has letters that nobody drew: \u{4e00}",
             "de.txt:3: `key.start` is left over",
             "de.txt:4: `lost.units` does not say `{units}`",
             "de.txt:5: `lost.tiles` has no place `{rank}`",
             "de.txt:7: `side=grau`: a number, one, or the end of a name",
-            "de-story.txt:1: `planet.31.card` has 3 rows",
-            "de-story.txt:2: `planet.32.card` is ",
-            "de-story.txt:3: `planet.31.start.1.ring` has 137 letters",
+            "de/tuff.txt:1: `planet.31.card` has 3 rows",
+            "de/tuff.txt:2: `planet.32.card` is ",
+            "de/tuff.txt:3: `planet.31.start.1.ring` has 137 letters",
         ];
         for one in told {
             assert_eq!(
@@ -216,7 +216,7 @@ mod tests {
         }
         assert_eq!(proof.wrong.len(), told.len(), "{:#?}", proof.wrong);
         let lacks = |line: &String| {
-            line.starts_with("de-story.txt: `planet.31` is missing. en-story.txt:")
+            line.starts_with("de/tuff.txt: `planet.31` is missing. en/tuff.txt:")
                 && line.ends_with(": First steps")
         };
         assert!(proof.missing.iter().any(lacks));

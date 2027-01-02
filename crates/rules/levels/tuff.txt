@@ -1,5 +1,6 @@
 # Tuff, home. The form of the lines: `map.txt`.
 checked
+star sun 15
 
 level 31
 gives rank2
@@ -36,6 +37,7 @@ hard stock blue 2 5
 hard par 3
 
 level 32
+after 31
 gives panels
 coins 1
 par 5
@@ -76,6 +78,7 @@ hard par 6
 hard blue rank1 5 29
 
 level 33
+after 32
 gives drill
 coins 1
 par 4

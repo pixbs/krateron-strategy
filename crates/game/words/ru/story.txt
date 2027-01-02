@@ -1,0 +1,39 @@
+# The story in Russian. What each line is for: en/story.txt. The words for things: the top of ru.txt.
+# The world, how each figure talks, who says which "you": docs/story.md.
+#
+# Decided for this language, side by side with Ukrainian:
+#   Ring       Кольцо, it. Never a verb in the past of itself: «Говорю ему», not «Я сказал»
+#   Hood       Капюшон, he
+#   Machine    Машина, she in grammar       Officer    Чиновник, he, the same at both counters
+#   Lady       Дама, she                    Commander  Комендант, he
+#   Galaxies   the everyday names of the rocks: Туф, Обсидиан, Галенит, Янтарь, Кремень, Гранит
+#   leader     вожак                        the owners who left the machines: хозяева
+#   you        Кольцо and Капюшон say «ты» to the player and to each other. Капюшон says «ты» to everybody.
+#              Кольцо says «вы» to Чиновник, Дама and Комендант. These three say «вы» to all.
+#              Комендант says «ты» to his soldier with the notepad.
+# The player has no gender: no verb in the past beside «ты». The one who fought is one person: тот, кто.
+
+# Real places with columns of rock.
+planet.1: Штольпен
+planet.2: Гарни
+planet.3: Фингал
+planet.4: Хиртштайн
+planet.5: Хофсоус
+planet.6: Детуната
+planet.7: Пэнху
+planet.8: Гэмбудо
+planet.9: Козуэй
+planet.10: Боябат
+planet.11: Уаска
+planet.12: Свартифосс
+planet.13: Постпайл
+planet.14: Альдейяр
+planet.15: Шипитер
+planet.16: Постпайл
+planet.17: Чусанджолли
+planet.18: Панска
+planet.19: Тодзимбо
+planet.20: Стюдлагиль
+planet.21: Такатихо
+planet.22: Алькантара
+planet.23: Рейнисфьяра

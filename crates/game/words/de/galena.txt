@@ -1,0 +1,45 @@
+# Saucer
+galaxy.galena: Bleiglanz
+galaxy.galena.begin.1.ring: Hier haben einmal Leute gewohnt. Dann sind sie gegangen, und niemand hat es den Maschinen gesagt.
+galaxy.galena.begin.2.hood: Niemand zu Hause? Das gefällt mir nicht. Es ist zu aufgeräumt.
+galaxy.galena.begin.3.ring: Sie nehmen jeden Tag mehr Land. Jemand muss sie abschalten.
+galaxy.galena.loss.1.machine: Bitte wiederkommen. Der Platz wird freigehalten.
+
+planet.38: Der Acker
+planet.38.card: Die Maschinen säen und säen.|Jeden Tag nehmen sie mehr Land.
+planet.38.start.1.machine: Säen. Gießen. Ernten. Lager ist voll. Wegwerfen. Säen.
+planet.38.start.2.hood: Hallo?
+planet.38.start.3.machine: Unbekanntes Ding auf Acker 12. Es ist Unkraut. Unkraut entfernen.
+planet.38.start.4.ring: Sie sieht dich nicht, Kapuze. Sie macht einen Schritt, dann den nächsten, dann alles von vorn.
+planet.38.start.5.ring: Für jede Felsnadel, die sie räumt, bekommt sie 2 Erz. Räum die Felsnadeln, bevor sie es tut.
+planet.38.claim.1.machine: Säen. Gießen. Unkraut gefunden. Viel Unkraut gefunden.
+planet.38.win.1.machine: Acker ist weg. Zum Acker gehen. Acker ist weg. Zum Acker gehen.
+planet.38.win.2.ring: Das sagt sie so lange, bis jemand sie abschaltet.
+planet.38.win.3.hood: Sie hat mich Unkraut genannt.
+
+planet.39: Die Werkstatt
+planet.39.card: Sie macht kaputt, was sie repariert.|Gewinne mit 12 Erz pro Zug.
+planet.39.start.1.machine: Kaputtes Teil gefunden. Reparieren. Kein kaputtes Teil gefunden. Teil kaputt machen.
+planet.39.start.2.hood: Hat sie das gerade selbst kaputt gemacht?
+planet.39.start.3.ring: Sie muss reparieren. Also braucht sie etwas Kaputtes. Das macht sie seit Jahren so.
+planet.39.start.4.ring: Hier zählt Erz: 12 pro Zug. Jeder Bohrer frisst 3 Energie, also nimm zuerst Land.
+planet.39.claim.1.machine: Kaputtes Teil gefunden. Kaputtes Teil gefunden. Kaputtes Teil gefunden.
+planet.39.win.1.machine: Kein Teil gefunden. Suchen. Kein Teil gefunden. Suchen.
+planet.39.win.2.hood: Mein Umhang hat ein Loch.
+planet.39.win.3.machine: Kaputtes Teil gefunden.
+
+planet.50: Die Zentrale
+planet.50.card: Die Zentrale gibt alle Befehle.|Nimm sie, dann hört man auf dich.
+planet.50.start.1.machine: Frage an die Bewohner: Ist es genug? Keine Antwort. Weitermachen.
+planet.50.start.2.ring: Darum also. Sie sollen weitermachen, bis jemand Stopp sagt.
+planet.50.start.3.hood: Stopp!
+planet.50.start.4.machine: Stimme kommt nicht aus der Zentrale. Weitermachen.
+planet.50.start.5.ring: Sie hört nur auf die Zentrale. Also muss die Zentrale dir gehören.
+planet.50.start.6.ring: Die Solarzellen füttern ihre Bohrer. Nimm sie, und die Bohrer stehen still.
+planet.50.claim.1.machine: Unbekanntes Ding an der Tür. Sind es Bewohner? Keine Antwort. Weitermachen.
+planet.50.win.1.machine: Frage an die Bewohner: Ist es genug?
+planet.50.win.2.ring: Die Zentrale gehört dir. Sie fragt dich.
+planet.50.win.3.machine: Antwort gefunden. Es ist genug.
+planet.50.win.4.machine: Acker aus. Werkstatt aus. Licht aus.
+planet.50.win.5.machine: Ein Licht bleibt an. Grund: Es könnte jemand heimkommen.
+planet.50.win.6.hood: Mir ist etwas ins Visier geflogen. Sieh nicht her.

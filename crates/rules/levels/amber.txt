@@ -5,6 +5,7 @@
 # realm any more, and the rank 3 stands on nobody's land. Its first step out makes a realm of one tile, 1 energy
 # for the 2 it eats, and it goes dark.
 checked
+star sun 17
 
 say loss officer calm
 
@@ -46,6 +47,7 @@ hard stock red 13 4
 hard par 4
 
 level 36
+after 51
 coins 1
 par 7
 was 22
@@ -81,6 +83,7 @@ hard blue rank1 26 35 59 61
 hard par 7
 
 level 37
+after 51
 coins 1
 par 7
 was 23
@@ -115,6 +118,7 @@ hard stock red 5 8
 hard par 7
 
 level 35
+after 36 37
 gives rank3
 coins 1
 par 9
