@@ -245,6 +245,7 @@ dear.ore: 要{price}块矿石，你有{ore}块。
 dear.energy: 要{price}点能量，你有{energy}点。
 
 turn.theirs: 对手正在行动。
+turn.name: 轮到{side}
 climbs.name: 价格上涨
 climbs.text: 下一座{thing}要{price}块矿石。每多一座，就贵1块。
 climbs.text thing=unit: 下一支{thing}要{price}块矿石。每多一支，就贵1块。
@@ -393,6 +394,7 @@ gift-text.sharp: 自由模式里有最聪明的对手。
 # The end of a match.
 end.name: {planet}|归{side}了
 end.name side=red: {planet}|归你了
+end.won: {side}|获胜
 end.turns: 回合
 end.units-lost: 损失小队
 end.bases-lost: 损失基地
