@@ -37,22 +37,43 @@ For everybody who writes words, in any language. What each language decides firs
 - The entrance opens the two free planets, both of them open the final one.
 - Hood joins after The stolen base and speaks in all later galaxies.
 
-### Swapped houses, the third galaxy of 2.0.0
+### Lost things, the second galaxy
 
-Once a year all peoples change houses. This year the keys were mixed up, so units of one people live in the houses of another. Salt is first, Quartz last, the four between in any order. In a system the first planet opens those between, and all of them open the last.
+Everybody here has lost something, and nobody admits it. Jet is first, Onyx last, the four between in any order. Each solar system has a page in `docs/systems`: who lives there, every planet and every word.
 
-| System | First | In any order | Last | Who lives there | Speaks | Gives |
+| System | First | Then | Last | Who receives you | Rival | Lost |
 |---|---|---|---|---|---|---|
-| Salt | The kitchen | The cellar, The garden | The hall | ours, in the inn of the station | Kettle | Ember |
-| Chalk | The notice | The sieve, The straight line | The last tile | white shell, in our houses | Level | Long walk |
-| Opal | The invitation | A little to the left, The caretaker, Wet paint | The white home | the Lady's people, in the homes of the saucer | Lady | Gardener |
-| Jasper | The open fortress | The parade, Homesick | Neighbours | the Lady in the fortress, the Commander in the white shell | Lady, Commander | Call-up |
-| Gneiss | The key office | Opening hours, Please try your key | The right key | officers, in fortresses on the wrong ground | Officer, Ticket | Gate |
-| Quartz | Today | Today again, Still today, Today, once more | Tonight | the troop of Hood, in white houses | Needle | Again |
+| [Jet](systems/jet.md) | The dark pier | The day shift, The stairs, in any order | The lamp room | Lamp | the crew of his harbour | ships |
+| [Slate](systems/slate.md) | The warning | The shelter, The empty street, in any order | The last post | Siren | the helpers | everybody |
+| [Mica](systems/mica.md) | The window | The search, Three lamps, in any order | The dark house | Machine | its own crews | a switch |
+| [Pyrite](systems/pyrite.md) | A fair price | The straight line | The print shop | Hood | his buyers, then his old troop | his visitors |
+| [Pumice](systems/pumice.md) | On course | A short stop | Nearly there | Pilot | the people in whose field he lands | the way |
+| [Onyx](systems/onyx.md) | The oath | The joust, The long watch, in any order | The little one | Knight | his own guard | a planet |
 
-- 26 planets: 80 to 100 and 102 to 106. 101 is left out.
+### Swapped houses, the third galaxy
+
+Once a year all peoples change houses. This year the keys were mixed up, so units of one people live in the houses of another. Salt is first, Quartz last, the four between in any order. Each solar system has a page in `docs/systems`.
+
+| System | First | Then | Last | Who receives you | Rival | In whose house |
+|---|---|---|---|---|---|---|
+| [Salt](systems/salt.md) | The kitchen | The cellar, The back garden, in any order | The hall | Kettle | her guests, who are ours | basalt in the inn of the station |
+| [Chalk](systems/chalk.md) | The notice | The sieve, Half and half, in any order | The last tile | Level | his surveyors | white shell in our houses |
+| [Opal](systems/opal.md) | The invitation | A little to the left, The caretaker, Wet paint, in any order | The white home | Lady | her painters | white shell in the homes of the saucer |
+| [Jasper](systems/jasper.md) | The open fortress | The parade, Homesick, in any order | Next door | Lady, Commander | her household, his soldiers | she in the desert fortress, he in the white shell |
+| [Gneiss](systems/gneiss.md) | The key office | Opening hours, Please try your key, in any order | The right key | Officer, Ticket | officers with a form of their own | officers in fortresses on the wrong ground |
+| [Quartz](systems/quartz.md) | Today | Today again, Still today, Today, once more, in any order | Tonight | Needle | the troop of Hood | stealth keep in white houses |
+
 - Who mixed up the keys is told at the end of Gneiss, and nowhere before.
 - A story that goes on never needs the one before it: a line that looks back also stands alone.
+
+How to read a page of `docs/systems`:
+
+- The first table is the system: who lives there, the story, its joke and its end, the sides and the look.
+- "The planets": one row a planet. Sizes, stores and rounds are first guesses, the bots measure them: `cargo x play`. Midway is an event of #892, holding out and its waves #891, fog #893.
+- "The words": every line in English, by planet and moment, with who says it and the mood. A `visit` is two rows of a card with " / " between them, as the cards are.
+- Moments as in `docs/play.md`, "Who speaks", and four more: `midway` with its event, `again` before a planet that was won, in place of `start`, `hardstart` before a second visit, `visit` on the card of a planet that was won. `loss` is one line for the whole system.
+- Ring explains only what is new on that planet. A word in code marks behind his mood: the planet shows that thing of the rival.
+- A number that is left out: that planet had no idea of its own.
 
 ## Figures
 
@@ -64,9 +85,13 @@ Once a year all peoples change houses. This year the keys were mixed up, so unit
 | Officer | tether | yes, `cap`. At Counter 1 and Counter 2 `ticket` |
 | Lady | white shell | yes, `harp` |
 | Commander | desert fortress | yes, `hat` |
-| Kettle | the inn of Salt | `kettle` |
-| Level | the surveyors of Chalk | `level` |
-| Needle | the record of Quartz | `needle` |
+| Lamp | Jet | `lamp`, #899 |
+| Siren | Slate | yes, `siren` |
+| Pilot | Pumice | yes, `pilot` |
+| Knight | Onyx | yes, `knight` |
+| Kettle | Salt | `kettle`, #901 |
+| Level | Chalk | `level`, #900 |
+| Needle | Quartz | `needle`, #902 |
 
 The four names are working names. The drawings: `art/source/characters`.
 
@@ -82,6 +107,10 @@ Read from the approved lines. A name stands over the figure's words and is what 
 | Officer, he | a uniform with nobody in it. At a counter a ticket machine in the same uniform: one officer at two desks | polite officialese, never moved. The calm is the joke. "We" for his counter | rude |
 | Lady, she | a harp on a gown | refined, cool, hurt by ugliness. Polite on top, sharp below. Says "one" and "we". Softens at the end and does not admit it | shrill, a villain |
 | Commander, he | a head of stone under a general's hat | a courteous old soldier, glad to be attacked at last, a little lonely. Short and very polite | a brute, a clown |
+| Lamp, he | the lamp of a lighthouse: rings of glass in a housing, a cap above | mild, absent, bookish. Does not look up. Answers a beat late, and holds the world against his book | rude, wise, quoting a real book |
+| Siren, she | a field loudspeaker: one large horn, two small ones | in warnings: "Attention." To everybody at once, also when one is meant, and twice where it matters. Caring, proud of how clear she is. Never says that she is lonely | shrill for fun, capital letters |
+| Pilot, he | a jet pilot's helmet with its mask | the calm voice from the cockpit: "This is your pilot." All is planned, on time and on course. Says where he is, wrongly, and never asks | a daredevil, radio slang |
+| Knight, he | a crusader's great helm with a mast and lights | solemn and courteous, in short vows: "I have sworn it." Grand about duty, vague about every fact. Never says "forgot": he is "almost sure" | old words like "thou", a brute, a fool |
 | Kettle, she | a kettle: a round belly, a handle, a spout | a warm, bossy host, glad of every guest. Hears each no as "a little more". All she says ends at the table: sit, eat, stay | stingy, sly, sweet |
 | Level, he | a spirit level: a long bar, a bubble in a curved glass | exact to the tile, polite, never loud. Numbers, "one moment", "I count again". Takes a joke for a statement | greedy, rude, "about" |
 | Needle, he | the arm of a record player over its record | soft and careful, asks for quiet. Tells each thing by its sound. Every day is "take one" to him | loud, hurried |
@@ -98,6 +127,11 @@ For a language with two forms.
 | Hood | everybody | close. He has no sense of rank, at a counter too |
 | Officer, Lady | everybody | formal, to the whole party |
 | Commander | his guests | formal. To his soldier with the notepad: a short order |
+| Ring | Lamp, Siren, Pilot, Knight | formal, cool |
+| Lamp | everybody | formal, to whoever disturbs him. At the end to the player alone, still formal |
+| Siren | everybody | formal, to all at once, also when one is meant |
+| Pilot | everybody | formal, to his passengers as a whole. At the end to the player alone, still formal |
+| Knight | everybody | formal, with old courtesy. To his guards: a short order |
 | Machine | | speaks to nobody |
 | Kettle | everybody | close, as to guests at her own table |
 | Level, Needle | everybody | formal |

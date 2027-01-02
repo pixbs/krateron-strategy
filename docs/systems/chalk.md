@@ -25,7 +25,7 @@ His count is always one short: he never counts the tile under his own base. The 
 |---|---|---|---|
 | 84 The notice | Long walk in his hands: his units walk 6 tiles through their own land, yours 4. The land is one band with two fronts, and he is at both in one move. Strike at both at once, or cut his band | 5, 54, he says 53 | One band around the planet, three tiles wide. The bases on opposite sides, so each side has a front to the left and one to the right |
 | 85 The sieve | One tile can carry a whole part of a land. Take it, and what lies behind is cut off: it founds a poorer base, or with no room for one it is lost with its units. Midway he does it to you first | 5, 46, he says 45 | A net: small rings of land around single holes of water, joined by single tiles. Each side has a part with its base and two outer parts |
-| 86 The straight line | No free land at all. His line gives each side a half, and one tile of spires lies on the line. Who holds more than half for 3 turns wins: one tile decides. The first time you are ahead, he evens it | 4, 38, he says 37: 18, 18 and 1 | One compact land without water, a straight border through the middle, one tile of spires on it that is nobody's |
+| 86 Half and half | No free land at all. His line gives each side a half, and one tile of spires lies on the line. Who holds more than half for 3 turns wins: one tile decides. The first time you are ahead, he evens it | 4, 38, he says 37: 18, 18 and 1 | One compact land without water, a straight border through the middle, one tile of spires on it that is nobody's |
 | 87 The last tile, final | All ways lead over one tile, and his base stands on it. Only rank 2 gets through, by taking the base. That is the tile he never counted | 3, 22, he says 21 | Three parts in a row: yours, 8 tiles. One tile with his base. His, 13 tiles, behind it |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
@@ -86,7 +86,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | hardstart | Ring, low | So our land is in two parts from the start. And his people play greedy. |
 | visit | Level | 45 tiles and 19 holes. / I count the holes too now. |
 
-### 86. The straight line, free
+### 86. Half and half, free
 
 Card: A line cuts the planet in two. / One tile lies on the line.
 

@@ -1,0 +1,85 @@
+# Looks at the App Store and fills it, from any computer: docs/app-store.md and docs/achievements.md say when which.
+#   gh workflow run stores                                       the state of all versions, builds and reviews
+#   gh workflow run stores -f run="page --send" -f version=2.0.0
+# Everybody can read the log. The key is given to the last step only.
+name: stores
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: What to run. Only those with --send, --withdraw or --review write
+        type: choice
+        default: state
+        options:
+          - state
+          - games
+          - games --send
+          - page
+          - page --send
+          - page --withdraw
+          - page --review
+      version:
+        description: The version, for page only
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: stores
+
+jobs:
+  apple:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120 # the first sending of all achievements took 70
+    permissions:
+      contents: read
+    env:
+      RUN: ${{ inputs.run }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: On main only
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::This runs on main only"
+          exit 1
+
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the tags, and the build number is the count of commits
+
+      - name: The pictures of the achievements
+        if: startsWith(inputs.run, 'games')
+        run: |
+          rustup toolchain install
+          cargo x pictures
+
+      # The pictures show the game of the tag. Scripts and texts are those of main, so that a mend of them needs no new version.
+      - name: The pictures of the page
+        if: startsWith(inputs.run, 'page') && inputs.run != 'page --withdraw'
+        run: |
+          git worktree add "$RUNNER_TEMP/tag" "v$VERSION"
+          cd "$RUNNER_TEMP/tag"
+          rustup toolchain install
+          cargo x pictures page
+          mkdir -p "$GITHUB_WORKSPACE/.look/stores"
+          mv .look/stores/page "$GITHUB_WORKSPACE/.look/stores/page"
+
+      - name: Apple
+        env:
+          KEY: ${{ secrets.ASC_KEY }}
+          ASC_KEY_FILE: ${{ runner.temp }}/key.p8
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          trap 'rm -f "$ASC_KEY_FILE"' EXIT
+          (umask 077 && printf '%s\n' "$KEY" > "$ASC_KEY_FILE")
+          unset KEY
+          read -r script flag <<< "$RUN"
+          case "$script" in
+            state) node scripts/stores/page.mjs ;;
+            games) node scripts/stores/games.mjs apple $flag ;;
+            page) node scripts/stores/page.mjs "$VERSION" $flag ;;
+          esac

@@ -52,17 +52,17 @@ Card: His troop is late. They say / they come home tomorrow.
 |---|---|---|
 | start | Hood, worried | My troop got the white houses on the ice this year. They were to be home a week ago. |
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
-| start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Ring, thinking | He collects the sound of planets. And a troop does not go home in the middle of a day. So we end the day: take it from them. |
 | start | Ring, calm | They woke on the better shore: three panels stand there. We have land and little else. Go round the lake. |
 | rival | Hood, worried | Careful with them. Those are still my best units. |
 | midway | Needle, glad | Noon. The guard changes on the east shore. Hear the boots? Lovely. |
 | midway | Hood, surprised | Two more of mine. Nobody told me. |
 | win | Needle, glad | A fine day. A morning, a noon, a little shouting at the end. I have it all. And now the eve... |
-| win | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | win | Ring, worried | That is what he said this morning. |
 | win | Hood, calm | Who? |
-| again | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| again | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | again | Ring, low | I know. |
 | hardstart | Needle, worried | The record is worn from all the playing. It runs a little fast today. |
 | hardstart | Ring, low | So their noon comes in round 3 already. And it brings three. |
@@ -76,15 +76,15 @@ Card: The same day. But in the / night the lake froze over.
 |---|---|---|
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
 | start | Ring, calm | You said that yesterday. In the same words. |
-| start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Ring, thinking | It is the same day. One thing is not the same: the middle of the lake froze in the night. That way is short. For them too. |
 | midway | Ring, calm | Noon. Two of them come in on the east shore now. |
 | midway | Hood, surprised | Two more of mine. Nobody told me. |
 | midway | Ring, calm | I told you. Just now. |
 | win | Needle, glad | A fine day. And somebody walked over the lake. I never had that sound. And now the eve... |
-| win | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | win | Ring, low | Take one. Again. |
-| again | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| again | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | again | Ring, low | I know. The lake is frozen. |
 | hardstart | Needle, worried | The ice is thin today. I can hear it. |
 | hardstart | Ring, low | One of rank 2 of theirs stands at the crossing from the start. And their noon brings three. |
@@ -97,7 +97,7 @@ Card: The same day. They know it / by heart now, and are faster.
 | When | Who | Words |
 |---|---|---|
 | start | Hood, low | I called my troop. They say they come home tomorrow. |
-| start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Hood, thinking | Has he said that before? |
 | start | Ring, thinking | One thing is not the same. They know this day by heart: a unit of theirs moves, then moves again, for 3 energy. |
 | start | Ring, calm | The energy comes from their three panels. Without them they move once, like us. |
@@ -105,9 +105,9 @@ Card: The same day. They know it / by heart now, and are faster.
 | midway | Hood, calm | Two more of mine come in on the east shore now. |
 | midway | Hood, surprised | How did I know that? |
 | win | Needle, glad | A fine day. Very quick today, I nearly missed the noon. And now the eve... |
-| win | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | win | Ring, low | I will count the takes. Somebody has to. |
-| again | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| again | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | again | Ring, low | I know. They are fast. |
 | hardstart | Needle, glad | They are so sure of it today. Every step sits. |
 | hardstart | Ring, low | More practice: two of them are rank 2. And a unit stands on each of their panels. |
@@ -121,16 +121,16 @@ Card: The same day. But you wake / up in their house.
 |---|---|---|
 | start | Hood, low | I called my troop. They say they come home tom... Why are we in their house? |
 | start | Ring, calm | One thing is not the same. Today we woke on their shore, and they on ours. |
-| start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Hood, glad | Three panels. A view of the lake. My troop lives well. I should visit more. |
 | midway | Needle, glad | Noon. The guard changes on the east shore. |
 | midway | Ring, surprised | They came in for us. The guard belongs to the house, not to the troop. |
 | midway | Hood, glad | I like this day. |
 | win | Needle, glad | A fine day. It sounded the wrong way round, but fine. And now the eve... |
-| win | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| win | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | win | Hood, low | It was such a good day. Can we keep this one? |
 | win | Ring, calm | We will have it again. That is the trouble. |
-| again | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| again | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | again | Ring, low | I know. Their house. |
 | hardstart | Needle, worried | Somebody is cross today. I can hear it in the boots. |
 | hardstart | Ring, low | They want their house back: two of them are rank 2, and they play greedy. |
@@ -144,7 +144,7 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 |---|---|---|
 | start | Hood, low | I called my troop. They say... |
 | start | Ring, calm | Tomorrow. I know. This is take five. I have counted. |
-| start | Needle, calm | Quiet, please. I am recording. A day on the ice, take one. |
+| start | Needle, calm | Recording. Not a sound, please. A day on the ice, take one. |
 | start | Ring, thinking | One thing is not the same: it is late. In round 6 the needle jumps back, and their morning comes again. |
 | start | Ring, calm | Then their units stand where they woke, unless somebody stands there already. Be there. |
 | midway | Hood, calm | Noon. Two more of mine on the east shore. |
@@ -162,7 +162,7 @@ Card: The same day, and it is late. / In round 6 the needle jumps.
 | win | Hood, glad | My troop is home. They say it was a long day. |
 | win | Needle, calm | Take this with you. A move that was good may come once more: for 3 energy a unit moves again. |
 | win | Ring, glad | That is Again. From now on you can learn it. |
-| again | Needle, glad | Quiet, please. I am recording. A day on the ice, take two. |
+| again | Needle, glad | Recording. Not a sound, please. A day on the ice, take two. |
 | hardstart | Needle, worried | I dropped the record. There is a new scratch. Only a small one. |
 | hardstart | Ring, low | It jumps in round 5 now. And once more in round 8. |
 | visit | Needle | The quietest record I have. / I play it loud. |

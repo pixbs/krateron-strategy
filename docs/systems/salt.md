@@ -23,7 +23,7 @@ In a level: `ground lava` for 80, `ice` for 81, `moss` for 82, `pearl` for 83, a
 |---|---|---|---|
 | 80 The kitchen | Her guests are rank 2 from nine days of soup: nobody can take them, and they are too full to fight. But each eats 2 energy, and each of her panels gives 2. Rank 1 takes a panel, and one guest gets up | 3, 26 | Two round lands, a wide bridge of plates between them, lava all around. Hers: the base in the middle, six panels in a ring around it, the guests beside them, never on them |
 | 81 The cellar | Three store rooms, each a small land of hers with a base of its own. Each base that falls pays 6 ore out of its jars: one room pays for the next | 4, 33 | One long aisle from your base to the far wall. Three rooms off it, each behind one door tile, each with a base, three tiles and a unit |
-| 82 The garden | Who sits still is overgrown. Mushrooms spread fast onto every free tile without a unit, on anybody's land, and a tile under them feeds nobody. Midway it rains, and they come up everywhere at once. You weed your land while you take theirs | 4, 37 | Two wide lands and a meadow between them, one pond. Twelve tiles of mushrooms at the start, most of them around her guests |
+| 82 The back garden | Who sits still is overgrown. Mushrooms spread fast onto every free tile without a unit, on anybody's land, and a tile under them feeds nobody. Midway it rains, and they come up everywhere at once. You weed your land while you take theirs | 4, 37 | Two wide lands and a meadow between them, one pond. Twelve tiles of mushrooms at the start, most of them around her guests |
 | 83 The hall, final | A dinner in nine courses. Nobody asks for land: a base of yours stands for 9 rounds, then all may get up. Each course comes in through two doors, larger than the one before. The waiters have eaten too: without energy they stay one turn more | 4, 30 | One long table: a band of land, your base in the middle, a door to her kitchen at each end |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
@@ -84,7 +84,7 @@ Card: The rest went down for a jar. / The cellar has three rooms.
 | hardstart | Ring, low | Two units in each room now, one of them rank 2. And the new jars are small: 4 ore. |
 | visit | Kettle | I put a jar aside for you. / It has your name on it. |
 
-### 82. The garden, free
+### 82. The back garden, free
 
 Card: They went out for some air. / Mushrooms grew around them.
 

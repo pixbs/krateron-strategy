@@ -26,7 +26,7 @@ Who asks for an attack is never the one who is attacked, and each of them helps 
 | 93 The open fortress | A fortress without a tower: she had them taken away, they stood in the view. A short way leads in. In round 4 the Commander cannot watch any longer and sends three towers to the short way: be inside before, or go the long way round | 4, 36 | Her fortress: a round land, the base in the middle. Two ways in: a short one, three tiles wide, from your side, and a long one round the back |
 | 94 The parade | Call-up in his hands: a unit never costs him more than 4 ore, so he has fifteen of rank 1 and buys more. Rank 1 takes no unit, so they cannot touch a rank 2. But they walk onto every tile nobody stands on. Few strong against many weak | 4, 38 | His house: one open land without a wall or a narrow place, three panels on it |
 | 95 Homesick | You are the fortress for once. His soldiers are homesick and want back in, he does not. A base of yours stands for 10 rounds, with two towers and a high tower that stand on the map and are yours. The high one eats 3 energy a turn | 4, 34 | The fortress in the middle: your land, your base, three towers around it. A camp of his soldiers on two sides |
-| 96 Neighbours, final | Both on one planet, you between them. Each asks you to attack the other and takes it badly when you do: the first base you take makes the other one stronger. Choose which answer you can live with | 5, 58 | Three lands around a dry sea. Hers with two towers and few units, his open and full of soldiers |
+| 96 Next door, final | Both on one planet, you between them. Each asks you to attack the other and takes it badly when you do: the first base you take makes the other one stronger. Choose which answer you can live with | 5, 58 | Three lands around a dry sea. Hers with two towers and few units, his open and full of soldiers |
 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit |
 |---|---|---|---|---|---|
@@ -112,7 +112,7 @@ Card: His homesick soldiers want in. / Hold the fortress 10 rounds.
 | hardstart | Ring, low | 12 rounds this time, and every wave is larger. |
 | visit | Lady | They come on Sundays. One at / a time. They wipe their feet. |
 
-### 96. Neighbours, final
+### 96. Next door, final
 
 Card: Both on one planet, you / between. Each asks for help.
 
