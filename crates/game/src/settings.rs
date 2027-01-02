@@ -759,7 +759,7 @@ mod tests {
     fn privacy_asks_once_for_its_address_and_changes_nothing() {
         let mut game = opened("pause-map", PHONE);
         let map = names(&game);
-        assert_eq!(map, ["Settings", "Guide", "Map"]);
+        assert_eq!(map, ["Settings", "Guide", "Logbook", "Map"]);
         tap(&mut game, "Settings");
         let (picture, before) = (game.picture().tones.clone(), names(&game));
         let links: Vec<_> = game.controls().iter().map(Control::kind).collect();

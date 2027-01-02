@@ -771,7 +771,7 @@ mod tests {
         // The device has nothing.
         game.input(Input::Service(None));
         settle(&mut game);
-        assert_eq!(names(&game), ["Settings", "Guide", "Map"]);
+        assert_eq!(names(&game), ["Settings", "Guide", "Logbook", "Map"]);
     }
 
     #[test]

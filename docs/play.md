@@ -395,6 +395,14 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
 | Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose. | First steps |
 
+## The logbook
+
+In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the guide does. Nothing in it can be lost or has to be done.
+
+- **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
+- **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
+- A new figure is there by itself as soon as a level lets it speak, and the compiler asks for its lines. A new people comes with its things in the store.
+
 ## Free play
 
 A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same planet on every device. The stolen base opens it with size 4 and 5, one or two rivals, sharp 1 and 2. The garden, The terrace and The best view give the rest. Who had it in 1.1 keeps all of it.

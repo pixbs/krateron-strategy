@@ -293,3 +293,92 @@ pub(crate) const SCENES: &[Scene] = &[
     ("logbook-people", || shown(planets().len(), 8)),
     ("logbook-people-dark", || shown(1, 8)),
 ];
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Game, Key, Screen};
+
+    fn after(saved: &str) -> Save {
+        Shared::new(Some(saved)).save
+    }
+
+    /// Who was met says what fits, and the others have no name.
+    #[test]
+    fn who_was_met_has_a_name_and_a_line_of_now() {
+        let told = |save: &Save, who| Logbook::told(save, Page::Figure(who));
+        let new = after("");
+        assert_eq!(told(&new, Figure::Ring).1, word!("logbook.ring.1"));
+        assert_eq!(told(&new, Figure::Hood), (None, word!("logbook.nobody")));
+        let met = after("best 31 100\nbest 32 90\nbest 33 90\nheard start47\n");
+        assert_eq!(told(&met, Figure::Ring).1, word!("logbook.ring.2"));
+        assert_eq!(told(&met, Figure::Hood), (Some("Hood"), word!("logbook.hood.1")));
+        assert_eq!(told(&met, Figure::Lady).0, None);
+        let all = crate::map::shown(planets().len(), 0).save;
+        for page in Logbook::pages() {
+            assert!(Logbook::told(&all, page).0.is_some(), "{page:?}");
+            assert_eq!(Logbook::told(&new, page).0.is_some(), matches!(page, Page::Figure(Figure::Ring) | Page::People(0)));
+        }
+        assert_eq!(told(&all, Figure::Hood).1, word!("logbook.hood.3"));
+    }
+
+    /// Every line names a galaxy of the map.
+    #[test]
+    fn a_line_waits_for_a_galaxy_there_is() {
+        for (id, _) in figures().into_iter().flat_map(lines).filter(|(id, _)| !id.is_empty()) {
+            assert!(galaxies().iter().any(|galaxy| galaxy.id == id), "{id}");
+        }
+    }
+
+    #[test]
+    fn every_text_fits_its_plate_and_the_plate_its_screen() {
+        let screen = |width, height, density, covered| Screen { width, height, density, covered };
+        crate::words::in_each(|| {
+            for screen in [
+                screen(780, 1688, 2., [47., 0., 34., 0.]),
+                screen(1688, 780, 2., [0., 47., 21., 47.]),
+                screen(1170, 1490, 2., [0.; 4]),
+                screen(520, 740, 2., [0.; 4]),
+                screen(1640, 2360, 2., [24., 0., 20., 0.]),
+                screen(1440, 900, 1., [0.; 4]),
+            ] {
+                let zones = Zones::new(&screen);
+                for page in Logbook::pages() {
+                    let plan = Plan::of(&zones, page);
+                    let [x, y, wide, high] = plan.plate;
+                    assert!(x >= 0 && y >= zones.top && x + wide <= zones.width, "{screen:?} {page:?}");
+                    for item in Item::ALL {
+                        let [left, top, ..] = item.place(&zones);
+                        assert!(y + high <= top || x + wide <= left, "{screen:?} {page:?} {item:?}");
+                    }
+                    if let Page::People(_) = page {
+                        assert!(plan.picture[3] >= 90, "{screen:?}: {:?}", plan.picture);
+                    }
+                    for words in all() {
+                        assert!(text::rows(words, wide - 2 * FREE) <= 4, "{screen:?}: {words}");
+                    }
+                }
+            }
+        });
+    }
+
+    /// From the pause of the map, round all pages, and back to it.
+    #[test]
+    fn it_opens_from_the_pause_of_the_map_and_leads_back() {
+        let mut game = Game::scene("pause-map").unwrap();
+        game.input(Input::Still(true));
+        game.frame(0.);
+        let (before, at) = (game.said(), game.controls().iter().position(|control| control.name == "Logbook"));
+        game.input(Input::Control(at.expect("it has a key")));
+        game.frame(0.);
+        game.frame(0.);
+        assert!(game.said().starts_with("Logbook\nRing, 1 of 12"), "{}", game.said());
+        game.input(Input::Key(Key::Left));
+        assert!(game.said().contains("12 of 12"), "{}", game.said());
+        game.input(Input::Key(Key::Right));
+        game.input(Input::Key(Key::Back));
+        game.frame(0.);
+        game.frame(0.);
+        assert_eq!(game.said(), before);
+    }
+}
