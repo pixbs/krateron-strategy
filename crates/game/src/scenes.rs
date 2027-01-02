@@ -282,7 +282,7 @@ impl Place for Grounds {
             for (row, (ground, globe)) in self.globes.iter_mut().enumerate() {
                 let home = Home { ground: *ground, colours };
                 for (near, zoom) in [0., 0.8].into_iter().enumerate() {
-                    let view = View { lon: EAST, lat: SOUTH[near], zoom };
+                    let view = View { lon: EAST, lat: SOUTH[near], zoom, roll: 0. };
                     let mut whole = globe.paint(view, frame, 0., false, true);
                     whole.palette = picture.palette;
                     if near == 0 {
