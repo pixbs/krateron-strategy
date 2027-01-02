@@ -9,7 +9,7 @@ use kit::{Picture, Tone};
 use planet::build::marks::Marks;
 use planet::build::moving::Move;
 use planet::build::sphere::{Point3, Tile, acos, cross, dot, lerp, mul, radius, sphere, sub, tile_at, unit};
-use planet::build::world::{Dress, Kind, Look, Pose, Race, Stand, Unit};
+use planet::build::world::{Dress, Kind, Look, Looks, Pose, Race, Stand, Unit};
 use planet::{Blanket, Camera, Colours, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
@@ -232,6 +232,11 @@ impl Stage {
         self.globe.recolour(colours);
         self.stale = true;
         true
+    }
+
+    /// The sides look so from the next state on.
+    pub fn wear(&mut self, looks: Looks) {
+        self.globe.wear(looks);
     }
 
     /// What is there now. A unit that is chosen out of sight is brought into it, with all its rings if they fit in.

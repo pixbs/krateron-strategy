@@ -158,6 +158,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 - One column, from above: the name in big letters. Won: turns, units, bases with what they took from 100. A line. The score in big figures. Each thing with its sign, in night: the coin with how many there are, what the planet gives, the solar system that opens, `galaxy`, one sentence what is worth more. Lost: why, and what to do better.
 - The row with a skill the planet gives has a small hexagon with `guide`: a tap on the row opens its page in the guide, Back comes back to the printed receipt.
 - Rows of one thing are 14 apart, two things 8 to 24, lying 8 to 13. Never smaller letters.
+- **After the last planet of the game**, [the last picture](interface/last-phone.png): with the line that says it all lights go on, from the base of the player outwards, a ring of tiles every 0.16 s, each with a note. All land is his, a drill, a tower, panels and a high tower stand around each base, and a squad on every tile that is left, all in the last look. All said, the planet goes to its place on the title, the trails run as there, the name falls down. Nothing else stands there but a star, `Next`. A tap anywhere leads to the receipt, a drag turns the planet. `crates/game/src/play/everybody.rs`, scenes `win-lights` and `win-everybody`.
 
 **Goal**, two kinds:
 - **Land**: a piece of a true circle around the planet, 21 outside the edge of its air, 6 thick, 126 degrees long, at every zoom. Near, it may leave the screen. `Bar` in `crates/kit/src/bar.rs`.

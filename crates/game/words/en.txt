@@ -57,7 +57,7 @@ key.next-planet: Next
 key.easier: Easier +{ore}
 # The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
 key.hard: Second visit
-# After the last win of all: the name of the game, to its title. Room: 92 pixels.
+# The name of the game, in the settings beside its number. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play
@@ -550,10 +550,13 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+# The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
+gift.end: Everybody
 gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
 # {planet} is a name, {side} who has won.
