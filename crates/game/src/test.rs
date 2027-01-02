@@ -190,7 +190,11 @@ impl Page {
                 let all: Vec<u32> = planets().iter().map(|planet| planet.id).collect();
                 let none = String::new;
                 let mut rows = vec![
-                    row("Planets", format!("{} of {}", won(&all), all.len()), Act::Open(Page::Systems { talks: false })),
+                    row(
+                        "Planets",
+                        format!("{} of {}", won(&all), all.len()),
+                        Act::Open(Page::Systems { talks: false }),
+                    ),
                     row("Talks", none(), Act::Open(Page::Systems { talks: true })),
                 ];
                 if let Some(game) = running(shared) {
