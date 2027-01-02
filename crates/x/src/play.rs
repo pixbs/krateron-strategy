@@ -450,7 +450,11 @@ fn play_free(planets: u32) -> Outcome {
 /// The planet of each week, so many times each: the limits of free play, and `par` as on the map.
 fn play_weeks(games: u32) -> Outcome {
     let phone = screen("phone")?;
-    let levels: Vec<Level> = weeks().map(|(free, par)| Level { par: Some(par), ..free.level() }).collect();
+    let level = |(free, par): (Free, u32)| {
+        let level = free.level();
+        Level { par: Some(par), first: State { skills: Skill::FIRST.to_vec(), ..level.first }, ..level }
+    };
+    let levels: Vec<Level> = weeks().map(level).collect();
     let mut ends = shared(levels.len() as u32 * games, None, |job| {
         let level = &levels[(job / games) as usize];
         one_game(level, Bot::Good, seed(level.id, job % games), MOST)
@@ -829,9 +833,10 @@ fn one_game(level: &Level, bot: Bot, seed: u32, most: u32) -> Played {
     played
 }
 
-/// What this side can learn, but for towers.
+/// What this side can learn, but for the chain of towers.
 fn no_towers(state: &State) -> Vec<Skill> {
-    learnable(state, state.side).iter().copied().filter(|&skill| skill < Skill::Tower).collect()
+    let towers = Skill::Tower.place().0;
+    learnable(state, state.side).iter().copied().filter(|skill| skill.place().0 != towers).collect()
 }
 
 /// The greedy rival without a thought of towers. What it leaves goes into a tower that is clearly worth it, or into

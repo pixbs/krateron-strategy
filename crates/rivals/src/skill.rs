@@ -142,13 +142,19 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
         Skill::Rank2 | Skill::Rank3 => buy(Command::Rank),
         Skill::Panels => buy(Command::Panels),
         Skill::Drill => buy(Command::Drill),
-        Skill::Crossing | Skill::Walk | Skill::Ram => {
-            let new = units(true).flat_map(|from| {
+        Skill::Crossing | Skill::Ram | Skill::Walk | Skill::Gate => {
+            let new = |from: TileId| {
                 let walks = reach(&before, from);
                 let over = reach(&free, from).into_iter().filter(move |to| !walks.contains(to));
                 over.map(move |to| Command::Move { from, to })
-            });
-            best(&free, rival, new, now)
+            };
+            match skill {
+                // Who stands far behind is nearer to the front, and each one can do it.
+                Skill::Walk | Skill::Gate => {
+                    units(true).map(|from| best(&free, rival, new(from), now)).sum()
+                }
+                _ => best(&free, rival, units(true).flat_map(new), now),
+            }
         }
         Skill::Again => {
             free = state.clone();
@@ -189,7 +195,7 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             high.max(guarded(state, base, Rank::Two))
         }
         Skill::High => guarded(state, base, Rank::Three),
-        Skill::Deep | Skill::Gate => 0,
+        Skill::Deep => 0,
         Skill::Landing => lands(&free, rival, base),
         // What more panels bring. What those that stand there do is in the value of the position already.
         Skill::Bright => buy(Command::Panels) - bought(&before, rival, base, Command::Panels),

@@ -5,6 +5,7 @@ use std::collections::{HashSet, VecDeque};
 use crate::board::neighbours;
 use crate::level::{Level, read_levels};
 use crate::random::Random;
+use crate::skill::Skill;
 use crate::state::{State, TileId};
 
 /// The lowest number of a free planet. No level of the campaign comes near it.
@@ -21,7 +22,8 @@ const WILD: usize = 9;
 const TRIES: usize = 20;
 
 /// What can be learnt there. No draw hangs on it: a number stays the same planet.
-const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high";
+const SKILLS: &str = "rank2 rank3 panels crossing again drill harvest deep tower high gate walk ram landing \
+                      bright ember gardener salvage barter callup";
 
 /// A try on the planet of a week has this and the number of its week for its number: no other level comes near it.
 pub const WEEK: u32 = 9_000_000;
@@ -43,7 +45,9 @@ pub fn weekly(week: u32) -> Level {
     let level = free.level();
     let id = WEEK + week;
     let random = Random(id.wrapping_mul(0x9e37_79b9) as i32);
-    Level { id, par: Some(par), first: State { random, ..level.first }, ..level }
+    // It was measured with these, and all versions of the game play the same one.
+    let skills = Skill::FIRST.to_vec();
+    Level { id, par: Some(par), first: State { random, skills, ..level.first }, ..level }
 }
 
 /// What the seven digits of a number say.
@@ -296,8 +300,12 @@ fn ways(n: usize) -> impl Iterator<Item = Vec<TileId>> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::skill::Skill;
     use crate::state::Rank;
+
+    #[test]
+    fn the_planet_of_a_week_keeps_the_first_ten_skills() {
+        assert!((0..3).all(|week| weekly(week).first.skills == Skill::FIRST));
+    }
 
     #[test]
     fn there_are_120_ways_and_each_keeps_the_neighbours() {
@@ -342,7 +350,7 @@ mod tests {
                 assert!(bases.all(|base| seen(*base) == one), "{size} {rivals} {planet}");
                 assert_eq!(first.stores.len(), rivals as usize + 1);
                 assert!(first.tiles.iter().filter_map(|tile| tile.unit).all(|unit| unit.rank == Rank::One));
-                assert_eq!(first.skills, Skill::FIRST);
+                assert_eq!(first.skills, Skill::ALL);
             }
         }
     }
