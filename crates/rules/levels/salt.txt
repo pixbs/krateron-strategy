@@ -9,6 +9,7 @@ say loss kettle glad
 level 80
 coins 1
 par 6
+raid
 race blue tether basalt
 ground lava
 colours copper
@@ -67,6 +68,7 @@ level 81
 after 80
 coins 2
 par 7
+raid
 race blue tether basalt
 ground ice
 colours copper

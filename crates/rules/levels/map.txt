@@ -20,6 +20,8 @@
 #   checked                           at the top of a galaxy's file: its planets are finished, the bots test them
 #   star hole 16                      there too: what burns in its middle, sun, two or hole, and its radius
 #   after 42 43                       the planets of its galaxy that must be won first. None: it opens with the galaxy
+#   raid                              taking a base is what it is about: who runs straight at one may win. Else the bots
+#                                     say so if that is the quickest way
 #   gives tower                       what the win gives, if anything: a skill, or free, size6, rivals3, sharp3, hold, fog, end
 #   coins 1                           for the win; hard is always 1 more
 #   par 13                            the good number of turns
