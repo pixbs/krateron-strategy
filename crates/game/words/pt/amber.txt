@@ -1,0 +1,50 @@
+# Tether, a station with officers and counters.
+galaxy.amber: Âmbar
+galaxy.amber.loss.1.officer: Sua visita terminou. Avalie o nosso atendimento, por favor.
+
+planet.51: Chegada
+planet.51.card: O caminho continua por aqui.|Uma linha de painéis fecha tudo.
+planet.51.start.1.officer: Boas-vindas à estação. Sua autorização, por favor.
+planet.51.start.2.ring: Só queremos passar.
+planet.51.start.3.officer: Então é necessária a autorização de passagem.
+planet.51.start.4.hood: Eu tenho carteirinha da biblioteca.
+planet.51.start.5.ring: Os painéis da linha alimentam as brocas dele. Tome os painéis, e as brocas dele param.
+planet.51.claim.1.officer: Aguarde atrás da linha, por favor. Atrás da linha!
+planet.51.win.1.officer: Não se pode ir entrando assim.
+planet.51.win.2.ring: Acabamos de entrar.
+planet.51.win.3.officer: Então dirijam-se a um guichê, por favor. Qualquer guichê.
+
+planet.36: Guichê 1
+planet.36.card: Um carimbo do guichê 1.|Um funcionário, dois guichês.
+planet.36.start.1.ticket: Aqui é o guichê 1. Só carimbamos o que o guichê 2 já carimbou.
+planet.36.start.2.ring: E o que o guichê 2 carimba?
+planet.36.start.3.ticket: Só o que nós já carimbamos.
+planet.36.start.4.ring: Ele tem duas bases, cada uma com seu minério. Feche um guichê, depois o outro.
+planet.36.win.1.ticket: Aqui está o seu carimbo. Por favor, não comentem no guichê 2.
+planet.36.win.2.hood: Peguei uma caneta.
+planet.36.win.3.ring: Devolva.
+planet.36.win.4.hood: As duas?
+
+planet.37: Guichê 2
+planet.37.card: Um carimbo do guichê 2.|Você pega fila duas vezes.
+planet.37.start.1.ticket: Aqui é o guichê 2. Foi o guichê 1 que mandou vocês?
+planet.37.start.2.hood: Foi.
+planet.37.start.3.ticket: O guichê 1 nunca mandou ninguém.
+planet.37.start.4.ring: Duas bases dão o dobro de minério. Não junte as suas duas terras: aí sobra só uma base.
+planet.37.win.1.ticket: Vocês tomaram o guichê inteiro. Não existe formulário para isso.
+planet.37.win.2.hood: Então faz um.
+planet.37.win.3.ticket: Um formulário novo. Espero por isso há anos.
+
+planet.35: Último portão
+planet.35.card: O portão para outros planetas.|Uma patente 3 está no caminho.
+planet.35.start.1.officer: Dois carimbos, muito bem. O portão abre para vocês daqui a quarenta anos.
+planet.35.start.2.hood: Eu tenho tempo.
+planet.35.start.3.ring: Nós não. A base principal daqui controla o portão. Tome a base e abra você.
+planet.35.start.4.ring: Não enfrente a patente 3. Ela come 2 de energia e 1 de minério por turno. Corte a faixa estreita de terra atrás dela.
+planet.35.claim.1.officer: Sua senha é a 9.214. Aguarde a sua vez, por favor.
+planet.35.win.1.officer: Vocês mesmos abriram o portão. Então só me falta conferir o formulário.
+planet.35.win.2.officer: Ih. Este é o formulário errado.
+planet.35.win.3.hood: Anel, respira.
+planet.35.win.4.ring: Eu não respiro.
+planet.35.win.5.officer: O certo se retira no guichê 1.
+planet.35.win.6.ring: O portão está aberto. Nos leve para o outro lado, antes que surja mais um formulário.

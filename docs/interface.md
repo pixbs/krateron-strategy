@@ -442,7 +442,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 |---|---|
 | Title | KRATERON. Play, Guide, Free play |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
-| Planets | what one finds there, `docs/play.md`, "The planets". Their cards and all that the ring says stand there and in `crates/rules/levels` |
+| Planets | what one finds there, `docs/systems`. Their cards and all that is said stand there and in `crates/game/words` |
 | The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
 | Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |

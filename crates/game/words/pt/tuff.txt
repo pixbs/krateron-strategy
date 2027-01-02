@@ -1,0 +1,42 @@
+galaxy.tuff: Tufo
+
+planet.31: Primeiros passos
+planet.31.card: Metade do seu povo foi embora.|Retome o primeiro planeta.
+planet.31.start.1.ring: Que bom, você acordou. Eu sou Anel. Ajudo você a guiar o nosso povo.
+planet.31.start.2.ring: Metade do povo segue outro líder agora. Procure a luz azul.
+planet.31.start.3.ring: Esta é a sua unidade. Toque nela. Ela pode ir a qualquer casa acesa.
+planet.31.claim.1.ring: Essa terra agora é sua. Cada unidade joga uma vez por turno.
+planet.31.claim.2.ring: Arraste o planeta para girar. Do outro lado também tem terra.
+planet.31.ore.1.ring: Esta base é sua. Dá 1 de minério por turno, e minério compra unidades.
+planet.31.rival.1.ring: O Azul também toma terra. Segure 9 das 14 casas antes que ele consiga.
+planet.31.warn.1.ring: Falta pouco para o Azul vencer. Tome terra dele, já.
+planet.31.win.1.ring: O primeiro planeta voltou. A partir de agora, você pode aprender a Patente 2.
+planet.31.win.2.ring: Faltam dois. Agora eles sabem que estamos chegando.
+
+planet.32: Portão fechado
+planet.32.card: A broca do Azul tranca o portão.|Sob o gelo dormem painéis solares.
+planet.32.start.1.ring: A broca do Azul fecha a única saída que você tem. Uma patente 1 não toma brocas. Uma patente 2, sim.
+planet.32.start.2.ring: Pague minério para aprender a Patente 2 e promova uma unidade. O que você aprende vale para este planeta.
+planet.32.start.3.ring: Unidades comem energia, e a terra dá energia. Se você promover as suas duas unidades, a luz de uma se apaga.
+planet.32.skill.1.ring: Você já tem minério para uma técnica. Elas ficam no botão Técnicas.
+planet.32.energy.1.ring: Olhe o raio. No próximo turno a energia acaba, e uma unidade se apaga.
+planet.32.dark.1.ring: Aquela luz se apagou. Menos unidades, ou mais terra.
+planet.32.count.1.ring turns=1: O {who} vence no próximo turno. Tome mais terra do que ele consegue retomar.
+planet.32.count.1.ring: O {who} vence em {turns} turnos. Tome mais terra do que ele consegue retomar.
+planet.32.hold.1.ring: Já é terra suficiente. Agora segure até poder vencer.
+planet.32.hold.2.ring turns=one: Segure por mais {turns} turno e você vence.
+planet.32.hold.2.ring: Segure por mais {turns} turnos e você vence.
+planet.32.founds.1.ring: Ninguém construiu aquela base. Terra sem base cria uma base sozinha. A sua também.
+planet.32.win.1.ring: Painéis solares dormiam sob este gelo. Cada um alimenta duas unidades. Leve os painéis com você.
+planet.32.win.2.ring: Algumas unidades do Azul passaram para o nosso lado. Cansaram dessa briga.
+
+planet.33: O outro líder
+planet.33.card: O líder azul está aqui.|Cai a base dele, ou cai a sua.
+planet.33.start.1.ring: O líder azul tem a base principal aqui. Uma patente 2 entra em bases. Uma do Azul entra na sua também.
+planet.33.start.2.ring: Aprenda a Patente 2 aqui também, promova uma unidade e tome a base do Azul antes que ele tome a sua.
+planet.33.start.3.ring: Sua broca troca 3 de energia por 2 de minério. Painéis você já tem aqui: cada um alimenta duas unidades.
+planet.33.base.1.ring: Sua base caiu. No lugar dela há uma nova, mais pobre. Cuide bem dela.
+planet.33.poor.1.ring: Sobra energia, falta minério. Uma broca troca 3 de energia por 2 de minério a cada turno.
+planet.33.win.1.ring: O basalto voltou a ser um povo só. A broca é sua.
+planet.33.win.2.ring: O líder azul pediu emprego. Eu disse: "Conte as agulhas de rocha."
+planet.33.win.3.ring: Uma mensagem. De um tal de Capuz. Diz que é urgente, e muito triste.

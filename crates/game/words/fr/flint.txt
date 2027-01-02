@@ -1,0 +1,58 @@
+# White shell.
+galaxy.flint: Silex
+galaxy.flint.loss.1.lady: Ah. La vue.
+
+planet.52: Un voisin de trop
+planet.52.card: Elle était là avant toi.|Mais tu te plais bien ici.
+planet.52.start.1.ring: Une nouvelle galaxie. Elle a l’air vide, et l’endroit est parfait pour notre base.
+planet.52.start.2.lady: Pardon. Qu’est-ce donc que ceci ?
+planet.52.start.3.ring: Notre base. Nous venons d’arriver.
+planet.52.start.4.lady: C’est noir. C’est plein d’angles. Et cela me bouche la vue.
+planet.52.start.4.lady bought=1: Vous l’avez achetée. Cela se voit. Et elle me bouche la vue.
+planet.52.start.5.lady: Veuillez l’enlever. Sinon, nous nous en chargerons.
+planet.52.start.6.ring: Le territoire de Madame est une longue bande qui t’entoure. Coupe-la, et chaque morceau sera plus pauvre.
+planet.52.win.1.lady: C’est toujours là.
+planet.52.win.2.hood: Ça a même poussé.
+planet.52.win.3.lady: Vous aurez de nos nouvelles. D’une très belle écriture.
+
+planet.42: Le jardin
+planet.42.card: Tes colonnes lui font de l’ombre.|Elle arrive de deux côtés.
+planet.42.card bought=1: Ta base lui fait de l’ombre.|Elle arrive de deux côtés.
+planet.42.start.1.lady: Vos colonnes font de l’ombre à mon jardin. Tous les jours, dès quatre heures.
+planet.42.start.1.lady bought=1: Votre achat fait de l’ombre à mon jardin. Tous les jours, dès quatre heures.
+planet.42.start.2.hood: Et qu’est-ce qui y pousse ?
+planet.42.start.3.lady: Rien. Des plantes gâcheraient les lignes.
+planet.42.start.4.ring: Deux rivaux. Laisse-les se battre, et prends ce qui reste libre.
+planet.42.rival.1.lady: Les Jaunes et les Verts ne s’accordent pas sur la place du banc. Détournez les yeux.
+planet.42.win.1.lady: Vous avez traversé mon jardin.
+planet.42.win.2.hood: Je suis resté dans l’allée.
+planet.42.win.3.lady: Il n’y a pas d’allée.
+planet.42.win.4.hood: Maintenant, si.
+
+planet.43: La terrasse
+planet.43.card: D’ici, elle aimait ne rien voir.|Maintenant, elle te voit.
+planet.43.start.1.lady: De cette terrasse, on ne voyait absolument rien. C’était parfait.
+planet.43.start.2.lady: À présent, on vous voit.
+planet.43.start.3.ring: Vous pourriez tourner les chaises.
+planet.43.start.4.ring: Les rivaux ont plus de terrain que toi au départ. Les aiguilles de roche au milieu n’arrêtent personne.
+planet.43.win.1.lady: Dans la lumière du soir, vos colonnes sont presque...
+planet.43.win.1.lady bought=1: Dans la lumière du soir, votre base est presque...
+planet.43.win.2.ring: Presque quoi ?
+planet.43.win.3.lady: Rien. Allez-vous-en.
+
+planet.45: La plus belle vue
+planet.45.card: La plus belle vue. Prends-la,|et Madame devra te parler.
+planet.45.start.1.ring: Une lettre d’elle. « Chers voisins. Partez. Cordialement. »
+planet.45.start.2.hood: C’est vrai que l’écriture est belle.
+planet.45.start.3.ring: Elle habite ici, pour la plus belle vue de toutes. Prends-la, et elle devra nous parler.
+planet.45.start.4.ring: Le terrain a trois bras. Qui tient le milieu les tient tous.
+planet.45.claim.1.lady: Vous êtes au milieu du tableau !
+planet.45.win.1.lady: Vous avez maintenant la plus belle vue. Et moi, je n’en ai plus.
+planet.45.win.2.ring: Nous vous la rendons. Nous cherchons seulement un endroit où rester.
+planet.45.win.3.lady: Comme cela, tout simplement ?
+planet.45.win.4.lady: Alors restez. Mais un peu plus à gauche. Encore. Stop.
+planet.45.win.5.lady: Regardez. Votre colonne ne gâche plus la vue. La vue, c’est elle.
+planet.45.win.5.lady bought=1: Regardez. Votre base ne gâche plus la vue. La vue, c’est elle.
+planet.45.win.6.hood: Et moi, je me mets où ?
+planet.45.win.7.lady: Derrière la colonne.
+planet.45.win.7.lady bought=1: Derrière la base.
