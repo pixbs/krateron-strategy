@@ -12,11 +12,12 @@ use crate::match_::Match;
 use crate::play::hud::Zones;
 use crate::play::stage::Room;
 use crate::save::Save;
+use crate::story::Page;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
     Control, Input, Output, Player, Screen, Service, anew, free, guide, languages, map, play, settings,
-    store, title,
+    speed, store, test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -88,6 +89,14 @@ pub(crate) struct Shared {
     pub took: Option<f64>,
     /// What lies outside belongs to somebody else: `Game::stranger`.
     pub stranger: bool,
+    /// `Game::tester`.
+    pub tester: bool,
+    /// The player's own save, while that of the test menu is open.
+    pub own: Option<test::Own>,
+    /// A save from outside that waits for `Game::join`.
+    pub comes: Option<String>,
+    /// The test menu wants this said first in the next match.
+    pub tale: Vec<Page>,
     /// How often something came from outside: who keeps what the save says looks again.
     pub came: u32,
     /// It brought planets that nobody was told of yet.
@@ -118,6 +127,10 @@ impl Shared {
             now: 0.0,
             took: None,
             stranger: false,
+            tester: false,
+            own: None,
+            comes: None,
+            tale: Vec::new(),
             came: 0,
             news: None,
             levels,
@@ -351,6 +364,9 @@ pub(crate) enum Go {
     Store,
     /// The settings. The pause they were opened from waits as it is.
     Settings,
+    /// The test menu, and how fast the device draws. What they were opened from waits as it is.
+    Test,
+    Speed,
     /// The list of languages. The settings wait as they are.
     Languages,
     /// The questions before the game starts anew. The settings wait as they are.
@@ -381,6 +397,8 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
+        Go::Test => Box::new(test::Test::default()),
+        Go::Speed => Box::new(speed::Speed::new()),
         Go::Languages => Box::new(languages::Languages::default()),
         Go::Anew => Box::new(anew::Page::new(shared)),
         Go::Unhear => Box::new(anew::Page::talks()),

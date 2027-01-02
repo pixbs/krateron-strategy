@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ah. La vue.
 
 planet.52: Un voisin de trop
 planet.52.card: Elle était là avant toi.|Mais tu te plais bien ici.
-planet.52.start.1.ring: Une nouvelle galaxie. Elle a l’air vide, et l’endroit est parfait pour notre base.
+planet.52.start.1.ring: Un nouveau système solaire. Il a l’air vide, et l’endroit est parfait pour notre base.
 planet.52.start.2.lady: Pardon. Qu’est-ce donc que ceci ?
 planet.52.start.3.ring: Notre base. Nous venons d’arriver.
 planet.52.start.4.lady: C’est noir. C’est plein d’angles. Et cela me bouche la vue.
