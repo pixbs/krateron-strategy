@@ -526,6 +526,7 @@ who.commander: 司令官
 who.siren: サイレン
 who.knight: 騎士
 who.pilot: パイロット
+who.kettle: やかん
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

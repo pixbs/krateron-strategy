@@ -558,6 +558,7 @@ who.commander: Kommandant
 who.siren: Sirene
 who.knight: Ritter
 who.pilot: Pilot
+who.kettle: Teekessel
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

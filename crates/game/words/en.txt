@@ -704,6 +704,8 @@ who.commander: Commander
 who.siren: Siren
 who.knight: Knight
 who.pilot: Pilot
+# The thing that boils water on a stove, with a spout and a handle. She keeps an inn.
+who.kettle: Kettle
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".

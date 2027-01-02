@@ -558,6 +558,7 @@ who.commander: Comandante
 who.siren: Sirena
 who.knight: Cavaliere
 who.pilot: Pilota
+who.kettle: Bollitore
 
 said.unit: unità, grado {rank}
 said.free: libera
