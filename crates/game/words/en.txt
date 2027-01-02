@@ -57,7 +57,7 @@ key.next-planet: Next
 key.easier: Easier +{ore}
 # The same planet once more, after a win: it is harder now, and who lives there knows you. Room: 60 pixels, 2 rows.
 key.hard: Second visit
-# After the last win of all: the name of the game, to its title. Room: 92 pixels.
+# The name of the game, in the settings beside its number. Room: 92 pixels.
 key.title: Krateron
 # On the title and the map: begin. Room: 92 pixels.
 key.play: Play

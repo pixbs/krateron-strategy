@@ -69,7 +69,6 @@ enum Item {
     /// Another free planet.
     Other,
     Map,
-    Title,
     /// The leaderboard of the week.
     Board(Service),
     /// The page of what the planet gives.
@@ -874,7 +873,9 @@ impl Ending {
     /// Seconds until the next step is wanted.
     pub fn next(&self, shared: &Shared, stage: &Stage) -> Option<f64> {
         let still = shared.still;
-        let prints = !self.speaks() && self.rests().is_none() && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
+        let prints = !self.speaks()
+            && self.rests().is_none()
+            && self.ms <= self.paper(&Zones::new(&shared.screen)).ends();
         let speaks = if self.speaks() { self.turns.next(still) } else { None };
         let beat = (!still).then(|| BEAT - self.seconds % BEAT);
         let rolls = Some(self.rolls(still, stage)).filter(|rolls| *rolls > 0.0);
@@ -1069,7 +1070,6 @@ impl Ending {
         shared.output.sounds.push(Sound::Tap);
         let begun = match item {
             Item::Map => false,
-            Item::Title => return Ended::Go(Go::Title),
             Item::Board(_) => {
                 return shared.open_week().map_or(Ended::Held, Ended::Go);
             }
@@ -1130,7 +1130,6 @@ impl Item {
             Item::Again => ("again", word!("key.again")),
             Item::Easier => return ("again", word!("key.easier", ore = EASIER)),
             Item::Hard { .. } => ("visit", word!("key.hard")),
-            Item::Title => ("play", word!("key.title")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),
             Item::Board(service) => (service.board(), word!("key.leaderboards")),
@@ -1597,7 +1596,31 @@ mod tests {
             assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Held);
             ending.step(1.0, &mut shared, &mut Stage::new(&level.first));
         }
-        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Title));
+        assert_eq!(ending.input(&mut shared, Input::Key(Key::Accept)), Ended::Go(Go::Map));
+    }
+
+    #[test]
+    fn the_last_picture_stands_there_alone_until_a_tap() {
+        let mut shared = Shared::new(None);
+        shared.screen = PHONE;
+        let (mut ending, zones) = (everybody(0), Zones::new(&PHONE));
+        let mut stage = Stage::new(&ending.state);
+        ending.step(30., &mut shared, &mut stage);
+        assert!(ending.rests().is_none(), "the line that turns the lights on is not over");
+        ending.input(&mut shared, Input::Key(Key::Accept));
+        let alone =
+            |ending: &Ending| ending.controls(&zones).iter().map(|one| one.name.clone()).collect::<Vec<_>>();
+        assert_eq!(alone(&ending), ["Next"]);
+        let hand = |ending: &mut Ending, shared: &mut Shared, to: f32| {
+            ending.input(shared, Input::Press { id: 1, x: 300., y: 800. });
+            ending.input(shared, Input::Move { id: 1, x: to, y: 800. });
+            ending.input(shared, Input::Release { id: 1, x: to, y: 800. });
+        };
+        hand(&mut ending, &mut shared, 600.);
+        assert!(ending.rests().is_some(), "a drag turns the planet");
+        hand(&mut ending, &mut shared, 300.);
+        ending.step(30., &mut shared, &mut stage);
+        assert_eq!(alone(&ending).last().unwrap(), "Map");
     }
 
     #[test]

@@ -217,12 +217,7 @@ impl Title {
 }
 
 /// The letters fall from above the screen, `time` milliseconds ago, and go back there.
-pub(crate) fn draw_name(
-    picture: &mut Picture,
-    [left, top, large]: [i32; 3],
-    time: f64,
-    leaves: Option<f64>,
-) {
+pub(crate) fn draw_name(picture: &mut Picture, [left, top, large]: [i32; 3], time: f64, leaves: Option<f64>) {
     let way = top + CAPITAL[1] * large + 2;
     let mut x = left;
     for (i, name) in NAME.into_iter().enumerate() {

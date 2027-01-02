@@ -125,7 +125,7 @@ impl Everybody {
             sounds.push(Sound::Claim((rings - 1).min(4) as u8));
         }
         self.rings = rings;
-        let flash = (0..self.steps.len()).filter(|at| self.steps[*at] + 1 == rings).collect();
+        let flash = (0..self.steps.len()).filter(|at| self.steps[*at] == rings - 1).collect();
         stage.show(&self.show(state), &Marks { flash, ..Marks::default() });
         true
     }
