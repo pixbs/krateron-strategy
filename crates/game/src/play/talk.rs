@@ -348,6 +348,11 @@ pub(crate) const SCENES: &[Scene] = &[
     ("talk-siren", || new(Figure::Siren)),
     ("talk-knight", || new(Figure::Knight)),
     ("talk-pilot", || new(Figure::Pilot)),
+    ("talk-other", || {
+        let words = story::line("planet.31.start.1.ring");
+        let says = [Figure::Ring, Figure::Other].map(|who| (who, Mood::Calm, words));
+        Box::new(Answered(tale(&says), 1))
+    }),
     ("talk-long", || {
         let says = planets().iter().flat_map(|level| story::all(level, Race::Basalt));
         let long = says.max_by_key(|say| say.words.len()).expect("they speak");

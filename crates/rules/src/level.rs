@@ -51,6 +51,8 @@ pub enum Figure {
     Knight,
     Pilot,
     Kettle,
+    /// The ring of the other half of basalt. It calls itself Ring too.
+    Other,
 }
 
 const FIGURES: &[(&str, Figure)] = &[
@@ -65,6 +67,7 @@ const FIGURES: &[(&str, Figure)] = &[
     ("knight", Figure::Knight),
     ("pilot", Figure::Pilot),
     ("kettle", Figure::Kettle),
+    ("other", Figure::Other),
 ];
 
 impl fmt::Display for Figure {

@@ -16,6 +16,7 @@ The figures of the stories:
 | Harp | the lady | a harp on a gown, the voice in its strings | the white shell |
 | Hat | the commander | a head of stone under a general's hat, the voice is his moustache | the desert fortress |
 | Kettle | the innkeeper | an old copper kettle on the collar of a host with apron and towel, the voice is the steam over its spout | Salt |
+| Ring, in blue | the other Ring | the ring of the other half of basalt: the same poses, the wave in the blue of its side, the notes one step lower. In the code `Other` | Garnet, Krateron |
 
 ![the figures of the stories, calm](look/calm-story.png)
 
@@ -139,4 +140,4 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 4. Look at it at the size of a phone, beside the city. No movement before the look is approved.
 5. Then its poses in the same file, its wave in `crates/kit/src/character.rs`, its voice in `crates/x/src/voices.rs`. The scene `character-<name>` shows and plays all eight moods.
 
-Night, shade, glacier and snow only. No colour of a side, no human face, no eyes.
+Night, shade, glacier and snow only. No colour of a side, no human face, no eyes. One wave is blue: that of the other Ring, for its light is all that tells it from ours.

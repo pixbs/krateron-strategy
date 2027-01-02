@@ -26,6 +26,8 @@ pub enum Who {
     Ticket,
     Harp,
     Kettle,
+    /// The ring of the other half of basalt: the same, in the light of its side.
+    Other,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -135,10 +137,13 @@ struct Figure {
     moves: fn(&mut Play, &Now) -> usize,
 }
 
+/// Two are drawn from it.
+static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
+
 /// In the order of [`Who`].
-static FIGURES: [Figure; 11] = [
+static FIGURES: [Figure; 12] = [
     Figure {
-        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/ring.bin"))),
+        poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
         half: 50,
         high: 32.0,
@@ -290,6 +295,20 @@ static FIGURES: [Figure; 11] = [
         ink: Tone::Snow,
         wave: kettle_wave,
         moves: kettle_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(RING)),
+        rest: 6,
+        half: 50,
+        high: 32.0,
+        bend: 14.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Blue,
+        wave: ring_wave,
+        moves: ring_moves,
     },
 ];
 

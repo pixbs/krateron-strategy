@@ -8,7 +8,7 @@ use crate::sounds::{RATE, SCALE, fade, hiss, sine, tone};
 /// The note as it sounds, counted from the lowest.
 pub fn score(who: Who, note: u8) -> Vec<f64> {
     match who {
-        Who::Ring => ring(note),
+        Who::Ring | Who::Other => ring(note),
         Who::Hood => hood(note),
         Who::Pilot => pilot(note),
         Who::Siren => siren(note),

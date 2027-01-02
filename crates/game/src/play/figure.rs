@@ -35,6 +35,7 @@ fn known(who: Figure) -> (&'static str, Option<Who>) {
         Figure::Knight => (word!("who.knight"), Some(Who::Knight)),
         Figure::Pilot => (word!("who.pilot"), Some(Who::Pilot)),
         Figure::Kettle => (word!("who.kettle"), Some(Who::Kettle)),
+        Figure::Other => (word!("who.ring"), Some(Who::Other)),
     }
 }
 
