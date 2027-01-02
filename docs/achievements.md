@@ -58,7 +58,7 @@ cargo x pictures
 1. A line in `achievements.txt`, where players shall see it, and what brings it in the game.
 2. Its name and its text in all fifteen files of `scripts/stores/words`: 30 and 80 letters at most, no comma, no quote. No name twice.
 3. Its picture, as `art/source/achievements/README.md` says, then both sizes of it.
-4. 200 more for each new planet in the limit of `score`, in `games.mjs`. It is sent before the version ships: Apple deletes a score above the limit. At Google it is typed in.
+4. The limit of `score` is 100,000, room for 500 planets with 200 each. Apple deletes a score above it, Google does not show it. Should it ever be too small: larger in `games.mjs` and sent before the version ships. At Google it is fixed once the leaderboard is published.
 5. `apple --send`, then the review. `google <id>`, then the import. At Google the numbers of the list behind it are moved by hand.
 
 No achievement says "all planets": the next solar system would move the goal.
@@ -73,7 +73,7 @@ No achievement says "all planets": the next solar system would move the goal.
 | Points | stay | can be changed. Do not: both stores say the same |
 | The achievement itself | cannot be deleted, only archived | cannot be deleted |
 | With steps or without, hidden or not | not said in its documents | stays |
-| Limit of a leaderboard | a smaller one deletes the scores outside of it, for good | |
+| Limit of a leaderboard | a smaller one deletes the scores outside of it, for good | stays |
 | Larger is better | | stays |
 
 `games.mjs` stops before that, says why and writes nothing:
@@ -85,4 +85,4 @@ No achievement says "all planets": the next solar system would move the goal.
 
 What is live at Google it cannot see.
 
-From the documents of [Apple](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-achievements) and [Google](https://developer.android.com/games/pgs/integrate-achievements), as of 30 December 2026.
+From the documents of [Apple](https://developer.apple.com/help/app-store-connect/configure-game-center/manage-achievements) and [Google](https://developer.android.com/games/pgs/integrate-achievements), as of 30 December 2026. That the limit stays at Google is in none of its documents: [one](https://developer.android.com/games/pgs/leaderboards) even lets you "edit any of the fields". The form of a leaderboard in the Play Console says it under the limits: "This can't be changed after the leaderboard is published", seen on 2 January 2027. Both leaderboards were drafts then, and `score` got its 100,000.
