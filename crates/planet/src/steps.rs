@@ -163,9 +163,10 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
         let pixels = tones.cells[row.clone()].iter().zip(&mut out.cells[row.clone()]);
         for (x, (i, (tone, out))) in row.zip(pixels).enumerate() {
             let (l, beside) = around.at(x);
-            // open ground that has only the same around it stays as it is
-            let other = |n: Look| n.number ^ l.number | n.height ^ l.height | !n.is & TOP;
-            let even = beside.into_iter().fold(l.is & RIM, |all, n| all | other(n)) == 0;
+            // a top that has only the same around it stays as it is
+            const SAME: u64 = TOP as u64 | 0xffff_ffff << 16;
+            let other = beside.into_iter().fold(0, |all, n| all | n.whole() ^ l.whole());
+            let even = other & SAME == 0 && !l.has(RIM);
             *out = if l.is == 0 {
                 GLACIER
             } else if l.has(TOP) && !even {
@@ -253,10 +254,10 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, sky: &mut S
             }
             let tile = &sight.tiles[l.tile()];
             // most pixels are such that nothing in `straighten` looks at them
-            let calm = l.is & (NEAR | LOOSE) == NEAR
-                && l.is & (TOP | OPEN) != TOP
-                && ink & EDGE == 0
-                && (ink & TONE != GLACIER || l.is & (WAY | LIT) != 0);
+            let calm = (l.is & (NEAR | LOOSE) == NEAR)
+                & (l.is & (TOP | OPEN) != TOP)
+                & (ink & EDGE == 0)
+                & ((ink & TONE != GLACIER) | (l.is & (WAY | LIT) != 0));
             let mut c = if calm { ink & TONE } else { straighten(looks, inked, i, ground) };
             if !tile.day && !l.is_figure() {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
