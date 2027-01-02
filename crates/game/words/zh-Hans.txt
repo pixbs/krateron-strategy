@@ -229,7 +229,7 @@ base.gives-both: 每回合产出1块矿石和1点能量。
 base.gives-ore: 每回合产出1块矿石。
 base.seat: 这片土地的中心。
 base.units: 小队从这里出发。
-base.new-unit: 新小队放在己方土地，本回合还能行动；放到外面，就不能了。
+base.new-unit: 新小队放在你的土地上，本回合还能行动。放到外面占新地，就算行动过了。
 base.lands: 新小队不管放在己方土地还是外面，本回合都能行动。
 panels.text: 每回合产出{energy}点能量。
 drill.text: 每回合把3点能量变成{ore}块矿石。
@@ -265,28 +265,32 @@ climbs.text thing=unit: 下一支{thing}要{price}块矿石。每多一支，就
 climbs.text thing=panels: 下一块{thing}要{price}块矿石。每多一块，就贵1块。
 climbs.text thing=drill: 下一台{thing}要{price}块矿石。每多一台，就贵1块。
 starves.name: 能量不够
-starves.text: 这回合结束时，会有{units}支小队熄灭。
+starves.text: 这回合结束时，会有{units}支小队熄灭并消失。
 wins.name: {side}{turns}回合后获胜
 wins.name turns=1: {side}下回合获胜
 wins.text: 快去抢地，别让他们占够。
 can-win.name: 你可以获胜了
-can-win.text: 可立即获胜，也可继续，直到占领整颗星球。
+can-win.text: 可以现在获胜，也可以继续，直到占领整颗星球。多打几回合，得分也不会少。
 hold.name: 土地够了
 hold.text: 再守{turns}回合，你就赢了。
 cut.name: 土地被切断
 cut.text: 每一块各有各的基地，矿石也各算各的。把它们连起来。
+joins.name: 土地重新连上了
+joins.text: 两座基地只留下一座，两边的仓库也合成一个。
+wakes.name: 你的钻机又能用了
+wakes.text: 每回合把{energy}点能量变成{ore}块矿石。
 stuck.name: 谁也无法前进
 stuck.text: 本回合结束后你就输了。
 stuck.open: 让一支小队远离对手，就能继续。
 rival.lost-base: {side}丢了基地
-rival.lost-base-text ore=0: 他们有了一座新基地。
-rival.lost-base-text: 好事：一部分矿石归你了。他们有了一座新基地。
+rival.lost-base-text ore=0: 只要他们还有一格空着、没有小队，就会再建一座基地。
+rival.lost-base-text: 一部分矿石归你了。只要他们还有一格空着、没有小队，就会再建一座基地。
 rival.lost-base-fog: 就算他们有了新基地，也藏在迷雾里。
 rival.cut: {side}被切成两块
-rival.cut-energy: 他们每回合多1块矿石。但切出去的小队要是能量不足，对你就是好事。
+rival.cut-energy: 两块地现在各有基地，各养各的小队。哪块能量不够，哪块就会损失小队。
 rival.cut-ore: 对你不利：新基地会多给他们1块矿石。
 rival.lost-units: {side}损失{units}支小队
-rival.lost-units-text: 被切断了退路，又没有空地可建基地。
+rival.lost-units-text: 被切断了退路，又没有一格空着，建不了基地。
 
 goal.name: 目标
 goal.hold: 占领{wanted}/{land}格，守住{turns}回合就赢。
@@ -313,10 +317,10 @@ lost.bases: {bases}座基地
 lost.took: 被{side}{rank}级小队拿下。
 lost.took-two: 被{side}{rank}级小队和{other}{other_rank}级小队拿下。
 lost.took-many: 被{units}支小队拿下。
-lost.cut: 被{side}{rank}级小队切断退路，又没有空地可建基地。
-lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断退路，又没有空地可建基地。
-lost.cut-many: 被{units}支小队切断退路，又没有空地可建基地。
-lost.cut-some: 有{units}支小队被切断退路，又没有空地可建基地。
+lost.cut: 被{side}{rank}级小队切断退路，又没有一格空着，建不了基地。
+lost.cut-two: 被{side}{rank}级小队和{other}{other_rank}级小队切断退路，又没有一格空着，建不了基地。
+lost.cut-many: 被{units}支小队切断退路，又没有一格空着，建不了基地。
+lost.cut-some: 有{units}支小队被切断退路，又没有一格空着，建不了基地。
 lost.dark: 因能量不足而熄灭。
 lost.dark-some: 有{units}支因能量不足而熄灭。
 
@@ -328,7 +332,7 @@ since.it-took-unit: 它拿下了你的{lost}级小队。
 since.it-took-both: 它拿下了你的{lost}级小队和{thing}。
 since.base: 你的基地丢了。这里出现了一座新的。
 since.dark: 你的小队没有能量，熄灭了。
-since.cut-off: 你的小队被切断退路，又没有空地可建基地。
+since.cut-off: 你的小队被切断退路，又没有一格空着，建不了基地。
 since.land: 上回合还是你的。
 
 # Lessons.
@@ -339,7 +343,7 @@ lesson-name.skills: 技能
 lesson-name.bases: 基地
 lesson.land: 小队每回合能拿下一格。先点小队，再点发亮的格子。
 lesson.unit: 在基地用矿石买小队。每支小队每回合能拿下一格。
-lesson.energy: 小队吃能量，土地给能量。多占些地，不然小队会熄灭。
+lesson.energy: 小队吃能量，土地给能量。多占些地，不然会有小队熄灭并消失。
 lesson.skills: 花矿石学会一个技能。只在这颗星球上有效。
 lesson.bases: 2级小队能走进基地。四分之一的矿石归你。
 lesson.rank-2: 升级一支小队。它能拿下1级小队、钻机和基地。
@@ -455,7 +459,7 @@ map.of-all: {now}/{all}
 map.win: 赢下{galaxy}
 map.win-of: {all}个中赢下{needs}个
 map.you-have: 已获得
-map.you-get: 奖励
+map.you-get: 获胜奖励
 cloud.home: 家乡
 cloud.lost: 弄丢的东西
 cloud.swapped: 换来换去的家
@@ -517,6 +521,7 @@ store.unfit: 不适合~现在的地面
 store.buy: 购买
 store.use: 使用
 store.in-use: 使用中
+store.free: 用于自由模式
 store.yours: 已拥有
 store.short: 还差{coins}枚金币
 store.price: {coins}枚金币
