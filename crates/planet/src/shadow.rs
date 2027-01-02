@@ -72,10 +72,10 @@ impl Window {
 
     /// The place of a cell of the grid among those that are kept.
     fn place(&self, x: i32, y: i32) -> usize {
-        (y - self.from[1]) as usize * self.width() + (x - self.from[0]) as usize
+        ((y - self.from[1]) * (self.to[0] - self.from[0]) + x - self.from[0]) as usize
     }
 
-    /// Fills a row of the grid, as far as it is kept if not all of it may be.
+    /// Fills a row of the grid, as far as it is kept if not `all` of it is.
     fn fill(self, all: bool, cells: &mut [f32]) -> impl FnMut(i32, i32, f32, f32, usize) {
         move |y, x, start, step, count| {
             let (mut first, mut last) = (0, count as i32);
@@ -85,9 +85,10 @@ impl Window {
                     return;
                 }
             }
-            let from = self.place(x + first, y);
-            let count = (last - first) as usize;
-            let (blocks, _) = cells[from..from + count.next_multiple_of(BLOCK)].as_chunks_mut::<BLOCK>();
+            let (from, count) = (self.place(x + first, y), (last - first) as usize);
+            // what lies farther from its tile than it may is left out
+            let Some(row) = cells.get_mut(from..from + count.next_multiple_of(BLOCK)) else { return };
+            let (blocks, _) = row.as_chunks_mut::<BLOCK>();
             let (mut at, last) = (first as f32, last as f32);
             let high = |at: f32, k: usize| start + step * (at + k as f32);
             let [blocks @ .., end] = blocks else { return };
@@ -198,24 +199,26 @@ impl ShadowMap {
     /// What the moving parts of a mesh throw, or what the rest does.
     fn throw(&mut self, sight: &Sight, mesh: &Mesh, moves: bool) {
         let [from, to] = [self.window.from, self.window.to].map(|cell| cell.map(|v| v as f32));
-        let throws: Vec<bool> = sight
+        // whether a tile throws something on it, and whether all of that lies within
+        let (throws, within): (Vec<bool>, Vec<bool>) = sight
             .tiles
             .iter()
             .map(|tile| {
                 let (at, reach) = (self.place(tile.mid), tile.reach * self.scale);
-                self.reaches(sight, tile)
-                    && at.x > from[0] - reach
-                    && at.x < to[0] + reach
-                    && at.y > from[1] - reach
-                    && at.y < to[1] + reach
+                let at = [at.x, at.y];
+                let some = (0..2).all(|i| at[i] > from[i] - reach && at[i] < to[i] + reach);
+                let all = (0..2).all(|i| at[i] > from[i] + reach && at[i] < to[i] - reach);
+                (some && self.reaches(sight, tile), all)
             })
-            .collect();
+            .unzip();
         let thrown = |run: &&Run| {
             run.moves == moves && throws[run.tile] && !run.only.hides(sight.tiles[run.tile].near)
         };
         let runs = mesh.runs(&sight.scene.planet.materials).iter().filter(thrown);
         let faces = |run: &Run| mesh.faces[run.first..][..run.count].iter();
-        for (face, figure) in runs.flat_map(|run| faces(run).map(|face| (face, run.figure))) {
+        let mut corners = std::mem::take(&mut self.corners);
+        for (face, run) in runs.flat_map(|run| faces(run).map(move |face| (face, run))) {
+            let figure = run.figure;
             let material = &sight.scene.planet.materials[usize::from(face.material)];
             // the faces of a closed body that look away from the sun throw its whole shadow; what is loose lies in its own
             let to_sun = face.normal.dot(self.sun);
@@ -225,30 +228,26 @@ impl ShadowMap {
             }
             let points = &mesh.points[face.first as usize..][..usize::from(face.count)];
             let place = |p: &Point| if figure { sight.grown(p.at, face.mid) } else { p.at };
-            let mut corners = std::mem::take(&mut self.corners);
             corners.clear();
             corners.extend(points.iter().map(|p| self.corner(place(p))));
-            let (mut low, mut high) = ([f32::MAX; 2], [f32::MIN; 2]);
-            for corner in &corners {
-                for (i, v) in [corner.x, corner.y].into_iter().enumerate() {
-                    low[i] = if v < low[i] { v } else { low[i] };
-                    high[i] = if v > high[i] { v } else { high[i] };
-                }
-            }
+            let all = within[run.tile];
             // a cell of room, for a corner lies on a finer grid than a number
-            if (0..2).all(|i| high[i] > from[i] - 1. && low[i] < to[i] + 1.) {
-                let all = (0..2).all(|i| low[i] > from[i] + 1. && high[i] < to[i] - 1.);
-                if let (true, &[a, b, c, d]) = (figure || face.shut, &corners[..]) {
-                    quad(self.width, self.height, [a, b, c, d], self.window.fill(all, &mut self.cells));
-                } else {
-                    for next in corners[1..].windows(2) {
-                        let three = [corners[0], next[0], next[1]];
-                        triangle(self.width, self.height, three, self.window.fill(all, &mut self.cells));
-                    }
-                }
+            let beside = |i: usize, at: fn(&Corner) -> f32| {
+                corners.iter().all(|c| at(c) < from[i] - 1.) || corners.iter().all(|c| at(c) > to[i] + 1.)
+            };
+            if !all && (beside(0, |c| c.x) || beside(1, |c| c.y)) {
+                continue;
             }
-            self.corners = corners;
+            if let (true, &[a, b, c, d]) = (figure || face.shut, &corners[..]) {
+                quad(self.width, self.height, [a, b, c, d], self.window.fill(all, &mut self.cells));
+                continue;
+            }
+            for next in corners[1..].windows(2) {
+                let three = [corners[0], next[0], next[1]];
+                triangle(self.width, self.height, three, self.window.fill(all, &mut self.cells));
+            }
         }
+        self.corners = corners;
         for head in mesh.heads.iter().filter(|head| moves && throws[usize::from(head.tile)]) {
             self.round(sight, head);
         }
@@ -302,7 +301,8 @@ impl ShadowMap {
     /// Whether more than half of the light arrives, between the four cells around the place.
     pub fn mostly_lit(&self, at: Sunspot) -> bool {
         let (x, y) = (at.x - 0.5, at.y - 0.5);
-        let (i, j) = self.window.near(floor(x), floor(y), 2);
+        // cut, not rounded down: both are the same for a place that is kept
+        let (i, j) = self.window.near(x as i32, y as i32, 2);
         let below = self.window.place(i, j);
         let above = below + self.window.width();
         let rows = [&self.cells[below..below + 2], &self.cells[above..above + 2]];

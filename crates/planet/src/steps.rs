@@ -165,11 +165,11 @@ pub fn ink(sight: &Sight, looks: &Field<Look>, tones: &Field<u8>, out: &mut Fiel
             let (l, beside) = around.at(x);
             // a top that has only the same around it stays as it is
             const SAME: u64 = TOP as u64 | 0xffff_ffff << 16;
-            let other = beside.into_iter().fold(0, |all, n| all | n.whole() ^ l.whole());
-            let even = other & SAME == 0 && !l.has(RIM);
+            let other = || beside.into_iter().fold(0, |all, n| all | n.whole() ^ l.whole());
+            let even = || !l.has(RIM) && other() & SAME == 0;
             *out = if l.is == 0 {
                 GLACIER
-            } else if l.has(TOP) && !even {
+            } else if l.has(TOP) && !even() {
                 ink_top(sight, &style, looks, tones, i)
             } else {
                 tone & TONE
@@ -245,7 +245,7 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, sky: &mut S
     let style = sight.scene.planet.home.style();
     let (ground, night) = (style.land as u8, style.night as u8);
     let (half, middle) = (camera.width as f32 * 0.5, camera.height as f32 * 0.5 + camera.shift);
-    for (y, row) in looks.rows() {
+    for ((y, row), inland) in looks.rows().zip(inland(looks)) {
         let pixels = looks.cells[row.clone()].iter().zip(&inked.cells[row.clone()]);
         for (x, ((i, (l, ink)), out)) in row.clone().zip(pixels).zip(&mut out.cells[row]).enumerate() {
             if l.is == 0 {
@@ -253,12 +253,13 @@ pub fn finish(sight: &Sight, looks: &Field<Look>, inked: &Field<u8>, sky: &mut S
                 continue;
             }
             let tile = &sight.tiles[l.tile()];
+            let inland = inland.contains(&x);
             // most pixels are such that nothing in `straighten` looks at them
             let calm = (l.is & (NEAR | LOOSE) == NEAR)
                 & (l.is & (TOP | OPEN) != TOP)
                 & (ink & EDGE == 0)
-                & ((ink & TONE != GLACIER) | (l.is & (WAY | LIT) != 0));
-            let mut c = if calm { ink & TONE } else { straighten(looks, inked, i, ground) };
+                & ((ink & TONE != GLACIER) | (l.is & (WAY | LIT) != 0) | inland);
+            let mut c = if calm { ink & TONE } else { straighten(looks, inked, i, ground, inland) };
             if !tile.day && !l.is_figure() {
                 // from far away the night side is one calm crescent; land that ends there goes a little earlier
                 let (dx, dy) = (x as f32 + 0.5 - half, y as f32 + 0.5 - middle);
@@ -282,7 +283,28 @@ fn dark(tone: u8, night: u8) -> u8 {
     }
 }
 
-fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize, ground: u8) -> u8 {
+/// So near a pixel the sky counts as beside it.
+const BESIDE: usize = 4;
+
+/// The pixels of each row that surely have no sky beside them: between the first and the last that show the planet, if there
+/// is no sky in between, there and in the rows around.
+fn inland(looks: &Field<Look>) -> Vec<Range<usize>> {
+    let shown = |row: Range<usize>| {
+        let row = &looks.cells[row];
+        let from = row.iter().take_while(|l| l.is == 0).count();
+        let to = row.len() - row.iter().rev().take_while(|l| l.is == 0).count();
+        if from < to && row[from..to].iter().all(|l| l.is != 0) { from..to } else { 0..0 }
+    };
+    let rows: Vec<_> = looks.rows().map(|(_, row)| shown(row)).collect();
+    let around = |y: usize| {
+        let Some(near) = y.checked_sub(BESIDE).and_then(|from| rows.get(from..=y + BESIDE)) else { return 0..0 };
+        let from = near.iter().fold(rows[y].start + BESIDE, |from, row| from.max(row.start));
+        from..near.iter().fold(rows[y].end.saturating_sub(BESIDE), |to, row| to.min(row.end))
+    };
+    (0..rows.len()).map(around).collect()
+}
+
+fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize, ground: u8, inland: bool) -> u8 {
     let (look, up) = (&looks.cells, looks.row);
     let tone = |k: usize| inked.cells[k] & TONE;
     let l = look[i];
@@ -325,10 +347,10 @@ fn straighten(looks: &Field<Look>, inked: &Field<u8>, i: usize, ground: u8) -> u
         }
     }
     // a top in the shade has the colour of the sky; one that stands before the sky would look like a hole
-    if c == GLACIER && l.is & (WAY | LIT) == 0 {
+    if c == GLACIER && l.is & (WAY | LIT) == 0 && !inland {
         let row = up as isize;
         let sky = [-1, 1, row, -row].iter().any(|way| {
-            for k in 1..5 {
+            for k in 1..=BESIDE as isize {
                 let n = look[i.wrapping_add_signed(way * k)];
                 if n.is == 0 || n.number != l.number {
                     return n.is == 0;

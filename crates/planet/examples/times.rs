@@ -31,6 +31,10 @@ const MOST: [[[f64; 3]; 4]; 2] = [
     [[4.5, 6., 7.5], [6., 7.5, 9.], [7., 8., 10.], [7., 10., 12.]],
 ];
 
+/// The most for six high towers and the squads near, all land built on: the worst that a match shows. In the browser
+/// build a picture of a screen that shows 60 a second.
+const WORST: [f64; 2] = [12., 16.6];
+
 #[cfg(not(target_arch = "wasm32"))]
 mod outside {
     use std::sync::LazyLock;
@@ -61,7 +65,8 @@ mod outside {
 }
 
 fn main() {
-    let most = MOST[usize::from(cfg!(target_arch = "wasm32"))];
+    let browser = usize::from(cfg!(target_arch = "wasm32"));
+    let (most, worst) = (MOST[browser], WORST[browser]);
     for ((n, mesh), most) in PLANETS.into_iter().zip(most) {
         let world = load::world(mesh);
         let nearest = Control::new(View::default(), world.planet.radius, FRAME).most();
@@ -97,9 +102,9 @@ fn main() {
     }
     for (name, race) in Race::ALL {
         let [moves, whole] = turning(race);
-        let word = if moves > whole { "TOO SLOW" } else { "" };
+        let word = if moves > whole || whole > worst { "TOO SLOW" } else { "" };
         outside::say(&format!(
-            "n4 near  6 towers and {UNITS} squads, {name}: move {moves:.2}, whole {whole:.2} {word}"
+            "n4 near  6 towers and {UNITS} squads, {name}: move {moves:.2}, whole {whole:.2}, most {worst:4.1} {word}"
         ));
     }
     let [rest, whole] = storm();
