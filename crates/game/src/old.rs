@@ -171,6 +171,7 @@ fn old_saves() {
     }
     for week in 0..6 {
         let mut one = Shared::new(Some(&all));
+        one.save.aside = None;
         assert!(one.save.begin_try(SUN + f64::from(week) * 7. * DAY + DAY));
         play(&mut one, 9, 2, 7);
         keep(&format!("week-{week}"), &one);
