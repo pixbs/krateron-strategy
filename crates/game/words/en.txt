@@ -796,6 +796,28 @@ logbook.lady.2: A little to the left. Yes. One gets used to you.
 logbook.commander.1: Have you seen our walls? Please, take your time.
 # He wrote down ninety pages of questions about the attack.
 logbook.commander.2: Page two of ninety. Which tower did you like best?
+# She warns everybody at once, also when one is meant. This time there is nothing to warn of.
+logbook.siren.1: Attention. Everybody is looking well today. This means you.
+# He does not look up from his book, and answers a beat late.
+logbook.lamp.1: Pardon? Ah, yes. I am only finishing the page.
+# The calm voice from the cockpit. He is always wrong about where he is, and never knows it.
+logbook.pilot.1: This is your pilot. We are exactly where I planned.
+# Solemn. He swore to guard something, and has lost sight of what.
+logbook.knight.1: I have sworn to guard this. I am almost sure what it is.
+# A host at her table. No is not an answer there.
+logbook.kettle.1: Sit down first. Whoever says no gets a small plate.
+# He counts everything twice, also one visitor.
+logbook.level.1: One visitor. One moment, I count again.
+# He listens to everything, and wants quiet for his recording.
+logbook.needle.1: Softly, please. I can hear you blink.
+# A smith of heavy armour: what is light is not safe.
+logbook.bellows.1: You weigh too little. Something can be done about that.
+# He whispers. His cage is empty, and he does not admit that the bird is gone.
+logbook.cage.1: Please, quietly. The bird is only out for a moment.
+# A cheerful operator. Whoever is connected, it is right.
+logbook.plug.1: You are through. They say it is for you.
+# The other Ring says what Ring says, logbook.ring.1, and has said it first.
+logbook.other.1: I keep the count. I said it first.
 # One sentence about each people, told dry and friendly. Three rows at most.
 # The own people: columns of basalt are raised and made level, never built.
 logbook.basalt: They do not build: they raise the rock and keep it level.
