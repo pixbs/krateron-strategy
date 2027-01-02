@@ -169,6 +169,7 @@ after 85 86
 gives walk
 coins 2
 par 5
+raid
 race blue basalt shell
 ground pearl
 colours rose
