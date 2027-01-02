@@ -1358,8 +1358,10 @@ impl Map {
             let says = says.map_or(Vec::new(), |says| rows(&says, room, quiet));
             let rows = [name, says].concat();
             let step = if rows.len() > 2 { ROW - 2 } else { ROW };
-            let far = (space.orbit(gives_free())[1] * camera.zoom) as i32 + 8;
-            Label::close(step, rows, sun(i), far.max(12), above, space.window)
+            // The weekly planet has no orbit.
+            let orbit = (space.orbit(gives_free())[1] * camera.zoom) as i32 + 8;
+            let far = if i == week { 9 } else { orbit.max(12) };
+            Label::close(step, rows, sun(i), far, above, space.window)
         };
         let label = |i: usize, room: i32, above: bool| {
             if i >= free {
@@ -1399,8 +1401,11 @@ impl Map {
         let order = [week].into_iter().chain(0..week);
         for (turn, galaxy) in (0..3).flat_map(|turn| order.clone().map(move |galaxy| (turn, galaxy))) {
             let is_free = |labels: &[Label], one: &Label| {
-                let suns = all.clone().filter(|other| *other != galaxy).map(sun);
-                let suns = suns.map(|[x, y]| [x - 9, y - 10, 19, 21]);
+                let ball = |i: usize| {
+                    let ([x, y], [wide, high]) = (sun(i), if i == week { [6, 6] } else { [9, 10] });
+                    [x - wide, y - high, 2 * wide + 1, 2 * high + 1]
+                };
+                let suns = all.clone().filter(|other| *other != galaxy).map(ball);
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
                 let mut taken = suns.chain(names.map(|(_, other)| other.place)).chain(fixed.iter().copied());
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
@@ -1414,8 +1419,8 @@ impl Map {
                     [one.place[0], one.place[1]] = match beside {
                         Beside::Below(by) => [(left + by).max(2), top],
                         Beside::Above => [left, top],
-                        Beside::Right => [x + 9, y - high / 2],
-                        Beside::Left => [x - 8 - wide, y - high / 2],
+                        Beside::Right => [x + 7, y - high / 2],
+                        Beside::Left => [x - 6 - wide, y - high / 2],
                     };
                     one
                 };
@@ -3044,10 +3049,13 @@ mod tests {
                         }
                     }
                 } else {
-                    // A sun of the map is smaller than what a finger hits.
-                    taken
-                        .iter_mut()
-                        .for_each(|[x, y, w, h]| (*x, *y, *w, *h) = (*x + 5, *y + 4, *w - 10, *h - 8));
+                    // A sun of the map is smaller than what a finger hits, and the weekly planet, the last one, is smaller
+                    // still.
+                    let last = taken.len() - 1;
+                    for (i, [x, y, w, h]) in taken.iter_mut().enumerate() {
+                        let [a, b] = if i == last { [8, 8] } else { [5, 4] };
+                        (*x, *y, *w, *h) = (*x + a, *y + b, *w - 2 * a, *h - 2 * b);
+                    }
                 }
                 taken.extend([map.place(Item::Pause, &zones), plate]);
                 taken.extend(map.dots(&zones, &space).iter().map(|([x, y], _)| [x - 3, y - 3, 7, 7]));
