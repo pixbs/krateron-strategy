@@ -16,6 +16,7 @@ The figures of the stories:
 | Harp | the lady | a harp on a gown, the voice in its strings | the white shell |
 | Hat | the commander | a head of stone under a general's hat, the voice is his moustache | the desert fortress |
 | Kettle | the innkeeper | an old copper kettle on the collar of a host with apron and towel, the voice is the steam over its spout | Salt |
+| Needle | a collector of sounds | the sound box of an old gramophone on its bent arm, over a record. The voice stands in the groove under the needle | Quartz |
 
 ![the figures of the stories, calm](look/calm-story.png)
 
