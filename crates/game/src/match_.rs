@@ -450,6 +450,12 @@ impl Match {
         self.known.get_or_init(known).as_ref().unwrap_or(&self.state)
     }
 
+    /// All of it, also what lies in the fog.
+    #[cfg(test)]
+    pub fn truth(&self) -> &State {
+        &self.state
+    }
+
     /// The state is another one.
     fn changed(&mut self) {
         self.known.take();

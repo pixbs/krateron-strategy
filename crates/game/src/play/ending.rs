@@ -28,7 +28,7 @@ use crate::save::{Save, Win};
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
-use crate::space::{cloud_of, of, ranks, within};
+use crate::space::{cloud_of, of, within};
 use crate::story::{self, Page};
 use crate::week;
 use crate::words::{self, word};
@@ -472,10 +472,10 @@ fn open(shared: &Shared) -> Vec<&'static str> {
 }
 
 /// Where the star leads after a win, by `Level::id`, and whether to a second visit: after the first win on a planet to the
-/// next one that is open, in this solar system or in the one that opened last. After a second visit to the next second one.
+/// next one that is open: in this solar system, in this galaxy, in the next one. After a second visit to the next second one.
 /// A galaxy of the open sky that has just opened shows itself on the map first.
 fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
-    use rules::sky::{galaxies, planets};
+    use rules::sky::{clouds, galaxies, planets};
     let at = planets().iter().position(|planet| planet.id == won)?;
     let item = |planet: usize, hard| Item::Next { level: planets()[planet].id, hard };
     let here = || within(of(at)).filter(|i| *i > at).chain(within(of(at)).filter(|i| *i < at));
@@ -488,14 +488,15 @@ fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
         return Some(item(planet, true));
     }
     let new = |i: &usize| save.is_open(&planets()[*i]) && !save.has_played(&planets()[*i]);
-    let ranks = ranks(galaxies(), |before, one| one.after.contains(&before.id));
-    let last = || {
-        let first = |galaxy: usize| Some((Reverse(ranks[galaxy]), within(galaxy).find(new)?));
-        (0..galaxies().len()).filter_map(first).min().map(|(_, planet)| planet)
+    // First those of this cloud, then of the clouds behind it, and what was left out before it comes last.
+    let other = || {
+        let far = |galaxy: &usize| (cloud_of(*galaxy) + clouds().len() - cloud_of(of(at))) % clouds().len();
+        let ready = (0..galaxies().len()).filter(|galaxy| within(*galaxy).any(|planet| new(&planet)));
+        ready.min_by_key(|galaxy| (far(galaxy), *galaxy)).and_then(|galaxy| within(galaxy).find(new))
     };
     let is_shown =
         |planet: &usize| planets()[*planet].id < sky::SKY || cloud_of(of(*planet)) == cloud_of(of(at));
-    here().find(new).or_else(last).filter(is_shown).map(|planet| item(planet, false))
+    here().find(new).or_else(other).filter(is_shown).map(|planet| item(planet, false))
 }
 
 /// What a win brought beside its score: what is said of it on the receipt.
@@ -1611,7 +1612,7 @@ mod tests {
     }
 
     #[test]
-    fn the_star_leads_to_what_opened_last_and_from_a_second_visit_to_the_next_one() {
+    fn the_star_finishes_a_galaxy_and_leads_from_a_second_visit_to_the_next_one() {
         let next = |won: usize, hard: usize, from: usize, is_hard: bool| {
             let save = crate::map::shown(won, hard).save;
             let Item::Next { level, hard } = follows(&save, planets()[from].id, is_hard)? else {
@@ -1621,9 +1622,18 @@ mod tests {
         };
         let begins = |galaxy: usize| within(galaxy).next().unwrap();
         assert_eq!(next(begins(1), 0, 0, false), Some((begins(1), false)));
-        // Three open at once, and the last one when two of them are won.
-        assert_eq!(next(begins(2), 0, begins(2) - 1, false), Some((begins(2), false)));
-        assert_eq!(next(begins(4), 0, begins(4) - 1, false), Some((begins(5), false)));
+        // Three open at once, and the last one when two of them are won: it waits until the third is won too.
+        for galaxy in 2..=6 {
+            let planet = begins(galaxy);
+            assert_eq!(next(planet, 0, planet - 1, false), Some((planet, false)));
+        }
+        // Whoever has left one out by hand comes to it before the next cloud.
+        let mut save = crate::map::shown(begins(6), 0).save;
+        within(4).for_each(|planet| _ = save.best.remove(&planets()[planet].id));
+        within(4).for_each(|planet| _ = save.won.remove(&planets()[planet].id));
+        let level = planets()[begins(4)].id;
+        let from = planets()[begins(6) - 1].id;
+        assert_eq!(follows(&save, from, false), Some(Item::Next { level, hard: false }));
         assert_eq!(next(begins(1), 1, 0, true), Some((1, true)));
         assert_eq!(next(begins(1), begins(1), 2, true), Some((begins(1), false)));
         let all = planets().len();
