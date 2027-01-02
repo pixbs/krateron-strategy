@@ -429,7 +429,7 @@ skill.ram: Bélier
 skill.landing: Largage
 skill.bright-panels: Plein soleil
 skill.ember: Braise
-skill.gardener: Jardinage
+skill.gardener: Jardinier
 skill.salvage: Ferraille
 skill.barter: Troc
 skill.call-up: Renforts

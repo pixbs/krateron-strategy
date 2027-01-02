@@ -431,7 +431,7 @@ skill.ram: Таран
 skill.landing: Десант
 skill.bright-panels: Яркие панели
 skill.ember: Уголёк
-skill.gardener: Садовник
+skill.gardener: Садовод
 skill.salvage: Трофеи
 skill.barter: Обмен
 skill.call-up: Рекруты

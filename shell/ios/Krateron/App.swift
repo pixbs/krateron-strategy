@@ -33,6 +33,12 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             cloud = Cloud(
                 kept, NSUbiquitousKeyValueStore.default, forget: { [weak picture] in picture?.games?.hear("anew", "") },
                 wake: { [weak picture] in picture?.wake() })
+            // Nobody waits for the answer: the game runs on, and hears nothing unless a tester plays.
+            Task { [weak picture] in
+                guard await Tester.plays() else { return }
+                game_tester()
+                picture?.wake()
+            }
         }
         let window = UIWindow(windowScene: scene)
         window.rootViewController = Controller(picture)
