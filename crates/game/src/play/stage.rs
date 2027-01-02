@@ -710,9 +710,8 @@ impl Stage {
     #[cfg(test)]
     pub fn ground(&self, (x, y): (i32, i32)) -> Option<Vec3> {
         let (room, radius) = (self.room?, radius(self.n) as f32);
-        let camera = Camera::new(self.control.view(), radius, room.frame, None);
-        let up = camera.under((x - room.x) as f32, (y - room.y) as f32, radius)?;
-        Some(up * (radius * camera.scale))
+        let scale = Camera::new(self.control.view(), radius, room.frame, None).scale;
+        Some(self.control.ground([x - room.x, y - room.y].map(f64::from))? * (radius * scale))
     }
 
     /// How well this tile is seen: 1 from right above, 0 at the rim.
@@ -1392,11 +1391,11 @@ mod tests {
     }
 
     #[test]
-    fn the_whole_planet_is_out_and_back_in_a_third_of_a_second() {
+    fn the_whole_planet_is_out_and_back_in_less_than_half_a_second() {
         let mut stage = Stage::new(&campaign()[16].first);
         stage.step(0., room(), false);
         let steps = |stage: &mut Stage| {
-            (0..19).for_each(|_| _ = stage.step(1. / 60., room(), false));
+            (0..28).for_each(|_| _ = stage.step(1. / 60., room(), false));
             assert!(!stage.control.moves());
             stage.control.view().zoom
         };

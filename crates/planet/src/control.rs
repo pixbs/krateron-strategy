@@ -420,21 +420,20 @@ impl Control {
         // what lies in the middle stays there while it comes nearer
         let rises = [from.zoom, zoom].map(|zoom| self.camera(zoom).rises.to_radians());
         let axes = turn::turned(turn::of(from), [rises[0] - rises[1], 0., 0.]);
-        let way = turn::between(turn::parts(exact(ground), axes), self.lines_at(zoom)[2]);
+        let way = turn::between(turn::parts(exact(ground), axes), self.free(zoom));
         turn::view(turn::turned(axes, way), zoom)
     }
 
     /// The same with north up.
     pub fn upright(&self, ground: Vec3, zoom: f64) -> View {
-        let [x, y, z] = exact(ground);
-        let lat = atan2(y, x.hypot(z)).to_degrees() - self.camera(zoom).rises;
-        View { lon: atan2(x, z).to_degrees(), lat, zoom, roll: 0. }
+        let ([x, y, z], [_, high, deep]) = (exact(ground), self.free(zoom));
+        let lat = atan2(y, x.hypot(z)) - atan2(high, deep);
+        View { lon: atan2(x, z).to_degrees(), lat: lat.to_degrees(), zoom, roll: 0. }
     }
 
     /// The same ground in the middle, with north up.
     pub fn level(&self, view: View, zoom: f64) -> View {
-        let middle = self.lines_at(view.zoom)[2];
-        self.upright(rough(turn::sum(middle, turn::of(view))), zoom)
+        self.upright(rough(turn::sum(self.free(view.zoom), turn::of(view))), zoom)
     }
 
     /// A view so many degrees further to the right and up.
@@ -511,7 +510,15 @@ impl Control {
         self.camera(self.view.zoom).under(at[0] as f32, at[1] as f32, self.radius).map(exact)
     }
 
-    fn ground(&self, at: [f64; 2]) -> Option<Vec3> {
+    /// The ground in the middle of what the interface leaves free, along the axes of a view so near.
+    fn free(&self, zoom: f64) -> Point3 {
+        let Frame { width, height, above, below, .. } = self.frame;
+        let y = height as f64 / 2. - ((below - above) / 2. + 0.5).floor();
+        self.camera(zoom).under(width as f32 / 2., y as f32, self.radius).map_or([0., 0., 1.], exact)
+    }
+
+    /// The direction of the ground at a place of the picture.
+    pub fn ground(&self, at: [f64; 2]) -> Option<Vec3> {
         Some(rough(turn::sum(self.spot(at)?, turn::of(self.view))))
     }
 
