@@ -37,7 +37,7 @@ planet.122.again.1.plug: Man sagt mir: Ah, die Besitzer. Es tropft irgendwo. Ich
 planet.122.hardstart.1.plug: Man sagt mir, der Preis ist gestiegen. 15 pro Zug. Und diesmal wird der andere Interessent zuerst herumgeführt.
 planet.122.visit.1.plug: Ihr Planet. Niemand gießt ihn.|Das Licht brennt noch.
 
-planet.123: Auswärtsspiel
+planet.123: Auswärts
 planet.123.card: Du bist die Gastmannschaft.|Vier Seiten, Kapuze pfeift.
 planet.123.start.1.plug: Sie sind verbunden. Man sagt mir: Na endlich, die Gastmannschaft. Vier spielen um den Pokal, und drei warten schon.
 planet.123.start.2.plug: Man fragt mich, wer pfeift.
