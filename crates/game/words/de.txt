@@ -556,6 +556,7 @@ who.pilot: Pilot
 who.kettle: Teekessel
 who.lamp: Laterne
 who.bellows: Blasebalg
+who.plug: Stecker
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

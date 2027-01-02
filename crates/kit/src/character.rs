@@ -30,6 +30,7 @@ pub enum Who {
     Kettle,
     Lamp,
     Bellows,
+    Plug,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -143,7 +144,7 @@ struct Figure {
 static RING: &[u8] = include_bytes!("../sprites/characters/ring.bin");
 
 /// In the order of [`Who`].
-static FIGURES: [Figure; 13] = [
+static FIGURES: [Figure; 14] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(RING)),
         rest: 6,
@@ -339,6 +340,20 @@ static FIGURES: [Figure; 13] = [
         ink: Tone::Snow,
         wave: bellows_wave,
         moves: bellows_moves,
+    },
+    Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/plug.bin"))),
+        rest: 2,
+        half: 38,
+        high: 30.0,
+        bend: 8.0,
+        seed: 3,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: plug_wave,
+        moves: plug_moves,
     },
 ];
 
@@ -597,6 +612,22 @@ fn bellows_moves(play: &mut Play, now: &Now) -> usize {
     }
     let stroke = if now.speech.loud.is_some() { 0.24 } else { 0.7 };
     swing(now.seconds / stroke, 3) * 5 + five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.2)
+}
+
+/// A call: it rings along the wire from the socket to the plug, then nothing, then it rings again.
+fn plug_wave(q: f64, t: f64) -> f64 {
+    let rings = (q * 0.07 - t * 2.4).rem_euclid(1.0) < 0.6;
+    if rings { 0.35 + 0.65 * (q * 1.7 + t * 23.0).sin().abs() } else { 0.04 }
+}
+
+/// The plug looks around on its cord, and reaches out on some words: five turns, drawn back and reaching.
+fn plug_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let reaches = now.speech.loud.is_some() && now.speech.words % 3 == 1;
+    five_turns(play, now, 0.8, (now.seconds * 0.6).sin() * 1.6) + if reaches { 5 } else { 0 }
 }
 
 /// One of the five turns of a figure, a new one every `turn` seconds of speech, or as it `sways` in silence.

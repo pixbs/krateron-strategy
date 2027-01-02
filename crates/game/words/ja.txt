@@ -523,6 +523,7 @@ who.pilot: パイロット
 who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
+who.plug: プラグ
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

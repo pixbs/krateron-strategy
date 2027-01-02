@@ -611,6 +611,7 @@ who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
+who.plug: Wtyczka
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

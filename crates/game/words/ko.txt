@@ -532,6 +532,7 @@ who.pilot: 조종사
 who.kettle: 주전자
 who.lamp: 랜턴
 who.bellows: 풀무
+who.plug: 플러그
 
 # SCREEN READER
 said.unit: 유닛, 랭크 {rank}

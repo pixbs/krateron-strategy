@@ -556,6 +556,7 @@ who.pilot: Piloto
 who.kettle: Chaleira
 who.lamp: Farol
 who.bellows: Fole
+who.plug: Plugue
 
 said.unit: unidade, patente {rank}
 said.free: livre

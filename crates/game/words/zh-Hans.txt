@@ -516,6 +516,7 @@ who.pilot: 飞行员
 who.kettle: 水壶
 who.lamp: 提灯
 who.bellows: 风箱
+who.plug: 插头
 
 # Screen reader.
 said.unit: {rank}级小队

@@ -21,6 +21,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Kettle => kettle(note),
         Who::Lamp => lamp(note),
         Who::Bellows => bellows(note),
+        Who::Plug => plug(note),
     }
 }
 
@@ -338,6 +339,33 @@ fn bellows(note: u8) -> Vec<f64> {
             0.25,
             |_| 82.0 * higher * ratio,
             |t| 0.5 * share * (t / 0.003).min(1.0) * fade(t / length * 6.5),
+        );
+    }
+    tape
+}
+
+/// A call that rings in the receiver: two tones so close that they beat, in short strokes. 262 to 676 Hz. The last note
+/// is the plug that finds its socket.
+fn plug(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.12);
+        for (at, pitch, strength) in [(0.0, 1900.0, 0.6), (0.045, 620.0, 1.0)] {
+            tone(&mut tape, at, 0.03, |_| pitch, |t| strength * (t / 0.001).min(1.0) * fade(t / 0.006));
+            hiss(&mut tape, at, 0.012, 0.0, |t| 0.8 * strength * fade(t / 0.003));
+        }
+        return tape;
+    }
+    const LONG: f64 = 0.13;
+    let mut tape = tape(LONG);
+    let low = 262.0 * steps(note);
+    for (ratio, share) in [(1.0, 1.0), (1.09, 1.0), (2.0, 0.3), (2.18, 0.3), (3.0, 0.12)] {
+        let strokes = |t: f64| 0.55 + 0.45 * sine(25.0 * t + 0.25);
+        tone(
+            &mut tape,
+            0.0,
+            LONG,
+            |_| low * ratio,
+            |t| share * strokes(t) * (t / 0.003).min(1.0) * fade(t / LONG * 2.5),
         );
     }
     tape

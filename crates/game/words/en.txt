@@ -696,6 +696,8 @@ who.kettle: Kettle
 who.lamp: Lamp
 # The bellows of a forge, and the smith who owns them, in armour that is much too heavy. One figure. He.
 who.bellows: Bellows
+# The plug at the end of a cord, in an old telephone exchange. It.
+who.plug: Plug
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".

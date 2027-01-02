@@ -19,6 +19,7 @@ The figures of the stories:
 | Kettle | the innkeeper | an old copper kettle on the collar of a host with apron and towel, the voice is the steam over its spout | Salt |
 | Lamp | the keeper of a lighthouse | the lantern of a lighthouse on a seaman's jumper, the voice in the beam that falls inwards on his book | Jet |
 | Bellows | the smith | the bellows of a forge on shoulders of heavy plate, the voice in the folds of the leather | Clay |
+| Plug | an operator | a plug on its cord over an old telephone exchange, the voice is the bare wire between cord and plug | Coral |
 
 ![the figures of the stories, calm](look/calm-story.png)
 
@@ -67,6 +68,7 @@ One entry for each character: `z`, `an`, `n`, `at`.
 | Kettle | 40 | 10: five turns, the lid shut and hopping |
 | Lamp | 45 | 15: three turns of the lens × five turns |
 | Bellows | 45 | 15: it breathes, three steps from narrow to wide × five turns |
+| Plug | 40 | 10: five turns, drawn back and reaching out |
 
 What moves in the figures of the stories: the lid tilts, sinks and opens its gap, the dish turns without end. The cap floats off the collar, high when surprised, and its two struts follow. The paper swings while the machine turns above it. The harp leans on its foot, the gown stays. The hat jumps off the head when surprised.
 
@@ -92,6 +94,7 @@ For column `i` from `-half` to `half`: `e = 1 - |i|/(half + 1)`, `q = i + seed`,
 | Kettle, upright | 22 | 11 | 5 | 5 | in the open, straight up from the spout however she stands | puffs that rise, large and small: `b = .5q + 8t`, `abs(sin(b))^.7 · (.35 + .65 hash(floor(b / π)))`, its last 12 lines at both ends thinner |
 | Lamp | 18 | 11 | 3 | 6 | on glass, the beam in the lantern | light on fine lines of glass, it swells along them: `(.06 + .94 sin(1.05q)²) · (.35 + .65 abs(sin(.11q - 3t)))` |
 | Bellows | 26 | 13 | 4 | 6 | on glass, the leather between the boards | gusts that run to the nozzle, and the whole of it swells with each stroke: `abs(sin(.9q - 13t) · sin(.31q - 4t)) · (.45 + .55 abs(sin(3.2t)))` |
+| Plug | 19 | 15 | 3 | 4 | in the open | a call that rings, then nothing, along the wire to the plug: part of `.07q - 2.4t` after the point under .6: `.35 + .65 abs(sin(1.7q + 23t))`, else .04 |
 
 `hash(k)` is the part after the point of `sin(12.9898k) · 43758.5453`.
 
@@ -139,6 +142,7 @@ In the game a voice is notes in `shell/sounds`, at most 100 KB: a block in `crat
 | Kettle | water that boils, higher to the end of each sentence, and there a small whistle |
 | Lamp | the low hum of a mantle lamp. At each full stop the lens clicks on |
 | Bellows | a stroke of air, and under it iron that rings low. At the end the hammer on the anvil |
+| Plug | a call that rings in the receiver, two tones close together. A click at the start and the end: it is in, it is out |
 
 ## A new character
 

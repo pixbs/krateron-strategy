@@ -634,6 +634,7 @@ who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

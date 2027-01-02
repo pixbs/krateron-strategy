@@ -641,6 +641,7 @@ who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
 who.bellows: Міх
+who.plug: Штекер
 
 # SCREEN READER
 said.unit: загін, ранг {rank}
