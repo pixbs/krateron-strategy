@@ -54,6 +54,11 @@ impl Solids {
         self.faces(sight, sight.scene.layers.len() - 1, true);
     }
 
+    /// What is drawn again without the rest, or everything if it was not asked for.
+    pub fn moving(&self) -> &[Drawn] {
+        &self.drawn[self.count.unwrap_or(0)..]
+    }
+
     /// All but what moves.
     fn start(&mut self, sight: &Sight) {
         let (width, height) = (sight.camera.width, sight.camera.height);
