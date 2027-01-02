@@ -46,8 +46,6 @@ const BACK: f64 = 0.7;
 const CALM: f64 = 0.25;
 /// Out for a rival's moves is always so near, not a little farther for each of them. Only one that needs more gets more.
 const HALF: f64 = 0.5;
-/// A tile that is seen less well, 0 at the rim, is not in sight when a match opens.
-const SEEN: f32 = 0.2;
 /// Not so near is the whole planet.
 const WHOLE: f64 = 0.05;
 /// Points across a tile that a finger hits.
@@ -839,9 +837,16 @@ impl Stage {
     pub fn bring(&mut self, id: TileId, [left, top, right, low]: [i32; 4]) {
         let Some(room) = self.room else { return };
         let (up, from) = (self.globe.up(self.places[id]), self.heads());
+        let radius = radius(self.n) as f32;
         let misses = |view: &View| {
-            let (faces, [x, y]) = self.lies(up, &self.camera(*view, room), room);
-            (faces > 0.4).then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
+            let camera = Camera::new(*view, radius, room.frame, None);
+            let way = up * radius - camera.eye;
+            let near = -camera.focal / way.dot(camera.toward);
+            let x = way.dot(camera.right) * near + camera.width as f32 / 2.;
+            let y = camera.height as f32 / 2. - way.dot(camera.up) * near - camera.shift;
+            let (x, y) = (x as i32 + room.x, y as i32 + room.y);
+            let faces = up.dot(way.unit()) < -0.4;
+            faces.then_some((x - x.clamp(left, right - 1)).abs() + (y - y.clamp(top, low - 1)).abs())
         };
         let mut ways: Vec<[i32; 2]> = (-60..=60).flat_map(|i| (-30..=30).map(move |j| [i, j])).collect();
         ways.sort_by_key(|[i, j]| i * i + j * j);
@@ -851,19 +856,6 @@ impl Stage {
         let to = to.map_or_else(|| self.control.facing(from, up, from.zoom), |(_, view)| view);
         (self.untouched, self.stale, self.returns) = (false, true, None);
         self.control.fly(to);
-    }
-
-    fn camera(&self, view: View, room: Room) -> Camera {
-        Camera::new(view, radius(self.n) as f32, room.frame, None)
-    }
-
-    /// How well the ground there is seen, 1 from right above, 0 at the rim, and at which pixel of the picture.
-    fn lies(&self, up: Vec3, camera: &Camera, room: Room) -> (f32, [i32; 2]) {
-        let way = up * radius(self.n) as f32 - camera.eye;
-        let near = -camera.focal / way.dot(camera.toward);
-        let x = way.dot(camera.right) * near + camera.width as f32 / 2.;
-        let y = camera.height as f32 / 2. - way.dot(camera.up) * near - camera.shift;
-        (-up.dot(way.unit()), [x as i32 + room.x, y as i32 + room.y])
     }
 
     /// The turn of another person begins: this tile of theirs comes to this pixel of the picture, as near as the planet
@@ -909,21 +901,11 @@ impl Stage {
 
     fn farther(&self, room: Room, plate: i32) -> f64 {
         let opens = Control::new(View::default(), radius(self.n) as f32, room.frame).upright(self.middle, 0.);
-        let corners = |id: &usize| {
-            let (up, beside) = (|id: usize| self.globe.up(id), neighbours(self.n, *id));
-            let pairs = beside.iter().flat_map(move |a| beside.iter().map(move |b| [*a, *b]));
-            let meet = pairs.filter(|[a, b]| neighbours(self.n, *a).contains(b));
-            meet.map(move |[a, b]| (up(*id) + up(a) + up(b)).unit()).collect::<Vec<_>>()
-        };
-        let (own, corners) = (self.ups(&self.own), self.own.iter().flat_map(corners).collect::<Vec<_>>());
-        let is_clear = |south: &f64| {
-            let camera = self.camera(View { lat: opens.lat - south, ..opens }, room);
-            let lies = |up: &Vec3| self.lies(*up, &camera, room);
-            corners.iter().all(|up| lies(up).1[1] < plate) && own.iter().all(|up| lies(up).0 > SEEN)
-        };
+        let view = |south: f64| View { lat: opens.lat - south, ..opens };
+        let low = |south: f64| self.globe.lowest(view(south), room.frame, &self.own);
         // Not over the pole. Where nothing helps it lies as on a phone.
         let most = (opens.lat + 89.).max(0.) as i32;
-        (0..=most).map(f64::from).find(is_clear).unwrap_or(0.)
+        (0..=most).map(f64::from).find(|south| low(*south).is_some_and(|low| low < plate)).unwrap_or(0.)
     }
 
     /// Comes nearer to a tile that is too small for a finger, from the whole planet and only from there: else the
