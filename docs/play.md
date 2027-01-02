@@ -633,6 +633,20 @@ One planet for everybody, from Sunday to Sunday, 07:00 UTC. Then the weekly lead
 - **Handed out** by `Game::asks` when it ends, once, won or lost, whatever the switch says: `week 114 1804402800`, the score and the second in which it stops counting.
 - `Game::week` shows it, for a shell that somebody opened from outside for it. A match waits as it is, none begins.
 
+## The open sky
+
+Galaxies behind the last one, one after the other without an end, until more are made by hand. Everybody lives on Krateron now and has small wishes: `crates/game/words/en/sky.txt`.
+
+- It is there once all planets made by hand are won, a second visit is not asked for. Each galaxy has four solar systems: a first one, two in any order, a last one. Each of these has three planets: two in any order, a last one. The next galaxy is not to be seen before all twelve planets of this one are won.
+- **A solar system belongs to one figure**, and each of its planets is one wish: a name, a card, a line before, a line after. 48 wishes, three for each of sixteen figures, each with a ground, with people who live there, and with what it takes: land, ore, energy, holding out, or all that the others have.
+- **A galaxy has a theme**: who lives there and which colours it has. Eight of them, `crates/rules/levels/sky.txt`. In four galaxies everybody is met once. After eight the themes come again with other maps, other names of suns and the second name of each planet.
+- The units of the rivals are of the people who live there. Every second rival has moved into the houses that belong to the ground.
+- **The maps** are those of free play, one for each planet of the first 13 galaxies, `crates/rules/levels/sky-maps.txt`: its number, its `par`, and how much ore or energy it asks for. Where one holds out, 12 to 16 rounds, it is the ore the others begin with: so much that who does nothing loses. Bots have found them, `cargo x play sky find`, so nobody waits and nothing is reckoned on the device. After them the maps of the last eight galaxies come again.
+- It gets harder slowly: size, rivals and how sharp they are go up a step every second galaxy, from the ninth on they stay. Inside a galaxy the later systems and the last planet of each are harder. Five planets of 48 lie in fog.
+- One coin for each solar system. It counts for no achievement and for no leaderboard.
+- **In the save** only numbers: `sky 3`, so many galaxies are complete, and the scores of the planets of the galaxy that is open. The level of a planet is 100000, twelve for each galaxy before, and its place.
+- The list of wishes changes: the planets are other ones, so look for the maps anew. A galaxy that is open then keeps its scores.
+
 ## Three checks without a person
 
 They cost little and find what is confusing, dead, too long or unfair. No bot proves fun.
@@ -649,6 +663,7 @@ They cost little and find what is confusing, dead, too long or unfair. No bot pr
 | The good bot | everywhere | 45 turns at most. `par` is the turn in which the fastest quarter of its wins ends, normal and hard. On The closed gate it never learns Rank 2: there `par` is a turn less than the lights need |
 | Runs at the base: each unit becomes rank 2 as soon as it can be paid, all go straight at the nearest base, nothing else | every planet, normal and hard. The 21 of the first galaxy are only told, they stay | wins no more often than the good bot, and its usual win takes two thirds of `par` or more. Where the goal is ore, energy or to hold out: `par` or more, so that the goal is the quickest way. Under 10 % of wins the turns do not count. A planet whose idea is to take a base has the line `raid` |
 | The good bot, `cargo x play weeks`, each planet of `weeks.txt`, 40 matches | the weekly planet | wins 60 % or more, 45 turns at most, and `par` as on the map |
+| The good bot, `cargo x play sky`, each planet of `sky-maps.txt`, 24 matches | the open sky | wins 50 % or more, in 12 to 45 turns, `par` as on the map, and who does nothing loses in 50 turns where land, ore, energy or time wins |
 | The good bot, `cargo x play free`, 200 planets of each kind | free play | wins 60 % or more against sharp 1 and 2, 45 turns at most |
 | First picture | every planet | the own base and unit in it, tiles of 44 CSS pixels or more |
 

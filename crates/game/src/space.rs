@@ -3,7 +3,8 @@
 use std::f64::consts::TAU;
 
 use kit::{Picture, Tone};
-use rules::{Galaxy, Level, Star, clouds, galaxies, planets};
+use rules::sky::{clouds, galaxies, planets};
+use rules::{Galaxy, Level, Star};
 
 use crate::play::hud::Zones;
 
@@ -473,6 +474,13 @@ impl Space {
         let whole = 1. / to.zoom - 1. / from.zoom;
         let part = if whole.abs() < 1e-6 { part } else { (1. / zoom - 1. / from.zoom) / whole };
         Camera { at: way(part), zoom }
+    }
+
+    /// The cloud that is seen, or is nearest.
+    pub fn below(&self, camera: &Camera) -> usize {
+        let k = usize::from(self.upright);
+        let far = |cloud: &usize| (self.all.at[k] + self.hubs[*cloud][k] - camera.at[k]).abs();
+        (0..self.hubs.len()).min_by(|a, b| far(a).total_cmp(&far(b))).unwrap_or(0)
     }
 
     /// The galaxy that is open: nearer than the middle of the flight from its cloud to a sun, and no other sun is nearer, nor

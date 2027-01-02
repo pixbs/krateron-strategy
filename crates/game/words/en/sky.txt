@@ -1,0 +1,339 @@
+# The open sky, the galaxies behind the last one. Everybody lives on Krateron now, and each has small wishes. One asks for
+# something before you go, and says something after you have won: one planet, one wish. Each stands alone.
+# Each planet has two names, and its card stands below either of them. How many live there, where, and how large the planet
+# is, is never said: the maps are not made by hand.
+# The first two lines are said once, when the open sky opens.
+sky.begin.1.ring: Behind the last galaxy the sky goes on. Nobody has made a map of it. And at home everybody has one small wish.
+sky.begin.2.hood: Small wishes are the worst. Nobody can say no to them. Not that you ever do.
+
+# Names of galaxies: four who want something alike. Kept short, they stand on the map. 16 letters at most.
+sky.galaxy.your-attention: Your attention
+sky.galaxy.quiet-please: Quiet, please
+sky.galaxy.made-by-hand: Made by hand
+sky.galaxy.on-duty: On duty
+sky.galaxy.open-house: Open house
+sky.galaxy.once-more: Once more
+sky.galaxy.safe-and-sound: Safe and sound
+sky.galaxy.perfectly-calm: Perfectly calm
+
+# Names of solar systems: kinds of rock, as Flint and Obsidian are. One word.
+sky.sun.1: Beryl
+sky.sun.2: Topaz
+sky.sun.3: Zircon
+sky.sun.4: Jade
+sky.sun.5: Ruby
+sky.sun.6: Sapphire
+sky.sun.7: Emerald
+sky.sun.8: Diamond
+sky.sun.9: Turquoise
+sky.sun.10: Amethyst
+sky.sun.11: Citrine
+sky.sun.12: Spinel
+sky.sun.13: Peridot
+sky.sun.14: Tourmaline
+sky.sun.15: Malachite
+sky.sun.16: Azurite
+sky.sun.17: Hematite
+sky.sun.18: Magnetite
+sky.sun.19: Gypsum
+sky.sun.20: Graphite
+sky.sun.21: Talc
+sky.sun.22: Feldspar
+sky.sun.23: Olivine
+sky.sun.24: Fluorite
+sky.sun.25: Calcite
+sky.sun.26: Cinnabar
+sky.sun.27: Kaolin
+sky.sun.28: Dolomite
+sky.sun.29: Porphyry
+sky.sun.30: Serpentine
+sky.sun.31: Alabaster
+sky.sun.32: Travertine
+
+sky.a-day-off.name.1: A day off
+sky.a-day-off.name.2: No questions
+sky.a-day-off.card: Ring found a planet where|nobody will talk to you.
+sky.a-day-off.start.1.ring: At home everybody talks to you, and you never answer, so they go on. The machines here speak to nobody. Take most of this planet.
+sky.a-day-off.win.1.ring: Most of it is yours, and nobody has said a word to you. I will stop too. After this sentence.
+
+sky.said-yes.name.1: In writing
+sky.said-yes.name.2: The top drawer
+sky.said-yes.card: Hood said that you said yes.|Ring wants every copy back.
+sky.said-yes.start.1.ring: Hood told the officers here that you said yes. To what, he does not know. Every base has a copy on file: fetch them all.
+sky.said-yes.win.1.ring: Every copy is back. Each one says: yes. Nothing more. I cannot even call it a lie.
+
+sky.nothing-to-explain.name.1: Ring says nothing
+sky.nothing-to-explain.name.2: Nothing to explain
+sky.nothing-to-explain.card: Fog. Ring sees no more than|you do, and says nothing.
+sky.nothing-to-explain.start.1.ring: Fog. I see no farther than you do, so I have nothing to explain. Here I will say nothing, as you do: take most of it.
+sky.nothing-to-explain.win.1.ring: Not one word, the whole planet long. One hears everything that way. I see why you keep to it.
+
+sky.mostly-mine.name.1: Hood's planet
+sky.mostly-mine.name.2: A small lie
+sky.mostly-mine.card: Hood says he owns a planet.|In this fog, who can tell?
+sky.mostly-mine.start.1.hood: At home I said that I own a planet, a small lie. Take most of this one. In this fog nobody can say which part is not mine.
+sky.mostly-mine.win.1.hood: Most of it is mine, and nobody can see the rest. So all of it is mine. That is how fog works.
+
+sky.not-here.name.1: Hood is not here
+sky.not-here.name.2: The last mushroom
+sky.not-here.card: Hood hides in your base.|His old troop looks for him.
+sky.not-here.start.1.hood: My old troop looks for me under every mushroom here, and there are many. Keep the base standing until they are through. I am in it.
+sky.not-here.win.1.hood: They have stopped looking. So soon. They could have looked a little longer.
+
+sky.pay-day.name.1: Pay day
+sky.pay-day.name.2: The receipt
+sky.pay-day.card: Hood hired you long ago.|Now he pays. With your ore.
+sky.pay-day.start.1.hood: I hired you once, and pay day has come round. The officers here want it done in order. Make much ore each turn, and I pay you out of it.
+sky.pay-day.win.1.hood: Paid in full. It was your own ore, but it went through my hands. That is what pay is. Do not count it: I trust you.
+
+sky.hose-rests.name.1: A field of fog
+sky.hose-rests.name.2: The damp meadow
+sky.hose-rests.card: Fog waters this planet.|The Machine wants a field.
+sky.hose-rests.start.1.machine: Fog found: this planet waters itself. Order: take most of it for a field. Hose is not needed.
+sky.hose-rests.win.1.machine: Field planted. Fog waters it. Hose has nothing to do. Hose is rolled up. Note: hose looks rested.
+
+sky.lights-at-home.name.1: The sunny side
+sky.lights-at-home.name.2: Light for home
+sky.lights-at-home.card: All lights at home are on.|The Machine must feed them.
+sky.lights-at-home.start.1.machine: Lights at home: all on, and energy is short. Sun found here: soldiers only stand in it. Order: panels, many, and much energy each turn.
+sky.lights-at-home.win.1.machine: Lights at home: fed. Energy left over: a little. Order: one more light, outside the door. Reason: for the way in.
+
+sky.only-to-look-at.name.1: Only to look at
+sky.only-to-look-at.name.2: The flower field
+sky.only-to-look-at.card: The Machine plants flowers.|No harvest. Only to look at.
+sky.only-to-look-at.start.1.machine: New order: plant flowers, harvest nothing. Reason: somebody at home may look at them. Take most of this planet for the field.
+sky.only-to-look-at.win.1.machine: Flowers planted. Harvest: none. Use: none found. Guests came and looked all the same. Order: plant more.
+
+sky.waiting-room.name.1: The waiting room
+sky.waiting-room.name.2: The long bench
+sky.waiting-room.card: Krateron has no waiting room.|The Officer has found one.
+sky.waiting-room.start.1.officer: Krateron has no waiting room. By rule it is larger than what one waits for. Most of this planet, please: it is ice, nobody sits long.
+sky.waiting-room.win.1.officer: The waiting room is open. Please wait in it. We will call you when there is something to wait for.
+
+sky.out-of-numbers.name.1: Out of numbers
+sky.out-of-numbers.name.2: Next, please
+sky.out-of-numbers.card: The counter has no numbers.|A number is punched from ore.
+sky.out-of-numbers.start.1.ticket: This counter is out of numbers. A number is punched from ore: please deliver a great deal each turn. Until then nobody is next.
+sky.out-of-numbers.win.1.ticket: Numbers are in stock again. You are number 1. Please wait until your number is called.
+
+sky.open-sign.name.1: We are open
+sky.open-sign.name.2: The dark sign
+sky.open-sign.card: The Officer's sign says open.|It was dark for forty years.
+sky.open-sign.start.1.officer: Our sign says: open. It has been dark for forty years, which may be why nobody came. We require energy, a great deal each turn.
+sky.open-sign.win.1.officer: The sign is lit. A visitor came in at once. We asked them to wait. They are still waiting. It is going very well.
+
+sky.out-of-earshot.name.1: Out of earshot
+sky.out-of-earshot.name.2: The music room
+sky.out-of-earshot.card: The Lady practises the harp.|Nobody is to hear it yet.
+sky.out-of-earshot.start.1.lady: One practises the harp, and never before others. The people here listen from behind things. Most of this planet, if you would.
+sky.out-of-earshot.win.1.lady: Nobody within hearing. One played all evening. The wind joined in, rather well. One will not tell it so.
+
+sky.they-wave.name.1: They wave
+sky.they-wave.name.2: The friendly side
+sky.they-wave.card: The machines here wave.|The Lady has to wave back.
+sky.they-wave.start.1.lady: The machines here wave every morning, all of them, and one has to wave back. Would you see them off? Down to the last base.
+sky.they-wave.win.1.lady: Nobody waves now. One stood at the window this morning all the same. From habit, you understand.
+
+sky.as-it-is.name.1: As it is
+sky.as-it-is.name.2: No fault found
+sky.as-it-is.card: The Lady found a view that|she would not change.
+sky.as-it-is.start.1.lady: Black plates, rivers of heat, and one would not change a thing. That hardly ever happens. Please take most of it, so nobody moves it.
+sky.as-it-is.win.1.lady: Nothing was moved. One looked all day and found no fault. It is most unsettling. One will come again, to be sure.
+
+sky.a-walk.name.1: A short walk
+sky.a-walk.name.2: The mushroom wood
+sky.a-walk.card: The Commander wants a walk.|Only on land that is yours.
+sky.a-walk.start.1.commander: Good morning. I would like a walk in the mushroom wood, and a general on land that is not his is an invasion. Would you take most of it?
+sky.a-walk.win.1.commander: A fine walk. At every mushroom an officer asked for my permit. I had none. It was almost like an attack. I shall go again.
+
+sky.their-turn.name.1: Their turn
+sky.their-turn.name.2: Well hidden
+sky.their-turn.card: Nobody ever attacked them.|The Commander feels for them.
+sky.their-turn.start.1.commander: The people here hid so well that nobody ever attacked them. I know how that feels. Would you do it, down to the last base?
+sky.their-turn.win.1.commander: Down to the last base. They are so proud. I have lent them my man with the notepad.
+
+sky.stay-a-while.name.1: Stay a while
+sky.stay-a-while.name.2: A long visit
+sky.stay-a-while.card: The Commander asks you to|stay. His men will attack.
+sky.stay-a-while.start.1.commander: Whoever attacks us goes home afterwards. Would you stay a while? Keep a base standing, and forgive my men: they attack from habit.
+sky.stay-a-while.win.1.commander: You stayed. My men attacked you the whole time, and you did not mind. A neighbour, after a hundred years. Do stay for the night attack.
+
+sky.as-in-the-book.name.1: As in the book
+sky.as-in-the-book.name.2: The misprint
+sky.as-in-the-book.card: Lamp's book shows one colour.|The planet has more.
+sky.as-in-the-book.start.1.lamp: My book shows these dunes in one colour, and I see several. The book is in ink, so could you correct the planet? Most of it will do.
+sky.as-in-the-book.win.1.lamp: Mostly one colour. The book says: all. I shall read that as: mostly. One must meet a planet halfway.
+
+sky.one-more-chapter.name.1: One more chapter
+sky.one-more-chapter.name.2: A good chair
+sky.one-more-chapter.card: Lamp reads in your base.|One chapter is left. Quiet.
+sky.one-more-chapter.start.1.lamp: I read in your base, where it is quiet and the chair is good. One chapter is left. Please let the base stand until I have finished.
+sky.one-more-chapter.win.1.lamp: Finished. The last chapter was a siege. I could almost hear it. That is good writing.
+
+sky.half-a-book.name.1: Half a book
+sky.half-a-book.name.2: A dim light
+sky.half-a-book.card: Lamp's light has grown dim.|He reads every other page.
+sky.half-a-book.start.1.lamp: My light has grown dim: I read only the left-hand pages now. The right ones may be better. I would need energy, a good deal each turn.
+sky.half-a-book.win.1.lamp: Both pages now. The right-hand ones tell a different story. So I have read half a book. How pleasant: the rest is all new.
+
+sky.rain-is-coming.name.1: Rain is coming
+sky.rain-is-coming.name.2: The dry dunes
+sky.rain-is-coming.card: Siren warns of rain. For once|somebody is to stay for it.
+sky.rain-is-coming.start.1.siren: Attention. Rain is coming to these dunes, as I have said for a year. Keep a base standing until it comes: a warning wants a witness.
+sky.rain-is-coming.win.1.siren: Attention. It rained. Three drops. You were here, and you saw them. Attention. Attention. I was right.
+
+sky.they-stayed.name.1: They stayed
+sky.they-stayed.name.2: A clear warning
+sky.they-stayed.card: Siren gave a warning here.|Nobody left. Not one.
+sky.they-stayed.start.1.siren: Attention. I warned the soldiers here, and not one left. A warning that nobody follows is only noise: please see them out, every base.
+sky.they-stayed.win.1.siren: Attention. Everybody has left. So it was clear after all. They may come back now. I only had to know.
+
+sky.this-way.name.1: This way, please
+sky.this-way.name.2: The fog horn
+sky.this-way.card: Fog. Siren calls, and people|walk toward her voice.
+sky.this-way.start.1.siren: Attention. In this fog a horn is all one can follow, so here everybody walks toward me. Take most of it, and I call yours across.
+sky.this-way.win.1.siren: Attention. All of yours are across. They came toward my voice the whole way. Attention. Attention. Please get lost again soon.
+
+sky.somewhere-below.name.1: Somewhere below
+sky.somewhere-below.name.2: Lights, please
+sky.somewhere-below.card: The Pilot circles in the fog.|He lands where it is lit.
+sky.somewhere-below.start.1.pilot: This is your pilot. We are above Krateron, in fog and on time, and I land where the ground is lit. Yours is: kindly take most of it.
+sky.somewhere-below.win.1.pilot: This is your pilot. We have landed on the lit part, as planned. I am told this is not Krateron. It has ice. It will do.
+
+sky.ballast.name.1: Too early
+sky.ballast.name.2: A strong wind
+sky.ballast.card: The Pilot's plane is too|light. It comes in early.
+sky.ballast.start.1.pilot: This is your pilot. The wind here brings us in early every time: we are too light. I need ballast: a heavy load of ore each turn.
+sky.ballast.win.1.pilot: This is your pilot. We are now too heavy to take off. So we are exactly on time: we are here.
+
+sky.last-call.name.1: Last call
+sky.last-call.name.2: Now boarding
+sky.last-call.card: The Pilot has passengers.|None of them has come aboard.
+sky.last-call.start.1.pilot: This is your pilot. The people here all hold tickets, and none has come aboard. Kindly fetch my passengers, down to the last base.
+sky.last-call.win.1.pilot: This is your pilot. Every seat is taken. They ask where we are going. I have told them: there. We leave on time.
+
+sky.after-you.name.1: After you
+sky.after-you.name.2: The narrow path
+sky.after-you.card: The Knight met somebody on|a path. Neither gives way.
+sky.after-you.start.1.knight: Halt. On a path here I met somebody, and I have sworn never to give way, as have they. Take most of this land: a host may step aside.
+sky.after-you.win.1.knight: Most of the land is ours. So I was the host, and I stepped aside. So did they. Now each of us stands beside the path.
+
+sky.the-rematch.name.1: The rematch
+sky.the-rematch.name.2: A debt of honour
+sky.the-rematch.card: The Knight owes a rematch.|He is almost sure to whom.
+sky.the-rematch.start.1.knight: Halt. I promised a soldier here a rematch, and I am almost sure which one. To be courteous: all of them, down to the last base.
+sky.the-rematch.win.1.knight: Each of them had a rematch. None of them remembers asking. Then I came in good time: before they thought of it.
+
+sky.on-one-knee.name.1: On one knee
+sky.on-one-knee.name.2: A place to kneel
+sky.on-one-knee.card: The Knight wishes to kneel|to you. He needs a place.
+sky.on-one-knee.start.1.knight: Halt. I wish to kneel to you. A knight kneels only on the land of the one he serves: take most of this planet, and I shall find a place.
+sky.on-one-knee.win.1.knight: I knelt, on ice, and slid some way. You were behind me by then, I am almost sure. It was well meant the whole way.
+
+sky.the-long-table.name.1: The long table
+sky.the-long-table.name.2: A white cloth
+sky.the-long-table.card: Kettle has laid a table.|It needs most of the planet.
+sky.the-long-table.start.1.kettle: My table at home seats eleven, and more sit down. This planet is white and smooth as a cloth, so I have laid it. I need most of it.
+sky.the-long-table.win.1.kettle: Everybody has a seat. Now nobody can reach the salt. Sit down, I will pass it. It is a long way. Eat while you wait.
+
+sky.the-big-pot.name.1: The big pot
+sky.the-big-pot.name.2: Nobody cooks here
+sky.the-big-pot.card: Food grows here, and nobody|cooks it. Kettle will.
+sky.the-big-pot.start.1.kettle: The machines here plant and water, and nobody cooks what grows. My stove wants heat, a great deal each turn: build panels. Then we eat.
+sky.the-big-pot.win.1.kettle: It boils. The machines do not eat. They stand round the pot and water it. I take that as: a little more.
+
+sky.she-sits.name.1: Sit down, Kettle
+sky.she-sits.name.2: Her own chair
+sky.she-sits.card: Kettle sits down to eat.|Somebody else has to stir.
+sky.she-sits.start.1.kettle: I never sit at my own table. Today I sit, and somebody else stirs. Keep the base standing until my bowl is empty: I eat slowly.
+sky.she-sits.win.1.kettle: One whole bowl, sitting down. It was thin and a little cold. Best soup I ever had. Now up, all of you: I cook.
+
+sky.one-bed-short.name.1: One bed short
+sky.one-bed-short.name.2: The level plate
+sky.one-bed-short.card: One bed is missing at home.|Level looks for level ground.
+sky.one-bed-short.start.1.level: Good day. We are one bed short at home, and a bed must stand level. These plates are: I need most of them, to find the most level one.
+sky.one-bed-short.win.1.level: I found the most level plate. I lay down on the bed to check it. It is level. I slept. That was not planned.
+
+sky.the-bubble.name.1: The heavy side
+sky.the-bubble.name.2: The leaning house
+sky.the-bubble.card: The house at home leans.|So does Level's bubble.
+sky.the-bubble.start.1.level: Good day. At home all sit on one side, so the house leans, and my bubble with it. I need weight for the other side: much ore, each turn.
+sky.the-bubble.win.1.level: The bubble stands in the middle. One moment. They have all come over to look at it. Now it leans the other way.
+
+sky.no-remainder.name.1: No remainder
+sky.no-remainder.name.2: An even planet
+sky.no-remainder.card: Level wants an even planet.|One owner, nothing left over.
+sky.no-remainder.start.1.level: Good day. A shared planet never comes out even, and one with one owner always does. Would you take all of it, down to the last base?
+sky.no-remainder.win.1.level: One owner, no remainder. Even. One moment. They ask if they may come back. Then it is odd again. I have said yes.
+
+sky.until-morning.name.1: Until morning
+sky.until-morning.name.2: Soft steps
+sky.until-morning.card: Needle records a whole night.|If the base falls, it jumps.
+sky.until-morning.start.1.needle: Recording: a night on the black plates, take one. Not a sound, please. If the base falls, the needle jumps, and I begin again.
+sky.until-morning.win.1.needle: Lovely. I have the whole night, and somebody creeping round the base until morning. Very soft steps. I keep them in.
+
+sky.the-chord.name.1: One long note
+sky.the-chord.name.2: The humming ice
+sky.the-chord.card: One panel hums. Many hum a|chord. Needle wants it.
+sky.the-chord.start.1.needle: Softly, please. One panel hums thinly, but many on ice make a chord. I want it on record, and a chord wants much energy, every turn.
+sky.the-chord.win.1.needle: There. The whole planet hums one note. It is a little flat. I would not change it.
+
+sky.silence-on-sand.name.1: Silence on sand
+sky.silence-on-sand.name.2: A quiet dune
+sky.silence-on-sand.card: Needle has your silence on|ice. He wants it on sand.
+sky.silence-on-sand.start.1.needle: I have your silence on ice, and it is my best record. Now I would like it on sand. Take most of this planet, or the others talk into it.
+sky.silence-on-sand.win.1.needle: Take one. Lovely. On sand your silence is a little warmer. I thought it would be. Nobody else will hear the difference.
+
+sky.the-railing.name.1: The railing
+sky.the-railing.name.2: Mind the ice
+sky.the-railing.card: All ice, and people slip.|Bellows has a long railing.
+sky.the-railing.start.1.bellows: All ice here, and people slip. I made a railing for home, too long: it goes round most of a planet. Take that much, and I put it up.
+sky.the-railing.win.1.bellows: It is up. Nobody can slip off the planet now. Do not laugh. Has anybody ever checked?
+
+sky.six-hooks.name.1: Six hooks
+sky.six-hooks.name.2: The hot plate
+sky.six-hooks.card: Six hooks at home, and many|coats. Bellows forges more.
+sky.six-hooks.start.1.bellows: At home the coats lie on the floor: we have six hooks. These plates are hot enough to forge on. I need only ore, a good deal each turn.
+sky.six-hooks.win.1.bellows: Hooks for all. Each one holds an anvil. I tried. The wall came down. The hook is fine. Safe.
+
+sky.weighs-nothing.name.1: Light as a leaf
+sky.weighs-nothing.name.2: Up and away
+sky.weighs-nothing.card: Bellows made heavy things.|Now he wants a light one.
+sky.weighs-nothing.start.1.bellows: I have only made heavy things. Now I want one that weighs nothing. The forge must be very hot for it: energy, a great deal each turn.
+sky.weighs-nothing.win.1.bellows: It weighed nothing. The wind here took it out of my hand at once. Gone. So it worked. And nobody stood under it. Safe.
+
+sky.still-water.name.1: The still water
+sky.still-water.name.2: Nobody looks
+sky.still-water.card: Cage's bird likes the water.|Nobody is to look at it.
+sky.still-water.start.1.cage: Psst. The bird likes to see itself in this still water, and nobody else may look. Most of the planet, please, and your people look away.
+sky.still-water.win.1.cage: It looked into the water for an hour. I heard it turn round twice. Then it sang. I think it likes what it saw.
+
+sky.it-sleeps.name.1: Do not look up
+sky.it-sleeps.name.2: A warm roof
+sky.it-sleeps.card: The bird sleeps on your base.|Cage asks: do not look up.
+sky.it-sleeps.start.1.cage: Psst. It sleeps on the roof of your base, where the plates are warm. Keep the base standing until it wakes, and do not look up.
+sky.it-sleeps.win.1.cage: It slept to the end and flew off rested. Nobody saw it: the people here only looked at you. You bear that so well. It never could.
+
+sky.small-bell.name.1: A small bell
+sky.small-bell.name.2: By ear
+sky.small-bell.card: Cage may not look at the bird.|He wants a bell on the door.
+sky.small-bell.start.1.cage: Psst. I may not look when it comes in, so I would like to hear it: a small bell on the door. It takes many tries and much ore each turn.
+sky.small-bell.win.1.cage: The bell rang in the night. Once. I did not look. I have never been so glad of a noise.
+
+sky.never-calls.name.1: The long cord
+sky.never-calls.name.2: Poles in the wind
+sky.never-calls.card: Your other half never calls.|Plug lays them a line.
+sky.never-calls.start.1.plug: Your other half lives here and never calls home. They say there is no line. I lay one now, across most of this planet: take that much.
+sky.never-calls.win.1.plug: You are through. The line stands. They say they will call next week. I said: you are calling now. It rings.
+
+sky.new-socket.name.1: No number yet
+sky.new-socket.name.2: A new socket
+sky.new-socket.card: The people here hide. Plug|wants them on the line.
+sky.new-socket.start.1.plug: The people here are on no line and say they like it so. They are wrong. A new socket wants current: panels, and much energy each turn.
+sky.new-socket.win.1.plug: They are through. They say: who gave you this number? I said: you are welcome. One moment. They have more to say.
+
+sky.a-call-for-plug.name.1: A call for Plug
+sky.a-call-for-plug.name.2: Please hold
+sky.a-call-for-plug.card: Somebody will call Plug back.|The officers pick up first.
+sky.a-call-for-plug.start.1.plug: Somebody will call me back, they say: me. The officers here pick up every call on their land. Take most of it, so that it rings with me.
+sky.a-call-for-plug.win.1.plug: It rang, and it was for me. They say they had the wrong number. I kept them on for an hour. They will call again: I have their number.

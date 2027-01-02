@@ -11,7 +11,7 @@ use planet::Frame as Free;
 use planet::build::marks::Marks;
 use planet::build::world::{Looks, Race};
 use rules::{
-    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, weekly,
+    Command, Cover, FREE, Figure, Goal, Level, Mood, Side, Skill, State, WEEK, galaxies, planets, sky, weekly,
 };
 
 use super::everybody::Everybody;
@@ -28,7 +28,7 @@ use crate::save::{Save, Win};
 use crate::scenes::Scene;
 use crate::score::Score;
 use crate::sound::Sound;
-use crate::space::{of, ranks, within};
+use crate::space::{cloud_of, of, ranks, within};
 use crate::story::{self, Page};
 use crate::week;
 use crate::words::{self, word};
@@ -468,12 +468,14 @@ fn corner(page: Option<Skill>) -> i32 {
 /// Which galaxies are open, by their names.
 fn open(shared: &Shared) -> Vec<&'static str> {
     let is_open = |galaxy: &&rules::Galaxy| shared.save.galaxies_won(galaxy) >= galaxy.needs;
-    galaxies().iter().filter(is_open).map(story::galaxy).collect()
+    sky::galaxies().iter().filter(is_open).map(story::galaxy).collect()
 }
 
 /// Where the star leads after a win, by `Level::id`, and whether to a second visit: after the first win on a planet to the
 /// next one that is open, in this solar system or in the one that opened last. After a second visit to the next second one.
+/// A galaxy of the open sky that has just opened shows itself on the map first.
 fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
+    use rules::sky::{galaxies, planets};
     let at = planets().iter().position(|planet| planet.id == won)?;
     let item = |planet: usize, hard| Item::Next { level: planets()[planet].id, hard };
     let here = || within(of(at)).filter(|i| *i > at).chain(within(of(at)).filter(|i| *i < at));
@@ -491,7 +493,9 @@ fn follows(save: &Save, won: u32, hard: bool) -> Option<Item> {
         let first = |galaxy: usize| Some((Reverse(ranks[galaxy]), within(galaxy).find(new)?));
         (0..galaxies().len()).filter_map(first).min().map(|(_, planet)| planet)
     };
-    here().find(new).or_else(last).map(|planet| item(planet, false))
+    let is_shown =
+        |planet: &usize| planets()[*planet].id < sky::SKY || cloud_of(of(*planet)) == cloud_of(of(at));
+    here().find(new).or_else(last).filter(is_shown).map(|planet| item(planet, false))
 }
 
 /// What a win brought beside its score: what is said of it on the receipt.
@@ -613,7 +617,7 @@ impl Ending {
             coins: [shared.save.coins(), shared.save.all_coins()],
             opens: open(shared).into_iter().filter(|title| !before.contains(title)).collect(),
             tells,
-            coin: !shared.save.hard.contains_key(&level.id),
+            coin: level.id < sky::SKY && !shared.save.hard.contains_key(&level.id),
             next: follows(&shared.save, level.id, hard),
         };
         let more = ring_tells(shared);

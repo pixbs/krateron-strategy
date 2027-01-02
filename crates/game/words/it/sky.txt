@@ -1,0 +1,334 @@
+# I nomi, senza articolo: "Mantice" (bellows), "Gabbia" (cage), "Spinotto" (plug), "Livella" (level), "Puntina" (needle), tutti "lui".
+# Mantice e Bollitore danno del "tu", gli altri quattro del "voi". Il sole 12 è "Lapislazzuli": lo spinello in italiano è un'altra cosa.
+sky.begin.1.ring: Dietro l'ultima galassia il cielo continua. Nessuno ne ha mai fatto una mappa. E a casa tutti hanno un piccolo desiderio.
+sky.begin.2.hood: I piccoli desideri sono i peggiori. Nessuno riesce a dire di no. Tu, poi, non lo dici mai.
+
+sky.galaxy.your-attention: Attenzione
+sky.galaxy.quiet-please: Silenzio, prego
+sky.galaxy.made-by-hand: Fatto a mano
+sky.galaxy.on-duty: In servizio
+sky.galaxy.open-house: Porte aperte
+sky.galaxy.once-more: Ancora una volta
+sky.galaxy.safe-and-sound: Sani e salvi
+sky.galaxy.perfectly-calm: Calma perfetta
+
+sky.sun.1: Berillo
+sky.sun.2: Topazio
+sky.sun.3: Zircone
+sky.sun.4: Giada
+sky.sun.5: Rubino
+sky.sun.6: Zaffiro
+sky.sun.7: Smeraldo
+sky.sun.8: Diamante
+sky.sun.9: Turchese
+sky.sun.10: Ametista
+sky.sun.11: Citrino
+sky.sun.12: Lapislazzuli
+sky.sun.13: Peridoto
+sky.sun.14: Tormalina
+sky.sun.15: Malachite
+sky.sun.16: Azzurrite
+sky.sun.17: Ematite
+sky.sun.18: Magnetite
+sky.sun.19: Gesso
+sky.sun.20: Grafite
+sky.sun.21: Talco
+sky.sun.22: Feldspato
+sky.sun.23: Olivina
+sky.sun.24: Fluorite
+sky.sun.25: Calcite
+sky.sun.26: Cinabro
+sky.sun.27: Caolino
+sky.sun.28: Dolomia
+sky.sun.29: Porfido
+sky.sun.30: Serpentino
+sky.sun.31: Alabastro
+sky.sun.32: Travertino
+
+sky.a-day-off.name.1: Giorno libero
+sky.a-day-off.name.2: Niente domande
+sky.a-day-off.card: Anello ha trovato un pianeta|dove nessuno ti parlerà.
+sky.a-day-off.start.1.ring: A casa tutti ti parlano. Tu non rispondi mai, e loro continuano. Qui le macchine stanno zitte. Prendi quasi tutto il pianeta.
+sky.a-day-off.win.1.ring: È quasi tutto tuo, e nessuno ti ha detto una parola. Smetto anch'io. Dopo questa frase.
+
+sky.said-yes.name.1: Nero su bianco
+sky.said-yes.name.2: Primo cassetto
+sky.said-yes.card: Per Cappuccio hai detto di sì.|Anello rivuole ogni copia.
+sky.said-yes.start.1.ring: Cappuccio ha detto agli impiegati che hai detto di sì. A cosa, non lo sa. Ogni base ne ha una copia in archivio: riprendile tutte.
+sky.said-yes.win.1.ring: Le copie ci sono tutte. Su ognuna c'è scritto: sì. Nient'altro. Non posso nemmeno chiamarla una bugia.
+
+sky.nothing-to-explain.name.1: Anello non parla
+sky.nothing-to-explain.name.2: Niente da spiegare
+sky.nothing-to-explain.card: Nebbia. Anello non vede più di|te, e non dice niente.
+sky.nothing-to-explain.start.1.ring: Nebbia. Non vedo più lontano di te, quindi non ho niente da spiegare. Qui non dirò niente, come fai tu. Prendi quasi tutto.
+sky.nothing-to-explain.win.1.ring: Nemmeno una parola, per tutto il pianeta. Così si sente ogni cosa. Adesso capisco perché fai sempre così.
+
+sky.mostly-mine.name.1: È di Cappuccio
+sky.mostly-mine.name.2: Piccola bugia
+sky.mostly-mine.card: È di Cappuccio, dice lui.|Con questa nebbia, chi lo sa?
+sky.mostly-mine.start.1.hood: A casa ho detto che ho un pianeta mio. Una piccola bugia. Prendi quasi tutto, qui. Con la nebbia nessuno vedrà quale parte mi manca.
+sky.mostly-mine.win.1.hood: Quasi tutto è mio, e il resto non lo vede nessuno. Quindi è tutto mio. La nebbia funziona così.
+
+sky.not-here.name.1: Cappuccio non c'è
+sky.not-here.name.2: Ultimo fungo
+sky.not-here.card: Cappuccio è nella tua base.|La sua ex truppa lo cerca.
+sky.not-here.start.1.hood: La mia vecchia truppa mi cerca sotto ogni fungo, e ce ne sono tanti. Tieni in piedi la base finché non hanno finito. Io sono dentro.
+sky.not-here.win.1.hood: Hanno smesso di cercare. Di già. Potevano cercare ancora un pochino.
+
+sky.pay-day.name.1: Giorno di paga
+sky.pay-day.name.2: Ricevuta
+sky.pay-day.card: Cappuccio ti deve la paga.|Ti paga col tuo minerale.
+sky.pay-day.start.1.hood: Tempo fa ti ho dato un lavoro. Oggi è giorno di paga, tutto in regola per gli impiegati. Fai molto minerale a turno: ti pago con quello.
+sky.pay-day.win.1.hood: Tutto pagato. Il minerale era tuo, ma è passato dalle mie mani. Ecco cos'è una paga. Non contarlo: mi fido di te.
+
+sky.hose-rests.name.1: Campo di nebbia
+sky.hose-rests.name.2: Prato umido
+sky.hose-rests.card: La nebbia annaffia il pianeta.|La Macchina vuole un campo.
+sky.hose-rests.start.1.machine: Nebbia trovata: questo pianeta si annaffia da solo. Ordine: prenderne la maggior parte per un campo. Tubo non necessario.
+sky.hose-rests.win.1.machine: Campo piantato. La nebbia lo annaffia. Tubo senza lavoro. Tubo arrotolato. Nota: il tubo sembra riposato.
+
+sky.lights-at-home.name.1: Lato al sole
+sky.lights-at-home.name.2: Luce per casa
+sky.lights-at-home.card: A casa le luci sono tutte|accese. La Macchina le sfama.
+sky.lights-at-home.start.1.machine: Luci a casa: tutte accese. Energia: poca. Sole trovato qui: ci stanno solo dei soldati. Ordine: molti pannelli, molta energia a turno.
+sky.lights-at-home.win.1.machine: Luci a casa: sfamate. Energia avanzata: un po'. Ordine: un'altra luce, fuori, accanto alla porta. Motivo: per chi rientra.
+
+sky.only-to-look-at.name.1: Solo da guardare
+sky.only-to-look-at.name.2: Campo di fiori
+sky.only-to-look-at.card: La Macchina pianta fiori.|Nessun raccolto. Da guardare.
+sky.only-to-look-at.start.1.machine: Nuovo ordine: piantare fiori, non raccogliere niente. Motivo: qualcuno a casa potrebbe guardarli. Prendere quasi tutto il pianeta.
+sky.only-to-look-at.win.1.machine: Fiori piantati. Raccolto: nessuno. Utilità: nessuna trovata. Sono venuti ospiti a guardarli lo stesso. Ordine: piantarne altri.
+
+sky.waiting-room.name.1: Sala d'attesa
+sky.waiting-room.name.2: Panca lunga
+sky.waiting-room.card: Krateron non ha sala d'attesa.|L'Impiegato ne ha trovata una.
+sky.waiting-room.start.1.officer: Krateron non ha sala d'attesa. Per norma è più grande di ciò che si attende. Quasi tutto, prego: sul ghiaccio nessuno siede a lungo.
+sky.waiting-room.win.1.officer: La sala d'attesa è aperta. Si prega di attendere. Vi chiameremo quando ci sarà qualcosa da attendere.
+
+sky.out-of-numbers.name.1: Numeri esauriti
+sky.out-of-numbers.name.2: Avanti il prossimo
+sky.out-of-numbers.card: Lo sportello non ha numeri.|Si ritagliano dal minerale.
+sky.out-of-numbers.start.1.ticket: Questo sportello ha finito i numeri. Si ritagliano dal minerale: consegnatene molto a ogni turno. Fino ad allora non tocca a nessuno.
+sky.out-of-numbers.win.1.ticket: I numeri sono di nuovo disponibili. Avete il numero 1. Si prega di attendere la chiamata del proprio numero.
+
+sky.open-sign.name.1: Siamo aperti
+sky.open-sign.name.2: Insegna spenta
+sky.open-sign.card: L'insegna dice: aperto. Ma è|spenta da quarant'anni.
+sky.open-sign.start.1.officer: La nostra insegna dice: aperto. È spenta da quarant'anni, forse per questo non viene nessuno. Ci occorre molta energia a ogni turno.
+sky.open-sign.win.1.officer: L'insegna è accesa. È entrato subito un visitatore. Lo abbiamo pregato di attendere. Attende ancora. Procede tutto benissimo.
+
+sky.out-of-earshot.name.1: Nessuno in ascolto
+sky.out-of-earshot.name.2: Sala da musica
+sky.out-of-earshot.card: La Signora studia l'arpa.|Nessuno deve ancora sentirla.
+sky.out-of-earshot.start.1.lady: Si studia l'arpa, e mai davanti ad altri. Qui la gente ascolta da ogni nascondiglio. Quasi tutto il pianeta, se non vi dispiace.
+sky.out-of-earshot.win.1.lady: Nessuno a portata d'orecchio. Si è suonato tutta la sera. Il vento si è unito, piuttosto bene. Non glielo si dirà.
+
+sky.they-wave.name.1: Fanno ciao
+sky.they-wave.name.2: Lato cordiale
+sky.they-wave.card: Qui le macchine fanno ciao.|La Signora deve rispondere.
+sky.they-wave.start.1.lady: Ogni mattina qui le macchine salutano con la mano, tutte, e si deve ricambiare. Vorreste congedarle? Fino all'ultima base.
+sky.they-wave.win.1.lady: Adesso non saluta più nessuno. Stamattina si era alla finestra lo stesso. Per abitudine, capirete.
+
+sky.as-it-is.name.1: Così com'è
+sky.as-it-is.name.2: Nessun difetto
+sky.as-it-is.card: Una vista in cui la Signora|non cambierebbe nulla.
+sky.as-it-is.start.1.lady: Lastre nere, fiumi di calore, e non si cambierebbe nulla. Non succede quasi mai. Prendetene la maggior parte, che nessuno sposti niente.
+sky.as-it-is.win.1.lady: Nulla è stato spostato. Si è guardato tutto il giorno, senza trovare un difetto. È assai inquietante. Si tornerà, per sicurezza.
+
+sky.a-walk.name.1: Due passi
+sky.a-walk.name.2: Bosco di funghi
+sky.a-walk.card: Il Comandante fa due passi,|ma solo sulla tua terra.
+sky.a-walk.start.1.commander: Buongiorno. Vorrei fare due passi nel bosco di funghi, ma un generale in terra altrui è un'invasione. Ne prendereste la maggior parte?
+sky.a-walk.win.1.commander: Bella passeggiata. A ogni fungo un impiegato mi chiedeva il permesso. Non ce l'avevo. Era quasi come un attacco. Ci tornerò.
+
+sky.their-turn.name.1: Tocca a loro
+sky.their-turn.name.2: Ben nascosti
+sky.their-turn.card: Nessuno li ha mai attaccati.|Il Comandante li capisce.
+sky.their-turn.start.1.commander: Questa gente si è nascosta così bene che nessuno l'ha mai attaccata. So cosa si prova. Lo fareste voi, fino all'ultima base?
+sky.their-turn.win.1.commander: Fino all'ultima base. Sono così fieri. Ho prestato loro il mio soldato col taccuino.
+
+sky.stay-a-while.name.1: Restate un po'
+sky.stay-a-while.name.2: Lunga visita
+sky.stay-a-while.card: Il Comandante ti invita a|restare. I suoi attaccano.
+sky.stay-a-while.start.1.commander: Chi ci attacca poi torna a casa. Vi fermereste un po'? Tenete in piedi una base, e perdonate i miei uomini: attaccano per abitudine.
+sky.stay-a-while.win.1.commander: Siete ancora qui. I miei uomini attaccavano sempre, e non vi dava fastidio. Dei vicini, dopo cent'anni. Restate per l'attacco notturno.
+
+sky.as-in-the-book.name.1: Come nel libro
+sky.as-in-the-book.name.2: Errore di stampa
+sky.as-in-the-book.card: Lanterna legge: un colore.|Il pianeta ne ha parecchi.
+sky.as-in-the-book.start.1.lamp: Nel mio libro queste dune hanno un colore, e io ne vedo diversi. Il libro è stampato: correggereste il pianeta? Basta la maggior parte.
+sky.as-in-the-book.win.1.lamp: In gran parte un colore. Il libro dice: tutto. Leggerò: in gran parte. A un pianeta bisogna venire incontro.
+
+sky.one-more-chapter.name.1: Ancora un capitolo
+sky.one-more-chapter.name.2: Poltrona comoda
+sky.one-more-chapter.card: Lanterna legge nella tua base.|Ancora un capitolo. Silenzio.
+sky.one-more-chapter.start.1.lamp: Leggo nella vostra base: c'è silenzio, e la poltrona è buona. Mi manca un capitolo. Lasciatela in piedi finché non ho finito, vi prego.
+sky.one-more-chapter.win.1.lamp: Finito. L'ultimo capitolo era un assedio. Mi sembrava quasi di sentirlo. Questo si chiama scrivere bene.
+
+sky.half-a-book.name.1: Mezzo libro
+sky.half-a-book.name.2: Luce fioca
+sky.half-a-book.card: La luce di Lanterna è fioca.|Legge una pagina sì e una no.
+sky.half-a-book.start.1.lamp: La mia luce è fioca: leggo solo le pagine di sinistra. Quelle di destra forse sono migliori. Mi servirebbe molta energia a ogni turno.
+sky.half-a-book.win.1.lamp: Adesso tutte e due. A destra c'è un'altra storia. Quindi ho letto mezzo libro. Che piacere: il resto è tutto nuovo.
+
+sky.rain-is-coming.name.1: Arriva la pioggia
+sky.rain-is-coming.name.2: Dune asciutte
+sky.rain-is-coming.card: Sirena annuncia la pioggia.|Stavolta bisogna restare.
+sky.rain-is-coming.start.1.siren: Attenzione. Su queste dune pioverà, lo dico da un anno. Tenete in piedi una base fino ad allora: un avviso ha bisogno di un testimone.
+sky.rain-is-coming.win.1.siren: Attenzione. Ha piovuto. Tre gocce. Voi c'eravate, e le avete viste. Attenzione. Attenzione. Avevo ragione.
+
+sky.they-stayed.name.1: Sono rimasti
+sky.they-stayed.name.2: Un avviso chiaro
+sky.they-stayed.card: Qui Sirena ha dato l'avviso.|Nessuno è andato via. Nessuno.
+sky.they-stayed.start.1.siren: Attenzione. Ho avvisato i soldati, e nessuno è andato via. Un avviso che nessuno segue è solo rumore: fate evacuare ogni base, prego.
+sky.they-stayed.win.1.siren: Attenzione. Se ne sono andati tutti. Allora l'avviso era chiaro. Adesso possono tornare. Volevo solo saperlo.
+
+sky.this-way.name.1: Da questa parte
+sky.this-way.name.2: Corno da nebbia
+sky.this-way.card: Nebbia. Sirena chiama, e tutti|vanno verso la sua voce.
+sky.this-way.start.1.siren: Attenzione. In questa nebbia si segue solo un corno: qui tutti vengono verso di me. Prendete quasi tutto, e chiamo di qua i vostri.
+sky.this-way.win.1.siren: Attenzione. I vostri sono tutti qui. Sono venuti verso la mia voce, fino in fondo. Attenzione. Attenzione. Perdetevi ancora, e presto.
+
+sky.somewhere-below.name.1: Laggiù, forse
+sky.somewhere-below.name.2: Luci, per favore
+sky.somewhere-below.card: Il Pilota gira nella nebbia.|Atterra dove è illuminato.
+sky.somewhere-below.start.1.pilot: Vi parla il pilota. Siamo su Krateron, nella nebbia e in orario. Atterro dove è illuminato, cioè da voi: prendete quasi tutto, prego.
+sky.somewhere-below.win.1.pilot: Vi parla il pilota. Siamo atterrati dove c'era luce, come previsto. Mi dicono che questo non è Krateron. Il ghiaccio c'è. Può andare.
+
+sky.ballast.name.1: In anticipo
+sky.ballast.name.2: Vento forte
+sky.ballast.card: L'aereo del Pilota è troppo|leggero. Arriva in anticipo.
+sky.ballast.start.1.pilot: Vi parla il pilota. Con questo vento arriviamo sempre in anticipo: siamo troppo leggeri. Mi serve zavorra: molto minerale a ogni turno.
+sky.ballast.win.1.pilot: Vi parla il pilota. Adesso siamo troppo pesanti per decollare. Quindi siamo in perfetto orario: siamo già qui.
+
+sky.last-call.name.1: Ultima chiamata
+sky.last-call.name.2: Imbarco in corso
+sky.last-call.card: Il Pilota ha dei passeggeri.|Nessuno è salito a bordo.
+sky.last-call.start.1.pilot: Vi parla il pilota. Qui hanno tutti il biglietto, e nessuno è salito a bordo. Andate a prendere i miei passeggeri, fino all'ultima base.
+sky.last-call.win.1.pilot: Vi parla il pilota. Posti tutti occupati. Mi chiedono dove andiamo. Ho risposto: là. Partiamo in orario.
+
+sky.after-you.name.1: Dopo di voi
+sky.after-you.name.2: Sentiero stretto
+sky.after-you.card: Il Cavaliere e un altro, su un|sentiero. Nessuno cede.
+sky.after-you.start.1.knight: Alto là. Ho incontrato qualcuno su un sentiero. Giurammo entrambi di non cedere mai. Prendete quasi tutto: chi ospita può scansarsi.
+sky.after-you.win.1.knight: La terra è quasi tutta nostra. Ospitavo io, e mi sono scansato. L'altro pure. Adesso stiamo tutti e due accanto al sentiero.
+
+sky.the-rematch.name.1: Rivincita
+sky.the-rematch.name.2: Debito d'onore
+sky.the-rematch.card: Rivincita promessa. A chi?|Il Cavaliere è quasi sicuro.
+sky.the-rematch.start.1.knight: Alto là. Ho promesso la rivincita a un soldato. Sono quasi sicuro di sapere a quale. Per cortesia: a tutti, fino all'ultima base.
+sky.the-rematch.win.1.knight: Ognuno ha avuto la sua rivincita. Nessuno ricorda di averla chiesta. Dunque sono arrivato in tempo: prima che ci pensassero.
+
+sky.on-one-knee.name.1: In ginocchio
+sky.on-one-knee.name.2: Un posto adatto
+sky.on-one-knee.card: Il Cavaliere vuole mettersi in|ginocchio davanti a te. Dove?
+sky.on-one-knee.start.1.knight: Alto là. Voglio inginocchiarmi davanti a voi. Un cavaliere lo fa solo sulla terra che serve: prendete quasi tutto, e troverò un posto.
+sky.on-one-knee.win.1.knight: Ginocchio sul ghiaccio, e sono scivolato. Ormai eravate dietro di me, ne sono quasi sicuro. Era un buon gesto, per tutto il tragitto.
+
+sky.the-long-table.name.1: Lunga tavolata
+sky.the-long-table.name.2: Tovaglia bianca
+sky.the-long-table.card: Bollitore ha apparecchiato.|Serve quasi tutto il pianeta.
+sky.the-long-table.start.1.kettle: La mia tavola ha undici posti, siamo di più. Questo pianeta è bianco e liscio come una tovaglia. Ho apparecchiato: mi serve quasi tutto.
+sky.the-long-table.win.1.kettle: Hanno tutti un posto. Solo che nessuno arriva al sale. Siediti, te lo passo. È lontano. Intanto mangia.
+
+sky.the-big-pot.name.1: Pentolone
+sky.the-big-pot.name.2: Qui non si cucina
+sky.the-big-pot.card: Qui cresce tanto, e nessuno lo|cucina. Ci pensa Bollitore.
+sky.the-big-pot.start.1.kettle: Le macchine piantano e annaffiano, nessuno cucina. I miei fornelli vogliono calore, tanto, a ogni turno: fai pannelli. Poi si mangia.
+sky.the-big-pot.win.1.kettle: Bolle. Le macchine non mangiano. Stanno intorno alla pentola e la annaffiano. Per me vuol dire: ancora un pochino.
+
+sky.she-sits.name.1: Siediti anche tu
+sky.she-sits.name.2: La sua sedia
+sky.she-sits.card: Bollitore si siede a mangiare.|Qualcun altro deve mescolare.
+sky.she-sits.start.1.kettle: Non mi siedo mai alla mia tavola. Oggi sì, e mescola qualcun altro. Tieni in piedi la base finché non ho finito il piatto: mangio piano.
+sky.she-sits.win.1.kettle: Un piatto intero di minestra, da seduta. Un po' acquosa, un po' fredda. La migliore della mia vita. E adesso in piedi, tutti: cucino io.
+
+sky.one-bed-short.name.1: Manca un letto
+sky.one-bed-short.name.2: Lastra in piano
+sky.one-bed-short.card: A casa manca un letto. Livella|cerca un posto in piano.
+sky.one-bed-short.start.1.level: Buongiorno. A casa manca un letto, e un letto va in piano. Queste lastre lo sono. Mi servono quasi tutte, per trovare la più piana.
+sky.one-bed-short.win.1.level: Ho trovato la lastra più piana. Per controllare il letto mi ci sono sdraiato. È in piano. Ho dormito. Non era previsto.
+
+sky.the-bubble.name.1: Lato pesante
+sky.the-bubble.name.2: Casa pendente
+sky.the-bubble.card: La casa pende da un lato.|Anche la bolla di Livella.
+sky.the-bubble.start.1.level: Buongiorno. A casa siedono tutti da un lato: la casa pende, e la mia bolla pure. Mi serve peso dall'altro: molto minerale a ogni turno.
+sky.the-bubble.win.1.level: La bolla è al centro. Un momento. Sono venuti tutti a guardarla. Adesso pende dall'altra parte.
+
+sky.no-remainder.name.1: Senza resto
+sky.no-remainder.name.2: Pianeta pari
+sky.no-remainder.card: Livella vuole un conto esatto:|un pianeta, un solo colore.
+sky.no-remainder.start.1.level: Buongiorno. Un pianeta diviso non torna mai pari, uno intero sempre. Lo prendereste tutto, fino all'ultima base?
+sky.no-remainder.win.1.level: Un pianeta, un colore, nessun resto. Pari. Un momento. Gli altri chiedono di tornare. Allora è di nuovo dispari. Ho detto di sì.
+
+sky.until-morning.name.1: Fino al mattino
+sky.until-morning.name.2: Passi felpati
+sky.until-morning.card: Puntina registra una notte.|Se cade la base, salta.
+sky.until-morning.start.1.needle: Si registra: una notte sulle lastre nere, la prima. Non un rumore, prego. Se cade la base, salta la puntina, e ricomincio.
+sky.until-morning.win.1.needle: Bellissimo. Ho tutta la notte, e qualcuno che gira intorno alla base fino al mattino. Passi felpati. Li tengo.
+
+sky.the-chord.name.1: Nota lunga
+sky.the-chord.name.2: Ghiaccio che ronza
+sky.the-chord.card: Tanti pannelli ronzano un|accordo. Puntina lo vuole.
+sky.the-chord.start.1.needle: Piano, prego. Un pannello ronza appena. Tanti, sul ghiaccio, fanno un accordo. Vorrei inciderlo, e ci vuole molta energia a ogni turno.
+sky.the-chord.win.1.needle: Ecco. Tutto il pianeta ronza una nota. È un po' calante. Io non la cambierei.
+
+sky.silence-on-sand.name.1: Silenzio su sabbia
+sky.silence-on-sand.name.2: Duna silenziosa
+sky.silence-on-sand.card: Puntina ha il tuo silenzio su|ghiaccio. Lo vuole su sabbia.
+sky.silence-on-sand.start.1.needle: Il vostro silenzio su ghiaccio è il mio disco migliore. Ora lo vorrei su sabbia. Prendete quasi tutto, o gli altri ci parlano sopra.
+sky.silence-on-sand.win.1.needle: Buona la prima. Su sabbia il vostro silenzio è un po' più caldo. Me lo aspettavo. Nessun altro sentirà la differenza.
+
+sky.the-railing.name.1: Ringhiera
+sky.the-railing.name.2: Occhio al ghiaccio
+sky.the-railing.card: Tutto ghiaccio, e si scivola.|Mantice ha una ringhiera.
+sky.the-railing.start.1.bellows: È tutto ghiaccio, si scivola. La mia ringhiera è troppo lunga per casa: gira quasi tutto il pianeta. Prendine altrettanto, e la monto.
+sky.the-railing.win.1.bellows: È montata. Adesso nessuno può scivolare giù dal pianeta. Non ridere. Qualcuno ha mai controllato?
+
+sky.six-hooks.name.1: Sei ganci
+sky.six-hooks.name.2: Piastra calda
+sky.six-hooks.card: A casa sei ganci e tanti|cappotti. Mantice fa i ganci.
+sky.six-hooks.start.1.bellows: A casa i cappotti stanno per terra: abbiamo sei ganci. Su queste lastre si può forgiare. Mi serve solo minerale, tanto a ogni turno.
+sky.six-hooks.win.1.bellows: Ganci per tutti. Ognuno regge un'incudine. Ho provato. È venuto giù il muro. Il gancio sta bene. Sicuro.
+
+sky.weighs-nothing.name.1: Come una piuma
+sky.weighs-nothing.name.2: Volato via
+sky.weighs-nothing.card: Mantice fa solo cose pesanti.|Adesso ne vuole una leggera.
+sky.weighs-nothing.start.1.bellows: Ho fatto solo cose pesanti. Adesso ne voglio una che non pesi niente. Ci vuole una forgia rovente: moltissima energia a ogni turno.
+sky.weighs-nothing.win.1.bellows: Non pesava niente. Il vento me l'ha tolta subito di mano. Sparita. Quindi funzionava. E sotto non c'era nessuno. Sicuro.
+
+sky.still-water.name.1: Acqua cheta
+sky.still-water.name.2: Nessuno guarda
+sky.still-water.card: L'uccellino di Gabbia ama|l'acqua. Nessuno guardi.
+sky.still-water.start.1.cage: Psst. All'uccellino piace vedersi in quest'acqua cheta, e nessun altro deve guardare. Prendete quasi tutto, prego. E occhi altrove.
+sky.still-water.win.1.cage: Ha guardato l'acqua per un'ora. L'ho sentito girarsi due volte. Poi ha cantato. Credo che si sia piaciuto.
+
+sky.it-sleeps.name.1: Non guardate su
+sky.it-sleeps.name.2: Tetto caldo
+sky.it-sleeps.card: L'uccellino dorme sulla tua|base. Non alzare gli occhi.
+sky.it-sleeps.start.1.cage: Psst. L'uccellino dorme sul tetto della vostra base, dove le lastre sono calde. Tenetela in piedi finché si sveglia, e non guardate su.
+sky.it-sleeps.win.1.cage: Ha dormito fino in fondo ed è volato via. Nessuno l'ha visto: guardavano tutti voi. Lo sopportate così bene. Lui non ci è mai riuscito.
+
+sky.small-bell.name.1: Campanellino
+sky.small-bell.name.2: A orecchio
+sky.small-bell.card: Gabbia non può guardare.|Vuole un campanellino.
+sky.small-bell.start.1.cage: Psst. Non devo guardare l'uccellino che rientra, solo sentirlo: un campanellino alla porta. Ci vuole pazienza, e molto minerale a turno.
+sky.small-bell.win.1.cage: Il campanellino ha suonato nella notte. Una volta. Non ho guardato. Un rumore non mi ha mai fatto così felice.
+
+sky.never-calls.name.1: Filo diretto
+sky.never-calls.name.2: Pali al vento
+sky.never-calls.card: La tua metà non chiama mai.|Spinotto le tira un filo.
+sky.never-calls.start.1.plug: La vostra altra metà sta qui e non chiama mai. Dicono che manca la linea. Ne tiro una io, su quasi tutto il pianeta: voi prendetelo.
+sky.never-calls.win.1.plug: Siete in linea. Il filo regge. Dicono che chiameranno la settimana prossima. Ho detto: state chiamando adesso. Squilla.
+
+sky.new-socket.name.1: Senza numero
+sky.new-socket.name.2: Presa nuova
+sky.new-socket.card: Qui la gente si nasconde.|Spinotto la vuole in linea.
+sky.new-socket.start.1.plug: Qui nessuno ha la linea, e dicono che va bene così. Si sbagliano. Una presa nuova vuole corrente: pannelli, e molta energia a turno.
+sky.new-socket.win.1.plug: Sono in linea. Dicono: chi le ha dato questo numero? Ho detto: non c'è di che. Un momento. Hanno altro da dire.
+
+sky.a-call-for-plug.name.1: Chiamano Spinotto
+sky.a-call-for-plug.name.2: Restate in linea
+sky.a-call-for-plug.card: Qualcuno richiama Spinotto.|Ma rispondono gli impiegati.
+sky.a-call-for-plug.start.1.plug: Dicono che qualcuno mi richiama. Proprio me. Ma sulla loro terra rispondono gli impiegati. Prendete quasi tutto, così squilla da me.
+sky.a-call-for-plug.win.1.plug: Ha squillato, ed era per me. Dicono: numero sbagliato. Li ho tenuti in linea un'ora. Richiameranno: ho il loro numero.

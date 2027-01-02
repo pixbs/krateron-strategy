@@ -10,7 +10,7 @@ use rivals::Mind;
 use rules::{
     Command, Cover, Event, Fog, Forecast, Free, Goal, Level, Purchase, Rank, Realm, Refusal, Rival, Seen,
     Side, Skill, State, Tile, TileId, Unit, Useful, apply, colours, forecast, go_on, is_whole, lacks_ore,
-    learnable, living, needs, planets, price, range, reach, realms, seen, useful,
+    learnable, living, needs, price, range, reach, realms, seen, sky, useful,
 };
 
 use crate::achievements::Feats;
@@ -247,7 +247,7 @@ const OPENS: [(Skill, Purchase); 6] = [
 
 /// The level with this number, `Level::id`: one of these or a planet of the map.
 pub fn find(levels: &[Level], number: u32) -> Option<&Level> {
-    levels.iter().chain(planets()).find(|level| level.id == number)
+    levels.iter().chain(sky::planets()).find(|level| level.id == number)
 }
 
 /// The level as it is played, hard or not.
