@@ -398,6 +398,15 @@ impl Save {
         open || self.open.contains(&planet.id) || self.has_won(planet)
     }
 
+    /// The open sky goes on as far as this player has come, and one galaxy more once the last one is complete.
+    pub fn reach(&self) {
+        let is_complete =
+            || galaxies().iter().rev().take(rules::EACH).all(|one| self.has_won_number(one.last()));
+        while is_complete() {
+            rules::grow();
+        }
+    }
+
     /// How many of the galaxies that open this one are won.
     pub fn galaxies_won(&self, galaxy: &Galaxy) -> usize {
         let won = |one: &&Galaxy| galaxy.after.contains(&one.id) && self.has_won_number(one.last());
@@ -510,6 +519,7 @@ impl Save {
             let kept = list.entry(id).or_default();
             *kept = score.points().max(*kept);
         }
+        self.reach();
         self.opened.extend(open(self).iter().filter(|id| !before.contains(id)));
         let gives = self.given().into_iter().find(|word| {
             !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))

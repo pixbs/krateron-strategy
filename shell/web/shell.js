@@ -34,7 +34,7 @@ speak()
 
 // The sketch: a state of the game and a screen. Home won shows how the next galaxy comes.
 const scene = true, chosen = { state: 'new', place: 'map' }, row = document.getElementById('sketch')
-const begin = () => { write(`sketch-${chosen.state}-${chosen.state === 'one' && chosen.place === 'map' ? 'comes' : chosen.place}`); game.start_scene() }
+const begin = () => { write(`sketch-${chosen.state}-${['one', 'all'].includes(chosen.state) && chosen.place === 'map' ? 'comes' : chosen.place}`); game.start_scene() }
 const mark = () => { for (const key of row.querySelectorAll('button')) key.ariaPressed = chosen[key.dataset.kind] === key.value }
 row.addEventListener('click', ({ target }) => {
   const key = target.closest('button')

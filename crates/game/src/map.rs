@@ -5,8 +5,7 @@ use kit::sprite::{Paint, Sheet, Sprite};
 use kit::{Picture, Tone, column, key, motion, shape, text};
 use planet::build::world::Look;
 use rules::{
-    Cover, EACH, GALAXIES, Galaxy, Level, SYSTEMS, Skill, State, Tile, TileId, galaxies, neighbours, planets,
-    weekly,
+    Cover, EACH, Galaxy, Level, SYSTEMS, Skill, State, Tile, TileId, galaxies, neighbours, planets, weekly,
 };
 
 use crate::ball::{self, Ball, Spot};
@@ -44,6 +43,11 @@ const BEATS: [f64; 2] = [12., 24.];
 const STAR: usize = 2;
 /// Between the name of a sun and what it says below.
 const NIGHT: [Tone; 2] = [Tone::Snow, Tone::Glacier];
+
+/// What a galaxy is called.
+fn called(one: usize) -> &'static str {
+    galaxies()[one * EACH].home
+}
 
 /// What can be tapped.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -140,6 +144,9 @@ pub(crate) struct Map {
     near: Near,
     /// So many pixels the finger has pulled the galaxies along their way.
     pull: f64,
+    /// Seconds a galaxy has been at rest while nobody has swiped yet: then it nudges.
+    rests: f64,
+    swiped: bool,
     /// The finger, what it holds, and where it was last.
     finger: Option<(Finger, Option<Item>, (i32, i32))>,
     /// Under the pointer or with the focus of the keys.
@@ -393,6 +400,8 @@ impl Map {
             balls: worlds.iter().map(|_| None).collect(),
             near: Near::default(),
             pull: 0.,
+            rests: 0.,
+            swiped: shared.swiped,
             finger: None,
             over: None,
             shaken: None,
@@ -517,11 +526,11 @@ impl Map {
             }
             At::Galaxy(one) => {
                 if one > 0 {
-                    keys.push((Item::Page(one - 1), "back", GALAXIES[one - 1], 0));
+                    keys.push((Item::Page(one - 1), "back", called(one - 1), 0));
                 }
                 // From a complete galaxy the way goes on.
                 if self.is_there(one + 1) {
-                    keys.push((Item::Page(one + 1), "", GALAXIES[one + 1], STAR));
+                    keys.push((Item::Page(one + 1), "", called(one + 1), STAR));
                 } else if self.gates[self.galaxy].is_none() {
                     keys.push((Item::In, "", story::galaxy(&galaxies()[self.galaxy]), STAR));
                 }
@@ -547,7 +556,7 @@ impl Map {
 
     /// Whether there is this galaxy: the first one, and each when the one before is complete.
     fn is_there(&self, one: usize) -> bool {
-        one <= SKY && self.gates[one * EACH].is_none()
+        one < space::count() && self.gates[one * EACH].is_none()
     }
 
     /// The solar systems of a galaxy.
@@ -715,10 +724,21 @@ impl Map {
         }
     }
 
+    /// So many pixels a galaxy goes aside by itself and back, towards the next one or the one before: it can be swiped.
+    fn nudge(&self) -> f64 {
+        let At::Galaxy(one) = self.at else { return 0. };
+        let part = (self.rests - 1.).rem_euclid(3.5) / 0.9;
+        if self.rests < 1. || part > 1. {
+            return 0.;
+        }
+        let far = (part * std::f64::consts::PI).sin() * 22.;
+        if self.is_there(one + 1) { -far } else { far }
+    }
+
     fn camera(&self, space: &Space) -> Camera {
         match &self.flight {
             Some(flight) => space.flies(flight, self.time),
-            None => space.pulled(space.stand(self.at, self.time), self.pull),
+            None => space.pulled(space.stand(self.at, self.time), self.pull + self.nudge()),
         }
     }
 
@@ -991,7 +1011,12 @@ impl Map {
             return moved;
         }
         self.time += ms / 1000.;
+        let before = self.nudge();
+        let can_swipe = matches!(self.at, At::Galaxy(one) if one > 0 || self.is_there(one + 1));
+        let nudges = can_swipe && !self.swiped && self.flight.is_none() && self.finger.is_none();
+        self.rests = if nudges { self.rests + ms / 1000. } else { 0. };
         let mut moves = self.shaken.is_some() || self.dusk.is_some() || self.near.moves();
+        moves |= before != 0. || self.nudge() != 0.;
         self.shaken = self.shaken.map(|(item, before)| (item, before + ms)).filter(|(_, ms)| *ms < 240.);
         self.dusk = self.dusk.map(|before| before + ms).filter(|ms| *ms < DUSK);
         if let Some(flight) = &mut self.flight {
@@ -1252,7 +1277,7 @@ impl Map {
     /// The names of all galaxies that are seen on the way from one to the next: each goes with its own.
     fn labels_of_pages(&self, space: &Space, camera: &Camera) -> Vec<Label> {
         let mut all = Vec::new();
-        for one in (0..=SKY).filter(|one| self.is_there(*one) && space.sees(camera, *one)) {
+        for one in (0..space::count()).filter(|one| self.is_there(*one) && space.sees(camera, *one)) {
             let rest = space.stand(At::Galaxy(one), self.time);
             let [right, down] = [0, 1].map(|k| ((rest.at[k] - camera.at[k]) * camera.zoom).round() as i32);
             for (_, mut label) in self.galaxy_labels(space, &rest, one) {
@@ -1275,8 +1300,7 @@ impl Map {
     /// A pull so far or longer leads on to the next galaxy, a shorter one back.
     fn let_go(&mut self, zones: &Zones, shared: &mut Shared) {
         let At::Galaxy(one) = self.at else { return };
-        // Upright the next one comes down from above, lying from the right.
-        let on = if zones.upright { self.pull } else { -self.pull };
+        let on = -self.pull;
         let to = match () {
             () if on > 24. && self.is_there(one + 1) => one + 1,
             () if on < -24. && one > 0 => one - 1,
@@ -1284,6 +1308,7 @@ impl Map {
         };
         if to != one {
             shared.output.sounds.push(Sound::Step);
+            (self.swiped, shared.swiped) = (true, true);
         }
         self.fly(At::Galaxy(to), zones);
     }
@@ -1315,7 +1340,8 @@ impl Map {
         let is_seen = |[x, y]: [i32; 2], far: i32| {
             (-far..width + far).contains(&x) && (-far..height + far).contains(&y)
         };
-        let seen: Vec<bool> = (0..=SKY).map(|one| self.is_there(one) && space.sees(&camera, one)).collect();
+        let seen: Vec<bool> =
+            (0..space::count()).map(|one| self.is_there(one) && space.sees(&camera, one)).collect();
         for planet in (0..planets().len()).filter(|planet| seen[cluster(of(*planet))]) {
             let at = space.seen(&camera, space.planet(planet, self.time));
             if space.is_covered(&camera, space.seen(&camera, space.sun(of(planet)))) {
@@ -1480,8 +1506,13 @@ impl Map {
             At::Galaxy(_) | At::Free => {
                 let one = cluster(self.galaxy);
                 let (won, all) = self.count(one);
-                let words = format!("{won} of {all} planets are yours. Tap a solar system.");
-                [GALAXIES[one].into(), words]
+                let yours = format!("{won} of {all} planets are yours.");
+                let words = match one {
+                    SKY.. => format!("Open sky {}. {yours}", one - SKY + 1),
+                    _ if one > 0 || self.is_there(1) => format!("{yours} Swipe to other galaxies."),
+                    _ => format!("{yours} Tap a solar system."),
+                };
+                [called(one).into(), words]
             }
             At::Week => {
                 let (first, more) = self.week.words();
@@ -1495,6 +1526,39 @@ impl Map {
             At::Planet(planet) => {
                 let world = &self.worlds[planet];
                 [if self.is_open(planet) { "" } else { word!("map.closed") }.into(), world.words.clone()]
+            }
+        }
+    }
+
+    /// One dot for each galaxy there is, as on the home screen of a phone, and an arrow where the way leads off the screen.
+    fn draw_pages(&self, picture: &mut Picture, zones: &Zones, space: &Space) {
+        /// So many dots at most: the others lie farther on.
+        const MOST: usize = 9;
+        let At::Galaxy(here) = self.at else { return };
+        let count = (0..space::count()).take_while(|one| self.is_there(*one)).count();
+        let Some([x, y, wide, high]) = self.plate(zones).filter(|_| count > 1) else { return };
+        let first = here.saturating_sub(MOST / 2).min(count.saturating_sub(MOST));
+        let dots = first..count.min(first + MOST);
+        let (left, y) = (x + wide / 2 - (dots.len() as i32 - 1) * 6, y + high + 11);
+        for (i, one) in dots.enumerate() {
+            let x = left + i as i32 * 12;
+            if one == here {
+                space::disc(picture, [x, y], 3., Tone::Snow);
+            } else {
+                space::disc(picture, [x, y], 2., Tone::Glacier);
+            }
+        }
+        let goes = (self.time * 2.5) as i32 % 4;
+        let [before, next] = space.doors(here);
+        let doors = [(before, 1, here > 0), (next, -1, here + 1 < count)];
+        for ([x, y], inwards, _) in doors.into_iter().filter(|(.., is_there)| *is_there) {
+            // Its tip lies near the edge, and it steps towards it.
+            let tip = x + inwards * (6 - goes);
+            picture.fill(tip.min(tip + inwards * 9), y - 7, 10, 15, Tone::Night);
+            for i in 0..6 {
+                for y in [y - i, y + i] {
+                    picture.fill((tip + inwards * i).min(tip + inwards * (i + 1)), y, 2, 1, Tone::Snow);
+                }
             }
         }
     }
@@ -1592,6 +1656,9 @@ impl Map {
                 self.draw_name(picture, zones);
             }
             self.draw_about(picture, zones);
+        }
+        if on_page && self.dusk.is_none() {
+            self.draw_pages(picture, zones, space);
         }
         if self.dusk.is_none() {
             draw_head(picture, zones, self.coins);
@@ -1776,6 +1843,7 @@ impl Place for Map {
                 self.finger = Some((Finger { id, from, drags: false }, held, from));
             }
             Input::Move { id, x, y } => {
+                let there = (0..space::count()).take_while(|one| self.is_there(*one)).count();
                 if let Some((finger, _, last)) = self.finger.as_mut().filter(|(finger, ..)| finger.id == id) {
                     let (x, y) = zones.pixel(x, y);
                     finger.go((x, y), &zones);
@@ -1783,10 +1851,9 @@ impl Place for Map {
                         self.near.pull(x - last.0, y - last.1);
                     }
                     if let (At::Galaxy(one), true) = (self.at, finger.drags) {
-                        let far = if zones.upright { y - finger.from.1 } else { x - finger.from.0 };
-                        let on = if zones.upright { far > 0 } else { far < 0 };
-                        let leads =
-                            if on { one < SKY && self.gates[(one + 1) * EACH].is_none() } else { one > 0 };
+                        let far = x - finger.from.0;
+                        let on = far < 0;
+                        let leads = if on { there > one + 1 } else { one > 0 };
                         // Where nothing comes it gives way only a little.
                         self.pull = f64::from(far) * if leads { 1. } else { 0.25 };
                         shared.stale = true;
@@ -2042,6 +2109,9 @@ fn open(save: &mut Save) {
 fn sketch(won: usize, more: usize) -> Shared {
     let mut shared = Shared::new(None);
     shared.now = week::SHOWN;
+    while rules::galaxies().len() <= won.max(SYSTEMS) {
+        rules::grow();
+    }
     let mut ids: Vec<usize> = (0..won).flat_map(within).collect();
     ids.extend(within(won).take(more));
     shared.last = ids.last().map(|last| planets()[*last].id);
@@ -2053,6 +2123,7 @@ fn sketch(won: usize, more: usize) -> Shared {
             save.hard.insert(planet.id, 90);
         }
     }
+    shared.save.reach();
     shared
 }
 
@@ -2062,6 +2133,8 @@ pub(crate) fn sketched(name: &str) -> Shared {
         "new" => sketch(0, 0),
         "one" => sketch(6, 0),
         "three" => sketch(14, 2),
+        // Three galaxies of the open sky are won.
+        "sky" => sketch(SYSTEMS + 3 * EACH + 1, 2),
         _ => sketch(SYSTEMS, 0),
     }
 }

@@ -2,7 +2,7 @@
 //! from `levels/campaign.txt`.
 
 use std::fmt;
-use std::sync::OnceLock;
+use std::sync::RwLock;
 
 use crate::ask::needs;
 use crate::random::Random;
@@ -147,8 +147,9 @@ pub struct Galaxy {
     pub after: Vec<String>,
     /// Their numbers. The last one is the final planet: who has won it has won the galaxy.
     pub planets: Vec<u32>,
-    /// Of the sketch: what it is called.
+    /// Of the sketch: what it is called, and what its galaxy is called.
     pub title: Option<&'static str>,
+    pub home: &'static str,
 }
 
 impl Galaxy {
@@ -206,13 +207,28 @@ pub fn planets() -> &'static [Level] {
     &map().1
 }
 
-fn map() -> &'static (Vec<Galaxy>, Vec<Level>) {
-    static MAP: OnceLock<(Vec<Galaxy>, Vec<Level>)> = OnceLock::new();
-    MAP.get_or_init(|| {
+type Maps = (Vec<Galaxy>, Vec<Level>);
+/// It grows: what was handed out stays as it was.
+static MAP: RwLock<Option<&'static Maps>> = RwLock::new(None);
+
+fn map() -> &'static Maps {
+    if let Some(map) = *MAP.read().expect("nobody panics with it") {
+        return map;
+    }
+    let mut all = MAP.write().expect("nobody panics with it");
+    *all.get_or_insert_with(|| {
         let (mut galaxies, mut planets) = read_map(FILES).unwrap_or_else(|mistake| panic!("{mistake}"));
         crate::more::add(&mut galaxies, &mut planets);
-        (galaxies, planets)
+        crate::more::next_sky(&mut galaxies, &mut planets);
+        Box::leak(Box::new((galaxies, planets)))
     })
+}
+
+/// One more galaxy of the open sky, behind the last one. It has no end.
+pub fn grow() {
+    let (mut galaxies, mut planets) = map().clone();
+    crate::more::next_sky(&mut galaxies, &mut planets);
+    *MAP.write().expect("nobody panics with it") = Some(Box::leak(Box::new((galaxies, planets))));
 }
 
 /// The galaxies and planets of these files, each a name and a text. A mistake names its file and line.
@@ -245,7 +261,14 @@ pub fn read_map(files: &[(&str, &str)]) -> Result<(Vec<Galaxy>, Vec<Level>), Str
                 let after = after.iter().map(|id| id.to_string()).collect();
                 read.push((
                     line,
-                    Galaxy { id: id.to_string(), needs, after, planets: Vec::new(), title: None },
+                    Galaxy {
+                        id: id.to_string(),
+                        needs,
+                        after,
+                        planets: Vec::new(),
+                        title: None,
+                        home: "Home",
+                    },
                     Vec::new(),
                 ));
             }

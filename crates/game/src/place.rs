@@ -95,6 +95,8 @@ pub(crate) struct Shared {
     pub last: Option<u32>,
     /// The galaxy from which free play or the weekly planet was opened.
     pub page: Option<usize>,
+    /// Somebody has swiped from galaxy to galaxy: nothing has to show it any more.
+    pub swiped: bool,
 }
 
 impl Shared {
@@ -119,6 +121,7 @@ impl Shared {
             levels,
             last: save.playing.as_ref().map(Match::level),
             page: None,
+            swiped: false,
             save,
         };
         new.set_free(new.last.and_then(Free::of));

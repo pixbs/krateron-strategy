@@ -3,7 +3,7 @@
 use std::f64::consts::TAU;
 
 use kit::{Picture, Tone};
-use rules::{EACH, GALAXIES, Galaxy, Level, galaxies, planets};
+use rules::{EACH, Galaxy, Level, galaxies, planets};
 
 use crate::play::hud::Zones;
 
@@ -34,14 +34,20 @@ const LINES: [&[[usize; 2]]; 3] = [
     &[[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]],
 ];
 /// In the same way the suns of free play and of the weekly planet: they stand in every galaxy.
-const OWN: [[[f64; 2]; 2]; 4] = [
-    [[0., 0.36], [0., -0.3]],
-    [[-0.1, 0.46], [0.1, -0.52]],
-    [[-0.9, 0.34], [0.05, -0.4]],
-    [[-0.7, 0.62], [0.7, 0.62]],
-];
-/// The open sky, behind the last galaxy.
-pub(crate) const SKY: usize = GALAXIES.len() - 1;
+const OWN: [[[f64; 2]; 2]; 3] =
+    [[[0., 0.36], [0., -0.3]], [[-0.1, 0.46], [0.1, -0.52]], [[-0.9, 0.34], [0.05, -0.4]]];
+/// The first galaxy of the open sky, behind those made by hand.
+pub(crate) const SKY: usize = 4;
+
+/// So many galaxies there are, those nobody can see yet too.
+pub(crate) fn count() -> usize {
+    galaxies().len() / EACH
+}
+
+/// The form of a galaxy behind the first one, and whether it is mirrored: so six of the open sky differ.
+fn form(one: usize) -> (usize, f64) {
+    ((one - 1) % 3, if one > 3 && one / 3 % 2 == 1 { -1. } else { 1. })
+}
 
 /// The galaxy a solar system belongs to.
 pub(crate) fn cluster(system: usize) -> usize {
@@ -70,6 +76,10 @@ fn star(galaxy: usize) -> (Star, f64) {
         "slate" | "pumice" | "opal" | "jasper" | "coral" | "garnet" => (Star::Two, 10.),
         "mica" | "onyx" | "quartz" | "agate" => (Star::Hole, 15.),
         "krateron" => (Star::Sun, 23.),
+        id if id.starts_with("sky-") => {
+            [(Star::Sun, 17.), (Star::Two, 10.), (Star::Sun, 12.), (Star::Hole, 15.), (Star::Sun, 21.)]
+                [galaxy * 7 % 5]
+        }
         _ => (Star::Sun, 17.),
     }
 }
@@ -235,7 +245,7 @@ impl Space {
             here: 0,
             lands: (stands, grand),
             outs: Vec::new(),
-            page: f64::from(if upright { zones.height } else { zones.width }),
+            page: zones.width.into(),
             orbits: planets().iter().map(|_| [0.6, 0.]).collect(),
         };
         new.lay_galaxies([width, height]);
@@ -298,7 +308,7 @@ impl Space {
         self.outs.push(Camera { at, zoom });
     }
 
-    /// The other galaxies, as large as the first one, each one screen behind the one before: upwards, lying to the right.
+    /// The other galaxies, as large as the first one, each one screen to the right of the one before.
     fn lay_more(&mut self, [width, height]: [f64; 2]) {
         let zoom = self.outs[0].zoom;
         let first = self.outs[0].at;
@@ -309,22 +319,19 @@ impl Space {
         } else {
             [((width - 100.) / 2.).min(195.), ((height - 80.) / 2.).min(92.)]
         };
-        for one in 1..=SKY {
-            let far = one as f64 * self.page / zoom;
-            let at = if self.upright { [first[0], first[1] - far] } else { [first[0] + far, first[1]] };
+        for one in 1..count() {
+            let at = [first[0] + one as f64 * self.page / zoom, first[1]];
+            let (form, side) = form(one);
             let spot = |[x, y]: [f64; 2]| {
+                let x = x * side;
                 let [x, y] = if self.upright { [x, y] } else { [-y, x] };
                 [at[0] + x * half[0] / zoom, at[1] - name + y * half[1] / zoom]
             };
-            if one == SKY {
-                self.suns.push(spot([0., -0.3]));
-            } else {
-                self.suns.extend(FORMS[one - 1].map(spot));
-            }
-            let own = match one {
+            self.suns.extend(FORMS[form].map(spot));
+            let own = match form {
                 // In a low window they have no room below each other.
-                1 if self.upright && self.name > 60 => [[-0.38, 0.], [0.38, 0.]],
-                _ => OWN[one - 1],
+                0 if self.upright && self.name > 60 => [[-0.38, 0.], [0.38, 0.]],
+                _ => OWN[form],
             };
             let [free, week] = own.map(spot);
             self.frees.push(free);
@@ -335,15 +342,15 @@ impl Space {
 
     /// Whether something of a galaxy can be seen from there.
     pub fn sees(&self, camera: &Camera, one: usize) -> bool {
-        let (k, zoom) = (usize::from(self.upright), self.outs[0].zoom);
-        let far = (self.outs[one].at[k] - camera.at[k]).abs();
+        let zoom = self.outs[0].zoom;
+        let far = (self.outs[one].at[0] - camera.at[0]).abs();
         far < self.page / 2. * (1. / zoom + 1. / camera.zoom)
     }
 
     /// The same camera, moved by so many pixels along the way from galaxy to galaxy.
     pub fn pulled(&self, camera: Camera, by: f64) -> Camera {
         let mut at = camera.at;
-        at[usize::from(self.upright)] -= by / camera.zoom;
+        at[0] -= by / camera.zoom;
         Camera { at, ..camera }
     }
 
@@ -510,19 +517,24 @@ impl Space {
         let at = |galaxy: usize| self.seen(camera, self.suns[galaxy]);
         // What comes after a galaxy that is not complete is not there.
         let there: Vec<usize> =
-            (0..=SKY).filter(|one| sun(one * EACH).open && self.sees(camera, *one)).collect();
+            (0..count()).filter(|one| sun(one * EACH).open && self.sees(camera, *one)).collect();
         let is_there = |galaxy: &usize| there.contains(&cluster(*galaxy));
-        if there.contains(&SKY) && zoom < 0.5 {
-            self.draw_sky(picture, camera, seconds);
+        for one in there.iter().filter(|one| **one >= SKY && zoom < 0.5) {
+            self.draw_sky(picture, camera, seconds, *one);
+        }
+        let is_end = |one: &usize| there.contains(one) || there.contains(&(one - 1));
+        for one in (1..count()).filter(|one| zoom < 0.8 && sun(one * EACH).open && is_end(one)) {
+            self.draw_way(picture, camera, one);
         }
         for system in (1..galaxies().len()).filter(|i| zoom < 0.8 && is_there(i)) {
             let first = cluster(system) * EACH;
+            if system == first {
+                continue;
+            }
             let before: Vec<usize> = match cluster(system) {
                 0 => (0..EACH).filter(|i| galaxies()[system].after.contains(&galaxies()[*i].id)).collect(),
-                // The way goes on from the last one of the galaxy before.
-                _ if system == first => vec![first - 1],
-                form => {
-                    let lines = LINES[form - 1].iter().filter(|[_, to]| first + to == system);
+                one => {
+                    let lines = LINES[form(one).0].iter().filter(|[_, to]| first + to == system);
                     lines.map(|[from, _]| first + from).collect()
                 }
             };
@@ -565,19 +577,39 @@ impl Space {
         }
     }
 
-    /// Whether the plate and the keys stand there: what is pulled along goes out of sight behind them.
+    /// Whether the keys stand there beside a lying map: what is pulled along goes out of sight behind them.
     pub fn is_covered(&self, camera: &Camera, spot: [i32; 2]) -> bool {
-        let k = usize::from(self.upright);
         let is_page = (camera.zoom / self.outs[0].zoom - 1.).abs() < 1e-6;
-        is_page && spot[k] >= self.window[k] + self.window[k + 2]
+        !self.upright && is_page && spot[0] >= self.window[0] + self.window[2]
+    }
+
+    /// The way from the last sun of a galaxy to the first one of the next: off the one screen, and on from the edge of
+    /// the other one.
+    fn draw_way(&self, picture: &mut Picture, camera: &Camera, one: usize) {
+        let edge = self.outs[one].at[0] - self.middle[0] / self.outs[one].zoom;
+        let (from, to) = (self.suns[one * EACH - 1], self.suns[one * EACH]);
+        let way = [from, [edge, from[1]], [edge, to[1]], to].map(|spot| self.seen(camera, spot));
+        for two in way.windows(2) {
+            line(picture, two[0], two[1], Tone::Glacier, 3, |spot| {
+                // Where one galaxy is at rest the edge itself is not seen.
+                two[0][0] == two[1][0] && spot[0] <= 0 || self.is_covered(camera, spot)
+            });
+        }
+    }
+
+    /// Where the way comes in at the left edge, and where it goes out at the right one.
+    pub fn doors(&self, one: usize) -> [[i32; 2]; 2] {
+        let (out, right) = (&self.outs[one], self.window[0] + self.window[2]);
+        let y = |place: usize| self.seen(out, self.suns[one * EACH + place])[1];
+        [[0, y(0)], [right, y(EACH - 1)]]
     }
 
     /// Stars without a form: nobody has made a map of them, and they have no end.
-    fn draw_sky(&self, picture: &mut Picture, camera: &Camera, seconds: f64) {
-        let [x, y] = self.seen(camera, self.outs[SKY].at);
+    fn draw_sky(&self, picture: &mut Picture, camera: &Camera, seconds: f64, one: usize) {
+        let [x, y] = self.seen(camera, self.outs[one].at);
         let size = [f64::from(picture.width as u32), f64::from(picture.height as u32)];
-        let mut next = random(77);
-        for i in 0..130 {
+        let mut next = random(77 + one as u32);
+        for i in 0..90 {
             let spot = [x + ((next() - 0.5) * size[0]) as i32, y + ((next() - 0.5) * size[1]) as i32];
             let blinks = ((seconds * 2.) as usize + i).is_multiple_of(7);
             match i % 6 {

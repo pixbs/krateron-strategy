@@ -2,6 +2,8 @@
 //! rivals and another name.
 
 use crate::level::{Galaxy, Level};
+use crate::make::Free;
+use crate::random::Random;
 
 /// What a planet of the sketch is like.
 #[derive(Clone, Copy, Debug)]
@@ -37,7 +39,7 @@ const fn system(
     System { id, title, looks, planets }
 }
 
-const MORE: [System; 19] = [
+const MORE: [System; 18] = [
     system(
         "jet",
         "Jet",
@@ -245,21 +247,10 @@ const MORE: [System; 19] = [
             ["ice", "Krateron", "It was promised to you too.|So go and take it."],
         ],
     ),
-    system(
-        "sky",
-        "Nadir",
-        ["keep", "shell"],
-        &[
-            ["moor", "Vire", "No map has this one. He has|sold three of them."],
-            ["lava", "Telm", "A light is on down there.|Please switch it off."],
-            ["moss", "Ruun", "He asks for a signature.|There is no parcel."],
-            ["pearl", "Ossa", "There is always one more.|He counts them all."],
-        ],
-    ),
 ];
 
 /// The names of the galaxies, the open sky last.
-pub const GALAXIES: [&str; 5] = ["Home", "Lost things", "Swapped houses", "Far out", "Open sky"];
+const GALAXIES: [&str; 4] = ["Home", "Lost things", "Swapped houses", "Far out"];
 
 pub(crate) fn add(galaxies: &mut Vec<Galaxy>, planets: &mut Vec<Level>) {
     let today = planets.clone();
@@ -328,6 +319,168 @@ pub(crate) fn add(galaxies: &mut Vec<Galaxy>, planets: &mut Vec<Level>) {
             planets.push(Level { hard, ..change(base) });
         }
         next += ids.len() as u32;
-        galaxies.push(Galaxy { id: one.id.into(), needs, after, planets: ids, title: Some(one.title) });
+        galaxies.push(Galaxy {
+            id: one.id.into(),
+            needs,
+            after,
+            planets: ids,
+            title: Some(one.title),
+            home: GALAXIES[at / EACH],
+        });
+    }
+}
+
+/// Of the open sky: so many planets has each of its solar systems.
+const AROUND: usize = 4;
+const SUNS: [&str; 30] = [
+    "Nadir",
+    "Beryl",
+    "Topaz",
+    "Zircon",
+    "Talc",
+    "Gypsum",
+    "Halite",
+    "Barite",
+    "Spinel",
+    "Olivine",
+    "Augite",
+    "Rutile",
+    "Pyrope",
+    "Sphene",
+    "Kyanite",
+    "Epidote",
+    "Cinnabar",
+    "Borax",
+    "Azurite",
+    "Malachite",
+    "Fluorite",
+    "Calcite",
+    "Dolomite",
+    "Lazurite",
+    "Peridot",
+    "Amazonite",
+    "Sardonyx",
+    "Citrine",
+    "Larimar",
+    "Celestine",
+];
+/// The name of a galaxy is one of the first and one of the second. Their counts share no factor, so all pairs come
+/// before one comes again.
+const SKIES: [&[&str]; 2] = [
+    &[
+        "Cold", "Quiet", "Bent", "Late", "Slow", "Hollow", "Pale", "Loose", "Odd", "Spare", "Faint", "Deep",
+        "Brave", "Long", "Old", "Silent",
+    ],
+    &[
+        "lanterns", "harbours", "bells", "letters", "kettles", "mirrors", "anchors", "ladders", "drums",
+        "feathers", "clocks", "gardens", "bridges", "candles", "pockets", "windows", "engines",
+    ],
+];
+/// The same of a planet.
+const PLACES: [&[&str]; 2] = [
+    &[
+        "Narrow", "Second", "Paper", "Copper", "Sleepy", "Northern", "Empty", "Borrowed", "Crooked",
+        "Golden", "Wooden", "Stray", "Patient", "Salty", "Humming", "Hidden", "Painted", "Lonely", "Upper",
+        "Lower", "Frozen", "Windy", "Plain",
+    ],
+    &[
+        "stairs", "window", "orchard", "station", "corner", "kitchen", "bridge", "chimney", "market",
+        "cellar", "garden", "lantern", "tunnel", "crossing", "attic", "meadow", "balcony", "workshop",
+        "ferry", "library", "fountain", "tower", "basin", "post", "ridge", "yard", "mill", "pier", "hill",
+    ],
+];
+/// Who asks for something in a solar system, and what is said at its first planet, in the middle and at the last one.
+const WHO: [&str; 7] = ["Lady", "Knight", "Siren", "Machine", "Hood", "Pilot", "Officer"];
+const SAID: [&[&str]; 3] = [
+    &[
+        "The WHO asks for help.|Only a small thing.",
+        "A light blinks here.|It is the WHO again.",
+        "The WHO was here first,|or so it is said.",
+        "Nobody knew this sun.|The WHO did.",
+    ],
+    &[
+        "Somebody took the chairs.|The WHO wants them back.",
+        "Too quiet down there.|The WHO does not like it.",
+        "The WHO lost a key here.|All doors are open.",
+        "Two flags on one hill.|The WHO counts three.",
+        "The WHO drew a map of it.|North is missing.",
+        "Good land, bad neighbours.|So says the WHO.",
+        "The WHO left a note:|back in five minutes.",
+        "It rains upwards here.|The WHO takes notes.",
+    ],
+    &[
+        "The last one here.|The WHO is watching.",
+        "The WHO waits at the end.|There is tea.",
+        "Win this one. Then the WHO|stops asking, for now.",
+        "After this one the WHO|names a sun after you.",
+    ],
+];
+
+/// The galaxy of the open sky that comes next, made from its number alone: the same for everybody, for ever. It gets
+/// harder slowly, and after some galaxies it stays as it is.
+pub(crate) fn next_sky(galaxies: &mut Vec<Galaxy>, planets: &mut Vec<Level>) {
+    let number = galaxies.len() / EACH - GALAXIES.len();
+    let keep = |words: String| -> &'static str { Box::leak(words.into_boxed_str()) };
+    let pair = |[one, two]: [&[&str]; 2], i: usize, steps: [usize; 2]| {
+        keep(format!("{} {}", one[i * steps[0] % one.len()], two[i * steps[1] % two.len()]))
+    };
+    let home = pair(SKIES, number, [1, 1]);
+    let first = galaxies.len();
+    for place in 0..EACH {
+        let system = number * EACH + place;
+        let mut random = Random((system as u32 + 1).wrapping_mul(0x9e37_79b9) as i32);
+        let who = random.pick(&WHO);
+        let races = ["shell", "saucer", "keep", "fortress", "tether", "basalt"];
+        let (units, buildings) = (random.pick(&races), random.pick(&races));
+        let ground = random.pick(&["pearl", "moss", "lava", "sand", "moor", "ice"]);
+        let ids: Vec<u32> = (0..AROUND).map(|k| (1000 + system * AROUND + k) as u32).collect();
+        for (k, &id) in ids.iter().enumerate() {
+            let said = SAID[[0, 1, 1, 2][k]];
+            let card = keep(random.pick(said).replace("WHO", who));
+            let looks = [[units, buildings], [buildings, units], [units, buildings]];
+            let more = Some(More { title: pair(PLACES, system * AROUND + k, [7, 11]), card, ground, looks });
+            let rivals = [1, 1, 2, (2 + system / 12).min(3)][k] as u32;
+            let sharp = (1 + (system + k) / 9).min(3) as u32;
+            let size = [4, 5, 5, if rivals > 2 || system >= 6 { 6 } else { 5 }][k];
+            let made = |sharp: u32| Free { size, rivals, sharp, planet: id % 10_000 }.level();
+            let after = match k {
+                0 => Vec::new(),
+                3 => ids[1..3].to_vec(),
+                _ => vec![ids[0]],
+            };
+            let level = Level { id, after, coins: 1, more, ..made(sharp) };
+            // The same land, and rivals one step sharper.
+            let hard = Level { rivals: made((sharp + 1).min(3)).rivals, ..level.clone() };
+            planets.push(Level { hard: Some(Box::new(hard)), ..level });
+        }
+        let before = |from: usize, to: usize| galaxies[from..to].iter().map(|one| one.id.clone()).collect();
+        let (needs, after): (usize, Vec<String>) = match place {
+            0 => (EACH, before(first - EACH, first)),
+            5 => (3, before(first + 1, first + 5)),
+            _ => (1, before(first, first + 1)),
+        };
+        let (name, round) = (SUNS[system % SUNS.len()], system / SUNS.len());
+        let title = if round == 0 { name } else { keep(format!("{name} {}", round + 1)) };
+        let id = format!("sky-{system}");
+        galaxies.push(Galaxy { id, needs, after, planets: ids, title: Some(title), home });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::HashSet;
+
+    use super::EACH;
+    use crate::level::{galaxies, grow, planets};
+
+    #[test]
+    fn the_open_sky_goes_on_and_no_planet_comes_twice() {
+        let before = galaxies().len();
+        (0..60).for_each(|_| grow());
+        assert_eq!(galaxies().len(), before + 60 * EACH);
+        let ids: HashSet<u32> = planets().iter().map(|planet| planet.id).collect();
+        assert_eq!(ids.len(), planets().len());
+        let names: HashSet<&str> = galaxies().iter().map(|one| one.home).collect();
+        assert_eq!(names.len(), galaxies().len() / EACH);
     }
 }
