@@ -549,10 +549,13 @@ impl Tree {
             Key::Up => (Some(chain), Some(tier + 1)),
             _ => (Some(chain), tier.checked_sub(1)),
         };
-        let chain = chain.and_then(|chain| Skill::CHAINS.get(chain));
+        let chain = chain.and_then(|chain| Skill::CHAINS.get(chain)).map(|chain| {
+            let shown = chain.iter().filter(|skill| Skill::FIRST.contains(skill)).count();
+            &chain[..shown]
+        });
         // From the side the highest one of a shorter chain is the nearest.
         let to = chain.zip(tier).and_then(|(chain, tier)| match key {
-            Key::Left | Key::Right => chain.get(tier.min(chain.len() - 1)),
+            Key::Left | Key::Right => chain.get(tier.min(chain.len().checked_sub(1)?)),
             _ => chain.get(tier),
         });
         to.map_or(Touched::Held, |skill| self.take(*skill))
