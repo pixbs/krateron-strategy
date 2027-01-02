@@ -1357,3 +1357,35 @@ mod tests {
         assert!(wrong.is_empty(), "{} faults\n{}", wrong.len(), wrong[..wrong.len().min(40)].join("\n"));
     }
 }
+
+#[cfg(test)]
+mod after {
+    use crate::{Game, Input, Screen};
+
+    #[test]
+    fn the_match_goes_on_after_a_skill() {
+        for (width, height) in [(3136, 1420), (1440, 856)] {
+            let mut game = Game::scene("sky-start").unwrap();
+            game.input(Input::Screen(Screen { width, height, density: 1.0, covered: [0.0; 4] }));
+            let run = |game: &mut Game, name: &str| {
+                let begun = std::time::Instant::now();
+                (0..60).for_each(|_| drop(game.frame(0.05)));
+                println!("{width}x{height} {name}: {:?}", begun.elapsed());
+            };
+            run(&mut game, "open");
+            for control in [8, 21, 20] {
+                game.input(Input::Control(control));
+                run(&mut game, &format!("control {control}"));
+            }
+            for (x, y) in [(0.612, 0.5), (0.5, 0.45), (0.55, 0.6), (0.45, 0.7), (0.58, 0.62), (0.53, 0.55)] {
+                let (x, y) = (x * width as f32, y * height as f32);
+                game.input(Input::Hover { x, y });
+                run(&mut game, "hover");
+                game.input(Input::Press { id: 1, x, y });
+                game.input(Input::Release { id: 1, x, y });
+                let said = game.said().replace("\n", " / ");
+                run(&mut game, &format!("tap {x} {y} {said}"));
+            }
+        }
+    }
+}

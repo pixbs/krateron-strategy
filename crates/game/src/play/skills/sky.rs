@@ -59,7 +59,8 @@ pub(super) fn layout([left, top, width, height]: [i32; 4], turn: f64) -> Layout 
             x + (sin * out * round + cos * beside).round() as i32,
             y - (cos * out - sin * beside).round() as i32,
         ];
-        let small = if low && even.abs() > 1.6 * APART { 7 } else { radius.min(if high > 170.0 { 14 } else { 12 }) };
+        let small =
+            if low && even.abs() > 1.6 * APART { 7 } else { radius.min(if high > 170.0 { 14 } else { 12 }) };
         let radius = small + (f64::from(radius - small) * near).round() as i32;
         let wide = text::width(node.name(), false);
         let before = low && node.tier == 2;
