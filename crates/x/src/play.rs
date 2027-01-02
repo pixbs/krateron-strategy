@@ -36,7 +36,7 @@ const FREE: u32 = 100;
 /// Matches on the planet of each week.
 const WEEK: u32 = 40;
 /// Size, rivals and how sharp they are on the planets of the open sky, from the first ones to those where it stays. Where
-/// a planet stands on it: [`step`].
+/// a planet stands on it: [`kind`].
 const LADDER: [(u32, u32, u32); 10] = [
     (4, 1, 2),
     (5, 1, 2),
@@ -606,11 +606,13 @@ fn play_weeks(games: u32) -> Outcome {
     if failed == 0 { Ok(()) } else { Err(format!("FAIL: {failed} of {}", levels.len())) }
 }
 
-/// Where a planet of the open sky stands on the ladder: a step farther every second galaxy, and the later ones of a
-/// galaxy and of a system are farther.
-fn step(place: Place) -> usize {
+/// Size, rivals and how sharp they are on a planet of the open sky: a step farther on the ladder every second galaxy, and
+/// the later ones of a galaxy and of a system are farther. Where all has to be taken they are fewer and not the sharpest,
+/// or it takes too long.
+fn kind(place: Place) -> (u32, u32, u32) {
     let far = place.galaxy.min(8) / 2 + u32::from(place.system > 0) + place.system / 3 + 2 * place.planet;
-    (far as usize).min(LADDER.len() - 1)
+    let (size, rivals, sharp) = LADDER[(far as usize).min(LADDER.len() - 1)];
+    if place.wish().aim == Aim::Base { (size.min(5), rivals.min(2), 2) } else { (size, rivals, sharp) }
 }
 
 /// The good bot and who does nothing on a planet of the open sky, and what is wrong with it.
@@ -642,7 +644,7 @@ fn amounts(aim: Aim, size: u32) -> Vec<u32> {
     match aim {
         Aim::Land | Aim::Base => vec![0],
         Aim::Ore => (0..5).map(|more| 8 + 4 * (size - 4) + 3 * more).collect(),
-        Aim::Energy => (0..5).map(|more| 14 + 6 * (size - 4) + 4 * more).collect(),
+        Aim::Energy => (0..4).map(|more| 30 + 8 * (size - 4) + 6 * more).collect(),
         Aim::Hold => vec![12 + 2 * (size - 4), 10 + 2 * (size - 4)],
     }
 }
@@ -651,7 +653,7 @@ fn amounts(aim: Aim, size: u32) -> Vec<u32> {
 fn find_sky(galaxies: std::ops::Range<u32>) {
     let phone = screen("phone").expect("a phone is known");
     for place in galaxies.flat_map(Place::all) {
-        let (size, rivals, sharp) = LADDER[step(place)];
+        let (size, rivals, sharp) = kind(place);
         let mut random = Random((place.id().wrapping_mul(0x9e37_79b9)) as i32);
         let all: Vec<u32> = (0..10_000).collect();
         let found = (0..TRIED).find_map(|_| {

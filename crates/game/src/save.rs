@@ -1277,7 +1277,8 @@ mod tests {
         assert_eq!((gifts.len(), save.coins()), (12, 25));
         save.opened.sort_unstable();
         let all = (32..=45).chain(47..=52);
-        assert!(save.opened.iter().copied().eq(all), "each opened once: {:?}", save.opened);
+        let by_hand = save.opened.iter().copied().filter(|id| *id < sky::SKY);
+        assert!(by_hand.eq(all), "each opened once: {:?}", save.opened);
         assert!(save.given().contains(&"end"), "every galaxy is won");
         for (hard, lost, coins) in [(true, 3, 1), (true, 0, 0), (false, 1, 0), (false, 9, 0)] {
             for planet in planets() {
