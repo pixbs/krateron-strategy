@@ -78,6 +78,11 @@ impl<T: Copy> Field<T> {
         (y as usize + EDGE_ROOM) * self.row + x as usize + EDGE_ROOM
     }
 
+    /// The pixel of a cell.
+    pub fn pixel(&self, at: usize) -> (i32, i32) {
+        ((at % self.row - EDGE_ROOM) as i32, (at / self.row - EDGE_ROOM) as i32)
+    }
+
     pub fn holds(&self, x: i32, y: i32) -> bool {
         x >= 0 && y >= 0 && x < self.width && y < self.height
     }
