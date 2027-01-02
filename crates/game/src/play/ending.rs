@@ -1089,7 +1089,7 @@ impl Item {
         let (sign, word) = match self {
             Item::Again => ("again", word!("key.again")),
             Item::Easier => return ("again", word!("key.easier", ore = EASIER)),
-            Item::Hard { .. } => ("hard", word!("key.hard")),
+            Item::Hard { .. } => ("visit", word!("key.hard")),
             Item::Title => ("play", word!("key.title")),
             Item::Other => ("next", word!("key.next-planet")),
             Item::Map => ("map", word!("key.map")),
