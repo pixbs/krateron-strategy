@@ -75,7 +75,7 @@ key.go-on: つづける
 key.next-line: 次へ
 key.next-planet: 次の星
 key.easier: 簡単 +{ore}
-key.hard: 難しい
+key.hard: 再訪
 key.title: Krateron
 key.play: はじめる
 key.free: 自由対戦
@@ -517,6 +517,7 @@ who.commander: 司令官
 who.siren: サイレン
 who.knight: 騎士
 who.pilot: パイロット
+who.kettle: やかん
 who.lamp: ランタン
 
 # SCREEN READER
@@ -569,7 +570,7 @@ said.off: {what}オフ
 said.go-on: 続ける
 said.skip: スキップ
 said.easier: 簡単、鉱石+{ore}
-said.hard-coin: 難しい、コイン+1
+said.hard-coin: 再訪、コイン+1
 said.another-planet: 別の星
 said.speaks: {who}：{words}
 said.count: {what}：{less}。
@@ -578,7 +579,7 @@ said.points: スコア{score}
 said.closed: まだ行けない
 said.open: 行ける
 said.won: 勝った
-said.won-hard: 難しいほうで勝った
+said.won-hard: 再訪でも勝った
 said.final: 最後の星
 said.gives: {gift}が手に入る
 said.coins: コイン、{now}枚

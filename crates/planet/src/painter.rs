@@ -57,7 +57,7 @@ impl Painter {
             let again = fresh == Fresh::Figures;
             self.solids.draw(&sight, again);
             done("solids");
-            self.sun.draw(&sight, again);
+            self.sun.draw(&sight, &self.solids, again);
             done("shadow");
         }
         look::paint(&sight, &self.sun, &self.solids, &mut self.faces, &mut self.planes, &mut self.looks);

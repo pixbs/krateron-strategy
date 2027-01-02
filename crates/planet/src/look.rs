@@ -44,6 +44,14 @@ pub const DARK: u16 = 1 << 15;
 const FIGURE: u16 = LOOSE | JOINTS;
 
 impl Look {
+    /// All of it in one number, so that two are compared at once: `is`, `number`, `height`, `from`, the first one lowest.
+    pub fn whole(self) -> u64 {
+        u64::from(self.is)
+            | u64::from(self.number) << 16
+            | u64::from(self.height) << 32
+            | u64::from(self.from) << 48
+    }
+
     pub fn is_figure(self) -> bool {
         self.is & FIGURE == FIGURE
     }
@@ -99,26 +107,23 @@ pub fn paint(
         let pixels = solids.shows.cells[row.clone()].iter().zip(&mut out.cells[row]);
         for (x, (shown, pixel)) in pixels.enumerate().filter(|(_, (shown, _))| **shown != 0) {
             let plane = &mut planes[*shown as usize - 1];
-            if plane.look.is == 0 {
+            if plane.looks[0].is == 0 {
                 let drawn = &solids.drawn[*shown as usize - 1];
                 let layer = usize::from(drawn.layer);
                 let (mesh, place) = (sight.scene.layers[layer], drawn.face as usize);
                 *plane = Plane::new(sight, sun, mesh, drawn, &mut faces[layer][place]);
             }
-            let mut look = plane.look;
-            if !plane.even || look.has(OPEN) {
-                let parts = plane.parts(x as i32, y);
-                if !plane.even {
-                    let [a, b, c] = plane.heights;
-                    look.height = pack(a * parts[0] + b * parts[1] + c * parts[2]);
-                }
-                if look.has(OPEN) {
-                    let lit = plane.turned && sun.mostly_lit(plane.sunspot(parts));
-                    look.is &= !(LIT | TONE);
-                    look.is |= tone(&sight.scene.planet.materials[look.material()].top, lit) | mark(lit, LIT);
-                }
+            if plane.even && !plane.asks {
+                *pixel = plane.looks[0];
+                continue;
             }
-            *pixel = look;
+            let parts = plane.parts(x as i32, y);
+            let lit = plane.asks && sun.mostly_lit(plane.sunspot(parts));
+            *pixel = plane.looks[usize::from(lit)];
+            if !plane.even {
+                let [a, b, c] = plane.heights;
+                pixel.height = pack(a * parts[0] + b * parts[1] + c * parts[2]);
+            }
         }
     }
 }
@@ -126,13 +131,14 @@ pub fn paint(
 /// A triangle, ready to tell what lies in each of its pixels.
 #[derive(Clone, Copy, Default)]
 pub struct Plane {
-    look: Look,
+    /// The second one where the sun reaches it, if each pixel has to ask for that.
+    looks: [Look; 2],
+    asks: bool,
     weights: Weights,
     near: [f32; 3],
     /// Its corners as the sun sees them, a little above the ground.
     points: [Sunspot; 3],
     heights: [f32; 3],
-    turned: bool,
     even: bool,
 }
 
@@ -144,21 +150,29 @@ impl Plane {
             *look = paint_face(sight, sun, face, mesh.points[first + usize::from(face.count) - 1].height);
         }
         if look.is_figure() {
-            return Self { look: *look, even: true, ..Self::default() };
+            return Self { looks: [*look; 2], even: true, ..Self::default() };
         }
         let second = first + usize::from(drawn.second);
         let points = [first, second, second + 1].map(|k| mesh.points[k]);
         let even = points[0].height == points[1].height && points[0].height == points[2].height;
-        if even && !look.has(OPEN) {
-            return Self { look: *look, even, ..Self::default() };
+        let asks = look.has(OPEN) && face.normal.dot(sight.camera.sun) > 0.1;
+        let looks = if look.has(OPEN) {
+            let top = &sight.scene.planet.materials[look.material()].top;
+            [false, true]
+                .map(|lit| Look { is: look.is & !(LIT | TONE) | tone(top, lit) | mark(lit, LIT), ..*look })
+        } else {
+            [*look; 2]
+        };
+        if even && !asks {
+            return Self { looks, even, ..Self::default() };
         }
         Self {
-            look: *look,
+            looks,
+            asks,
             weights: Weights::new(drawn.corners),
             near: drawn.corners.map(|c| c.value),
             points: points.map(|p| sun.place(p.at + face.normal * 0.18)),
             heights: points.map(|p| p.height),
-            turned: face.normal.dot(sight.camera.sun) > 0.1,
             even,
         }
     }
