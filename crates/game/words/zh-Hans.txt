@@ -83,6 +83,7 @@ key.small: 小
 key.middle: 中
 key.large: 大
 key.land: 占地{percent}%
+key.hold-out: 坚守
 key.ground: 地表
 key.colours: 颜色
 seat.sharp: 智力{sharp}
@@ -405,11 +406,13 @@ gift.free: 自由模式
 gift.size-6: 大小6
 gift.rivals-3: 3个对手
 gift.sharp: 聪明对手
+gift.hold: 坚守
 gift.end: 大家
 gift-text.free: 没有名字的星球。
 gift-text.size-6: 自由模式里有大小6的星球。
 gift-text.rivals-3: 自由模式里可以有第三个对手。
 gift-text.sharp: 自由模式里有最聪明的对手。
+gift-text.hold: 自由模式里有新的目标。
 gift-text.end: 商店里有大家的小队和建筑。
 
 # The end of a match.

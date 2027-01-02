@@ -79,6 +79,8 @@ key.middle: Middle
 key.large: Large
 # So much of the land wins the match: 40, 60 or 80 percent. `Goal` is as good. Each tap is the next one. Room: 59 pixels.
 key.land: Land {percent}%
+# The goal to hold out: one has won once a base still stands after 15 turns. A prize of a planet. Room: 59 pixels.
+key.hold-out: Hold out
 # What the planet is made of: ice, moss, sand. Each tap is the next one, the planet above shows it. Room: 60 pixels.
 key.ground: Ground
 # The colours of the planet, in the same way. Room: 60 pixels.
@@ -550,12 +552,14 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+gift.hold: Hold out
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
 gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.hold: A new goal in free play.
 gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.

@@ -68,14 +68,17 @@ pub struct Table {
     pub seats: [Seat; 3],
     /// What those look like who sit there, also while nobody does.
     pub looks: [Look; 3],
-    /// Percent of the land that wins.
-    pub land: u32,
+    /// What wins: a share of the land, or holding out.
+    pub goal: Goal,
 }
+
+/// What wins in free play as long as nothing else is chosen.
+pub const LAND: Goal = Goal::Land { percent: 60, turns: 3 };
 
 impl Default for Table {
     fn default() -> Self {
         let looks = [Race::Keep, Race::Saucer, Race::Tether].map(Look::from);
-        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, land: 60 }
+        Self { seats: [Seat::Rival(1), Seat::Nobody, Seat::Nobody], looks, goal: LAND }
     }
 }
 
@@ -89,7 +92,7 @@ impl Table {
     pub(crate) fn terms(&self, own: Look, home: Home) -> Terms {
         let [yellow, green, blue] = self.looks;
         let scenery = Scenery { looks: [own, yellow, green, blue], home, ..Scenery::default() };
-        Terms { seats: Some(self.seats), land: Some(self.land), scenery, ..Terms::default() }
+        Terms { seats: Some(self.seats), goal: Some(self.goal), scenery, ..Terms::default() }
     }
 }
 
@@ -98,8 +101,8 @@ impl Table {
 pub(crate) struct Terms {
     /// Who plays against red, as many as the number of the planet says. None: as the level says.
     pub seats: Option<[Seat; 3]>,
-    /// Percent of the land that wins, in place of what the level says.
-    pub land: Option<u32>,
+    /// What wins, in place of what the level says.
+    pub goal: Option<Goal>,
     pub hard: bool,
     /// With 5 more ore for the player.
     pub easier: bool,
@@ -355,8 +358,8 @@ impl Match {
                 }
             }
         }
-        if let (Some(land), Goal::Land { percent, .. }) = (terms.land, &mut state.goal) {
-            *percent = land;
+        if let Some(goal) = terms.goal {
+            state.goal = goal;
         }
         if terms.easier {
             let State { tiles, stores, .. } = &mut state;

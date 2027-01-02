@@ -73,6 +73,7 @@ key.small: Kecil
 key.middle: Sedang
 key.large: Besar
 key.land: Lahan {percent}%
+key.hold-out: Bertahan
 key.ground: Medan
 key.colours: Warna
 seat.sharp: Tangguh {sharp}
@@ -412,11 +413,13 @@ gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.hold: Bertahan
 gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.hold: Tujuan baru di main bebas.
 gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match

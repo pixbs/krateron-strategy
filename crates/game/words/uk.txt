@@ -75,6 +75,7 @@ key.small: Мала
 key.middle: Середня
 key.large: Велика
 key.land: Мета {percent}%
+key.hold-out: Вистояти
 key.ground: Ґрунт
 key.colours: Кольори
 seat.sharp: Хитрий {sharp}
@@ -500,11 +501,13 @@ gift.free: Вільна гра
 gift.size-6: Розмір 6
 gift.rivals-3: 3 суперники
 gift.sharp: Хитрість
+gift.hold: Вистояти
 gift.end: Усі
 gift-text.free: Планети без назви.
 gift-text.size-6: Розмір 6 у вільній грі.
 gift-text.rivals-3: Третій суперник у вільній грі.
 gift-text.sharp: Найхитріші суперники у вільній грі.
+gift-text.hold: Нова мета у вільній грі.
 gift-text.end: Загони й будівлі всіх народів, у крамниці.
 
 # THE END

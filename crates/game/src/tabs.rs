@@ -8,12 +8,12 @@ use kit::plate::Told;
 use kit::{Picture, Tone, motion, shape, text};
 use planet::build::world::{Dress, Look, Race};
 use planet::{Frame as Space, Home};
-use rules::{Free, Level, Random, Side, State as Board, planets};
+use rules::{Free, Goal, Level, Random, Side, State as Board, planets};
 
 use crate::free::{
     Finger, HERE, LONG, NEARER, PARTS, RADIUS, digits, eased, fits, inside, nearer, part, title,
 };
-use crate::match_::{Match, Scenery, Seat, Table, Terms};
+use crate::match_::{LAND, Match, Scenery, Seat, Table, Terms};
 use crate::near::Near;
 use crate::place::{Frame, Go, Main, Place, Row, Shared, Still, places};
 use crate::play::hud::Zones;
@@ -28,8 +28,11 @@ use crate::{Control, Input, Key, Sound, ball, story};
 
 /// The three places, in the order of the turns. Each keeps its colour.
 const SIDES: [Side; 3] = [Side::Yellow, Side::Green, Side::Blue];
-/// Percent of the land that wins, one after the other.
-const LANDS: [u32; 3] = [60, 80, 40];
+/// What wins, one after the other. The last one only where it was won, and where nobody else holds the device: only one
+/// side can hold out.
+const GOALS: [Goal; 4] =
+    [LAND, Goal::Land { percent: 80, turns: 3 }, Goal::Land { percent: 40, turns: 3 }, Goal::Hold(ROUNDS)];
+const ROUNDS: u32 = 15;
 /// Milliseconds from one planet to the next.
 const COMES: f64 = 650.;
 /// Milliseconds a figure is stirred by a tap, and a key shakes that does nothing.
@@ -178,7 +181,7 @@ impl Left {
             SIDES.map(|side| if state.sides.contains(&side) { Seat::Rival(free.sharp) } else { Seat::Nobody })
         });
         let [_, looks @ ..] = scenery.looks;
-        let table = Table { seats, looks, land: game.terms().land.unwrap_or(LANDS[0]) };
+        let table = Table { seats, looks, goal: game.terms().goal.unwrap_or(LAND) };
         Some(Self { number, table, home: scenery.home, state, scenery })
     }
 }
@@ -302,6 +305,12 @@ impl Tabs {
         self.shown = Some((id, wanted.0, wanted.1));
     }
 
+    /// What can win at this table.
+    fn goals(&self) -> &'static [Goal] {
+        let holds = self.given.contains(&"hold") && !self.table.seats.contains(&Seat::Person);
+        &GOALS[..GOALS.len() - usize::from(!holds)]
+    }
+
     /// What the won planets have to give before this can be chosen.
     fn lacks(&self, item: Item) -> Option<&'static str> {
         let full = self.table.count() == 2;
@@ -398,7 +407,7 @@ impl Tabs {
             Item::Tab(tab) => self.tab = tab,
             Item::Size(size) => self.free.size = size,
             Item::New => self.free = next(self.free),
-            Item::Goal => self.table.land = after(&LANDS, self.table.land),
+            Item::Goal => self.table.goal = after(self.goals(), self.table.goal),
             Item::Ground => self.home = after(&self.grounds(), self.home),
             Item::Colours => self.home = after(&self.colours(), self.home),
             Item::Sits(place, sits) => {
@@ -408,6 +417,9 @@ impl Tabs {
                     Sits::Rival => Seat::Rival(self.sharp[place]),
                 };
                 self.since[place] = self.ms;
+                if !self.goals().contains(&self.table.goal) {
+                    self.table.goal = LAND;
+                }
             }
             Item::Sharp(place, sharp) => {
                 self.table.seats[place] = Seat::Rival(sharp);
@@ -583,7 +595,10 @@ impl Tabs {
             Item::Size(5) => ("", word!("key.middle")),
             Item::Size(_) => ("", word!("key.large")),
             Item::New => ("again", word!("key.new")),
-            Item::Goal => return ("win", word!("key.land", percent = self.table.land)),
+            Item::Goal => match self.table.goal {
+                Goal::Land { percent, .. } => return ("win", word!("key.land", percent = percent)),
+                _ => ("win", word!("key.hold-out")),
+            },
             Item::Ground => ("free", word!("key.ground")),
             Item::Colours => ("colours", word!("key.colours")),
             Item::Sits(_, Sits::Nobody) => ("close", word!("seat.none")),
@@ -1091,7 +1106,8 @@ mod tests {
         }
         let text = desk.shared.save.to_string();
         let table = Save::read(&text, &[]).table;
-        assert_eq!((table.seats, table.land), ([Seat::Rival(3), Seat::Rival(2), Seat::Person], 80));
+        let goal = Goal::Land { percent: 80, turns: 3 };
+        assert_eq!((table.seats, table.goal), ([Seat::Rival(3), Seat::Rival(2), Seat::Person], goal));
         let Some(Go::Play { level, hard }) = desk.press("Play") else { panic!("no match begins") };
         assert_eq!(level / 100_000, 43, "three rivals on the smallest planet");
         crate::match_::begin(&mut desk.shared, level, hard, false);
@@ -1099,6 +1115,35 @@ mod tests {
         assert!(text.contains(&format!("match {level} seats 3/2/person land 80 looks ")), "{text}");
         let game = desk.shared.save.playing.as_ref().unwrap();
         assert!(matches!(game.state().goal, Goal::Land { percent: 80, turns: 3 }));
+    }
+
+    #[test]
+    fn one_can_hold_out_where_it_was_won_and_nobody_else_plays() {
+        let mut desk = Desk::new();
+        desk.press("Planet");
+        for name in ["Land 60%", "Land 80%", "Land 40%"] {
+            desk.press(name);
+        }
+        assert!(desk.has("Land 60%"), "nothing was won that gives it");
+        desk.shared.save.parts.push("hold");
+        desk.place = open(Go::Free, &desk.shared);
+        desk.press("Planet");
+        for name in ["Land 60%", "Land 80%", "Land 40%"] {
+            desk.press(name);
+        }
+        assert!(desk.has("Hold out"));
+        let text = desk.shared.save.to_string();
+        assert_eq!(Save::read(&text, &[]).table.goal, Goal::Hold(ROUNDS));
+        let Some(Go::Play { level, hard }) = desk.press("Play") else { panic!("no match begins") };
+        crate::match_::begin(&mut desk.shared, level, hard, false);
+        let text = desk.shared.save.to_string();
+        let save = Save::read(&text, &[]);
+        assert_eq!(save.playing.as_ref().unwrap().state().goal, Goal::Hold(ROUNDS), "{text}");
+        desk.place = open(Go::Free, &desk.shared);
+        desk.press("Yellow");
+        desk.press("Person");
+        desk.press("Planet");
+        assert!(desk.has("Land 60%"), "only one side can hold out");
     }
 
     #[test]

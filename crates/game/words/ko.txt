@@ -90,6 +90,7 @@ key.small: 작음
 key.middle: 중간
 key.large: 큼
 key.land: 땅 {percent}%
+key.hold-out: 버티기
 key.ground: 지형
 key.colours: 색상
 seat.sharp: 똑똑함 {sharp}
@@ -419,11 +420,13 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.hold: 버티기
 gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.hold: 자유 대전에서 새 목표를 고를 수 있다.
 gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
