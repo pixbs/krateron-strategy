@@ -22,7 +22,8 @@ use crate::place::{Frame, Place, Shared, Still};
 use crate::play::hud::Zones;
 use crate::play::stage::stand;
 use crate::{
-    Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, speed, title,
+    Control, Input, anew, ball, controls, free, guide, languages, map, play, score, settings, shown, speed,
+    title,
 };
 
 /// A name, and what stands there.
