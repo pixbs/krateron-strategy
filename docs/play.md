@@ -463,7 +463,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Bases | Rank 2 can take a base. Land that lost its base or was cut off founds a new one where no unit stands. Else all of it is lost, units too. | The other leader |
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
 | Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose. | First steps |
-| Hold out | Some planets ask for time: keep a base until the last turn is over. The bar around the planet shows how many are done. Where a mark stands, a rival's unit comes next turn. What stands there first keeps it out. | the first planet with `goal hold` |
+| Hold out | Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free. | the first planet with `goal hold` |
 
 ## Free play
 
