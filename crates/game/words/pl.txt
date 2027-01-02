@@ -656,6 +656,7 @@ who.bellows: Miech
 who.level: Poziomica
 who.needle: Igła
 who.cage: Klatka
+who.plug: Wtyczka
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

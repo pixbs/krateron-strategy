@@ -600,6 +600,7 @@ who.bellows: Fole
 who.level: Nível
 who.needle: Agulha
 who.cage: Gaiola
+who.plug: Plugue
 
 said.unit: unidade, patente {rank}
 said.free: livre

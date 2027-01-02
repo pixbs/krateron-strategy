@@ -561,6 +561,7 @@ who.bellows: 風箱
 who.level: 水平尺
 who.needle: 唱針
 who.cage: 鳥籠
+who.plug: 插頭
 
 # Screen reader.
 said.unit: {rank}級小隊

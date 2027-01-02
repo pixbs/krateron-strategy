@@ -775,6 +775,8 @@ who.level: Level
 who.needle: Needle
 # A cage for a bird, with a dome. He keeps the rarest bird, and it is gone.
 who.cage: Cage
+# The plug at the end of a cord, in an old telephone exchange. It.
+who.plug: Plug
 
 # SCREEN READER. Never seen, only heard, for people who play without seeing. Room for as much as is needed.
 # A tile: what stands there, whose it is, what can be done. "unit, rank 1, can move", "base, blue, can be taken".
