@@ -127,6 +127,7 @@ key.motion: 動畫
 key.speed-1: 速度1
 key.speed-2: 速度2
 key.speed-3: 速度3
+key.follow: 鏡頭跟隨
 key.talks-once: 對話 只一次
 key.talks-every: 對話 每次
 key.unhear: 重聽對話
@@ -543,6 +544,7 @@ who.knight: 騎士
 who.pilot: 飛行員
 who.kettle: 水壺
 who.lamp: 提燈
+who.bellows: 風箱
 
 # Screen reader.
 said.unit: {rank}級小隊

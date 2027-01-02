@@ -111,6 +111,7 @@ key.motion: Animacje
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
+key.follow: Śledzenie
 key.talks-once: Dialogi jeden raz
 key.talks-every: Dialogi zawsze
 key.unhear: Dialogi od nowa
@@ -636,6 +637,7 @@ who.knight: Rycerz
 who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
+who.bellows: Miech
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
