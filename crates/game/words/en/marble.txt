@@ -4,7 +4,7 @@ galaxy.marble: Marble
 galaxy.marble.begin.1.commander: Good morning. There you are. We built walls for a hundred years, and you were the first to come.
 galaxy.marble.begin.2.commander: I still have questions. This is page two of ninety, and you never say a word.
 # "It": the wall, in both sentences.
-galaxy.marble.begin.3.commander: So each question is a wall now, and it stands on your way far out. What you do to it is your answer.
+galaxy.marble.begin.3.commander: So each question is a wall now, and it stands in your way into this galaxy. What you do to it is your answer.
 galaxy.marble.begin.4.hood: Ninety pages. I had hoped for a short visit.
 # "We": he and the player, as one fixes a meeting.
 galaxy.marble.loss.1.commander: That was not an answer yet. Shall we say tomorrow, same wall?
@@ -14,12 +14,12 @@ planet.107.card: His new wall has a gap.|It shuts in three turns.
 # "Question one": the first on page two. He asks the player to wait until his wall has no gap any more.
 planet.107.start.1.commander: Question one. Would you wait, please? The wall has a gap. It is finished in three turns.
 planet.107.start.2.hood: A wall with a gap. That is my kind of wall.
-# Ring to the player. A rule: land without a base founds one.
-planet.107.start.3.ring: The gap shuts when your fourth turn begins. Land that is cut off behind it founds a base of its own.
-# The gap is shut now.
-planet.107.midway.1.commander: There. Finished. Thank you for waiting.
-# Ring to the player: there is still a way. "Spires": the wild rock, one can walk in.
-planet.107.midway.2.ring: His wall ends at the spires. Spires let us through.
+# Ring to the player. A rule and a warning: land without a base founds one, but never where a unit stands. Full of units it is lost.
+planet.107.start.3.ring: The gap shuts with your fourth turn. Land cut off behind it founds a base, but only on a tile without a unit.
+# The gap is shut now. Perhaps the player waited, perhaps not.
+planet.107.midway.1.commander: There. Finished. I hope you waited.
+# Ring to the player: there is still a way. "Spires": the wild rock, a unit can walk into it. "They": the spires.
+planet.107.midway.2.ring: His wall ends in the wild spires on the left. They let us through.
 # The player stands behind the wall before it is finished, or has come around it. "Write that down": an order to his soldier with the notepad.
 planet.107.midway2.1.commander: You are behind the wall. Already. Write that down.
 planet.107.win.1.commander: Answer one is written down. You do not like to wait. Neither do I, after a hundred years.
