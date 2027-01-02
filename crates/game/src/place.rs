@@ -17,8 +17,8 @@ use crate::tabs::Tabs;
 use crate::week::{self, Tried};
 use crate::words::word;
 use crate::{
-    Control, Input, Output, Player, Screen, Service, anew, guide, languages, map, play, settings, speed,
-    store, test, title,
+    Control, Input, Output, Player, Screen, Service, anew, guide, languages, logbook, map, play, settings,
+    speed, store, test, title,
 };
 
 /// One place: it takes touches, draws itself and says where to go next.
@@ -346,6 +346,11 @@ pub(crate) enum Go {
     Map,
     /// The same, with the planet that comes next near.
     Near,
+    /// From the planet that was won to this one and into its match.
+    Next {
+        level: u32,
+        hard: bool,
+    },
     /// The same, out from the planet of free play to all galaxies. So many degrees it has turned.
     Far(i32),
     /// A planet without a name.
@@ -369,6 +374,8 @@ pub(crate) enum Go {
     Left,
     /// The guide, at the page of a skill or at the newest one. The place it was opened from waits as it is.
     Guide(Option<Skill>),
+    /// Whom one has met and where one was. The pause of the map waits as it is.
+    Logbook,
     /// Where coins buy looks. The map waits as it is.
     Store,
     /// The settings. The pause they were opened from waits as it is.
@@ -398,12 +405,14 @@ pub(crate) fn open(go: Go, shared: &Shared) -> Box<dyn Place> {
         // Without a place that waits, as in a scene, back leads to the map.
         Go::Map | Go::Back => Box::new(map::Map::new(shared)),
         Go::Near => Box::new(map::Map::near(shared)),
+        Go::Next { level, hard } => Box::new(map::Map::next(shared, level, hard)),
         Go::Far(east) => Box::new(map::Map::far(shared, east)),
         Go::Play { level, hard } => Box::new(play::Play::start(level, hard)),
         Go::Left | Go::Try => Box::new(play::Play::left()),
         Go::Connect(opens) => Box::new(anew::Page::connect(shared, opens)),
         Go::GiveUp => Box::new(anew::Page::give_up(shared)),
         Go::Guide(thing) => Box::new(guide::Guide::at(thing)),
+        Go::Logbook => Box::new(logbook::Logbook::default()),
         Go::Store => Box::new(store::Store::default()),
         Go::Settings => Box::new(settings::Page::default()),
         Go::Test => Box::new(test::Test::default()),
@@ -519,6 +528,10 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             let (high, step) = ((2 * radius).max(least), step + more);
             let place = |i| {
                 let far = aside(i, count, step);
+                // One thing to buy has room beside the star: in a low window its row would push the plate over the planet.
+                if buys && count == 1 && zones.low() && in_match {
+                    return around(width - 31, low - 62, step - 2, high);
+                }
                 if upright {
                     // It bends down a little to both sides.
                     let y = low - if buys { 124 } else { 120 } + far * far / 1400;
@@ -541,8 +554,8 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
                     let lines = lines.max((count + 3) / 4);
                     (count + lines - 1) / lines
                 }
-                // In pairs, if they fit one above the other.
-                () if low - 125 - (count - 1) / 2 * 54 >= 2 => 2,
+                // In pairs, if they fit one above the other. On the map a head stands above them.
+                () if low - 125 - (count - 1) / 2 * 54 >= if in_match { 2 } else { 18 } => 2,
                 // A match keeps the planet in the middle, the map can move.
                 () if in_match && low - 125 - (count - 1) / 3 * 54 >= 2 => 3,
                 () => 4,

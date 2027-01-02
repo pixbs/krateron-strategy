@@ -93,11 +93,12 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 |---|---|
 | A match opens | On the whole planet, and it stays there. It is turned to the own base and units: 30° from the middle at most, or as near as every rival's base stays within 68°. A level with the line `north` opens with north up instead |
 | The own turn | Still. It moves for a drag, for a chosen thing that is out of sight, for the ring as below, and for the count on End. Then only as far as it must, and as near as before. On the whole planet a tap on a tile under 44 points comes nearer first, once, and not if what is chosen can go there |
-| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
+| The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done. With Follow rivals off in the settings it stays where the player left it, in the turn and after it; lines, flashes and the plate stay, and what was lost is told as ever |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
 | All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
 | The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
+| North up, in the settings, off at first | North comes up again by itself, also under the finger, whose ground stays. Near a pole it waits until the finger has gone, so a drag goes over it without a stop. Two fingers zoom and do not twist. Off: what was turned stays so |
 | Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
@@ -124,7 +125,11 @@ A base is found after 4 turns on size 4, 3 in the best tenth, by units that only
 Four galaxies, each has six solar systems, each of them three to five planets. So far Home is written, with 21 planets. Pictures: [a galaxy](interface/map-galaxies-phone.png), [a sun](interface/map-phone.png). The stories stand in `docs/systems`.
 
 - One space, three distances: one galaxy, one sun, one planet. A tap goes nearer, the key at the left goes out, each step is one flight. `docs/interface.md`, "Map".
-- From the title the next planet is near: two taps to its match. After a match the map shows its sun, and after a win that opens a solar system that one.
+- From the title the next planet is near: two taps to its match. Map after a match shows its sun, and after a win that opens a solar system that one.
+- **After a win the star is the next planet**, `follows` in `crates/game/src/play/ending.rs`. One flight leads there and its talk begins: over the sun, or out to all suns where it has another one. Was it the last planet of a galaxy, the flight goes out to this galaxy first and then over to the new one. A touch ends the flight, and one stays at the planet.
+  - Next is the next open planet of this solar system that was not won, then one before it, then the first open one of the solar system that opened last: the one with the longest way to it, of several the first.
+  - After a second visit it is the next planet that was won and not visited a second time, in the order of the map, then as after a first win.
+  - No planet is left: the star is Map.
 - **The galaxies follow one another**: Home, Lost things, Swapped houses, Far out, and behind them one day the open sky. The next one is not to be seen before this one is complete, that is when its last solar system is won. Then the map moves over to it by itself, and from then on a swipe leads there and back. Each has one solar system that opens with it, four in any order, and a last one that opens after 3 of these 4, so nobody is stuck on one planet. Home is older and opens as said below.
 - Free play and the weekly planet stand in every galaxy at the same place, and are the same everywhere.
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
@@ -238,6 +243,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 - **Easier**, after a loss: the same match with 5 ore more, which its key says. A hard one stays hard. The win counts like any other.
 - **Coins buy a look**, R-STAT-05: 6 for the units of a race, 10 for its buildings, 4 for its planet. The stealth keep is for sale once Obsidian is won, the saucer with Galena, the tether with Amber, the white shell with Flint, the desert fortress with Granite. The list: `WARES` in `crates/game/src/score.rs`, a line for each thing.
 - **Colours**: the twelve sets that are no race's are for sale one by one, each once the solar system is won that shows it first. Those of a race come with its planet. The ground is chosen with the planet of a race, the colours apart, so they mix. Pairs that no level may have are refused here too: "Not on this ground".
+- **The last look, Everybody**, costs nothing: it comes with the win of Krateron, units and buildings apart, and has a shelf of its own. The three of a squad are of three peoples, and each kind of building is that of another one: base stealth keep, panels white shell, drill saucer, tower tether, high tower desert fortress. `Race::Every` and `Dress::Every` in `crates/planet/src/build/world.rs`.
 - **What can be earned and what it costs.** A planet gives 2 coins with its hard win, a few give 3. All of them buy about two thirds of everything, and a test counts that from the map: `the_coins_of_all_planets_buy_about_two_thirds_of_what_is_sold_with_them`.
 
 | Solar systems | Coins | Put up for sale | Cost |
@@ -332,7 +338,7 @@ All lines of 1.1 stay, these are new:
 | `after 42 43` | in a level: the planets of its galaxy that must be won first. Without it the planet opens with the galaxy |
 | `star hole 16` | at the top of a galaxy's file: what burns in its middle, `sun`, `two` or `hole`, and its radius where there is room. No line: `sun 17` |
 | `checked` | at the top of a galaxy's file: its planets are finished, the bots test them in `cargo x check` |
-| `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `end` |
+| `gives tower` | what the win gives, if anything: a skill, or `free`, `size6`, `rivals3`, `sharp3`, `hold`, `end` |
 | `say <moment> <who> <mood>` | who: `ring`, `hood`, `machine`, `officer`, `ticket` (the officer behind a counter), `lady`, `commander`. Moods: `calm`, `glad`, `low`, `thinking`, `surprised`, `worried`, `angry`, `alarm`. Without both it is the ring. `ring calm drill`: he speaks of the nearest `base`, `drill`, `panels`, `tower` or `high` of a rival, and the planet shows it. Several of one moment follow each other. `say begin` and `say loss` stand at the top of a galaxy's file |
 | `when round 5 spires 12 14` | something happens midway, below |
 | `wave 4 blue rank1 12 14` | when round 4 begins these units of blue stand on these tiles. Nobody speaks of it, but in round 3 a mark in the colour of blue stands there, and a tap says what comes. Who stands there first keeps it out |
@@ -344,6 +350,7 @@ All lines of 1.1 stay, these are new:
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `fog` | it lies in fog, for the player and for the rivals: `docs/rules.md`, "Fog". No word stands behind it |
 | `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
+| `like 102` | its rivals choose as they do on planet 102: who plays the same there and here sees the same. No line: as on no other planet |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave`. `hard when never`: nothing happens |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
 
@@ -494,6 +501,15 @@ In the pause, and from the map. One page for each thing: a small real scene that
 | Towers | A tower guards its tile and your tiles beside it: rank 1 and 2 stay out. A high tower stops all, for 3 energy a turn. With no energy left it stops nobody. | 40 or 44, or free play |
 | Win and lose | Hold land up to the line, mostly for 3 turns, or leave no rival a base: then win or play on. A rival wins the same way. If nobody can go on, you lose. | First steps |
 | Hold out | Sometimes you only hold out: keep a base until the last turn is over. The bar counts the turns. A mark tells where a rival's unit comes next, if the tile is free. | the first planet with `goal hold` |
+
+## The logbook
+
+In the pause of the map, `crates/game/src/logbook.rs`. It turns its pages as the guide does. Nothing in it can be lost or has to be done.
+
+- **Figures**: a page for each one that speaks on the map, in the order in which one meets them. Met is who speaks on a planet the player has been on. He says one line, and another one once more of the story is over: which galaxy has to be won for it stands beside the line in `lines`. Who was not met is a dark shape without a name.
+- **Peoples**: a page for each, in the order of the store: its base and its units on its own planet, and one sentence. It is there once the player was on a planet of its galaxy.
+- **Planets**: the last page. Each galaxy the map shows, with how many of its planets are won and a dot for each planet, red once it is won, apart by solar system. Ring stands behind it: it keeps the count. A new galaxy is there by itself.
+- A new figure is there by itself as soon as a level lets it speak, and a test asks for its lines: `logbook.<figure>.1` for the first meeting, more once more of its story is over. A new people comes with its things in the store.
 
 ## Free play
 

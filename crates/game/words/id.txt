@@ -61,6 +61,7 @@ key.easier: Mudah +{ore}
 key.hard: Kunjungan kedua
 key.language: Bahasa
 key.guide: Panduan
+key.logbook: Jurnal
 key.title: Krateron
 key.play: Main
 key.free: Bebas
@@ -116,7 +117,8 @@ key.motion: Animasi
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Ikuti
+key.follow: Ikuti lawan
+key.north: Utara di atas
 key.talks-once: Dialog sekali
 key.talks-every: Dialog setiap kali
 key.unhear: Dengar lagi
@@ -411,10 +413,14 @@ gift.free: Bebas
 gift.size-6: Ukuran 6
 gift.rivals-3: 3 lawan
 gift.sharp: Tangguh
+gift.hold: Bertahan
+gift.end: Semuanya
 gift-text.free: Planet-planet tanpa nama.
 gift-text.size-6: Ukuran 6 di main bebas.
 gift-text.rivals-3: Lawan ketiga di main bebas.
 gift-text.sharp: Lawan paling tangguh di main bebas.
+gift-text.hold: Tujuan baru di main bebas.
+gift-text.end: Unit dan gedung dari semua bangsa, di toko.
 
 # THE END of a match
 end.name: {planet}|direbut {side}
@@ -550,6 +556,33 @@ guide.bases: Unit pangkat 2 bisa merebut markas. Lahan tanpa markas mendirikan y
 guide.towers: Menara menjaga petaknya dan petakmu di sebelahnya: unit pangkat 1 dan 2 tak bisa masuk. Menara tinggi menahan semua, 3 energi per giliran. Energi habis, tak ada yang ditahan.
 guide.win: Kuasai lahan sampai garis, biasanya 3 giliran, atau habisi semua markas lawan: lalu menang atau main terus. Kamu kalah kalau lawan lebih dulu melakukannya, atau markasmu habis. Kalau semua buntu, kamu kalah.
 guide.hold-out: Kadang markasmu harus bertahan sampai giliran terakhir selesai. Bilah di sekeliling planet menunjukkan giliran yang lewat. Giliran berikutnya, unit lawan muncul di petak bertanda, kecuali petak itu terisi.
+
+# THE LOGBOOK: three rows at most.
+logbook.title: Jurnal
+logbook.nobody: Kalian belum bertemu.
+logbook.nowhere: Kamu belum pernah ke sana.
+logbook.ring.1: Aku pegang hitungannya. Kamu pegang planetnya.
+logbook.ring.2: Kaum basal bersatu lagi. Kita lihat siapa saja yang ada di luar sana.
+logbook.ring.3: Tudung sekarang ikut kita. Aku tidak ditanya.
+logbook.ring.4: Mereka semua mau sesuatu darimu. Aku punya daftarnya.
+logbook.hood.1: Jangan lihat aku. Biasa saja.
+logbook.hood.2: Kamu tak pernah menolak. Jadi, aku ikut.
+logbook.hood.3: Di versiku, sebagian besar itu jasaku.
+logbook.machine.1: Tanam. Siram. Panen. Gudang penuh.
+logbook.machine.2: Satu lampu menyala. Mungkin ada yang pulang.
+logbook.officer.1: Tolong surat izinnya.
+logbook.officer.2: Formulir Anda hampir benar. Untuk “hampir”, formulirnya lain.
+logbook.lady.1: Tanpa Anda, lebih banyak yang terlihat.
+logbook.lady.2: Agak ke kiri. Ya. Lama-lama terbiasa juga dengan Anda.
+logbook.commander.1: Sudah melihat tembok kami? Silakan, pelan-pelan saja.
+logbook.commander.2: Halaman dua dari sembilan puluh. Menara mana favorit Anda?
+logbook.basalt: Mereka tak membangun: batu ditinggikan, lalu diratakan.
+logbook.keep: Semua mereka sembunyikan, juga yang tak dicari siapa pun.
+logbook.saucer: Mesin yang terus bekerja, meski tak ada siapa-siapa di rumah.
+logbook.tether: Mereka mengecap formulir. Untuk capnya ada formulir juga.
+logbook.shell: Mereka mau pemandangan bersih. Kamu ada di tengahnya.
+logbook.fortress: Seratus tahun mereka membangun tembok, sambil menanti tamu.
+logbook.planets: Planet
 
 # WHO SPEAKS
 who.ring: Cincin

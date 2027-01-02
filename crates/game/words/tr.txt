@@ -61,6 +61,7 @@ key.easier: Kolay +{ore}
 key.hard: İkinci ziyaret
 key.language: Dil
 key.guide: Rehber
+key.logbook: Seyir defteri
 key.title: Krateron
 key.play: Oyna
 key.free: Serbest
@@ -116,7 +117,8 @@ key.motion: Animasyon
 key.speed-1: Hız 1
 key.speed-2: Hız 2
 key.speed-3: Hız 3
-key.follow: Takip
+key.follow: Rakibi izle
+key.north: Kuzey üstte
 key.talks-once: Diyaloglar bir kez
 key.talks-every: Diyaloglar her sefer
 key.unhear: Baştan dinle
@@ -400,10 +402,14 @@ gift.free: Serbest
 gift.size-6: Boyut 6
 gift.rivals-3: 3 rakip
 gift.sharp: Kurnaz
+gift.hold: Dayanmak
+gift.end: Herkes
 gift-text.free: Adı olmayan gezegenler.
 gift-text.size-6: Serbest oyunda boyut 6.
 gift-text.rivals-3: Serbest oyunda üçüncü bir rakip.
 gift-text.sharp: Serbest oyunda en kurnaz rakipler.
+gift-text.hold: Serbest oyunda yeni bir hedef.
+gift-text.end: Mağazada bütün halkların birimleri ve binaları.
 
 # THE END of a match
 end.name: {planet}:|{side} kazandı
@@ -548,6 +554,33 @@ guide.bases: 2. rütbe birim üs alabilir. Üssünü yitiren ya da bölünen top
 guide.towers: Kule kendi karosunu ve yanındaki karolarını korur: 1. ve 2. rütbe giremez. Yüksek kule turda 3 enerjiyle herkesi durdurur. Enerjin biterse kimseyi durduramaz.
 guide.win: Toprağın çizgiye ulaşır ve çoğu zaman 3 tur orada kalırsa ya da rakiplerin üssü kalmazsa kazanırsın. İstersen oynamaya devam et. Rakip bunu yaparsa ya da üssün kalmazsa kaybedersin. Kimse ilerleyemezse kaybedersin.
 guide.hold-out: Bazı gezegenlerde dayanman gerekir: son tur bitene kadar bir üssünü ayakta tut. Gezegenin çevresindeki çubuk geçen turları gösterir. İşaretli karoya sonraki tur bir rakip birim gelir. Karo doluysa gelmez.
+
+# THE LOGBOOK: three rows at most.
+logbook.title: Seyir defteri
+logbook.nobody: Onunla henüz tanışmadın.
+logbook.nowhere: Oraya henüz gitmedin.
+logbook.ring.1: Hesabı ben tutarım, gezegenleri sen.
+logbook.ring.2: Bazalt halkı yeniden bir. Bakalım dışarıda başka kimler var.
+logbook.ring.3: Kukuleta artık bizimle geliyor. Bana soran olmadı.
+logbook.ring.4: Hepsi senden bir şey istedi. Listesini tuttum.
+logbook.hood.1: Bana bakma. Normal davran.
+logbook.hood.2: Hiç hayır demedin. Ben de geldim işte.
+logbook.hood.3: Benim hikâyemde işin çoğunu ben yaptım.
+logbook.machine.1: Ek. Sula. Biç. Depo dolu.
+logbook.machine.2: Bir ışık açık. Eve dönen olabilir.
+logbook.officer.1: İzin belgeniz, lütfen.
+logbook.officer.2: Formunuz neredeyse doğru. “Neredeyse” için ayrı form var.
+logbook.lady.1: Siz olmasanız daha çok şey görünürdü.
+logbook.lady.2: Biraz sola. Evet. Size de alışılıyor.
+logbook.commander.1: Duvarlarımızı gördünüz mü? Buyurun, acele etmeyin.
+logbook.commander.2: Doksan sayfanın ikincisi. En çok hangi kuleyi beğendiniz?
+logbook.basalt: İnşa etmezler: kayayı yükseltir, düz tutarlar.
+logbook.keep: Her şeyi saklarlar, kimsenin aramadığını bile.
+logbook.saucer: Evde kimse kalmasa da işini sürdüren makineler.
+logbook.tether: Form damgalarlar. Damganın da bir formu var.
+logbook.shell: Manzarayı temiz tutarlar. Sen de tam ortasındasın.
+logbook.fortress: Yüz yıldır duvar örüyor, bir misafir bekliyorlar.
+logbook.planets: Gezegenler
 
 # WHO SPEAKS
 who.ring: Çember

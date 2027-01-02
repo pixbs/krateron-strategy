@@ -31,7 +31,7 @@ pub(crate) const LOGICS: [(&str, Logic); 4] =
     [("still", Logic::Still), ("random", Logic::Random), ("short", Logic::Short), ("greedy", Logic::Greedy)];
 
 /// What a planet gives that is no skill: parts of free play, and the end of the story.
-pub const GIFTS: [&str; 5] = ["free", "size6", "rivals3", "sharp3", "end"];
+pub const GIFTS: [&str; 6] = ["free", "size6", "rivals3", "sharp3", "hold", "end"];
 /// When somebody speaks.
 const MOMENTS: [&str; 24] = [
     "begin",
@@ -244,6 +244,8 @@ pub struct Level {
     pub colours: Option<String>,
     /// It opens with north up and its land in the middle. Else the base of the player lies low.
     pub north: bool,
+    /// Its rivals choose as they do on the planet with this number. None: on its own.
+    pub like: Option<u32>,
     /// The first moment, all but the random generator.
     pub first: State,
     /// What the win gives, by its word: a skill or a part of free play.
@@ -472,6 +474,7 @@ fn read_level((head, words): &Line, lines: &[Line], checked: bool) -> Result<Lev
         ground: None,
         colours: None,
         north: false,
+        like: None,
         first: blank(),
         gives: None,
         says: Vec::new(),
@@ -540,6 +543,7 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
         ["colours", colours] => level.colours = Some(colours.to_string()),
         ["colours", ..] => return Err("colours are `colours sand`".into()),
         ["north"] => level.north = true,
+        ["like", id] => level.like = Some(number(id)?),
         ["rival", ..] => return Err("a rival is `rival yellow greedy hostility 40`".into()),
         _ => read_line(&mut level.first, words)?,
     }
