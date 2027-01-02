@@ -487,7 +487,7 @@ end.coins: {coins} coins
 end.coins coins=1: Coin
 end.of-all: {now} of {all}
 end.opens: {galaxy} is open.
-end.open-more: {galaxies} solar systems are open
+end.open-more: {galaxies} new solar systems
 end.open-names: {names}.
 # What would have given a better score.
 end.more-turns: In {turns} turns it is worth more.
