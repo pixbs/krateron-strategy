@@ -14,7 +14,7 @@ use planet::{Blanket, Camera, Control, Frame, Globe, Vec3, View, between};
 use rules::{Cover, Level, State, TileId, campaign, neighbours};
 
 use super::hud::Zones;
-use crate::match_::{Match, PLAYER, Scenery};
+use crate::match_::{Match, PLAYER, Scenery, colour};
 use crate::place::{self, Place, Shared};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
@@ -261,7 +261,7 @@ impl Stage {
             // Under the finger nothing turns away.
             let rests = self.rests();
             let seen = self.room.is_some() && self.clear(rests, &[unit]) == Some(rests);
-            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| side as u8 + 1 == marks.side);
+            let his = |id: &&TileId| state.tiles[**id].side.is_some_and(|side| colour(state, side) + 1 == marks.side);
             let takes = marks.reach.iter().filter(|id| !his(id)).map(|id| self.places[*id]);
             let all = [unit].into_iter().chain(takes).collect();
             self.wanted = if seen { Vec::new() } else { vec![all, vec![unit]] };
@@ -663,6 +663,19 @@ impl Stage {
         self.stale = true;
     }
 
+    /// It is the turn of whoever has this land: the planet turns there, as near as it is, or opens there.
+    pub fn home(&mut self, land: &[TileId]) {
+        let land: Vec<usize> = land.iter().map(|id| self.places[*id]).collect();
+        let Some(middle) = between(&self.ups(&land)) else { return };
+        if self.room.is_none() {
+            self.middle = middle;
+            return;
+        }
+        let near = self.left.unwrap_or(self.rests()).zoom;
+        self.taken();
+        self.fly(self.control.facing(middle, near));
+    }
+
     /// The planet turns by the least that brings the middle of this tile into a part of the picture, or as near to it as
     /// it gets: left, top, right and lower edge.
     pub fn bring(&mut self, id: TileId, [left, top, right, low]: [i32; 4]) {
@@ -756,7 +769,7 @@ pub(crate) fn stand(state: &State, id: TileId) -> Stand {
     let pose = |acted| if acted && tile.side == Some(state.side) { Pose::Done } else { Pose::Ready };
     let unit = tile.unit.map(|unit| Unit { rank: unit.rank as u8, pose: pose(unit.acted) });
     // A unit shows the colour of its tile; it always stands on land of its own side.
-    Stand { kind, side: tile.side.map_or(0, |side| side as u8 + 1), unit }
+    Stand { kind, side: tile.side.map_or(0, |side| colour(state, side) + 1), unit }
 }
 
 /// How a level lies when it opens.

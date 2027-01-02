@@ -247,7 +247,11 @@ dear.ore price=1: Коштує {price} руду, а в тебе {ore}.
 dear.energy: Коштує {price} енергії, а в тебе {energy}.
 
 turn.theirs: Їхній хід.
-over.text: Твій хід
+turn.name side=red: Ходять червоні
+turn.name side=yellow: Ходять жовті
+turn.name side=green: Ходять зелені
+turn.name side=blue: Ходять сині
+turn.name: {side} ходять
 climbs.name: Ціни ростуть
 climbs.text: Наступний {thing} коштує {price} руди. Кожен твій додає 1.
 climbs.text thing=panels: Наступні {thing} коштують {price} руди. Кожні твої додають 1.

@@ -619,7 +619,6 @@ fn on(word: &str) -> Option<bool> {
 
 fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
     for &line in lines {
-        game.sit();
         match line {
             // In 1.1 the last tile did not end the match.
             _ if game.state().winner.is_some() => break,
@@ -631,7 +630,6 @@ fn replay(mut game: Match, lines: &[&str]) -> Option<Match> {
     }
     // The save has noted it already.
     game.feats = Feats::default();
-    game.rest();
     Some(game)
 }
 

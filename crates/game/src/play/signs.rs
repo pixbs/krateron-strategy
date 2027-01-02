@@ -11,7 +11,7 @@ use super::hand::Hand;
 use super::hud::{Chosen, Press};
 use super::lost::{self, Loss};
 use super::stage::Stage;
-use crate::match_::{Match, PLAYER, knows};
+use crate::match_::{Match, PLAYER, colour, knows};
 
 /// So far above what stands on the tile.
 const ABOVE: i32 = 3;
@@ -42,9 +42,9 @@ pub(crate) struct Sign {
 }
 
 impl Sign {
-    /// The ore of a harvest, so many pixels high in its hop.
-    pub fn ore(at: TileId, up: i32) -> Self {
-        Self { at, name: "ore", side: PLAYER as u8, moves: Moves::Up(up), look: Look::Plain }
+    /// The ore of a harvest, so many pixels high in its hop, in this colour.
+    pub fn ore(at: TileId, up: i32, side: u8) -> Self {
+        Self { at, name: "ore", side, moves: Moves::Up(up), look: Look::Plain }
     }
 }
 
@@ -72,12 +72,13 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
         return Vec::new();
     }
     let allows = |list: &[Purchase]| list.iter().any(|what| knows(state, *what));
+    let mine = colour(state, PLAYER);
     let own =
-        |name, moves| move |at: &TileId| Sign { at: *at, name, side: PLAYER as u8, moves, look: Look::Plain };
+        |name, moves| move |at: &TileId| Sign { at: *at, name, side: mine, moves, look: Look::Plain };
     let target = |at: &TileId, side: Side| Sign {
         at: *at,
         name: "target",
-        side: side as u8,
+        side: colour(state, side),
         moves: Moves::Hops,
         look: Look::Plain,
     };
@@ -144,7 +145,7 @@ pub(crate) fn signs(game: &Match, hand: &Hand, pressed: Option<Press>) -> Vec<Si
             PLAYER => (&answers.forecast.state, hand.unit(game).is_none()),
             _ => (state, true),
         };
-        let sign = Sign { side: side as u8, ..own("energy-out", Moves::Flickers)(&at) };
+        let sign = Sign { side: colour(state, side), ..own("energy-out", Moves::Flickers)(&at) };
         (seen && !lit(then, at)).then_some(sign)
     });
     let idle = idle.chain(out);

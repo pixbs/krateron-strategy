@@ -246,7 +246,7 @@ dear.energy: Harganya {price} energi, kamu punya {energy}.
 
 # News of the match.
 turn.theirs: Sekarang giliran mereka.
-over.text: Sekarang giliranmu
+turn.name: Giliran {side}
 climbs.name: Harga naik
 climbs.text: Berikutnya, {thing} seharga {price} bijih. Setiap {thing} milikmu menambah 1.
 starves.name: Energi kurang

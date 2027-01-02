@@ -245,7 +245,7 @@ dear.ore: 鉱石が{price}必要。今は{ore}。
 dear.energy: 電力が{price}必要。今は{energy}。
 
 turn.theirs: 相手のターン。
-over.text: ターンが回ってきた
+turn.name: {side}の番
 climbs.name: 値上がり
 climbs.text: 次の{thing}は鉱石{price}。多く持つほど値が上がる。
 starves.name: 電力不足

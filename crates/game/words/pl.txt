@@ -242,7 +242,11 @@ dear.energy: Kosztuje {price} energii, masz {energy}.
 
 # News of the match.
 turn.theirs: Teraz ich ruch.
-over.text: Teraz twój ruch
+turn.name side=red: Tura czerwonych
+turn.name side=yellow: Tura żółtych
+turn.name side=green: Tura zielonych
+turn.name side=blue: Tura niebieskich
+turn.name: Tura: {side}
 climbs.name: Ceny rosną
 climbs.text: Następny {thing} kosztuje {price} rudy. Każdy, który już masz, podnosi cenę o 1.
 climbs.text thing=panels: Następne {thing} kosztują {price} rudy. Każde, które już masz, podnoszą cenę o 1.

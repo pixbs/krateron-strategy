@@ -20,7 +20,7 @@ use super::stage::{Room, Stage};
 use super::{line, lost, sheet, skills};
 use crate::ball;
 use crate::free::scenery;
-use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, find, played};
+use crate::match_::{EASIER, Match, PLAYER, Scenery, Terms, begin, begin_with, called, find, played};
 use crate::place::{Frame, Go, Joined, Main, Place, Row, Shared, make_room, places};
 use crate::save::Win;
 use crate::scenes::Scene;
@@ -598,7 +598,7 @@ impl Ending {
                 words: word!("end.units-lost-of", units = state.lost[side as usize]),
                 page: None,
             };
-            Line::Side(side, Box::new(line))
+            Line::Side(called(state, side), Box::new(line))
         };
         let name = Line::Name(word!("end.won", side = line::side(state, winner)));
         Some(Self {

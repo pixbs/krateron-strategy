@@ -341,6 +341,18 @@ pub(crate) fn news(game: &Match) -> Option<Words> {
     stuck(state).or(warns).or_else(cut).or_else(|| lost(game)).or_else(|| holds(game))
 }
 
+/// At the start of a turn where several people play: whose it is, and what there is to know.
+pub(crate) fn turn(game: &Match) -> Words {
+    let text = match news(game) {
+        // That something was lost is plain from what it is.
+        Some(news) if lost(game).is_some_and(|lost| lost == news) => news.text,
+        Some(news) => words::said(&[news.name, news.text]),
+        None if game.state().turn == 0 => goal(game).text,
+        None => String::new(),
+    };
+    Words::new(word!("turn.name", side = side(game.state(), PLAYER)), text)
+}
+
 /// Nobody gets any farther, and this is the last turn: R-VIC-07, R-VIC-08. One step back opens the way for a rival, mostly.
 fn stuck(state: &State) -> Option<Words> {
     tie(state).filter(|_| state.shut)?;

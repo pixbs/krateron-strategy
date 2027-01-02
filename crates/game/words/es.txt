@@ -288,7 +288,11 @@ dear.ore: Cuesta {price} de mineral, tienes {ore}.
 dear.energy: Cuesta {price} de energía, tienes {energy}.
 
 turn.theirs: Es su turno.
-over.text: Es tu turno
+turn.name side=red: Turno de los rojos
+turn.name side=yellow: Turno de los amarillos
+turn.name side=green: Turno de los verdes
+turn.name side=blue: Turno de los azules
+turn.name: {side} juegan
 climbs.name: Suben los precios
 climbs.text: La próxima {thing} cuesta {price} de mineral. Cada una que tienes suma 1.
 climbs.text thing=drill: El próximo {thing} cuesta {price} de mineral. Cada uno que tienes suma 1.

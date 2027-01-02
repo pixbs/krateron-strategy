@@ -580,14 +580,14 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 
 ### Several people
 
-Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `hand-over`, `hand-over-first`, `people-turn`, `people-won`.
+Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
 
-- **Between two people the planet is hidden**, before the first turn too. It says whose turn it is, until a tap. In the first half second a tap does not count: it is the last one of the person before.
-- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. The planet opens at the own base. Each side keeps its name and its colour. In the code whoever has the device is red: R-TURN-05, `Match::sit`.
-- A person who gives the device away sees the turns of the rivals that follow. What was lost since the own turn is told to the one who lost it.
+- **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the planet turns to that land, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
+- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
+- What was lost since the own turn is told to the one who lost it.
 - No lessons: nobody knows who has done them already.
 - The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
-- The match is kept with its seats. However it was left, it opens where the planet is hidden.
+- The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
 - A person without a base has no more turns. Once no person has one, the match is over.
 
 ## The weekly planet

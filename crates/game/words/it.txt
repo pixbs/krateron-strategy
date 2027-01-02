@@ -259,7 +259,7 @@ dear.ore: Costa {price} di minerale, tu hai {ore}.
 dear.energy: Costa {price} di energia, tu hai {energy}.
 
 turn.theirs: Ora tocca a loro.
-over.text: Ora tocca a te
+turn.name: Tocca ai {side}
 climbs.name: I prezzi salgono
 climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
 climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.

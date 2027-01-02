@@ -77,8 +77,6 @@ pub struct Match {
     ahead: VecDeque<Ahead>,
     /// By side, of those that people play.
     lost: [Lost; 4],
-    /// Several people play, and nobody has the device: each side stands in its own place.
-    rests: bool,
     /// How many skills the player knew at the start.
     knew: usize,
     /// A rival has held enough land at the end of his turn.
@@ -184,6 +182,11 @@ pub(crate) fn called(state: &State, side: Side) -> Side {
     at.and_then(|at| names.nth(at)).unwrap_or(side)
 }
 
+/// The colour of a side in this state, as in `kit::Tone::side`.
+pub(crate) fn colour(state: &State, side: Side) -> u8 {
+    called(state, side) as u8
+}
+
 /// Begins a match: it stands in `Shared::save`, and its text is handed out. False if no level has this number.
 /// `easier`: with 5 more ore.
 pub(crate) fn begin(shared: &mut Shared, number: u32, hard: bool, easier: bool) -> bool {
@@ -287,7 +290,6 @@ impl Match {
             level: level.id,
             terms,
             rivals,
-            rests: state.people.len() > 1 && state.winner.is_none(),
             state,
             commands: Vec::new(),
             passed: Vec::new(),
@@ -340,11 +342,9 @@ impl Match {
         &self.state
     }
 
-    /// Who holds the device has the first look.
+    /// By the names of the sides, whoever holds the device.
     pub(crate) fn scenery(&self) -> Scenery {
-        let mut scenery = self.terms.scenery;
-        scenery.looks.swap(PLAYER as usize, called(&self.state, PLAYER) as usize);
-        scenery
+        self.terms.scenery
     }
 
     /// The race of the first rival, or of the second person. Without one the planet is all basalt.
@@ -354,44 +354,16 @@ impl Match {
         side.map_or(Race::Basalt, |side| self.terms.scenery.looks[side as usize].buildings)
     }
 
-    /// Whether the person who has the device has not given a command yet.
-    pub(crate) fn is_fresh(&self) -> bool {
-        self.commands.is_empty()
-            || self.is_shared() && self.state.turn == 0 && self.commands.len() == self.begun
-    }
-
     /// Whether several people play it on this device.
     pub(crate) fn is_shared(&self) -> bool {
         self.state.people.len() > 1
     }
 
-    /// The side whose person is to take the device. None: somebody has it.
-    pub(crate) fn rests(&self) -> Option<Side> {
-        self.rests.then(|| self.person())
-    }
-
-    /// The person whose turn it is, or comes next.
-    fn person(&self) -> Side {
-        let State { sides, side, people, .. } = &self.state;
-        let living = living(&self.state);
-        let at = sides.iter().position(|one| one == side).unwrap_or(0);
-        let mut order = sides[at..].iter().chain(&sides[..at]);
-        *order.find(|side| people.contains(side) && living.contains(side)).unwrap_or(&PLAYER)
-    }
-
-    /// Nobody has the device any more.
-    pub(crate) fn rest(&mut self) {
-        if self.is_shared() && !self.rests && self.winner().is_none() {
-            self.swap(called(&self.state, PLAYER));
-            self.rests = true;
-        }
-    }
-
-    /// The person it waits for has it: the match is seen from that side.
-    pub(crate) fn sit(&mut self) {
-        if let Some(side) = self.rests() {
+    /// The turn of this person begins: from now on the match is seen from that side.
+    fn pass(&mut self, side: Side) {
+        // First each side goes back to its own place, so how it stands never hangs on who had the device before.
+        for side in [PLAYER, side].map(|side| called(&self.state, side)) {
             self.swap(side);
-            self.rests = false;
         }
     }
 
@@ -554,10 +526,8 @@ impl Match {
     /// Takes the last command of this turn back, or a new start. False if there is none.
     pub fn undo(&mut self) -> bool {
         let Some((state, tally)) = self.undo.pop() else {
-            let Some(left) = self.before.take() else { return false };
-            *self = *left;
-            self.rest();
-            return true;
+            let left = self.before.take();
+            return left.map(|left| *self = *left).is_some();
         };
         (self.state, self.tally) = (state, tally);
         self.answers.take();
@@ -589,8 +559,8 @@ impl Match {
         let side = self.state.side;
         let rival = self.rivals.iter().find(|rival| rival.side == side && self.state.winner.is_none());
         self.mind = rival.map(|&rival| Mind::new(&self.state, rival, self.level));
-        if side != PLAYER && self.state.people.contains(&side) {
-            self.rest();
+        if side != PLAYER && self.state.winner.is_none() && self.state.people.contains(&side) {
+            self.pass(side);
         }
     }
 }
@@ -717,10 +687,10 @@ mod tests {
     use super::*;
     use crate::save::Save;
 
-    /// Two people and a bot between them.
-    fn three() -> Save {
+    /// Two people, and a bot between them as sharp as this.
+    fn three(sharp: u32) -> Save {
         let level = Free { size: 4, rivals: 2, sharp: 1, planet: 7 }.level();
-        let seats = vec![Seat::Person, Seat::Rival(2), Seat::Person];
+        let seats = vec![Seat::Person, Seat::Rival(sharp), Seat::Person];
         let game = Match::with(&level, Terms { seats, scenery: scenery(&level), ..Terms::default() });
         Save { playing: Some(game), ..Save::default() }
     }
@@ -732,24 +702,30 @@ mod tests {
         state
     }
 
+    /// A command of a person. They win as soon as they can.
+    fn give(game: &mut Match, command: Command) {
+        if command != Command::End || game.win().is_none() {
+            game.send(command).unwrap();
+        }
+    }
+
     /// Both people play like a good bot. What they give, and how it ends.
     fn played() -> (Vec<Command>, Match) {
-        let mut game = three().playing.unwrap();
-        let mut given = Vec::new();
+        let (mut game, mut given) = (three(2).playing.unwrap(), Vec::new());
         while game.winner().is_none() {
-            game.sit();
             if game.rival().is_some() {
                 continue;
             }
-            let own = game.state().side;
-            assert_eq!(own, PLAYER, "who has the device is red to the screen");
-            let mut mind = Mind::new(game.state(), Rival { side: own, hostility: 50, logic: Logic::Greedy }, 5);
-            while game.winner().is_none() && game.rests().is_none() && game.state().side == PLAYER {
+            let (side, me) = (game.state().side, called(game.state(), PLAYER));
+            assert_eq!(side, PLAYER, "whoever has the turn is red to the screen");
+            let mut mind = Mind::new(game.state(), Rival { side, hostility: 50, logic: Logic::Greedy }, 5);
+            let goes = |game: &Match| {
+                game.winner().is_none() && game.state().side == PLAYER && called(game.state(), PLAYER) == me
+            };
+            while goes(&game) {
                 let command = mind.choose(game.state());
                 given.push(command);
-                if command != Command::End || game.win().is_none() {
-                    game.send(command).unwrap();
-                }
+                give(&mut game, command);
             }
         }
         (given, game)
@@ -759,58 +735,76 @@ mod tests {
     fn a_match_of_two_people_and_a_bot_goes_on_the_same_wherever_it_is_closed() {
         let (given, whole) = played();
         for often in [1, 7, 50] {
-            let (mut save, mut given, mut done) = (three(), given.iter(), 0);
-            while save.playing.as_ref().unwrap().winner().is_none() {
-                done += 1;
+            let (mut save, mut given) = (three(2), given.iter());
+            for done in 1.. {
+                let game = save.playing.as_mut().unwrap();
+                if game.winner().is_some() {
+                    break;
+                }
                 if done % often == 0 {
-                    save = Save::read(&save.to_string(), &[]);
-                    assert!(save.playing.as_ref().unwrap().rests().is_some(), "it opens at the hand-over");
+                    let (people, text) = (game.mind.is_none(), save.to_string());
+                    let again = Save::read(&text, &[]);
+                    assert_eq!(again.to_string(), text);
+                    let [was, is] = [&save, &again].map(|save| save.playing.as_ref().unwrap());
+                    // What a bot has done of its turn it does again.
+                    assert!(!people || (is.state(), is.lost()) == (was.state(), was.lost()));
+                    save = again;
                 }
                 let game = save.playing.as_mut().unwrap();
-                game.sit();
                 if game.rival().is_none() {
-                    let command = *given.next().unwrap();
-                    if command != Command::End || game.win().is_none() {
-                        game.send(command).unwrap();
-                    }
+                    give(game, *given.next().unwrap());
                 }
             }
             let game = save.playing.unwrap();
-            assert_eq!((named(&game), game.commands), (named(&whole), whole.commands.clone()));
+            assert_eq!((game.state(), &game.commands), (whole.state(), &whole.commands));
         }
     }
 
     #[test]
     fn each_person_is_told_what_was_lost_since_their_own_turn() {
         let (given, _) = played();
-        let (mut game, mut given) = (three().playing.unwrap(), given.into_iter());
-        let (mut told, mut before) = ([0; 4], [None, None]);
+        let (mut game, mut given) = (three(2).playing.unwrap(), given.into_iter());
+        let (mut told, mut before) = ([0; 4], [None, None, None, None]);
         while game.winner().is_none() {
-            if let Some(side) = game.rests() {
-                let names = game.state().clone();
-                game.sit();
-                assert_eq!(called(game.state(), PLAYER), side);
-                assert_eq!(named(&game), names, "each side is where it was");
-                // What was theirs when they gave the device away and is not now.
-                let own = |state: &State, at: usize| state.tiles[at].side == Some(side);
-                if let Some(last) = before[usize::from(side != PLAYER)].as_ref() {
-                    for at in (0..names.tiles.len()).filter(|at| own(last, *at) && !own(&names, *at)) {
-                        assert!(game.lost().land.contains(&at), "{at} of {side:?}");
-                        told[side as usize] += 1;
-                    }
+            if game.rival().is_some() {
+                continue;
+            }
+            let me = called(game.state(), PLAYER);
+            let state = named(&game);
+            let own = |state: &State, at: usize| state.tiles[at].side == Some(me);
+            if let Some(last) = before[me as usize].take() {
+                for at in (0..state.tiles.len()).filter(|at| own(&last, *at) && !own(&state, *at)) {
+                    assert!(game.lost().land.contains(&at), "{at} of {me:?}");
+                    told[me as usize] += 1;
                 }
             }
-            if game.rival().is_none() {
-                let holds = called(game.state(), PLAYER);
+            loop {
                 let command = given.next().unwrap();
                 if command == Command::End {
-                    before[usize::from(holds != PLAYER)] = Some(named(&game));
+                    before[me as usize] = Some(named(&game));
                 }
-                if command != Command::End || game.win().is_none() {
-                    game.send(command).unwrap();
+                give(&mut game, command);
+                if command == Command::End || game.winner().is_some() {
+                    break;
                 }
             }
         }
         assert!(told[Side::Red as usize] > 0 && told[Side::Green as usize] > 0, "{told:?}");
+    }
+
+    #[test]
+    fn two_rivals_of_a_match_play_at_different_levels() {
+        let level = Free { size: 5, rivals: 2, sharp: 2, planet: 471 }.level();
+        let seats = vec![Seat::Person, Seat::Rival(1), Seat::Rival(3)];
+        let game = Match::with(&level, Terms { seats, ..Terms::default() });
+        let text = Save { playing: Some(game), ..Save::default() }.to_string();
+        assert!(text.contains(&format!("match {} seats person/1/3\n", level.id)), "{text}");
+        let game = Save::read(&text, &[]).playing.unwrap();
+        let logics: Vec<_> = game.rivals.iter().map(|rival| (rival.side, rival.logic)).collect();
+        assert_eq!(logics, [(Side::Yellow, Logic::Random), (Side::Green, Logic::Greedy)]);
+        for seats in ["person/1", "1/2/3", "person/4/1", "person/1/"] {
+            let text = format!("match {} seats {seats}\n.\n", level.id);
+            assert!(Save::read(&text, &[]).playing.is_none(), "{seats}");
+        }
     }
 }

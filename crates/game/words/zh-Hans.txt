@@ -238,7 +238,7 @@ dear.ore: 要{price}块矿石，你有{ore}块。
 dear.energy: 要{price}点能量，你有{energy}点。
 
 turn.theirs: 对手正在行动。
-over.text: 轮到你了
+turn.name: 轮到{side}
 climbs.name: 价格上涨
 climbs.text: 下一座{thing}要{price}块矿石。每多一座，就贵1块。
 climbs.text thing=unit: 下一支{thing}要{price}块矿石。每多一支，就贵1块。

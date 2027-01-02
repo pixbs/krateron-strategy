@@ -234,7 +234,7 @@ dear.energy: {price} enerji ister, sende {energy} var.
 
 # News of the match.
 turn.theirs: Sıra rakipte.
-over.text: Sıra sende
+turn.name: Sıra: {side}
 climbs.name: Fiyat artıyor
 climbs.text: Sonraki {thing} {price} cevher. Sendeki her {thing} 1 ekler.
 starves.name: Enerji yetmiyor

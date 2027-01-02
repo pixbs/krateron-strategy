@@ -318,9 +318,9 @@ dear.energy: Costs {price} energy, you have {energy}.
 
 # News of the match.
 turn.theirs: They move now.
-# Several people play on one device. Between two turns the planet is hidden, and under the name of a side, `side.blue`,
-# large, stands this, to whoever plays it. Room: 200 pixels.
-over.text: It is your turn
+# Several people play on one device, and the turn of this one begins: the name of a plate. {side}: `side.blue`. Room: 104
+# pixels, 2 rows.
+turn.name: {side}'s turn
 climbs.name: Prices climb
 climbs.text: The next {thing} costs {price} ore. Each one you have adds 1.
 climbs.text thing=panels: The next {thing} cost {price} ore. Each one you have adds 1.

@@ -10,7 +10,7 @@ use rules::{Command, Side, Skill, TileId, learnable, planets, skill_price};
 use super::Play;
 use super::hand::{self, Hand, RED};
 use super::hud::{Zones, sprite};
-use crate::match_::{Match, PLAYER};
+use crate::match_::{Match, PLAYER, colour};
 use crate::place::{Main, Row, places};
 use crate::scenes::Scene;
 use crate::shown::Shown;
@@ -637,7 +637,7 @@ impl Tree {
         let sides = rivals(game, skill);
         let left = x + wide / 2 + 3 - 8 * sides.len() as i32;
         for (place, side) in sides.into_iter().enumerate() {
-            bar::stone(picture, [left + place as i32 * 8, top - 10, 7, 9], Some(side as u8));
+            bar::stone(picture, [left + place as i32 * 8, top - 10, 7, 9], Some(colour(game.state(), side)));
         }
     }
 }

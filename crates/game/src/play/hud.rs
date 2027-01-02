@@ -18,7 +18,7 @@ use super::hand::{Hand, sells};
 use super::lesson::Leads;
 use super::stage::Stage;
 use super::{Play, skills};
-use crate::match_::{Match, PLAYER, knows_energy};
+use crate::match_::{Match, PLAYER, colour, knows_energy};
 use crate::place::{Main, Places, Row, THINGS, places};
 use crate::scenes::Scene;
 use crate::words::{Named, named, word};
@@ -495,7 +495,7 @@ impl View<'_> {
             let bar = Bar { circle, parts, goals, cut, border };
             bar.draw(picture, |x, y| stage.is_sky([x, y]));
         };
-        let mine = Some(PLAYER as u8);
+        let mine = Some(colour(state, PLAYER));
         let fills = |wanted: i32, comes: i32| {
             let part = f64::from(comes.max(0)) / f64::from(wanted);
             ([(part, mine)], [(1.0, mine.filter(|_| comes >= wanted))])
@@ -515,10 +515,10 @@ impl View<'_> {
                 let counts = super::rival::counts(state).map(|(side, _)| side);
                 for side in rivals() {
                     end += own(side);
-                    parts.push((end, Some(side as u8)));
+                    parts.push((end, Some(colour(state, side))));
                     // A rival who has enough has a line of his own, counted from his end.
                     if counts == Some(side) {
-                        goals.push((end - goal, Some(side as u8)));
+                        goals.push((end - goal, Some(colour(state, side))));
                     }
                 }
                 // Two are told apart by their ends of the bar, more of them by their cuts too.

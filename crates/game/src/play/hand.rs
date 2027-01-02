@@ -8,7 +8,7 @@ use rules::{
 
 use super::Play;
 use super::hud::{Chosen, MOST, Press, View, Way};
-use crate::match_::{Match, PLAYER, Ways, knows};
+use crate::match_::{Match, PLAYER, Ways, colour, knows};
 use crate::scenes::Scene;
 
 #[derive(Default)]
@@ -163,12 +163,12 @@ impl Hand {
 
     pub fn marks(&self, game: &Match) -> Marks {
         let named = self.focus.or(self.named);
-        let mut marks = Marks { side: PLAYER as u8 + 1, named, ..Marks::default() };
+        let mut marks = Marks { side: colour(game.state(), PLAYER) + 1, named, ..Marks::default() };
         match self.chosen {
             Some(Chosen::Unit(at)) => {
                 marks.chosen = Some(at);
                 if let Some((_, side, ways)) = self.unit(game) {
-                    marks.side = side as u8 + 1;
+                    marks.side = colour(game.state(), side) + 1;
                     marks.reach = [&ways.claim[..], &ways.fight, &ways.walk].concat();
                 }
             }
