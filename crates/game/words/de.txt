@@ -437,10 +437,12 @@ gift.free: Frei
 gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
 gift.sharp: Schlau
+gift.end: Alle
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
 gift-text.sharp: Die schlausten Gegner im freien Spiel.
+gift-text.end: Einheiten und Gebäude aller Völker, im Shop.
 
 # THE END of a match
 end.name: {planet}|gehört {side}

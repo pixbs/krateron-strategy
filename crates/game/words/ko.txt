@@ -420,10 +420,12 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
 end.name: {planet},|{side}이 차지

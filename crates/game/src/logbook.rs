@@ -86,9 +86,10 @@ fn line(save: &Save, who: Figure) -> &'static str {
     now.map_or("", |(_, line)| line)
 }
 
-/// The peoples in the order of the store. Its last shelf has colours and belongs to nobody.
+/// The peoples in the order of the store. The shelf with the colours belongs to nobody, and that of the end to all.
 fn peoples() -> Vec<Shelf> {
-    shelves(&WARES).into_iter().filter(|shelf| !shelf.galaxy.is_empty()).collect()
+    let is_people = |shelf: &Shelf| !shelf.galaxy.is_empty() && shelf.race() != Race::Every;
+    shelves(&WARES).into_iter().filter(is_people).collect()
 }
 
 /// Whether the player was on a planet of its galaxy.
@@ -100,7 +101,7 @@ fn has_seen(save: &Save, people: &Shelf) -> bool {
 /// One sentence about a people.
 fn sentence(race: Race) -> &'static str {
     match race {
-        Race::Basalt => word!("logbook.basalt"),
+        Race::Basalt | Race::Every => word!("logbook.basalt"),
         Race::Keep => word!("logbook.keep"),
         Race::Saucer => word!("logbook.saucer"),
         Race::Tether => word!("logbook.tether"),

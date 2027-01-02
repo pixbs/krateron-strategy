@@ -483,10 +483,12 @@ gift.free: Libre
 gift.size-6: Tamaño 6
 gift.rivals-3: 3 rivales
 gift.sharp: Astucia 3
+gift.end: Todos
 gift-text.free: Planetas sin nombre.
 gift-text.size-6: Tamaño 6 en juego libre.
 gift-text.rivals-3: Un tercer rival en juego libre.
 gift-text.sharp: Los rivales más astutos en juego libre.
+gift-text.end: Unidades y edificios de todos los pueblos, en la tienda.
 
 # THE END of a match, on a receipt. `te pertenece`, as the names of planets are he and she.
 end.name: {planet}|es {side}
