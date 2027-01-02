@@ -17,7 +17,7 @@
 #   again           ещё раз (the planet), ещё ход (the skill)
 #   eat, feed       ест, кормит: the pictures of the game stay
 #
-# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант. The galaxies are the rocks: ru-story.txt.
+# Names: Кольцо, Капюшон, Машина, Чиновник, Дама, Комендант, Сирена, Рыцарь, Пилот. The galaxies are the rocks: ru-story.txt.
 #
 # The player is «ты» and has no past tense that tells a man from a woman. Keys are infinitives.
 
@@ -251,6 +251,11 @@ dear.energy: Нужно {price} энергии, у тебя {energy}.
 
 # News of the match.
 turn.theirs: Их ход.
+turn.name side=red: Ходят красные
+turn.name side=yellow: Ходят жёлтые
+turn.name side=green: Ходят зелёные
+turn.name side=blue: Ходят синие
+turn.name: {side} ходят
 climbs.name: Цены растут
 climbs.text: Следующий {thing} стоит {price} руды. Каждый твой добавляет 1.
 climbs.text thing=panels: Следующие {thing} стоят {price} руды. Каждые твои добавляют 1.
@@ -476,6 +481,7 @@ end.name side=red: {planet}|за тобой
 end.name side=yellow: {planet}:|победа жёлтых
 end.name side=green: {planet}:|победа зелёных
 end.name side=blue: {planet}:|победа синих
+end.won: {side}|победили
 end.turns: Ходы
 end.units-lost: Потеряно отрядов
 end.bases-lost: Потеряно баз
@@ -620,6 +626,9 @@ who.officer: Чиновник
 who.ticket: Чиновник
 who.lady: Дама
 who.commander: Комендант
+who.siren: Сирена
+who.knight: Рыцарь
+who.pilot: Пилот
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

@@ -6,6 +6,7 @@
 #   Hood       Cappuccio, he. His cloak is "mantello"
 #   Machine    Macchina, "lei"        Officer    Impiegato, at a counter too
 #   Lady       Signora                Commander  Comandante
+#   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
 # The galaxies, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
@@ -266,6 +267,7 @@ dear.ore: Costa {price} di minerale, tu hai {ore}.
 dear.energy: Costa {price} di energia, tu hai {energy}.
 
 turn.theirs: Ora tocca a loro.
+turn.name: Tocca ai {side}
 climbs.name: I prezzi salgono
 climbs.text: La prossima {thing} costa {price} di minerale. Ognuna che hai aggiunge 1.
 climbs.text thing=panels: I prossimi {thing} costano {price} di minerale. Ognuno che hai aggiunge 1.
@@ -427,6 +429,7 @@ gift-text.sharp: I rivali più astuti nel gioco libero.
 
 end.name: {planet}|è in mano ai {side}
 end.name side=red: {planet}|è in mano tua
+end.won: I {side}|hanno vinto
 end.turns: Turni
 end.units-lost: Unità perse
 end.bases-lost: Basi perse
@@ -544,6 +547,9 @@ who.officer: Impiegato
 who.ticket: Impiegato
 who.lady: Signora
 who.commander: Comandante
+who.siren: Sirena
+who.knight: Cavaliere
+who.pilot: Pilota
 
 said.unit: unità, grado {rank}
 said.free: libera
