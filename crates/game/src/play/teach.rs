@@ -347,11 +347,14 @@ impl Teach {
             if rests(moment) {
                 return None;
             }
-            // Who was here before hears something else.
+            // Who was here before hears something else, but who asked for every talk or for all anew hears the first one.
             let has = |word: &str| here.says.iter().any(|say| say.moment == word);
+            let anew = shared.save.unheard.is_some()
+                && !shared.save.heard.contains(&Moment::Start.key(level.id, None));
+            let greets = shared.save.has_won(level) && shared.save.retold().is_none() && !anew;
             let instead = match moment {
                 Moment::Start if game.is_hard() => Some("hardstart").filter(|word| has(word)),
-                Moment::Start if shared.save.has_won(level) => Some("again").filter(|word| has(word)),
+                Moment::Start if greets => Some("again").filter(|word| has(word)),
                 _ => None,
             };
             let word = instead.unwrap_or(moment.word());
@@ -952,7 +955,7 @@ mod tests {
         let known = Seat::new(Play::start(900, true), Some("best 900 90\nheard hardstart900 ore\n"), level());
         assert_eq!(known.words(), None);
         let visit = story::visit(&level().unwrap(), Race::Basalt);
-        assert_eq!(visit, said("visit").map(|words| format!("Ring: {words}")));
+        assert_eq!(visit, said("visit"));
     }
 
     #[test]
@@ -996,7 +999,7 @@ mod tests {
 
     #[test]
     fn who_has_heard_it_all_sees_nothing_of_him() {
-        for saved in [HEARD, "best 31 100\nheard warn energy dark base skill founds poor\n"] {
+        for saved in [HEARD, "best 31 100\nheard again31 warn energy dark base skill founds poor\n"] {
             let mut seat = Seat::new(Play::start(31, false), Some(saved), None);
             seat.pass(QUIET);
             seat.claim();
@@ -1120,7 +1123,8 @@ mod tests {
 
     #[test]
     fn a_won_planet_tells_all_again_in_each_match_but_not_after_a_break() {
-        let won = format!("best 31 100\nhard 31 100\n{HEARD}");
+        let won =
+            format!("best 31 100\nhard 31 100\n{}", HEARD.replace("start31", "start31 again31 hardstart31"));
         let told = |saved: &str, play: Play| {
             let mut seat = Seat::new(play, Some(saved), None);
             seat.go_on();
@@ -1131,8 +1135,9 @@ mod tests {
             let words: Vec<_> = seat.told.into_iter().map(|(_, words)| words).collect();
             (words, seat.shared.save.to_string())
         };
-        let all = [words("start"), words("claim")].concat();
         for hard in [false, true] {
+            // The second visit has a first talk of its own.
+            let all = [words(if hard { "hardstart" } else { "start" }), words("claim")].concat();
             let start = || Play::start(31, hard);
             assert!(told(&won, start()).0.is_empty());
             let (first, saved) = told(&format!("{won}talks every\n"), start());
@@ -1149,16 +1154,15 @@ mod tests {
     fn a_won_planet_begins_with_its_first_talk_when_all_come_anew() {
         let mut shared = Shared::new(Some(&format!("best 31 100\n{HEARD}")));
         shared.save.unhear();
-        for hears in [true, false] {
+        // Then who lives there greets him, once.
+        for hears in [words("start"), words("again"), Vec::new()] {
             let saved = shared.save.to_string();
             shared = Shared::new(Some(&saved));
             begin(&mut shared, 31, false, false);
             let mut teach = Teach::of(&shared);
             let speech = teach.speech(&shared);
-            assert_eq!(
-                speech.as_ref().map(|speech| speech.pages.len()),
-                hears.then_some(words("start").len())
-            );
+            let said = speech.iter().flat_map(|speech| &speech.pages).map(|page| page.words.clone());
+            assert_eq!(said.collect::<Vec<_>>(), hears);
             if let Some(speech) = speech {
                 teach.heard(&mut shared, speech);
             }

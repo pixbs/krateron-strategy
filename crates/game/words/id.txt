@@ -450,7 +450,7 @@ week.best: Skor terbaikmu pekan ini: {score}
 week.last: Skor terbaikmu pekan lalu: {score}
 week.new: Planet pengembara, sama untuk semua
 week.a-day: Coba sekali sehari. Skor terbaik yang dihitung.
-week.ends: Sedang melintas. Pergi dalam {days} hari.
+week.ends: Pergi dalam {days} hari.
 week.next: Bisa coba lagi dalam {hours} jam.
 week.open ago=0: Percobaan hari ini belum selesai.
 week.open ago=1: Percobaan kemarin belum selesai.

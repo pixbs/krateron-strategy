@@ -554,9 +554,9 @@ week.best: Твій рекорд цього тижня: {score}
 week.last: Твій рекорд минулого тижня: {score}
 week.new: Мандрівна планета, одна на всіх
 week.a-day: Одна спроба на день. Зараховується найкраща.
-week.ends days=one: Пролітає повз нас. Зникне через {days} день.
-week.ends days=few: Пролітає повз нас. Зникне через {days} дні.
-week.ends: Пролітає повз нас. Зникне через {days} днів.
+week.ends days=one: Зникне через {days} день.
+week.ends days=few: Зникне через {days} дні.
+week.ends: Зникне через {days} днів.
 week.next hours=one: Наступна спроба через {hours} годину.
 week.next hours=few: Наступна спроба через {hours} години.
 week.next: Наступна спроба через {hours} годин.

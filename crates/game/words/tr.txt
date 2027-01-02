@@ -443,8 +443,8 @@ week.best: Bu haftaki rekorun: {score}
 week.last: Geçen haftaki rekorun: {score}
 week.new: Gezgin bir gezegen, herkese aynı
 week.a-day: Günde tek deneme. En iyi puan geçerli.
-week.ends days=one: Buradan geçiyor. {days} gün sonra gidiyor.
-week.ends: Buradan geçiyor. {days} gün sonra gidiyor.
+week.ends days=one: {days} gün sonra gidiyor.
+week.ends: {days} gün sonra gidiyor.
 week.next hours=one: Yeni deneme {hours} saat sonra.
 week.next: Yeni deneme {hours} saat sonra.
 week.open ago=0: Bugünkü denemen hâlâ sürüyor.

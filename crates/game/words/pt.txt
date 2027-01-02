@@ -478,8 +478,8 @@ week.best: Seu recorde desta semana: {score}
 week.last: Seu recorde da semana passada: {score}
 week.new: Um planeta errante, o mesmo para todo mundo
 week.a-day: Uma tentativa por dia. Vale a melhor pontuação.
-week.ends days=one: Está de passagem. Vai embora em {days} dia.
-week.ends: Está de passagem. Vai embora em {days} dias.
+week.ends days=one: Vai embora em {days} dia.
+week.ends: Vai embora em {days} dias.
 week.next hours=one: Próxima tentativa em {hours} hora.
 week.next: Próxima tentativa em {hours} horas.
 week.open ago=0: A tentativa de hoje ainda está aberta.

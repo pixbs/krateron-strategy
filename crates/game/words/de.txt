@@ -476,8 +476,8 @@ week.best: Dein Rekord diese Woche: {score}
 week.last: Dein Rekord letzte Woche: {score}
 week.new: Ein Wanderplanet, derselbe für alle
 week.a-day: Ein Versuch am Tag. Die beste Punktzahl zählt.
-week.ends days=one: Er zieht vorbei. In {days} Tag ist er fort.
-week.ends: Er zieht vorbei. In {days} Tagen ist er fort.
+week.ends days=one: In {days} Tag ist er fort.
+week.ends: In {days} Tagen ist er fort.
 week.next hours=one: Nächster Versuch in {hours} Stunde.
 week.next: Nächster Versuch in {hours} Stunden.
 week.open ago=0: Der Versuch von heute ist noch offen.

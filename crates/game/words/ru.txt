@@ -547,9 +547,9 @@ week.best: Твой рекорд этой недели: {score}
 week.last: Твой рекорд прошлой недели: {score}
 week.new: Блуждающая планета, одна на всех
 week.a-day: Одна попытка в день. В зачёт идёт лучшая.
-week.ends days=one: Пролетает мимо. Исчезнет через {days} день.
-week.ends days=few: Пролетает мимо. Исчезнет через {days} дня.
-week.ends: Пролетает мимо. Исчезнет через {days} дней.
+week.ends days=one: Исчезнет через {days} день.
+week.ends days=few: Исчезнет через {days} дня.
+week.ends: Исчезнет через {days} дней.
 week.next hours=one: Новая попытка через {hours} час.
 week.next hours=few: Новая попытка через {hours} часа.
 week.next: Новая попытка через {hours} часов.

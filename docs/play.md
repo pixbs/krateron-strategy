@@ -352,9 +352,9 @@ say midway2 ring thinking
 | Moment, `say` | When |
 |---|---|
 | `midway`, `midway2`, `midway3` | with the first, the second and the third `when` of the planet. The planet turns to the place first |
-| `again` | in place of `start` on a planet that was won. None: `start` |
+| `again` | in place of `start` on a planet that was won, once. None: `start`. Who has Talks at every visit, or asked for all talks anew and has not heard the first one since, hears `start` |
 | `hardstart` | in place of `start` on the second visit, which is hard: why there is trouble again. No `hard` before it. None: `start` |
-| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters |
+| `visit` | in place of the card of a planet that was won: one line by who lives there, two rows of 30 letters. No name stands before it: a row is as long as the room on a lying phone |
 
 - New planets have new numbers, 31 to 52. **The 23 levels of 1.1 stay in `campaign.txt`**, so that an old save opens and an old match goes on. Nobody sees them on the map.
 - A match keeps what red had found when it began. So it plays the same again.
