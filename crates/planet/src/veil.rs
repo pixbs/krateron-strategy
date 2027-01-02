@@ -91,16 +91,16 @@ impl Veil {
 
     /// From dark to light: what lies lowest, the body, what the light catches.
     fn tones(&self, home: Home) -> [Colour; 3] {
-        use Colour::{Dusk, Frost, Glacier, Night, Pale, Shade, Snow, Steel};
+        use Colour::{Dusk, Frost, Night, Pale, Shade, Snow, Steel};
         match (self.cloth, home) {
             // never the tone of the sky, of the water or of land that was seen before
             (Cloth::Dark, Home::Lava | Home::Moor) => [Shade, Night, Night],
             (Cloth::Dark, _) => [Dusk, Shade, Shade],
             (Cloth::Cloud, Home::Lava) => [Dusk, Steel, Pale],
-            (Cloth::Cloud, Home::Moor) => [Steel, Frost, Snow],
+            (Cloth::Cloud, Home::Moor) => [Shade, Frost, Snow],
             (Cloth::Cloud, _) => [Steel, Pale, Frost],
-            (Cloth::Dust, Home::Lava) => [Glacier, Frost, Snow],
-            (Cloth::Dust, Home::Moor) => [Steel, Frost, Snow],
+            (Cloth::Dust, Home::Lava) => [Dusk, Frost, Snow],
+            (Cloth::Dust, Home::Moor) => [Shade, Frost, Snow],
             (Cloth::Dust, _) => [Steel, Pale, Frost],
             (Cloth::Off, _) => [Night; 3],
         }

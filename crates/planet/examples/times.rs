@@ -354,7 +354,8 @@ fn fog() {
         for (zoom, view) in [(0., "whole"), (1., "near ")] {
             let stands: Vec<Stand> =
                 manned().sites.iter().map(|s| Stand { kind: s.kind, side: s.side, unit: s.unit }).collect();
-            let line = [Cloth::Off, Cloth::Dark, Cloth::Cloud, Cloth::Dust].map(|cloth| {
+            // in turns, for others work on the machine, too
+            let mut globes = [Cloth::Off, Cloth::Dark, Cloth::Cloud, Cloth::Dust].map(|cloth| {
                 let mut globe = Globe::at_home(home, 4, stands.clone(), Looks::default());
                 let known = |id: usize| match globe.up(id).z {
                     z if z > 0.93 => Known::Seen,
@@ -363,18 +364,21 @@ fn fog() {
                 };
                 let tiles = (0..stands.len()).map(known).collect();
                 globe.veil(Veil { cloth, tiles });
-                let mut best = [f64::MAX; 2];
-                for beat in 0..40_u8 {
+                (cloth, globe, [f64::MAX; 2])
+            });
+            for beat in 0..120_u8 {
+                for (_, globe, best) in &mut globes {
                     for (k, best) in best.iter_mut().enumerate() {
                         let view = |aside: f64| View { lon: aside, lat: -5., zoom };
-                        globe.paint(view(if k == 0 { 2. } else { 0. }), FRAME, f32::from(beat) / 12., true, false);
+                        let time = f32::from(beat) / 12.;
+                        globe.paint(view(if k == 0 { 2. } else { 0. }), FRAME, time, true, false);
                         let start = outside::now();
-                        std::hint::black_box(globe.paint(view(0.), FRAME, f32::from(beat + 1) / 12., true, false));
+                        std::hint::black_box(globe.paint(view(0.), FRAME, time + 0.08, true, false));
                         *best = best.min(outside::now() - start);
                     }
                 }
-                format!("| {cloth:?} turns {:.2}, rests {:.2} ", best[0], best[1])
-            });
+            }
+            let line = globes.map(|(cloth, _, best)| format!("| {cloth:?} turns {:.2}, rests {:.2} ", best[0], best[1]));
             outside::say(&format!("n4 {view} fog on {home:?} {}", line.concat()));
         }
     }
