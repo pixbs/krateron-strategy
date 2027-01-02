@@ -1,0 +1,103 @@
+# White shell, the white period
+# `Casa` is the home here. So nobody says it for a tile in these talks: `terra`.
+# Ring says `ela` or `a rival`: `a Senhora` sounds like "you" to a woman.
+galaxy.opal: Opala
+galaxy.opal.loss.1.lady: Ah. Branco de novo. Que sossego.
+
+planet.88: Vernissage
+planet.88.card: Ela pinta a casa dos outros|e pergunta o que você acha.
+planet.88.start.1.lady: Que bom que vieram. A coluna preta de vocês fez de mim uma artista. Agora pinta-se. Esta casa é a minha primeira obra.
+planet.88.start.2.ring: A casa não é dela. Os donos passam o ano fora e só deixaram a chave com o povo dela.
+planet.88.start.3.lady: Estava tudo verde. Já começamos a resolver isso. O que me dizem?
+planet.88.start.4.hood: Nunca diz nada. É normal.
+planet.88.start.5.lady: Entendo. Pouco branco. Têm razão. Faremos o lado de vocês também.
+planet.88.rival.1.ring: Os cogumelos se espalham pela terra livre e pela nossa. Na terra dela não nasce nada: ela tem a técnica Capina.
+planet.88.rival.2.ring: Terra coberta de cogumelos não alimenta ninguém. Limpe a nossa, ou tome a dela.
+planet.88.midway.1.lady: O lado de vocês. Todos aqueles cogumelos. Doía nos olhos, então mandou-se limpar.
+planet.88.midway.2.ring: Ela capinou a nossa terra, que voltou a nos alimentar. Gostamos, mas ela não precisa saber.
+planet.88.win.1.lady: Deixaram o verde. Todo ele.
+planet.88.win.2.lady: E nem uma palavra a respeito. Deixa-se a obra falar. Compreendo.
+planet.88.win.3.ring: Ela acha que você é artista.
+planet.88.win.4.hood: E é mesmo. Nunca disse uma palavra errada.
+planet.88.again.1.lady: Vieram ver de novo. Não mudou nada. Em obra acabada não se mexe.
+planet.88.hardstart.1.lady: Limpamos o lado de vocês enquanto estavam fora. Ele andava com um ar tão cansado.
+planet.88.hardstart.2.ring: Em troca, ela ficou com metade da nossa terra. E agora o povo dela ficou ganancioso.
+planet.88.visit.1.lady: Continua verde. Diz-se a todos|que é um manifesto.
+
+planet.89: Mais à esquerda
+planet.89.card: Sua base está no quadro dela.|Ela quer a base mais para lá.
+planet.89.start.1.lady: Esta casa tem um único defeito. A base de vocês. Está bem no meio do quadro.
+planet.89.start.2.lady: Um pouco mais para a esquerda bastaria. Nós cuidamos da mudança.
+planet.89.start.3.ring: Ela não tem como mudar uma base de lugar. Mas pode tomar a nossa. Aí surge outra, mais pobre, onde houver espaço na nossa terra.
+planet.89.start.4.ring: Duas unidades de patente 2 vêm por duas portas. Patente 2 não toma patente 2. Promova as nossas duas unidades onde estão.
+planet.89.midway.1.lady: Um pouco mais para a esquerda. Mais. Pronto. Aí.
+planet.89.midway.2.hood: Ficou melhor mesmo.
+planet.89.midway.3.ring: Capuz.
+planet.89.win.1.lady: Agora o quadro inteiro é de vocês. Vai se chamar: Base em verde.
+planet.89.win.2.ring: É uma base.
+planet.89.win.3.lady: Não se explica um título.
+planet.89.again.1.lady: A base de vocês continua no mesmo lugar. Preferiu-se virar as cadeiras.
+planet.89.hardstart.1.lady: Pensou-se melhor. Um pouco mais para a direita, afinal.
+planet.89.hardstart.2.ring: Desta vez são três unidades de patente 2, por três portas. Nós temos duas.
+planet.89.visit.1.lady: Base em verde. É a minha obra|que mais dá o que falar.
+
+planet.90: Zelador
+planet.90.card: Ela tem muita gente aqui.|Alguém planta às escondidas.
+planet.90.start.1.lady: Esta casa está quase pronta. Branco, da porta até a outra margem. Podem olhar.
+planet.90.start.2.ring: Os donos não vão reconhecer a casa. Guarde um canto verde. Mas a rival tem muita gente aqui, e bem alimentada.
+planet.90.start.3.hood: Então o que a gente faz?
+planet.90.start.4.ring: Tomamos a terra livre enquanto dá. Esta casa não está tão vazia quanto ela pensa.
+planet.90.midway.1.lady: Alguém plantou cogumelos no meu canto branco. Da noite para o dia. Em fila.
+planet.90.midway.2.ring: Ainda há uma máquina da casa aqui. Os jardineiros da rival arrancam o que nasce sozinho, não o que alguém planta.
+planet.90.midway.3.ring: A máquina planta a cada três turnos. Aí as brocas da rival param: sem minério, sem unidades novas. Essa é a hora.
+planet.90.midway2.1.lady: De novo! Enviou-se uma carta a essa máquina. Em linda caligrafia.
+planet.90.midway2.2.ring: Ela não sabe ler.
+planet.90.midway3.1.lady: Agora ela plantou no terraço.
+planet.90.midway3.2.hood: Gostei dela. É a única que trabalha aqui.
+planet.90.win.1.lady: Verde, da porta até a outra margem.
+planet.90.win.2.lady: Essa máquina trabalha à noite, não pergunta nada a ninguém e nunca assina. Há o que aprender com ela.
+planet.90.win.3.hood: Ela gostou da máquina.
+planet.90.win.4.lady: Não se disse isso.
+planet.90.again.1.lady: A máquina plantou de novo. Não se escreve mais a ela.
+planet.90.hardstart.1.lady: Encontrou-se o interruptor. A máquina não planta mais.
+planet.90.hardstart.2.ring: Ela se engana. Mas agora a máquina planta menos: a cada quatro turnos, e só a metade.
+planet.90.visit.1.lady: A máquina deixou um cogumelo|na minha porta. Está guardado.
+
+planet.91: Tinta fresca
+planet.91.card: Ela pinta o lado oculto de|branco. Seca em 3 turnos.
+planet.91.start.1.lady: Chegaram a tempo. Hoje é a vez do lado oculto. Inteiro, de uma só pincelada.
+planet.91.start.2.hood: Inteiro?
+planet.91.start.3.lady: Não se pinta meio planeta. Por favor, não toquem em nada. Vai estar molhado.
+planet.91.start.4.ring: Os donos desta casa estão fora e não podem dizer que não. Então vamos tocar, sim.
+planet.91.midway.1.lady: Pronto. Branco até a outra margem. Seca em três turnos. Depois, fica assim.
+planet.91.midway.2.ring: O lado oculto é dela, e com isso ela vence em 3 turnos. Ainda não há nenhuma unidade dela lá. Retome esse lado.
+planet.91.win.1.lady: Pegadas. Por todo o lado oculto. Na tinta fresca.
+planet.91.win.2.hood: Não são minhas.
+planet.91.win.3.lady: Elas terminam onde vocês estão.
+planet.91.win.4.hood: Eu andei de costas.
+planet.91.again.1.lady: Já secou. Pode-se pisar. Ainda assim, seria preferível que não pisassem.
+planet.91.hardstart.1.lady: Uma segunda demão. Desta vez ninguém pisa. Há guardas a postos.
+planet.91.hardstart.2.ring: Quatro unidades dela vão estar no lado oculto quando ele ficar branco. E seca em 2 turnos.
+planet.91.visit.1.lady: As pegadas ficam. Mandou-se|pôr uma moldura em volta.
+
+planet.92: Tudo em branco
+planet.92.card: Está tudo branco. Amanhã ela|assina. Uma luz está acesa.
+planet.92.start.1.lady: A última. Branca de polo a polo. Amanhã assina-se.
+planet.92.start.2.ring: Ainda há uma luz acesa nesta casa. Alguém deixou assim, caso os donos voltassem.
+planet.92.start.3.lady: Pintou-se em volta. Não havia jeito de apagar.
+planet.92.start.4.ring: Se a rival tomar mais um pouco de terra e segurar por 3 turnos, ela vence. Retome o que ela tomar. O ano acaba no turno 6.
+planet.92.midway.1.ring: A luz. Eles voltaram para casa.
+planet.92.midway.2.lady: Chegaram cedo. Não está pronto. Esperem lá fora, por favor.
+planet.92.midway.3.ring: Eles nem reparam nela. Veem um campo em branco. Então plantam.
+planet.92.win.1.lady: Verde. Através do meu branco. Por toda parte.
+planet.92.win.2.lady: Verde sobre branco. Nunca se viu isso.
+planet.92.win.3.lady: É a minha fase verde. Começou hoje. Planejou-se assim.
+planet.92.win.4.ring: Claro.
+planet.92.win.5.lady: Os meus jardineiros não deixavam nascer uma só planta na minha terra. Não são mais necessários. Podem levar.
+planet.92.win.6.ring: Essa é a técnica Capina: na sua terra não nasce mais nada silvestre, nem cogumelo nem agulha. Agora você pode aprender.
+planet.92.win.7.hood: E eu, onde fico na fase verde?
+planet.92.win.8.lady: Atrás de um cogumelo.
+planet.92.again.1.lady: Vieram pela fase verde. Está por toda parte. Não há como não ver.
+planet.92.hardstart.1.lady: Uma segunda fase branca. Os donos viajaram de novo. Pediu-se que fossem.
+planet.92.hardstart.2.ring: Desta vez eles voltam mais tarde, no turno 8. E falta ainda menos terra para a rival vencer.
+planet.92.visit.1.lady: Verde sobre branco. Todos me|perguntam como tive a ideia.

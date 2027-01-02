@@ -1,0 +1,91 @@
+# Saucer.
+galaxy.mica: Mica
+galaxy.mica.loss.1.machine: Lumière trouvée, couleur rouge. Lumières éteintes. Ordre exécuté. Bonne nuit.
+
+planet.62: La fenêtre
+planet.62.card: Une lumière est encore allumée,|au cas où. Plus pour longtemps.
+planet.62.start.1.machine: Une lumière est allumée. Motif : quelqu’un pourrait rentrer.
+planet.62.start.2.machine: Ordre trouvé : éteindre les lumières. Ordre en cours. Temps restant pour cette lumière : 5 tours.
+planet.62.start.3.hood: Alors annule l’ordre.
+planet.62.start.4.machine: Pour annuler l’ordre : utiliser l’interrupteur. L’interrupteur n’est pas perdu. Emplacement de l’interrupteur : inconnu.
+planet.62.start.5.machine: Nouvelle lumière trouvée. Couleur : rouge. Ordre : éteindre les lumières. Équipe envoyée.
+planet.62.start.6.ring: Gardons cette lumière. Mais elle nourrit deux hauts bastions : la colline est fermée pendant 5 tours. Et l’équipe vient nous éteindre.
+planet.62.midway.1.machine: Lumières éteintes. Ordre exécuté. Bien.
+planet.62.midway.2.machine: Les bastions signalent : pas de lumière. Motif : lumières éteintes. L’ordre était : éteindre les lumières. Bien.
+planet.62.midway.3.ring: Elle n’a plus de panneaux, et plus aucun bastion ne nous arrête. Maintenant, prends la colline.
+planet.62.win.1.machine: Lumière éteinte. Quelqu’un pourrait rentrer et ne rien voir.
+planet.62.win.2.ring: Il reste des lumières sur les prochaines planètes. Plus pour longtemps. On va l’aider à chercher son interrupteur.
+planet.62.win.3.machine: Objet trouvé sous des panneaux éteints : plein soleil. Les panneaux donnent alors 3 d’énergie. À emporter. Motif : besoin de lumière.
+planet.62.win.4.hood: Elle nous a fait un cadeau. Je crois qu’elle nous aime bien.
+planet.62.win.5.machine: Objet inconnu trouvé. Forme : cape. Ce n’est pas l’interrupteur.
+planet.62.again.1.machine: La lumière était allumée. La lumière est éteinte. Les visiteurs sont les mêmes.
+planet.62.hardstart.1.machine: Lumière réparée. Lumière allumée.
+planet.62.hardstart.2.machine: Ordre en cours : éteindre les lumières. Temps restant : 8 tours.
+planet.62.hardstart.3.ring: Elle a réparé la lumière et gardé l’ordre. Cette fois, la colline est fermée pendant 8 tours.
+planet.62.visit.1.machine: Lumière : non. Visiteurs : oui.|Note : laisser porte ouverte.
+
+planet.63: La recherche
+planet.63.card: Remise, puits, caisse.|Elle n’y a pas encore regardé.
+planet.63.start.1.machine: Chercher l’interrupteur. Liste : remise, puits, caisse. Séquence : au choix.
+planet.63.start.2.machine: Règle de recherche : regarder 60 % d’une planète pendant 3 tours. Ensuite, l’objet est déclaré absent.
+planet.63.start.3.hood: Trouver des choses, c’est mon fort. Ce sont elles qui me trouvent.
+planet.63.start.4.machine: Cape fouillée. Trouvé : deux stylos. Aucun des deux n’est l’interrupteur.
+planet.63.start.5.ring: Trois endroits, chacun au bout d’une langue de terre. Dans chacun, il y a quelque chose. Elle ne sait pas quoi.
+planet.63.midway.1.machine: Remise fouillée. Trouvé : 5 de minerai. Ce n’est pas l’interrupteur. À garder.
+planet.63.midway2.1.machine: Puits fouillé. Trouvé : 6 d’énergie, un peu mouillée. Ce n’est pas l’interrupteur.
+planet.63.midway3.1.machine: Caisse ouverte. Trouvé : équipe, éteinte. L’équipe n’est plus éteinte.
+planet.63.midway3.2.hood: Referme. Referme la caisse.
+planet.63.midway3.3.machine: La caisse n’a pas de couvercle. Le couvercle est en service.
+planet.63.win.1.machine: Recherche terminée. Résultat : de la ficelle, encore de la ficelle, une note.
+planet.63.win.2.ring: Que dit la note ?
+planet.63.win.3.machine: La note dit : l’interrupteur n’est pas ici.
+planet.63.win.4.hood: Qui a écrit ça ?
+planet.63.win.5.machine: Auteur : cette machine. Date : inconnue. La note retourne à sa place.
+planet.63.again.1.machine: Chercher encore. Motif : les choses ont pu bouger. Les choses ne bougent pas.
+planet.63.hardstart.1.machine: Tout a été rangé. La règle dit : ranger les choses. La règle ne dit pas où.
+planet.63.hardstart.2.ring: La caisse n’est donc plus où elle était. Elle peut être juste à côté de nous, et son équipe est plus forte.
+planet.63.visit.1.machine: Remise : ficelle. Puits : idem.|Caisse ouverte. Note rangée.
+
+planet.64: Trois lampes
+planet.64.card: Trois lampes pour tes foreuses.|Elles s’éteignent une par une.
+planet.64.start.1.machine: Trois lampes trouvées. Toutes allumées. La recherche continue, sous une bonne lumière.
+planet.64.start.2.machine: Ordre en cours : éteindre les lumières. Lampe 1 : tour 3. Lampe 2 : tour 5. Lampe 3 : tour 7.
+planet.64.start.3.hood: Et après ?
+planet.64.start.4.machine: Après, la recherche continue, sous une mauvaise lumière.
+planet.64.start.5.ring: Ici, les lampes sont nos panneaux. Chacune nourrit une foreuse : 2 de minerai. Si elle s’éteint, notre territoire prend le relais.
+planet.64.midway.1.machine: Lampe 1 éteinte. Ordre exécuté. Deux lampes trouvées.
+planet.64.midway2.1.machine: Lampe 2 éteinte. Une lampe trouvée.
+planet.64.midway2.2.hood: Elle est obligée de les compter ?
+planet.64.midway3.1.machine: Lampe 3 éteinte. Aucune lampe trouvée. La recherche continue à tâtons.
+planet.64.midway3.2.ring: Il fait noir, maintenant. Ce qui nourrit nos foreuses, c’est notre territoire, et les panneaux qu’on construit nous-mêmes.
+planet.64.win.1.machine: Recherche terminée. Interrupteur non trouvé. Lampes : aucune.
+planet.64.win.2.hood: Tu pourrais arrêter de donner cet ordre.
+planet.64.win.3.machine: Impossible d’annuler l’ordre. Pour annuler l’ordre : utiliser l’interrupteur.
+planet.64.win.4.hood: Je savais qu’elle dirait ça.
+planet.64.win.5.machine: Cape fouillée. Trouvé : une cuillère. Ce n’est pas l’interrupteur. Propriétaire de la cuillère : inconnu.
+planet.64.again.1.machine: Trois lampes trouvées. Toutes éteintes. Le compte est bon.
+planet.64.hardstart.1.machine: Trois lampes réparées. Toutes allumées.
+planet.64.hardstart.2.machine: Avec l’entraînement, l’ordre va plus vite. Lampe 1 : tour 3. Lampe 2 : tour 4. Lampe 3 : tour 5.
+planet.64.visit.1.machine: Lampes : 0. Panneaux : rouges.|L’ordre n’est pas au courant.
+
+planet.65: La maison éteinte
+planet.65.card: Il fait noir. Sois la lumière :|22 d’énergie par tour.
+planet.65.start.1.machine: Dernière lumière éteinte. Quelqu’un pourrait rentrer et ne rien voir.
+planet.65.start.2.machine: La recherche de l’interrupteur continue. Lumière pour chercher : aucune.
+planet.65.start.3.hood: Je ne vois pas plus loin que le bout de ma visière.
+planet.65.start.4.ring: La lumière, on l’apporte. Là où on est, notre territoire brille. Ici, il n’y en a pas d’autre.
+planet.65.start.5.ring: Produis 22 d’énergie par tour, et la maison s’éclaire. Les équipes éteignent ce qu’elles voient : construis au fond de notre territoire.
+planet.65.midway.1.machine: Lumière trouvée. Source : pas une lampe. Couleur : rouge.
+planet.65.midway.2.machine: Lumière non commandée. Lumière allumée quand même.
+planet.65.win.1.machine: Maison éclairée. Source : visiteurs. Question : y a-t-il quelqu’un à la maison ?
+planet.65.win.2.ring: C’est à toi qu’elle le demande.
+planet.65.win.3.machine: Réponse trouvée. Il y a quelqu’un à la maison. Ordre annulé : éteindre les lumières. Motif : il n’y a plus de motif.
+planet.65.win.4.hood: Et l’interrupteur ?
+planet.65.win.5.machine: Interrupteur trouvé. Emplacement : sous le couvercle. Couvercle non fouillé. Motif : c’est le couvercle qui cherchait.
+planet.65.win.6.hood: Elle l’avait sur la tête depuis le début.
+planet.65.win.7.machine: Tête : inconnue. L’interrupteur ne sert plus. Les lumières restent allumées.
+planet.65.win.8.machine: La porte reste ouverte aussi. Motif : quelqu’un est rentré.
+planet.65.again.1.machine: Lumières allumées. Visiteurs connus. Prière d’entrer.
+planet.65.hardstart.1.machine: Essai annuel : lumières éteintes. Équipes non prévenues. Motif : c’est un essai.
+planet.65.hardstart.2.ring: Il fait donc noir de nouveau, et les équipes éteignent tout ce qui brille. Cette fois, c’est 26 d’énergie par tour.
+planet.65.visit.1.machine: Lumière : oui. Porte : ouverte.|Interrupteur : sans emploi.

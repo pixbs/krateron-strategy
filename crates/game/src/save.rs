@@ -96,6 +96,8 @@ pub struct Win {
     pub coins: u32,
     /// The word of what was found, if it is new: `Level::gives`.
     pub gives: Option<&'static str>,
+    /// The skills before it in its chain that came with it: their own galaxy was left out.
+    pub with: Vec<Skill>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -574,7 +576,7 @@ impl Save {
         let (id, par) = (level.id, played(level, game.is_hard()).par);
         let score = Score::of(&game, par);
         if id >= FREE {
-            return Some(Win { score, coins: 0, gives: None });
+            return Some(Win { score, coins: 0, gives: None, with: Vec::new() });
         }
         let open = |save: &Save| -> Vec<u32> {
             planets().iter().filter(|planet| save.is_open(planet)).map(|planet| planet.id).collect()
@@ -606,7 +608,9 @@ impl Save {
         let gives = self.given().into_iter().find(|word| {
             !given.contains(word) && word.parse().ok().is_none_or(|skill: Skill| !found.contains(&skill))
         });
-        Some(Win { score, coins: self.coins() - coins, gives })
+        let mut with = self.found();
+        with.retain(|skill| !found.contains(skill) && gives != Some(skill.to_string().as_str()));
+        Some(Win { score, coins: self.coins() - coins, gives, with })
     }
 }
 
@@ -1288,6 +1292,15 @@ mod tests {
             assert_eq!((read.best[&planet.id], read.hard[&planet.id]), (97, 100));
             assert_eq!(read.stands(planet).lost[0], 0, "as the best match left it");
         }
+    }
+
+    #[test]
+    fn a_win_names_the_skills_that_come_along() {
+        let mut moon = find(planets(), 78).unwrap().clone();
+        moon.first.winner = Some(PLAYER);
+        let mut save = Save { playing: Some(Match::start(&moon)), ..Save::default() };
+        let win = save.win(&moon).unwrap();
+        assert_eq!((win.gives, win.with), (Some("barter"), vec![Skill::Salvage]));
     }
 
     #[test]

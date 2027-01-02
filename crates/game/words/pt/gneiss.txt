@@ -1,0 +1,91 @@
+# Tether, a key office. A house is "imóvel": "casa" is a tile. Who is the tenant has the "contrato", a word without a gender.
+galaxy.gneiss: Gnaisse
+galaxy.gneiss.loss.1.officer: O imóvel fica com o outro formulário. Cabe recurso no prazo de quarenta anos.
+
+planet.97: Setor de chaves
+planet.97.card: Aqui o formulário errado vale.|Mas a chave abre o quê?
+planet.97.start.1.officer: Boas-vindas ao setor de chaves. Seu formulário, por favor.
+planet.97.start.2.ring: Só temos este. No último portão, o senhor disse que era o formulário errado.
+planet.97.start.3.officer: Para o portão, era. Aqui é o certo. Sua chave: uma fortaleza nas dunas, válida pelo ano da troca de moradia.
+planet.97.start.4.hood: Isto é uma fortaleza no musgo. E tem gente dentro.
+planet.97.start.5.officer: Com formulário válido. Vale o formulário 60-3: 60 por cento da terra por 3 turnos garantem o contrato. Sem contrato, não há devolução.
+planet.97.start.6.ring: Chave que não serve em porta nenhuma serve em outra coisa. Uma casa do tabuleiro tem fechadura: a dos cogumelos isolados.
+planet.97.rival.1.ring: As torres dele são portais. Uma unidade dele vai de uma torre à outra em uma só jogada. Fique de olho nas duas.
+planet.97.midway.1.officer: Sua chave serviu. Não no imóvel. No cofre do guichê 2.
+planet.97.midway.2.hood: Oito de minério.
+planet.97.midway.3.officer: Por favor, não comentem no guichê 2.
+planet.97.midway.1.hood: O cofre está vazio. Só deixaram um recibo.
+planet.97.win.1.officer: O contrato é de vocês. Agora já podem comunicar que o imóvel está errado.
+planet.97.win.2.ring: O imóvel está errado.
+planet.97.win.3.officer: Anotado. Por favor, testem a chave nos próximos planetas. Este ano as chaves estão todas um pouco trocadas.
+planet.97.again.1.officer: Bom dia. Vocês comunicaram que este imóvel está errado. O comunicado está em análise. Aguardem no imóvel, por favor.
+planet.97.hardstart.1.officer: Apareceu um terceiro formulário para este imóvel. É nosso, e é mais antigo.
+planet.97.hardstart.2.ring: O adversário começa com mais terra e com um terceiro portal. E o guichê 2 já esvaziou o cofre.
+planet.97.visit.1.officer: O imóvel não é seu. O contrato|é. Está tudo em ordem.
+
+planet.98: Expediente
+planet.98.card: Só uma porta, e ela tem grade.|Abre do turno 4 ao turno 6.
+planet.98.start.1.ticket: Guichê 3, chaves e imóveis. Estamos fechados. O expediente vai do turno 4 ao turno 6.
+planet.98.start.2.hood: Mas você está aí na minha frente.
+planet.98.start.3.ticket: Estamos fechados. Funcionários podem passar pela grade. O público aguarda do lado de fora.
+planet.98.start.4.ring: A torre dele fecha a única porta. As unidades dele passam por ela, as nossas não. Segure a nossa metade até o turno 4.
+planet.98.midway.1.ticket: O guichê 3 está aberto. Senha número 1, por favor.
+planet.98.midway.2.ring: A grade subiu. No turno 7 ela desce de novo, se não houver ninguém na porta.
+planet.98.midway.3.hood: Segurar porta com o pé é comigo mesmo.
+planet.98.midway.2.hood: Um turno só. Meu pé já está na porta.
+planet.98.midway2.1.ticket: Fim do expediente. A grade vai descer, a não ser que haja algo na porta. Isso seria contra o regulamento.
+planet.98.midway2.2.ring: Essa regra não existe. Eu li todas.
+planet.98.midway3.1.ticket: A grade emperrou. Vai ficar aberta. Para consertos existe um formulário. Já solicitamos o formulário.
+planet.98.win.1.ticket: O guichê é de vocês, e com ele o contrato de uma fortaleza no gelo. Desejam comunicar um imóvel errado?
+planet.98.win.2.ring: Sim.
+planet.98.win.3.ticket: Então retirem uma senha, por favor. Estamos na senha 12.
+planet.98.win.4.hood: Eu já tenho uma, do último portão. O número é um pouquinho mais alto.
+planet.98.again.1.ticket: Guichê 3. Estamos fechados. O horário vocês já conhecem.
+planet.98.hardstart.1.ticket: Novo horário: turno 5. Somente o turno 5. Estamos com falta de pessoal.
+planet.98.hardstart.2.ring: Um turno só. E o pessoal que sobrou aprendeu Patente 2.
+planet.98.visit.1.ticket: A grade continua emperrada.|O formulário está a caminho.
+
+planet.99: Favor testar a chave
+planet.99.card: Porta aberta. Mesmo assim,|a chave tem que ser testada.
+planet.99.start.1.officer: Uma fortaleza no brejo. Talvez seja esta. O teste da chave é obrigatório.
+planet.99.start.2.ring: A porta da frente está aberta. Para que uma chave?
+planet.99.start.3.officer: Porta aberta sem chave é uma irregularidade. A fechadura fica ali, nos painéis. Por favor.
+planet.99.start.4.ring: A chave tranca a frente para nós e abre os fundos, uma vez só. As unidades dele estão na frente. Mande antes uma das nossas aos fundos.
+planet.99.midway.1.officer: Serviu. A porta da frente está trancada, a dos fundos está aberta. Uma chave, duas fechaduras. Economizamos em chaves.
+planet.99.midway.2.hood: Nós estávamos na frente.
+planet.99.midway.3.officer: Então deem a volta, por favor. Funcionários ainda podem usar a porta da frente.
+planet.99.win.1.officer: O contrato é de vocês. É o imóvel certo?
+planet.99.win.2.ring: Ele fica num brejo. Na chave está escrito dunas.
+planet.99.win.3.officer: Brejo é duna depois da chuva. Temos um formulário que atesta isso.
+planet.99.win.4.ring: Quem escreveu esse formulário?
+planet.99.win.5.officer: O guichê 2. Fiquem com a chave, por favor. Talvez sirva no próximo imóvel.
+planet.99.again.1.officer: Bom dia. Usem a porta dos fundos, por favor. A da frente está trancada, como vocês bem sabem.
+planet.99.hardstart.1.officer: Mudamos a fechadura de lugar. Agora ela fica do lado de dentro, atrás da porta da frente. Por segurança.
+planet.99.hardstart.2.ring: Ou seja, só abre os fundos quem já entrou pela frente. E há unidades dele nas duas portas.
+planet.99.visit.1.officer: Frente trancada, fundos|abertos. Já consta nos autos.
+
+planet.100: A chave certa
+planet.100.card: Uma fortaleza nas dunas, e a|última chave do quadro.
+planet.100.start.1.officer: A última chave do quadro. Se esta não servir, acabaram as chaves. Para isso existe um formulário.
+planet.100.start.2.ring: Uma fortaleza nas dunas. Pela primeira vez, o terreno combina com o imóvel.
+planet.100.start.3.officer: Aqui também é o guichê 1. Este imóvel foi destinado a nós. Já enviamos a ordem de despejo a nós mesmos.
+planet.100.start.4.hood: E aí?
+planet.100.start.5.officer: Ainda não respondemos.
+planet.100.start.6.ring: Três torres fecham a muralha dele, sem nenhuma brecha. A fechadura fica nos painéis da frente. Tome essa casa, e a muralha se abre.
+planet.100.midway.1.officer: A fechadura principal. Só abre com a primeira chave, e essa está sumida desde a primeira visita de vocês à nossa estação.
+planet.100.midway.2.hood: É esta aqui? Ela brilhava. Eu ia devolver.
+planet.100.midway.3.ring: Capuz.
+planet.100.win.1.officer: Faltava uma chave. Gancho vazio não é permitido. Então passamos cada chave um gancho para a esquerda.
+planet.100.win.2.ring: Por isso toda chave abria o imóvel errado. Um ano inteiro.
+planet.100.win.3.officer: O quadro estava completo. Isso era o principal.
+planet.100.win.4.officer: Agora a chave certa está no gancho certo. O imóvel é de vocês, com todos os portais, até acabar o ano da troca.
+planet.100.win.5.ring: E quando acaba?
+planet.100.win.6.officer: Amanhã, ao meio-dia.
+planet.100.win.7.hood: Anel. Conta até dez.
+planet.100.win.8.ring: Comecei no primeiro guichê. Estou em 9.214.
+planet.100.win.9.officer: O uso dos portais continua com vocês: uma unidade vai de uma das suas torres a outra. É a técnica Portal. Nenhum formulário a revoga.
+planet.100.again.1.officer: Bom dia. Mãos onde possamos ver, por favor. Não é com você. É com o senhor de capa.
+planet.100.hardstart.1.officer: Sumiu uma chave de novo. Não a primeira. A segunda.
+planet.100.hardstart.2.hood: Não fui eu. Fiquei com vocês o tempo todo.
+planet.100.hardstart.3.ring: Então a muralha está fechada de novo. E desta vez a fechadura fica mais para dentro da terra dele.
+planet.100.visit.1.officer: A chave está no gancho.|Conferimos de hora em hora.

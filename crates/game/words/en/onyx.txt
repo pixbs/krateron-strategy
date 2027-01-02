@@ -1,0 +1,121 @@
+# Onyx, the last system of Lost things. The Knight swore to guard one planet and is almost sure which. So he guards all,
+# a little. He is solemn and polite, grand about duty, vague about every fact, and never says "forgot".
+galaxy.onyx: Onyx
+# The player has lost, the planet stays his. It is said on all four, on the moon too: no word of which planet it is.
+galaxy.onyx.loss.1.knight: It holds. A little. Do try again.
+
+# The oath of a knight.
+planet.75: The oath
+# "He": the Knight. "It": the planet.
+planet.75.card: Four small posts, a tower at|each. He guards it a little.
+planet.75.start.1.knight: Halt. This planet is under my guard. I swore to guard one planet, with my whole heart.
+planet.75.start.2.ring: This one?
+# "It was round": all he remembers of it, and all planets are round.
+planet.75.start.3.knight: I am almost sure. It was round. So I guard them all. A little.
+# To the Knight.
+planet.75.start.4.hood: You forgot which.
+planet.75.start.5.knight: I have not forgotten. I am being thorough.
+# To the Knight, a polite offer.
+planet.75.start.6.ring: A sworn knight feels it in his chest when his planet falls. We take this one from you. Then you will know.
+# To the player. "Trades": the skill Barter.
+planet.75.start.7.ring: Four small posts, each with a base of its own. And he trades 4 energy for 1 ore. One post at a time.
+# After the first tile is taken. Polite to an attacker.
+planet.75.claim.1.knight: Most improper. Do go on.
+# Energy is heat and food, ore pays for units.
+planet.75.midway.1.knight: I am short of ore. I have traded the heat of my kitchens for it. Dinner is cold tonight.
+planet.75.midway.2.ring: He has turned energy into ore. Expect new units at his posts.
+planet.75.win.1.ring: The planet is ours. Do you feel it?
+# He listens into himself.
+planet.75.win.2.knight: One moment. No. Nothing. A little hunger.
+planet.75.win.3.hood: Then it was not this one.
+planet.75.win.4.knight: Not this one. What a relief. I guarded it so badly.
+# Two planets, as he counts. The moon is not among them: that is the secret of the last one.
+planet.75.win.5.knight: Two remain. I shall guard them with all I have left. It is less each time.
+# The player comes back to a planet that was won. "Did not hurt": when it fell.
+planet.75.again.1.knight: Halt. Ah. You. This one did not hurt. You may pass. A little.
+planet.75.hardstart.1.knight: To be safe I have sworn a second oath, for this planet alone. Now I have to mean it.
+# To the player. "He": the Knight.
+planet.75.hardstart.2.ring: More ore lies at every post this time, and he spends it better.
+# On the map, in place of the card. Rows of a card.
+planet.75.visit.1.knight: It did not hurt. I look in|and guard it all the same.
+
+# A joust: two knights ride at each other along a barrier, by rules.
+planet.76: The joust
+planet.76.card: A joust has rules. Four units|each, and nobody buys more.
+planet.76.start.1.knight: This planet I defend by the old rules. A joust. Four of mine, four of yours.
+planet.76.start.2.hood: And if we bring a fifth?
+planet.76.start.3.knight: Nobody brings a fifth. It would be unfair. I have sworn that too, I think.
+# To the player. "He": the Knight.
+planet.76.start.4.ring: Nobody can buy or raise a unit here, he nor we. Lose none. His three towers stand between the lanes.
+# Half time, as in a match of football. Energy is food.
+planet.76.midway.1.knight: Halt. It is half time. By custom both sides are fed. 4 energy each.
+planet.76.midway.2.hood: I like this custom. Are there more?
+# About people with hoods, like Hood.
+planet.76.midway.3.knight: There is one about hoods. It does not come to me now. You are in luck.
+planet.76.win.1.ring: The field is ours. Do you feel it?
+planet.76.win.2.knight: A pang. No. That is only rust. Nothing.
+planet.76.win.3.knight: A fair joust, and it was not even my planet. The best kind.
+planet.76.win.4.hood: Whose planet is it, then?
+planet.76.win.5.knight: I shall guard it until somebody asks.
+planet.76.again.1.knight: A return joust? The rules have not changed. I looked them up.
+planet.76.hardstart.1.knight: I have read the rules again. The home side has five. I am sorry. It is written.
+planet.76.hardstart.2.ring: Five against four, then. But two of ours have rank 2.
+planet.76.visit.1.knight: Nobody has asked for it yet.|I keep the field mown.
+
+planet.77: The long watch
+# "Gate": the way north between two towers.
+planet.77.card: Two towers shut the way north.|He forgets things. Wait.
+planet.77.start.1.knight: Here you will not pass. Two towers, no gap. I thought of everything.
+# The player is led to believe that this is the planet he swore on. It is not.
+planet.77.start.2.hood: Two towers? Then this must be the one.
+planet.77.start.3.knight: I have just had the same thought. It can only be this one.
+# To the player.
+planet.77.start.4.ring: Rank 1 and 2 do not pass a tower. So we hold the south and wait. He guards many planets with one memory.
+# To his guards, a short order. He had it built himself.
+planet.77.midway.1.knight: What is that tower for? I do not know it. Guards, take it away.
+planet.77.midway.2.ring: He has had his own tower cleared. The way north is open.
+planet.77.midway.3.hood: I like him more with every planet.
+planet.77.win.1.ring: The planet is ours. Do you feel it?
+# Disappointed: he was sure of this one.
+planet.77.win.2.knight: Nothing. And I had guarded it so well. There were two towers.
+planet.77.win.3.hood: One. You had one taken away.
+planet.77.win.4.knight: Did I? Then it was right to do so. I never do wrong. I have sworn it.
+planet.77.again.1.knight: Two towers again. I counted them. Do count them for me now and then.
+planet.77.hardstart.1.knight: I have written on each tower what it is for. Now nothing can slip.
+# Chalk: it washes off.
+planet.77.hardstart.2.ring: He wrote it in chalk. It lasts longer than his memory, but not for ever.
+planet.77.visit.1.knight: One tower still stands here.|It says what it is for.
+
+# The surprise of the system: it is no moon but the planet he swore on. Until the midway nobody may guess it, not from
+# the name, not from the card, not from the talk.
+planet.78: The moon
+planet.78.card: Only a moon. No tower, hardly|a guard. Take it in passing.
+# He guarded his planets, and none hurt when it fell.
+planet.78.start.1.knight: That was the last of them, and none of them hurt. Perhaps I swore to guard a bridge.
+planet.78.start.2.hood: You would not know which bridge.
+# To the player. A small thing by the way, no more.
+planet.78.start.3.ring: Only this moon is left here. We take it on the way, and then we look for his bridge.
+planet.78.start.4.knight: That? By all means. I have no tower on it. Two guards, for the quiet.
+# Two fifths of the land are taken, and it hurts in his chest: a sworn knight feels it when his planet falls.
+planet.78.midway.1.knight: Oh. There. In the chest. It hurts. But this is a moon.
+# It was grey, now it shines in brass like all of his: one sees that it is one of them.
+planet.78.midway.2.ring: The dust falls off it, and below it is brass, like all his planets. It is one of them. A small one.
+# To his guards, a short order. He is happy.
+planet.78.midway.3.knight: My planet. I have found it. Guards! All my towers, here, with my whole heart!
+# To the player. Towers now stand on tiles of both sides.
+planet.78.midway.4.ring: He did not look whose land he puts them on. A tower guards whoever owns its tile.
+planet.78.win.1.knight: It has fallen. The one planet. On my watch.
+planet.78.win.2.ring: It has not fallen. It has new neighbours. We keep the land. You keep the guard.
+planet.78.win.3.knight: One planet? To guard entirely? Not a little?
+planet.78.win.4.ring: Entirely.
+planet.78.win.5.knight: What a relief. The others were so much work.
+# The skill Barter.
+planet.78.win.6.knight: A knight pays his debts, and I have no ore. Take Barter: 4 energy become 1 ore.
+planet.78.win.7.hood: Which planet was it again?
+# As in the first talk. It is the joke of the whole system.
+planet.78.win.8.knight: This one. I am almost sure.
+planet.78.again.1.knight: Halt. This planet is under my guard. This one. I wrote it down.
+planet.78.hardstart.1.knight: I guard it entirely now, as agreed. I may have overdone it. Would you test it?
+# To the player. He will put up more towers later.
+planet.78.hardstart.2.ring: A tower from the start, and his best unit beside it. He has never guarded anything so much.
+planet.78.visit.1.knight: One planet, entirely. It is|small. I walk round it daily.
