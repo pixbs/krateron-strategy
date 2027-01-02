@@ -4,8 +4,11 @@
 use rules::Star::{self, Hole, Sun, Two};
 use rules::{Cloud, Galaxy, Level, Map, clouds, galaxies, planets};
 
-/// Each galaxy with its solar systems: what burns in them, how large, and how many planets they have.
-const CLOUDS: [(&str, [(&str, Star, u32, u32); 6]); 3] = [
+/// What burns in it, how large, and how many planets it has.
+type System = (&'static str, Star, u32, u32);
+
+/// Each galaxy with its solar systems.
+const CLOUDS: [(&str, [System; 6]); 3] = [
     (
         "lost",
         [
