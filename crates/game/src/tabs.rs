@@ -148,7 +148,7 @@ pub(crate) fn name(free: Free) -> String {
 /// Who stands for the people that build so.
 fn figure(race: Race) -> Who {
     match race {
-        Race::Basalt => Who::Ring,
+        Race::Basalt | Race::Every => Who::Ring,
         Race::Shell => Who::Harp,
         Race::Saucer => Who::Lid,
         Race::Keep => Who::Hood,
