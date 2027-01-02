@@ -22,9 +22,9 @@ planet.32: La porte close
 planet.32.card: Leur foreuse bloque la porte.|Sous la glace, des panneaux solaires.
 planet.32.start.1.ring: Leur foreuse bloque ta seule sortie. Un rang 1 ne peut pas la prendre. Un rang 2, si.
 planet.32.start.2.ring: Paie en minerai pour apprendre le Rang 2, puis fais passer une unité au rang 2. Ce que tu apprends vaut pour cette planète.
-planet.32.start.3.ring: Les unités mangent de l’énergie, le terrain en donne. Si tu fais passer tes deux unités au rang 2, l’une s’éteint.
+planet.32.start.3.ring: Les unités mangent de l’énergie, le terrain en donne. Avec tes deux unités au rang 2, il en manque : l’une s’éteint, et tu la perds.
 planet.32.skill.1.ring: Tu as assez de minerai pour une technique. Elles sont sous le bouton Techniques.
-planet.32.energy.1.ring: Regarde l’éclair. Au prochain tour, il n’y a plus d’énergie, et une unité s’éteint.
+planet.32.energy.1.ring: L’éclair, ton énergie, s’épuise au prochain tour, et une unité s’éteint. Dégage les aiguilles, la roche sauvage : c’est du terrain.
 planet.32.dark.1.ring: Cette lumière s’est éteinte. Il faut moins d’unités, ou plus de terrain.
 planet.32.count.1.ring turns=1: {who} gagnent au prochain tour. Prends plus de terrain qu’ils ne peuvent en reprendre.
 planet.32.count.1.ring: {who} gagnent dans {turns} tours. Prends plus de terrain qu’ils ne peuvent en reprendre.

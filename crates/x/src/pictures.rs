@@ -24,46 +24,60 @@ const WEEK: (&str, Screen) =
 /// The nine of iPhone and iPad.
 const NINE: &[&str] = &[
     "title",
-    "turn",
-    "home-fortress",
-    "home-shell",
-    "unit",
+    "talk-lamp",
+    "fight",
+    "fog-lava",
     "home-saucer",
     "space-galaxies",
-    "skills",
-    "win",
+    "free-two",
+    "skills-all",
+    "home-fortress",
 ];
-/// The page in the App Store: Apple's name for a screen, our size, its scenes in the order they stand there. iPhone
-/// Duo has one set for both of its displays.
-const PAGE: [(&str, &str, &[&str]); 4] = [
-    ("APP_IPHONE_67", "store-phone", NINE),
-    ("APP_IPAD_PRO_3GEN_129", "store-pad", NINE),
+/// The eight of Google Play, for phones and for tablets.
+const EIGHT: &[&str] = &[
+    "fight",
+    "talk-lamp",
+    "fog-lava",
+    "home-saucer",
+    "space-galaxies",
+    "free-two",
+    "skills-all",
+    "home-fortress",
+];
+/// The pages of both stores: a folder for each, Apple's name for a screen, our size, its scenes in the order they stand
+/// there. iPhone Duo has one set for both of its displays.
+const PAGE: [(&str, &str, &str, &[&str]); 6] = [
+    ("page", "APP_IPHONE_67", "store-phone", NINE),
+    ("page", "APP_IPAD_PRO_3GEN_129", "store-pad", NINE),
     (
+        "page",
         "APP_IPHONE_DUO",
         "duo-open",
-        &["title", "turn", "home-fortress", "home-shell", "unit", "home-keep", "talk"],
+        &["title", "talk-lamp", "fight", "fog-lava", "space-galaxies", "free-two", "skills-all"],
     ),
-    ("APP_IPHONE_DUO", "duo-closed", &["home-saucer", "home-tether", "skills"]),
+    ("page", "APP_IPHONE_DUO", "duo-closed", &["home-saucer", "home-fortress", "home-tether"]),
+    ("google-play", "phone", "play", EIGHT),
+    ("google-play", "tablet", "play-wide", EIGHT),
 ];
 
-/// The pictures of the page in every language, in folders as `scripts/stores/page.mjs` reads them.
-pub fn page() -> Outcome {
-    let stores = root().join(".look/stores/page");
-    if stores.exists() {
-        fs::remove_dir_all(&stores).map_err(|why| why.to_string())?;
+/// The pictures of both pages in every language, or in one to look at, in folders as `scripts/stores/page.mjs` reads them.
+pub fn page(only: Option<&str>) -> Outcome {
+    let stores = root().join(".look/stores");
+    for store in ["page", "google-play"].map(|store| stores.join(store)).iter().filter(|store| store.exists())
+    {
+        fs::remove_dir_all(store).map_err(|why| why.to_string())?;
     }
-    for language in languages() {
+    for language in languages().filter(|language| only.is_none_or(|only| only == *language)) {
         game::speak(language);
-        let mut count = 0;
-        for (place, size, scenes) in PAGE {
+        for (at, (store, place, size, scenes)) in PAGE.into_iter().enumerate() {
             let screen = screen(size)?;
-            for scene in scenes {
-                count += 1;
+            for (i, scene) in scenes.iter().enumerate() {
                 let bytes = draw(scene, screen, screen.scale() as usize)?;
-                save(&stores.join(language).join(place), &format!("{count:02}-{scene}"), &bytes)?;
+                let name = format!("{}{:02}-{scene}", at + 1, i + 1);
+                save(&stores.join(store).join(language).join(place), &name, &bytes)?;
             }
         }
-        println!(".look/stores/page/{language}: {count}");
+        println!("{language}: {}", PAGE.iter().map(|(.., scenes)| scenes.len()).sum::<usize>());
     }
     Ok(())
 }

@@ -23,9 +23,9 @@ planet.32: Das Tor ist zu
 planet.32.card: Blaus Bohrer versperrt das Tor.|Unterm Eis schlafen Solarzellen.
 planet.32.start.1.ring: Der Bohrer von Blau versperrt deinen einzigen Weg hinaus. Rang 1 kann ihn nicht nehmen. Rang 2 schon.
 planet.32.start.2.ring: Bezahl Erz und lerne Rang 2, dann befördere eine Einheit. Was du lernst, gilt für diesen Planeten.
-planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Beförderst du deine beiden Einheiten, erlischt bei einer das Licht.
+planet.32.start.3.ring: Einheiten fressen Energie, Land gibt sie. Beförderst du deine beiden Einheiten, reicht sie nicht: Eine erlischt und ist verloren.
 planet.32.skill.1.ring: Dein Erz reicht für eine Technik. Die Taste Techniken zeigt sie dir.
-planet.32.energy.1.ring: Sieh dir den Blitz an. Im nächsten Zug geht die Energie aus, und eine Einheit erlischt.
+planet.32.energy.1.ring: Der Blitz, deine Energie, ist im nächsten Zug leer, und eine Einheit erlischt. Räum die Felsnadeln, die wild wachsen: Das gibt Land.
 planet.32.dark.1.ring: Dieses Licht ist erloschen. Weniger Einheiten, oder mehr Land.
 planet.32.count.1.ring turns=1: {who} gewinnt im nächsten Zug. Nimm mehr Land, als {who} zurückholen kann.
 planet.32.count.1.ring: {who} gewinnt in {turns} Zügen. Nimm mehr Land, als {who} zurückholen kann.

@@ -23,9 +23,9 @@ planet.32: Kapalı kapı
 planet.32.card: Onların matkabı kapıyı kapamış.|Paneller buzun altında uyuyor.
 planet.32.start.1.ring: Tek çıkışını onların matkabı kapatıyor. 1. rütbe birim onu alamaz. 2. rütbe alır.
 planet.32.start.2.ring: Cevherle 2. rütbeyi öğren, birim yükselt. Beceri bu gezegende kalır.
-planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimini de yükseltirsen birinin ışığı söner.
+planet.32.start.3.ring: Birimler enerji yer, enerjiyi toprak verir. İki birimini de yükseltirsen enerji yetmez: biri söner ve yok olur.
 planet.32.skill.1.ring: Bir beceriye yetecek cevherin var. Beceriler tuşuna bas.
-planet.32.energy.1.ring: Şimşeğe bak. Gelecek tur enerji bitiyor, bir birim sönecek.
+planet.32.energy.1.ring: Şimşeğe bak. Gelecek tur enerji biter, bir birim söner. Kendi kendine büyüyen sivri kayaları temizle: yeni toprağın olur.
 planet.32.dark.1.ring: O ışık söndü. Ya daha az birim ya daha çok toprak.
 planet.32.count.1.ring turns=1: {who} gelecek tur kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.
 planet.32.count.1.ring: {who} {turns} turda kazanır. Öyle çok toprak al ki hepsini geri alamasınlar.

@@ -116,7 +116,7 @@ const STATE: &str = "red 6 38-42 63\nred rank1 38 39 63\npanels 41\nstore 40 5 7
 mod tests {
     use std::collections::BTreeSet;
 
-    use rules::{Event, Rank, Side, apply};
+    use rules::{Event, Rank, Side, apply, neighbours};
 
     use super::*;
     use crate::play::hand::Hand;
@@ -173,7 +173,7 @@ mod tests {
     #[test]
     fn a_unit_that_fell_with_its_land_was_cut_off() {
         let game = cut_off(WALK);
-        let words = "1 unit and 2 tiles. Blue's rank 1 cut them off, with no room for a base.";
+        let words = "1 unit and 2 tiles. Blue's rank 1 cut them off, with no free tile for a base.";
         assert_eq!(line::news(&game), Some(line::Words::new("You lost", words)));
         let lost = open(&game).unwrap();
         assert_eq!(
@@ -183,7 +183,7 @@ mod tests {
         let tile = game.state().tiles[65];
         assert_eq!((tile.side, tile.unit), (None, None));
         let said = line::chosen(&game, Chosen::Tile(65)).text;
-        assert!(said.starts_with("Your unit was cut off, with no room for a base."), "{said}");
+        assert!(said.starts_with("Your unit was cut off, with no free tile for a base."), "{said}");
     }
 
     #[test]
@@ -202,9 +202,39 @@ mod tests {
         let cut = Command::Move { from: 39, to: 66 };
         let events = apply(game.state(), cut).unwrap().1;
         game.send(cut).unwrap();
-        let words = line::Words::new("Blue lost 1 unit", "Cut off, with no room for a base.");
+        let words = line::Words::new("Blue lost 1 unit", "Cut off, with no free tile for a base.");
         assert_eq!(line::brought(&game, cut, &events), Some(words));
         assert_eq!(game.state().tiles[63].unit, None);
+    }
+
+    #[test]
+    fn who_joins_his_land_hears_why_ore_and_energy_change() {
+        let near = |id: TileId| neighbours(3, id).to_vec();
+        // The base, the free tile beside it, what lies behind that, the unit on the other side, and blue far away.
+        let (base, free) = (42, near(42)[0]);
+        let there = near(free).into_iter().find(|id| *id != base && !near(base).contains(id)).unwrap();
+        let unit = near(base).into_iter().find(|id| *id != free && !near(there).contains(id)).unwrap();
+        let far =
+            |id: &TileId| [base, free, there, unit].iter().all(|own| own != id && !near(*own).contains(id));
+        let blue = (0..92).find(far).unwrap();
+        for (what, name) in [
+            (format!("drill {there}\nbase {base} {blue}"), "Your drill works again"),
+            (format!("base {base} {there} {blue}\nstore {there} 1 1"), "Your land is one again"),
+            // Panels change nothing at once: what is said is that it is enough land.
+            (format!("panels {there}\nbase {base} {blue}"), "Enough land"),
+        ] {
+            let first = format!(
+                "planet 3\nland {base} {free} {there} {unit} {blue}\nsides red blue\nred {base} {there} {unit}\n\
+                 blue {blue}\n{what}\nred rank1 {unit}\nstore {base} 5 7"
+            );
+            let first = first.parse().expect("a state that can be read");
+            let mut game = Match::start(&Level { first, ..campaign().swap_remove(10) });
+            let join = Command::Move { from: unit, to: free };
+            let events = apply(game.state(), join).unwrap().1;
+            game.send(join).unwrap();
+            let words = line::brought(&game, join, &events).map(|words| words.name);
+            assert_eq!(words.unwrap_or_default(), name);
+        }
     }
 
     fn told_by(game: &Game, words: &str) -> bool {
