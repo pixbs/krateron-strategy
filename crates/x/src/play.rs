@@ -667,13 +667,14 @@ fn has_clock(level: &Level, games: u32) -> bool {
         || shared(games, None, idle).iter().all(|lost| *lost)
 }
 
-/// How much is asked for where ore, energy or time wins: what is tried first fits most maps.
+/// How much is asked for where ore or energy wins, and the ore of the others where one holds out: what is tried first fits
+/// most maps.
 fn amounts(aim: Aim, size: u32) -> Vec<u32> {
     match aim {
         Aim::Land | Aim::Base => vec![0],
         Aim::Ore => (0..5).map(|more| 8 + 4 * (size - 4) + 3 * more).collect(),
         Aim::Energy => [0, 6, 12, 18, -8].map(|more| (30 + 8 * (size as i32 - 4) + more) as u32).into(),
-        Aim::Hold => vec![12 + 2 * (size - 4), 10 + 2 * (size - 4)],
+        Aim::Hold => vec![12, 18, 24, 32, 40],
     }
 }
 

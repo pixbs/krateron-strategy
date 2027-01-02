@@ -42,6 +42,9 @@ const AIMS: [(&str, Aim); 5] = [
     ("hold", Aim::Hold),
 ];
 
+/// So many rounds one holds out, by the size of the planet.
+const ROUNDS: [u32; 3] = [12, 14, 16];
+
 /// Whose houses stand on a ground.
 const HOUSES: [(&str, &str); 6] = [
     ("ice", "basalt"),
@@ -109,7 +112,8 @@ fn read(text: &'static str) -> Result<Design, String> {
     Ok(design)
 }
 
-/// The maps that the bots have found, each with its `par` and how much it asks for.
+/// The maps that the bots have found, each with its `par` and how much ore or energy it asks for, or, where one holds out,
+/// with how much ore the others begin.
 fn maps() -> &'static [(Free, u32, u32)] {
     static ALL: OnceLock<Vec<(Free, u32, u32)>> = OnceLock::new();
     ALL.get_or_init(|| {
@@ -191,7 +195,7 @@ impl Place {
             Aim::Base => format!("land 100 turns 1\npar {par}"),
             Aim::Ore => format!("ore {much}\npar {par}"),
             Aim::Energy => format!("energy {much}\npar {par}"),
-            Aim::Hold => format!("hold {much}"),
+            Aim::Hold => format!("hold {}", ROUNDS[free.size as usize - 4]),
         };
         let Wish { who, moods: [before, after], ground, people, .. } = wish;
         let mut more = format!("goal {goal}\nground {ground}\ncolours {colours}\n");
@@ -209,6 +213,9 @@ impl Place {
         for (at, side) in free.sides()[1..].iter().enumerate() {
             // Every second rival has moved into the houses that stood there.
             more += &format!("race {side} {} {people}\n", if at % 2 == 1 { houses } else { people });
+            if wish.aim == Aim::Hold {
+                more += &format!("stock {side} {much} 10\n");
+            }
         }
         let after = if is_last { vec![self.id() - 2, self.id() - 1] } else { Vec::new() };
         Level { after, ..free.told(self.id(), &more) }
