@@ -416,12 +416,6 @@ impl Save {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
     }
 
-    /// The four lights of a planet: won, in good time, no unit lost, won hard.
-    pub fn lights(&self, planet: &Level) -> [bool; 4] {
-        let id = &planet.id;
-        [self.has_won(planet), self.swift.contains(id), self.intact.contains(id), self.hard.contains_key(id)]
-    }
-
     /// The planet as the map shows it: as the best match left it, else as it begins.
     pub fn stands<'a>(&'a self, planet: &'a Level) -> &'a State {
         self.won.get(&planet.id).unwrap_or(&planet.first)
@@ -1247,8 +1241,11 @@ mod tests {
     }
 
     #[test]
-    fn four_of_six_open_the_next_cloud_and_three_of_four_its_last() {
-        crate::unwritten::take_whole_map();
+    fn the_last_galaxy_opens_the_next_cloud_and_three_of_four_its_last() {
+        crate::unwritten::on_whole_map(opens_in_turn);
+    }
+
+    fn opens_in_turn() {
         let open = |won: &[&str]| {
             let won = galaxies().iter().filter(|galaxy| won.contains(&&*galaxy.id));
             let won: String = won.flat_map(|one| &one.planets).map(|id| format!("best {id} 90\n")).collect();
@@ -1258,12 +1255,13 @@ mod tests {
         };
         let home = ["tuff", "obsidian", "galena", "amber", "flint", "granite"];
         assert_eq!(open(&home[..3]), home[..5]);
-        assert_eq!(open(&home[..4]), [&home[..], &["jet"]].concat());
+        assert_eq!(open(&home[..5]), home);
         let lost = ["jet", "slate", "mica", "pyrite", "pumice", "onyx"];
-        let won = |more: usize| open(&[&home[..4], &lost[..more]].concat());
+        let won = |more: usize| open(&[&home[..], &lost[..more]].concat());
         assert_eq!(won(1), [&home[..], &lost[..5]].concat());
         assert_eq!(won(3), won(1));
-        assert_eq!(won(4), [&home[..], &lost[..], &["salt"]].concat());
+        assert_eq!(won(4), [&home[..], &lost[..]].concat());
+        assert_eq!(won(6), [&home[..], &lost[..], &["salt"]].concat());
     }
 
     /// The lines as 1.5 wrote them.
@@ -1287,12 +1285,7 @@ mod tests {
             assert_eq!(save.best, [(31, 100), (32, 88), (33, 97), (47, 75)].into());
             assert_eq!(save.hard, [(31, 91)].into());
             assert_eq!(open(save), [31, 32, 33, 47, 34, 48]);
-            let lights: Vec<_> = planets()[..5].iter().map(|planet| save.lights(planet)).collect();
-            let [yes, no] = [true, false];
-            assert_eq!(
-                lights,
-                [[yes; 4], [yes, no, yes, no], [yes, yes, no, no], [yes, no, no, no], [no; 4]]
-            );
+            assert_eq!((&save.swift, &save.intact), (&[31, 33].into(), &[31, 32].into()));
         };
         same(&save);
         same(&Save::read(&save.to_string(), &[]));

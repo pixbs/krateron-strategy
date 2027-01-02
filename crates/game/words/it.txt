@@ -8,7 +8,7 @@
 #   Lady       Signora                Commander  Comandante
 #   Siren      Sirena, "lei"          Knight     Cavaliere          Pilot  Pilota, he
 #
-# The galaxies, by the everyday name of the rock:
+# The solar systems, by the everyday name of the rock:
 #   Tufo, Ossidiana, Galena, Ambra, Selce (flint), Granito
 #
 # The words for things, one word for one thing:
@@ -81,7 +81,7 @@ key.guide: Guida
 key.title: Krateron
 key.play: Gioca
 key.free: Gioco libero
-key.galaxies: Galassie
+key.galaxy: Galassia
 key.page-before: Prima
 key.next-page: Dopo
 key.find: Cerca
@@ -467,8 +467,8 @@ advice.units: Avevano più unità. Ognuna prende una casella a turno.
 advice.ore: Hai tenuto da parte il minerale. Fermo nelle scorte non serve a niente.
 advice.faster: Sono stati più veloci. Guarda tutto il pianeta e prendi prima il lato vuoto.
 
-map.galaxies: Galassie
-map.tap-galaxy: Pianeti tuoi: {won} su {all}. Tocca una galassia.
+map.tap-system: Pianeti tuoi: {won} su {all}. Tocca un sistema solare.
+map.swipe: Pianeti tuoi: {won} su {all}. Scorri verso altre galassie.
 map.tap-planet: Pianeti tuoi: {won} su {all}. Tocca un pianeta.
 map.closed: Bloccato
 map.win-first: Prima vinci {planets}.
@@ -478,6 +478,11 @@ map.win: Vinci {galaxy}
 map.win-of: Vinci {needs} su {all}
 map.you-have: Hai
 map.you-get: Premio
+cloud.home: Casa
+cloud.lost: Oggetti smarriti
+cloud.swapped: Case scambiate
+cloud.far: Lontano lontano
+cloud.sky: Cielo aperto
 
 # THE WEEKLY PLANET
 week.name: Pianeta settimanale
@@ -588,6 +593,7 @@ who.lamp: Lanterna
 who.bellows: Mantice
 who.level: Livella
 who.needle: Puntina
+who.cage: Gabbia
 
 said.unit: unità, grado {rank}
 said.free: libera
