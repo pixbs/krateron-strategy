@@ -437,11 +437,13 @@ gift.free: Frei
 gift.size-6: Größe 6
 gift.rivals-3: 3 Gegner
 gift.sharp: Schlau
+gift.hold: Durchhalten
 gift.end: Alle
 gift-text.free: Planeten ohne Namen.
 gift-text.size-6: Größe 6 im freien Spiel.
 gift-text.rivals-3: Ein dritter Gegner im freien Spiel.
 gift-text.sharp: Die schlausten Gegner im freien Spiel.
+gift-text.hold: Ein neues Ziel im freien Spiel.
 gift-text.end: Einheiten und Gebäude aller Völker, im Shop.
 
 # THE END of a match
@@ -611,6 +613,7 @@ logbook.saucer: Maschinen, die weiterarbeiten, obwohl niemand zu Hause ist.
 logbook.tether: Sie stempeln Formulare. Für den Stempel gibt es auch eins.
 logbook.shell: Sie halten die Aussicht frei, und du stehst mittendrin.
 logbook.fortress: Sie bauen seit hundert Jahren Mauern und hoffen auf Besuch.
+logbook.planets: Planeten
 
 # WHO SPEAKS
 who.ring: Ring

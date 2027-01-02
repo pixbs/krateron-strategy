@@ -420,11 +420,13 @@ gift.free: 자유 대전
 gift.size-6: 크기 6
 gift.rivals-3: 상대 셋
 gift.sharp: 똑똑한 상대
+gift.hold: 버티기
 gift.end: 모두
 gift-text.free: 이름 없는 별에서 논다.
 gift-text.size-6: 자유 대전에서 크기 6을 고를 수 있다.
 gift-text.rivals-3: 자유 대전에서 세 번째 상대를 고를 수 있다.
 gift-text.sharp: 자유 대전에서 가장 똑똑한 상대를 고를 수 있다.
+gift-text.hold: 자유 대전에서 새 목표를 고를 수 있다.
 gift-text.end: 상점에서 모두의 유닛과 건물을 고를 수 있다.
 
 # THE END
@@ -587,6 +589,7 @@ logbook.saucer: 집에 아무도 없는데도, 기계는 하던 일을 계속한
 logbook.tether: 담당자는 양식에 도장을 찍는다. 도장을 찍기 위한 양식도 있다.
 logbook.shell: 전망을 늘 깔끔하게 지킨다. 그런데 한가운데에 내가 서 있다.
 logbook.fortress: 백 년 동안 성벽을 쌓아 놓고, 손님을 기다린다.
+logbook.planets: 별
 
 # WHO SPEAKS
 who.ring: 고리

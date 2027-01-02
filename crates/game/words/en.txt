@@ -551,12 +551,14 @@ gift.free: Free
 gift.size-6: Size 6
 gift.rivals-3: 3 rivals
 gift.sharp: Sharp
+gift.hold: Hold out
 # The last planet of the game: everybody one has met. Units and buildings that mix all peoples, and a shelf of the store.
 gift.end: Everybody
 gift-text.free: Planets without a name.
 gift-text.size-6: Size 6 in free play.
 gift-text.rivals-3: A third rival in free play.
 gift-text.sharp: The sharpest rivals in free play.
+gift-text.hold: A new goal in free play.
 gift-text.end: Units and buildings of all peoples, in the store.
 
 # THE END of a match, on a receipt. The first row is big: | is where it breaks if the name is long.
@@ -804,6 +806,8 @@ logbook.tether: They stamp forms, and there is a form for the stamp.
 # White, round houses. All for the view.
 logbook.shell: They keep the view clean, and you stand in it.
 logbook.fortress: They have built walls for a hundred years and hope for a guest.
+# The name of the last page: below it each galaxy with `7 of 21`, and a dot for each planet.
+logbook.planets: Planets
 
 # WHO SPEAKS, over his words.
 # A name is what the figure looks like, or its role: the everyday word of the language for it.

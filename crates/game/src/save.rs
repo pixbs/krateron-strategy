@@ -1219,7 +1219,11 @@ mod tests {
             // The end of all comes with the last planet, whatever that one gives.
             gifts.extend(win.gives.filter(|gift| *gift != "end"));
         }
-        let all = planets().iter().filter(|planet| planet.gives.is_some()).count();
+        let all = planets()
+            .iter()
+            .filter_map(|planet| planet.gives.as_deref())
+            .filter(|gift| *gift != "end")
+            .count();
         assert_eq!(
             (gifts.len(), save.coins()),
             (all, planets().iter().map(|planet| planet.coins).sum::<u32>())
