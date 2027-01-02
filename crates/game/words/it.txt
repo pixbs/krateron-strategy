@@ -676,6 +676,17 @@ logbook.lady.1: Senza di voi si vedrebbe meglio.
 logbook.lady.2: Un po' più a sinistra. Ecco. Ci si abitua a voi.
 logbook.commander.1: Avete visto le nostre mura? Fate pure con calma, prego.
 logbook.commander.2: Pagina due di novanta. Quale torre vi è piaciuta di più?
+logbook.siren.1: Attenzione. Oggi tutti hanno un ottimo aspetto. Parlo di voi.
+logbook.lamp.1: Come? Ah, sì. Finisco solo la pagina.
+logbook.pilot.1: Vi parla il vostro pilota. Siamo esattamente dove avevo previsto.
+logbook.knight.1: Ho giurato di custodire questo. Sono quasi sicuro di che cosa sia.
+logbook.kettle.1: Prima ci si siede. A chi dice no, piatto piccolo.
+logbook.level.1: Un visitatore. Un momento, riconto.
+logbook.needle.1: Silenzio, prego. Vi sento battere le ciglia.
+logbook.bellows.1: Pesi troppo poco. Si può rimediare.
+logbook.cage.1: Sottovoce, vi prego. L'uccello è uscito solo un momento.
+logbook.plug.1: Siete in linea. Dicono che è per voi.
+logbook.other.1: Io tengo il conto. L'ho detto prima io.
 logbook.basalt: Non costruiscono: alzano la roccia e la tengono in piano.
 logbook.keep: Nascondono tutto, anche quello che nessuno cerca.
 logbook.saucer: Le macchine continuano a lavorare, anche se in casa non c'è nessuno.
