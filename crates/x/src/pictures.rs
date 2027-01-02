@@ -23,10 +23,9 @@ const WEEK: (&str, Screen) =
 
 /// The nine of iPhone and iPad. A number is a planet of the map: [`shown`].
 const NINE: &[&str] =
-    &["title", "53 1", "fight", "fog-lava", "80", "space-galaxies", "free-two", "skills-all", "80 1"];
+    &["title", "53 1", "fight", "fog-lava", "80", "galaxy-done", "free-two", "skills-all", "80 1"];
 /// The eight of Google Play, for phones and for tablets.
-const EIGHT: &[&str] =
-    &["fight", "53 1", "fog-lava", "80", "space-galaxies", "free-two", "skills-all", "80 1"];
+const EIGHT: &[&str] = &["fight", "53 1", "fog-lava", "80", "galaxy-done", "free-two", "skills-all", "80 1"];
 /// The pages of both stores: a folder for each, Apple's name for a screen, our size, its scenes in the order they stand
 /// there. iPhone Duo has one set for both of its displays.
 const PAGE: [(&str, &str, &str, &[&str]); 6] = [
@@ -36,7 +35,7 @@ const PAGE: [(&str, &str, &str, &[&str]); 6] = [
         "page",
         "APP_IPHONE_DUO",
         "duo-open",
-        &["title", "53 1", "fight", "fog-lava", "space-galaxies", "free-two", "skills-all"],
+        &["title", "53 1", "fight", "fog-lava", "galaxy-done", "free-two", "skills-all"],
     ),
     ("page", "APP_IPHONE_DUO", "duo-closed", &["80", "80 1", "home-saucer"]),
     ("google-play", "phone", "play", EIGHT),
