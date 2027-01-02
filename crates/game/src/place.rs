@@ -517,6 +517,10 @@ pub(crate) fn places(zones: &Zones, main: Main, row: Row, told: &Told) -> Places
             let (high, step) = ((2 * radius).max(least), step + more);
             let place = |i| {
                 let far = aside(i, count, step);
+                // One thing to buy has room beside the star: in a low window its row would push the plate over the planet.
+                if buys && count == 1 && zones.low() && in_match {
+                    return around(width - 31, low - 62, step - 2, high);
+                }
                 if upright {
                     // It bends down a little to both sides.
                     let y = low - if buys { 124 } else { 120 } + far * far / 1400;
