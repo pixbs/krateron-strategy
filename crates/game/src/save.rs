@@ -33,6 +33,9 @@ pub struct Save {
     pub hard: BTreeMap<u32, u32>,
     /// By `Level::id`: the state of the best win. The levels of 1.1 stay in it, `has_won` knows their planets.
     pub won: BTreeMap<u32, State>,
+    /// The planets that were won in good time, and those won with no unit lost, hard or not, be it by different wins.
+    pub swift: BTreeSet<u32>,
+    pub intact: BTreeSet<u32>,
     /// Skills that were found where another planet gives them now: nobody loses one when a gift moves.
     pub kept: BTreeSet<Skill>,
     /// The same for parts of free play and the end of the story.
@@ -133,6 +136,8 @@ impl Default for Save {
             best: BTreeMap::new(),
             hard: BTreeMap::new(),
             won: BTreeMap::new(),
+            swift: BTreeSet::new(),
+            intact: BTreeSet::new(),
             kept: BTreeSet::new(),
             parts: BTreeSet::new(),
             open: BTreeSet::new(),
@@ -205,6 +210,9 @@ impl Save {
                     let known = value.parse().ok().and_then(Free::of);
                     save.free = known.unwrap_or(save.free);
                 }
+                // A device that is behind hands on each of these lines it was sent.
+                ("swift", _) => save.swift.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
+                ("intact", _) => save.intact.extend(value.split(' ').filter_map(|id| id.parse::<u32>().ok())),
                 ("found", _) => found = Some(value),
                 ("heard", _) => save.heard = value.split_whitespace().map(String::from).collect(),
                 ("told", _) => save.told = Some(value.split_whitespace().map(String::from).collect()),
@@ -251,6 +259,7 @@ impl Save {
         if before {
             save.take_over();
         }
+        save.light();
         // Before `rules 6` there were no lessons.
         if rules < 6 {
             save.heard.extend(lesson::known(&save));
@@ -263,6 +272,19 @@ impl Save {
         let Self { settings, outside, .. } = *self;
         let round = self.round + u32::from(outside);
         *self = Self { settings, outside, round, ..Self::read("", &[]) };
+    }
+
+    /// What the best wins prove. Before 2.0 nothing else told of it.
+    fn light(&mut self) {
+        for planet in planets() {
+            let Some(state) = self.won.get(&planet.id).filter(|_| self.has_played(planet)) else { continue };
+            // Nothing tells whether it was the hard one: the lower number holds for both.
+            let par = [Some(planet), planet.hard.as_deref()].into_iter().flatten().filter_map(|one| one.par);
+            let proven = [par.min().is_some_and(|par| state.turn < par), state.lost[PLAYER as usize] == 0];
+            for (list, _) in [&mut self.swift, &mut self.intact].into_iter().zip(proven).filter(|one| one.1) {
+                list.insert(planet.id);
+            }
+        }
     }
 
     /// From the map of eight systems: what its planets gave and which of them were open.
@@ -385,6 +407,12 @@ impl Save {
     /// Whether it was won in this game: who comes from 1.1 has not met what it teaches now.
     pub fn has_played(&self, planet: &Level) -> bool {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
+    }
+
+    /// The four lights of a planet: won, in good time, no unit lost, won hard.
+    pub fn lights(&self, planet: &Level) -> [bool; 4] {
+        let id = &planet.id;
+        [self.has_won(planet), self.swift.contains(id), self.intact.contains(id), self.hard.contains_key(id)]
     }
 
     /// The planet as the map shows it: as the best match left it, else as it begins.
@@ -510,6 +538,12 @@ impl Save {
             self.later.won.remove(&id.to_string());
         }
         if par.is_some() {
+            if par.is_some_and(|par| score.turns.count <= par) {
+                self.swift.insert(id);
+            }
+            if score.units.count == 0 {
+                self.intact.insert(id);
+            }
             let list = if game.is_hard() { &mut self.hard } else { &mut self.best };
             let kept = list.entry(id).or_default();
             *kept = score.points().max(*kept);
@@ -684,6 +718,8 @@ impl Save {
         for (key, list) in [("week", &self.weeks), ("best", &self.best), ("hard", &self.hard)] {
             list.iter().try_for_each(|(planet, points)| writeln!(f, "{key} {planet} {points}"))?;
         }
+        write_list(f, "swift", &self.swift)?;
+        write_list(f, "intact", &self.intact)?;
         self.later.lines.iter().try_for_each(|line| writeln!(f, "{line}"))?;
         self.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))?;
         self.later.won.iter().try_for_each(|(planet, state)| writeln!(f, "won {planet}\n{state}."))
@@ -1134,6 +1170,58 @@ mod tests {
         let two = [&one[..], &[52, 42, 43, 45]].concat();
         assert!(open(&two).ends_with(&[40, 44]) && !open(&two).contains(&36));
         assert_eq!(Save::read("best 31 9\nbest\nbest 31\n", &[]).best.len(), 0, "no such one");
+    }
+
+    #[test]
+    fn four_of_six_open_the_next_cloud_and_three_of_four_its_last() {
+        crate::unwritten::take_whole_map();
+        let open = |won: &[&str]| {
+            let won = galaxies().iter().filter(|galaxy| won.contains(&&*galaxy.id));
+            let won: String = won.flat_map(|one| &one.planets).map(|id| format!("best {id} 90\n")).collect();
+            let save = Save::read(&format!("map 2\n{won}"), &[]);
+            let begins = |one: &&Galaxy| save.is_open(find(planets(), one.planets[0]).unwrap());
+            galaxies().iter().filter(begins).map(|one| &*one.id).collect::<Vec<_>>()
+        };
+        let home = ["tuff", "obsidian", "galena", "amber", "flint", "granite"];
+        assert_eq!(open(&home[..3]), home[..5]);
+        assert_eq!(open(&home[..4]), [&home[..], &["jet"]].concat());
+        let lost = ["jet", "slate", "mica", "pyrite", "pumice", "onyx"];
+        let won = |more: usize| open(&[&home[..4], &lost[..more]].concat());
+        assert_eq!(won(1), [&home[..], &lost[..5]].concat());
+        assert_eq!(won(3), won(1));
+        assert_eq!(won(4), [&home[..], &lost[..], &["salt"]].concat());
+    }
+
+    /// The lines as 1.5 wrote them.
+    #[test]
+    fn a_save_of_1_5_opens_as_it_was() {
+        let won = |place: usize, turn: u32, lost: u32| {
+            let mut state = planets()[place].first.clone();
+            (state.turn, state.lost[PLAYER as usize]) = (turn, lost);
+            state.winner = Some(PLAYER);
+            format!("won {}\n{state}.\n", planets()[place].id)
+        };
+        let text = [
+            "rules 13\nmap 2\nheard did-drag start31\nfound rank2 panels drill\nbought keep-units 6\n".into(),
+            "best 31 100\nbest 32 88\nbest 33 97\nbest 47 75\nhard 31 91\n".into(),
+            won(0, 2, 0) + &won(1, 5, 0) + &won(2, 3, 1) + &won(3, 4, 5),
+        ]
+        .concat();
+        let save = Save::read(&text, &[]);
+        let same = |save: &Save| {
+            assert_eq!((save.coins(), save.purse()), (5, 0));
+            assert_eq!(save.best, [(31, 100), (32, 88), (33, 97), (47, 75)].into());
+            assert_eq!(save.hard, [(31, 91)].into());
+            assert_eq!(open(save), [31, 32, 33, 47, 34, 48]);
+            let lights: Vec<_> = planets()[..5].iter().map(|planet| save.lights(planet)).collect();
+            let [yes, no] = [true, false];
+            assert_eq!(
+                lights,
+                [[yes; 4], [yes, no, yes, no], [yes, yes, no, no], [yes, no, no, no], [no; 4]]
+            );
+        };
+        same(&save);
+        same(&Save::read(&save.to_string(), &[]));
     }
 
     /// Saves from the map of eight systems.

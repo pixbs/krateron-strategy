@@ -376,7 +376,7 @@ end.coins: {coins} jeton
 end.coins coins=1: Jeton
 end.of-all: {now}/{all}
 end.opens: {galaxy} açıldı.
-end.open-more: {galaxies} galaksi açıldı
+end.open-more: {galaxies} güneş sistemi açıldı
 end.open-names: {names}.
 end.more-turns: {turns} turda bitirirsen puan artar.
 end.more-bases: Üs kaybetmezsen puan artar.
