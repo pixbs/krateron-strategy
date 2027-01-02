@@ -45,7 +45,7 @@ export const solid=({el,cap,box,cylX,cylY,rot,add})=>{
   // Each part is worked out only near it. From afar a smaller distance will do, if it is above .33: below that it would change the shadows
   f(x,y,z,st){const s={d:9,m:0},a=arm(st),below=y+1.15,foot=hypot(x-FOOT[0],z-FOOT[2])-.6,[u,v,w]=into(x-a.at[0],y-a.at[1],z-a.at[2],a.s),drum=hypot(u,v+.45,w)-1.32;
    // the box: a top with a moulding. It is turned less than the rest, so that both its sides end inside the picture
-   if(below>.35)add(s,below,15);else{const[p,o]=rot(x,z,BOX);add(s,box(p,y+1.53,o,1.41,.07,1.41,.03),15);add(s,box(p,y+1.66,o,1.33,.07,1.33,.02),7);add(s,box(p,y+1.76,o,1.38,.05,1.38,.02),1);add(s,box(p,y+2.7,o,1.30,.95,1.30,.03),13);
+   if(below>.35)add(s,below,15);else{const[p,b]=rot(x,z,BOX),o=b-.08;add(s,box(p,y+1.53,o,1.41,.07,1.30,.03),15);add(s,box(p,y+1.66,o,1.33,.07,1.22,.02),7);add(s,box(p,y+1.76,o,1.38,.05,1.27,.02),1);add(s,box(p,y+2.7,o,1.30,.95,1.19,.03),13);
    // the plate, the record and its pin
    const u0=x-REC[0],w0=z-REC[2];add(s,cylY(u0,y+1.36,w0,1.22,.10,.02),4);add(s,cylY(u0,y-REC[1],w0,FAR,.032,.02),2);add(s,cylY(u0,y+1.13,w0,.04,.07,.02),4)}
    // the arm, its foot and its clamp with a screw
