@@ -470,11 +470,6 @@ cloud.lost: Oggetti smarriti
 cloud.swapped: Case scambiate
 cloud.far: Lontano lontano
 cloud.sky: Cielo aperto
-light.time: Prossima luce: vinci in {par} turni.
-light.units: Prossima luce: non perdere nessuna unità.
-light.hard: Prossima luce: una seconda visita.
-light.all: Tutte e quattro le luci sono accese.
-said.lights: Luci accese: {lit} su 4
 
 # THE WEEKLY PLANET
 week.name: Pianeta settimanale

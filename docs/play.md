@@ -114,7 +114,6 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 - **Tuff** first, one planet after the other. It opens Obsidian, and that opens Galena, Amber and Flint, in any order. Any two of these three open Granite.
 - A solar system of Home: an entrance, two planets in any order, a final one. Galena and Granite have no entrance. The final planet has a ring and the outermost orbit. Who has won it has won the solar system.
 - A closed planet says what must be won first.
-- **Four lights** at each planet, R-STAT-07: won, in good time, no unit lost, a second visit. Once it is won it says what the next one needs. Nothing opens by them.
 - A planet that gives something shows it before it is played, and that it was given after. The others show only their coins, once they are near.
 - A save from the map of eight systems keeps all that was found, open or earned.
 

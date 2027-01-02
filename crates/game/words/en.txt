@@ -581,15 +581,6 @@ cloud.far: Far out
 # Behind the last of them: nobody has a map of it, there is always one more sun. Room: 92 pixels.
 cloud.sky: Open sky
 
-# THE LIGHTS: four small ones at each planet: won, won in good time, no unit lost, won a second time, harder. What the
-# next one asks for, below the words of a planet that is won. Room: 200 pixels, 2 rows.
-light.time: Next light: win in {par} turns.
-light.units: Next light: lose no unit.
-light.hard: Next light: a second visit.
-light.all: All four lights burn.
-# Only heard.
-said.lights: {lit} of 4 lights
-
 # THE WEEKLY PLANET: one planet, the same for everybody, a new one every Sunday. One try a day, the best score of the week
 # counts. Its name, below its sun on the map and big on its screen, as the stores say it: scripts/stores/words, `board.week.name`.
 # Room: 118 pixels.

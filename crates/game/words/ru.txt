@@ -539,13 +539,6 @@ cloud.lost: Пропажи
 cloud.swapped: Обмен домами
 cloud.far: На отшибе
 cloud.sky: Открытое небо
-light.time: Следующий огонёк: победи за {par} ходов.
-light.time par=one: Следующий огонёк: победи за {par} ход.
-light.time par=few: Следующий огонёк: победи за {par} хода.
-light.units: Следующий огонёк: не потеряй ни одного отряда.
-light.hard: Следующий огонёк: загляни сюда ещё раз.
-light.all: Горят все четыре огонька.
-said.lights: {lit} из 4 огоньков
 
 # THE WEEKLY PLANET
 week.name: Планета недели

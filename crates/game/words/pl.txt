@@ -516,13 +516,6 @@ cloud.lost: Zguby
 cloud.swapped: Zamiana domów
 cloud.far: Hen daleko
 cloud.sky: Bezkres
-light.time: Następne światełko: wygraj w {par} tur.
-light.time par=one: Następne światełko: wygraj w {par} turę.
-light.time par=few: Następne światełko: wygraj w {par} tury.
-light.units: Następne światełko: nie strać żadnego oddziału.
-light.hard: Następne światełko: wpadnij tu jeszcze raz.
-light.all: Palą się wszystkie cztery światełka.
-said.lights: {lit} z 4 światełek
 
 # THE WEEKLY PLANET
 week.name: Planeta tygodnia

@@ -436,12 +436,6 @@ cloud.lost: Kayıp eşyalar
 cloud.swapped: Ev takası
 cloud.far: Uzak diyarlar
 cloud.sky: Sonsuz gökyüzü
-light.time: Sıradaki ışık: {par} turda kazan.
-light.units: Sıradaki ışık: hiç birim kaybetme.
-light.hard: Sıradaki ışık: buraya bir kez daha uğra.
-light.all: Dört ışık da yanıyor.
-said.lights: 4 ışıktan {lit} tanesi yanıyor
-said.lights lit=0: 4 ışıktan hiçbiri yanmıyor
 
 # THE WEEKLY PLANET
 week.name: Haftalık gezegen

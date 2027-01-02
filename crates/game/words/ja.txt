@@ -442,11 +442,6 @@ cloud.lost: なくし物
 cloud.swapped: 入れ替わった家
 cloud.far: やけに遠い所
 cloud.sky: 果てしない空
-light.time: 次の明かり：{par}ターン以内に勝つ。
-light.units: 次の明かり：ユニットを失わずに勝つ。
-light.hard: 次の明かり：もう一度この星へ。
-light.all: 4つの明かりがすべてともっている。
-said.lights: 明かり4つのうち{lit}
 
 # THE WEEKLY PLANET
 week.name: 日曜の星

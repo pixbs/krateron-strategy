@@ -468,11 +468,6 @@ cloud.lost: Verlorene Dinge
 cloud.swapped: Häusertausch
 cloud.far: Weit draußen
 cloud.sky: Offener Himmel
-light.time: Nächstes Licht: Gewinne in {par} Zügen.
-light.units: Nächstes Licht: Verliere keine Einheit.
-light.hard: Nächstes Licht: ein zweiter Besuch.
-light.all: Alle vier Lichter brennen.
-said.lights: {lit} von 4 Lichtern
 
 # THE WEEKLY PLANET
 week.name: Wochenplanet

@@ -92,9 +92,6 @@ struct World {
     score: Option<u32>,
     /// What waits there, or how it can be opened.
     words: String,
-    /// Won, in good time, no unit lost, won hard, and what the next of them needs.
-    lights: [bool; 4],
-    next: Option<String>,
 }
 
 struct Leaves {
@@ -177,16 +174,6 @@ fn gate(save: &Save, galaxy: &Galaxy) -> String {
     }
 }
 
-/// What the next light around a planet that is won needs.
-fn next_light(level: &Level, [_, swift, intact, hard]: [bool; 4]) -> String {
-    match level.par {
-        Some(par) if !swift => word!("light.time", par = par),
-        _ if !intact => word!("light.units").into(),
-        _ if !hard => word!("light.hard").into(),
-        _ => word!("light.all").into(),
-    }
-}
-
 /// What has to be won, by the number of the planet.
 fn first(id: u32) -> String {
     word!("map.win-first", planets = story::planet(id))
@@ -242,16 +229,16 @@ impl Plan {
         let [beside, _, star] = seats(zones);
         if !upright {
             let left = beside[0] - 12 - 156;
-            let y = height * 3 / 8;
-            let radius = f64::from(((height - 118) * 9 / 20).min(92).min(left / 2 - 12));
+            let y = height * 2 / 5;
+            let radius = f64::from(((height - 100) * 9 / 20).min(92).min(left / 2 - 12));
             let name = y + (radius * 1.1) as i32 + 10;
             let card = [left, 156, height / 2 - 8];
             let column = left / 2;
             return Self { middle: [column, y], radius, column, room: left - 8, name, text: name + 42, card };
         }
         let (left, wide, low) = (12, width - 24, star[1] - 8);
-        // Two rows on the night and what the next light needs, two on the plate. A narrow phone breaks them once more.
-        let rows = |room: i32| if room < 222 { 4 } else { 3 };
+        // Two rows on the night and two on the plate. A narrow phone breaks them once more.
+        let rows = |room: i32| if room < 222 { 3 } else { 2 };
         let card = if width < 280 { 47 + 3 * ROW } else { ASIDE };
         let (above, below, room) = (top + 34, low - card - 10, width - 30);
         let text = below - rows(room) * ROW;
@@ -265,10 +252,10 @@ impl Plan {
         // Too low for one below the other: the words stand beside the planet.
         let (above, far) = (top + 24, width * 19 / 100);
         let radius = f64::from(far).min(f64::from(below - above) / 2.3);
-        let (from, y) = (2 * far + 28, i32::midpoint(above, below));
+        let (from, y) = (2 * far + 24, i32::midpoint(above, below));
         let (column, room) = (i32::midpoint(from, width - 6), width - 6 - from);
         let name = y - (46 + rows(room) * ROW) / 2;
-        Self { middle: [far + 16, y], radius, column, room, name, text: name + 46, card }
+        Self { middle: [far + 12, y], radius, column, room, name, text: name + 46, card }
     }
 
     /// The plate of a thing.
@@ -371,9 +358,7 @@ impl Map {
             };
             let score = save.best.get(&level.id).max(save.hard.get(&level.id)).copied();
             let scenery = scenery(level).with(save.look);
-            let lights = save.lights(level);
-            let next = lights[0].then(|| next_light(level, lights));
-            World { level, stands, state: save.stands(level).clone(), scenery, score, words, lights, next }
+            World { level, stands, state: save.stands(level).clone(), scenery, score, words }
         };
         let worlds: Vec<World> = planets().iter().map(world).collect();
         let gate = |galaxy: usize| {
@@ -1112,20 +1097,20 @@ impl Map {
     /// The names below the suns of the cloud where one is, and how each one opens.
     fn galaxy_labels(&self, space: &Space, camera: &Camera) -> Vec<(Item, Label)> {
         let [bright, quiet] = NIGHT;
-        let own = clouds()[space.here].galaxies.clone();
+        let suns = clouds()[space.here].galaxies.clone();
         // Behind the galaxies free play and the weekly planet.
-        let [free, week] = [own.len(), own.len() + 1];
+        let [free, week] = [suns.len(), suns.len() + 1];
         let sun = |i: usize| {
             let at = match i {
                 _ if i >= free => space.own(space.here)[i - free],
-                _ => space.sun(own.start + i),
+                _ => space.sun(suns.start + i),
             };
             space.seen(camera, at)
         };
         let item = |i: usize| match i {
             _ if i == free => Item::Free,
             _ if i == week => Item::Week,
-            _ => Item::Galaxy(own.start + i),
+            _ => Item::Galaxy(suns.start + i),
         };
         let is_own_chosen = matches!(self.over, Some(Item::Free | Item::Week));
         let own_label = |i: usize, room: i32, above: bool| {
@@ -1157,7 +1142,7 @@ impl Map {
             if i >= free {
                 return own_label(i, room, above);
             }
-            let galaxy = own.start + i;
+            let galaxy = suns.start + i;
             let one = &galaxies()[galaxy];
             let won = within(galaxy).filter(|planet| self.worlds[*planet].stands >= Stands::Won).count();
             let says = match (&self.gates[galaxy], &one.after[..]) {
@@ -1302,40 +1287,6 @@ impl Map {
             } else {
                 self.draw_planet(picture, self.hand, at, radius);
             }
-            if self.flight.is_none() && !self.near.is_close() {
-                self.draw_lights(picture, self.hand, at, radius + 9.);
-            }
-        }
-    }
-
-    /// What was done on a planet shines at its night side, each light in its own place, from above: won, in good time, no
-    /// unit lost, won hard. Beside its sun only those that are lit.
-    fn draw_lights(&self, picture: &mut Picture, planet: usize, [x, y]: [i32; 2], far: f64) {
-        let world = &self.worlds[planet];
-        if world.stands < Stands::Won {
-            return;
-        }
-        let near = far > 30.;
-        let apart: f64 = if near { 17. } else { 27. };
-        for (lit, i) in world.lights.into_iter().zip([-1.5, -0.5, 0.5, 1.5]) {
-            let (sin, cos) = (180. - i * apart).to_radians().sin_cos();
-            let at = [x + (far * cos).round() as i32, y + (far * sin).round() as i32];
-            match (near, lit) {
-                (true, true) => {
-                    space::disc(picture, at, 6., Tone::Night);
-                    space::disc(picture, at, 4., Tone::Glacier);
-                    space::disc(picture, at, 3., Tone::Snow);
-                }
-                (true, false) => {
-                    space::disc(picture, at, 5., Tone::Night);
-                    space::circle(picture, at, [3.; 2], Tone::Shade, false);
-                }
-                (false, true) => {
-                    picture.fill(at[0] - 2, at[1] - 2, 5, 5, Tone::Night);
-                    picture.fill(at[0] - 1, at[1] - 1, 3, 3, Tone::Snow);
-                }
-                (false, false) => {}
-            }
         }
     }
 
@@ -1360,9 +1311,6 @@ impl Map {
         if last {
             // The final one has a ring of its own.
             space::circle(picture, at, [radius.round() + 6.; 2], tone, false);
-        }
-        if radius > 7. {
-            self.draw_lights(picture, planet, at, radius + if last { 6. } else { 5. });
         }
     }
 
@@ -1426,10 +1374,8 @@ impl Map {
         if closed {
             return;
         }
-        let words = text::split(&world.words, room, false).into_iter().map(|words| (words, quiet));
-        let next = world.next.iter().flat_map(|next| text::split(next, room, false));
-        for (i, (words, tone)) in words.chain(next.map(|words| (words, Tone::Snow))).enumerate() {
-            row(words, text + i as i32 * ROW, false, tone);
+        for (i, words) in text::split(&world.words, room, false).into_iter().enumerate() {
+            row(words, text + i as i32 * ROW, false, quiet);
         }
         let score = world.score.map(|score| score.to_string());
         let (coin, coins) = (zones.sign("coin"), world.level.coins as i32 + 1);
@@ -1635,9 +1581,7 @@ impl Map {
                 let gives = world.level.gives.as_deref().and_then(gift);
                 let gives = gives.map_or(String::new(), |gift| word!("said.gives", gift = gift.name));
                 let last = if is_final(world.level) { word!("said.final") } else { "" };
-                let lit = world.lights.iter().filter(|lit| **lit).count();
-                let lights = if lit > 0 { word!("said.lights", lit = lit) } else { String::new() };
-                words::commas(&[story::planet(world.level.id), last, stands, &gives, &lights])
+                words::commas(&[story::planet(world.level.id), last, stands, &gives])
             }
             Item::Galaxy(galaxy) => {
                 let stands =
@@ -1889,10 +1833,7 @@ impl Place for Map {
         };
         let [name, words] = self.about();
         let words = match (self.at, self.mark()) {
-            (At::Planet(planet), _) => {
-                let next = self.worlds[planet].next.iter().cloned();
-                [words::whole(&words)].into_iter().chain(next).collect()
-            }
+            (At::Planet(_), _) => vec![words::whole(&words)],
             (_, Some(planet)) => vec![words::whole(&self.worlds[planet].words), name, words],
             _ => vec![name, words],
         };
@@ -1954,29 +1895,11 @@ fn some() -> Shared {
     shared
 }
 
-/// So many systems are won, and their planets have all kinds of lights.
-fn reached(count: usize) -> Shared {
-    let won: Vec<usize> = (0..count.min(galaxies().len())).flat_map(within).collect();
-    let mut shared = Shared::new(None);
-    shared.now = week::SHOWN;
-    for i in won {
-        let (planet, save) = (&planets()[i], &mut shared.save);
-        save.won.insert(planet.id, end(planet));
-        save.best.insert(planet.id, 72 + 7 * i as u32 % 28);
-        save.swift.extend((i % 3 != 2).then_some(planet.id));
-        save.intact.extend((i % 4 != 1).then_some(planet.id));
-        if i % 5 < 2 {
-            save.hard.insert(planet.id, 90);
-        }
-    }
-    shared
-}
-
-/// A cloud, as soon as there is such a one, in a game in which so many systems are won, as [`reached`] has it.
+/// A cloud, as soon as there is such a one, in a game in which so many galaxies are won.
 fn farther(cloud: usize, count: usize) -> Box<dyn Place> {
-    settings::once(rests(At::Cloud(cloud.min(clouds().len() - 1)), reached(count)), |shared| {
-        shared.now = week::SHOWN;
-    })
+    let won = (0..count.min(galaxies().len())).flat_map(within).count();
+    let place = rests(At::Cloud(cloud.min(clouds().len() - 1)), shown(won, 0));
+    settings::once(place, |shared| shared.now = week::SHOWN)
 }
 
 /// Three galaxies are won, and red wears what he bought of two races.
@@ -2116,8 +2039,6 @@ pub(crate) const SCENES: &[Scene] = &[
     ("galaxy-next", || farther(1, 6)),
     ("galaxy-third", || farther(2, 14)),
     ("galaxy-last", || farther(3, usize::MAX)),
-    ("lights", || rests(At::Planet(2), reached(5))),
-    ("lights-sun", || rests(At::Sun(1), reached(5))),
     ("progress-map", || {
         settings::once(rests(At::Cloud(0), some()), |shared| {
             (shared.news, shared.now) = (Some(News::More), week::SHOWN);
@@ -2611,10 +2532,7 @@ mod tests {
                 let up = plate.map_or(0, |[.., high]| map.risen(&zones, high));
                 let mut all = vec![ball, [column - room / 2, name - up + 1, room, 16]];
                 if map.is_open(planet) {
-                    let next =
-                        map.worlds[planet].next.as_ref().map(|next| text::split(next, room, false).len());
-                    let rows = (words.len() + next.unwrap_or(0)) as i32;
-                    all.push([column - wide / 2, text, wide, rows * ROW - 5]);
+                    all.push([column - wide / 2, text, wide, words.len() as i32 * ROW - 5]);
                 }
                 all.extend(map.plate(&zones));
                 all.extend(map.thing(&zones).map(|(_, place)| place));

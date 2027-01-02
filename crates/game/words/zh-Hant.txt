@@ -438,11 +438,6 @@ cloud.lost: 弄丟的東西
 cloud.swapped: 換來換去的家
 cloud.far: 遠得離譜
 cloud.sky: 無盡的星空
-light.time: 下一盞燈：{par}回合內攻下。
-light.units: 下一盞燈：不損失任何小隊。
-light.hard: 下一盞燈：再來拜訪一次。
-light.all: 四盞燈都亮了。
-said.lights: 4盞燈亮了{lit}盞
 
 # THE WEEKLY PLANET
 week.name: 每週星球

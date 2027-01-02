@@ -444,11 +444,6 @@ cloud.lost: Barang hilang
 cloud.swapped: Tukar rumah
 cloud.far: Antah berantah
 cloud.sky: Langit lepas
-light.time: Lampu berikutnya: menang dalam {par} giliran.
-light.units: Lampu berikutnya: jangan sampai kehilangan unit.
-light.hard: Lampu berikutnya: mampir sekali lagi.
-light.all: Keempat lampu menyala.
-said.lights: {lit} dari 4 lampu
 
 # THE WEEKLY PLANET
 week.name: Planet pekan ini

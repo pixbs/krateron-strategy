@@ -409,12 +409,6 @@ impl Save {
         [&self.best, &self.hard].iter().any(|list| list.contains_key(&planet.id))
     }
 
-    /// The four lights of a planet: won, in good time, no unit lost, won hard.
-    pub fn lights(&self, planet: &Level) -> [bool; 4] {
-        let id = &planet.id;
-        [self.has_won(planet), self.swift.contains(id), self.intact.contains(id), self.hard.contains_key(id)]
-    }
-
     /// The planet as the map shows it: as the best match left it, else as it begins.
     pub fn stands<'a>(&'a self, planet: &'a Level) -> &'a State {
         self.won.get(&planet.id).unwrap_or(&planet.first)
@@ -1250,12 +1244,7 @@ mod tests {
             assert_eq!(save.best, [(31, 100), (32, 88), (33, 97), (47, 75)].into());
             assert_eq!(save.hard, [(31, 91)].into());
             assert_eq!(open(save), [31, 32, 33, 47, 34, 48]);
-            let lights: Vec<_> = planets()[..5].iter().map(|planet| save.lights(planet)).collect();
-            let [yes, no] = [true, false];
-            assert_eq!(
-                lights,
-                [[yes; 4], [yes, no, yes, no], [yes, yes, no, no], [yes, no, no, no], [no; 4]]
-            );
+            assert_eq!((&save.swift, &save.intact), (&[31, 33].into(), &[31, 32].into()));
         };
         same(&save);
         same(&Save::read(&save.to_string(), &[]));

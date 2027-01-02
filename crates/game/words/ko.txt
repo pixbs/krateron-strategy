@@ -451,11 +451,6 @@ cloud.lost: 잃어버린 것들
 cloud.swapped: 뒤바뀐 집
 cloud.far: 유난히 먼 곳
 cloud.sky: 끝없는 하늘
-light.time: 다음 불빛: {par}턴 안에 이기기.
-light.units: 다음 불빛: 유닛을 하나도 잃지 않기.
-light.hard: 다음 불빛: 한 번 더 찾아가기.
-light.all: 불빛 네 개가 모두 켜졌다.
-said.lights: 불빛 4개 중 {lit}개
 
 # THE WEEKLY PLANET
 week.name: 이번 주의 별

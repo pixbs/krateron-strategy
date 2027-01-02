@@ -583,21 +583,6 @@ nn...nn..nn
 .n..n....nn
 ...........
 
-任 11 13
-...........
-..n.....nn.
-..n.nnnnn..
-.n.....nn..
-.n.....nn..
-nn.....nn..
-.n.nnnnnnnn
-.n.....nn..
-.n.....nn..
-.n.....nn..
-.n.....nn..
-.n..nnnnnn.
-...........
-
 份 11 13
 ...........
 ..n..n..n..
@@ -3043,21 +3028,6 @@ nnn..nn....
 nnn.n......
 ...........
 
-拜 11 13
-...........
-...nn.nnnnn
-nnnn....nn.
-..nn..nnnnn
-..nn....nn.
-nnnnn...nn.
-..nn..nnnnn
-..nn....nn.
-nnnnn...nn.
-..nn..nnnnn
-.n......nn.
-n.......nn.
-...........
-
 拥 11 13
 ...........
 .n..nnnnnnn
@@ -4138,21 +4108,6 @@ nnnnnnnnnnn
 nn.......nn
 ...........
 
-灯 11 13
-...........
-..n..nnnnnn
-..n.....nn.
-n.n.....nn.
-n.nn....nn.
-n.n.....nn.
-..n.....nn.
-..n.....nn.
-..n.....nn.
-.n.n....nn.
-.n.n....nn.
-n.....nnnn.
-...........
-
 点 11 13
 ...........
 .....nn....
@@ -4421,21 +4376,6 @@ nn.nn...n.n
 nn.nn.....n
 nn.nn.....n
 nnnnn...nn.
-...........
-
-盏 11 13
-...........
-.....nn.n..
-nnnnnnnnnnn
-.....nn....
-nnnnnnnnnnn
-......n.n..
-...nnn.n..n
-nnn.....nnn
-.nnnnnnnnn.
-.n.nn.nn.n.
-.n.nn.nn.n.
-nnnnnnnnnnn
 ...........
 
 目 11 13
@@ -5246,21 +5186,6 @@ nn.nn...nnn
 .n...n..n..
 .nn...nn...
 .n.nnn..nnn
-...........
-
-访 11 13
-...........
-n.....n....
-.n.....n...
-...nnnnnnnn
-.....nn....
-nn...nn....
-.n...nnnnnn
-.n...nn..nn
-.n...nn..nn
-.n..n....nn
-.nn.n....nn
-.n.n...nn..
 ...........
 
 试 11 13

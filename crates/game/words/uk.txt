@@ -546,13 +546,6 @@ cloud.lost: Загублені речі
 cloud.swapped: Обмін домами
 cloud.far: На відшибі
 cloud.sky: Безкрає небо
-light.time par=one: Наступний вогник: виграй за {par} хід.
-light.time par=few: Наступний вогник: виграй за {par} ходи.
-light.time: Наступний вогник: виграй за {par} ходів.
-light.units: Наступний вогник: не втрать жодного загону.
-light.hard: Наступний вогник: завітай сюди ще раз.
-light.all: Горять усі чотири вогники.
-said.lights: {lit} з 4 вогників
 
 # THE WEEKLY PLANET
 week.name: Планета тижня

@@ -158,7 +158,7 @@ fn the_first_start_leads_over_the_first_planet_to_the_map_and_the_second() {
             "The other leader, final, closed, gives Drill",
             "Coins, 1, Store",
         ] {
-            assert!(blind.game.controls().iter().any(|control| control.name.starts_with(name)), "{name}");
+            assert!(blind.game.controls().iter().any(|control| control.name == name), "{name}");
         }
         blind.press("The closed gate");
         blind.press("Play");

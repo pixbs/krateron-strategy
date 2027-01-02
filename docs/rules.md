@@ -161,7 +161,7 @@ Only in a level that lists them. Seven chains: `rank2 rank3`, `panels crossing a
 | R-STAT-04 | Coins: a planet gives its `coins` when it is won for the first time, and 1 more when it is won hard for the first time. They are counted from the wins, never stored. |
 | R-STAT-05 | Coins buy a look: the units, the buildings or the planet of another race, each once its solar system is won. What can be spent is counted too: the coins less what was paid. A price that changes later changes nothing that was bought. No look changes a rule, a price in a match or what a rival does. |
 | R-STAT-06 | Score of a try on the weekly planet that was won: as R-STAT-03, but turns under `par` add as large a part of 50 as they are of `par`, cut toward zero. So it can be over 100. A lost try has 0. |
-| R-STAT-07 | A planet of the campaign has four lights: it was won, it was won in `par` turns at most, it was won with no own unit lost, it was won hard. Each can come from another win, the second and third from a hard one too, and none goes out again. |
+| R-STAT-07 | The save counts two more things for each planet of the campaign: that it was won in `par` turns at most, and that it was won with no own unit lost. Each can come from another win, a hard one too, and none is lost again. No screen shows them. |
 
 ## What a level can set
 
