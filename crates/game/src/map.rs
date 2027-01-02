@@ -317,18 +317,38 @@ pub(crate) fn below(zones: &Zones) -> (i32, i32) {
 
 /// The rows of a card: as they are written, or where one of them has no room all as one text, as even as its words allow.
 fn rows(words: &str, room: i32) -> Vec<String> {
-    let own = |rows: Vec<&str>| rows.into_iter().map(String::from).collect();
-    let split = |words, room: i32| text::split(words, room, false);
-    if words.split('|').all(|row| text::width(row, false) <= room) {
-        return own(split(words, room));
+    let fits = |row: &str| text::width(row, false) <= room;
+    if words.split('|').all(fits) {
+        return words.split('|').map(String::from).collect();
     }
     let all = words::whole(words);
-    let whole = split(&all, room);
-    let even = text::width(&all, false) / whole.len() as i32;
-    let ways = (even..room).step_by(3).map(|room| split(&all, room)).filter(|rows| rows.len() == whole.len());
-    // The narrowest one, where there is a choice none with a word alone in its row.
-    let is_alone = |row: &&str| all.contains(' ') && !row.contains(' ');
-    own(ways.min_by_key(|rows| rows.iter().any(is_alone)).unwrap_or(whole))
+    let count = text::rows(&all, room);
+    if !all.contains(' ') {
+        // Without blanks a row ends with a part of a sentence, if that takes no more rows.
+        let mut parts = Vec::<String>::new();
+        for part in all.split_inclusive(['、', '，', '。', '！', '？']) {
+            match parts.last_mut().filter(|row| fits(&format!("{row}{part}"))) {
+                Some(row) => row.push_str(part),
+                None => parts.push(part.into()),
+            }
+        }
+        if parts.len() as i32 <= count && parts.iter().all(|row| fits(row) && !row.starts_with('」')) {
+            return parts;
+        }
+    }
+    let even = text::width(&all, false) / count;
+    let narrow = (even..room).step_by(3).find(|room| text::rows(&all, *room) <= count).unwrap_or(room);
+    let mut rows = text::split(&all, narrow, false);
+    // A word alone in the last row takes others from the row above.
+    if let [.., above, last] = rows[..]
+        && above.contains(' ')
+        && !last.contains(' ')
+        && let (first, Some(second)) = text::broken(&all[all.rfind(above).unwrap_or(0)..], narrow, false)
+    {
+        rows.truncate(rows.len() - 2);
+        rows.extend([first, second]);
+    }
+    rows.into_iter().map(String::from).collect()
 }
 
 /// How high the plate of a thing is with this line.
@@ -3204,6 +3224,11 @@ mod tests {
         let card = "She paints a home that is not|hers, and asks what you think.";
         assert_eq!(rows(card, 222), ["She paints a home that is not", "hers, and asks what you think."]);
         assert_eq!(rows(card, 152), ["She paints a home", "that is not hers, and", "asks what you think."]);
+        let card = "Five walls, all the way round.|He thought of everything.";
+        assert_eq!(rows(card, 152), ["Five walls, all the way", "round. He thought", "of everything."]);
+        // In a script without blanks no word is cut.
+        let card = "湿原、湖、そして細道。|霧の中。でも道は知っている。";
+        assert_eq!(rows(card, 152), ["湿原、湖、そして細道。", "霧の中。", "でも道は知っている。"]);
     }
 
     #[test]
