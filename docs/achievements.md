@@ -14,8 +14,18 @@ A picture that is not there yet is left out and named.
 
 ## Apple
 
+From any computer, on GitHub, where the key is. It draws the pictures by itself, and everybody can read the log.
+
 ```bash
-export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
+gh workflow run stores -f run=games            # says what differs
+gh workflow run stores -f run="games --send"   # writes it
+```
+
+On a computer that has the key:
+
+```bash
+export ASC_KEY_FILE=AuthKey_....p8 ASC_KEY_ID=... ASC_ISSUER_ID=...
+cargo x pictures
 ```
 
 - `node scripts/stores/games.mjs apple` says what differs. It writes nothing.

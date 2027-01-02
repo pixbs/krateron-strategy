@@ -4,13 +4,24 @@ What stands on the page of the game, what Apple's forms are told, and how a vers
 
 ## How a version gets there
 
+From any computer, on GitHub, where the key is. Everybody can read the log.
+
 ```bash
-export ASC_KEY="$(cat AuthKey_....p8)" ASC_KEY_ID=... ASC_ISSUER_ID=...
+gh workflow run stores                                         # how all versions, builds and reviews stand
+gh workflow run stores -f run="page --send" -f version=1.5.1   # or page, page --withdraw, page --review
+```
+
+It does step 2 by itself. Scripts and texts are those of `main`, also for a version that has its tag: `new.txt` there still has to tell of it.
+
+On a computer that has the key:
+
+```bash
+export ASC_KEY_FILE=AuthKey_....p8 ASC_KEY_ID=... ASC_ISSUER_ID=...
 ```
 
 1. Its tag is set, and its build stands in App Store Connect.
 2. `cargo x pictures page` on the commit of the tag draws the pictures: 28 in each language, 9 for iPhone, 9 for iPad, 10 for iPhone Duo.
-3. `node scripts/stores/page.mjs 1.5.1` says what differs. It writes nothing.
+3. `node scripts/stores/page.mjs 1.5.1` says what differs. It writes nothing. Without a version it says how all versions, builds and reviews stand.
 4. The version before is still with the review? `page.mjs 1.5.1 --withdraw` takes it out, and its place in the line is gone. Apple has one open version at a time.
 5. `page.mjs 1.5.1 --send` writes what differs, then reads all of it again. Broken off? Start it again. All pictures anew take some 10 to 30 minutes.
 6. `games.mjs apple` says that nothing differs: `docs/achievements.md`.

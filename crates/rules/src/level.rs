@@ -48,7 +48,7 @@ pub enum Figure {
     Kettle,
 }
 
-const FIGURES: [(&str, Figure); 8] = [
+const FIGURES: &[(&str, Figure)] = &[
     ("ring", Figure::Ring),
     ("hood", Figure::Hood),
     ("machine", Figure::Machine),
@@ -408,8 +408,8 @@ fn read_level_line(level: &mut Level, stock: &mut [Store; 4], words: &[&str]) ->
 /// `hood calm`, `ring calm drill`, or nothing.
 fn say(moment: &str, words: &[&str]) -> Result<Say, String> {
     let (who, mood, about) = match words {
-        [who, mood] => (named(&FIGURES, who)?, named(&MOODS, mood)?, None),
-        [who, mood, about] => (named(&FIGURES, who)?, named(&MOODS, mood)?, Some(named(&COVERS, about)?)),
+        [who, mood] => (named(FIGURES, who)?, named(&MOODS, mood)?, None),
+        [who, mood, about] => (named(FIGURES, who)?, named(&MOODS, mood)?, Some(named(&COVERS, about)?)),
         [] => {
             let mood = match moment {
                 "win" => Mood::Glad,
