@@ -386,6 +386,25 @@ A player with two devices has two saves. The game makes one of them that has the
 - On the map the plate of the galaxies says once that planets came. In First steps on a new device Ring says it at the start of an own turn, and leads to the map. In any other match nothing is seen.
 - For the shell, in this order: `Game::join` with what lies outside, `Game::progress`, which has something only if that lacks something, then `Game::written` once it lies there.
 
+## The test menu
+
+Nobody can try all planets one after the other. So a game from TestFlight has one key more in both pauses, Test: `crates/game/src/test.rs`. **There is one build.** The same file goes to TestFlight and to the App Store, and the app asks the store where it came from: `shell/ios/Krateron/Tester.swift`. Only a verified `sandbox` calls `Game::tester`. Android, the web and the app from GitHub have no such answer and no menu.
+
+| Key | Does |
+|---|---|
+| Planets | a solar system, a planet: wins all up to this one. One that is won: closes it and all behind it |
+| Talks | a solar system, a planet, a moment: its match begins with this talk |
+| Win, Lose | ends the match that runs, or the one that was left |
+| 50 ore, 50 energy | for each own realm |
+| All skills, No skills | what can be learnt, in this match and in the next ones |
+| All coins, No coins | as many as there can be, or 0 |
+| Speed | the scene `speed`: `docs/engine.md` |
+| My own save | back to the player's own, as it was |
+
+- **It has a save of its own.** The first tap that changes something puts the player's aside. From then on nothing is kept, achieved, ranked, sent or joined: no Game Center, no iCloud, and the key in the pause is called Test save. What comes from outside meanwhile is for the player's own and waits.
+- It lasts until My own save, or until the app ends: then the player's own is there again.
+- Without a tester no key, no scene and no control leads there. `cargo x look test` shows it on a computer.
+
 ## The guide
 
 In the pause, and from the map. One page for each thing: a small real scene that moves, a name, two or three lines. Picture: [phone](interface/guide-phone.png), [desktop](interface/guide-desktop.png). A page is there from the moment its thing was met. Behind them stands one for each skill that was found: its scene, its name and the line of the planet that gives it.
@@ -429,6 +448,19 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 **In bold: 3 turns over the limit of 45.**
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
+
+### Several people
+
+Up to four people play on one device, with and without rivals between them. `crates/game/src/play/people.rs`, scenes `people`, `people-next`, `people-won`.
+
+- Red has three places against it, of yellow, green and blue. At each sits a rival as sharp as chosen, each for itself, a person, or nobody: `Seat`. As many as the number of the planet says; who sits where changes only the names of the sides, never the land.
+- **Nothing stands between two turns**: no question, no tap. The turn of the next person begins at once, the land of that side comes into the middle of what the plate leaves of the planet, and the plate says `Green's turn`, below it what the plate would say anyway: what was lost, who wins soon, in the first round the goal. It stays until the first tap. For 0.6 seconds End turn does nothing: a second tap is still one of the person before.
+- Each person sees the game as one alone does: the own side first in the bar, the own skills, the own stores. Each side keeps its name and its colour. In the code whoever has the turn is red: R-TURN-05, `Match::pass`, and `called` and `colour` know name and colour.
+- What was lost since the own turn is told to the one who lost it.
+- No lessons: nobody knows who has done them already.
+- The end is one receipt for all. Nothing of it is kept or sent: no score, no achievement. Again starts the same land with the same seats.
+- The match is kept with its seats and opens at the turn it was in, at the land of whose turn it is.
+- A person without a base has no more turns. Once no person has one, the match is over.
 
 ## The weekly planet
 
