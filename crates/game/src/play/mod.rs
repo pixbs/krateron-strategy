@@ -463,7 +463,7 @@ impl Play {
         let pressed = || line::pressed(game, &self.hand, self.hud.pressed());
         let offer = || self.teach.offer(game).filter(|_| self.hand.chosen.is_none());
         if self.looks && self.hand.chosen.is_none() {
-            return pressed().or_else(offer);
+            return self.line.note().or_else(pressed).or_else(offer);
         }
         // Lying, Win has its corner.
         let waits = self.hand.chosen.is_some() || game.answers().forecast.wins;
@@ -527,7 +527,10 @@ impl Play {
     fn turn(&mut self, zones: &Zones, input: Input) -> Option<Tap> {
         let stage = self.stage.as_mut()?;
         let tap = stage.touch(zones, input);
-        self.looks |= zones.low() && stage.is_dragged();
+        if zones.low() && stage.is_dragged() {
+            self.looks = true;
+            self.line.answer(None);
+        }
         tap
     }
 
