@@ -266,9 +266,6 @@ impl Play {
         self.comes = Comes::cut(&before, game.state(), &mut events);
         self.fled = fled(command, &events);
         let mut sounds = self.ear.hear(&events);
-        if matches!(command, Command::Learn(..)) {
-            sounds.push(Sound::Build);
-        }
         // The first price that climbs is told, once in a save.
         let heard = &mut shared.save.heard;
         let climbs = || line::climbs(game, command).filter(|_| heard.insert("dear".into()));
@@ -387,7 +384,7 @@ impl Play {
 
     /// The skills or the ring have the screen.
     fn covered(&self) -> bool {
-        self.tree.is_open() || self.talk.speaks()
+        self.tree.is_open() || self.tree.is_far() || self.talk.speaks()
     }
 
     /// The ring comes if it is the moment for it, and the planet turns to what it speaks of. True if it does.
@@ -898,6 +895,13 @@ impl Place for Play {
             return;
         }
         let Some(game) = &shared.save.playing else { return };
+        // The planet is on its way back: a tap brings it at once, and does nothing else.
+        if self.tree.is_far() && !self.tree.is_open() {
+            if matches!(input, Input::Press { .. } | Input::Key(_)) {
+                self.tree.hurry();
+            }
+            return;
+        }
         if self.tree.is_open() && !matches!(input, Input::Key(_)) {
             let touched = self.tree.touch(game, &zones, input);
             if self.learn(shared, touched) {
@@ -996,8 +1000,14 @@ impl Place for Play {
         let beat = |time: f64| (time * BEAT + 1e-6).floor();
         let before = beat(self.time);
         self.time += seconds;
-        let room = self.pause.room(&zones);
-        let mut fresh = self.planet(game, seconds, room, still);
+        let flies = !paused && self.tree.fly(seconds, still);
+        let near = self.pause.room(&zones);
+        // Far away it lies as it lay in the match, so that has to be known first.
+        if self.tree.is_far() && self.stage.as_ref().is_some_and(|stage| stage.air().is_none()) {
+            self.planet(game, 0.0, near, still);
+        }
+        let room = self.tree.room(game, self.stage.as_ref(), &zones, near);
+        let mut fresh = self.planet(game, seconds, room, still) || flies;
         if !paused && !watches && self.talks(shared) {
             fresh |= self.planet(game, 0.0, room, still);
         }
@@ -1033,6 +1043,7 @@ impl Place for Play {
         }
         if !paused {
             fresh |= self.tree.step(game, &zones, seconds, still);
+            shared.output.sounds.append(&mut self.tree.sounds);
         }
         let view = self.view(game);
         if !paused {
@@ -1057,7 +1068,11 @@ impl Place for Play {
         fresh |= moves || watches;
         self.moved = moves;
         if fresh && let Some(stage) = &self.stage {
+            if self.tree.is_far() {
+                picture.clear(stage.sky());
+            }
             match &self.ghost {
+                _ if self.tree.is_ball() => {}
                 Some((_, ghost)) => picture.clone_from(ghost),
                 None => stage.draw(picture),
             }
@@ -1066,6 +1081,9 @@ impl Place for Play {
                     view.draw_goal(picture, stage);
                 }
                 self.pause.draw(picture, shared, &zones);
+            } else if self.tree.is_far() {
+                self.tree.draw_night(picture, stage, &zones);
+                self.tree.draw(picture, game, &zones);
             } else {
                 self.sky.draw(picture, stage);
                 if !self.talk.speaks() {
@@ -1074,7 +1092,6 @@ impl Place for Play {
                 let mut signs = signs::signs(game, &self.hand, self.hud.pressed());
                 self.teach.first(game, &mut signs);
                 // Nothing is bought while the pipes stand there, and no more than three things are hinted at.
-                signs.retain(|sign| !self.tree.is_open() || matches!(sign.name, "lamp" | "dark"));
                 signs.retain(|sign| !self.talk.speaks() || self.talk.is_about(sign.at));
                 let motion = self.moving.as_ref().or(self.watch.as_ref().and_then(Watch::motion));
                 let hops = motion.map_or(Vec::new(), Motion::hops);
@@ -1119,7 +1136,6 @@ impl Place for Play {
                     self.line.draw(picture, |told| view.plate(&zones, told));
                 }
                 self.hud.draw_keys(picture, &view, &zones);
-                self.tree.draw(picture, game, &zones);
                 self.talk.draw(picture, &zones, still);
                 if let Some(watch) = &self.watch {
                     watch.draw_edge(picture, still);
