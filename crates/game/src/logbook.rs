@@ -259,7 +259,7 @@ impl Logbook {
         }
         let shelf = &peoples()[race];
         let old = self.scenery.take_if(|(of, _)| *of == race);
-        let new = || (race, Scenery::new(shelf.look(), shelf.home(), false));
+        let new = || (race, Scenery::new(shelf.look(), shelf.home()));
         let (_, scenery) = self.scenery.insert(old.unwrap_or_else(new));
         scenery.draw(picture, place, 1, time);
     }

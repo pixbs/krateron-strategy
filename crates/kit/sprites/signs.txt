@@ -841,6 +841,42 @@ nnn....nnn
 .nn.nn.nn.
 ....nn....
 
+colours 10 10
+....nn....
+....nn....
+...nnnn...
+...nnnn...
+..nnnnnn..
+.nnnnnnnn.
+.nnnnnnnn.
+.nnnnnnnn.
+..nnnnnn..
+...nnnn...
+
+person 10 10
+...nnnn...
+..nnnnnn..
+..nnnnnn..
+..nnnnnn..
+...nnnn...
+..........
+..nnnnnn..
+.nnnnnnnn.
+nnnnnnnnnn
+nnnnnnnnnn
+
+robot 10 10
+....nn....
+....nn....
+.nnnnnnnn.
+.nnnnnnnn.
+nn..nn..nn
+nn..nn..nn
+.nnnnnnnn.
+.nnnnnnnn.
+.nn....nn.
+.nnnnnnnn.
+
 talk 10 10
 .nnnnnnnn.
 nnnnnnnnnn

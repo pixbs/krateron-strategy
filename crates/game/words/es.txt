@@ -88,10 +88,17 @@ key.galaxy: Galaxia
 key.page-before: Anterior
 key.next-page: Siguiente
 key.find: Buscar
-key.size: Tamaño
-key.rivals: Rivales
-key.sharp: Astucia
 key.new: Otro
+key.small: Pequeño
+key.middle: Mediano
+key.large: Grande
+key.land: Tierra {percent}%
+key.ground: Suelo
+key.colours: Colores
+seat.sharp: Astucia {sharp}
+seat.person: Persona
+seat.none: Nadie
+seat.ai: IA
 key.unit: Unidad
 key.rank-up: Ascender
 key.panels: Paneles
@@ -595,8 +602,6 @@ store.price coins=one: {coins} moneda
 store.price: {coins} monedas
 
 # FREE PLAY.
-free.planet: Planeta {number}
-free.number: Con este número siempre sale este planeta.
 free.size: Primero, el tamaño.
 free.rivals: Luego, cuántos rivales.
 free.sharp: Luego, su astucia.
@@ -666,6 +671,8 @@ who.lamp: Farol
 who.bellows: Fuelle
 who.level: Nivel
 who.needle: Aguja
+who.cage: Jaula
+who.plug: Clavija
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
@@ -739,9 +746,6 @@ said.gives: da {gift}
 said.coins: Monedas, {now}
 said.page-before: Página anterior
 said.next-page: Página siguiente
-said.size: Tamaño {size}
-said.rivals: Rivales {rivals}
-said.sharp: Astucia {sharp}
 said.number: Número {number}
 
 page.name: Krateron

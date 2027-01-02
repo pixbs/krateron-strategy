@@ -77,8 +77,8 @@ const HEAD: i32 = 16;
 const ABOVE: i32 = 8;
 /// From key to key at least where there are those two.
 const APART: i32 = 66;
-/// Lying, from one row of keys to the next.
-const LINE: i32 = 54;
+/// Upright, from one row of keys to the next.
+const ROW: i32 = 66;
 /// How wide their plate may be where the screen lies.
 const WIDE: i32 = 196;
 
@@ -249,16 +249,22 @@ impl Pause {
     /// Each key with its place, and the place of a plate with these words.
     fn laid(&self, zones: &Zones, told: &Told) -> Laid {
         let main = if self.map { Main::Outside(1) } else { Main::Match(1) };
-        let words: Vec<_> = self
-            .items()
-            .filter(|item| !matches!(item, Item::Play | Item::Privacy))
-            .map(|item| self.wide(item))
-            .collect();
+        // Upright Privacy stands beside the star, lying it is the last of the others.
+        let aside = |item: &Item| *item == Item::Play || zones.upright && *item == Item::Privacy;
+        let words: Vec<_> = self.items().filter(|item| !aside(item)).map(|item| self.wide(item)).collect();
         // Lying, the keys of a match stand close to the edge: beside them is the planet with its bar.
         let is_close = !self.map && !zones.upright;
         let least = if self.joined.is_some() { APART - AIR } else { 0 };
         let rooms: Vec<_> = words.iter().map(|word| least.max(*word)).collect();
-        let mut all = comb(zones, main, &rooms, if is_close { LEAST } else { AIR }, told);
+        let laid = |rooms: &[i32]| comb(zones, main, rooms, if is_close { LEAST } else { AIR }, told);
+        // Upright the two of a service have a row of their own, below their head.
+        let (own, others) = rooms.split_at(if self.joined.is_some() && zones.upright { 2 } else { 0 });
+        let mut all = laid(others);
+        if !own.is_empty() {
+            let (mut own, above) = (laid(own).row, all.row[0][1] - ROW);
+            own.iter_mut().for_each(|place| place[1] = above);
+            all.row.splice(..0, own);
+        }
         if !zones.upright {
             let edge = if is_close { CLOSE } else { EDGE };
             let end = |([x, _, width, _], word): (&column::Place, &i32)| x + width / 2 + word / 2;
@@ -269,18 +275,8 @@ impl Pause {
             let ([left, ..], [right, _, wide, _]) = (all.row[0], all.row[across - 1]);
             all.main[0][0] = (left + right + wide - all.main[0][2]) / 2;
         }
-        if self.items().any(|item| item == Item::Privacy) {
-            let place = if zones.upright {
-                places(zones, Main::Outside(2), Row::None, told).main[0]
-            } else {
-                // In a row of its own with the star, below two of the others.
-                let across = all.row.iter().filter(|[_, y, ..]| *y == all.row[0][1]).count();
-                let last = all.row.len() - across / 2;
-                let ([x, y, wide, high], [left, _, room, _]) = (all.row[last - 1], all.row[last]);
-                (all.main[0][0], all.main[0][2]) = (left, room);
-                [x, y + LINE, wide, high]
-            };
-            all.main.insert(0, place);
+        if zones.upright && self.items().any(|item| item == Item::Privacy) {
+            all.main.insert(0, places(zones, Main::Outside(2), Row::None, told).main[0]);
         }
         let keys: Vec<_> = self.items().zip(all.row.into_iter().chain(all.main)).collect();
         let ([left, top, ..], [right, _, wide, _]) = (keys[0].1, keys[1].1);
@@ -608,8 +604,12 @@ mod tests {
             [Joined::No, Joined::Yes, Joined::Other].map(|joined| Some((service, joined)))
         });
         let on_map = [None].into_iter().chain(joined).map(|joined| Pause { joined, ..Pause::rests(true) });
-        let tested = [false, true].map(|map| Pause { test: Some("Test save"), ..Pause::rests(map) });
-        [Pause::rests(false)].into_iter().chain(on_map).chain(tested)
+        let test = Some("Test save");
+        let tested = [false, true].map(|map| Pause { test, ..Pause::rests(map) });
+        // A tester on a phone has both.
+        let joined = Some((Service::GameCenter, Joined::No));
+        let both = Pause { test, joined, ..Pause::rests(true) };
+        [Pause::rests(false), both].into_iter().chain(on_map).chain(tested)
     }
 
     #[test]

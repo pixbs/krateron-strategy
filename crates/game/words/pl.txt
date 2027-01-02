@@ -70,10 +70,17 @@ key.galaxy: Galaktyka
 key.page-before: Wstecz
 key.next-page: Dalej
 key.find: Znajdź
-key.size: Rozmiar
-key.rivals: Rywale
-key.sharp: Spryt
 key.new: Nowa
+key.small: Mała
+key.middle: Średnia
+key.large: Duża
+key.land: Cel {percent}%
+key.ground: Podłoże
+key.colours: Kolory
+seat.sharp: Spryt {sharp}
+seat.person: Człowiek
+seat.none: Nikt
+seat.ai: AI
 key.unit: Oddział
 key.rank-up: Awansuj
 key.panels: Panele
@@ -606,8 +613,6 @@ store.price coins=few: {coins} monety
 store.price: {coins} monet
 
 # FREE PLAY
-free.planet: Planeta {number}
-free.number: Pod tym numerem zawsze ta sama planeta.
 free.size: Najpierw jej rozmiar.
 free.rivals: Teraz liczba rywali.
 free.sharp: Teraz spryt rywali.
@@ -677,6 +682,8 @@ who.lamp: Latarnia
 who.bellows: Miech
 who.level: Poziomica
 who.needle: Igła
+who.cage: Klatka
+who.plug: Wtyczka
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
@@ -748,9 +755,6 @@ said.gives: daje: {gift}
 said.coins: Monety, {now}
 said.page-before: Poprzednia strona
 said.next-page: Następna strona
-said.size: Rozmiar {size}
-said.rivals: Rywale {rivals}
-said.sharp: Spryt {sharp}
 said.number: Numer {number}
 
 # The web page.
