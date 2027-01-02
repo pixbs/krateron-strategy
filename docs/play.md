@@ -500,7 +500,7 @@ In the pause, and from the map. One page for each thing: a small real scene that
 A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp they are are its first three digits. The same number is the same land on every device. Its name is made from the last four, `tabs::name`, each of a size has its own. The stolen base opens it with Small and Middle, two places, sharp 1 and 2. The garden, The terrace and The best view give Large, the third place and sharp 3. Who had it in 1.1 keeps all of it.
 
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
-- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 four sides sit close: whoever begins wins 40 % there, the other three 13 to 30 %. It is allowed all the same, as on every size.
+- Bases lie as far apart as all of them fit within 50° of the middle. On size 4 four sides sit close: whoever begins wins 31 % there, the other three 15 to 31 %. It is allowed all the same, as on every size.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
 - All twenty skills for every side, also those red has not found. The weekly planet keeps the first ten, so that all play the same one. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red has the look he has chosen. **Three places stand against him**, yellow, green and blue, each with a seat of its own: a rival as sharp as chosen, each for itself, a person, or nobody, at least one is somebody: `Seat`, `Table` in `crates/game/src/match_.rs`. As many as sit there is the second digit of the number; who sits where changes the names of the sides, never the land. Units and buildings of each place are chosen apart and cost nothing. 60, 80 or 40 percent of the land win. The save keeps all of it for the next planet.
@@ -508,21 +508,21 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - Every number stands on ice, until the store has sold a planet of another race or a set of colours. Then ground and colours are chosen here too, and can be mixed, but for pairs that do not go together: `Home::is_refused`. Such a ground comes in its own colours. The number does not hold them: the same number stays the same land.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.
 
-60 planets of each kind (bot, 2027-01-02). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
+60 planets of each kind, with all twenty skills (bot, 2027-01-02). Equals: all sides are the good bot, red begins. The rest up to 100 % had no winner after 100 turns.
 
 | Size, sides | Land | Equals win, in the order of their turns | Good bot wins against sharp 1, 2, 3 | Usual turns |
 |---|---|---|---|---|
-| 4, 2 | 59 to 71 | 61, 38 % | 100, 90, 68 % | 13, 20, 22 |
-| 4, 3 | 60 to 72 | 35, 30, 31 % | 100, 71, 31 % | 15, 28, 27 |
-| 4, 4 | 59 to 73 | 40, 16, 30, 13 % | 100, 60, 30 % | 15, 27, 27 |
-| 5, 2 | 90 to 110 | 60, 40 % | 100, 100, 56 % | 18, 23, 22 |
-| 5, 3 | 90 to 111 | 26, 33, 40 % | 100, 85, 33 % | 19, 32, 35 |
-| 5, 4 | 90 to 112 | 20, 20, 30, 10 % | 100, 68, 40 % | 20, 40, 35 |
-| 6, 2 | 131 to 159 | 71, 28 % | 100, 98, 55 % | 21, 26, 26 |
-| 6, 3 | 130 to 160 | 48, 33, 15 % | 98, 100, 33 % | 23, 34, 34 |
-| 6, 4 | 131 to 161 | 23, 15, 20, 13 % | 100, 80, 23 % | 26, **50**, 43 |
+| 4, 2 | 59 to 71 | 66, 33 % | 100, 88, 58 % | 13, 22, 22 |
+| 4, 3 | 60 to 72 | 41, 20, 38 % | 98, 70, 30 % | 15, 28, 26 |
+| 4, 4 | 59 to 73 | 31, 21, 31, 15 % | 100, **58**, 26 % | 16, 26, 27 |
+| 5, 2 | 90 to 110 | 53, 46 % | 100, 96, 58 % | 19, 24, 22 |
+| 5, 3 | 90 to 111 | 25, 31, 41 % | 100, 73, 31 % | 19, 31, 30 |
+| 5, 4 | 90 to 112 | 20, 28, 23, 16 % | 100, **53**, 31 % | 21, 33, 40 |
+| 6, 2 | 131 to 159 | 60, 38 % | 100, 98, 58 % | 23, 26, 27 |
+| 6, 3 | 130 to 160 | 41, 28, 28 % | 98, 86, 41 % | 24, 31, 30 |
+| 6, 4 | 131 to 161 | 18, 20, 18, 23 % | 100, **58**, 23 % | 26, **49**, 40 |
 
-**In bold: 5 turns over the limit of 45.**
+**In bold: over the limit of 45 turns, or under the limit of 60 % against sharp 2.** With the first ten skills alone the good bot won 84 % against sharp 2 over all kinds, with all twenty 76 %: such a rival does three things a turn, and the new skills make each of them count more.
 
 - With two sides whoever begins wins more. 1 ore more for the other turns it around, 38 to 49 % on size 5: so all start the same.
 
