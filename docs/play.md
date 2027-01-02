@@ -554,22 +554,22 @@ Small things to do on the way, each asked by a figure the player has met. `crate
 
 | Who | Asks for |
 |---|---|
-| Ring | a unit cut off by one move. Never more than two units |
+| Ring | two units cut off by one move. Never more than two units |
 | Hood | a base before any unit. A lost base and still a win. No tower |
-| Machine | four drills. One unit that takes three. Two turns more after the goal |
-| Officer | two bases |
+| Machine | six drills. One unit that takes three. Two turns more after the goal |
+| Officer | three bases |
 | Lady | no spires on the own land |
-| Commander | an attack by the third turn. Three units or buildings in one turn |
+| Commander | a win with nothing built. Three units or buildings in one turn |
 | Lamp | a unit of rank 3. A high tower |
 | Siren | a unit that never leaves its tile. All spires stay |
 | Pilot | a second base over water. Three quarters of the land |
 | Knight | the land of one of two rivals is never entered. Nor are panels and drills |
-| Kettle | six units, all fed. A win against three rivals |
+| Kettle | ten units, all fed. A win against three rivals |
 | Level | as many panels as drills. Exactly the tiles the goal asks for |
 | Needle | Move again twice in a turn. A turn of nothing |
 | Bellows | no unit taken. No unit of rank 1 at the end |
-| Cage | no land of a rival before turn 5 |
-| Plug | a unit of each rival |
+| Cage | no land of a rival before turn 8 |
+| Plug | units of two rivals in one turn |
 
 ## The weekly planet
 

@@ -765,25 +765,27 @@ end.favours: {favours} favours
 # alone what to do. 72 letters in English, 95 at most. Then his thanks, 60 letters in English, 80 at most.
 # "Win" stands where it counts only in a match that is won. Else it counts at once. The deed itself: favours.txt.
 
-# Ring, calm and dry. A unit is cut off when its land is parted from its base: it is gone without a fight.
-favour.cut-off: Cut off a unit with one move. It saves a fight.
+# Ring, calm and dry. Units are cut off when their land is parted from its base: they are gone without a fight. Two with
+# one and the same move.
+favour.cut-off: Cut off two units with one move. It saves two fights.
 favour.cut-off.thanks: One tile did it. Nobody had to fight.
 # Hood. The first base of a rival is taken before any of his units. He likes to sneak in.
 favour.base-first: Take a base before you take a unit. Nobody must notice.
 favour.base-first.thanks: In and out. I nearly did not see it myself.
-# Machine, orders to itself: no I, no you. Four own drills stand at one time. The thanks: in its garden it harvests, the
+# Machine, orders to itself: no I, no you. Six own drills stand at one time. The thanks: in its garden it harvests, the
 # store is full, so it throws away.
-favour.four-drills: Order: build drill. Repeat until four drills stand.
-favour.four-drills.thanks: Four drills found. Store is full. Throw away.
+favour.six-drills: Order: build drill. Repeat until six drills stand.
+favour.six-drills.thanks: Six drills found. Store is full. Throw away.
 # Hood. He once said that his base was stolen. He had looked away: nobody visits a base, a stolen one gets visitors.
 favour.lose-base: Lose a base and still win. A stolen base gets visitors.
 favour.lose-base.thanks: Stolen is a big word. Say you looked away.
-# Commander. He has a notepad of ninety pages with questions about the attack on his walls, and loves to be attacked.
-favour.early-attack: Question 12. Can you attack by your third turn?
-favour.early-attack.thanks: By turn three. Wonderful. Write that down.
+# Commander. He has a notepad of ninety pages with questions about the attack on his walls, and loves to be attacked. No
+# panels, drills or towers are built in the whole match. His own people have done nothing but build, for a hundred years.
+favour.build-nothing: Question 12. Can you win and build nothing? I always wanted to.
+favour.build-nothing.thanks: Nothing built at all. And we have built for a hundred years.
 # Officer. Everything needs a stamp and a form, and takes for ever.
-favour.two-bases: Please take two bases in one match. We need two stamps.
-favour.two-bases.thanks: Two stamps, very good. We read the form in forty years.
+favour.three-bases: Please take three bases in one match. We need three stamps.
+favour.three-bases.thanks: Three stamps, very good. We read the form in forty years.
 # Machine. One and the same unit takes three units of rivals. To a machine in a garden they are weeds.
 favour.one-hunter: Job for one unit: take three units. Reason: weeds.
 favour.one-hunter.thanks: Weeds removed: three. Worker: one. Good.
@@ -809,9 +811,9 @@ favour.rank-three.thanks: Did it pass? I looked up too late. Never mind.
 # Knight, a vow. Of two rivals the land of one is never entered. He is never quite sure of his facts.
 favour.spare-one: Two rivals: win and never enter the land of one. I swore it peace.
 favour.spare-one.thanks: Peace was kept. With which one, I am almost sure.
-# Kettle, a warm and bossy host. Six own units stand at the end of a turn, and none went dark in it.
-favour.six-fed: Have six units at once, and let none go dark. Nobody leaves hungry.
-favour.six-fed.thanks: Six, and all fed. They are still thin. Sit down.
+# Kettle, a warm and bossy host. Ten own units stand at the end of a turn, and none went dark in it.
+favour.ten-fed: Have ten units at once, and let none go dark. Nobody leaves hungry.
+favour.ten-fed.thanks: Ten, and all fed. They are still thin. Sit down.
 # Siren, in warnings, to everybody at once. One unit never moves, from the first turn to the win.
 favour.stay-put: Attention. Win with one unit that never leaves its tile.
 favour.stay-put.thanks: I told it to leave, twice. It stayed. Very good.
@@ -828,11 +830,12 @@ favour.take-none.thanks: Not a scratch on them. That is safe work.
 favour.again-twice: Move again twice in one turn. A good move may come once more.
 favour.again-twice.thanks: Twice in one turn. Lovely. I kept the second take.
 # Cage, in a whisper. His bird is out, and he does not say so.
-favour.late-attack: Psst. Win, and enter no land of theirs before turn 5. The bird sleeps.
+favour.late-attack: Psst. Win, and enter no land of theirs before turn 8. The bird sleeps.
 favour.late-attack.thanks: Nobody woke. Nobody asked. Thank you. Quietly.
-# Plug, a cheerful operator of an old exchange. With two or three rivals: at least one unit of each is taken.
-favour.every-rival: Two rivals or more: take a unit of each. I connect everybody.
-favour.every-rival.thanks: You are through to all of them. They say: wrong number.
+# Plug, a cheerful operator of an old exchange. In one and the same turn a unit of one rival and a unit of another one
+# are taken.
+favour.two-lines: Take units of two rivals in one turn. I put you through to both.
+favour.two-lines.thanks: You are through to both at once. They say: wrong number.
 # Lamp, the lamp of a lighthouse.
 favour.high-tower: Build a high tower. My book calls that a lighthouse.
 favour.high-tower.thanks: So that is one. In the book it is bigger.

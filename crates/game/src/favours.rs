@@ -225,12 +225,8 @@ pub(crate) struct Deeds {
     commands: u32,
     struck: u32,
     agains: u32,
-    /// Whom it has taken units of, and whether it has entered land of a rival or taken a unit.
+    /// Whom it has taken units of.
     called: Vec<Side>,
-    attacks: bool,
-    /// So many turns in a row did, and the most of them.
-    row: u32,
-    pressed: u32,
     /// The most of a turn.
     strike: u32,
     again: u32,
@@ -256,6 +252,8 @@ pub(crate) struct Deeds {
     cut: u32,
     cleared: u32,
     rank_three: u32,
+    /// Panels, drills and towers, and of them high ones.
+    built: u32,
     high: u32,
     over_water: u32,
     /// By the tile where it stands: how many units one has taken.
@@ -311,9 +309,7 @@ impl Deeds {
             }
             self.idle += u32::from(self.commands == 0);
             self.turns += 1;
-            self.row = if self.attacks { self.row + 1 } else { 0 };
-            self.pressed = self.pressed.max(self.row);
-            (self.commands, self.struck, self.agains, self.attacks) = (0, 0, 0, false);
+            (self.commands, self.struck, self.agains) = (0, 0, 0);
             self.called.clear();
             return;
         }
@@ -327,7 +323,6 @@ impl Deeds {
                 Event::Taken { unit, .. } => {
                     self.taken[unit.side as usize] += 1;
                     self.attack.get_or_insert(self.turns + 1);
-                    self.attacks = true;
                     if !self.called.contains(&unit.side) {
                         self.called.push(unit.side);
                     }
@@ -336,7 +331,6 @@ impl Deeds {
                 Event::Claimed { before: Some(side), .. } if *side != PLAYER => {
                     self.entered[*side as usize] += 1;
                     self.attack.get_or_insert(self.turns + 1);
-                    self.attacks = true;
                     rival = Some(*side);
                 }
                 Event::Cleared { cover: Cover::Spires, .. } => self.cleared += 1,
@@ -358,8 +352,11 @@ impl Deeds {
                             self.stayed.push(*at);
                         }
                     }
-                    Purchase::High => self.high += 1,
-                    _ => {}
+                    Purchase::Rank2 | Purchase::Rank3 => {}
+                    _ => {
+                        self.built += 1;
+                        self.high += u32::from(*what == Purchase::High);
+                    }
                 },
                 Event::Ranked { rank: Rank::Three, .. } => self.rank_three += 1,
                 _ => {}
@@ -409,14 +406,13 @@ impl Deeds {
             "lost-bases" => self.lost_bases,
             // The turn in which the first unit was taken or the first tile of a rival entered.
             "attack" => self.attack.unwrap_or(u32::MAX),
-            // So many own turns in a row had one of these.
-            "pressed" => self.pressed,
             // Before any unit.
             "base-first" => u32::from(self.base_first),
             "passed" => self.passed,
             "idle" => self.idle,
             "cleared" => self.cleared,
             "rank-three" => self.rank_three,
+            "built" => self.built,
             "high" => self.high,
             // Bases that were founded by an own move: only over water there is land of its own.
             "over-water" => self.over_water,
@@ -735,9 +731,15 @@ green 10 27 28",
     type Case = (&'static str, usize, &'static str, &'static str, &'static str);
 
     const CASES: [Case; 30] = [
-        ("cut-off", 2, "", "move 4 19", "move 4 21"),
+        ("cut-off", 2, "blue 2 8 19 20 21 34|blue rank1 2 8", "move 4 19", "move 4 21"),
         ("base-first", 2, "red rank2 3 4", "move 4 21, move 3 2", "move 3 2, move 4 21"),
-        ("four-drills", 2, "", "drill 1, drill 3, drill 6, drill 9", "drill 1, drill 3, drill 6"),
+        (
+            "six-drills",
+            2,
+            "red 0 1 3 4 6 9 12",
+            "drill 1, drill 3, drill 4, drill 6, drill 9, drill 12",
+            "drill 1, drill 3, drill 4, drill 6, drill 9",
+        ),
         (
             "lose-base",
             2,
@@ -745,8 +747,8 @@ green 10 27 28",
             "on, move 2 4, end, move 3 5, end",
             "on, end, move 3 5, end",
         ),
-        ("early-attack", 2, "", "on, end, on, end, move 4 19", "on, end, on, end, on, end, move 4 19"),
-        ("two-bases", 3, "red rank2 3 4", "move 4 21, move 3 15", "move 4 21"),
+        ("build-nothing", 2, "", "unit 3, end", "panels 3, end"),
+        ("three-bases", 4, "base 0 10 15 21|red rank2 3 4 9", "move 4 21, move 3 15, move 9 10", "move 4 21, move 3 15"),
         (
             "one-hunter",
             2,
@@ -768,11 +770,11 @@ green 10 27 28",
         ("rank-three", 2, "", "rank 4", "unit 3, on, end, rank 3"),
         ("spare-one", 3, "red rank2 3 4", "move 4 19, end", "move 4 19, move 3 15, end"),
         (
-            "six-fed",
+            "ten-fed",
             2,
-            "",
-            "unit 1, unit 3, unit 6, unit 9, unit 5 0, end",
-            "unit 1, unit 3, unit 6, unit 9, end",
+            "red 0 1 3-6 8 9 12",
+            "unit 1, unit 3, unit 5, unit 6, unit 8, unit 9, unit 12, unit 19 0, unit 34 0, end",
+            "unit 1, unit 3, unit 5, unit 6, unit 8, unit 9, unit 12, unit 19 0, end",
         ),
         ("stay-put", 2, "", "end", "move 4 3, on, end, move 3 4, end"),
         ("second-base", 2, "land 0-6 8 9 12 19-21 27 28 34", "move 4 27, on, end, move 27 28", "move 4 27, on, end, unit 5 0"),
@@ -785,8 +787,20 @@ green 10 27 28",
         ),
         ("take-none", 2, "", "move 4 19, end", "move 4 2, end"),
         ("again-twice", 2, "", "move 4 3, again 3, move 3 6, again 6", "move 4 3, again 3, move 3 6"),
-        ("late-attack", 2, "", "on, end, on, end, on, end, on, end, move 4 19, end", "move 4 19, end"),
-        ("every-rival", 3, "base 0 21 23|red rank2 3 4|yellow rank1 15", "move 4 2, move 3 15", "move 4 2"),
+        (
+            "late-attack",
+            2,
+            "",
+            "on, end, on, end, on, end, on, end, on, end, on, end, on, end, move 4 19, end",
+            "on, end, on, end, on, end, on, end, on, end, on, end, move 4 19, end",
+        ),
+        (
+            "two-lines",
+            3,
+            "base 0 21 23|red rank2 3 4|yellow rank1 15",
+            "move 4 2, move 3 15",
+            "move 4 2, on, end, end, move 3 15",
+        ),
         ("high-tower", 2, "", "tower 3, high 3", "tower 3"),
         ("spare-spires", 2, "spires 5", "move 4 19, end", "move 4 5, end"),
         (
