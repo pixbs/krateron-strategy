@@ -18,11 +18,11 @@ planet.53.midway.1.lamp: I portuali hanno acceso il fanale del porto. Lo fanno q
 planet.53.midway.2.ring: Il loro fanale è una torre. Ferma i gradi 1 e 2, sulla sua casella e accanto. Gira intorno allo stagno.
 planet.53.win.1.lamp: È approdato qualcosa? Mi è parso di sentire il molo.
 planet.53.win.2.ring: Sì, noi. Già da un pezzo.
-planet.53.win.3.lamp: Allora ho perso la mia prima nave. Pazienza. Il libro dice che sono molto grandi.
+planet.53.win.3.lamp: Allora mi sono perso la mia prima nave. Pazienza. Il libro dice che sono molto grandi.
 planet.53.win.4.hood: Legge un libro sulle navi. La nostra è ormeggiata al suo molo.
 planet.53.win.5.lamp: La sala della lampada è di sopra. Salite, se proprio dovete. Piano.
 planet.53.again.1.lamp: Di nuovo voi. Il molo è dov'era. Piano, per cortesia.
-planet.53.hardstart.1.lamp: I portuali non parlano d'altro che della vostra nave. Tengono il fanale acceso, per non perdere la prossima.
+planet.53.hardstart.1.lamp: I portuali non parlano d'altro che della vostra nave. Tengono il fanale acceso, per non perdersi la prossima.
 planet.53.hardstart.2.ring: La prossima siamo ancora noi. Stavolta ci vedono arrivare.
 planet.53.visit.1.lamp: Oggi nessuna nave.|La vostra non vale doppio.
 
@@ -32,17 +32,17 @@ planet.54.start.1.lamp: Piano, per cortesia. Per arrivare alla mia scala si pass
 planet.54.start.2.hood: Dorme? Da quando?
 planet.54.start.3.lamp: Comincia a lavorare quando fa giorno. Aspetta da novant'anni. Molto fedele.
 planet.54.start.4.lamp: Se prendete due quinti del pianeta, si sveglia. È successo una volta. Era di pessimo umore.
-planet.54.start.5.ring: Allora scegli bene i primi due quinti. Dopo verrà a prenderci, da nord.
+planet.54.start.5.ring: Allora scegli bene i primi due quinti. Dopo ci attaccherà, da nord.
 planet.54.midway.1.lamp: Ecco. L'avete svegliata.
 planet.54.midway.2.hood: Chiedono se è mattina. Qualcuno glielo dica.
 planet.54.midway.3.ring: Non lo è, e sono di pessimo umore. Tieni quello che abbiamo preso.
 planet.54.win.1.lamp: La squadra è tornata a letto. Dice che è stata la mattina peggiore in novant'anni.
 planet.54.win.2.hood: Quante mattine ci sono state?
-planet.54.win.3.lamp: Due. Dice che questa è stata peggio.
+planet.54.win.3.lamp: Due. Dice che questa è stata peggiore.
 planet.54.again.1.lamp: Piano. La squadra di giorno si è appena riaddormentata.
 planet.54.hardstart.1.lamp: La squadra di giorno ha il sonno leggero, adesso. Uno di loro resta sempre di guardia.
 planet.54.hardstart.2.ring: Allora per svegliarla basterà un quarto del pianeta, non due quinti.
-planet.54.visit.1.lamp: Parlano ancora di quella|mattina. Nel sonno.
+planet.54.visit.1.lamp: Parlano di quella mattina.|Ancora. Nel sonno.
 
 planet.55: Scala a chiocciola
 planet.55.card: 400 gradini, niente ascensore.|Il suo tè è a metà scala.

@@ -11,14 +11,14 @@ planet.53.start.2.lamp: Ele está aceso. Está virado para dentro. Estou lendo. 
 planet.53.start.3.hood: E as naves?
 planet.53.start.4.lamp: Nunca chega nave nenhuma. Então ninguém precisa da luz. Então eu leio.
 planet.53.start.5.lamp: Cuidado com os estivadores no cais. Deixam o lugar livre para a nave, e tiram de lá todo o resto.
-planet.53.start.6.ring: Essa lâmpada precisa voltar a iluminar lá fora. A subida começa no cais. Enxergamos duas casas em volta da nossa terra.
+planet.53.start.6.ring: Essa lâmpada precisa voltar a iluminar lá fora. A subida começa no cais. Em volta da nossa terra, enxergamos até duas casas.
 planet.53.claim.1.ring: O escuro só recua quando o turno acaba. E ninguém pisa onde ainda não olhamos.
 planet.53.claim.2.hood: Até que enfim. Um lugar onde cochichar é normal.
 planet.53.midway.1.lamp: Os estivadores acenderam a luz do porto. Fazem isso quando alguma madeira à deriva se mexe.
 planet.53.midway.2.ring: A luz do porto é uma torre. Ela barra patentes 1 e 2 na própria casa e ao lado. Dê a volta na lagoa.
 planet.53.win.1.lamp: Atracou alguma coisa? Tive a impressão de ouvir o cais.
 planet.53.win.2.ring: Sim, nós. Já faz um bom tempo.
-planet.53.win.3.lamp: Então perdi a minha primeira nave. Não faz mal. O livro diz que elas são muito grandes.
+planet.53.win.3.lamp: Então a minha primeira nave chegou e eu não vi. Não faz mal. O livro diz que elas são muito grandes.
 planet.53.win.4.hood: Ele lê sobre naves. A nossa está amarrada no cais dele.
 planet.53.win.5.lamp: A sala da lâmpada fica lá em cima. Subam, se for mesmo preciso. Sem barulho.
 planet.53.again.1.lamp: Vocês de novo. O cais está onde estava. Sem barulho, por favor.
@@ -34,8 +34,8 @@ planet.54.start.3.lamp: Eles começam a trabalhar quando o dia clareia. Esperam 
 planet.54.start.4.lamp: Se vocês tomarem dois quintos do planeta, eles acordam. Já aconteceu uma vez. Ficaram de péssimo humor.
 planet.54.start.5.ring: Então escolha bem os primeiros dois quintos. Depois disso eles vêm atrás de nós, pelo norte.
 planet.54.midway.1.lamp: Pronto. Vocês acordaram a turma do dia.
-planet.54.midway.2.hood: Estão perguntando se já é de manhã. Alguém conta para eles.
-planet.54.midway.3.ring: Não é, e eles estão de péssimo humor. Segure o que tomamos.
+planet.54.midway.2.hood: Estão perguntando se já é de manhã. Alguém conta para eles?
+planet.54.midway.3.ring: Não é, e eles estão de péssimo humor. Defenda o que tomamos.
 planet.54.win.1.lamp: A turma do dia voltou para a cama. Dizem que foi a pior manhã em noventa anos.
 planet.54.win.2.hood: E quantas manhãs teve?
 planet.54.win.3.lamp: Duas. Dizem que esta foi pior.

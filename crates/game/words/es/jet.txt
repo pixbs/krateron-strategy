@@ -23,7 +23,7 @@ planet.53.win.4.hood: Lee un libro sobre naves. Y tiene la nuestra amarrada en e
 planet.53.win.5.lamp: La sala de la lámpara está arriba. Suban, si no hay más remedio. Sin ruido.
 planet.53.again.1.lamp: Otra vez ustedes. El muelle está donde estaba. Sin ruido, por favor.
 planet.53.hardstart.1.lamp: Los estibadores no hablan más que de la nave de ustedes. Dejan la luz del puerto encendida, para no perderse la próxima.
-planet.53.hardstart.2.ring: La próxima somos nosotros otra vez. Ahora nos ven llegar.
+planet.53.hardstart.2.ring: La próxima somos nosotros otra vez. Esta vez nos verán llegar.
 planet.53.visit.1.lamp: Hoy, ninguna nave.|La de ustedes no vale doble.
 
 planet.54: El turno de día
@@ -42,7 +42,7 @@ planet.54.win.3.lamp: Dos. Dicen que esta fue peor.
 planet.54.again.1.lamp: Sin ruido. El turno de día acaba de volver a dormirse.
 planet.54.hardstart.1.lamp: El turno de día tiene ahora el sueño ligero. Siempre hay uno de guardia.
 planet.54.hardstart.2.ring: Entonces bastará un cuarto del planeta para despertarlos, no dos quintos.
-planet.54.visit.1.lamp: Todavía hablan de aquella|mañana. Dormidos.
+planet.54.visit.1.lamp: Hablan de aquella mañana.|Todavía. Dormidos.
 
 planet.55: La escalera
 planet.55.card: 400 escalones y sin ascensor.|Su té espera a medio camino.
@@ -69,7 +69,7 @@ planet.56.start.1.lamp: Pasen. Cuidado con los libros. Yo estoy en el centro, do
 planet.56.start.2.ring: Su lámpara alumbra una página. Gírela hacia fuera, y alumbrará una galaxia.
 planet.56.start.3.lamp: Entonces perdería la página. Pregúntenme otra vez después de este capítulo.
 planet.56.start.4.hood: Este capítulo ya dura tres planetas.
-planet.56.start.5.ring: Pues vamos nosotros hasta él. Su sala es el taladro en medio del terreno de los estibadores. Un rango 2 puede entrar.
+planet.56.start.5.ring: Pues vamos nosotros hasta él. Su sala es el taladro en medio del territorio de los estibadores. Un rango 2 puede entrar.
 planet.56.midway.1.lamp: Otra vez usted. Cuatrocientos escalones, y ni una palabra.
 planet.56.midway.2.lamp: Aquí todo el mundo habla. Usted no. ¿Qué está leyendo?
 planet.56.midway.3.ring: Alzó la vista, y la luz con él. Es de día.

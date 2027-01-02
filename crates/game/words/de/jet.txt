@@ -27,21 +27,21 @@ planet.53.hardstart.2.ring: Das nächste sind wieder wir. Diesmal sehen sie uns 
 planet.53.visit.1.lamp: Heute kein Schiff.|Ihres zählt nicht doppelt.
 
 planet.54: Die Tagschicht
-planet.54.card: Sie schläft, bis es Tag wird.|Das wurde es nie. Geh leise.
+planet.54.card: Sie schläft, bis es Tag wird.|Es wurde nie Tag. Geh leise.
 planet.54.start.1.lamp: Leise, bitte. Der Weg zu meiner Treppe führt an der Tagschicht vorbei, und die schläft.
 planet.54.start.2.hood: Schläft? Seit wann?
 planet.54.start.3.lamp: Die Arbeit beginnt, wenn es Tag wird. Darauf wartet sie seit neunzig Jahren. Sehr treu.
 planet.54.start.4.lamp: Wenn Sie zwei Fünftel des Planeten nehmen, wacht sie auf. Das kam einmal vor. Da war sie sehr schlecht gelaunt.
 planet.54.start.5.ring: Dann such dir die ersten zwei Fünftel gut aus. Danach greift sie uns an, und zwar von Norden.
 planet.54.midway.1.lamp: Jetzt ist es passiert. Die Tagschicht ist wach.
-planet.54.midway.2.hood: Die fragen, ob es Morgen ist. Das muss ihnen mal jemand sagen.
+planet.54.midway.2.hood: Die fragen, ob schon Morgen ist. Sagt ihnen das mal jemand?
 planet.54.midway.3.ring: Ist es nicht, und sie sind schlecht gelaunt. Halte, was wir haben.
 planet.54.win.1.lamp: Die Tagschicht ist wieder im Bett. Das sei der schlimmste Morgen seit neunzig Jahren gewesen, sagt sie.
 planet.54.win.2.hood: Wie viele Morgen gab es denn?
 planet.54.win.3.lamp: Zwei. Dieser war der schlimmere, sagt sie.
 planet.54.again.1.lamp: Leise. Die Tagschicht ist gerade erst wieder eingeschlafen.
 planet.54.hardstart.1.lamp: Die Tagschicht hat jetzt einen leichten Schlaf. Einer hält immer Wache.
-planet.54.hardstart.2.ring: Dann weckt sie schon ein Viertel des Planeten, nicht erst zwei Fünftel.
+planet.54.hardstart.2.ring: Dann wacht sie schon bei einem Viertel des Planeten auf, nicht erst bei zwei Fünfteln.
 planet.54.visit.1.lamp: Von dem Morgen reden sie noch.|Im Schlaf.
 
 planet.55: Die Treppe
@@ -50,7 +50,7 @@ planet.55.start.1.lamp: Der Lampenraum liegt ganz oben. Vierhundert Stufen. Ich 
 planet.55.start.2.hood: Gibt es einen Aufzug?
 planet.55.start.3.lamp: Es gibt ein Buch über Aufzüge. Es steht oben.
 planet.55.start.4.lamp: Die Hafenarbeiter wohnen hier oben und mögen keine Füße auf der Treppe. Bald kommen sie herunter und sagen es Ihnen.
-planet.55.start.5.ring: Nur ein Weg führt hinauf, zwei Felder breit. Über die Lücke hinweg sehen wir die Stufen weiter oben. So sehen wir sie kommen.
+planet.55.start.5.ring: Nur ein Weg führt hinauf, zwei Felder breit. Über die Lücke hinweg sehen wir die oberen Stufen und jeden Hafenarbeiter, der kommt.
 planet.55.midway.1.lamp: Sie sind auf Stufe zweihundert. Da steht mein Tee. Ich habe ihn in Kapitel drei dort abgestellt.
 planet.55.midway.2.hood: Er ist kalt. Er ist sehr kalt.
 planet.55.midway.3.ring: Er gibt 6 Energie. Nimm ihn.
@@ -66,7 +66,7 @@ planet.55.visit.1.lamp: Neue Tasse auf Stufe 200.|Bitte nicht anfassen.
 planet.56: Der Lampenraum
 planet.56.card: Ganz oben, im Lampenraum.|Er muss nur einmal aufblicken.
 planet.56.start.1.lamp: Kommen Sie herein. Vorsicht, die Bücher. Ich sitze in der Mitte, wo das Licht ist.
-planet.56.start.2.ring: Ihre Lampe beleuchtet eine Seite. Drehen Sie sie nach außen, und sie beleuchtet eine Galaxie.
+planet.56.start.2.ring: Ihre Lampe beleuchtet eine Buchseite. Drehen Sie sie nach außen, und sie beleuchtet eine Galaxie.
 planet.56.start.3.lamp: Dann finde ich die Stelle nicht wieder. Fragen Sie mich nach diesem Kapitel noch einmal.
 planet.56.start.4.hood: Dieses Kapitel dauert schon drei Planeten.
 planet.56.start.5.ring: Dann gehen wir zu ihm. Sein Raum ist der Bohrer mitten im Land der Hafenarbeiter. Ein Rang 2 kommt hinein.

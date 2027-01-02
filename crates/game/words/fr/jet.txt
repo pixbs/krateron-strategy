@@ -32,17 +32,17 @@ planet.54.start.1.lamp: Doucement, je vous prie. Pour aller à mon escalier, on 
 planet.54.start.2.hood: Elle dort ? Depuis quand ?
 planet.54.start.3.lamp: Elle commence quand il fait jour. Elle attend depuis quatre-vingt-dix ans. Très fidèle.
 planet.54.start.4.lamp: Prenez deux cinquièmes de la planète, et elle se réveille. C’est arrivé une fois. Elle était de mauvaise humeur.
-planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle viendra nous chercher, par le nord.
+planet.54.start.5.ring: Alors choisis bien les deux premiers cinquièmes. Ensuite, elle nous attaquera, par le nord.
 planet.54.midway.1.lamp: Et voilà. Vous l’avez réveillée.
 planet.54.midway.2.hood: Ils demandent si c’est le matin. Que quelqu’un leur réponde.
-planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Tiens ce qu’on a pris.
+planet.54.midway.3.ring: Ce n’est pas le matin, et ils sont de mauvaise humeur. Défends ce qu’on a pris.
 planet.54.win.1.lamp: L’équipe est retournée se coucher. Elle dit que c’était le pire matin en quatre-vingt-dix ans.
 planet.54.win.2.hood: Il y en a eu combien, des matins ?
 planet.54.win.3.lamp: Deux. Elle dit que celui-ci était pire.
 planet.54.again.1.lamp: Doucement. L’équipe de jour vient à peine de se rendormir.
 planet.54.hardstart.1.lamp: L’équipe de jour a le sommeil léger, maintenant. Il y en a toujours un qui veille.
 planet.54.hardstart.2.ring: Alors un quart de la planète suffira à la réveiller, et non deux cinquièmes.
-planet.54.visit.1.lamp: Ils parlent encore de ce|matin-là. En dormant.
+planet.54.visit.1.lamp: Ils parlent de ce matin-là.|Encore. En dormant.
 
 planet.55: L’escalier
 planet.55.card: 400 marches, pas d’ascenseur.|Son thé attend à mi-chemin.
@@ -84,6 +84,6 @@ planet.56.win.6.ring: Vos dockers ont vu notre vaisseau. Ils font de grands sign
 planet.56.win.7.lamp: Emportez le noir, si vous voulez. Je n’en ai plus besoin.
 planet.56.win.8.lamp: Et si un vaisseau vient, dites-lui de frapper avant d’entrer.
 planet.56.again.1.lamp: Il fait jour, je sais. Je lis près de la fenêtre, maintenant.
-planet.56.hardstart.1.lamp: Pardonnez-moi ce noir. J’ai trouvé le tome deux.
+planet.56.hardstart.1.lamp: Excusez l’obscurité. J’ai trouvé le tome deux.
 planet.56.hardstart.2.ring: Il s’est remis à lire. Et les dockers ont mis un bastion à côté de sa porte, contre les visites.
 planet.56.visit.1.lamp: Un vaisseau est venu frapper.|J’étais à un bon passage.

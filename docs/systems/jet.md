@@ -113,7 +113,7 @@ Red has Rank 2 at the start on all four. No planet needs more than Rank 2, Panel
 | start | Ring, calm | Your lamp lights one page. Turn it round, and it lights a galaxy. |
 | start | Lamp, thinking | Then I lose my place. Ask me again after this chapter. |
 | start | Hood, low | This chapter has lasted three planets. |
-| start | Ring, calm `drill` | Then we go to him. His room is the one drill in the middle of their land. Rank 2 walks in. |
+| start | Ring, calm `drill` | Then we go to him. His room is the one drill in the middle of the crew's land. Rank 2 walks in. |
 | midway | Lamp, thinking | You again. Four hundred steps, and not one word. |
 | midway | Lamp, surprised | Everybody who comes here talks. You do not. What are you reading? |
 | midway | Ring, glad | He looked up, and his light with him. It is day. |

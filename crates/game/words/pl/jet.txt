@@ -42,7 +42,7 @@ planet.54.win.3.lamp: Dwa. Mówią, że ten był gorszy.
 planet.54.again.1.lamp: Ciszej. Dopiero co znowu zasnęli.
 planet.54.hardstart.1.lamp: Mają teraz lekki sen. Ktoś zawsze trzyma wartę.
 planet.54.hardstart.2.ring: W takim razie obudzi ich już ćwierć planety, a nie dwie piąte.
-planet.54.visit.1.lamp: Wciąż wspominają tamten|ranek. Przez sen.
+planet.54.visit.1.lamp: Wspominają tamten ranek.|Wciąż. Przez sen.
 
 planet.55: Schody
 planet.55.card: Czterysta stopni, bez windy.|W połowie stoi cudza herbata.
@@ -58,18 +58,18 @@ planet.55.win.1.hood: Trzysta dziewięćdziesiąt dziewięć. Czterysta. Nie czu
 planet.55.win.2.lamp: Są Państwo pod drzwiami. A herbatę Państwo przynieśli?
 planet.55.win.3.ring: Wypiliśmy ją.
 planet.55.win.4.lamp: Ach. To i tak proszę wejść.
-planet.55.again.1.lamp: Znowu schody? Stopni jest wciąż czterysta. Żaden nie przybył.
+planet.55.again.1.lamp: Znowu schody? Stopni jest wciąż czterysta. Ani jednego nie przybyło.
 planet.55.hardstart.1.lamp: Dziś ostrożnie na schodach. Brygada wnosi moje nowe książki. Jest ich dużo.
 planet.55.hardstart.2.ring: Czyli oddziałów też będzie więcej. A nowego kubka pilnują: tym razem bez herbaty.
 planet.55.visit.1.lamp: Nowy kubek, dwusetny stopień.|Proszę nie ruszać.
 
 planet.56: Pokój z lampą
-planet.56.card: Pokój na samym szczycie.|Wystarczy podnieść wzrok.
+planet.56.card: Pokój na samym szczycie.|Latarnia ma podnieść wzrok.
 planet.56.start.1.lamp: Proszę wejść. Uwaga na książki. Siedzę pośrodku, tam, gdzie światło.
-planet.56.start.2.ring: Ta lampa oświetla jedną stronę. Proszę ją obrócić, a oświetli galaktykę.
+planet.56.start.2.ring: Ta lampa oświetla jedną stronę książki. Proszę ją obrócić, a oświetli galaktykę.
 planet.56.start.3.lamp: Wtedy zgubię miejsce w książce. Proszę spytać jeszcze raz po tym rozdziale.
 planet.56.start.4.hood: Ten rozdział trwa już trzy planety.
-planet.56.start.5.ring: Więc to my tam pójdziemy. Ten pokój to jedyny świder pośrodku ich ziemi. Oddział rangi 2 do niego wejdzie.
+planet.56.start.5.ring: Więc to my tam pójdziemy. Ten pokój to jedyny świder pośrodku ziemi brygady. Oddział rangi 2 do niego wejdzie.
 # To the player alone now. Państwo would be many, pan or pani would show a gender: so he says neither.
 planet.56.midway.1.lamp: Znam te kroki. Czterysta stopni i ani jednego słowa.
 planet.56.midway.2.lamp: Każdy, kto tu przychodzi, mówi. Z jednym wyjątkiem. A co się czyta, jeśli wolno spytać?

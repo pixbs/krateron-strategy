@@ -41,7 +41,7 @@ planet.54.win.2.hood: Kaç sabah oldu ki?
 planet.54.win.3.lamp: İki. Bu daha kötüymüş.
 planet.54.again.1.lamp: Sessizce. Daha yeni uyudular.
 planet.54.hardstart.1.lamp: Artık uykuları hafif. Biri hep nöbet tutuyor.
-planet.54.hardstart.2.ring: Demek bu sefer gezegenin dörtte birinde uyanacaklar, beşte ikisinde değil.
+planet.54.hardstart.2.ring: Demek bu sefer uyanmaları için gezegenin dörtte biri yetecek, beşte ikisi değil.
 planet.54.visit.1.lamp: Hâlâ o sabahı anlatıyorlar.|Uykularında.
 
 planet.55: Merdiven
@@ -69,7 +69,7 @@ planet.56.start.1.lamp: Girin. Kitaplara dikkat. Ben ortada, ışığın olduğu
 planet.56.start.2.ring: Lambanız tek bir sayfayı aydınlatıyor. Çevirirseniz bir galaksiyi aydınlatır.
 planet.56.start.3.lamp: O zaman kaldığım yeri kaybederim. Bu bölümden sonra bir daha sorun.
 planet.56.start.4.hood: Bu bölüm üç gezegendir sürüyor.
-planet.56.start.5.ring: O zaman biz ona gideriz. Odası, topraklarının ortasındaki tek matkap. 2. rütbe birim oraya girer.
+planet.56.start.5.ring: O zaman biz ona gideriz. Odası, ekibin topraklarının ortasındaki tek matkap. 2. rütbe birim oraya girer.
 planet.56.midway.1.lamp: Yine siz. Dört yüz basamak ve tek kelime yok.
 planet.56.midway.2.lamp: Buraya gelen herkes konuşur. Siz konuşmuyorsunuz. Ne okuyorsunuz?
 planet.56.midway.3.ring: Başını kaldırdı, ışığı da onunla kalktı. Gün doğdu.

@@ -988,6 +988,21 @@ nnnnnnnnnnn
 ..nnnnnnn..
 ...........
 
+돼 11 13
+...........
+nnnnnn.n.nn
+nn.....n.nn
+nn.....n.nn
+nn.....n.nn
+nn.....n.nn
+nnnnnn.nnnn
+...nn..n.nn
+...nn..n.nn
+...nn..n.nn
+nnnnnn.n.nn
+.......n.nn
+...........
+
 됐 11 13
 ...........
 nnnnnn.n.nn
@@ -1616,6 +1631,21 @@ nnnnnn...nn
 .nn........
 .nn........
 .nnnnnnnnn.
+...........
+
+명 11 13
+...........
+nnnnnn...nn
+nn..nn.nnnn
+nn..nn...nn
+nn..nn.nnnn
+nn..nn...nn
+nnnnnn...nn
+...........
+..nnnnnnn..
+.n.......n.
+.n.......n.
+..nnnnnnn..
 ...........
 
 몇 11 13
@@ -3898,6 +3928,21 @@ n...n.nn.nn
 ......nn.nn
 ...........
 
+쳐 11 13
+...........
+..nnn....nn
+.........nn
+nnnnnnn..nn
+...nn..nnnn
+...nn....nn
+...nn....nn
+..n.n..nnnn
+..n.n....nn
+.n...n...nn
+n.....n..nn
+.........nn
+...........
+
 쳤 11 13
 ...........
 ..nnn....nn
@@ -4151,21 +4196,6 @@ nnnnnn...nn
 .nn........
 .nn........
 .nnnnnnnnn.
-...........
-
-테 11 13
-...........
-nnnnn.nn.nn
-nn....nn.nn
-nn....nn.nn
-nn....nn.nn
-nnnnn.nn.nn
-nn...nnn.nn
-nn....nn.nn
-nn....nn.nn
-nn....nn.nn
-nnnnn.nn.nn
-......nn.nn
 ...........
 
 토 11 13
