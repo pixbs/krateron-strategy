@@ -108,6 +108,7 @@ fn a_save_of_1_1_with_free_play_opens() {
             motion: Some(false),
             rival: 3,
             follow: true,
+            north: false,
             language: None,
             retold: false,
             service: None
@@ -172,6 +173,7 @@ fn a_broken_text_costs_only_itself() {
         motion: Some(false),
         rival: 3,
         follow: false,
+        north: true,
         language: Some("uk"),
         retold: true,
         service: Some(false),
