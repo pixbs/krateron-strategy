@@ -18,12 +18,18 @@ const MORE: [(&str, Screen); 13] = [
 fn search(cloud: usize) {
     crate::unwritten::take_whole_map();
     let ys: Vec<f64> = (0..=24).map(|i| -1.8 + f64::from(i) * 0.15).collect();
-    let fars = [0.4, 0.8, 1.05, 1.2, 1.35];
+    let fars = [0.6, 0.9, 1.05, 1.2, 1.35];
+    let mut frees = vec![None];
+    for x in [-1., -0.5, 0., 0.5, 1.] {
+        frees.extend([-1., -0.5, 0., 0.5, 1.].map(|y| Some([x, y])));
+    }
     let mut ways: Vec<(Option<[f64; 2]>, [f64; 2], [f64; 2])> = Vec::new();
-    for a in &ys {
-        for b in &ys {
-            for left in fars {
-                ways.extend(fars.map(|right| (None, [-left, *a], [right, *b])));
+    for free in frees {
+        for a in &ys {
+            for b in &ys {
+                for left in fars {
+                    ways.extend(fars.map(|right| (free, [-left, *a], [right, *b])));
+                }
             }
         }
     }
@@ -104,9 +110,13 @@ fn search(cloud: usize) {
                         }
                         let edge = (x - left).min(left + wide - x).min(y - top).min(top + high - y);
                         if (days == 1 || days == 7) && edge > 34 {
-                            all += 10.;
+                            all += 30.;
                         }
                         stands.push((days, at));
+                    }
+                    let most = if upright { wide } else { high };
+                    if apart(stands[0].1, stands[6].1) < 0.66 * f64::from(most.min(260)) {
+                        all += 60.;
                     }
                     if all < 300. {
                         space.ways[cloud] = [[1e7, 1e7]; 2];
@@ -154,16 +164,19 @@ fn search(cloud: usize) {
             }
         }
     }
-    for group in ["tall", "low", "lying", "tall low", "tall lying", "tall low lying"] {
+    for (group, moved) in ["tall", "low", "lying", "tall low", "tall lying"]
+        .into_iter()
+        .flat_map(|group| [(group, false), (group, true)])
+    {
         let range: Vec<usize> = (0..MORE.len()).filter(|k| group.contains(kinds[*k])).collect();
         let sum = |i: usize| range.iter().map(|k| scores[i][*k]).sum::<f64>();
-        let mut order: Vec<usize> = (0..ways.len()).collect();
+        let mut order: Vec<usize> = (0..ways.len()).filter(|i| ways[*i].0.is_some() == moved).collect();
         order.sort_by(|a, b| sum(*a).total_cmp(&sum(*b)));
-        for i in order.into_iter().take(12) {
-            let (_, a, b) = ways[i];
+        for i in order.into_iter().take(10) {
+            let (free, a, b) = ways[i];
             let each: Vec<String> =
                 range.iter().map(|k| format!("{} {:.0}", MORE[*k].0, scores[i][*k])).collect();
-            println!("WAY {cloud} [{group}] {:.0}: {a:.2?} {b:.2?} | {}", sum(i), each.join(", "));
+            println!("WAY {cloud} [{group}] {:.0}: {a:.2?} {b:.2?} {free:?} | {}", sum(i), each.join(", "));
         }
     }
 }
