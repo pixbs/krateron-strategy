@@ -661,6 +661,7 @@ logbook.knight.1: これを守ると誓いました。何なのかは、ほぼ�
 logbook.kettle.1: まず座って。いらないって言う人は、小皿ね。
 logbook.level.1: お客様、一名。少々お待ちを。数え直します。
 logbook.needle.1: お静かに。まばたきの音が聞こえます。
+logbook.needle.2: テイク2。考えている音が聞こえます。いい音です。
 logbook.bellows.1: 軽すぎるな。まあ、なんとかしてやれる。
 logbook.cage.1: どうか、お静かに。鳥は少し出ているだけです。
 logbook.plug.1: おつなぎしました。あなた宛てだそうです。

@@ -1,0 +1,69 @@
+# Pyrite in Spanish: Hood and the buyers of his empty maps. What a line means: en/pyrite.txt.
+galaxy.pyrite: Pirita
+galaxy.pyrite.loss.1.hood: Por esta pelea también quieren que les devuelva su mineral.
+
+planet.66: Un precio justo
+planet.66.card: Un páramo, un lago, un istmo.|Clientes que piden su mineral.
+planet.66.start.1.hood: Un asunto sin importancia, nos queda de camino. Aquí viven unos clientes míos. No te des la vuelta. Ya me vieron.
+planet.66.start.2.ring: ¿Clientes? ¿Qué les vendiste?
+planet.66.start.3.hood: Un mapa para llegar a mi base. No la visita nadie. Así que se lo puse fácil a la gente.
+planet.66.start.4.ring: Este mapa está en blanco, Capucha. Quieren que les devuelvas su mineral.
+planet.66.start.5.hood: Está en blanco para que cada uno lo dibuje a su gusto. Y el mineral está guardado. En un lugar seguro.
+planet.66.start.6.ring: Así que se cobran por su cuenta: cada taladro y cada casilla de paneles que nos toman les da 2 de mineral.
+planet.66.midway.1.hood: Ahí vienen más. Ese es el barco del sur. Vendí muchísimos mapas.
+planet.66.midway.2.ring: ¿Cuántos?
+planet.66.midway.3.hood: Cuatrocientos. Siempre es el mismo mapa. Así tuve que dibujar mucho menos.
+planet.66.win.1.hood: Ya se calmaron. Les prometí un segundo mapa. Con más espacio para dibujar.
+planet.66.win.2.ring: Les vas a devolver su mineral.
+planet.66.win.3.hood: En cuanto me acuerde de cuál era el lugar seguro. Pero mira lo que dejaron. Taladros, paneles. Eso no lo quiere nadie.
+planet.66.win.4.hood: Lo llamo Chatarra. 2 de mineral por pieza. Te la regalo. Yo solo me quedo una pequeña parte.
+planet.66.win.5.ring: Él no se queda nada. La Chatarra es tuya: 2 de mineral por cada taladro, torre o casilla de paneles que tomes.
+planet.66.again.1.hood: Otra vez ellos. Diles que soy otro. Capuchas hay muchas.
+planet.66.hardstart.1.hood: Buscaron la letra pequeña en el mapa. No tiene. Ahora están el doble de molestos.
+planet.66.hardstart.2.ring: Esta vez llega otro barco, y llega temprano. Y ahorraron mineral para la ocasión.
+planet.66.visit.1.hood: Mis mejores clientes. También|compraron el segundo mapa.
+
+planet.67: La línea recta
+planet.67.card: Un páramo, un lago, un istmo.|Trazaron una línea recta.
+planet.67.start.1.hood: Un planeta nuevo. Completamente distinto. Mira, aquí el lago está a la izquierda.
+planet.67.start.2.ring: Es idéntico al anterior. Páramo, lago, istmo. Todos los planetas de este sol son iguales.
+planet.67.start.3.hood: Por eso basta un solo mapa para todos. A mí no me gusta derrochar.
+planet.67.start.4.hood: Estos clientes trazaron una línea recta en su mapa y la construyeron. Ahora cobran peaje. ¡Por ir a mi base!
+planet.67.start.5.ring: Seis edificios en fila a través del páramo, taladros y paneles. La línea va directa al lago.
+planet.67.start.6.ring: Ya tienes la Chatarra: cada edificio que tomas da 2 de mineral. Desmonta la línea. Se paga sola.
+planet.67.midway.1.ring: Aquí la línea se detiene en el agua. Sigue en la otra orilla.
+planet.67.midway.2.hood: Están esperando a que se seque el lago. Mira, dejaron la caja del peaje. 4 de mineral.
+planet.67.win.1.hood: La línea ya no está. Ahora nadie creerá que mi base está en el fondo de un lago.
+planet.67.win.2.ring: Esa línea la trazaron ellos mismos, y la siguieron hasta el final. Estaban orgullosos de ella.
+planet.67.win.3.hood: Era una buena línea. Muy recta. A mí no me habría salido.
+planet.67.win.4.ring: Tú no has dibujado nada de nada, Capucha. ¿Dónde está el mapa del que se copiaron todos los demás?
+planet.67.win.5.hood: En mi imprenta. En la pared. Es muy exacto.
+planet.67.again.1.hood: ¿Volvió la línea? No. Ahora veo líneas por todas partes.
+planet.67.hardstart.1.hood: Volvieron a trazar la línea. Y ahora hay alguien encima, para que no se vaya.
+planet.67.hardstart.2.ring: En uno de cada dos edificios hay una unidad. Primero sube una de las nuestras a rango 2, después ocúpate de la línea.
+planet.67.visit.1.hood: La línea ya no está. Andan en|círculos. Por algo se empieza.
+
+planet.68: La imprenta
+planet.68.card: Un páramo, un lago, un istmo.|En la niebla. Sabes el camino.
+planet.68.start.1.hood: Ahora mi base está aquí. Me mudé. La imprenta está en el sótano, con el primer mapa en la pared.
+planet.68.start.2.ring: Quiero ver ese mapa. Pero no veo nada. Hay niebla desde el suelo hasta el cielo.
+planet.68.start.3.hood: Siempre está así. Mi antigua tropa imprime ahí dentro. Va a creer que venimos a quejarnos.
+planet.68.start.4.ring: El mismo páramo, el mismo lago, el mismo istmo. Ya tomamos este terreno dos veces. Sabes el camino sin mapa.
+planet.68.start.5.hood: Ni una palabra. Eso es un sí.
+planet.68.midway.1.hood: Mi imprenta. Y ahí, en la pared: el primer mapa. De él salen todas las copias.
+planet.68.midway.2.ring: También está en blanco.
+planet.68.midway.3.hood: No está en blanco. Es exacto. Lo dibujé aquí, en esta ventana. Eso es lo que vi.
+planet.68.midway.4.ring: Dibujaste la niebla. ¿Y qué es ese cajón que hay debajo de la ventana?
+planet.68.midway.5.hood: La caja. Así que este era el lugar seguro. 8 de mineral. Ya sabía yo que lo había puesto en alguna parte.
+planet.68.win.1.ring: Mira el planeta. Una sola línea roja a través de la niebla, desde la orilla hasta la imprenta.
+planet.68.win.2.hood: Eso es un mapa. Dibujaste un mapa. En mi planeta.
+planet.68.win.3.ring: Tú les vendiste papel. El camino lo dibujó quien pelea por ti.
+planet.68.win.4.hood: Entonces ya pueden encontrarme. Los cuatrocientos. Y yo tengo una sola silla.
+planet.68.win.5.ring: Y ya tienes otra vez su mineral. Devuélveselo.
+planet.68.win.6.hood: ¿Todo?
+planet.68.win.7.ring: Todo.
+planet.68.win.8.hood: Entonces la visita guiada es gratis. La silla cuesta 1 de mineral.
+planet.68.again.1.hood: Ya sabes el camino. Yo voy detrás de ti. Como siempre.
+planet.68.hardstart.1.hood: Mi tropa cambió las prensas de sitio. Dice que allí la luz es mejor. Allí hay niebla.
+planet.68.hardstart.2.ring: El terreno ya lo conoces. Dónde están ellos ahora, no lo sabe nadie.
+planet.68.visit.1.hood: Hay visitas a diario. La silla|está ocupada. Yo sigo de pie.

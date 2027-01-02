@@ -941,6 +941,8 @@ logbook.kettle.1: Sit down first. Whoever says no gets a small plate.
 logbook.level.1: One visitor. One moment, I count again.
 # He listens to everything, and wants quiet for his recording.
 logbook.needle.1: Softly, please. I can hear you blink.
+# After Quartz: the silence of the player was somebody who thinks. "Take two": his second recording.
+logbook.needle.2: Take two. I can hear you think. Lovely.
 # A smith of heavy armour: what is light is not safe.
 logbook.bellows.1: You weigh too little. Something can be done about that.
 # He whispers. His cage is empty, and he does not admit that the bird is gone.

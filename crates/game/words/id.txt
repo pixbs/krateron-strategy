@@ -663,6 +663,7 @@ logbook.knight.1: Saya telah bersumpah menjaga ini. Saya hampir yakin tahu apa i
 logbook.kettle.1: Duduk dulu. Yang menolak dapat piring kecil.
 logbook.level.1: Satu tamu. Sebentar, saya hitung lagi.
 logbook.needle.1: Mohon tenang. Kedipan mata Anda terdengar.
+logbook.needle.2: Take dua. Pikiran Anda terdengar. Merdu.
 logbook.bellows.1: Bobotmu kurang. Itu bisa diatur.
 logbook.cage.1: Mohon pelankan suara. Burungnya hanya keluar sebentar.
 logbook.plug.1: Anda sudah tersambung. Katanya ini untuk Anda.

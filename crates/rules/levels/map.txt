@@ -94,26 +94,28 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
-# Still to come: pyrite. In the end slate, mica, pyrite, pumice stand after jet, onyx after 3 of them.
 cloud lost after home
 
 galaxy jet
 galaxy slate after jet
 galaxy mica after jet
+galaxy pyrite after jet
 galaxy pumice after jet
-galaxy onyx after 3 of slate mica pumice
+galaxy onyx after 3 of slate mica pyrite pumice
 
-# Still to come: jasper, quartz. In the end chalk, opal, jasper, gneiss stand after salt, quartz after 3 of them.
 cloud swapped after lost
 
 galaxy salt
 galaxy chalk after salt
 galaxy opal after salt
+galaxy jasper after salt
 galaxy gneiss after salt
+galaxy quartz after 3 of chalk opal jasper gneiss
 
-# Still to come: clay, agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
+# Still to come: agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
 cloud far after swapped
 
 galaxy marble
+galaxy clay after marble
 galaxy coral after marble
 galaxy garnet after marble

@@ -154,6 +154,8 @@ pub(crate) struct Ending {
 pub(crate) struct Gift {
     #[allow(dead_code, reason = "the map shows it")]
     pub stands: &'static Sprite,
+    /// It is a sign of one tone and no drawing.
+    pub is_sign: bool,
     pub name: &'static str,
     pub line: &'static str,
 }
@@ -164,7 +166,10 @@ fn sprite(sheet: Sheet, name: &str) -> &'static Sprite {
 
 /// By the word in `Level::gives`. The end gives the last look.
 pub(crate) fn gift(word: &str) -> Option<Gift> {
-    let thing = |sheet, stands, name, line| Some(Gift { stands: sprite(sheet, stands), name, line });
+    let thing = |sheet, stands, name, line| {
+        let is_sign = matches!(sheet, Sheet::SignsBig);
+        Some(Gift { stands: sprite(sheet, stands), is_sign, name, line })
+    };
     if let Ok(skill) = word.parse() {
         let (sheet, stands) = match skill {
             Skill::Rank2 => (Sheet::Units, "unit-2"),
