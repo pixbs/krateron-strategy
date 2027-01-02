@@ -1247,7 +1247,8 @@ mod tests {
                 let hits = Hand::default().view(&game).hits(&zones);
                 let mut stage = Stage::new(&level.first);
                 stage.step(0.0, Room::of(&zones), true);
-                let tiles = level.first.tiles.iter().enumerate();
+                // What the player sees: in fog a rival may lie anywhere.
+                let tiles = game.state().tiles.iter().enumerate();
                 for (at, _) in tiles.filter(|(_, tile)| tile.unit.is_some() || tile.cover == Cover::Base) {
                     let spots = [stage.top(at), stage.at(at, 0.0)].into_iter().flatten();
                     for [x, y] in spots {
