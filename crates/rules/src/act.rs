@@ -2,6 +2,7 @@
 
 use crate::ask::{enter, order, range, touches};
 use crate::base::{root, settle};
+use crate::fog::look;
 use crate::midway::happen;
 use crate::skill::{HARVEST, SALVAGE, Skill, again, barter, knows, learn};
 use crate::state::{Cover, Purchase, Rank, Realm, Side, State, Store, TileId, Unit, realm};
@@ -140,6 +141,8 @@ pub enum Refusal {
     /// The unit has its move still.
     NotActed,
     OutOfRange,
+    /// The side does not see this tile: R-FOG-03.
+    Unseen,
     Occupied,
     /// No unit stands on a base or a tower of its own side.
     NoRoom,
@@ -169,6 +172,12 @@ pub enum Refusal {
 
 /// The new state and what happened.
 pub fn apply(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
+    let (mut next, events) = act(state, command)?;
+    look(&mut next, (command == Command::End).then_some(state.side));
+    Ok((next, events))
+}
+
+fn act(state: &State, command: Command) -> Result<(State, Vec<Event>), Refusal> {
     if state.winner.is_some() {
         return Err(Refusal::GameOver);
     }

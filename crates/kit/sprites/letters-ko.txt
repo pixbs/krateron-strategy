@@ -1528,6 +1528,21 @@ nnnnnn.n.nn
 .......n.nn
 ...........
 
+랜 11 13
+...........
+nnnnnn.n.nn
+.....n.n.nn
+nnnnnn.n.nn
+nn.....nnnn
+nn.....n.nn
+nnnnnn.n.nn
+.......n.nn
+.nn....n.nn
+.nn........
+.nn........
+.nnnnnnnnn.
+...........
+
 랭 11 13
 ...........
 nnnnnn.n.nn

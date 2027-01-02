@@ -315,6 +315,7 @@ All lines of 1.1 stay, these are new:
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
 | `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
+| `fog` | it lies in fog, for the player and for the rivals: `docs/rules.md`, "Fog". No word stands behind it |
 | `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too. One `hard when` takes the place of all lines `when`, so does `hard wave` |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |
@@ -374,7 +375,7 @@ How each is told from the others: `docs/interface.md`, "The six races".
 
 ## Music
 
-Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net.
+Seven songs, one at a time, without an end: `crates/game/src/music.rs`. The game makes each one itself when it is needed, from a list of notes: `crates/music`. No recording, and no net. On the web it is made in parts and sounds from the first one on, while the rest is made: `shell/web/music.js`.
 
 | Where | Song |
 |---|---|

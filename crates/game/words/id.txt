@@ -524,6 +524,7 @@ who.siren: Sirene
 who.knight: Ksatria
 who.pilot: Pilot
 who.kettle: Ceret
+who.lamp: Lentera
 
 # SCREEN READER
 said.unit: unit, pangkat {rank}
