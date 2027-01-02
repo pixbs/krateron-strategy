@@ -2023,6 +2023,12 @@ pub(crate) const SCENES: &[Scene] = &[
         })
     }),
     ("map", || rests(At::Sun(1), some())),
+    ("map-favours", || {
+        let mut shared = some();
+        let first = shared.save.favours()[0].id;
+        shared.save.do_favours(&[first]);
+        rests(At::Sun(1), shared)
+    }),
     ("map-first", || rests(At::Sun(0), shown(0, 0))),
     ("map-bought", || rests(At::Planet(4), bought())),
     ("map-closed", || rests(At::Planet(18), shown(3, 1))),
