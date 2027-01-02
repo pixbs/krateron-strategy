@@ -1,4 +1,4 @@
-//! What a side can learn: R-SKL-01 to R-SKL-10.
+//! What a side can learn: R-SKL-01 to R-SKL-10. Those after the first ten have a name, and do nothing yet.
 
 use crate::act::{Event, Refusal, check_land};
 use crate::state::{Cover, Purchase, Side, State, TileId, realm};
@@ -22,10 +22,44 @@ pub enum Skill {
     Deep,
     Tower,
     High,
+    Gate,
+    Walk,
+    Ram,
+    Landing,
+    Bright,
+    Ember,
+    Gardener,
+    Salvage,
+    Barter,
+    Callup,
 }
 
 impl Skill {
-    pub const ALL: [Skill; 10] = [
+    pub const ALL: [Skill; 20] = [
+        Skill::Rank2,
+        Skill::Rank3,
+        Skill::Panels,
+        Skill::Crossing,
+        Skill::Again,
+        Skill::Drill,
+        Skill::Harvest,
+        Skill::Deep,
+        Skill::Tower,
+        Skill::High,
+        Skill::Gate,
+        Skill::Walk,
+        Skill::Ram,
+        Skill::Landing,
+        Skill::Bright,
+        Skill::Ember,
+        Skill::Gardener,
+        Skill::Salvage,
+        Skill::Barter,
+        Skill::Callup,
+    ];
+
+    /// Those of the first galaxy, and all there are in free play and on the planet of a week.
+    pub const FIRST: [Skill; 10] = [
         Skill::Rank2,
         Skill::Rank3,
         Skill::Panels,
@@ -39,11 +73,14 @@ impl Skill {
     ];
 
     /// Each is learnt from its first skill on.
-    pub const CHAINS: [&[Skill]; 4] = [
+    pub const CHAINS: [&[Skill]; 7] = [
         &[Skill::Rank2, Skill::Rank3],
         &[Skill::Panels, Skill::Crossing, Skill::Again],
         &[Skill::Drill, Skill::Harvest, Skill::Deep],
-        &[Skill::Tower, Skill::High],
+        &[Skill::Tower, Skill::High, Skill::Gate],
+        &[Skill::Walk, Skill::Ram, Skill::Landing],
+        &[Skill::Bright, Skill::Ember, Skill::Gardener],
+        &[Skill::Salvage, Skill::Barter, Skill::Callup],
     ];
 
     /// Its chain in `CHAINS`, and its place there from 0.
@@ -223,6 +260,15 @@ mod tests {
             lessons.collect::<Vec<_>>(),
             [Command::Learn(2, Skill::Rank3), Command::Learn(2, Skill::Drill)]
         );
+    }
+
+    #[test]
+    fn the_first_ten_are_whole_without_the_others() {
+        assert_eq!(Skill::CHAINS.concat(), Skill::ALL);
+        assert_eq!(Skill::ALL[..10], Skill::FIRST);
+        for skill in Skill::ALL {
+            assert_eq!(skill.to_string().parse(), Ok(skill));
+        }
     }
 
     #[test]

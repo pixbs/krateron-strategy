@@ -165,7 +165,7 @@ fn every_planet_is_whole_normal_and_hard() {
 #[test]
 fn what_planets_give_and_say_fits() {
     let gives: Vec<&str> = planets().iter().filter_map(|planet| planet.gives.as_deref()).collect();
-    for skill in Skill::ALL {
+    for skill in Skill::FIRST {
         // These two are met in free play only.
         let count = usize::from(!matches!(skill, Skill::Crossing | Skill::Again));
         assert_eq!(gives.iter().filter(|gift| **gift == skill.to_string()).count(), count, "{skill}");

@@ -45,7 +45,7 @@ const PURCHASES: [(&str, Purchase); 7] = [
     ("tower", Purchase::Tower),
     ("high", Purchase::High),
 ];
-const SKILLS: [(&str, Skill); 10] = [
+const SKILLS: [(&str, Skill); 20] = [
     ("rank2", Skill::Rank2),
     ("rank3", Skill::Rank3),
     ("panels", Skill::Panels),
@@ -56,6 +56,16 @@ const SKILLS: [(&str, Skill); 10] = [
     ("deep", Skill::Deep),
     ("tower", Skill::Tower),
     ("high", Skill::High),
+    ("gate", Skill::Gate),
+    ("walk", Skill::Walk),
+    ("ram", Skill::Ram),
+    ("landing", Skill::Landing),
+    ("bright", Skill::Bright),
+    ("ember", Skill::Ember),
+    ("gardener", Skill::Gardener),
+    ("salvage", Skill::Salvage),
+    ("barter", Skill::Barter),
+    ("callup", Skill::Callup),
 ];
 
 const WATER: Tile = Tile { land: false, side: None, cover: Cover::Empty, base_born: None, unit: None };

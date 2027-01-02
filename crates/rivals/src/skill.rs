@@ -177,7 +177,8 @@ fn opens(state: &State, rival: Rival, base: TileId, skill: Skill) -> i64 {
             high.max(guarded(state, base, Rank::Two))
         }
         Skill::High => guarded(state, base, Rank::Three),
-        Skill::Deep => 0,
+        // The rivals do not know those after the first ten yet.
+        _ => 0,
     }
 }
 
