@@ -3152,6 +3152,9 @@ mod tests {
                         let [a, b] = if i == last { [8, 8] } else { [5, 4] };
                         (*x, *y, *w, *h) = (*x + a, *y + b, *w - 2 * a, *h - 2 * b);
                     }
+                    if meets(taken[last], plate) {
+                        fault(format!("the weekly planet {:?} lies below the plate {plate:?}", taken[last]));
+                    }
                 }
                 taken.extend([map.place(Item::Pause, &zones), plate]);
                 taken.extend(map.dots(&zones, &space).iter().map(|([x, y], _)| [x - 3, y - 3, 7, 7]));
