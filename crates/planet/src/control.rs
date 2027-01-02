@@ -332,6 +332,14 @@ impl Control {
         self.nearer(Some([x.into(), y.into()]), f64::from(notches) * NOTCH);
     }
 
+    /// Two fingers on a trackpad: the planet goes along by so many pixels, to the right and down.
+    pub fn slide(&mut self, right: f64, down: f64) {
+        if !self.held() {
+            self.rest();
+            self.push(right, down);
+        }
+    }
+
     /// One step nearer, 1, or farther, -1, for a key. The planet does not turn.
     pub fn zoom(&mut self, way: i32) {
         self.nearer(None, f64::from(way) * STEP);
@@ -526,6 +534,12 @@ impl Control {
         self.view = turn::view(turn::turned(turn::of(self.view), way), self.view.zoom);
     }
 
+    /// The ground in the middle goes by so many pixels, to the right and down.
+    fn push(&mut self, right: f64, down: f64) {
+        let [across, up] = self.gear();
+        self.by(turn::sum([down / up, right / across, 0.], self.lines()));
+    }
+
     /// Takes hold of the ground under the fingers.
     fn grab(&mut self) {
         self.grip = (!self.fingers.is_empty()).then(|| {
@@ -548,8 +562,7 @@ impl Control {
             self.by(way);
             self.grip = Some(Grip { at: to, ground });
         } else {
-            let [across, up] = self.gear();
-            self.by(turn::sum([(to[1] - at[1]) / up, (to[0] - at[0]) / across, 0.], self.lines()));
+            self.push(to[0] - at[0], to[1] - at[1]);
             self.grip = Some(Grip { at: to, ground: self.ground(to) });
         }
     }

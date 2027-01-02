@@ -6,6 +6,10 @@ use std::cell::RefCell;
 
 use game::{Game, Input, Key, Output, Screen};
 
+use wheel::{Event, Meant, Wheel};
+
+mod wheel;
+
 struct Shell {
     game: Game,
     output: Output,
@@ -15,6 +19,7 @@ struct Shell {
 thread_local! {
     static SHELL: RefCell<Option<Shell>> = const { RefCell::new(None) };
     static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
+    static WHEEL: RefCell<Wheel> = RefCell::default();
     static SONG: RefCell<Vec<i16>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -138,9 +143,25 @@ pub extern "C" fn pointer(kind: u32, id: u32, x: f32, y: f32) {
     });
 }
 
+/// A wheel event, or two fingers on a trackpad: [`Event`]. `kind`: 1 counts in lines, 2 is a pinch.
+#[expect(clippy::too_many_arguments, reason = "only numbers cross the border")]
 #[unsafe(no_mangle)]
-pub extern "C" fn wheel(x: f32, y: f32, notches: f32) {
-    input(Input::Wheel { x, y, notches });
+pub extern "C" fn wheel(
+    x: f32,
+    y: f32,
+    right: f64,
+    down: f64,
+    old_right: f64,
+    old_down: f64,
+    kind: u32,
+    time: f64,
+) {
+    let (delta, old) = ([right, down], [old_right, old_down]);
+    let event = Event { delta, old, lines: kind == 1, pinch: kind == 2, time };
+    input(match WHEEL.with_borrow_mut(|wheel| wheel.means(event)) {
+        Meant::Notches(notches) => Input::Wheel { x, y, notches: notches as f32 },
+        Meant::Slide([right, down]) => Input::Slide { right: right as f32, down: down as f32 },
+    });
 }
 
 #[unsafe(no_mangle)]

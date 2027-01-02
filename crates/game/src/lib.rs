@@ -88,6 +88,11 @@ pub enum Input {
         y: f32,
         notches: f32,
     },
+    /// Two fingers on a trackpad: the planet goes along by so many points.
+    Slide {
+        right: f32,
+        down: f32,
+    },
     Key(Key),
     /// The key of [`Key::Accept`] is let go, or the keyboard has left the game.
     KeyUp,

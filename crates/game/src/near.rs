@@ -106,9 +106,9 @@ impl Near {
                 return true;
             }
             Input::Move { id, .. } | Input::Release { id, .. } | Input::Cancel { id } => is_known(&id),
-            Input::Wheel { .. } | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down | Key::Whole) => {
-                true
-            }
+            Input::Wheel { .. }
+            | Input::Slide { .. }
+            | Input::Key(Key::Left | Key::Right | Key::Up | Key::Down | Key::Whole) => true,
             _ => false,
         };
         if let Input::Release { id, .. } | Input::Cancel { id } = input {
@@ -357,6 +357,24 @@ mod tests {
             twist.twist(AT, [100., 0.], [100., 1.5]);
             let view = twist.view();
             assert!(view.zoom < 0.1 && view.roll.abs() > 45., "{scene}, a twist: {view:?}");
+        }
+    }
+
+    #[test]
+    fn a_trackpad_turns_the_planet_and_a_wheel_zooms() {
+        for scene in ALL {
+            let mut hand = Hand::of(scene);
+            let (before, held) = (hand.view(), hand.ground(AT));
+            for _ in 0..10 {
+                hand.place.input(&mut hand.shared, Input::Slide { right: 3., down: 4.5 });
+                hand.wait(0.04);
+            }
+            let view = hand.view();
+            // It goes as far as the ground in the middle does, and there is nothing to hold.
+            let off = (hand.ground([AT[0] + 60., AT[1] + 90.]) - held).length();
+            assert!(view.zoom == before.zoom && off < 6., "{scene}: {off}, {view:?}");
+            hand.place.input(&mut hand.shared, Input::Wheel { x: AT[0], y: AT[1], notches: 3. });
+            assert!(hand.view().zoom > before.zoom + 0.4, "{scene}");
         }
     }
 
