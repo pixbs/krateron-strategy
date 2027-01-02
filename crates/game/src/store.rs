@@ -40,11 +40,12 @@ const THING: i32 = 34;
 const NEXT: [i32; 2] = [63, 56];
 /// How much larger the one that is chosen is.
 const MORE: i32 = 4;
-/// From the middle of one small planet to the next, where the colours are, and how much larger the one that is chosen is.
-const SMALL: [i32; 2] = [46, 40];
-const TALLER: i32 = 3;
-/// The price lies across a small planet, from so far below its middle on, so high.
-const TAG: [i32; 2] = [5, 11];
+/// The hexagon of a set of colours, from the middle of one to the next, and the small planet in it.
+const SET: i32 = 19;
+const APART: [i32; 2] = [41, 37];
+const BALL: usize = 32;
+/// The planet in the window is never smaller than in a picture so high: a lower window cuts it.
+const LEAST: i32 = 130;
 /// So wide a word in a hexagon may be.
 const ROOM: i32 = 53;
 /// Around the picture in the window, and below it with the row of words.
@@ -131,6 +132,14 @@ impl Shelf {
 
     fn is_colours(&self) -> bool {
         self.galaxy.is_empty()
+    }
+
+    /// The places of what is shown: of the colours those that can be had, and the next one that cannot.
+    fn shown(&self, save: &Save) -> Vec<usize> {
+        let is_closed = |i: &usize| self.is_colours() && self.things[*i].state(save) == State::Closed;
+        let all = 0..self.things.len();
+        let next = all.clone().find(is_closed);
+        all.filter(|i| !is_closed(i) || Some(*i) == next).collect()
     }
 
     /// The colours are open once there are more than those of ice.
@@ -311,15 +320,17 @@ impl Plan {
         }
     }
 
-    /// The small planets with their colours.
+    /// The small planets with their colours: as few rows as there is width for, and these as even as they can be.
     fn colours(zones: &Zones, count: usize, chosen: usize) -> Self {
         let main = places(zones, Main::Outside(2), Row::None, &Told::default()).main;
-        let across = match () {
-            () if zones.upright => ((zones.width - 8) / SMALL[0]).clamp(5, 7),
+        let most = match () {
+            () if zones.upright => (zones.width - 4) / APART[0],
             () if zones.width < 520 => 4,
             () => 5,
         };
-        Self::under_window(zones, main, (count, chosen), (RACE, SMALL, across), SMALL)
+        let long = |across: &i32| rows(count, *across as usize, *across as usize - 1).len();
+        let across = (4..=most.max(4)).min_by_key(long).unwrap_or(4);
+        Self::under_window(zones, main, (count, chosen), (SET, APART, across), APART)
     }
 
     /// The window, and below it or beside it a comb. `radius`: of one hexagon, `next`: to the one beside it and below it.
@@ -447,7 +458,7 @@ impl Scenery {
         // Nothing grows little by little from the view before.
         let time = time.filter(|_| self.seen == Some((kind, [width, height])));
         self.seen = Some((kind, [width, height]));
-        let size = if kind == 2 { [width, height] } else { [width.max(320), height.max(224)] };
+        let size = if kind == 2 { [width, height.max(LEAST)] } else { [width.max(320), height.max(224)] };
         let view = [[5., -30., 2.2], [0., -22., 1.5], [0., -14., 0.]][kind];
         let whole = self.paint(view, size, time);
         let spot = |id| self.globe.at(id, 0.).unwrap_or(size.map(|long| long / 2));
@@ -472,7 +483,8 @@ impl Scenery {
     }
 }
 
-/// The planet that stands for a set of colours: a small one on this ground, as large as the hexagon of a race.
+/// The planet that stands for a set of colours: a small one on this ground, in the middle of as much sky as the picture of
+/// a house has room, and a little higher.
 fn ball(ground: Ground) -> Picture {
     let level = find(&[], SMALLEST).expect("a planet of the map");
     let stands = (0..level.first.tiles.len()).map(|id| stand(&level.first, id));
@@ -482,9 +494,19 @@ fn ball(ground: Ground) -> Picture {
         kind: if one.kind == Kind::Base { Kind::Empty } else { one.kind },
     });
     let mut globe = Globe::at_home(ground.home(), level.first.n, stands.collect(), [Look::default(); 4]);
-    let [width, height] = HOUSE.map(|long| long as usize);
-    let space = Space { width, height, above: 0., below: 0., point: 1.5 };
-    globe.paint(View { lat: -14., ..View::default() }, space, 0., false, true)
+    let space = Space { width: BALL, height: BALL, above: 0., below: 0., point: 1.5 };
+    let whole = globe.paint(View { lat: -14., ..View::default() }, space, 0., false, true);
+    let [width, height] = HOUSE;
+    let mut ball = Picture::new(width as usize, height as usize, whole.sky);
+    let (ball_, far) = (BALL as i32, 2);
+    for (x, y) in (0..ball_).flat_map(|y| (0..ball_).map(move |x| (x, y))) {
+        ball.set(
+            (width - ball_) / 2 + x,
+            (height - ball_) / 2 - far + y,
+            whole.at(x, y).unwrap_or(whole.sky),
+        );
+    }
+    Picture { sky: whole.sky, ..ball }
 }
 
 /// The base of a race as it looks out of its hexagon.
@@ -560,10 +582,13 @@ impl Store {
         &self.shelf().things[self.thing]
     }
 
-    fn plan(&self, zones: &Zones) -> Plan {
+    fn plan(&self, zones: &Zones, save: &Save) -> Plan {
         if self.inside {
+            let shown = self.shelf().shown(save);
+            let chosen = shown.iter().position(|i| *i == self.thing).unwrap_or(0);
             let plan = if self.shelf().is_colours() { Plan::colours } else { Plan::things };
-            plan(zones, self.shelf().things.len(), self.thing)
+            let plan = plan(zones, shown.len(), chosen);
+            Plan { comb: plan.comb.into_iter().map(|(i, at)| (shown[i], at)).collect(), ..plan }
         } else {
             let name = self.shelves.iter().map(|shelf| text::width(shelf.name(), false)).max();
             Plan::races(zones, self.shelves.len(), self.race, name.unwrap_or(0))
@@ -619,7 +644,7 @@ impl Store {
 
     /// All that can be tapped, with its place.
     fn items(&self, zones: &Zones, save: &Save) -> Vec<(Item, Area)> {
-        let plan = self.plan(zones);
+        let plan = self.plan(zones, save);
         let comb = plan.comb.iter().map(|(i, at)| (self.comb(*i), plan.cell(*at)));
         let star = self.star(save).map(|_| (Item::Star, plan.star));
         let keys = [(Item::Back, plan.back)].into_iter().chain(star);
@@ -711,12 +736,13 @@ impl Store {
             }
             _ => return,
         };
-        let (at, count) = if self.inside {
-            (&mut self.thing, self.shelves[self.race].things.len())
+        let (at, all) = if self.inside {
+            (&mut self.thing, self.shelves[self.race].shown(&shared.save))
         } else {
-            (&mut self.race, self.shelves.len())
+            (&mut self.race, (0..self.shelves.len()).collect())
         };
-        *at = (*at as i32 + step).rem_euclid(count as i32) as usize;
+        let now = all.iter().position(|i| i == at).unwrap_or(0) as i32;
+        *at = all[(now + step).rem_euclid(all.len() as i32) as usize];
         (self.over, self.shaken) = (None, None);
         shared.output.sounds.push(Sound::Choose);
     }
@@ -733,7 +759,7 @@ impl Store {
         if self.pause.is_open() {
             return self.pause.draw(picture, shared, zones);
         }
-        let (save, plan) = (&shared.save, self.plan(zones));
+        let (save, plan) = (&shared.save, self.plan(zones, &shared.save));
         let ground = save.home.ground;
         if self.ball.as_ref().is_none_or(|(one, _)| *one != ground) {
             self.ball = Some((ground, ball(ground)));
@@ -824,13 +850,12 @@ impl Store {
         }
     }
 
-    /// A small planet in these colours, and its price across it as long as it is not bought.
+    /// A small planet in these colours, with a coin below it as long as it is not bought.
     fn draw_colours(&self, picture: &mut Picture, save: &Save, i: usize, [x, y]: [i32; 2]) {
         let thing = &self.shelf().things[i];
         let (state, is_chosen) = (thing.state(save), self.thing == i);
         let (is_held, aside) = self.moved(Item::Thing(i));
-        let (x, radius) =
-            (x + aside, RACE + if is_chosen { TALLER } else { 0 } - if is_held { 2 } else { 0 });
+        let (x, radius) = (x + aside, SET + if is_chosen { MORE } else { 0 } - if is_held { 2 } else { 0 });
         if state == State::Closed {
             let border = if is_chosen { Tone::Snow } else { Tone::Shade };
             shape::hexagon(picture, [x, y], radius, [Tone::Night, border]);
@@ -838,25 +863,20 @@ impl Store {
         }
         let Skin::Colours(colours) = thing.skin else { return };
         let border = if is_chosen || state == State::Used { Tone::Snow } else { Tone::Glacier };
-        looks_out(picture, [x, y], radius, self.ball.as_ref().map(|(_, ball)| ball), border);
-        let is_bought = thing.ware.is_none_or(|ware| save.bought.contains_key(ware.name));
-        let tag = if is_bought { 2 * radius..0 } else { radius + TAG[0]..radius + TAG[0] + TAG[1] };
+        let Some((_, ball)) = &self.ball else { return };
+        looks_out(picture, [x, y], radius, Some(ball), border);
         let place = [x - radius, y - radius, 2 * radius, 2 * radius];
         picture.open(place, colours.palette(), |across, down| {
-            !tag.contains(&down) && within([across - radius, down - radius], radius - 1)
+            within([across - radius, down - radius], radius - 1)
         });
-        if !is_bought {
-            for (across, down) in
-                tag.clone().flat_map(|down| (0..2 * radius).map(move |across| (across, down)))
-            {
-                if within([across - radius, down - radius], radius - 1) {
-                    picture.set(x - radius + across, y - radius + down, Tone::Night);
-                }
-            }
-            price(picture, thing.price(), [x, y + TAG[0] + 1], Tone::Snow);
+        // Read on this sky in these colours.
+        let [ink, _] =
+            Picture { palette: colours.palette(), sky: ball.sky, ..Picture::new(1, 1, ball.sky) }.ink();
+        if thing.ware.is_some_and(|ware| !save.bought.contains_key(ware.name)) {
+            mark(picture, "coin-flat", [x, y + radius - 9], ink);
         }
         if state == State::Used {
-            picture.fill(x - 1, y - radius + 4, 3, 3, Tone::Snow);
+            picture.fill(x - 1, y - radius + 4, 3, 3, ink);
         }
     }
 
@@ -899,6 +919,9 @@ impl Store {
         text::line(picture, name, x, low, false, Tone::Night);
         let told = self.told(save);
         text::line(picture, &told, x + width - text::width(&told, false), low, false, Tone::Shade);
+        if self.shelf().is_colours() && self.chosen().state(save) == State::Open {
+            price(picture, self.chosen().price(), [x + width - 12, low], Tone::Shade);
+        }
         let skin = self.chosen().skin;
         let (mut look, mut home) = (save.look, save.home);
         match skin {
@@ -1208,7 +1231,7 @@ mod tests {
     fn reach(store: &mut Store, shared: &mut Shared, i: usize) {
         for _ in 0..40 {
             let zones = Zones::new(&shared.screen);
-            let all: Vec<usize> = store.plan(&zones).comb.iter().map(|(i, _)| *i).collect();
+            let all: Vec<usize> = store.plan(&zones, &shared.save).comb.iter().map(|(i, _)| *i).collect();
             let near = *all.iter().min_by_key(|one| one.abs_diff(i)).unwrap();
             let item = store.comb(near);
             if item != store.mark() {
@@ -1218,7 +1241,7 @@ mod tests {
                 return;
             }
         }
-        panic!("{i} is out of reach: {:?}", store.plan(&Zones::new(&shared.screen)).comb);
+        panic!("{i} is out of reach: {:?}", store.plan(&Zones::new(&shared.screen), &shared.save).comb);
     }
 
     #[test]
@@ -1324,7 +1347,8 @@ mod tests {
                 for race in 0..Store::of(wares).shelves.len() {
                     for inside in [false, true] {
                         let store = Store { race, inside, ..Store::of(wares) };
-                        let (items, plan) = (store.items(&zones, &shared.save), store.plan(&zones));
+                        let (items, plan) =
+                            (store.items(&zones, &shared.save), store.plan(&zones, &shared.save));
                         let lowest = zones.height - zones.bottom;
                         for (i, (item, place)) in items.iter().enumerate() {
                             let [x, y, wide, high] = *place;
