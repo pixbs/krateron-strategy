@@ -126,6 +126,7 @@ fn patch(state: &mut State, value: &Value) {
 fn first(game: &Value) -> State {
     let settings = &game["settings"];
     let mut state = State {
+        midway: Default::default(),
         n: number(&game["n"]) as usize,
         tiles: Vec::new(),
         stores: BTreeMap::new(),
