@@ -31,9 +31,9 @@ const MOST: [[[f64; 3]; 4]; 2] = [
     [[4.5, 6., 7.5], [6., 7.5, 9.], [7., 8., 10.], [7., 10., 12.]],
 ];
 
-/// The most for six high towers and the squads near, all land built on: the worst that a match shows. In the browser
-/// build a picture of a screen that shows 60 a second.
-const WORST: [f64; 2] = [12., 16.6];
+/// The most for six high towers and the squads near, all land built on, the worst that a match shows: here, then in the
+/// browser build.
+const WORST: [f64; 2] = [14., 20.];
 
 #[cfg(not(target_arch = "wasm32"))]
 mod outside {

@@ -74,6 +74,16 @@ One picture, one thread, release, on an Apple M4 with other work on it (as of 20
 - **How fast a device is, it says itself**: `?scene=speed`. Two matches of size 4, near, with 12 squads, ten seconds each, while the planet turns: a usual one on basalt, then the worst that is known, buildings of the white shell with six high towers and panels on all other land. For both the usual picture in milliseconds, the worst one, and pictures a second. The first second of each does not count: a browser runs new code in haste. A tap begins again, with less motion it begins only then. The shell measures each picture, `Game::took`, until its pixels are ready and not until they are on the glass.
 - `cargo x times` measures again, here and in the browser build under Node, each step and against limits. The best of several rounds counts.
 - The view of the sun keeps only the cells that the picture asks for: `ShadowMap::asked` looks where the faces that are drawn ask for their light. What is thrown beside them is left out. Who lets `look` ask at a new place, farther from a face, makes `ASKED` larger.
+- What #880 brought, old against new in turn on GitHub's machines, 260 × 563 (as of 2027-01-02). The step `shadow` takes half as long nearest; near it takes 4 to 38 % less in a browser on ARM, on x86 from 3 % more to 31 % less, and native at n = 4 some 5 % more. The rest comes from solids and looks.
+
+| Milliseconds, old → new | Browser build, ARM | Browser build, x86 | Native, ARM | Native, x86 |
+|---|---|---|---|---|
+| n = 4, near | 8.1 → 7.5 | 8.6 → 7.9 | 5.4 → 5.1 | 6.7 → 6.3 |
+| n = 4, nearest | 10.3 → 6.9 | 11.7 → 7.1 | 6.4 → 4.4 | 7.3 → 5.3 |
+| n = 6, near | 10.0 → 8.4 | 10.9 → 9.0 | 6.7 → 5.8 | 8.3 → 7.0 |
+| n = 6, nearest | 12.1 → 7.8 | 13.5 → 8.0 | 7.4 → 5.0 | 8.4 → 5.9 |
+| n = 4, near, white shell, 6 high towers, 12 squads | 19.1 → 18.0 | 20.2 → 19.1 | 14.1 → 13.9 | 17.0 → 16.1 |
+
 - All the pictures of `cargo x times` together take 1 % fewer instructions than on the camera of 1.1, which stood at 35.264° and 2.667 pixels.
 - While only the glow moves, solids and shadows are kept: at n = 4 near 1.8 native, 2.4 in the browser build.
 - While squads breathe, `Fresh::Figures` draws only them again; the ground and its shadows are copied from the picture before. 12 squads at n = 4 near in the browser build, on a Mac at half its pace: 7.3 ms and 1 to build them, the glow alone 5.9 (as of 2026-12-28). A corner that faces share moves once for all of them. With the wind the desert fortress takes 13 to 17 % longer than basalt, the limit is 20 (as of 2026-12-29): `squads breathe` in `cargo x times`.
