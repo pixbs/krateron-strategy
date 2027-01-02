@@ -117,7 +117,8 @@ key.motion: Animacje
 key.speed-1: Tempo 1
 key.speed-2: Tempo 2
 key.speed-3: Tempo 3
-key.follow: Śledzenie
+key.follow: Śledź rywali
+key.north: Północ u góry
 key.talks-once: Dialogi jeden raz
 key.talks-every: Dialogi zawsze
 key.unhear: Dialogi od nowa
@@ -479,10 +480,12 @@ gift.free: Wolna gra
 gift.size-6: Rozmiar 6
 gift.rivals-3: 3 rywali
 gift.sharp: Spryt
+gift.end: Wszyscy
 gift-text.free: Planety bez nazwy.
 gift-text.size-6: Rozmiar 6 w wolnej grze.
 gift-text.rivals-3: Trzeci rywal w wolnej grze.
 gift-text.sharp: Najsprytniejsi rywale w wolnej grze.
+gift-text.end: Oddziały i budynki wszystkich ludów, w sklepie.
 
 # THE END. „Taras: zwycięstwo”: the name of a planet has no case and any gender.
 end.name: {planet}:|górą {side}

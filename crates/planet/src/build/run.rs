@@ -319,7 +319,7 @@ pub(super) fn squad(world: &World, maker: &mut Maker, moves: &[Move], step: &Mov
         maker.on(tile);
         let (feet, ground) = Feet::on(spot.at, spot.up, spot.ahead, world.radius);
         maker.from(ground);
-        units::figure(maker, (feet, &ground), (dress, rank), &stance, k == 0);
+        units::figure(maker, (feet, &ground), (dress.of(rank, k), rank), &stance, k == 0);
     }
 }
 

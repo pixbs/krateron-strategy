@@ -70,11 +70,11 @@ pub(crate) struct Title {
 }
 
 /// Where name and planet stand.
-struct Laid {
+pub(crate) struct Laid {
     /// Left, top, and how many pixels one of a letter has.
-    name: [i32; 3],
-    middle: [i32; 2],
-    radius: f64,
+    pub name: [i32; 3],
+    pub middle: [i32; 2],
+    pub radius: f64,
 }
 
 /// The game starts with the title, but a match that was left goes on at once.
@@ -157,31 +157,6 @@ impl Title {
         }
     }
 
-    /// The letters fall from above the screen, and go back there.
-    fn draw_name(&self, picture: &mut Picture, [left, top, large]: [i32; 3], still: bool) {
-        let time = if still { f64::MAX } else { self.time };
-        let way = top + CAPITAL[1] * large + 2;
-        let mut x = left;
-        for (i, name) in NAME.into_iter().enumerate() {
-            let letter = Sheet::LettersBig.sprite(name).expect("the file has this letter");
-            let fallen = match self.leaves {
-                Some(ms) => motion::sink(ms, way),
-                None => motion::rise(time - i as f64 * NEXT, way),
-            };
-            let y = top + fallen - way;
-            for (rim, tone) in [(1, Tone::Night), (0, Tone::Snow)] {
-                let size = large + 2 * rim;
-                for pixel in 0..letter.width * letter.height {
-                    let (across, down) = (pixel % letter.width, pixel / letter.width);
-                    if letter.tone(across, down, Paint::default()).is_some() {
-                        picture.fill(x + across * large - rim, y + down * large - rim, size, size, tone);
-                    }
-                }
-            }
-            x += (letter.width + GAP) * large;
-        }
-    }
-
     /// The sky, and the planet somewhere on its way.
     fn draw_planet(&mut self, picture: &mut Picture, zones: &Zones, laid: &Laid) {
         let part = self.leaves.map_or(0., |ms| (ms / AWAY).min(1.));
@@ -216,7 +191,7 @@ impl Title {
     fn draw(&mut self, picture: &mut Picture, zones: &Zones, still: bool) {
         let laid = Laid::new(zones);
         self.draw_planet(picture, zones, &laid);
-        self.draw_name(picture, laid.name, still);
+        draw_name(picture, laid.name, if still { f64::MAX } else { self.time }, self.leaves);
         if self.leaves.is_some() {
             return;
         }
@@ -235,8 +210,32 @@ impl Title {
     }
 }
 
+/// The letters fall from above the screen, `time` milliseconds ago, and go back there.
+pub(crate) fn draw_name(picture: &mut Picture, [left, top, large]: [i32; 3], time: f64, leaves: Option<f64>) {
+    let way = top + CAPITAL[1] * large + 2;
+    let mut x = left;
+    for (i, name) in NAME.into_iter().enumerate() {
+        let letter = Sheet::LettersBig.sprite(name).expect("the file has this letter");
+        let fallen = match leaves {
+            Some(ms) => motion::sink(ms, way),
+            None => motion::rise(time - i as f64 * NEXT, way),
+        };
+        let y = top + fallen - way;
+        for (rim, tone) in [(1, Tone::Night), (0, Tone::Snow)] {
+            let size = large + 2 * rim;
+            for pixel in 0..letter.width * letter.height {
+                let (across, down) = (pixel % letter.width, pixel / letter.width);
+                if letter.tone(across, down, Paint::default()).is_some() {
+                    picture.fill(x + across * large - rim, y + down * large - rim, size, size, tone);
+                }
+            }
+        }
+        x += (letter.width + GAP) * large;
+    }
+}
+
 impl Laid {
-    fn new(zones: &Zones) -> Self {
+    pub fn new(zones: &Zones) -> Self {
         let Zones { width, height, upright, .. } = *zones;
         // Lying the keys stand at the right.
         let room = if upright { width } else { width - 100 };
