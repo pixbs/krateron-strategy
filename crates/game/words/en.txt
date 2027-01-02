@@ -373,7 +373,7 @@ wins.name: {side} wins in {turns} turns
 wins.name turns=1: {side} wins next turn
 wins.text: Take more land than they can take back.
 can-win.name: You can win
-can-win.text: Win now, or play on for the whole planet. More turns cost no points.
+can-win.text: Win now, or play on for the whole planet. Turns from here on cost no points.
 hold.name: Enough land
 hold.text turns=one: Hold it for {turns} more turn, then you win.
 hold.text: Hold it for {turns} more turns, then you win.

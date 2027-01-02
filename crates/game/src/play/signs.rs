@@ -18,9 +18,8 @@ use crate::match_::{Match, PLAYER, colour, knows};
 const ABOVE: i32 = 3;
 /// Units above the ground where most needles end.
 const NEEDLES: f64 = 18.;
-/// So many stones, and pixels from one to the next, below what comes down. One of them is always out, the next one lower.
-const STONES: u32 = 3;
-const APART: i32 = 6;
+/// So many pixels lie below what comes down, for a stone that goes on and off. Higher it hangs over the next tile.
+const WAY: i32 = 6;
 /// Half as wide as a lamp.
 const LAMP: i32 = 4;
 /// What spires take. It has no drawing of its own.
@@ -33,7 +32,7 @@ enum Moves {
     Flickers,
     /// It is so many pixels higher now.
     Up(i32),
-    /// It comes down from the sky, along the stones of a way.
+    /// It comes down from the sky, a stone below it.
     Falls,
 }
 
@@ -58,7 +57,7 @@ impl Sign {
         let (Some([middle, top]), Some(sprite)) = (stage.top(self.at), Sheet::Signs.sprite(self.name)) else {
             return false;
         };
-        let way = if self.moves == Moves::Falls { STONES as i32 * APART } else { high * motion::HOP };
+        let way = if self.moves == Moves::Falls { WAY } else { high * motion::HOP };
         let tall = ABOVE + sprite.height + way + 1;
         (x - middle).abs() <= sprite.width / 2 + 1 && (top - tall..top).contains(&y)
     }
@@ -275,7 +274,7 @@ pub(crate) fn draw(
             (Moves::Hops, Some(beat)) => high * motion::hop(beat, sign.at as u32),
             (Moves::Flickers, Some(beat)) if !motion::flicker(beat) => continue,
             (Moves::Up(up), _) => up,
-            (Moves::Falls, _) => STONES as i32 * APART,
+            (Moves::Falls, _) => WAY,
             _ => 0,
         };
         // Between the needles nobody would see it.
@@ -294,12 +293,8 @@ pub(crate) fn draw(
             picture.fill(left, top, wide, high, Tone::Night);
             picture.fill(left + 1, top + 1, wide - 2, high - 2, Tone::Snow);
         }
-        if sign.moves == Moves::Falls {
-            for stone in (0..STONES).filter(|stone| beat.is_none_or(|beat| beat / 2 % (STONES + 1) != *stone))
-            {
-                let low = (STONES - stone) as i32 * APART - APART / 2;
-                rival::stone(picture, [x, y - low], Side::ALL[sign.side as usize]);
-            }
+        if sign.moves == Moves::Falls && beat.is_none_or(|beat| beat / 6 % 2 == 0) {
+            rival::stone(picture, [x, y - WAY / 2], Side::ALL[sign.side as usize]);
         }
         sprite.draw(picture, x - sprite.width / 2, y - ABOVE - sprite.height - lift, paint);
     }
@@ -327,8 +322,7 @@ mod tests {
         table.wait();
         let stage = table.play.stage.as_ref().unwrap();
         let [x, top] = stage.top(at).unwrap();
-        let tap = stage.under([x, top - ABOVE - STONES as i32 * APART - 4]).unwrap();
-        assert_ne!(tap.tile, Some(at), "the sign hangs before other land");
+        let tap = stage.under([x, top - ABOVE - WAY - 4]).unwrap();
         assert_eq!(means(table.game(), stage, &Hand::default(), &table.play.teach, tap), Some(at));
     }
 

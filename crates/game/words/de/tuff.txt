@@ -46,7 +46,7 @@ planet.33.start.1.ring: Hier hat Blaus Anführer seine Hauptbasis. Ein Rang 2 ge
 planet.33.start.2.ring: Lerne Rang 2 auch hier, befördere eine Einheit und nimm die Basis von Blau, bevor Blau deine nimmt.
 planet.33.start.3.ring: Dein Bohrer macht aus 3 Energie 2 Erz. Solarzellen hast du hier schon gelernt: Sie machen zwei Einheiten satt.
 planet.33.base.1.ring: Deine Basis ist gefallen. Eine neue steht schon, aber sie ist ärmer. Pass gut auf sie auf.
-planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht pro Zug aus 3 Energie 2 Erz.
+planet.33.poor.1.ring: Du hast Energie übrig und wenig Erz. Ein Bohrer macht pro Zug aus 3 Energie 2 Erz. Er ist eine der Techniken.
 planet.33.win.1.ring: Basalt ist wieder ein einziges Volk. Der Bohrer gehört dir.
 planet.33.win.2.ring: Der Anführer von Blau hat um Arbeit gebeten. Ich habe gesagt: „Zähl die Felsnadeln.“
 planet.33.win.3.ring: Eine Nachricht. Jemand namens Kapuze. Es sei dringend, sagt er, und sehr traurig.
