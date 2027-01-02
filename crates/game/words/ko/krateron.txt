@@ -1,0 +1,98 @@
+# Krateron in Korean. What a line means: en/krateron.txt.
+# "Nobody said no" is 아무도 싫다고 안 했, word for word, and only its ending is that of who speaks. No: 싫다, as on planet 49.
+# The new figures: 주전자 and 풀무 say 반말, the others 합니다. Krateron ends in a consonant: 은, 이, 을, 으로.
+galaxy.krateron: Krateron
+galaxy.krateron.begin.1.ring: 태양 하나만 더 지나면 집이에요. 한가운데 있는 별이 Krateron이에요.
+galaxy.krateron.begin.2.hood: 웬 줄이야?
+galaxy.krateron.begin.3.ring: 지금까지 만난 모두가 와 있어요. 그런데 다들 같은 말을 해요. 저 별을 약속받았대요.
+galaxy.krateron.loss.1.officer: 번호를 불러 드렸으나 안 계셨습니다. 번호표를 새로 뽑아 주십시오.
+
+planet.129: 줄 서기
+planet.129.card: 내 집인데 줄을 서야 한다.|그것도 맨 끝에.
+planet.129.start.1.officer: Krateron 줄에 오신 것을 환영합니다. 고객님은 9215번입니다. 기계 뒤에서 기다려 주십시오.
+planet.129.start.2.ring: 우리는 거기 삽니다.
+planet.129.start.3.officer: 그러시면 번호를 불러 드릴 때 찾아오시기 쉽겠습니다.
+planet.129.start.4.ring: 모두 한 줄로 서 있고, 저마다 바로 앞뒤하고만 닿아 있어요. 하나씩 차례로 뚫고 가세요.
+planet.129.midway.1.commander: 좋은 아침입니다. 새치기를 막는 울타리입니다. 충차는 가져오셨습니까? 좋습니다. 저는 질문 셋째 장을 가져왔습니다.
+planet.129.win.1.officer: 맨 앞에 계시는군요. 줄은 그렇게 서는 것이 아닙니다.
+planet.129.win.2.lady: Krateron은 저희가 약속받은 별이에요. 전망을 갖고 싶다고 했더니, 아무도 싫다고 안 했답니다.
+planet.129.win.3.officer: 저희도 약속받았습니다. 침묵은 동의로 간주합니다. 양식에 적혀 있습니다.
+planet.129.win.4.machine: 별에게 질문. 여기가 집인가. 응답 없음. 줄 서서 대기.
+planet.129.win.5.ring: 다들 우리를 이끄는 분께 물으셨군요. 그분은 지금껏 한마디도 한 적이 없습니다.
+planet.129.win.6.hood: 나도 전에 한 번 물어봤어. 그리고 아직 여기 있지.
+planet.129.again.1.officer: 안녕하십니까. 전에 맨 앞에 서신 기록이 있습니다. 줄 맨 뒤로 가 주십시오.
+planet.129.hardstart.1.officer: 줄을 새로 세웠습니다. 새치기 민원이 있었습니다. 고객님은 맨 끝이시고, 울타리도 있습니다.
+planet.129.visit.1.officer: 9216번 고객님.|안 계십니까? 다음 분.
+
+planet.130: 불빛 셋
+planet.130.card: 안개 속에 우리 편이 있다.|흩어진 세 곳을 찾자.
+planet.130.start.1.pilot: 승객 여러분, 기장입니다. Krateron은 정면, 정시입니다. 잠시 여기서 야영합니다. 거기 착륙하겠다고 말씀드렸고, 아무도 싫다고 안 했습니다.
+planet.130.start.2.siren: 안내 말씀 드립니다. 안내 말씀 드립니다. 안개 속에 누군가 계십니다. 세 곳입니다.
+planet.130.start.3.ring: 우리 편이에요. 마중 나왔다가 안개 속에서 흩어졌어요. 세 곳에 기지가 하나씩이에요. 나머지 둘을 찾으세요.
+planet.130.midway.1.lamp: 어둡습니까? 기다리며 읽을 책을 가져왔지요. 잠시만요. 이제 밝군요. 그런데 어디까지 읽었는지 모르겠군요.
+planet.130.win.1.knight: 멈추십시오. 별 하나를 지키기로 맹세했습니다. 여러분의 별입니다. 거의 확실합니다. 여쭤봤더니 아무도 싫다고 안 했습니다. 그래서 지킵니다.
+planet.130.win.2.ring: 누구한테서 지킵니까?
+planet.130.win.3.knight: 그것은 여쭤보지 않았습니다.
+planet.130.win.4.siren: 안내 말씀 드립니다. 거기 누구 계시냐고 여쭸습니다. 아무도 대답하지 않으셨습니다. 비어 있으니 제가 쓰겠습니다.
+planet.130.win.5.hood: 우리 다 있었어. 그냥 조용한 거야.
+planet.130.again.1.pilot: 승객 여러분, 기장입니다. 아직 떠난 적이 없습니다. Krateron은 어제처럼 정면에 있습니다. 정시입니다.
+planet.130.hardstart.1.lamp: 어두워서 미안합니다. 책을 한 권 더 찾았습니다. 이제 길은 아시지요. 아마도요.
+planet.130.visit.1.lamp: 불빛 셋은 다 여러분 겁니다.|저는 넷째 불빛으로 읽습니다.
+
+planet.131: 이사하는 날
+planet.131.card: 오늘은 모두 집을 바꾼다.|내 집은 옆 이웃에게 간다.
+planet.131.start.1.kettle: 앉아, 앉아. 다들 여기서 Krateron을 기다린단다. 그리고 일 년에 한 번 다들 집을 바꾸는데, 그게 오늘이야. 수프 줄까?
+planet.131.start.2.level: 안녕하십니까. 측량사입니다. Krateron은 칸을 다 세었습니다. 안에서 한 번 더 세어도 되냐고 여쭸더니, 아무도 싫다고 안 했습니다.
+planet.131.start.3.ring: 5턴이 시작되면 집이 모두 옆으로 넘어가요. 지어 놓은 것까지 전부요. 유닛이 서 있는 칸만 그대로 남아요.
+planet.131.start.4.ring: 우리 정원은 노랑에게 가고, 파랑의 드릴 셋은 우리에게 와요. 부수지 말고 그대로 두세요.
+planet.131.midway.1.kettle: 자, 다들 열쇠 받아라. 집은 저마다 다음 손님한테 간다. 밀지 말고. 끝나면 수프 있단다.
+planet.131.midway2.1.kettle: 앞에 선 애들부터 수프다. 왜 이렇게 말랐니. 우리 손님들은 늘 배가 불러서 못 떠난단다. 두고 보렴.
+planet.131.win.1.needle: 조용히요. Krateron을 녹음 중입니다. 여쭤봤더니 아무도 싫다고 안 했습니다. 아무도 싫다고 안 했습니다. 아무도 싫다고 안 했습니다.
+planet.131.win.2.hood: 바늘이 튀네.
+planet.131.win.3.ring: 세 번 다 맞는 말이에요. 아무도 싫다고 안 했어요.
+planet.131.win.4.kettle: 나도 거기 여관을 내도 되냐고 물었지. 너는 수프를 쳐다보더라. 그래서 되는 줄 알았단다.
+planet.131.again.1.kettle: 또 왔구나. 앉으렴. 집은 내년까지 그대로란다. 수프도 그때 그 수프야.
+planet.131.hardstart.1.kettle: 열쇠가 또 뒤섞였단다. 오늘은 다들 집을 두 번 바꿔. 일단 먹고 하렴.
+planet.131.visit.1.kettle: 수프 있단다.|늘 있지. 앉으렴.
+
+planet.132: 선물
+planet.132.card: 모두 선물을 들고 왔다.|보이는 그대로인 건 없다.
+planet.132.start.1.plug: 연결되었습니다. 환영한다고, 집에 거의 다 오셨다고 하십니다. 모두 선물과 작은 질문을 하나씩 준비하셨습니다.
+planet.132.start.2.hood: 다들 별을 달라는 거야. 이건 선물이 아니야.
+planet.132.start.3.ring: 저쪽 진영이 우리를 빙 둘러싸고 있어요. 선물이 셋 올 텐데, 하나하나가 다 짐이에요.
+planet.132.midway.1.bellows: 내 선물은 갑옷이야. 조금 가볍게 했어, 아주 조금. 입고 있으면 아무 일도 안 생겨. 그래도 먹긴 먹어.
+planet.132.midway2.1.plug: 제 선물입니다. 두 번째 집입니다. 거기까지 선도 이어 두었습니다. 별 반대편에 있습니다. 연결되었습니다.
+planet.132.midway3.1.other: 내 선물이에요. 기지 둘레 칸에 뾰족바위 열두 개예요. 다 세어 뒀어요. 들어가지 말아 주세요.
+planet.132.win.1.cage: 선물은 없습니다. 질문뿐입니다. 제 새가 Krateron에 있을지도 모릅니다. 안 보고 기다려도 되냐고 여쭸더니, 아무도 싫다고 안 했습니다.
+planet.132.win.2.bellows: 별한테 갑옷이 필요하냐고 물었어. 별을 통째로 덮는 갑옷. 아무도 싫다고 안 했어.
+planet.132.win.3.other: 나는 고리예요. 고리는 Krateron에 살아요. 그러니 나는 거기 살아요. 아무한테도 안 물었어요. 당연하니까요.
+planet.132.win.4.ring: 당연하지 않아.
+planet.132.win.5.hood: 별이 통째로 하나인데, 내 선물은 하나도 없네.
+planet.132.again.1.plug: 또다시 집에 오신 것을 환영한다고 하십니다. 선물이 더 있습니다. 손꼽아 기다리신다고 전해 드렸습니다.
+planet.132.hardstart.1.plug: 지난번 선물이 너무 작았다고 하십니다. 이번에는 더 큽니다. 아주 기뻐하신다고 전해 드렸습니다.
+planet.132.visit.1.plug: 선물은 아직 여기 있습니다.|도로 가져가신 분이 없습니다.
+
+planet.46: Krateron
+planet.46.card: 내 집에 셋이 들어와 산다.|싫다고 한 적은 없다.
+planet.46.start.1.ring: 집이에요. 누가 기둥을 옮겨 놨네요.
+planet.46.start.2.lady: 조금만 왼쪽으로요. 전망을 가리고 서 있더군요.
+planet.46.start.3.officer: 고객님 번호는 아직 부르지 않았습니다. 고객님 별 밖에서 기다려 주십시오.
+planet.46.start.4.machine: 불빛 발견. 집 발견. 심기. 물 주기. 심기.
+planet.46.start.5.ring: 지금은 셋이 여기 살아요. 광석은 담당자가 제일 많아요. 여기는 우리 집이에요. 서두르지 마세요.
+planet.46.midway.1.commander: 좋은 아침입니다. 본인 댁을 공격하시는군요. 구경해도 되겠습니까? 수첩 든 병사는 신경 쓰지 마십시오.
+planet.46.midway2.1.machine: 주민에게 질문. 여기가 집인가. 응답 없음. 계속.
+planet.46.win.1.ring: 집이에요. 이제 다시 전부 우리 거예요.
+planet.46.win.2.commander: 훌륭한 공격이었습니다. 이제 들어가도 되겠습니까? 문으로 말입니다. 여기는 문이 있더군요. 확인했습니다.
+planet.46.win.3.ring: 다들 아직 밖에 서 있어요. 저마다 이 별을 달라고 했는데, 그쪽은 아무 말도 안 했어요.
+planet.46.win.4.officer: 침묵은 동의로 간주합니다. 양식에 적혀 있습니다.
+planet.46.win.5.ring: 그럼 지금 싫다고 하세요. 그러면 다들 돌아가요.
+planet.46.win.6.hood: 말이 없네.
+planet.46.win.7.machine: 주민에게 질문. 여기가 집인가. 응답 없음.
+planet.46.win.8.machine: 응답 없음은 싫다는 뜻 아님. 집 발견.
+planet.46.win.9.machine: 불 켬. 전부 켬. 이유: 모두 집에 돌아옴.
+planet.46.win.10.lady: 조금 북적이는군요. 차차 익숙해지겠지요.
+planet.46.win.11.ring: 한때 우리 중 절반이 떠났어요. 그런데 지금을 보세요. 그쪽은 한마디도 안 했는데, 모두 왔어요.
+planet.46.win.12.hood: 그럼 싫다는 건 아니네. 방은 내가 안내할게. 제일 좋은 방은 내 거야.
+planet.46.again.1.ring: 집이에요. 꽉 찼고, 시끄러워요. 맨 앞의 셋이 이 별을 걸고 한 번 더 겨루재요. 받아 주죠.
+planet.46.hardstart.1.officer: 양식이 하나 나왔습니다. 이 별은 5턴 동안 지키시는 분의 것입니다. 저희가 오늘 아침에 접수했습니다.
+planet.46.visit.1.ring: 집이 꽉 찼어요.|그쪽 오라고 불 켜 뒀어요.

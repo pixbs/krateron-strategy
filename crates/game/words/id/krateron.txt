@@ -1,0 +1,97 @@
+# Krateron in Indonesian. What a line means: en/krateron.txt.
+# "No" is to refuse here: "Tidak ada yang menolak" everywhere, so that it meets "Berarti tidak ditolak" of planet 49. Silence is "diam".
+galaxy.krateron: Krateron
+galaxy.krateron.begin.1.ring: Satu matahari lagi, lalu kita sampai di rumah. Krateron itu planet yang di tengah.
+galaxy.krateron.begin.2.hood: Kenapa ada antrean?
+galaxy.krateron.begin.3.ring: Semua yang pernah kita temui ada di sini. Dan semuanya bilang hal yang sama: planet itu sudah dijanjikan pada mereka.
+galaxy.krateron.loss.1.officer: Nomor Anda sudah dipanggil. Anda tidak ada. Silakan ambil nomor baru.
+
+planet.129: Antrean
+planet.129.card: Ada antrean di depan rumahmu.|Kamu yang paling belakang.
+planet.129.start.1.officer: Selamat datang di antrean ke Krateron. Anda nomor 9.215. Mohon tunggu di belakang mesin itu.
+planet.129.start.2.ring: Kami tinggal di sana.
+planet.129.start.3.officer: Kalau begitu, Anda sudah tahu jalannya saat nomor Anda dipanggil nanti.
+planet.129.start.4.ring: Mereka berbaris satu di belakang yang lain, dan tiap pihak hanya bersentuhan dengan tetangganya. Lewati satu per satu.
+planet.129.midway.1.commander: Selamat pagi. Ini pembatas, supaya tidak ada yang menyerobot. Alat dobraknya dibawa? Bagus. Saya membawa pertanyaan halaman tiga.
+planet.129.win.1.officer: Anda sekarang paling depan. Mengantre tidak begitu caranya.
+planet.129.win.2.lady: Krateron sudah dijanjikan kepada kami. Kami meminta pemandangannya, dan tidak ada yang menolak.
+planet.129.win.3.officer: Kepada kami juga. Diam dianggap setuju. Itu tertulis di formulir.
+planet.129.win.4.machine: Pertanyaan untuk planet: apakah ini rumah? Tidak ada jawaban. Tunggu di antrean.
+planet.129.win.5.ring: Anda semua memintanya pada pemimpin kami. Padahal pemimpin kami belum pernah mengucapkan sepatah kata pun.
+planet.129.win.6.hood: Dulu aku juga minta ikut. Sampai sekarang aku masih di sini.
+planet.129.again.1.officer: Selamat siang. Anda pernah sampai di paling depan. Itu sudah kami catat. Silakan antre dari belakang.
+planet.129.hardstart.1.officer: Antrean sudah disusun lagi. Ada keluhan soal dorong-dorongan. Anda paling belakang, dan sekarang ada pembatas.
+planet.129.visit.1.officer: Nomor 9.216, silakan.|Tidak ada? Berikutnya.
+
+planet.130: Tiga cahaya
+planet.130.card: Kaummu ada di dalam kabut,|di tiga tempat. Temukan.
+planet.130.start.1.pilot: Di sini kapten Anda. Krateron tepat di depan, kita tepat waktu. Kita berkemah dulu. Saya akan mendarat di sana. Tidak ada yang menolak.
+planet.130.start.2.siren: Perhatian. Perhatian. Ada orang di dalam kabut. Di tiga tempat.
+planet.130.start.3.ring: Itu kita. Kaum kita datang menjemput, lalu terpisah di dalam kabut: tiga tempat, tiga markas. Temukan dua yang lain.
+planet.130.midway.1.lamp: Apa di sini gelap? Saya membawa buku untuk menunggu. Sebentar. Nah. Sekarang saya lupa sampai di mana.
+planet.130.win.1.knight: Berhenti. Saya bersumpah menjaga satu planet. Saya hampir yakin, planet Anda. Saya bertanya, dan tidak ada yang menolak. Jadi saya jaga.
+planet.130.win.2.ring: Dari siapa?
+planet.130.win.3.knight: Itu tidak saya tanyakan.
+planet.130.win.4.siren: Perhatian. Saya bertanya: ada orang di sana? Tidak ada yang menjawab. Berarti Krateron kosong, dan boleh saya tempati.
+planet.130.win.5.hood: Kami semua ada di sana. Cuma diam saja.
+planet.130.again.1.pilot: Di sini kapten Anda. Kita tidak ke mana-mana. Krateron tepat di depan, sama seperti kemarin. Kita tepat waktu.
+planet.130.hardstart.1.lamp: Maaf, jadi gelap lagi. Saya menemukan buku lain. Anda sudah hafal jalannya, saya rasa.
+planet.130.visit.1.lamp: Ketiga cahaya itu milik Anda.|Yang keempat lampu baca saya.
+
+planet.131: Hari pindahan
+planet.131.card: Hari ini semua tukar rumah.|Rumahmu untuk yang berikutnya.
+planet.131.start.1.kettle: Duduk, duduk. Semua di sini menunggu Krateron. Dan setahun sekali semua tukar rumah: ya hari ini. Mau sup?
+planet.131.start.2.level: Selamat siang. Saya juru ukur. Krateron sudah saya hitung. Saya minta izin menghitungnya lagi dari dalam. Tidak ada yang menolak.
+planet.131.start.3.ring: Di awal giliran 5, tiap rumah pindah ke pihak berikutnya, beserta isinya. Hanya petak yang ditempati unit yang tidak ikut pindah.
+planet.131.start.4.ring: Taman kita jadi milik Kuning, dan tiga bor Biru jadi milik kita. Jangan sampai bornya rusak.
+planet.131.midway.1.kettle: Ayo, kuncinya, semuanya. Tiap rumah pindah ke tamu berikutnya. Jangan dorong-dorong. Habis ini ada sup.
+planet.131.midway2.1.kettle: Sup untuk yang paling depan. Kalian kurus sekali. Tamu Ibu selalu terlalu kenyang untuk pulang. Lihat saja nanti.
+planet.131.win.1.needle: Mohon tenang. Saya merekam Krateron. Saya sudah minta izin. Tidak ada yang menolak. Tidak ada yang menolak. Tidak ada yang menolak.
+planet.131.win.2.hood: Piringannya macet.
+planet.131.win.3.ring: Tapi dia benar, tiga kali. Tidak ada yang menolak.
+planet.131.win.4.kettle: Ibu juga minta izin membuka rumah makan di sana. Kamu melihat ke supnya. Ibu anggap itu setuju.
+planet.131.again.1.kettle: Kamu kembali. Duduk. Rumahnya tetap begini sampai tahun depan. Supnya juga masih yang sama.
+planet.131.hardstart.1.kettle: Kuncinya tertukar lagi. Hari ini semua pindah dua kali. Makan dulu.
+planet.131.visit.1.kettle: Ada sup. Di sini selalu|ada sup. Duduk.
+
+planet.132: Hadiah
+planet.132.card: Semua membawa hadiah.|Isinya lain dari kelihatannya.
+planet.132.start.1.plug: Sudah tersambung. Kata mereka: selamat datang, sebentar lagi Anda di rumah. Semua punya hadiah untuk Anda, dan satu pertanyaan kecil.
+planet.132.start.2.hood: Mereka mau planetnya. Ini bukan hadiah.
+planet.132.start.3.ring: Perkemahan mereka mengelilingi kita. Akan datang tiga hadiah, dan tiap hadiah jadi beban.
+planet.132.midway.1.bellows: Hadiah dariku. Baju zirah. Sudah kubuat lebih ringan, sedikit. Yang di dalamnya tak akan kenapa-kenapa. Tapi tetap perlu makan.
+planet.132.midway2.1.plug: Hadiah dari saya. Rumah kedua, di sisi lain planet. Kabelnya panjang, tapi sampai. Sudah tersambung.
+planet.132.midway3.1.other: Hadiah dariku. Dua belas karang untuk petak di sekitar markasmu. Semua sudah dihitung. Tolong jangan diinjak.
+planet.132.win.1.cage: Saya tidak membawa hadiah. Mungkin burung saya di Krateron. Saya minta izin menunggu di sana, tanpa melihat. Tidak ada yang menolak.
+planet.132.win.2.bellows: Kutawarkan baju zirah untuk planetnya. Seluruh planetnya. Tidak ada yang menolak.
+planet.132.win.3.other: Aku Cincin. Cincin tinggal di Krateron. Jadi aku tinggal di sana. Aku tak bertanya pada siapa pun. Sudah jelas.
+planet.132.win.4.ring: Tidak jelas.
+planet.132.win.5.hood: Satu planet penuh, dan tak ada satu hadiah pun untukku.
+planet.132.again.1.plug: Kata mereka: selamat datang lagi di rumah. Hadiahnya masih ada lagi. Saya bilang Anda sudah tidak sabar.
+planet.132.hardstart.1.plug: Kata mereka, hadiah yang dulu terlalu kecil. Yang ini lebih besar. Saya bilang Anda senang sekali.
+planet.132.visit.1.plug: Hadiahnya masih di sini.|Tidak ada yang minta kembali.
+
+planet.46: Krateron
+planet.46.card: Rumahmu. Tiga sudah menetap.|Kamu tak pernah menolak.
+planet.46.start.1.ring: Rumah kita. Ada yang menggeser tiang-tiangnya.
+planet.46.start.2.lady: Agak ke kiri. Tadinya menghalangi pemandangan.
+planet.46.start.3.officer: Nomor Anda belum dipanggil. Mohon tunggu di luar planet Anda.
+planet.46.start.4.machine: Lampu ditemukan. Rumah ditemukan. Tanam. Siram. Tanam.
+planet.46.start.5.ring: Sekarang tiga dari mereka tinggal di sini, dan bijih Petugas paling banyak. Ini rumahmu. Tak usah buru-buru.
+planet.46.midway.1.commander: Selamat pagi. Anda menyerang rumah sendiri. Boleh saya menonton? Yang membawa buku catatan itu abaikan saja.
+planet.46.midway2.1.machine: Pertanyaan untuk penghuni: apakah ini rumah? Tidak ada jawaban. Lanjutkan.
+planet.46.win.1.ring: Rumah kita. Semuanya milik kita lagi.
+planet.46.win.2.commander: Serangan yang bagus. Sekarang kami boleh masuk? Lewat pintu. Anda punya pintu, sudah saya lihat.
+planet.46.win.3.ring: Mereka semua masih berdiri di luar. Masing-masing meminta planet ini padamu, dan kamu diam saja.
+planet.46.win.4.officer: Diam dianggap setuju. Itu tertulis di formulir.
+planet.46.win.5.ring: Kalau begitu, tolak sekarang, dan mereka pulang.
+planet.46.win.6.hood: Sepatah kata pun tidak.
+planet.46.win.7.machine: Pertanyaan untuk penghuni: apakah ini rumah? Tidak ada jawaban.
+planet.46.win.8.machine: Tidak dijawab bukan berarti ditolak. Rumah ditemukan.
+planet.46.win.9.machine: Lampu menyala. Semuanya. Alasan: semua sudah pulang.
+planet.46.win.10.lady: Agak penuh. Nanti juga terbiasa.
+planet.46.win.11.ring: Dulu separuh kaum kita pergi. Lihat sekarang. Kamu tak pernah bilang apa-apa, dan semuanya datang.
+planet.46.win.12.hood: Berarti tidak ditolak. Aku tunjukkan kamar mereka dulu. Yang bagus punyaku.
+planet.46.again.1.ring: Rumah kita. Penuh, dan ramai. Tiga yang paling depan mau bertanding lagi memperebutkannya. Biarkan saja.
+planet.46.hardstart.1.officer: Ada formulir yang baru ditemukan. Planet ini milik siapa pun yang menguasainya lima giliran. Tadi pagi sudah kami ajukan.
+planet.46.visit.1.ring: Rumah kita. Sudah penuh.|Lampunya menyala untukmu.
