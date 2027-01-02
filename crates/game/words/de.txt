@@ -595,6 +595,7 @@ who.lamp: Laterne
 who.bellows: Blasebalg
 who.level: Wasserwaage
 who.needle: Nadel
+who.cage: Käfig
 
 # SCREEN READER
 said.unit: Einheit, Rang {rank}

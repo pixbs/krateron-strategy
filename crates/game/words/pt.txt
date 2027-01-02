@@ -596,6 +596,7 @@ who.lamp: Farol
 who.bellows: Fole
 who.level: Nível
 who.needle: Agulha
+who.cage: Gaiola
 
 said.unit: unidade, patente {rank}
 said.free: livre

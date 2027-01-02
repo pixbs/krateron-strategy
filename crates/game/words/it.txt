@@ -595,6 +595,7 @@ who.lamp: Lanterna
 who.bellows: Mantice
 who.level: Livella
 who.needle: Puntina
+who.cage: Gabbia
 
 said.unit: unità, grado {rank}
 said.free: libera
