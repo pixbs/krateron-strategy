@@ -43,7 +43,8 @@ planet.89.card: Your base stands in her|picture. She wants it moved.
 planet.89.start.1.lady: This home has one fault. Your base. It stands in the middle of the picture.
 planet.89.start.2.lady: A little to the left would do. We shall move it for you.
 planet.89.start.3.ring: Nobody moves a base. She can take it. Then a new one stands where our land has room, and it is poorer.
-planet.89.start.4.ring: Two of rank 2 come for it, through two doors. Rank 2 cannot take rank 2. Raise our two units where they stand.
+# To the player. Of our three units two stand in the two doors: make these two rank 2.
+planet.89.start.4.ring: Two of rank 2 come for it, through two doors. Rank 2 cannot take rank 2. Raise the two of ours in the doors.
 # The base of the player has just fallen and a new one stands beside it. She directs it like a picture on a wall.
 planet.89.midway.1.lady: A little to the left. More. Stop. There.
 # He looks at it with his head to one side.
@@ -63,13 +64,14 @@ planet.89.visit.1.lady: Base, in green. It is my|most talked-about work.
 # One who looks after an empty house. It is a machine that plants mushrooms.
 planet.90: The caretaker
 planet.90.card: Her people are many here.|Somebody plants behind her.
-planet.90.start.1.lady: This one is nearly done. White from the door to the far shore. You may look.
+# "Bare": not one plant is left. Not "white": this planet is still green.
+planet.90.start.1.lady: This one is nearly done. Bare from the door to the far shore. You may look.
 # "Its owners": who lives in this home and is away.
 planet.90.start.2.ring: Its owners will not know their home. Keep a corner of it green. But her people are many here, and well fed.
 planet.90.start.3.hood: Then what do we do?
 planet.90.start.4.ring: We take the free land while we can. This house is not as empty as she thinks.
-# Mushrooms stand on her land, in straight rows. She does not know who it was.
-planet.90.midway.1.lady: Somebody has planted my white corner. Overnight. In rows.
+# Mushrooms stand on her land, in straight rows. She does not know who it was. "Bare": as in `start`.
+planet.90.midway.1.lady: Somebody has planted my bare corner. Overnight. In rows.
 # "Her gardeners": her people who weed. Here not the name of the skill. "Somebody": the machine.
 planet.90.midway.2.ring: A machine of the house is still here. Her gardeners stop what grows wild, not what somebody plants.
 planet.90.midway.3.ring: It plants every third turn. Then her drills stand still: no ore, no new units. That is the moment.
@@ -78,7 +80,7 @@ planet.90.midway2.1.lady: Again! One has written to it. In beautiful handwriting
 planet.90.midway2.2.ring: It cannot read.
 planet.90.midway3.1.lady: Now it has planted the terrace.
 planet.90.midway3.2.hood: I like it. It is the only one here who works.
-# The same words as in `start`, but green in place of white.
+# The same words as in `start`, but green in place of bare.
 planet.90.win.1.lady: Green. From the door to the far shore.
 # "Signs": puts a name under its work, as an artist does.
 planet.90.win.2.lady: It works at night, it asks nobody, and it never signs. One could learn from it.

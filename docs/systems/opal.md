@@ -7,7 +7,7 @@ A line has 136 letters at most. A card and a `visit` are two rows of 30 letters 
 | | |
 |---|---|
 | Who lives there | The Lady and her white shell people. In the swap her people got the homes of the saucer: green moss, mushrooms, and the machines away for the year. She lives in the fortress of Jasper and comes to paint |
-| What she wants | Since your column became her view she is an artist. She makes these homes beautiful while their people are away: white, and without one plant |
+| What she wants | Since your column became her view she is an artist. She makes these homes beautiful while their people are away: white, and without one plant. On 90 she has come as far as bare |
 | Why one goes | She invites you and asks what you think. And the owners come back when the year ends: somebody should keep a corner as it was |
 | The story | The Lady paints the homes of people who are away, and asks the one who never speaks for an opinion. She takes the silence for criticism and paints more, planet by planet, until all is white. Then the owners come home and plant, and green comes up through her white |
 | The joke | An artist hears criticism in silence. And nothing is as stubborn as a plant |
@@ -22,7 +22,7 @@ In a level: `ground moss` on all five. `colours moss` on 88, 89 and 90. On 91 `c
 | Planet | Idea of its own | n, land | The map in words |
 |---|---|---|---|
 | 88 The invitation | Gardener in her hands: mushrooms spread over free land and over yours, never over hers. Your land feeds less each turn, hers all of it. Clear yours, or take hers | 4, 35 | An hourglass: hers above, yours below, a waist three tiles wide. Hers is bare. Yours and the waist are a third mushrooms |
-| 89 A little to the left | Your base stands in her picture, and two of rank 2 come to move it. Rank 2 cannot take rank 2: raise your two units where they stand, in the two doors, and nobody gets through. Her ring alone does not win: she needs your middle | 4, 25 | A bull's eye: your round land with the base in the middle of the picture, water around it, hers in a ring around that. Two door tiles join them, left and right. It opens with north up |
+| 89 A little to the left | Your base stands in her picture, and two of rank 2 come to move it. Rank 2 cannot take rank 2: raise the two of your three units that stand in the two doors, and nobody gets through. Her ring alone does not win: she needs your middle | 4, 25 | A bull's eye: your round land with the base in the middle of the picture, water around it, hers in a ring around that. Two door tiles join them, left and right. It opens with north up |
 | 90 The caretaker | She is stronger than you: her bare land feeds three drills, and they pay for new units. But a machine of the house still plants: every third round mushrooms stand all over her first land, her drills stand still, and she buys nothing. Strike right after | 4, 41 | One wide plain without water: hers above, yours below, a free middle. Hers bare and full of units, three drills behind them |
 | 91 Wet paint | In round 3 she paints the far side in one stroke: it is hers, she holds more than 60 % at once, and it dries in 3 turns. Nobody stands on it: take it back tile by tile, before the count is up | 4, 37 | Your land and hers face each other across a bridge one tile wide. Behind your base the land goes on around the ball: the far side, 16 free tiles in one piece. The only way there is yours |
 | 92 The white home, final | She needs a few tiles for her share, and you are the smaller one. Keep her from it for 6 rounds. Then the owners are home: a third side gets land of hers, mushrooms stand on more of it, and the match turns | 5, 48 | Three lands around a sea. In the middle of the sea, and of the picture, one tile with a base: the light that was left on. A jetty joins it to her land, and her tower stands on it: nobody gets in or out before round 6 |
@@ -72,7 +72,7 @@ Card: Your base stands in her / picture. She wants it moved.
 | start | Lady, calm | This home has one fault. Your base. It stands in the middle of the picture. |
 | start | Lady, thinking | A little to the left would do. We shall move it for you. |
 | start | Ring, calm | Nobody moves a base. She can take it. Then a new one stands where our land has room, and it is poorer. |
-| start | Ring, thinking | Two of rank 2 come for it, through two doors. Rank 2 cannot take rank 2. Raise our two units where they stand. |
+| start | Ring, thinking | Two of rank 2 come for it, through two doors. Rank 2 cannot take rank 2. Raise the two of ours in the doors. |
 | midway | Lady, glad | A little to the left. More. Stop. There. |
 | midway | Hood, thinking | It does look better. |
 | midway | Ring, angry | Hood. |
@@ -90,11 +90,11 @@ Card: Her people are many here. / Somebody plants behind her.
 
 | When | Who | Words |
 |---|---|---|
-| start | Lady, glad | This one is nearly done. White from the door to the far shore. You may look. |
+| start | Lady, glad | This one is nearly done. Bare from the door to the far shore. You may look. |
 | start | Ring, thinking | Its owners will not know their home. Keep a corner of it green. But her people are many here, and well fed. |
 | start | Hood, calm | Then what do we do? |
 | start | Ring, calm | We take the free land while we can. This house is not as empty as she thinks. |
-| midway | Lady, angry | Somebody has planted my white corner. Overnight. In rows. |
+| midway | Lady, angry | Somebody has planted my bare corner. Overnight. In rows. |
 | midway | Ring, thinking | A machine of the house is still here. Her gardeners stop what grows wild, not what somebody plants. |
 | midway | Ring, calm | It plants every third turn. Then her drills stand still: no ore, no new units. That is the moment. |
 | midway2 | Lady, alarm | Again! One has written to it. In beautiful handwriting. |

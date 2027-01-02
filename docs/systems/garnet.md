@@ -90,7 +90,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 | win | Other, thinking | You lead well. Mine would still be explaining how. |
 | win | Hood, low | I cannot tell them apart any more. I will do what neither of them says. |
 | again | Other, calm | This one is counted. Or the other one. Sit down. We do both again, to be sure. |
-| hardstart | Other, calm | The count was wrong by one. My people say it was on your side. They have paved half the belt already. |
+| hardstart | Other, calm | The count was wrong by one. My people say it was on your side. They have begun to pave the belt. |
 | visit | Other | Counted. Unless it was the / other one. Come and help. |
 
 ### 127. Left and right
@@ -108,7 +108,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 | win | Ring, calm | You took from both alike. Nobody can say that we took sides. |
 | win | Other, calm | I was about to say that. |
 | again | Other, calm | Left and right still count against each other. They ask you to stand between them again. Evenly. |
-| hardstart | Other, calm | They have made up. Now both halves count from the left. Towards you. |
+| hardstart | Other, calm | They have made up. Both halves have learnt rank 2. Each says that it was first. |
 | visit | Other | Left 2,106. Right 2,106. / They still do not speak. |
 
 ### 128. The odd one
@@ -123,7 +123,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 | start | Other, calm | Take it first. |
 | midway | Other, calm | The middle has grown again. That is 4,213 once more. They had just agreed on a number. |
 | win | Other, calm | The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped. |
-| win | Other, calm | Take the colours of our ice with you, for your store. Garnet red. Eight tones. I counted. |
+| win | Other, calm | The colours of our ice are in the store now. Garnet red. Eight tones. I counted. |
 | win | Ring, calm | That was my plan. |
 | win | Other, calm | That was my plan. |
 | win | Hood, thinking | There was a plan? |

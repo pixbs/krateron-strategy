@@ -57,7 +57,8 @@ planet.126.win.2.ring: I said so.
 planet.126.win.3.other: You lead well. Mine would still be explaining how.
 planet.126.win.4.hood: I cannot tell them apart any more. I will do what neither of them says.
 planet.126.again.1.other: This one is counted. Or the other one. Sit down. We do both again, to be sure.
-planet.126.hardstart.1.other: The count was wrong by one. My people say it was on your side. They have paved half the belt already.
+# "Pave": they have built panels on 7 of the 32 tiles of the belt.
+planet.126.hardstart.1.other: The count was wrong by one. My people say it was on your side. They have begun to pave the belt.
 planet.126.visit.1.other: Counted. Unless it was the|other one. Come and help.
 
 # Left and right, the two directions: Blue counts from the left, Yellow from the right.
@@ -75,7 +76,8 @@ planet.127.win.2.hood: Twins.
 planet.127.win.3.ring: You took from both alike. Nobody can say that we took sides.
 planet.127.win.4.other: I was about to say that.
 planet.127.again.1.other: Left and right still count against each other. They ask you to stand between them again. Evenly.
-planet.127.hardstart.1.other: They have made up. Now both halves count from the left. Towards you.
+# "Rank 2": the skill, as in skill.rank2. "First": the first to learn it. Each of the two halves has always said everything first.
+planet.127.hardstart.1.other: They have made up. Both halves have learnt rank 2. Each says that it was first.
 planet.127.visit.1.other: Left 2,106. Right 2,106.|They still do not speak.
 
 # "The odd one": the one that is left over and does not fit, the third half.
@@ -90,7 +92,8 @@ planet.128.start.4.ring: You know Harvest here too. Walk into the very middle, a
 planet.128.start.5.other: Take it first.
 planet.128.midway.1.other: The middle has grown again. That is 4,213 once more. They had just agreed on a number.
 planet.128.win.1.other: The middle is counted: 4,212. The third half says: about four thousand, as we said. So all are right, and they have stopped.
-planet.128.win.2.other: Take the colours of our ice with you, for your store. Garnet red. Eight tones. I counted.
+# A set of colours for the own planets. From now on the store sells it, it is no gift. Garnet red is its name there.
+planet.128.win.2.other: The colours of our ice are in the store now. Garnet red. Eight tones. I counted.
 # The same four words twice, one after the other.
 planet.128.win.3.ring: That was my plan.
 planet.128.win.4.other: That was my plan.

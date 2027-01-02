@@ -31,7 +31,7 @@ His count is always one short: he never counts the tile under his own base. The 
 | Planet | Sides, and who starts with what | Won by | How it is lost | Midway | Second visit | Turns |
 |---|---|---|---|---|---|---|
 | 84 | Blue: short 20, has Long walk, can learn Rank 2. 5 tiles, two units, no ore. Red: 7 tiles, four units, 14 ore | 60 % for 3 turns | He is at both fronts with all his units, you at one | Round 4: the tile of Red between its base and the lake is his, and a base of his rises on it, in full view. He takes the first one | He counted again at night: greedy 40, 8 tiles, four units, 3 ore, Red only two units and 6 ore. He takes a tile in rounds 2 and 5 | 7, hard 15 |
-| 85 | Blue: short 40, has Long walk, can learn Rank 2. Three parts, 15 tiles, four units, 5 ore. Red: the same three parts, three units, 6 ore | 60 % for 3 turns | He takes a joining tile of yours, and the part behind it is lost | Round 3: the tile that joins the base part of Red and its left outer part is his, and a base of his rises on it. Your land is two lands | He was here again last night: both joining tiles there are his, so your land is in two parts from the start, with two bases and 3 ore each. Greedy 40, six units | 11, hard 9 |
+| 85 | Blue: short 40, has Long walk, can learn Rank 2. Three parts, 15 tiles, four units, 5 ore. Red: the same three parts, three units, 6 ore | 60 % for 3 turns | He takes a joining tile of yours, and the part behind it is lost | Round 3: the tile that joins the base part of Red and its left outer part is his, and a base of his rises on it. Your land is two lands. Not where a unit of Red stands on it | He was here again last night: both joining tiles there are his, so your land is in two parts from the start, with two bases and 3 ore each. Greedy 40, six units | 11, hard 9 |
 | 86 | Blue: short 60, has Long walk, can learn Rank 2. 19 tiles with the base, two units, 3 ore. Red: 18 tiles, three units, 6 ore | More than half, 51 %, for 5 turns | He holds more than half for 5 turns | Red has more than half for the first time: one tile of Red beside his land is his | He drew the line again, nearer to your base: he starts with 21 tiles, you with 16, and he evens it twice. Greedy 60, has Rank 2, three units of rank 1 and one of rank 2, you four and one, 7 ore | 7, hard 7 |
 | 87 | Blue: short 20, has Long walk and Rank 2. His tile and three behind it, two units, 1 ore. Red: 4 tiles, two units, 4 ore | 75 % for 3 turns | His rank 2 comes over his tile into your base before you are in his | His base falls: only words. It is the moment the story turns on | Now he counts his instrument too, and it is odd again: two of his three units are rank 2, and he plays greedy 40. Red has three units and 6 ore | 5, hard 5 |
 
@@ -78,7 +78,7 @@ Card: He took every doubtful tile. / The land hangs by threads.
 | start | Level, low | I was not sure of many. It is 45 now. Still odd. |
 | start | Ring, thinking | This is what he leaves of our planet: threads between holes. Whole parts hang on one tile, his and ours. Guard the joints. |
 | midway | Level, calm | Perhaps it is this one. |
-| midway | Ring, surprised | One tile, and our land is two lands. Each has its own base and its own store now. |
+| midway | Ring, surprised | He reaches for a joint of ours. If nobody stands on it, our land is two lands now, each with its own base and its own store. |
 | midway | Ring, thinking | His land hangs on single tiles too. Take one, and what lies behind it is cut off. |
 | win | Level, surprised | You cut my land with one tile. One tile. |
 | win | Level, glad | I have always said that one tile matters. Nobody listens. |
@@ -99,7 +99,7 @@ Card: A line cuts the planet in two. / One tile lies on the line.
 | start | Level, calm | I take it away myself. And one more, to be safe. |
 | start | Ring, thinking | One, and one to be safe. That is two. Odd less two is odd. |
 | start | Level, calm | That is one way to look at it. |
-| claim | Ring, calm | No tile here is free. Who holds more than half, and keeps it, wins. One tile more than he has would do. |
+| claim | Ring, calm | No tile here is free. Who holds more than half, and keeps it, wins. One tile more than half will do. |
 | midway | Level, calm | You have more than I have. That is not level. I take one back. |
 | midway | Ring, thinking | He evened it. Be two tiles ahead. Then he can take one. |
 | win | Level, low | You have more. I have less. Nothing here is level. |
