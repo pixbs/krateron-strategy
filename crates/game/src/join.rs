@@ -87,6 +87,8 @@ impl Save {
         self.open.append(&mut other.open);
         self.done.append(&mut other.done);
         self.days.append(&mut other.days);
+        self.swift.append(&mut other.swift);
+        self.intact.append(&mut other.intact);
         self.later.lines.append(&mut other.later.lines);
         self.later.found.append(&mut other.later.found);
         self.played = self.played.max(other.played);
@@ -166,6 +168,8 @@ mod tests {
         line(format!("open{}", chance.some(&["34", "38", "99"])));
         line(format!("done{}", chance.some(&["skill", "cut", "moonwalk"])));
         line(format!("days{}", chance.some(&["20884", "20885", "20886"])));
+        line(format!("swift{}", chance.some(&["31", "47"])));
+        line(format!("intact{}", chance.some(&["31", "32"])));
         for key in [
             "bought keep-units",
             "bought keep-planet",
@@ -254,6 +258,7 @@ mod tests {
                 assert!(one.given().iter().all(|word| both.given().contains(word)));
                 assert!(one.bought.iter().all(|(ware, price)| both.bought[ware] <= *price));
                 assert!(both.done.is_superset(&one.done) && both.days.is_superset(&one.days));
+                assert!(both.swift.is_superset(&one.swift) && both.intact.is_superset(&one.intact));
                 assert!(one.counts.iter().all(|(what, times)| both.counts[what] >= *times));
                 assert!(both.later.lines.is_superset(&one.later.lines));
                 let far = |save: &Save| -> BTreeMap<String, u32> {

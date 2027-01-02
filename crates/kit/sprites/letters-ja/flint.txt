@@ -1888,6 +1888,21 @@ nn.....nn..
 .nnnnnnnnnn
 ...........
 
+星 11 13
+...........
+.nnnnnnnnn.
+.n.......n.
+.nnnnnnnnn.
+.n.......n.
+.nnnnnnnnn.
+.n...n.....
+.nnnnnnnnn.
+n....n.....
+.nnnnnnnnn.
+.....n.....
+nnnnnnnnnnn
+...........
+
 時 11 13
 ...........
 .......nn..
@@ -2036,21 +2051,6 @@ nnnnnnnnn..
 ...nn..nn.n
 ..n..n.nn.n
 nn....n..n.
-...........
-
-河 11 13
-...........
-n..nnnnnnnn
-.n.......n.
-.........n.
-n...nnnn.n.
-.n..nn.n.n.
-....nn.n.n.
-....nn.n.n.
-.n..nnnn.n.
-.n.......n.
-n........n.
-n......nnn.
 ...........
 
 火 11 13
@@ -2246,6 +2246,21 @@ nnnnnnnnnnn
 ...nn..n...
 ......n....
 nnnnnnnnnnn
+...........
+
+系 11 13
+...........
+.......nnn.
+.nnnnnn....
+...n.......
+..n...n....
+...n.n.....
+....n....n.
+nnnnnnnnn.n
+.....nn....
+..n..nn.n..
+nn...nn..nn
+.....nn....
 ...........
 
 紙 11 13
@@ -2591,21 +2606,6 @@ nnnnnn.n.n.
 .n..n..nnn.
 n...n..n...
 ...nn..n...
-...........
-
-銀 11 13
-...........
-..n..nnnnnn
-.n.n.n...nn
-n....nnnnnn
-.nnn.n...nn
-..n..n...nn
-nnnn.nnnnnn
-..n..n.nn..
-n.nn.n.nn.n
-.nn..n...n.
-..nn.n.n.n.
-nn..nnn...n
 ...........
 
 長 11 13

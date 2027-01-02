@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: ああ。いい眺め。
 
 planet.52: 新しいお隣さん
 planet.52.card: 先にいたのは、あちら。|でも、ここが気に入った。
-planet.52.start.1.ring: 新しい銀河だ。誰もいないようだし、基地を置くのにちょうどいい。
+planet.52.start.1.ring: 新しい星系だ。誰もいないようだし、基地を置くのにちょうどいい。
 planet.52.start.2.lady: あの、失礼。それは何ですの？
 planet.52.start.3.ring: 私たちの基地です。今、着いたところです。
 planet.52.start.4.lady: 黒い。角がある。しかも、わたくしの眺めの中に立っていますわ。

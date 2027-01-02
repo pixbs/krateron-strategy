@@ -4,7 +4,7 @@ galaxy.flint.loss.1.lady: Ach. Ten widok.
 
 planet.52: Nowi sąsiedzi
 planet.52.card: Ona była tu pierwsza.|Tobie też się tu podoba.
-planet.52.start.1.ring: Nowa galaktyka. Wygląda na pustą, a miejsce na bazę jest dobre.
+planet.52.start.1.ring: Nowy układ słoneczny. Wygląda na pusty, a miejsce na bazę jest dobre.
 planet.52.start.2.lady: Przepraszam. Co to jest?
 planet.52.start.3.ring: Nasza baza. Właśnie przybyliśmy.
 planet.52.start.4.lady bought=1: Państwo ją kupili. To widać. A do tego zasłania mi widok.
