@@ -633,6 +633,7 @@ who.kettle: Tetera
 who.lamp: Farol
 who.bellows: Fuelle
 who.level: Nivel
+who.needle: Aguja
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}

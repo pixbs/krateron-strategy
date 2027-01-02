@@ -644,6 +644,7 @@ who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
 who.level: Poziomica
+who.needle: Igła
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

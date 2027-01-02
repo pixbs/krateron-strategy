@@ -554,6 +554,7 @@ who.kettle: やかん
 who.lamp: ランタン
 who.bellows: ふいご
 who.level: 水準器
+who.needle: 針
 
 # SCREEN READER
 said.unit: ユニット、ランク{rank}

@@ -547,6 +547,7 @@ who.kettle: 水壶
 who.lamp: 提灯
 who.bellows: 风箱
 who.level: 水平尺
+who.needle: 唱针
 
 # Screen reader.
 said.unit: {rank}级小队
