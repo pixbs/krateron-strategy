@@ -58,8 +58,8 @@ planets21.name: Vingt et une
 planets21.text: Gagne 21 planètes
 planets50.name: Cinquante
 planets50.text: Gagne 50 planètes
-planets75.name: Soixante-quinze
-planets75.text: Gagne 75 planètes
+planets100.name: Cent
+planets100.text: Gagne 100 planètes
 hard1.name: Encore une fois
 hard1.text: Gagne une planète à la deuxième visite
 hard10.name: Plus corsé

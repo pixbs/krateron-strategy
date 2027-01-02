@@ -146,7 +146,9 @@ impl Row {
     /// The planet as this row plays it.
     fn level(&self, level: &Level) -> Level {
         let mut level = if self.hard { level.hard.as_deref().unwrap_or(level) } else { level }.clone();
-        if let Some(skills) = self.skills {
+        // Where nothing can be bought nothing is learnt either.
+        let closed = level.first.allow.is_empty() && learnable(&level.first, Side::Red).is_empty();
+        if let Some(skills) = self.skills.filter(|_| !closed) {
             level.first.own_skills[Side::Red as usize] = Some(skills.to_vec());
         }
         level

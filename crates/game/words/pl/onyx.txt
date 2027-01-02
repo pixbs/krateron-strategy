@@ -1,0 +1,89 @@
+# Onyx, the last system of Lost things. Rycerz, he, says «Państwo» to all who came, to Kaptur too. To his guards: «Straże».
+# "I have sworn it": «Przysiągłem». A little: «po trochu», entirely: «w całości». Pierścień says «pan» to him, Kaptur «ty».
+galaxy.onyx: Onyks
+galaxy.onyx.loss.1.knight: Trzyma się. Trochę. Proszę spróbować jeszcze raz.
+
+planet.75: Przysięga
+planet.75.card: Cztery małe posterunki, cztery|wieże. Strzeże ich po trochu.
+planet.75.start.1.knight: Stać. Ta planeta jest pod moją strażą. Przysiągłem z całego serca strzec jednej planety.
+planet.75.start.2.ring: Tej?
+planet.75.start.3.knight: Jestem prawie pewien. Była okrągła. Dlatego strzegę wszystkich. Po trochu.
+planet.75.start.4.hood: Zapomniałeś której.
+planet.75.start.5.knight: Nie zapomniałem. Jestem sumienny.
+planet.75.start.6.ring: Rycerz czuje to w piersi, gdy pada planeta, której przysiągł strzec. Odbierzemy panu tę. Wtedy będzie pan wiedział.
+planet.75.start.7.ring: Cztery małe posterunki, każdy z własną bazą. A on wymienia 4 energii na 1 rudę. Bierz je po kolei.
+planet.75.claim.1.knight: To wysoce niestosowne. Proszę kontynuować.
+planet.75.midway.1.knight: Brakuje mi rudy. Oddałem za nią ciepło swoich kuchni. Kolacja będzie dziś zimna.
+planet.75.midway.2.ring: Wymienił energię na rudę. Przy jego posterunkach pojawią się nowe oddziały.
+planet.75.win.1.ring: Planeta jest nasza. Czuje pan coś?
+planet.75.win.2.knight: Chwileczkę. Nie. Nic. Może lekki głód.
+planet.75.win.3.hood: Czyli to nie ta.
+planet.75.win.4.knight: Nie ta. Co za ulga. Tak źle jej strzegłem.
+planet.75.win.5.knight: Zostały dwie. Będę ich strzegł wszystkim, co jeszcze mam. Za każdym razem jest tego mniej.
+planet.75.again.1.knight: Stać. Ach. To Państwo. Ta nie zabolała. Mogą Państwo przejść. Trochę.
+planet.75.hardstart.1.knight: Na wszelki wypadek złożyłem drugą przysięgę, tylko dla tej planety. Teraz muszę jej dotrzymać.
+planet.75.hardstart.2.ring: Tym razem przy każdym posterunku leży więcej rudy, a on lepiej ją wydaje.
+planet.75.visit.1.knight: Nie zabolała. Mimo to czasem|tu zaglądam i jej strzegę.
+
+planet.76: Turniej
+planet.76.card: Turniej ma zasady. Po cztery|oddziały, i nikt nie dokupuje.
+planet.76.start.1.knight: Tej planety bronię według dawnych zasad. Turniej. Cztery moje oddziały, cztery Państwa.
+planet.76.start.2.hood: A jeśli przyprowadzimy piąty?
+planet.76.start.3.knight: Nikt nie przyprowadza piątego. To byłoby nieuczciwe. Na to też chyba przysięgałem.
+planet.76.start.4.ring: Nikt tu nie kupi ani nie awansuje oddziału, ani on, ani my. Nie trać żadnego. Jego trzy wieże stoją między torami.
+planet.76.midway.1.knight: Stać. Przerwa. Zwyczaj każe nakarmić obie strony. Po 4 energii.
+planet.76.midway.2.hood: Podoba mi się ten zwyczaj. Są jeszcze inne?
+# He never says that he forgot.
+planet.76.midway.3.knight: Jest jeden o kapturach. W tej chwili go nie przytoczę. Mają Państwo szczęście.
+# Not «pole»: that is the word for a tile.
+planet.76.win.1.ring: Plac jest nasz. Czuje pan coś?
+planet.76.win.2.knight: Ukłucie. Nie. To tylko rdza. Nic.
+planet.76.win.3.knight: Uczciwy turniej, i to nawet nie o moją planetę. Takie są najlepsze.
+planet.76.win.4.hood: To czyja to planeta?
+planet.76.win.5.knight: Będę jej strzegł, dopóki ktoś nie zapyta.
+planet.76.again.1.knight: Rewanż? Zasady się nie zmieniły. Sprawdziłem.
+planet.76.hardstart.1.knight: Przeczytałem zasady jeszcze raz. Gospodarz ma pięć oddziałów. Przykro mi. Tak jest napisane.
+planet.76.hardstart.2.ring: Czyli pięć na cztery. Ale dwa z naszych oddziałów mają rangę 2.
+planet.76.visit.1.knight: Nikt o nią jeszcze nie pytał.|Koszę tu trawę na bieżąco.
+
+planet.77: Długa warta
+planet.77.card: Drogę na północ zamykają dwie|wieże. On zapomina. Czekaj.
+planet.77.start.1.knight: Tędy Państwo nie przejdą. Dwie wieże, żadnej luki. Pomyślałem o wszystkim.
+planet.77.start.2.hood: Dwie wieże? To musi być ta.
+planet.77.start.3.knight: Właśnie pomyślałem to samo. To może być tylko ta.
+planet.77.start.4.ring: Oddziały rangi 1 i 2 nie przejdą obok wieży. Trzymamy więc południe i czekamy. Tyle planet, a pamięć jedna.
+planet.77.midway.1.knight: Do czego jest ta wieża? Nie znam jej. Straże, zabrać ją.
+planet.77.midway.2.ring: Kazał usunąć własną wieżę. Droga na północ jest otwarta.
+planet.77.midway.3.hood: Z każdą planetą lubię go bardziej.
+planet.77.win.1.ring: Planeta jest nasza. Czuje pan coś?
+planet.77.win.2.knight: Nic. A tak dobrze jej strzegłem. Były dwie wieże.
+planet.77.win.3.hood: Jedna. Drugą kazałeś zabrać.
+planet.77.win.4.knight: Tak? W takim razie słusznie. Nigdy nie robię nic złego. Przysiągłem.
+planet.77.again.1.knight: Znowu dwie wieże. Policzyłem. Proszę je czasem policzyć za mnie.
+planet.77.hardstart.1.knight: Na każdej wieży napisałem, do czego jest. Teraz nic mi nie umknie.
+planet.77.hardstart.2.ring: Napisał to kredą. Trzyma się dłużej niż jego pamięć, ale nie wiecznie.
+planet.77.visit.1.knight: Jedna wieża wciąż tu stoi.|Jest na niej napisane, po co.
+
+planet.78: Księżyc
+planet.78.card: Tylko księżyc. Bez wieży, mało|straży. Weź go przy okazji.
+planet.78.start.1.knight: To była ostatnia i żadna nie zabolała. Może przysiągłem strzec mostu.
+planet.78.start.2.hood: I tak nie wiesz którego.
+planet.78.start.3.ring: Został tu tylko ten księżyc. Weźmiemy go po drodze, a potem poszukamy jego mostu.
+planet.78.start.4.knight: Ten tam? Bardzo proszę. Nie mam na nim wieży. Dwóch strażników, dla świętego spokoju.
+planet.78.midway.1.knight: Och. Tutaj. W piersi. Boli. Ale to przecież księżyc.
+planet.78.midway.2.ring: Opada z niego pył, a pod spodem jest mosiądz, jak na wszystkich jego planetach. To jedna z nich. Mała.
+planet.78.midway.3.knight: Moja planeta. Znalazłem ją. Straże! Wszystkie moje wieże tutaj, z całego serca!
+planet.78.midway.4.ring: Nie spojrzał, na czyjej ziemi je stawia. Wieża strzeże tego, do kogo należy jej pole.
+planet.78.win.1.knight: Padła. Ta jedyna planeta. Na mojej warcie.
+planet.78.win.2.ring: Nie padła. Ma nowych sąsiadów. My bierzemy ziemię. Panu zostaje straż.
+planet.78.win.3.knight: Jedna planeta? Mam jej strzec w całości? Nie po trochu?
+planet.78.win.4.ring: W całości.
+planet.78.win.5.knight: Co za ulga. Z tamtymi było tyle pracy.
+planet.78.win.6.knight: Rycerz spłaca długi, a ja nie mam rudy. Proszę przyjąć Wymianę: 4 energii na 1 rudę.
+planet.78.win.7.hood: A która to właściwie była planeta?
+# The same words as in the first talk of 75.
+planet.78.win.8.knight: Ta. Jestem prawie pewien.
+planet.78.again.1.knight: Stać. Ta planeta jest pod moją strażą. Ta. Zapisałem sobie.
+planet.78.hardstart.1.knight: Teraz strzegę jej w całości, tak jak było umówione. Może przesadziłem. Czy zechcą Państwo sprawdzić?
+planet.78.hardstart.2.ring: Wieża od samego początku, a obok jego najlepszy oddział. Niczego jeszcze tak nie strzegł.
+planet.78.visit.1.knight: Jedna planeta, w całości. Jest|mała. Obchodzę ją codziennie.

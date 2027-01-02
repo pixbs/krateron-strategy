@@ -1,0 +1,97 @@
+# Salt, the inn of the station. Kettle is Bouilloire, `elle`. Ring calls her `l’aubergiste`.
+# She says `tu` to one, `vous` only to several. Ring would say `vous` to her, and says `tu` to Hood and the player.
+# Her sentences: short, warm, no reply allowed, with `ça` and `celui-là`, as at her own table.
+# Our people with her are `invités`, one of them is `il`, `lui`. A round is a `tour`. The back garden is a `potager`,
+# a jar a `bocal`, a store room a `cellier`, a course a `plat`.
+galaxy.salt: Sel
+galaxy.salt.loss.1.kettle: Tu restes ? Très bien. J’ajoute une assiette.
+
+planet.80: La cuisine
+planet.80.card: Les nôtres sont entrés manger.|Ils sont toujours à table.
+planet.80.start.1.ring: Chaque année, les peuples échangent leurs maisons. Des nôtres sont tombés sur une auberge. Ils y sont entrés manger, il y a neuf jours.
+planet.80.start.2.kettle: Des invités ! Asseyez-vous, asseyez-vous. Comme vous êtes maigres. Tous les trois.
+planet.80.start.3.ring: Je suis un anneau.
+planet.80.start.4.kettle: Un anneau bien maigre. La soupe arrive.
+planet.80.start.5.ring: Les Bleus sont ses invités, tous des nôtres. Ces deux panneaux les nourrissent. Un rang 1 peut en prendre un, et un invité se lève.
+planet.80.claim.1.ring: Neuf jours de soupe : ils sont rang 2. Tu ne peux pas les prendre, et ils sont trop repus pour se battre. Mais chacun mange 2 d’énergie.
+planet.80.rival.1.ring: D’autres invités arrivent. Auberge pleine, elle gagne. Une marque montre où s’assoit le suivant. Prends sa place, et il reste dehors.
+planet.80.midway.1.kettle: Tes unités sont bien maigres. Je leur ai envoyé de la soupe. Ne me remercie pas.
+planet.80.midway.2.ring: Elle nous a donné 10 d’énergie. On n’a rien commandé.
+planet.80.midway.3.hood: Moi, si.
+planet.80.midway2.1.kettle: Pas celui-là ! Il n’a pas fini son assiette.
+planet.80.midway2.2.ring: La cuisine donne maintenant 2 d’énergie de moins. Regarde la table : à la fin du tour de l’aubergiste, quelqu’un se lève.
+planet.80.midway3.1.kettle: Celui-là, c’était pour se resservir !
+planet.80.midway3.2.hood: On pouvait se resservir ?
+planet.80.win.1.kettle: Ils se lèvent ? Elle n’était pas bonne, ma soupe ?
+planet.80.win.2.ring: Si, très bonne. Mais ils doivent rentrer chez eux.
+planet.80.win.3.kettle: Le ventre vide ? Les autres sont à la cave et au potager. Je vous prépare quelque chose à emporter.
+planet.80.again.1.kettle: Te revoilà. Tant mieux. Toujours aussi maigre. Le feu est déjà allumé.
+planet.80.hardstart.1.kettle: J’ai encore cuisiné. Ça s’est senti jusque dehors, et il n’y a plus une chaise de libre.
+planet.80.hardstart.2.ring: Ils sont revenus tout seuls. Ils se sont reposés, alors cette fois, ils se défendent.
+planet.80.visit.1.kettle: Attention, plaques brûlantes.|Elles servent aussi de sol.
+
+planet.81: La cave
+planet.81.card: Les autres cherchent un bocal.|La cave a trois celliers.
+planet.81.start.1.ring: Les autres sont descendus chercher un bocal à la cave. Il y fait froid et noir, tout est en glace. Comme à la maison, disent-ils.
+planet.81.start.2.kettle: N’ouvrez pas les bocaux, en bas. Ils sont pour les invités.
+planet.81.start.3.ring: Les invités, c’est nous.
+planet.81.start.4.kettle: Alors ouvrez-les.
+planet.81.start.5.ring: Les nôtres sont dans trois celliers, chacun avec une base. Un rang 2 prend les bases. Dans les bocaux de chacune : 6 de minerai.
+planet.81.midway.1.kettle: Ça, c’étaient les prunes. Elles ont quarante ans. Elles sont encore bonnes ?
+planet.81.midway.2.hood: Très bonnes.
+planet.81.midway2.1.kettle: Les cornichons. Personne ne trouve jamais les cornichons.
+planet.81.midway3.1.kettle: La dernière étagère. Je l’avais oubliée, celle-là. Il y a quoi, dessus ?
+planet.81.midway3.2.hood: Encore des prunes.
+planet.81.win.1.kettle: Trois celliers, et il ne reste pas un bocal fermé. Quarante ans de prunes.
+planet.81.win.2.hood: Trente-neuf. Une année, c’était des cornichons.
+planet.81.win.3.kettle: Tu as compté. Et pas pour des prunes. Allez, remontez, tout le monde. Vous devez avoir faim.
+planet.81.again.1.kettle: Les étagères sont de nouveau pleines. Vides, elles me faisaient de la peine.
+planet.81.hardstart.1.kettle: J’ai rempli les étagères. Cette fois, les invités sont assis en plein sur les bocaux.
+planet.81.hardstart.2.ring: Maintenant, il y a deux unités par cellier, dont un rang 2. Et les nouveaux bocaux sont petits : 4 de minerai.
+planet.81.visit.1.kettle: J’ai mis un bocal de côté.|Il y a ton nom dessus.
+
+planet.82: Le potager
+planet.82.card: Ils sont sortis prendre l’air.|Les champignons les couvrent.
+planet.82.start.1.kettle: Ceux qui pouvaient encore marcher sont sortis au potager. Juste pour prendre l’air. C’était il y a une semaine.
+planet.82.start.2.hood: Il y en a un qui a un champignon sur la tête.
+planet.82.start.3.kettle: Il est beau, celui-là. Ne le cueille pas. Il n’est pas prêt.
+planet.82.start.4.ring: Ce sont des aiguilles de roche.
+planet.82.start.5.kettle: Dans mon potager, ce sont des champignons.
+planet.82.start.6.ring: Les nôtres sont dessous, à trois endroits. Arrête une unité sur l’un d’eux : celui qui s’y trouve se lève et te suit.
+planet.82.start.7.ring: Ensuite, prends le potager. Les invités encore debout le veulent aussi, et ils sont plus nombreux. Va d’abord chercher les nôtres.
+planet.82.midway.1.kettle: Tu l’as cueilli. Il n’était pas prêt.
+planet.82.midway.2.hood: Celui du dessous, si.
+planet.82.midway2.1.kettle: Lui, il prenait deux assiettes par jour. Ça se voit.
+planet.82.midway2.2.ring: C’est un rang 2.
+planet.82.midway3.1.hood: Celui-ci dormait.
+planet.82.midway3.2.kettle: C’est lui qui a fini les prunes.
+planet.82.win.1.kettle: Tu m’as vidé tout le potager. Personne ne l’avait fait depuis qu’ils s’y sont assis.
+planet.82.win.2.kettle: Et tout ce que tu as cueilli est déjà dans la marmite. Donc vous restez dîner.
+planet.82.win.3.ring: Nous prenons les nôtres et nous partons.
+planet.82.win.4.hood: Après le dîner.
+planet.82.again.1.kettle: Tout a repoussé. Les gens sortent prendre l’air, et puis ils s’assoient.
+planet.82.hardstart.1.kettle: Tu ne m’as pas laissé un seul champignon. Alors j’en ai replanté, et les tiens sont sortis les voir.
+planet.82.hardstart.2.ring: Les nôtres sont de nouveau dessous. Et cette fois, les autres invités sont réveillés et connaissent la technique Rang 2.
+planet.82.visit.1.kettle: Les champignons sont prêts.|Tu peux en cueillir un.
+
+planet.83: La grande salle
+planet.83.card: Son dîner d’adieu, pour tous.|Neuf plats. On ne se lève pas.
+planet.83.start.1.kettle: Enfin tout le monde à la même table. Personne ne rentre sans le dîner d’adieu. Neuf plats.
+planet.83.start.2.hood: Quelqu’un est déjà arrivé au dernier ?
+planet.83.start.3.kettle: Ici, c’est une auberge de station. Mes invités attendent leur porte quarante ans. Les petits repas, je ne connais pas.
+planet.83.start.4.ring: Ici, le terrain ne compte pas. Tiens une base pendant 9 tours, et tous les nôtres pourront se lever.
+planet.83.start.5.ring: Chaque plat arrive par les deux portes, et chacun est plus gros que le précédent.
+planet.83.rival.1.ring: Ses serveurs ont mangé, eux aussi. Sans énergie, ils tiennent un tour de plus avant de s’éteindre.
+planet.83.midway.1.kettle: Ça, c’était la soupe.
+planet.83.midway.2.hood: Tout ça, c’était la soupe ?
+planet.83.win.1.kettle: Le dernier plat. Personne n’est jamais arrivé au dernier plat.
+planet.83.win.2.kettle: Alors vous n’avez plus faim. Alors vous allez tous partir.
+planet.83.win.3.ring: Les nôtres ont réservé la même table pour l’an prochain. Tous.
+planet.83.win.4.kettle: Tous ! Alors prends ça pour la route. Avec ça, une unité sans énergie reste allumée un tour de plus.
+planet.83.win.5.ring: C’est la technique Braise. Désormais, tu peux l’apprendre.
+planet.83.win.6.hood: La braise, c’est moi qui la porte.
+planet.83.win.7.ring: Non.
+planet.83.again.1.kettle: Ta table est libre. Elle est toujours libre. Je ne la donne à personne d’autre.
+planet.83.hardstart.1.kettle: Un nouveau menu. Douze plats. Je l’ai écrit pour toi.
+planet.83.hardstart.2.ring: Ce sera donc 12 tours. Et le premier plat est déjà en route.
+planet.83.visit.1.kettle: Ta chaise est encore chaude.|J’y ai veillé.

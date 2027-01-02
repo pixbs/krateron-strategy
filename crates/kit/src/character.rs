@@ -349,9 +349,9 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/bellows.bin"))),
         rest: 7,
-        half: 52,
-        high: 26.0,
-        bend: 12.0,
+        half: 48,
+        high: 19.0,
+        bend: 8.0,
         seed: 4,
         upright: false,
         lifted: 0,
@@ -363,9 +363,9 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
     Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/level.bin"))),
         rest: 2,
-        half: 44,
-        high: 13.0,
-        bend: 6.0,
+        half: 32,
+        high: 18.0,
+        bend: 8.0,
         seed: 0,
         upright: false,
         lifted: 0,
@@ -660,7 +660,7 @@ fn lamp_moves(play: &mut Play, now: &Now) -> usize {
     play.turn * 5 + five_turns(play, now, 1.3, (now.seconds * 0.4).sin() * 1.2)
 }
 
-/// Gusts of air that run to the nozzle, and with each stroke the whole of it swells.
+/// Gusts of air that run through the fold, and with each stroke the whole of it swells.
 fn bellows_wave(q: f64, t: f64) -> f64 {
     (q * 0.9 - t * 13.0).sin().abs()
         * (q * 0.31 - t * 4.0).sin().abs()
@@ -688,14 +688,14 @@ fn level_wave(q: f64, t: f64) -> f64 {
     (runs * 4.0).ceil() / 4.0 * if column % 15.0 == 0.0 { 1.0 } else { 0.7 }
 }
 
-/// The glass turns, and tilts a little on some words until the bubble has run back: level and tilted × five turns.
+/// He turns on his circle, and on some words the telescope looks up a little: level and raised × five turns.
 fn level_moves(play: &mut Play, now: &Now) -> usize {
     if now.mood != Mood::Calm {
         // Glad and low go as with the pilot.
         return pilot_moves(play, now);
     }
-    let tilts = now.speech.loud.is_some() && now.speech.words % 4 == 2;
-    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if tilts { 5 } else { 0 }
+    let looks = now.speech.loud.is_some() && now.speech.words % 4 == 2;
+    five_turns(play, now, 1.4, (now.seconds * 0.4).sin() * 1.2) + if looks { 5 } else { 0 }
 }
 
 /// A groove: each note bites at its front and fades behind it. It runs past the needle, and every two seconds it jumps

@@ -64,7 +64,7 @@
 #   say visit hood calm               one line in place of the card of a planet that was won, by who lives there
 #   skills blue rank2 rank3           what one side can learn; it stands before that side's `learnt`.
 #                                     Red's is what is found for certain: in the game all that was found takes its place
-#   tower 12 14, high 15              towers on a tile
+#   tower 12 14, high 15              towers on a tile. They may stand apart from the land of their side
 #   fog                               it lies in fog, for the player and for the rivals
 #   race yellow saucer                how a side looks: shell, saucer, keep, fortress or tether. No line: basalt
 #   race yellow saucer keep           the buildings of the first race, the units of the second
@@ -94,15 +94,26 @@ galaxy amber after obsidian
 galaxy flint after obsidian
 galaxy granite after 2 of galena amber flint
 
+# Still to come: pyrite. In the end slate, mica, pyrite, pumice stand after jet, onyx after 3 of them.
 cloud lost after home
 
 galaxy jet
-
 galaxy slate after jet
+galaxy mica after jet
+galaxy pumice after jet
+galaxy onyx after 3 of slate mica pumice
 
-galaxy pumice
+# Still to come: jasper, quartz. In the end chalk, opal, jasper, gneiss stand after salt, quartz after 3 of them.
+cloud swapped after lost
 
-cloud far after lost
+galaxy salt
+galaxy chalk after salt
+galaxy opal after salt
+galaxy gneiss after salt
+
+# Still to come: clay, agate, krateron. In the end clay, agate, coral, garnet stand after marble, krateron after 3 of them.
+cloud far after swapped
 
 galaxy marble
 galaxy coral after marble
+galaxy garnet after marble

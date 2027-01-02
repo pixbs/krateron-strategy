@@ -155,7 +155,7 @@ Four galaxies, each has six solar systems, each of them three to five planets. S
 Each solar system has a page, `docs/systems/flint.md`, with all that belongs to its planets: what is new, how they are won, hard, every word. In its tables `has`: learnt by the rival at the start. "Turns": the `par` of the score, what a player needs who plays it really well. The bots measure it, hard has its own. `card` stands on the map. The checks below decide.
 
 - Red starts with what the planet needs: ore for one skill and one unit at least. After Tuff Rank 2 is learnt at the start, so that the new idea is the next step.
-- All land is in reach on foot. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
+- All land is in reach on foot, but for towers that stand apart as a wall: The joust. Each map is the same seen from every base, and every base lies within 50° of the middle, so that the first picture shows them all. What differs is what a side starts with.
 - **Hard** opens for a planet when it is won. Its key says Second visit: who lives there knows you, and tells why there is trouble again. The same map, every rival one step sharper (random, short, greedy; a greedy one gets hostility +20), and one thing that is new.
 - Who has won a level of 1.1 has won the planet that took its place, `was`: 31 of 1, 32 of 2, 33 of 3, 34 of 4, 40 of 6, 35 of 9, 42 of 12, 43 of 13, 44 of 14, 45 of 17, 41 of 19, 38 of 20, 39 of 21, 36 of 22, 37 of 23. Such a win has its coin but no score, and its planet looks as it begins.
 - 46 is not on the map. It waits for a later solar system in `krateron.txt`. Who has won it keeps its coins.
@@ -292,7 +292,7 @@ Shown when a planet is won: [phone](interface/win-phone.png), [desktop](interfac
 | `krateron` | Promised to everybody | Win Krateron | 30 | | save |
 | `planets21` | Twenty-one | Win 21 planets | 50 | 21 | save |
 | `planets50` | Fifty | Win 50 planets | 25 | 50 | save |
-| `planets75` | Seventy-five | Win 75 planets | 35 | 75 | save |
+| `planets100` | One hundred | Win 100 planets | 35 | 100 | save |
 | `hard1` | Once more | Win a planet on a second visit | 15 | | save |
 | `hard10` | Sharper | Win 10 planets on a second visit | 30 | 10 | save |
 | `hard21` | Sharpest | Win 21 planets on a second visit | 50 | 21 | save |

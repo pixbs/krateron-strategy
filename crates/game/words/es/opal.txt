@@ -1,0 +1,103 @@
+# White shell, the white period
+# She calls herself `una`, not beside a feminine noun.
+galaxy.opal: Ópalo
+galaxy.opal.loss.1.lady: Ah. Otra vez blanco. Qué descanso.
+
+planet.88: La inauguración
+planet.88.card: Pinta una casa que no es suya|y te pregunta qué te parece.
+planet.88.start.1.lady: Ya están ustedes aquí. Su columna negra hizo de mí una artista. Ahora una se dedica a pintar. Esta casa es mi primera obra.
+planet.88.start.2.ring: La casa no es de ella. Los dueños pasan el año fuera, y la gente de la Señora solo tiene la llave.
+planet.88.start.3.lady: Estaba todo verde. Ya hemos empezado a remediarlo. ¿Qué me dicen?
+planet.88.start.4.hood: No dice nada. Es normal.
+planet.88.start.5.lady: Entiendo. Falta blanco. Tienen razón. Haremos también su lado.
+planet.88.rival.1.ring: Los hongos se extienden por el terreno libre y por el nuestro. En el de ella no crece nada: tiene la habilidad Sin maleza.
+planet.88.rival.2.ring: Una casilla con hongos no alimenta a nadie. Despeja las nuestras, o toma las de ella.
+planet.88.midway.1.lady: Su lado. Todos esos hongos. Dolía mirarlo, así que una lo mandó limpiar.
+planet.88.midway.2.ring: Le quitó la maleza a nuestro terreno, y vuelve a alimentarnos. Que ella no sepa que nos alegra.
+planet.88.win.1.lady: Han dejado el verde. Todo.
+planet.88.win.2.lady: Y ni una palabra al respecto. Una deja que hable la obra. Comprendo.
+planet.88.win.3.ring: Cree que eres artista.
+planet.88.win.4.hood: Y lo eres. Nunca has dicho una palabra de más.
+planet.88.again.1.lady: Vienen a ver la obra otra vez. Sigue igual. Lo terminado no se toca.
+planet.88.hardstart.1.lady: Limpiamos su lado mientras estaban fuera. Tenía un aspecto tan cansado.
+planet.88.hardstart.2.ring: A cambio se quedó con la mitad de nuestro terreno. Y su gente se ha vuelto codiciosa.
+planet.88.visit.1.lady: Sigue verde. A la gente se le|dice que es un manifiesto.
+
+planet.89: Más a la izquierda
+planet.89.card: Tu base está en su cuadro.|Quiere cambiarla de sitio.
+planet.89.start.1.lady: Esta casa tiene un solo defecto. La base de ustedes. Está en pleno centro del cuadro.
+planet.89.start.2.lady: Bastaría un poco más a la izquierda. De la mudanza nos encargamos nosotros.
+planet.89.start.3.ring: Una base no se muda. La Señora puede tomarla. Entonces surge otra donde haya sitio en nuestro terreno, y es más pobre.
+planet.89.start.4.ring: Dos unidades de rango 2 vienen por dos puertas. Un rango 2 no puede tomar a otro. Asciende nuestras dos unidades donde están.
+planet.89.midway.1.lady: Un poco más a la izquierda. Más. Alto. Ahí.
+planet.89.midway.2.hood: La verdad, queda mejor.
+planet.89.midway.3.ring: Capucha.
+planet.89.win.1.lady: Ahora todo el cuadro es de ustedes. Una lo titulará: Base en verde.
+planet.89.win.2.ring: Es una base.
+planet.89.win.3.lady: Un título no se explica.
+planet.89.again.1.lady: Su base sigue donde estaba. Una les ha dado la vuelta a las sillas.
+planet.89.hardstart.1.lady: Una lo ha pensado bien. Mejor un poco más a la derecha.
+planet.89.hardstart.2.ring: Esta vez son tres unidades de rango 2, por tres puertas. Las nuestras son dos.
+planet.89.visit.1.lady: Base en verde. De mis obras,|la que más da que hablar.
+
+planet.90: El conserje
+planet.90.card: Ella tiene mucha gente aquí.|Alguien planta a sus espaldas.
+planet.90.start.1.lady: Esta casa ya casi está. Blanco, desde la puerta hasta la otra orilla. Pueden mirar.
+planet.90.start.2.ring: Los dueños no van a reconocer su casa. Déjales un rincón verde. Pero aquí la Señora tiene mucha gente, y bien alimentada.
+planet.90.start.3.hood: ¿Y entonces qué hacemos?
+planet.90.start.4.ring: Tomar el terreno libre mientras podamos. Esta casa no está tan vacía como ella cree.
+planet.90.midway.1.lady: Alguien ha plantado hongos en mi rincón blanco. De la noche a la mañana. En fila.
+planet.90.midway.2.ring: Queda una máquina de la casa. Los jardineros de la Señora arrancan lo que crece solo, no lo que alguien planta.
+planet.90.midway.3.ring: La máquina planta cada tres turnos. Entonces los taladros de la Señora se paran: ni mineral ni unidades nuevas. Ese es el momento.
+planet.90.midway2.1.lady: ¡Otra vez! Una le ha escrito a esa máquina. Con una letra preciosa.
+planet.90.midway2.2.ring: No sabe leer.
+planet.90.midway3.1.lady: Y ahora ha plantado la terraza.
+planet.90.midway3.2.hood: Me cae bien. Es la única que trabaja aquí.
+planet.90.win.1.lady: Verde, desde la puerta hasta la otra orilla.
+planet.90.win.2.lady: Esa máquina trabaja de noche, no le pregunta a nadie y nunca firma. Una podría aprender de ella.
+planet.90.win.3.hood: Le cae bien.
+planet.90.win.4.lady: Una no ha dicho eso.
+planet.90.again.1.lady: La máquina ha vuelto a plantar. Una ya no le escribe.
+planet.90.hardstart.1.lady: Una ha encontrado el interruptor. La máquina ya no planta.
+planet.90.hardstart.2.ring: Se equivoca. Pero ahora la máquina planta menos: cada cuatro turnos, y solo la mitad.
+planet.90.visit.1.lady: La máquina me dejó un hongo|en la puerta. Me lo quedé.
+
+planet.91: Recién pintado
+planet.91.card: Ella blanquea la cara oculta.|Se seca en 3 turnos.
+planet.91.start.1.lady: Llegan a tiempo. Hoy le toca a la cara oculta. Entera, de una sola pincelada.
+planet.91.start.2.hood: ¿Entera?
+planet.91.start.3.lady: Una no pinta medio planeta. Por favor, no toquen nada. La pintura estará fresca.
+planet.91.start.4.ring: Los dueños de esta casa están fuera y no pueden decir que no. Así que vamos a tocarla.
+planet.91.midway.1.lady: Listo. Blanco hasta la otra orilla. Se seca en tres turnos. Después, así se queda.
+planet.91.midway.2.ring: La cara oculta es de ella, y con eso gana en 3 turnos. Aún no hay allí ninguna unidad de la Señora. Recupera ese terreno.
+planet.91.win.1.lady: Pisadas. Por toda la cara oculta. En la pintura fresca.
+planet.91.win.2.hood: No son mías.
+planet.91.win.3.lady: Llegan hasta donde están ustedes.
+planet.91.win.4.hood: Caminé hacia atrás.
+planet.91.again.1.lady: Ya está seco. Se puede pisar. Una preferiría, de todos modos, que no lo hicieran.
+planet.91.hardstart.1.lady: Otra mano de pintura. Esta vez no la pisa nadie. Hay guardias.
+planet.91.hardstart.2.ring: Cuatro unidades de ella estarán en la cara oculta cuando se vuelva blanca. Y se seca en 2 turnos.
+planet.91.visit.1.lady: Las pisadas se quedan.|Una las ha hecho enmarcar.
+
+# `De punta en blanco`: dressed up to the last button, in the words all in white.
+planet.92: De punta en blanco
+planet.92.card: Todo es blanco. Mañana firma.|Hay una luz encendida.
+planet.92.start.1.lady: La última. Blanca de polo a polo. Mañana se firma.
+planet.92.start.2.ring: En esta casa queda una luz encendida. Alguien la dejó así, por si volvían los dueños.
+planet.92.start.3.lady: Se ha pintado alrededor. No había manera de apagarla.
+planet.92.start.4.ring: Unas casillas más, 3 turnos sin perderlas, y la Señora gana. Recupera lo que ella tome. El año termina en el turno 6.
+planet.92.midway.1.ring: La luz. Han vuelto a casa.
+planet.92.midway.2.lady: Llegan demasiado pronto. No está terminado. Esperen fuera, por favor.
+planet.92.midway.3.ring: A ella ni la ven. Ven un campo en blanco. Así que plantan.
+planet.92.win.1.lady: Verde. A través de mi blanco. Por todas partes.
+planet.92.win.2.lady: Verde sobre blanco. Una jamás había visto algo así.
+planet.92.win.3.lady: Es mi etapa verde. Empezó hoy. Una lo tenía previsto.
+planet.92.win.4.ring: Por supuesto.
+planet.92.win.5.lady: Mis jardineros no dejaban crecer ni una planta en mi terreno. Una ya no los necesita. Llévenselos.
+planet.92.win.6.ring: Esa es la habilidad Sin maleza: en tu territorio ya no crece nada silvestre, ni hongos ni agujas. Ahora puedes aprenderla.
+planet.92.win.7.hood: ¿Y yo dónde me pongo en la etapa verde?
+planet.92.win.8.lady: Detrás de un hongo.
+planet.92.again.1.lady: Vienen por la etapa verde. Está por todas partes. Imposible no verla.
+planet.92.hardstart.1.lady: Otra etapa blanca. Los dueños han vuelto a irse. Una se lo pidió.
+planet.92.hardstart.2.ring: Esta vez vuelven más tarde, en el turno 8. Y a la Señora le falta aún menos terreno.
+planet.92.visit.1.lady: Verde sobre blanco. Todos me|preguntan cómo se me ocurrió.

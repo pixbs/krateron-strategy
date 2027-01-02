@@ -63,7 +63,7 @@ cargo x pictures
 
 No achievement says "all planets": the next solar system would move the goal.
 
-A line may stand in the list before its solar system is in the game: `games.mjs` names it and leaves it out as long as `map.txt` has no `galaxy` of that name, and `favour` as long as there is no `favours.txt`.
+A line may stand in the list before its solar system is in the game: `games.mjs` names it and leaves it out as long as `map.txt` has no `galaxy` of that name, `favour` as long as there is no `favours.txt`, and `planets100` as long as there is no open sky: the galaxies made by hand have fewer planets.
 
 **Points**: 960 of 1,000 are given, 40 are left for the open sky (2.0.0). Apple allows 100 for one and 100 achievements, Google wants steps of 5.
 

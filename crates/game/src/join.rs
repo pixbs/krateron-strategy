@@ -173,7 +173,7 @@ mod tests {
         }
         line(format!("heard{}", chance.some(&["start31", "start32", "claim", "did-drag", "ore", "moon"])));
         line(format!("found{}", chance.some(&["rank2", "panels", "deep", "free", "size6", "warp"])));
-        line(format!("open{}", chance.some(&["34", "38", "99"])));
+        line(format!("open{}", chance.some(&["34", "38", "999"])));
         line(format!("done{}", chance.some(&["skill", "cut", "moonwalk"])));
         line(format!("days{}", chance.some(&["20884", "20885", "20886"])));
         line(format!("swift{}", chance.some(&["31", "47"])));
@@ -197,7 +197,7 @@ mod tests {
             }
         }
         line(chance.some(&["moons-3", "comets-1-2"]).trim().replace(' ', "\n"));
-        for planet in planets().iter().map(|planet| planet.id).chain([99]) {
+        for planet in planets().iter().map(|planet| planet.id).chain([999]) {
             let keys = chance.below(4);
             for (bit, key) in [(1, "best"), (2, "hard")] {
                 if keys & bit > 0 {
@@ -373,12 +373,12 @@ mod tests {
         let state = planets()[0].first.to_string();
         let lines = [
             "moons 3 of 5".to_string(),
-            "best 99 90".into(),
+            "best 999 90".into(),
             "best 31 104".into(),
             "bought moon-units 7".into(),
             "count moons 4".into(),
             "done moonwalk".into(),
-            format!("won 99\n{state}."),
+            format!("won 999\n{state}."),
             format!("won 31\n{state}moon 7\n."),
         ];
         let save = read(&format!("map 2\nfound warp\n{}\n", lines.join("\n")));
@@ -597,6 +597,7 @@ mod tests {
         save.days = (20_000..23_650).collect();
         save.weeks = (2_900..3_420).map(|week| (week, 100)).collect();
         let size = save.progress().len();
-        assert!(size < 100_000, "{size}");
+        // iCloud has 1 MB for all values, Google 3 MB for a save.
+        assert!(size < 400_000, "{size}");
     }
 }

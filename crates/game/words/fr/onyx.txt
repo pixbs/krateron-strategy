@@ -1,0 +1,86 @@
+# Onyx. The Knight says `vous` to everybody, and so does Ring to him. Hood says `tu`. His vow: `Je l’ai juré.`
+# He guards `un peu`, and is `presque sûr` in the first talk and the last. `Garder` is to guard and to keep: 78.win.2 lives on it.
+galaxy.onyx: Onyx
+galaxy.onyx.loss.1.knight: Cela tient. Un peu. Essayez encore, je vous en prie.
+
+planet.75: Le serment
+planet.75.card: Quatre postes avec bastion.|Il veille un peu sur tout.
+planet.75.start.1.knight: Halte. Cette planète est sous ma garde. J’ai juré de garder une planète, de tout mon cœur.
+planet.75.start.2.ring: Celle-ci ?
+planet.75.start.3.knight: J’en suis presque sûr. Elle était ronde. Alors je les garde toutes. Un peu.
+planet.75.start.4.hood: Tu as oublié laquelle.
+planet.75.start.5.knight: Je n’ai rien oublié. Je suis consciencieux.
+planet.75.start.6.ring: Un chevalier le sent dans sa poitrine, quand tombe la planète qu’il a juré de garder. Nous vous prenons celle-ci, et vous serez fixé.
+planet.75.start.7.ring: Quatre petits postes, chacun avec sa base. Et il échange 4 d’énergie contre 1 de minerai. Prends-les un par un.
+planet.75.claim.1.knight: Cela ne se fait pas. Continuez, je vous en prie.
+planet.75.midway.1.knight: Je manque de minerai. J’ai donné en échange la chaleur de mes cuisines. Ce soir, le dîner est froid.
+planet.75.midway.2.ring: Il a changé de l’énergie en minerai. Attends-toi à de nouvelles unités dans ses postes.
+planet.75.win.1.ring: La planète est à nous. Sentez-vous quelque chose ?
+planet.75.win.2.knight: Un instant. Non. Rien. Un petit creux, peut-être.
+planet.75.win.3.hood: Alors ce n’était pas celle-ci.
+planet.75.win.4.knight: Pas celle-ci. Quel soulagement. Je la gardais si mal.
+planet.75.win.5.knight: Il en reste deux. Je les garderai de toutes mes forces. Il m’en reste un peu moins à chaque fois.
+planet.75.again.1.knight: Halte. Ah. C’est vous. Celle-ci ne m’a pas fait mal. Vous pouvez passer. Un peu.
+planet.75.hardstart.1.knight: Par prudence, j’ai prêté un second serment, pour cette planète seule. Maintenant, il va falloir le tenir.
+planet.75.hardstart.2.ring: Cette fois, il y a plus de minerai à chaque poste, et il le dépense mieux.
+planet.75.visit.1.knight: Aucune douleur. Je la garde|quand même, de temps en temps.
+
+planet.76: La joute
+planet.76.card: Quatre contre quatre, et aucun|achat. Une joute a ses règles.
+planet.76.start.1.knight: Cette planète, je la défends selon les vieilles règles. Une joute. Quatre unités pour moi, quatre pour vous.
+planet.76.start.2.hood: Et si on en amène cinq ?
+planet.76.start.3.knight: On n’en amène pas cinq. Ce serait déloyal. Cela aussi, je l’ai juré, je crois.
+planet.76.start.4.ring: Ici, ni achat ni changement de rang, pour lui comme pour nous. Ne perds aucune unité. Ses trois bastions séparent les deux couloirs.
+planet.76.midway.1.knight: Halte. C’est la mi-temps. La coutume veut qu’on nourrisse les deux camps. 4 d’énergie chacun.
+planet.76.midway.2.hood: Elle me plaît, cette coutume. Il y en a d’autres ?
+planet.76.midway.3.knight: Il y en a une sur les capuches. Elle m’échappe. Vous avez de la chance.
+planet.76.win.1.ring: Le terrain est à nous. Sentez-vous quelque chose ?
+planet.76.win.2.knight: Un pincement. Non. Ce n’est que la rouille. Rien.
+planet.76.win.3.knight: Une belle joute, et ce n’était même pas ma planète. Comme je les aime.
+planet.76.win.4.hood: Elle est à qui, alors, cette planète ?
+planet.76.win.5.knight: Je la garderai jusqu’à ce que quelqu’un la réclame.
+planet.76.again.1.knight: Un match retour ? Les règles n’ont pas changé. J’ai vérifié.
+planet.76.hardstart.1.knight: J’ai relu les règles. L’équipe qui reçoit joue à cinq. J’en suis navré. C’est écrit.
+planet.76.hardstart.2.ring: Cinq contre quatre, donc. Mais deux de nos unités sont de rang 2.
+planet.76.visit.1.knight: Personne ne l’a réclamée. Je|tonds la pelouse en attendant.
+
+planet.77: La longue garde
+planet.77.card: Deux bastions ferment le nord.|Il oublie des choses. Attends.
+planet.77.start.1.knight: Ici, vous ne passerez pas. Deux bastions, aucune brèche. J’ai pensé à tout.
+planet.77.start.2.hood: Deux bastions ? Alors c’est forcément celle-ci.
+planet.77.start.3.knight: Je viens de me dire la même chose. Ce ne peut être que celle-ci.
+planet.77.start.4.ring: Un bastion arrête les rangs 1 et 2. Alors on tient le sud et on attend. Il garde beaucoup de planètes avec une seule mémoire.
+planet.77.midway.1.knight: À quoi sert ce bastion ? Je ne le connais pas. Gardes, enlevez-moi ça.
+planet.77.midway.2.ring: Il a fait démolir son propre bastion. La voie du nord est libre.
+planet.77.midway.3.hood: Je l’aime un peu plus à chaque planète.
+planet.77.win.1.ring: La planète est à nous. Sentez-vous quelque chose ?
+planet.77.win.2.knight: Rien. Je l’avais pourtant si bien gardée. Il y avait deux bastions.
+planet.77.win.3.hood: Un seul. L’autre, tu l’as fait enlever.
+planet.77.win.4.knight: Vraiment ? Alors c’était la chose à faire. Je ne me trompe jamais. Je l’ai juré.
+planet.77.again.1.knight: De nouveau deux bastions. Je les ai comptés. Recomptez-les pour moi de temps en temps.
+planet.77.hardstart.1.knight: J’ai écrit sur chaque bastion à quoi il sert. Désormais, rien ne m’échappera.
+planet.77.hardstart.2.ring: À la craie. Ça tient plus longtemps que sa mémoire, mais pas éternellement.
+planet.77.visit.1.knight: Il reste un bastion. À quoi il|sert, c’est écrit dessus.
+
+planet.78: La lune
+planet.78.card: Juste une lune, peu gardée.|Prends-la au passage.
+planet.78.start.1.knight: C’était la dernière, et aucune ne m’a fait mal. J’ai peut-être juré de garder un pont.
+planet.78.start.2.hood: Tu ne saurais pas lequel.
+planet.78.start.3.ring: Ici, il ne reste que cette lune. On la prend en chemin, et ensuite on cherche le pont.
+planet.78.start.4.knight: Celle-là ? Faites donc. Je n’y ai pas de bastion. Deux gardes, pour le calme.
+planet.78.midway.1.knight: Oh. Là. Dans la poitrine. Cela fait mal. Mais c’est une lune.
+planet.78.midway.2.ring: La poussière tombe, et dessous, c’est du laiton, comme sur toutes ses planètes. C’en est une. Une petite.
+planet.78.midway.3.knight: Ma planète. Je l’ai trouvée. Gardes ! Tous mes bastions, ici, de tout mon cœur !
+planet.78.midway.4.ring: Il n’a pas regardé sur quel territoire il les pose. Un bastion sert le camp qui tient sa case.
+planet.78.win.1.knight: Elle est tombée. La planète de mon serment. Et j’étais de garde.
+planet.78.win.2.ring: Elle n’est pas tombée. Elle a de nouveaux voisins. Nous gardons le terrain. Vous, vous gardez la planète.
+planet.78.win.3.knight: Une seule planète ? À garder tout entière ? Pas juste un peu ?
+planet.78.win.4.ring: Tout entière.
+planet.78.win.5.knight: Quel soulagement. Les autres me donnaient tant de travail.
+planet.78.win.6.knight: Un chevalier paie ses dettes, et je n’ai pas de minerai. Prenez le Troc : 4 d’énergie deviennent 1 de minerai.
+planet.78.win.7.hood: C’était quelle planète, déjà ?
+planet.78.win.8.knight: Celle-ci. J’en suis presque sûr.
+planet.78.again.1.knight: Halte. Cette planète est sous ma garde. Celle-ci. Je l’ai noté.
+planet.78.hardstart.1.knight: Je la garde tout entière, comme convenu. J’en ai peut-être trop fait. Voudriez-vous vérifier ?
+planet.78.hardstart.2.ring: Un bastion dès le départ, et sa meilleure unité à côté. Il n’a jamais aussi bien gardé quoi que ce soit.
+planet.78.visit.1.knight: Une planète, tout entière.|J’en fais le tour chaque jour.
