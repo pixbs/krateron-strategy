@@ -469,6 +469,7 @@ pub(crate) const SCENES: &[Scene] = &[
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::place::Place as _;
     use crate::play::table::{PHONE, Table};
     use crate::{Input, Screen};
 
