@@ -1158,7 +1158,7 @@ impl Map {
     /// the two that are no galaxies. At rest the next cloud has only its own name, at the edge.
     fn names_out(&self, space: &Space, camera: &Camera) -> Vec<Label> {
         let (at, rests) = (cloud_of(self.galaxy), self.pull == 0. && self.flight.is_none());
-        let mut names = Vec::new();
+        let (mut names, mut stay) = (Vec::new(), Vec::new());
         for cloud in (0..clouds().len()).filter(|cloud| self.is_there(*cloud)) {
             let rest = space.stand(At::Cloud(cloud), self.time);
             let [right, down] = [0, 1].map(|i| ((rest.at[i] - camera.at[i]) * camera.zoom).round() as i32);
@@ -1180,10 +1180,13 @@ impl Map {
                         names.push(label);
                     }
                 } else if cloud == at {
-                    names.push(label);
+                    stay.push(label);
                 }
             }
         }
+        // What goes past the two that stay is hidden as long as it would lie over them.
+        names.retain(|name: &Label| !stay.iter().any(|one| meets(one.place, name.place)));
+        names.extend(stay);
         names
     }
 
