@@ -116,7 +116,7 @@ Measured by the bots, `cargo x play marble`. Blue is the Commander everywhere, o
 | start | Commander, calm | Question four. How near may a wall stand? Here is the first. Each new one comes nearer, until you say stop. |
 | start | Hood, surprised | But we never say anything. |
 | start | Commander, glad | No. That makes it so interesting. |
-| start | Ring, thinking | New walls stand when your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build. |
+| start | Ring, thinking | Walls come with your turns 4 and 7, between the spires. Where one of us stands, he cannot build. |
 | midway | Commander, glad | The second wall. Is that too near? You would say so, would you not? |
 | midway2 | Hood, worried | Stop. Stop! Why does nobody write that down? |
 | midway2 | Commander, calm | Not you, please. I am asking the quiet one. |

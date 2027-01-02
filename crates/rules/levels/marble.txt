@@ -65,7 +65,7 @@ hard par 16
 level 108
 after 107
 coins 2
-par 10
+par 9
 say start commander glad
 say start commander calm
 say start ring calm
@@ -107,7 +107,7 @@ hard learnt blue rank2 walk ram
 hard blue 76-78 81 147-150 214-215 217-221 247-250
 hard tower 77-78 147 149 214-215 217-221 247-248 250
 hard stock red 13 8
-hard par 11
+hard par 10
 
 level 109
 after 108
@@ -142,23 +142,23 @@ race blue basalt fortress
 ground ice
 colours brass
 north
-land 61 132 141 144 146 149-151 213-216 218-234 238-240 243-244 247 249-253 255-256 258-260 262-265 267-275 322-331
-red 263-264 267-269 271-272
-yellow 213-215 219-221 225-226
-blue 250 253 255 326-327 329-331
-base 225 268 327
-tower 213-215 250 253 255
-red rank2 271
-red rank1 263 272
-blue rank1 329
-yellow rank1 220
-when round 6 give blue 132 256
-when round 6 give yellow 216 222
-when round 6 tower 132 216 222 256
+land 33 42 45 47 63 66 68-69 106-109 112-115 117-125 191-193 196-199 201-210 223 228 232 278-280 297-300 302-310 353-354 356-360
+red 298-299 302-304 306-307
+yellow 202-209
+blue 107-109 112-114 117-118
+base 118 202 303
+tower 107-109 204 207 209
+red rank2 304
+red rank1 299 306
+blue rank1 113
+yellow rank1 206
+when round 6 give blue 33 106
+when round 6 give yellow 69 210
+when round 6 tower 33 69 106 210
 hard when never
-hard blue 132 250 253 255-256 326-327 329-331
-hard yellow 213-216 219-222 225-226
-hard tower 132 213-216 222 250 253 255-256
+hard blue 33 106-109 112-114 117-118
+hard yellow 69 202-210
+hard tower 33 69 106-109 204 207 209-210
 hard learnt blue rank2
 hard learnt yellow rank2
 hard goal land 42 turns 3

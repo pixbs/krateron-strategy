@@ -81,7 +81,7 @@ planet.110.start.2.hood: But we never say anything.
 # He answers Hood.
 planet.110.start.3.commander: No. That makes it so interesting.
 # Ring to the player. "He": the Commander.
-planet.110.start.4.ring: New walls stand when your turns 4 and 7 begin, between the spires. Where one of us stands, he cannot build.
+planet.110.start.4.ring: Walls come with your turns 4 and 7, between the spires. Where one of us stands, he cannot build.
 planet.110.midway.1.commander: The second wall. Is that too near? You would say so, would you not?
 # Hood shouts it at the Commander. Nobody has asked him.
 planet.110.midway2.1.hood: Stop. Stop! Why does nobody write that down?
