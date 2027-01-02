@@ -162,7 +162,13 @@ impl Row {
         if won > most + slack {
             faults.push(format!("wins {} % too many", won - most));
         }
-        if let Some(turns) = middle(&played.won).filter(|&turns| self.bot == Bot::Good && turns > LONG) {
+        // Of few matches, fewer still on a slow machine, one long win proves nothing: three do, and no quick one.
+        let usual = if slack == 0 {
+            middle(&played.won)
+        } else {
+            played.won.first().copied().filter(|_| played.won.len() > 2)
+        };
+        if let Some(turns) = usual.filter(|&turns| self.bot == Bot::Good && turns > LONG) {
             faults.push(format!("{turns} turns, {LONG} at most"));
         }
         faults
@@ -1121,6 +1127,19 @@ mod tests {
             all_faults.extend(faults.iter().map(|fault| format!("{}, first picture: {fault}", level.id)));
         }
         assert!(all_faults.is_empty(), "{all_faults:#?}");
+    }
+
+    /// The first two wins on planet 41, hard, took 14 and 47 turns. In the middle of 200 matches it is 15.
+    #[test]
+    fn one_long_win_of_few_is_no_fault() {
+        let faults = |won: &[u32], slack| {
+            let played = Played { games: won.len() as u32, won: won.to_vec(), ..Played::default() };
+            let row = Row { who: "good", bot: Bot::Good, hard: true, skills: None, wins: 0..=100 };
+            row.faults(&played, slack)
+        };
+        assert!(faults(&[14, 47], 87).is_empty());
+        assert_eq!(faults(&[14, 47], 0), ["47 turns, 45 at most"]);
+        assert_eq!(faults(&[46, 47, 50], 87), ["46 turns, 45 at most"]);
     }
 
     /// Two bases on a planet of 42 tiles, all of it land. What fails, for nobody and for the good bot.
