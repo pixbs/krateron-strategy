@@ -16,7 +16,7 @@ Far out. Planets 125 to 128, `garnet.txt`. It goes on from Tuff. The voice: `doc
 | From the first planet to the last | Two pairs of twins. 125 and 126 are one planet: nobody knows which of the two was counted. 127 and 128 are one planet: on 127 its north is wild, on 128 somebody lives there |
 | It gives | The colours garnet red for the store, once 128 is won |
 | Order | 125, then 126 and 127 in any order, both open 128 |
-| Red has for certain | Rank 2, Panels, Drill, Ram. On 126 and 128 Harvest is learnt at the start |
+| Red has for certain | Rank 2, Panels, Drill, Ram. Learnt at the start: Rank 2 everywhere, Panels on 125, Drill and Harvest on 126 and 128 |
 
 ## The planets
 
@@ -24,7 +24,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 
 | Planet | The idea of the match | The map | Who starts with what | Goal | How it is lost | Midway | Turns |
 |---|---|---|---|---|---|---|---|
-| 125 The count | They count a spire by walking into it, and each one pays them 2 ore: Harvest. The belt of spires between the two lands is their store, and it grows back. Clear it first and build panels on the tiles: nothing grows where something is tended | n 5, 56 land. Red south, Blue north, ten tiles each. Between them a belt of 32 spires, three to four wide, from sea to sea | Red: three units, 8 ore. Blue: two units, 5 ore, Drill and Harvest, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Red clears the belt and walks on. It grows back behind Red and pays Blue a second time | `when round 5`: spires on the free tiles of the belt | 8, 10 |
+| 125 The count | They count a spire by walking into it, and each one pays them 2 ore: Harvest. The belt of spires between the two lands is their store, and it grows back. Clear it first and build panels on the tiles: nothing grows where something is tended | n 5, 56 land. Red south, Blue north, ten tiles each. Between them a belt of 32 spires, three to four wide, from sea to sea | Red: three units, 8 ore, Rank 2 and Panels. Blue: two units, 5 ore, Drill and Harvest, plays short, hostility 30. Spires spread at 20 % | 60 % for 3 turns | Red clears the belt and walks on. It grows back behind Red and pays Blue a second time | `when round 5`: spires on the free tiles of the belt | 8, 10 |
 | 126 The recount | The twin: the same planet from the other seat. Here Red counts: each spire it walks into is 2 ore. Blue sits where Red sat, is strong and builds. Walk into the spires before he does, and buy units with them | The planet of 125. Red north, Blue south | Red: two units, 2 ore, Rank 2 and Harvest. Blue: three units, 10 ore, Rank 2, Panels and Drill, plays greedy, hostility 50. Spires spread at 20 % | 60 % for 3 turns | Blue is over the belt with rank 2 before Red has bought anything | `when land 45`: 4 ore for Red | 7, 9 |
 | 127 Left and right | Twin rivals. Their people split: Blue counts from the left, Yellow from the right, and they start alike. If one of them falls, the other takes what it had and is twice as large. Take from the one that is ahead | n 6, 67 land. Four leaves of twelve tiles, sea between them, around a middle of seven spires and a ring of twelve free tiles. Red south, Blue west, Yellow east. The north is wild: spires, nobody's | Red: twelve tiles, a unit of rank 2 and one of rank 1, 10 ore. Blue and Yellow: twelve tiles, two units and 4 ore each, play short, hostility 40, Drill and Harvest, can learn Rank 2 | 42 % for 3 turns | Red breaks one of them. The other takes its land and the wild north too | `when round 5`: spires on the free tiles between the wild north and each of the two | 7, 6 |
 | 128 The odd one (final) | The twin of 127, and the north is lived in: a third half, Green, who do not count but guess, and so they play. All four know Harvest, and the middle is one wood of spires, 2 ore each. Whoever walks into its very middle as Red lets all of them grow again, for everybody: Red chooses when. First, and there is twice as much to fetch, for three others too. Last, and nobody gets it but Red | The planet of 127. Green in the north. The middle and the ring around it are spires, nineteen | Each: twelve tiles, two units, 5 ore, Drill and Harvest. Red has Rank 2, the three can learn it. Blue and Yellow play short, Green random, hostility 40 | 55 % for 3 turns | Red lets the middle grow while the units of the others stand around it | `when tile` the very middle `taken`: spires on all free tiles of the middle and its ring | 9, 16 |
@@ -46,7 +46,7 @@ Measured by the bots, `cargo x play garnet`. Turns: `par`, and of the second vis
 
 | When | Who, mood | Words |
 |---|---|---|
-| begin | Ring, calm | Half of our people once followed another leader. Then he asked me for work. I said: count the spires. Let us see how far he is. |
+| begin | Ring, calm | Half of our people once followed another leader. That leader asked me for work. I said: count the spires. Let us see how far he is. |
 | begin | Other, calm | Good, you are awake. I am Ring. I help him lead our people. We count spires. |
 | begin | Ring, calm | I am Ring. |
 | begin | Other, calm | That is what I said. |
