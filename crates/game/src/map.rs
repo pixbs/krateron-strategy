@@ -1142,13 +1142,30 @@ impl Map {
     }
 
     /// The names of the planets of a sun.
+    /// Whose name finds no good place is the first to get one, and the others make room.
     fn planet_labels(&self, all: (&Space, &Camera, Option<[i32; 4]>), galaxy: usize) -> Vec<(Item, Label)> {
+        let mut order: Vec<usize> = within(galaxy).collect();
+        for _ in 1..order.len() {
+            let (labels, shut) = self.labels_by(all, galaxy, &order);
+            let Some(at) = shut else { return labels };
+            order[..=at].rotate_right(1);
+        }
+        self.labels_by(all, galaxy, &order).0
+    }
+
+    /// The names of the planets, each beside those before it, and the place of the first one that has no good one.
+    fn labels_by(
+        &self,
+        all: (&Space, &Camera, Option<[i32; 4]>),
+        galaxy: usize,
+        order: &[usize],
+    ) -> (Vec<(Item, Label)>, Option<usize>) {
         let (space, camera, plate) = all;
         let stands = |planet: usize| self.around(Item::Planet(planet), space, camera);
         let ([x, y], far) = (space.seen(camera, space.sun(galaxy)), space.glow(galaxy, 1.) as i32);
         let sun = [x - far, y - far * 4 / 5, 2 * far, 2 * far * 4 / 5];
-        let mut labels: Vec<(Item, Label)> = Vec::new();
-        for one in within(galaxy) {
+        let (mut labels, mut shut) = (Vec::<(Item, Label)>::new(), None);
+        for (nth, &one) in order.iter().enumerate() {
             let mut label = self.planet_label(all, one, space.name, false);
             // Two that meet on a low screen: the later one goes aside.
             for (_, other) in &labels {
@@ -1182,12 +1199,15 @@ impl Map {
                     others.iter().map(moved)
                 };
                 let all = others.iter().map(|label| Label { rows: label.rows.clone(), ..*label });
-                let mut all = all.chain([0, -8, 8, -16, 16].into_iter().flat_map(aside));
-                label = all.find(is_free).unwrap_or(label);
+                let mut all = all.chain([0, -8, 8, -16, 16, -24, 24, -32, 32].into_iter().flat_map(aside));
+                match all.find(is_free) {
+                    Some(free) => label = free,
+                    None => shut = shut.or(Some(nth)),
+                }
             }
             labels.push((Item::Planet(one), label));
         }
-        labels
+        (labels, shut)
     }
 
     /// The names below all suns that are seen, on the way from one cloud to the next too: each goes with its sun, but for
@@ -1430,10 +1450,11 @@ impl Map {
         }
     }
 
-    /// An open galaxy has the colours of its planets.
+    /// An open galaxy has the colours of its first planet, one that is near has its own.
     fn tint(&self, picture: &mut Picture, space: &Space) {
-        let planet = space.opened(&self.camera(space), self.time).and_then(|galaxy| within(galaxy).next());
-        if let Some(planet) = planet {
+        let camera = self.camera(space);
+        let first = || space.opened(&camera, self.time).and_then(|galaxy| within(galaxy).next());
+        if let Some(planet) = space.approached(&camera, self.time).or_else(first) {
             picture.palette = self.worlds[planet].scenery.home.style().palette;
         }
     }
@@ -2317,12 +2338,8 @@ mod tests {
             for to in [At::Free, At::Cloud(0), At::Week, At::Cloud(0)] {
                 assert_eq!(flown(to, false), [ice], "{to:?} on {screen:?}");
             }
-            let own = |galaxy: usize| {
-                let homes: Vec<_> =
-                    within(galaxy).map(|one| scenery(&planets()[one]).home.style().palette).collect();
-                assert!(homes.iter().all(|one| *one == homes[0]), "a planet of {galaxy} has other colours");
-                homes[0]
-            };
+            let of_planet = |planet: usize| scenery(&planets()[planet]).home.style().palette;
+            let own = |galaxy: usize| of_planet(within(galaxy).next().expect("a galaxy has planets"));
             let turns = |mut colours: Vec<kit::Palette>| {
                 colours.dedup();
                 colours
@@ -2331,8 +2348,11 @@ mod tests {
                 let (sun, home, cloud) = (At::Sun(galaxy), own(galaxy), cloud_of(galaxy));
                 flown(At::Cloud(cloud), false);
                 assert_eq!(flown(sun, false), turns(vec![ice, home]), "to {galaxy} on {screen:?}");
-                for to in within(galaxy).flat_map(|planet| [At::Planet(planet), sun]) {
-                    assert_eq!(flown(to, false), [home], "{to:?} on {screen:?}");
+                for planet in within(galaxy) {
+                    let near = of_planet(planet);
+                    let there = flown(At::Planet(planet), false);
+                    assert_eq!(there, turns(vec![home, near]), "to {planet} on {screen:?}");
+                    assert_eq!(flown(sun, false), turns(vec![near, home]), "from {planet} on {screen:?}");
                 }
                 let out = flown(At::Cloud(cloud), false);
                 assert_eq!(out, turns(vec![home, ice]), "from {galaxy} on {screen:?}");

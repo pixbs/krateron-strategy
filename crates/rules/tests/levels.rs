@@ -169,7 +169,7 @@ fn what_planets_give_and_say_fits() {
     for skill in ["rank2", "rank3", "panels", "drill", "harvest", "deep", "tower", "high"] {
         assert_eq!(gives.iter().filter(|gift| **gift == skill).count(), 1, "{skill}");
     }
-    for part in ["free", "size6", "rivals3", "sharp3"] {
+    for part in ["free", "size6", "rivals3", "sharp3", "hold"] {
         assert_eq!(gives.iter().filter(|gift| **gift == part).count(), 1, "{part}");
     }
     gives.sort_unstable();

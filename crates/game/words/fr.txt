@@ -81,6 +81,7 @@ key.easier: Plus facile +{ore}
 key.hard: Deuxième visite
 key.language: Langue
 key.guide: Guide
+key.logbook: Carnet
 key.title: Krateron
 key.play: Jouer
 key.free: Jeu libre
@@ -641,6 +642,32 @@ guide.bases: Un rang 2 peut prendre une base. Un territoire qui a perdu la sienn
 guide.towers: Un bastion garde sa case et tes cases voisines : les rangs 1 et 2 n’entrent pas. Un haut bastion arrête tout, pour 3 d’énergie par tour. Sans énergie, il n’arrête personne.
 guide.win: Tiens du terrain jusqu’au trait, le plus souvent 3 tours, ou ne laisse aucune base aux rivaux : gagne, ou joue encore. Tu perds si un rival y arrive, ou s’il ne te reste aucune base. Si plus personne n’avance, tu perds.
 guide.hold-out: Parfois, il suffit de tenir une base jusqu’à la fin du dernier tour. La barre autour de la planète montre combien de tours sont passés. Si une case marquée est vide, une unité rivale y arrive au prochain tour.
+
+# THE LOGBOOK.
+logbook.title: Carnet
+logbook.nobody: Vous ne vous connaissez pas encore.
+logbook.nowhere: Tu n’y as pas encore mis les pieds.
+logbook.ring.1: Je tiens le compte. Toi, tu tiens les planètes.
+logbook.ring.2: Le basalte ne fait plus qu’un seul peuple. Voyons qui d’autre vit là-bas.
+logbook.ring.3: Capuche voyage avec nous. On ne m’a rien demandé.
+logbook.ring.4: Tous voulaient quelque chose de toi. J’ai tenu la liste.
+logbook.hood.1: Ne me regarde pas. Fais comme si de rien n’était.
+logbook.hood.2: Tu n’as jamais dit non. Alors me voilà.
+logbook.hood.3: Dans ma version, j’ai presque tout fait.
+logbook.machine.1: Planter. Arroser. Récolter. Réserve pleine.
+logbook.machine.2: Une lumière allumée. Quelqu’un pourrait rentrer.
+logbook.officer.1: Votre laissez-passer, je vous prie.
+logbook.officer.2: C’est presque bon. Pour « presque », c’est un autre formulaire.
+logbook.lady.1: On verrait mieux sans vous.
+logbook.lady.2: Un peu plus à gauche. Voilà. On s’habitue à vous.
+logbook.commander.1: Avez-vous vu nos murs ? Prenez tout votre temps.
+logbook.commander.2: Page deux sur quatre-vingt-dix. Quel bastion avez-vous préféré ?
+logbook.basalt: Ils ne bâtissent rien : ils dressent la roche et la tiennent de niveau.
+logbook.keep: Ils cachent tout, même ce que personne ne cherche.
+logbook.saucer: Ces machines continuent leur travail, même s’il n’y a plus personne.
+logbook.tether: Ils tamponnent des formulaires, et il en faut un pour le tampon.
+logbook.shell: Ils gardent la vue dégagée, et tu es en plein milieu.
+logbook.fortress: Depuis cent ans, ils construisent des murs et espèrent une visite.
 
 # WHO SPEAKS. Ring and Hood are names, the others are what they are.
 who.ring: Anneau

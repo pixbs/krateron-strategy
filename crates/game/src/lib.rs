@@ -12,6 +12,7 @@ mod free;
 mod guide;
 mod join;
 mod languages;
+mod logbook;
 mod map;
 pub mod match_;
 mod music;
@@ -373,6 +374,7 @@ impl Game {
         let over = matches!(
             go,
             Go::Store
+                | Go::Logbook
                 | Go::Guide(_)
                 | Go::Settings
                 | Go::Languages
@@ -827,7 +829,7 @@ mod tests {
         // The device has nothing.
         game.input(Input::Service(None));
         settle(&mut game);
-        assert_eq!(names(&game), ["Settings", "Guide", "Map"]);
+        assert_eq!(names(&game), ["Settings", "Guide", "Logbook", "Map"]);
     }
 
     #[test]
