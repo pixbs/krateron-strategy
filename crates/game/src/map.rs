@@ -3036,6 +3036,7 @@ mod tests {
     }
 
     fn planets_apart() {
+        let mut faults = Vec::new();
         for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, 0)]) {
             let (mut map, ..) = begin(shown(won, 0), screen, far);
             let zones = Zones::new(&screen);
@@ -3062,14 +3063,14 @@ mod tests {
                 for (i, &[a, b, w, h]) in all.iter().enumerate() {
                     let place =
                         format!("{:?}, {i} of {all:?}, {} x {}", (planet, won), zones.width, zones.height);
-                    assert!(
-                        a >= 0 && b >= zones.top && a + w <= zones.width && b + h <= zones.height,
-                        "{place}"
-                    );
-                    assert!(all[..i].iter().all(|other| !meets(*other, [a, b, w, h])), "{place}");
+                    let inside = a >= 0 && b >= zones.top && a + w <= zones.width && b + h <= zones.height;
+                    if !inside || all[..i].iter().any(|other| meets(*other, [a, b, w, h])) {
+                        faults.push(place);
+                    }
                 }
             }
         }
+        assert!(faults.is_empty(), "{faults:#?}");
     }
 
     #[test]
