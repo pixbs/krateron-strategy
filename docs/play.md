@@ -96,8 +96,9 @@ Until 2026-12-27 a match was played at Near from 62° above the ground. The appr
 | The rival's turn | As near as the player was. It turns to this move and to the next one, if both fit in one picture. What this move takes is never at the rim: its tile is at least half as wide as from right above. It goes out only for a move that does not fit, and comes no nearer until the side is done |
 | The ring names a place | Goes there, so that it lies beside the ring, and back when all is said |
 | Two fingers, the wheel | Free between the whole planet and the nearest |
+| All gestures of a phone, on every planet | A drag turns it, and it swings on. Two fingers pinch and twist. A double tap comes twice as near to that spot, and with a slide after the second tap as near or far as one wants, down is nearer. A tap of two fingers goes out. The first tap of a double tap does what a tap does, at once, the second one is none |
 | The map, the weekly planet, a win, a loss | The same hand: drag, swing, two fingers, wheel, arrows. The planet turns by itself only until the first touch. Nearer, the words around it make room for it. The wheel never leaves a planet: the way to its sun is Back |
-| Key M | The whole planet, and back |
+| Key M | The whole planet as it opens: the own base, north up. Again: back to where it was |
 
 - Near, white tiles have no border between them. Small ticks at their corners show where one ends.
 - A picture must not take longer than in 1.1: `cargo run --release -p planet --example times`. On this camera (as of 2026-12-27, one Mac): size 4 3.0 ms, size 6 4.0 ms, as before.
@@ -308,7 +309,7 @@ All lines of 1.1 stay, these are new:
 | `coins 1` | for the win. Hard is always 1 more |
 | `was 4` | a level of 1.1. Who has won it has won this planet. The list stands under "The planets" |
 | `race yellow saucer` | how the base, the drills, the panels and the units of a side look: `shell`, `saucer`, `keep`, `fortress`, `tether`. No line: `basalt`. `race yellow saucer keep`: the buildings of the first, the units of the second. Rules, prices and rivals are the same for all |
-| `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see are refused: `UNREAD` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
+| `ground moss`, `colours sand` | what the planet is made of, and its colours: `ice`, `pearl`, `moss`, `lava`, `sand`, `moor` for both, and for colours `deep`, `ash`, `ink`, `violet`, `rust`, `brass`, `copper`, `rose`, `bone`, `mint`, `ember`, `garnet` too. Each line may stand alone. What is not said is that of the home of the first rival who is not basalt. Pairs on which words or sides are hard to see, or that look muddy, are refused: `UNREAD` and `MUDDY` in `crates/planet/src/home.rs`. To see them: `cargo x look colours-sand`, and in the scene `colours` a tap goes on to the next |
 | `north` | it opens with north up and its land in the middle, whoever plays where, so planets with the same land look the same. No line: the player's base lies low |
 | `hard <line>` | played hard, this line takes the place of the line that starts with the same word, for `stock`, `rival`, `learnt` and `skills` with the same side too |
 | `skills blue rank2 rank3` | what one side can learn. Red's list in the file is the least the planet needs, and what red has `learnt` must stand in it. In the game all that was found takes its place |

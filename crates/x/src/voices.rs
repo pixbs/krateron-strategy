@@ -18,6 +18,7 @@ pub fn score(who: Who, note: u8) -> Vec<f64> {
         Who::Cap => cap(note),
         Who::Ticket => ticket(note),
         Who::Harp => harp(note),
+        Who::Kettle => kettle(note),
     }
 }
 
@@ -253,5 +254,35 @@ fn harp(note: u8) -> Vec<f64> {
     }
     hiss(&mut tape, 0.0, 0.01, 0.0, |t| 0.2 * fade(t / 0.008 * 6.0));
     echo(&mut tape, 0.21, 0.4, 0.36);
+    tape
+}
+
+/// Water that boils: a bubble jumps up as it bursts, a smaller one follows, a warm hum stays below. 165 to 365 Hz. The
+/// last note is the whistle.
+fn kettle(note: u8) -> Vec<f64> {
+    if note == 12 {
+        let mut tape = tape(0.36);
+        hiss(&mut tape, 0.0, 0.36, 0.0, |t| 0.9 * (t / 0.06).min(1.0) * fade(t / 0.2));
+        band(&mut tape, 1700.0, 5.0);
+        let pitch = |t: f64| 1180.0 + 620.0 * (1.0 - fade(t / 0.07)) + 14.0 * sine(13.0 * t);
+        let strength = |t: f64| (t / 0.05).min(1.0) * (1.0 - t / 0.36) * (1.0 - t / 0.36);
+        tone(&mut tape, 0.0, 0.36, pitch, |t| 0.5 * strength(t));
+        tone(&mut tape, 0.0, 0.36, |t| 2.0 * pitch(t), |t| 0.05 * strength(t));
+        return tape;
+    }
+    let mut tape = tape(0.17);
+    let low = (0..note).fold(165.0, |pitch, _| pitch * 1.075);
+    for (at, higher, strength) in [(0.0, 1.0, 1.0), (0.066, 1.32, 0.55)] {
+        for (above, share) in [(1.0, 1.0), (2.0, 0.3), (3.0, 0.1)] {
+            tone(
+                &mut tape,
+                at,
+                0.1,
+                |t| low * higher * above * (1.0 + 9.0 * t),
+                |t| strength * share * (t / 0.005).min(1.0) * fade(t / 0.028),
+            );
+        }
+    }
+    tone(&mut tape, 0.0, 0.17, |_| low / 2.0, |t| 0.3 * (t / 0.02).min(1.0) * fade(t / 0.05));
     tape
 }

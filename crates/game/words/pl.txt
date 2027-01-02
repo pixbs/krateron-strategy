@@ -607,6 +607,7 @@ who.commander: Komendant
 who.siren: Syrena
 who.knight: Rycerz
 who.pilot: Pilot
+who.kettle: Czajnik
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}
