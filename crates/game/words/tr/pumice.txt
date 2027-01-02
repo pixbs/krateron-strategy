@@ -1,0 +1,70 @@
+# The Pilot has lost the way and says so to nobody. He speaks as "kaptan pilotunuz" and says "siz" to all, and Ring says it to him.
+galaxy.pumice: Ponza
+galaxy.pumice.loss.1.pilot: Kaptan pilotunuz konuşuyor. Küçük bir gecikmemiz var. Sabrınız için teşekkür ederim.
+
+planet.71: Tam rotada
+planet.71.card: Tarlada uçak, yolda nehir.|Ona sorsan tam rotada.
+planet.71.start.1.pilot: Sayın yolcular, kaptan pilotunuz konuşuyor. Tam planladığım yere indik. Lütfen sakinliğinizi koruyun.
+planet.71.start.2.ring: Uçağınız tam yolumuzun üstüne indi. Tarlanın sahipleri de onu burada istemiyor.
+planet.71.start.3.pilot: Kısa bir iniş. Tek bir paket taşıyorum, bugün yerine ulaşacak. Tam rotadayım.
+planet.71.start.4.hood: Kalk o zaman.
+planet.71.start.5.pilot: Bir piste ihtiyacım var. Bu gezegenin %60'ı, 3 tur boyunca. Üç deneme yapmayı severim.
+planet.71.start.6.ring: Paket yerine ulaşmalı. Ama nehre dikkat et: onlar bir karoluk suyu geçer. Biz geçemeyiz.
+planet.71.midway.1.pilot: Frenleri test ettim. Çalışıyor. Seranın hemen arkasında durduk.
+planet.71.midway.2.ring: Sera dediği onların panelleriydi. Uçakla üstlerinden geçti, hiçbiri kalmadı.
+planet.71.midway.3.pilot: Sera haritamda yoktu. Demek ki orada da yoktu.
+planet.71.win.1.pilot: Üçüncü deneme. Havadayız. Her zamanki gibi tam vaktinde.
+planet.71.win.2.hood: Nereye uçuyorsun?
+planet.71.win.3.pilot: Adrese. Ezbere biliyorum. Okumama gerek yok.
+planet.71.win.4.ring: O nehrin çevresini üç kez dolaştınız. Onlar üstünden geçiverdi.
+planet.71.win.5.pilot: Pilot dediğin paçasını ıslatmaz.
+planet.71.again.1.pilot: Kaptan pilotunuz konuşuyor. Planlı ikinci inişimiz için geri döndük.
+planet.71.hardstart.1.pilot: Planlı bir dönüş. Şapkamı tarlalarında bıraktım. Yeni seranın altında duruyor.
+planet.71.hardstart.2.ring: Serayı onun pistine kurmuşlar, köprüye de 2. rütbeden bir birim dikmişler. Onu unutmamışlar.
+planet.71.visit.1.pilot: Selam gönderdiler.|Bir de sera faturası.
+
+planet.72: Kısa mola
+planet.72.card: Depo boş. O buna mola diyor.|Turda 22 enerji gerek.
+planet.72.start.1.pilot: Kaptan pilotunuz konuşuyor. Kısa bir mola veriyoruz. Baştan beri planda vardı.
+planet.72.start.2.ring: Burası kum. Paketiniz kumdan bir gezegene mi gidiyor?
+planet.72.start.3.pilot: Hayır. Ama depo boş. Uçağa turda 22 enerji lazım, yoksa burada kalır.
+planet.72.start.4.hood: Nerede olduğunu buradakilere sor.
+planet.72.start.5.pilot: Ben sormam. Nerede olduğumu biliyorum. Buradayım.
+planet.72.start.6.ring: Göletleri geçip panellerimize geliyorlar. Geçiş kıyıda biter: panellerle su arasında bir karo bırak.
+planet.72.midway.1.pilot: İyi haber. Yedek bidonu buldum. Boş, ama 5 cevher eder. Koltuğumun altındaymış.
+planet.72.midway.2.ring: İki gezegendir üstünde oturuyorsunuz.
+planet.72.midway.3.pilot: Pilotun yedeği hep elinin altındadır.
+planet.72.win.1.pilot: Depo dolu. Vaktinde kalkıyoruz.
+planet.72.win.2.hood: Neyin vaktinde? Daha nerede olduğunu bilmiyorsun.
+planet.72.win.3.pilot: Erken geldim. Kaybolmakla aynı şey değil.
+planet.72.win.4.ring: Adresi bize okuyun. Yolu biz tarif ederiz.
+planet.72.win.5.pilot: Gerek yok. Gezegeni görünce tanırım. Orada buz var.
+planet.72.again.1.pilot: Kaptan pilotunuz konuşuyor. Yine kısa bir mola. Aynı mola.
+planet.72.hardstart.1.pilot: Yine kısa bir mola. Depo biraz sızdırıyor. O da planda vardı.
+planet.72.hardstart.2.ring: Yani artık turda 24 enerji lazım. Yedek bidon da yine onun koltuğunun altında.
+planet.72.visit.1.pilot: Depo dolu. Kontrol ettim.|Artık her gün bakıyorum.
+
+planet.73: Geldik sayılır
+planet.73.card: Evdeki gibi buz, hiç su yok.|Ona göre adres kesin burası.
+planet.73.start.1.pilot: Kaptan pilotunuz konuşuyor. Geldik. Buz, taş sütunlar, soğuk. Adres burası.
+planet.73.start.2.ring: Gerçekten de evimize benziyor.
+planet.73.start.3.pilot: Buradakiler paket için imza atmıyor. Hiçbir şey sipariş etmemişler, öyle diyorlar.
+planet.73.start.4.hood: Belki de etmemişlerdir.
+planet.73.start.5.pilot: Gezegen doğru. O hâlde alıcılar da doğru. İmzalarını almama yardım edin.
+planet.73.start.6.ring: Toprağın yarısını 3 tur tut, belki o zaman imzalarlar. Burada hiç su yok: her yandan gelebilirler.
+planet.73.midway.1.pilot: Paketin geldiğini bütün gezegene duyurdum. Hepsi bakmaya geliyor.
+planet.73.midway.2.ring: Geliyorlar. Arka taraftan da. Bu gezegende kimsenin arkası güvende değil.
+planet.73.win.1.pilot: Hâlâ imza atmıyorlar. Oysa burada açık açık yazıyor. Onlara okuyayım.
+planet.73.win.2.pilot: Adres: İlk adımlar gezegeni.
+planet.73.win.3.ring: Burası İlk adımlar değil. İlk adımlar bizim gezegenimiz, buradan çok uzakta. Biz orada başladık.
+planet.73.win.4.pilot: Demek sizsiniz. Bütün galakside sizi aradım.
+planet.73.win.5.ring: Başından beri yanınızdaydık.
+planet.73.win.6.pilot: İnsan bir haber verir.
+planet.73.win.7.hood: Ben imzalarım. İmzam çok güzeldir.
+planet.73.win.8.ring: İçinden bir beceri çıktı: Geçiş. Birimlerimiz artık bir karoluk suyu geçer.
+planet.73.win.9.hood: Her gölün çevresini bununla dolaştı. Burada da hiç su yok.
+planet.73.win.10.pilot: Böylece hiç kullanılmadan teslim edildi. Kusursuz durumda.
+planet.73.again.1.pilot: Kaptan pilotunuz konuşuyor. Artık buradan sık geçiyorum. Burası her rotamın üstünde.
+planet.73.hardstart.1.pilot: İkinci paket, buradakilere. Bu sefer gerçekten onların. Bana inanmıyorlar.
+planet.73.hardstart.2.ring: Sesini artık tanıyorlar. Hiç beklemeden gezegenin çevresini dolaşıyorlar.
+planet.73.visit.1.pilot: Tam rotada. Sık geçerim.|Her rotamın üstünde.

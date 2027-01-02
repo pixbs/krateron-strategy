@@ -1,0 +1,70 @@
+# The Pilot has lost the way and says so to nobody. He speaks as "kapten" and says "saya" and "Anda" to all. Ring says "Anda" to him.
+galaxy.pumice: Batu apung
+galaxy.pumice.loss.1.pilot: Di sini kapten Anda. Ada sedikit keterlambatan. Terima kasih atas kesabaran Anda.
+
+planet.71: Sesuai rute
+planet.71.card: Pesawat di ladang, terhalang|sungai. Katanya sesuai rute.
+planet.71.start.1.pilot: Para penumpang yang terhormat, di sini kapten Anda. Kita mendarat tepat di tempat yang saya rencanakan. Mohon tetap tenang.
+planet.71.start.2.ring: Pesawat Anda mendarat tepat di jalan kami. Dan pemilik ladang ini mau pesawatnya pergi.
+planet.71.start.3.pilot: Pendaratan singkat saja. Saya membawa satu paket, dan hari ini pasti sampai. Semua sesuai rute.
+planet.71.start.4.hood: Kalau begitu, lepas landas saja.
+planet.71.start.5.pilot: Saya butuh landasan. 60% planet ini, selama 3 giliran. Saya lebih suka tiga kali percobaan.
+planet.71.start.6.ring: Paket memang harus sampai. Tapi awas sungainya: mereka bisa menyeberangi satu petak air. Kita tidak.
+planet.71.midway.1.pilot: Remnya sudah saya uji. Berfungsi. Kita berhenti persis di belakang rumah kaca.
+planet.71.midway.2.ring: Itu panel mereka, bukan rumah kaca. Sekarang habis, dilindas pesawatnya.
+planet.71.midway.3.pilot: Rumah kaca itu tidak ada di peta saya. Jadi memang tidak ada.
+planet.71.win.1.pilot: Percobaan ketiga. Kita sudah mengudara. Tepat waktu, seperti biasa.
+planet.71.win.2.hood: Kamu terbang ke mana?
+planet.71.win.3.pilot: Ke alamatnya. Saya hafal di luar kepala. Tidak perlu saya baca.
+planet.71.win.4.ring: Tiga kali Anda jalan memutari sungai itu. Mereka tinggal menyeberang.
+planet.71.win.5.pilot: Pilot pantang basah.
+planet.71.again.1.pilot: Di sini kapten Anda. Kita kembali untuk pendaratan kedua, sesuai rencana.
+planet.71.hardstart.1.pilot: Kembali sesuai rencana. Topi saya ada di ladang mereka. Di bawah rumah kaca yang baru.
+planet.71.hardstart.2.ring: Rumah kacanya berdiri di landasannya, dan jembatannya dijaga unit pangkat 2. Mereka masih ingat dia.
+planet.71.visit.1.pilot: Mereka kirim salam.|Dan tagihan sebuah rumah kaca.
+
+planet.72: Singgah sebentar
+planet.72.card: Katanya singgah. Tangkinya|kosong: 22 energi per giliran.
+planet.72.start.1.pilot: Di sini kapten Anda. Kita singgah sebentar. Dari awal memang sudah ada di rute.
+planet.72.start.2.ring: Di sini pasir semua. Apa paket Anda untuk planet pasir?
+planet.72.start.3.pilot: Bukan. Tapi tangkinya kosong. Pesawat ini butuh 22 energi per giliran, atau tetap di sini.
+planet.72.start.4.hood: Tanya saja orang sini, kamu ada di mana.
+planet.72.start.5.pilot: Saya tidak bertanya. Saya tahu saya di mana. Saya di sini.
+planet.72.start.6.ring: Mereka menyeberangi kolam, mengincar panel kita. Di tepi mereka harus berhenti: sisakan satu petak antara air dan panel.
+planet.72.midway.1.pilot: Kabar baik. Jeriken cadangan sudah ketemu. Kosong, tapi laku 5 bijih. Adanya di bawah kursi saya.
+planet.72.midway.2.ring: Selama dua planet Anda duduk di atasnya.
+planet.72.midway.3.pilot: Pilot selalu dekat dengan cadangannya.
+planet.72.win.1.pilot: Tangki penuh. Kita berangkat tepat waktu.
+planet.72.win.2.hood: Tepat waktu untuk apa? Kamu saja tidak tahu kamu ada di mana.
+planet.72.win.3.pilot: Saya datang terlalu awal. Itu beda dengan tersesat.
+planet.72.win.4.ring: Bacakan alamatnya. Nanti kami tunjukkan jalannya.
+planet.72.win.5.pilot: Tidak perlu. Begitu melihat planetnya, saya pasti tahu. Ada esnya.
+planet.72.again.1.pilot: Di sini kapten Anda. Kita singgah lagi sebentar. Tempatnya sama.
+planet.72.hardstart.1.pilot: Singgah sebentar, sekali lagi. Tangkinya sedikit bocor. Sudah saya rencanakan.
+planet.72.hardstart.2.ring: Jadi sekarang butuh 24 energi per giliran. Dan jeriken cadangannya ada di bawah kursinya lagi.
+planet.72.visit.1.pilot: Tangki penuh. Sudah saya cek.|Sekarang saya cek tiap hari.
+
+planet.73: Hampir sampai
+planet.73.card: Es seperti di rumah, tak ada|air. Dia yakin: ini tempatnya.
+planet.73.start.1.pilot: Di sini kapten Anda. Kita sudah sampai. Es, tiang-tiang batu, dingin. Ini alamatnya.
+planet.73.start.2.ring: Memang mirip rumah kita.
+planet.73.start.3.pilot: Orang sini tidak mau tanda tangan untuk paketnya. Katanya tidak pesan apa-apa.
+planet.73.start.4.hood: Mungkin memang tidak.
+planet.73.start.5.pilot: Planetnya benar. Jadi orangnya juga benar. Bantu saya mendapatkan tanda tangan mereka.
+planet.73.start.6.ring: Kuasai separuh lahan selama 3 giliran, mungkin mereka mau tanda tangan. Di sini tak ada air: mereka bisa datang dari sisi mana pun.
+planet.73.midway.1.pilot: Sudah saya umumkan ke seluruh planet bahwa paketnya di sini. Semua datang melihat.
+planet.73.midway.2.ring: Memang. Dari sisi sana juga. Di planet ini, tak ada yang aman dari belakang.
+planet.73.win.1.pilot: Mereka tetap tidak mau tanda tangan. Padahal tertulis jelas di sini. Saya bacakan saja.
+planet.73.win.2.pilot: Alamat: planet Langkah pertama.
+planet.73.win.3.ring: Ini bukan Langkah pertama. Langkah pertama itu planet kami, jauh dari sini. Kami mulai dari sana.
+planet.73.win.4.pilot: Berarti Anda semua penerimanya. Saya sudah mencari Anda ke seluruh galaksi.
+planet.73.win.5.ring: Dari tadi kami berdiri di sebelah Anda.
+planet.73.win.6.pilot: Anda bisa bilang dari tadi.
+planet.73.win.7.hood: Biar aku yang tanda tangan. Tanda tanganku bagus sekali.
+planet.73.win.8.ring: Isinya keahlian: Lintas air. Sekarang unit kita bisa menyeberangi satu petak air.
+planet.73.win.9.hood: Dia membawanya memutari setiap danau. Dan di sini malah tidak ada air.
+planet.73.win.10.pilot: Jadi, ia tiba tanpa pernah dipakai. Kondisinya sempurna.
+planet.73.again.1.pilot: Di sini kapten Anda. Sekarang saya sering lewat sini. Ke mana pun saya terbang, selalu searah.
+planet.73.hardstart.1.pilot: Paket kedua, untuk orang sini. Kali ini memang milik mereka. Mereka tidak percaya.
+planet.73.hardstart.2.ring: Mereka sudah hafal suaranya. Sekarang mereka langsung memutari planet.
+planet.73.visit.1.pilot: Sesuai rute. Saya sering ke|sini. Selalu searah.

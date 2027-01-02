@@ -1,0 +1,70 @@
+# Pumice: the Pilot, who has lost the way and never says so. He says "voi" to all, Ring "Lei" to him, Hood "tu".
+galaxy.pumice: Pomice
+galaxy.pumice.loss.1.pilot: Vi parla il vostro pilota. Abbiamo un lieve ritardo. Vi ringrazio per la pazienza.
+
+planet.71: Rotta giusta
+planet.71.card: Un aereo nel campo, un fiume|in mezzo. La rotta è giusta.
+planet.71.start.1.pilot: Vi parla il vostro pilota. Siamo atterrati esattamente dove avevo previsto. Vi prego di mantenere la calma.
+planet.71.start.2.ring: Il suo aereo è caduto proprio sulla nostra strada. E la gente di questo campo lo vuole via di qui.
+planet.71.start.3.pilot: Un breve atterraggio. Ho un pacco a bordo, e arriva oggi. La rotta è giusta.
+planet.71.start.4.hood: Allora decolla.
+planet.71.start.5.pilot: Mi serve una pista: il 60% di questo pianeta, per 3 turni. Mi piace avere tre tentativi.
+planet.71.start.6.ring: Un pacco deve arrivare. Ma attenzione al fiume: loro attraversano una casella d'acqua. Noi no.
+planet.71.midway.1.pilot: Ho provato i freni. Funzionano. Ci siamo fermati appena dopo la serra.
+planet.71.midway.2.ring: Erano i loro pannelli. Non ci sono più: ci è passato sopra.
+planet.71.midway.3.pilot: La serra non era sulla mia carta. Quindi non c'era.
+planet.71.win.1.pilot: Terzo tentativo. Siamo in volo. In orario, come sempre.
+planet.71.win.2.hood: E dove stai andando?
+planet.71.win.3.pilot: All'indirizzo del pacco. Lo so a memoria. Non mi serve leggerlo.
+planet.71.win.4.ring: Lei ha fatto il giro di quel fiume a piedi, tre volte. Loro l'hanno scavalcato.
+planet.71.win.5.pilot: Un pilota resta all'asciutto.
+planet.71.again.1.pilot: Vi parla il vostro pilota. Rieccoci, per un secondo atterraggio già in programma.
+planet.71.hardstart.1.pilot: Un ritorno previsto. Ho lasciato il berretto nel loro campo. È sotto la serra nuova.
+planet.71.hardstart.2.ring: L'hanno costruita sulla sua pista, e sul ponte c'è un'unità di grado 2. Si ricordano di lui.
+planet.71.visit.1.pilot: Vi mandano tanti saluti.|E il conto di una serra.
+
+planet.72: Breve scalo
+planet.72.card: Serbatoio vuoto. Lui lo chiama|scalo. 22 di energia a turno.
+planet.72.start.1.pilot: Vi parla il vostro pilota. Faremo un breve scalo. È sempre stato nel piano di volo.
+planet.72.start.2.ring: Questa è sabbia. Il suo pacco va su un pianeta di sabbia?
+planet.72.start.3.pilot: No. Ma il serbatoio è vuoto. All'aereo servono 22 di energia a turno, o resta qui.
+planet.72.start.4.hood: Chiedi alla gente dove sei.
+planet.72.start.5.pilot: Io non chiedo. So dove sono. Sono qui.
+planet.72.start.6.ring: Passano gli stagni per prendere i nostri pannelli. Ma si fermano sulla riva: lascia una casella tra l'acqua e i pannelli.
+planet.72.midway.1.pilot: Buone notizie. Ho trovato la tanica di riserva. È vuota, ma vale 5 di minerale. Era sotto il mio sedile.
+planet.72.midway.2.ring: Lei ci è stato seduto sopra per due pianeti.
+planet.72.midway.3.pilot: Un pilota tiene sempre le riserve a portata di mano.
+planet.72.win.1.pilot: Il pieno è fatto. Partiamo in orario.
+planet.72.win.2.hood: In orario per cosa? Non sai nemmeno dove sei.
+planet.72.win.3.pilot: Sono in anticipo. Perso è un'altra cosa.
+planet.72.win.4.ring: Ci legga l'indirizzo. Le diremo la strada.
+planet.72.win.5.pilot: Non occorre. Riconoscerò il pianeta appena lo vedrò. C'è il ghiaccio.
+planet.72.again.1.pilot: Vi parla il vostro pilota. Un altro breve scalo. Lo stesso.
+planet.72.hardstart.1.pilot: Di nuovo un breve scalo. Il serbatoio ha una piccola perdita. Era prevista.
+planet.72.hardstart.2.ring: Quindi adesso gli servono 24 di energia a turno. E la tanica di riserva è di nuovo sotto il sedile.
+planet.72.visit.1.pilot: Il pieno è fatto. Controllato.|Ora controllo ogni giorno.
+
+planet.73: Quasi arrivati
+planet.73.card: Ghiaccio come a casa, e niente|acqua. Lui è sicuro: è qui.
+planet.73.start.1.pilot: Vi parla il vostro pilota. Siamo arrivati. Ghiaccio, colonne di roccia, freddo. L'indirizzo è questo.
+planet.73.start.2.ring: In effetti sembra casa nostra.
+planet.73.start.3.pilot: La gente di qui non vuole firmare per il pacco. Dice di non aver ordinato niente.
+planet.73.start.4.hood: Magari è vero.
+planet.73.start.5.pilot: Il pianeta è quello giusto. Quindi anche la gente è quella giusta. Aiutatemi a ottenere la firma.
+planet.73.start.6.ring: Tieni metà della terra per 3 turni, e forse firmeranno. Qui non c'è acqua: possono arrivare da ogni lato.
+planet.73.midway.1.pilot: Ho avvisato tutto il pianeta che il pacco è qui. Stanno venendo tutti a vederlo.
+planet.73.midway.2.ring: Eccome. Anche dall'altro lato. Su questo pianeta nessuno ha le spalle coperte.
+planet.73.win.1.pilot: Non vogliono ancora firmare. Eppure qui c'è scritto, chiaro e tondo. Adesso glielo leggo.
+planet.73.win.2.pilot: Indirizzo: pianeta Primi passi.
+planet.73.win.3.ring: Questo non è Primi passi. Primi passi è il nostro pianeta, lontano da qui. È lì che abbiamo cominciato.
+planet.73.win.4.pilot: Allora siete voi. Vi ho cercato per tutta la galassia.
+planet.73.win.5.ring: Le siamo stati accanto tutto il tempo.
+planet.73.win.6.pilot: Potevate dirlo.
+planet.73.win.7.hood: Firmo io. Ho una firma bellissima.
+planet.73.win.8.ring: Dentro c'è un'abilità: Guado. Ora le nostre unità attraversano una casella d'acqua.
+planet.73.win.9.hood: Se l'è portata dietro intorno a ogni lago. E qui non c'è neanche una goccia d'acqua.
+planet.73.win.10.pilot: Mai usata, quindi. Consegnata in perfette condizioni.
+planet.73.again.1.pilot: Vi parla il vostro pilota. Ormai passo spesso di qui. È di strada, ovunque io vada.
+planet.73.hardstart.1.pilot: Un secondo pacco, per la gente di qui. Stavolta è davvero per loro. Non mi credono.
+planet.73.hardstart.2.ring: Ormai conoscono la sua voce. Stavolta fanno subito il giro del pianeta.
+planet.73.visit.1.pilot: Rotta giusta. Passo spesso.|È di strada, ovunque io vada.
