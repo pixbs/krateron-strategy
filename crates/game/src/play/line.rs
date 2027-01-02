@@ -513,8 +513,8 @@ fn told(state: &State, lost: &Lost) -> Option<Words> {
     takers.dedup();
     let takers: Vec<_> =
         takers.into_iter().map(|(side, rank)| (self::side(state, side), rank as u8)).collect();
-    // All units that were not dark fell with their land.
-    let all_cut = cut_off > 0 && cut_off + dark == units;
+    // All units that were not dark fell with their land, and nobody walked onto more of it than the cut took.
+    let all_cut = cut_off > 0 && cut_off + dark == units && lost.taken.len() == takers.len();
     let took = match (&takers[..], all_cut) {
         ([], _) => String::new(),
         (&[(side, rank)], false) => word!("lost.took", side = side, rank = rank, count = count - dark),

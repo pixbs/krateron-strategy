@@ -176,6 +176,19 @@ mod tests {
     }
 
     #[test]
+    fn who_can_win_after_his_own_move_reads_that_too() {
+        let state = "planet 3\nland 2 3 5 6 8 15 33-42 63 65 66 68 73 87 88\nsides red blue\n\
+                     goal land 40 turns 3\nred 2 3 5 6 8 35-42 66 87\nblue 34\nbase 34 40\n\
+                     store 34 2 2\nstore 40 6 9\nred rank2 35";
+        let game = Match::start(&Level { first: state.parse().unwrap(), ..campaign().swap_remove(10) });
+        let mut table = Table::on(PHONE, None, Play::scene(game));
+        table.play.act(&mut table.shared, Some(Command::Move { from: 35, to: 34 }));
+        table.wait();
+        assert!(table.game().answers().forecast.wins, "blue has no base left");
+        assert_eq!(table.play.says(table.game()), Some(line::offer()));
+    }
+
+    #[test]
     fn a_unit_without_energy_was_not_taken() {
         for (store, why) in [("store 40 3 0", "It had no energy."), ("store 40 2 20", "It had no ore.")] {
             let game = starved(store);

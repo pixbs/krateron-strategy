@@ -219,7 +219,7 @@ The advice at a loss is the same everywhere. The first line that fits:
 
 A new thing shows itself at work until the player has done it once: a small scene that plays, its name, one or two short sentences. It stands where the plate stands, lying at the lower left. `crates/game/src/play/lesson.rs`.
 
-- It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. What was done by oneself needs no lesson.
+- It comes when the thing can be done for the first time, after the ring has spoken. It stays until it was done, over turns and matches too, then never again: `did-<name>` in `Save::heard`. While it cannot be done, for want of ore or of a place, its plate is not there. What was done by oneself needs no lesson.
 - One at a time, in the order below. One that cannot be done in the next turn makes room for one that can.
 - The key that leads there is white, step by step: `Build`, then `Panels`. Win and End turn go first. `Build` is there for a lesson also while a base can buy.
 - Something is chosen, a tap has an answer, or the match can be won: that goes first, then the lesson is back.
@@ -232,7 +232,7 @@ A new thing shows itself at work until the player has done it once: a small scen
 | Land | on First steps | a tile was taken | page Land |
 | Unit | a base can buy one | one was bought | a base sells a unit |
 | Energy | a unit goes dark at the end of this turn, or of the next one if no land is taken: `hungry` in `lesson.rs` | at once when that is no longer so, and it is back with an undo. For good after a turn that ended so | page Energy |
-| Skills | there is ore for the first one | at once when the ore is gone, and it is back when there is enough again. For good when one was learnt | page Skills |
+| Skills | there is ore for the first one | one was learnt | page Skills |
 | Rank 2, Rank 3 | learnt, and there is ore | a unit was raised | its skill |
 | Bases | rank 2 reaches a rival's base | one was taken | page Bases |
 | Panels, Drill, Tower, High tower | learnt, there is ore, and a tile without a unit | one was built | its skill |

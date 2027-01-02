@@ -274,7 +274,9 @@ impl Play {
         // The first price that climbs is told, once in a save.
         let heard = &mut shared.save.heard;
         let climbs = || line::climbs(game, command).filter(|_| heard.insert("dear".into()));
+        // That it can be won now is more than what this brought.
         let words = line::brought(game, command, &events).or_else(climbs);
+        let words = words.filter(|_| self.teach.offer(game).is_none());
         self.line.answer(words.map(|words| (words, true)));
         // Income is not seen on the planet: nobody waits for it.
         events.retain(|event| !matches!(event, Event::Income { .. }));
