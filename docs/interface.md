@@ -318,11 +318,13 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 
 ## The store
 
-Coins buy looks: the units, the buildings and the planet of a race. Two screens on the night of the map, reached from the coins there: `crates/game/src/store.rs`. The sketch to play is `art/source/interface/store`, with pictures of every size in its `look`. Where it and this text disagree, the picture wins.
+Coins buy looks: the units, the buildings and the planet of a race, and colours for the own planet. Two screens on the night of the map, reached from the coins there: `crates/game/src/store.rs`. The sketch to play is `art/source/interface/store`, with pictures of every size in its `look`. Where it and this text disagree, the picture wins.
 
 | | |
 |---|---|
 | ![the races](interface/store-races-phone.png) | ![the things of a race](interface/store-phone.png) |
+
+Colours: [all on a phone](interface/store-colours-phone.png), [at the start](interface/store-colours-new-phone.png), [585 × 745](interface/store-colours-window.png), [desktop](interface/store-colours-desktop.png).
 
 Twelve races, seven things each: [phone](interface/store-many-phone.png), [desktop](interface/store-many-desktop.png), [tablet](interface/store-tablet.png). Too dear: [phone](interface/store-dear-phone.png). [Races](interface/store-races-desktop.png) and [things](interface/store-desktop.png) on a desktop.
 
@@ -331,6 +333,7 @@ Twelve races, seven things each: [phone](interface/store-many-phone.png), [deskt
 | Screen | What is there | A tap |
 |---|---|---|
 | Races | the coins that are left, pause, `Store` in big letters, a hexagon for each race, Map beside the star. The star says the galaxy of the chosen race. Not won yet: no star, `Win Granite` stands in its place | a race: chosen. The same again, or the star: its things. Map: the map |
+| Colours | the last hexagon of the races. The window with the whole own planet, below it a small planet for each set, Back, the star | a set: chosen, and the planet has it at once. Buy, Use: as with the things of a race |
 | Things of a race | coins, pause, the window, the comb of things, Back, the star | a thing: chosen, and the window shows it. Buy: bought, the coins go down, the star says Use. Use: in use, its key turns snow. Back: the races |
 
 - **A race** is the base of that race, looking out of a hexagon of 21, its galaxy 6 below. Chosen: 25, the border snow. Not won yet: night, `guide` in glacier, the name in glacier. A dot of snow, 3 wide, 6 above it: something of this race is in use.
@@ -338,6 +341,11 @@ Twelve races, seven things each: [phone](interface/store-many-phone.png), [deskt
 - **A word wider than 53** gets two rows 12 apart, only at a blank: one word that is wider needs another one, French `Édifices`. With two rows sign and price stand 6 farther out and the rows of the comb 12 farther apart. Tried in English, German, Russian and Japanese: `look/many-phone-de.png` and beside it.
 - **Each skin is a thing of its own**: units first, then buildings, then planets. A race with one skin of a kind has one key for it, no empty place and no key for none. Basalt is the first race, all of it is there for nothing.
 - **The window** shows the own side on its planet: what is in use, and in the place of its kind what is chosen. Units are seen from near (zoom 2.2), buildings from 1.5, a planet whole, so that ground and woods are seen. The window has the sky and the tones of the planet it shows, the keys keep those of ice.
+- **Colours** is the seventh hexagon: one small planet in three colours. There once another set than that of ice can be had.
+- **A set of colours** is a hexagon of 19 with a small planet of 32 in it, on the ground that is chosen, in the sky and the tones of the set: `Picture::open` lets one picture hold many planets. No word and no price on it: the row below the window has both. Chosen: 4 larger, the border snow. In use: the border snow, a dot above. Not bought yet: `coin-flat` in snow with an edge of night below the planet.
+- Sets that cannot be had yet are not there, but for the next one: a question mark at the end, `Win Jet` in the place of the star.
+- A set that does not suit the chosen ground, `Home::is_refused`, can be looked at. In the place of the star stands `Not on this ground`.
+- The colours of a race are its planet's: who buys them has its ground too, for the same 4 coins.
 - Below the picture one row: the galaxy in night, at its right in shade `In use`, `Yours`, or what is missing: `2 coins short`.
 
 | Thing | Upright | Lying |
@@ -345,14 +353,15 @@ Twelve races, seven things each: [phone](interface/store-many-phone.png), [deskt
 | `Store` | in the middle, top + 40, on a low screen top + 12 | in the middle, 10 |
 | Races | in the middle. Rows of four and three in turn, 58 from middle to middle, the rows 68 apart, the first at top + 96. Farther to the side where a name needs it: 6 free between two. On a low screen 60 apart, from top + 62. Up to six: two rows of three, set off by half a one | in the middle of the picture. Rows of five and four, 54 from middle to middle, 64 apart |
 | Window | a plate from 14 to 14 before the right edge, from top + 40. 12 free around the picture, 45 more below it for the row. As high as the comb leaves: 220 at most, 60 at least | at the left, 14 from the edge, from 28 to 12 above the lower edge, as wide as the comb leaves |
+| Comb of colours | in the middle, 12 below the window, 41 from middle to middle, the rows 37 apart. As few rows as the width allows, and these as even as they can be: five and four on a phone, seven and six at 585 × 745 | at the right edge. Four in a row, then three, from a width of 520 on five, then four |
 | Comb of things | in the middle, 12 below the window. Four in a row, then three, 63 from middle to middle, the rows 56 apart | at the right edge, 14 before it, 16 below the upper one. Three in a row, then two. From a width of 520 on four, then three |
 | Back | as everywhere, with its word 3 below it | at the left of the star, 56 from its middle: the comb has the height |
 
 - Keys: arrows go through the hexagons, Enter is the star, Tab goes to Back, the star and the pause sign, Esc goes back.
 - What is too dear or not won yet shakes when it is tapped, for 240 ms, and sounds `no`. To buy sounds `claim-5`, to use `rank`.
 - More rows than there is room for: those around the chosen one are seen, a tap on the lowest goes on.
-- The window lives, 12 pictures a second: figures, towers, water. Its colours: `Picture::window`.
-- Scenes: `store`, `store-first`, `store-races`, `store-closed`, `store-dear`, `store-all`, `store-many`, `store-many-races`.
+- The window lives, 12 pictures a second: figures, towers, water. A whole planet is never drawn smaller than for a height of 130: a lower window cuts it above and below. Its colours: `Picture::open`.
+- Scenes: `store`, `store-first`, `store-races`, `store-closed`, `store-dear`, `store-all`, `store-many`, `store-many-races`, `store-colours`, `store-colours-new`, `store-colours-races`, `store-colours-all`.
 - No sign of its own for each skin yet: the signs of ranks and towers stand in for them. The names of the sketch after Granite are made up.
 - Weak: on a tablet of 274 × 394 the window is only 89 high.
 
@@ -448,7 +457,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Title | KRATERON. Play, Guide, Free play |
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/systems`. Their cards and all that is said stand there and in `crates/game/words` |
-| The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
+| The store | Store. Units, Buildings, Planet, Colours. Deep blue, Ash, Ink … Not on this ground. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
 | Keys outside a match | Play, Second visit, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
 | Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, Barter. Skills: Back, Learn. Guide: Back, Before, Next |

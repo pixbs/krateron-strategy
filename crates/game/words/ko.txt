@@ -487,6 +487,26 @@ key.store: 상점
 store.units: 유닛
 store.buildings: 건물
 store.planet: 별
+store.colours: 색상
+colours.ice: 얼음
+colours.pearl: 진주
+colours.moss: 이끼
+colours.lava: 용암
+colours.sand: 모래
+colours.moor: 습지
+colours.deep: 청금석
+colours.ash: 화산재
+colours.ink: 먹물
+colours.violet: 자수정
+colours.rust: 붉은 녹
+colours.brass: 황동
+colours.copper: 구리
+colours.rose: 장미
+colours.bone: 뼈
+colours.mint: 민트
+colours.ember: 불씨
+colours.garnet: 석류빛
+store.unfit: 지금 지형과 안 어울림
 store.buy: 구매
 store.use: 사용
 store.in-use: 사용 중
