@@ -1,0 +1,45 @@
+# Saucer. The machines are half mindless and stuck in a loop.
+galaxy.galena: Galena
+galaxy.galena.begin.1.ring: Já morou gente aqui. Um dia foram embora, e ninguém avisou as máquinas.
+galaxy.galena.begin.2.hood: Não tem ninguém em casa? Não estou gostando. Está arrumado demais.
+galaxy.galena.begin.3.ring: Elas tomam mais terra a cada dia. Alguém tem que desligá-las.
+galaxy.galena.loss.1.machine: Favor voltar. O lugar fica reservado.
+
+planet.38: Campo
+planet.38.card: As máquinas plantam e plantam.|A cada dia, mais terra.
+planet.38.start.1.machine: Plantar. Regar. Colher. Estoque cheio. Jogar fora. Plantar.
+planet.38.start.2.hood: Oi?
+planet.38.start.3.machine: Coisa desconhecida no campo 12. É erva daninha. Remover erva daninha.
+planet.38.start.4.ring: Ela não vê você, Capuz. Ela dá um passo, depois o próximo, depois tudo de novo.
+planet.38.start.5.ring: Ela ganha 2 de minério por agulha que limpa. Limpe as agulhas antes dela.
+planet.38.claim.1.machine: Plantar. Regar. Erva daninha encontrada. Muitas ervas daninhas encontradas.
+planet.38.win.1.machine: Campo sumiu. Ir ao campo. Campo sumiu. Ir ao campo.
+planet.38.win.2.ring: Ela vai repetir isso até que alguém a faça parar.
+planet.38.win.3.hood: Ela me chamou de erva daninha.
+
+planet.39: Oficina
+planet.39.card: A máquina quebra o que conserta.|Vença com 12 de minério por turno.
+planet.39.start.1.machine: Peça quebrada encontrada. Consertar. Nenhuma peça quebrada. Quebrar peça.
+planet.39.start.2.hood: Foi ela mesma que quebrou isso agora?
+planet.39.start.3.ring: Ela tem que consertar. Então precisa de algo quebrado. Faz isso há anos.
+planet.39.start.4.ring: Aqui se vence com minério: 12 por turno. Cada broca come 3 de energia, então tome terra antes.
+planet.39.claim.1.machine: Peça quebrada encontrada. Peça quebrada encontrada. Peça quebrada encontrada.
+planet.39.win.1.machine: Nenhuma peça encontrada. Procurar. Nenhuma peça encontrada. Procurar.
+planet.39.win.2.hood: A minha capa está com um furo.
+planet.39.win.3.machine: Peça quebrada encontrada.
+
+planet.50: Prédio principal
+planet.50.card: Todas as ordens vêm daqui.|Tome o prédio, e as máquinas ouvem.
+planet.50.start.1.machine: Pergunta aos moradores: já chega? Sem resposta. Continuar.
+planet.50.start.2.ring: Então é por isso. A ordem era continuar até alguém dizer chega.
+planet.50.start.3.hood: Chega!
+planet.50.start.4.machine: Voz não vem do prédio principal. Continuar.
+planet.50.start.5.ring: Ela só escuta quem manda no prédio. Tem que ser você.
+planet.50.start.6.ring: Os painéis alimentam as brocas dela. Tome os painéis, e as brocas param.
+planet.50.claim.1.machine: Coisa desconhecida na porta. É um morador? Sem resposta. Continuar.
+planet.50.win.1.machine: Pergunta aos moradores: já chega?
+planet.50.win.2.ring: O prédio é seu. Ela está perguntando a você.
+planet.50.win.3.machine: Resposta encontrada. Já chega.
+planet.50.win.4.machine: Campo desligado. Oficina desligada. Luzes desligadas.
+planet.50.win.5.machine: Uma luz fica acesa. Motivo: alguém pode voltar para casa.
+planet.50.win.6.hood: Caiu um cisco no meu visor. Não olha para mim.

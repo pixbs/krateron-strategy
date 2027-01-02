@@ -1,0 +1,45 @@
+# Saucer
+galaxy.galena: 方鉛鉱
+galaxy.galena.begin.1.ring: 昔、ここには住人がいた。みんな出ていったが、機械には誰も知らせなかった。
+galaxy.galena.begin.2.hood: 誰もいないの？いやだな。片づきすぎてるよ。
+galaxy.galena.begin.3.ring: 機械は日ごとに土地を広げている。誰かが止めてやらないといけない。
+galaxy.galena.loss.1.machine: またどうぞ。場所、取ってある。
+
+planet.38: 畑
+planet.38.card: 機械は植える。ただ植える。|畑は日ごとに広がる。
+planet.38.start.1.machine: 植える。水をやる。刈り取る。倉庫、満杯。捨てる。植える。
+planet.38.start.2.hood: もしもーし？
+planet.38.start.3.machine: 12番の畑に不明物体。雑草と判定。雑草、抜く。
+planet.38.start.4.ring: ずきんは見えていない。作業をひとつ、また次をひとつ。終わると最初からだ。
+planet.38.start.5.ring: 機械はとがった岩を片づけるたび、鉱石を2得る。先に片づけてしまおう。
+planet.38.claim.1.machine: 植える。水をやる。雑草あり。雑草、多数。
+planet.38.win.1.machine: 畑、なし。畑へ行く。畑、なし。畑へ行く。
+planet.38.win.2.ring: 誰かが止めるまで、ずっとああ言っている。
+planet.38.win.3.hood: ぼく、雑草って言われた。
+
+planet.39: 修理場
+planet.39.card: 直すために、壊している。|毎ターン鉱石12で勝ち。
+planet.39.start.1.machine: 故障品あり。直す。故障品なし。壊す。
+planet.39.start.2.hood: 今、自分で壊さなかった？
+planet.39.start.3.ring: 直すのが役目だ。だから、壊れた物が必要だ。もう何年もこうしている。
+planet.39.start.4.ring: ここは鉱石で勝つ。毎ターン12だ。ドリルは電力を3食うから、まず土地だ。
+planet.39.claim.1.machine: 故障品あり。故障品あり。故障品あり。
+planet.39.win.1.machine: 故障品なし。探す。故障品なし。探す。
+planet.39.win.2.hood: ぼくのマント、穴があいてる。
+planet.39.win.3.machine: 故障品あり。
+
+planet.50: 本館
+planet.50.card: 命令はすべて、ここから出る。|取れば、機械は言うことを聞く。
+planet.50.start.1.machine: 住人に質問。もう十分か。返事なし。続ける。
+planet.50.start.2.ring: そういうことか。やめろと言われるまで続けろ、と言いつけられていたんだ。
+planet.50.start.3.hood: やめろー！
+planet.50.start.4.machine: 本館の声ではない。続ける。
+planet.50.start.5.ring: 本館の主の言うことしか聞かない。あなたが主になるしかない。
+planet.50.start.6.ring: パネルが機械のドリルを養っている。パネルを取れば、ドリルは止まる。
+planet.50.claim.1.machine: 扉に不明物体。住人か。返事なし。続ける。
+planet.50.win.1.machine: 住人に質問。もう十分か。
+planet.50.win.2.ring: 本館の主は、今はあなただ。あなたに聞いている。
+planet.50.win.3.machine: 返事あり。もう十分。
+planet.50.win.4.machine: 畑、止める。修理場、止める。明かり、消す。
+planet.50.win.5.machine: 明かり、ひとつ残す。理由：誰か、帰ってくるかもしれない。
+planet.50.win.6.hood: バイザーにごみが入っただけ。こっち見ないで。

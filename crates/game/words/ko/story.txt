@@ -1,0 +1,41 @@
+# The story in Korean: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of ko.txt.
+#
+# The level of each figure:
+#   ring       나, never 저. To the player 해요, an order with 세요, a move for both with 죠. Level and close.
+#              What is the player's is 우리: Ring is of the same side. 그쪽, the level word for "you", only where the player is meant as
+#              the one who leads or is asked. Never 대장 for the player.
+#              To Hood 반말, curt: 다 보여, 후드. To the officer, the lady and the commander 합니다 with 우리, never 저희: cool
+#   hood       나, 너, 반말 to everybody, at a counter too: 했어, 하잖아
+#   machine    no I, no you. Notes, nouns only: 고장 부품 발견. 수리.
+#   officer    하십시오, 저희 for "we": announcements, 고객님
+#   lady       저, 저희 for "we". 하답니다, 하군요, 댁의 for "your"
+#   commander  저희, 합니다 and 합니까: the short speech of a soldier, very polite. To his soldier 해라: 받아 적어라.
+#
+# The four sides all end in a consonant, 빨강 노랑 초록 파랑: {who}이 is right for each.
+# About 36 letters at most in what is said, so that three rows of large letters do on a desktop.
+
+# Real places with columns of rock.
+planet.1: 슈톨펜
+planet.2: 가르니
+planet.3: 핑갈
+planet.4: 히르트슈타인
+planet.5: 호프소스
+planet.6: 데투나타
+planet.7: 펑후
+planet.8: 겐부도
+planet.9: 코즈웨이
+planet.10: 보야바트
+planet.11: 우아스카
+planet.12: 스바르티포스
+planet.13: 포스트파일
+planet.14: 알데이야르
+planet.15: 시프이터
+planet.16: 포스트파일
+planet.17: 주상절리
+planet.18: 판스카
+planet.19: 도진보
+planet.20: 스투들라길
+planet.21: 다카치호
+planet.22: 알칸타라
+planet.23: 레이니스피아라

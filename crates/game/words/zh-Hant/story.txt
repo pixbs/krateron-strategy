@@ -1,0 +1,38 @@
+# The story in traditional Chinese, for Taiwan: the names of galaxies and planets, the cards and all that is said.
+# How a line looks and is proven: docs/words.md. The world: docs/story.md. The list of names and words: the top of zh-Hant.txt.
+#
+# How each figure talks, and which "you" it says:
+#   小環      我. Calm, short, plain. 你 to the player and to Hood, to Hood by his name and curt.
+#             您 to the officer, the lady and the commander, cool
+#   兜帽      我, 你 to everybody, at a counter too. Chats, with 啦, 喔, 嘛
+#   機器      no 我, no 你, no 您. Speaks like a machine at the wall. Names nobody but 主人, those who left
+#   辦事員    never 我, 本櫃 for "we". Speaks like a public office: 請, 您
+#   夫人      我, 我們 for "we". Polite as a knife: 您
+#   指揮官    我們. An old gentleman who is happy at last: 您. To his soldier a short order: 記下來。
+#
+# 36 characters at most in what is said, so that three rows of large letters do on a desktop. 17 in a row of a card.
+
+# Real places with columns of rock.
+planet.1: 施托爾彭
+planet.2: 加爾尼
+planet.3: 芬加爾
+planet.4: 希爾特施泰因
+planet.5: 霍夫索斯
+planet.6: 德圖納塔
+planet.7: 澎湖
+planet.8: 玄武洞
+planet.9: 巨人堤道
+planet.10: 博亞巴特
+planet.11: 瓦斯卡
+planet.12: 黑瀑布
+planet.13: 魔鬼柱
+planet.14: 阿爾德亞
+planet.15: 食羊人崖
+planet.16: 魔鬼柱
+planet.17: 柱狀節理帶
+planet.18: 潘斯卡岩
+planet.19: 東尋坊
+planet.20: 斯圖拉吉爾
+planet.21: 高千穗
+planet.22: 阿爾坎塔拉
+planet.23: 黑沙灘
