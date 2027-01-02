@@ -669,6 +669,7 @@ who.pilot: Пілот
 who.kettle: Чайник
 who.lamp: Ліхтар
 who.bellows: Міх
+who.level: Ватерпас
 
 # SCREEN READER
 said.unit: загін, ранг {rank}

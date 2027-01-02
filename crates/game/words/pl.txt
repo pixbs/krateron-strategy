@@ -639,6 +639,7 @@ who.pilot: Pilot
 who.kettle: Czajnik
 who.lamp: Latarnia
 who.bellows: Miech
+who.level: Poziomica
 
 # SCREEN READER
 said.unit: oddział, ranga {rank}

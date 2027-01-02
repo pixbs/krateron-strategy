@@ -662,6 +662,7 @@ who.pilot: Пилот
 who.kettle: Чайник
 who.lamp: Фонарь
 who.bellows: Мехи
+who.level: Ватерпас
 
 # SCREEN READER
 said.unit: отряд, ранг {rank}

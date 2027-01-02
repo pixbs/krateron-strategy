@@ -542,6 +542,7 @@ who.pilot: 飞行员
 who.kettle: 水壶
 who.lamp: 提灯
 who.bellows: 风箱
+who.level: 水平尺
 
 # Screen reader.
 said.unit: {rank}级小队

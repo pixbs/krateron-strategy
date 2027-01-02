@@ -582,6 +582,7 @@ who.pilot: Pilota
 who.kettle: Bollitore
 who.lamp: Lanterna
 who.bellows: Mantice
+who.level: Livella
 
 said.unit: unità, grado {rank}
 said.free: libera

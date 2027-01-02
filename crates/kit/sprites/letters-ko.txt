@@ -4888,6 +4888,21 @@ nnnnnnn..nn
 .nnnnnnnnn.
 ...........
 
+평 11 13
+...........
+nnnnnnn..nn
+.nn.nn.nnnn
+.nn.nn...nn
+.nn.nn.nnnn
+.nn.nn...nn
+nnnnnnn..nn
+...........
+..nnnnnnn..
+.n.......n.
+.n.......n.
+..nnnnnnn..
+...........
+
 포 11 13
 ...........
 .nnnnnnnnn.

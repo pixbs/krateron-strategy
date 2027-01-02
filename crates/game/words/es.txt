@@ -628,6 +628,7 @@ who.pilot: Piloto
 who.kettle: Tetera
 who.lamp: Farol
 who.bellows: Fuelle
+who.level: Nivel
 
 # SCREEN READER. What stands behind a thing fits all of them, he, she and many: `base, con defensa`, `paneles, con defensa`.
 said.unit: unidad, rango {rank}
