@@ -1270,6 +1270,8 @@ impl Map {
         let room = |i: usize| if i == free && low { LEAST } else { SAYS };
         let mut labels: Vec<Label> = all.clone().map(|i| label(i, room(i), false)).collect();
         let lowest = space.window[1] + space.window[3];
+        // Upright the dots of the clouds stand at the edge.
+        let edge = if space.is_upright() && self.is_there(1) { 12 } else { 2 };
         // Long words can lie on what stands beside or below: then they go aside, stand above their sun or have more rows.
         // Twice: one that has moved can be in the way of an earlier one.
         for galaxy in all.clone().chain(all.clone()) {
@@ -1279,7 +1281,7 @@ impl Map {
                 let names = labels.iter().enumerate().filter(|(other, _)| *other != galaxy);
                 let mut taken = suns.chain(names.map(|(_, other)| other.place));
                 let ([x, y, wide, high], [left, top, width, _]) = (one.place, space.window);
-                let is_seen = y >= top - 4 && y + high <= lowest && x + wide <= left + width - 2;
+                let is_seen = y >= top - 4 && y + high <= lowest && x + wide <= left + width - edge;
                 is_seen && !taken.any(|other| meets(one.place, other))
             };
             if !is_free(&labels, &labels[galaxy]) {
@@ -1535,40 +1537,46 @@ impl Map {
         }
     }
 
-    /// A dot for each cloud there is, as on the home screen of a phone, and an arrow where the way leads off the screen.
-    fn draw_dots(&self, picture: &mut Picture, zones: &Zones, space: &Space, still: bool) {
-        /// So many dots at most: the others lie farther on.
+    /// The dots for the clouds there are, and the cloud of each, as on the home screen of a phone.
+    fn dots(&self, zones: &Zones, space: &Space) -> Vec<([i32; 2], usize)> {
+        /// So many at most: the others lie farther on.
         const MOST: usize = 9;
         const APART: i32 = 12;
-        let (At::Cloud(here), Some([x, y, wide, high])) = (self.at, self.plate(zones)) else { return };
+        let (At::Cloud(here), Some([x, y, wide, high])) = (self.at, self.plate(zones)) else {
+            return Vec::new();
+        };
         let count = (0..clouds().len()).take_while(|cloud| self.is_there(*cloud)).count();
         if count < 2 {
-            return;
+            return Vec::new();
         }
         let first = here.saturating_sub(MOST / 2).min(count.saturating_sub(MOST));
         let dots = first..count.min(first + MOST);
         let half = (dots.len() as i32 - 1) * APART / 2;
         let [_, top, _, room] = space.window;
-        for (i, cloud) in (0..).zip(dots) {
-            let far = i * APART - half;
-            // Upright they stand at the right edge, the first one lowest: as the clouds lie.
-            let at = if zones.upright {
-                [zones.width - 7, top + room / 2 - far]
-            } else {
-                [x + wide / 2 + far, y + high + 11]
-            };
+        let place = |far: i32| match zones.upright {
+            // At the right edge, the first one lowest: as the clouds lie.
+            true => [zones.width - 7, top + room / 2 - far],
+            false => [x + wide / 2 + far, y + high + 11],
+        };
+        (0..).zip(dots).map(|(i, cloud)| (place(i * APART - half), cloud)).collect()
+    }
+
+    /// The dots, and an arrow where the way leads off the screen.
+    fn draw_dots(&self, picture: &mut Picture, zones: &Zones, space: &Space, still: bool) {
+        let (At::Cloud(here), dots) = (self.at, self.dots(zones, space)) else { return };
+        for &(at, cloud) in &dots {
             let (radius, tone) = if cloud == here { (3., Tone::Snow) } else { (2., Tone::Glacier) };
             space::disc(picture, at, radius, tone);
         }
         // On the way from one to the next the line runs on without arrows.
-        if self.pull != 0. || self.flight.is_some() {
+        if dots.is_empty() || self.pull != 0. || self.flight.is_some() {
             return;
         }
         let steps = if still { 0 } else { (self.time * 2.5) as i32 % 4 };
         if here > 0 {
             draw_arrow(picture, zones, self.door(zones, space, here, false), steps);
         }
-        if here + 1 < count {
+        if self.is_there(here + 1) {
             draw_arrow(picture, zones, self.door(zones, space, here, true), steps);
         }
     }
@@ -2740,7 +2748,9 @@ mod tests {
         let mut faults = std::collections::BTreeMap::new();
         for (screen, won) in SCREENS.into_iter().flat_map(|screen| [(screen, planets().len()), (screen, won)])
         {
-            let (mut map, ..) = begin(shown(won, 0), screen, far);
+            // Then the weekly planet has the most to say.
+            let shared = Shared { now: week::SHOWN, ..shown(won, 0) };
+            let (mut map, ..) = begin(shared, screen, far);
             let zones = Zones::new(&screen);
             let all = places.iter().copied();
             for (at, turn) in all.flat_map(|at| (0..150).step_by(3).map(move |turn| (at, turn))) {
@@ -2779,6 +2789,7 @@ mod tests {
                     taken.push([x - 9, y - 10, 19, 21]);
                 }
                 taken.extend([map.place(Item::Pause, &zones), plate]);
+                taken.extend(map.dots(&zones, &space).iter().map(|([x, y], _)| [x - 3, y - 3, 7, 7]));
                 for (i, (item, label)) in labels.iter().enumerate() {
                     let [x, y, wide, high] = label.place;
                     let [_, top, width, _] = space.window;
