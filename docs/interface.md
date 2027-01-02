@@ -44,7 +44,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 | Bar of land | around the planet, below | the same |
 | Pause, on the right | ends 10 before the edge, beside the store | the same |
 | The star: End turn, and the main key of every screen | in the middle, 30 free below its word, which begins at h − 48 | its middle 54 from the right edge, 27 free below its word, which begins at h − 36 |
-| Beside the star: Close or Undo, Back, Hard | middle at 34, h − 62. A second one as far from the right edge | in a match middle at w − 54, h − 196. Elsewhere above the star, at h − 106, the second one 60 higher |
+| Beside the star: Close or Undo, Back, Second visit | middle at 34, h − 62. A second one as far from the right edge | in a match middle at w − 54, h − 196. Elsewhere above the star, at h − 106, the second one 60 higher |
 | Row: units, bases, Skills | middle at h − 120, 5 between two, bending down a little to both sides. Six at most | on an arc around the lower right corner. Five at most |
 | Row: what can be bought | middle at h − 124, else the same | the same |
 | Comb: settings, figures | above the star, 56 from middle to middle, two rows 66 apart where there are more than four | in pairs above the star, 54 apart, the last one alone. Where keys stand above the star: at their left |
@@ -127,7 +127,7 @@ All numbers here are pixels of the picture, unless they say otherwise. Names in 
 |---|---|---|
 | Galaxies | all suns, those opened later farther on, upright from below to above, lying from left to right. Name, `2 of 4`, or `Win Tuff` while it is closed. Free play, a sun of its own | The galaxy that was seen last, if it is open |
 | Sun | its planets on their orbits, each with name and best score. Four corners around the one that comes next | Galaxies. The name of that planet, none once all are won |
-| Planet | large, it turns, a finger turns it. Name, coins, best score, what waits there, the plate of what it gives | Back, Hard at the right once it is won. Play once it is open |
+| Planet | large, it turns, a finger turns it. Name, coins, best score, what waits there or, once it is won, a line of who lives there, the plate of what it gives | Back, Second visit at the right once it is won: a planet with a flag, `visit`. Play once it is open |
 
 - **An open galaxy has the twelve colours of its planets**, and all that stands over it: names, plate, keys, coins, pause. All galaxies, Free play and the weekly planet have those of ice, or of the planet that is near. They change at once, in the middle of the flight between galaxies and sun, `Space::opened`.
 - The ground is night with 150 stars. Some blink, they move a twentieth of what is near.
@@ -284,7 +284,7 @@ Phone and desktop for each. Tablet: [turn](interface/turn-tablet.png).
 | The goal is met [phone](interface/goal-phone.png) [desktop](interface/goal-desktop.png) | the star of Win. It floats 2 up and down and is all that asks for a tap: the star of End turn stays where it is and does not beat. Own land lights up. The plate says so until the first own action, not again in this match: [two turns later](interface/goal-on-phone.png), [desktop](interface/goal-on-desktop.png) | Win: the match is won. End turn: plays on |
 | The rival's turn [phone](interface/rival-phone.png) [desktop](interface/rival-desktop.png) | night with trails in his colour, scenes `rival-dusk`, `rival-two`. An edge 4 wide in his colour, stones along his way, the tile he took. The plate says that they move, the star is Faster, in his colour, and beats | Faster or the planet: faster. Drag: the camera stops following |
 | Something was lost [phone](interface/lost-phone.png) [desktop](interface/lost-desktop.png) | the plate says all of it in one, `rubble` over each tile. Until the first tap a border 3 wide in the colour of who has it now, around each tile that was taken | a tile with `rubble`: the plate says what stood there and who took it. A choice has its own words, after Close the losses are back. Away with the first own action |
-| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | the star Map, Again at its left, Hard at its right. The row with `guide`: its page. Anywhere while it is printed: all of it. The planet: turns |
+| Win [phone](interface/win-phone.png) [desktop](interface/win-desktop.png) | planet, receipt | the star Map, Again at its left, Second visit at its right. The row with `guide`: its page. Anywhere while it is printed: all of it. The planet: turns |
 | Loss [phone](interface/loss-phone.png) [desktop](interface/loss-desktop.png) | planet, receipt | the star Again, Map at its left, Easier with 5 more ore at its right. The match starts at once |
 | The turn of the next person [phone](interface/people-next-phone.png) [desktop](interface/people-next-desktop.png), scene `people-next` | as every turn, in the colour of that side. The planet has turned to its land, the plate says whose turn it is until the first tap | as a turn |
 | The end for several people [phone](interface/people-won-phone.png) [desktop](interface/people-won-desktop.png), scene `people-won` | planet, receipt: who has won, then each side with a hexagon of its colour, the winner first, then by land: its tiles, the units it lost | the star Again, Map at its left |
@@ -445,7 +445,7 @@ Everything the game writes. Short, small words, two short sentences at most. One
 | Galaxies | Tuff, Obsidian, Galena, Amber, Flint, Granite: kinds of rock, placeholders for the races of `docs/story.md` |
 | Planets | what one finds there, `docs/systems`. Their cards and all that is said stand there and in `crates/game/words` |
 | The store | Store. Units, Buildings, Planet. Buy, Use, Back, Map. In use, Yours. 2 coins short. Win Granite |
-| Keys outside a match | Play, Hard, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
+| Keys outside a match | Play, Second visit, Free, Free play, Galaxies, Back, Map, Again, Easier, Give up. Free play: Size, Rivals, Sharp, New, Find, Undo |
 | Free play, the plate | Planet 523 0471. This number is always this planet. / Planet 52- ----. First its size. / Then how many rivals. / Then how sharp they are. / Then any four digits. / Win The best view first. |
 | Keys of a match | End turn, Close, Undo, Faster, Rank 1 to 3, Base, Build, Skills, Unit, Tower, High tower, Panels, Drill, Move again, Barter. Skills: Back, Learn. Guide: Back, Before, Next |
 | The goal is met | Win. The plate: You can win. Win now, or play on until the whole planet is yours. |
