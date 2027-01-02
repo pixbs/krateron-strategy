@@ -5,7 +5,7 @@
 #   Ring       Pierścień, he in grammar. Called: Pierścieniu     Hood       Kaptur, he. Called: Kapturze
 #   Machine    Maszyna, she in grammar      Officer    Urzędnik, he, the same at both counters
 #   Lady       Dama, she                    Commander  Komendant, he
-#   Galaxies   the everyday names of the rocks: Tuf, Obsydian, Galena, Bursztyn, Krzemień, Granit
+#   Solar systems   the everyday names of the rocks: Tuf, Obsydian, Galena, Bursztyn, Krzemień, Granit
 #   leader     przywódca                    the owners who left the machines: gospodarze
 #   you        Pierścień and Kaptur say «ty» to the player and to each other. Kaptur says «ty» to everybody.
 #              Pierścień says «pan», «pani» to Urzędnik, Dama and Komendant. These three say «Państwo»: all who came.

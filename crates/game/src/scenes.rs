@@ -80,6 +80,7 @@ const PARTS: &[Scene] = &[
     ("character-bellows", || Moods::of(Who::Bellows)),
     ("character-level", || Moods::of(Who::Level)),
     ("character-needle", || Moods::of(Who::Needle)),
+    ("character-cage", || Moods::of(Who::Cage)),
     ("character-plug", || Moods::of(Who::Plug)),
 ];
 

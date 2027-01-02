@@ -8,7 +8,7 @@
 #   harvest taş kırma: stone, not crops     again: tekrar (the planet), ek hamle (the skill)
 #   eat, feed: yer, doyurur (units), besler (drills): the pictures of the game stay
 #
-# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan, Siren, Şövalye, Pilot. The galaxies are the rocks: tr-story.txt.
+# Names: Çember, Kukuleta, Makine, Memur, Hanımefendi, Komutan, Siren, Şövalye, Pilot. The solar systems are the rocks: tr-story.txt.
 #
 # The player is "sen". Officers, the lady and the commander say "siz", and are called so.
 # A rank is written as a number with a full stop: the ending then follows "rütbe", never the number.
@@ -64,7 +64,7 @@ key.guide: Rehber
 key.title: Krateron
 key.play: Oyna
 key.free: Serbest
-key.galaxies: Galaksiler
+key.galaxy: Galaksi
 key.page-before: Önceki
 key.next-page: Sonraki
 key.find: Bul
@@ -429,9 +429,10 @@ advice.ore: Cevherini sakladın. Depoda hiçbir işe yaramaz.
 advice.faster: Daha hızlıydılar. Bütün gezegene bak, önce boş tarafı al.
 
 # THE MAP
-map.galaxies: Galaksiler
-map.tap-galaxy: {all} gezegenden {won} tanesi senin. Bir galaksiye dokun.
-map.tap-galaxy won=0: {all} gezegenden hiçbiri senin değil. Bir galaksi seç.
+map.tap-system: {all} gezegenden {won} tanesi senin. Bir güneş sistemi seç.
+map.tap-system won=0: {all} gezegen seni bekliyor. Bir güneş sistemi seç.
+map.swipe: {all} gezegenden {won} tanesi senin. Diğer galaksilere kaydır.
+map.swipe won=0: {all} gezegen seni bekliyor. Diğer galaksilere kaydır.
 map.tap-planet won=0: {all} gezegenden hiçbiri senin değil. Bir gezegen seç.
 map.tap-planet: {all} gezegenden {won} tanesi senin. Bir gezegene dokun.
 map.closed: Kilitli
@@ -443,6 +444,11 @@ map.win: Önce {galaxy}
 map.win-of: {needs}/{all} kazan
 map.you-have: Sende
 map.you-get: Ödül
+cloud.home: Memleket
+cloud.lost: Kayıp eşyalar
+cloud.swapped: Ev takası
+cloud.far: Uzak diyarlar
+cloud.sky: Sonsuz gökyüzü
 
 # THE WEEKLY PLANET
 week.name: Haftalık gezegen
@@ -554,6 +560,7 @@ who.lamp: Fener
 who.bellows: Körük
 who.level: Su terazisi
 who.needle: İğne
+who.cage: Kafes
 who.plug: Fiş
 
 # SCREEN READER

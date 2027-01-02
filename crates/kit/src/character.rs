@@ -32,6 +32,7 @@ pub enum Who {
     Bellows,
     Level,
     Needle,
+    Cage,
     Plug,
 }
 
@@ -372,6 +373,20 @@ static FIGURES: [Figure; Who::Plug as usize + 1] = [
         moves: needle_moves,
     },
     Figure {
+        poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/cage.bin"))),
+        rest: 4,
+        half: 38,
+        high: 32.0,
+        bend: 10.0,
+        seed: 4,
+        upright: false,
+        lifted: 0,
+        mouth: false,
+        ink: Tone::Snow,
+        wave: cage_wave,
+        moves: cage_moves,
+    },
+    Figure {
         poses: LazyLock::new(|| Poses::unpack(include_bytes!("../sprites/characters/plug.bin"))),
         rest: 2,
         half: 38,
@@ -689,6 +704,28 @@ fn needle_moves(play: &mut Play, now: &Now) -> usize {
         _ => five_turns(play, now, 1.2, (now.seconds * 0.4).sin() * 1.3),
     };
     sways * 3 + play.turn % 3
+}
+
+/// Chimes of thin wire side by side, every second line short. Each is touched for itself and rings out.
+fn cage_wave(q: f64, t: f64) -> f64 {
+    let chime = (q / 4.0).floor();
+    let rings = t * 2.2 + chance(chime * 5.1);
+    let line = if (q * 2.0).rem_euclid(2.0) == 0.0 { 1.0 } else { 0.4 };
+    let round = ((q / 4.0).fract().abs() * std::f64::consts::PI).sin().sqrt();
+    let loud = 0.25 + 0.75 * (1.0 - rings.fract()).powf(1.3);
+    line * (0.15 + 0.85 * round) * loud * (0.55 + 0.45 * chance(chime + rings.floor() * 2.9))
+}
+
+/// The empty swing goes to and fro, faster while it speaks: three turns × three places of the swing.
+fn cage_moves(play: &mut Play, now: &Now) -> usize {
+    if now.mood != Mood::Calm {
+        // Glad and low go as with the pilot.
+        return pilot_moves(play, now);
+    }
+    let speaks = now.speech.loud.is_some();
+    let sways = whole((now.seconds * 0.4).sin() * 0.8) + 1;
+    let to = if speaks { pick(now.seconds / 1.4, 3) } else { sways as usize };
+    play.lean(1, to, 4) * 3 + swing(now.seconds / if speaks { 0.25 } else { 0.7 }, 3)
 }
 
 /// A call: it rings along the wire from the socket to the plug, then nothing, then it rings again.

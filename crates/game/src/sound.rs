@@ -28,6 +28,7 @@ const VOICES: &[(Who, &str, u8)] = &[
     (Who::Bellows, "bellows", HEIGHTS + 1),
     (Who::Level, "level", 2 * HEIGHTS),
     (Who::Needle, "needle", HEIGHTS + 1),
+    (Who::Cage, "cage", HEIGHTS),
     (Who::Plug, "plug", HEIGHTS + 1),
 ];
 /// How many heights a voice has. The siren has each twice: it glides down, and up. So has the level: wood, and glass.
