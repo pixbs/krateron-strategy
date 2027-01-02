@@ -275,7 +275,10 @@ impl Logbook {
         let ([x, _, wide, _], y) = (plan.plate, plan.words + FREE);
         let (left, count) = (x + FREE, self.count());
         text::line(picture, name.unwrap_or("?"), left, y, false, Tone::Night);
-        text::line(picture, &count, x + wide - FREE - text::width(&count, false), y, false, Tone::Shade);
+        // Above the counts of the planets it would read as one of them.
+        if page != Page::Planets {
+            text::line(picture, &count, x + wide - FREE - text::width(&count, false), y, false, Tone::Shade);
+        }
         text::words(picture, words, left, y + text::line_height(false), wide - 2 * FREE, Tone::Shade);
         if page == Page::Planets {
             for ((galaxy, systems), i) in galaxies.iter().zip(1..) {
