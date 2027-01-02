@@ -350,7 +350,8 @@ pub(crate) const SCENES: &[Scene] = &[
             level.first.stores.values_mut().for_each(|store| store.energy = 0);
             let bare = |tile: &&mut Tile| tile.side == Some(PLAYER) && tile.cover == Cover::Empty;
             for tile in level.first.tiles.iter_mut().filter(bare) {
-                tile.unit = Some(Unit { side: Side::Red, rank: Rank::Two, born: 0, acted: false, ember: false });
+                tile.unit =
+                    Some(Unit { side: Side::Red, rank: Rank::Two, born: 0, acted: false, ember: false });
             }
         };
         told(32, hungry, None)

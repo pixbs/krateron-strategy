@@ -687,12 +687,17 @@ fn play_towers(planets: u32) {
 /// ten and the skills before it in its chain. Each planet is played twice, the second time nobody can learn it: where the
 /// side did not learn it both are one match.
 fn play_each(planets: u32, named: Option<Skill>) {
-    println!("skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns");
-    for skill in Skill::ALL.into_iter().filter(|skill| named.map_or(!Skill::FIRST.contains(skill), |one| one == *skill))
+    println!(
+        "skill     size  learnt, in turn  won with, without  only with, only without  open with, without  turns"
+    );
+    for skill in Skill::ALL
+        .into_iter()
+        .filter(|skill| named.map_or(!Skill::FIRST.contains(skill), |one| one == *skill))
     {
         let (chain, place) = skill.place();
         let before = [&Skill::FIRST[..], &Skill::CHAINS[chain][..place]].concat();
-        let list = |all: &[Skill]| Skill::ALL.into_iter().filter(|skill| all.contains(skill)).collect::<Vec<_>>();
+        let list =
+            |all: &[Skill]| Skill::ALL.into_iter().filter(|skill| all.contains(skill)).collect::<Vec<_>>();
         let (without, with) = (list(&before), list(&[&before[..], &[skill]].concat()));
         for size in Free::digits(&[]) {
             let pairs = shared(planets, None, |planet| {
@@ -708,9 +713,11 @@ fn play_each(planets: u32, named: Option<Skill>) {
                 fitting.count() * 100 / pairs.len()
             };
             let won = |own: Side, duel: &Duel| duel.winner == Some(own);
-            let mut turns: Vec<u32> = pairs.iter().filter_map(|(_, with, _)| with.winner.map(|_| with.turns)).collect();
+            let mut turns: Vec<u32> =
+                pairs.iter().filter_map(|(_, with, _)| with.winner.map(|_| with.turns)).collect();
             turns.sort_unstable();
-            let mut learnt: Vec<u32> = pairs.iter().filter_map(|(own, with, _)| with.turn_of(*own, skill)).collect();
+            let mut learnt: Vec<u32> =
+                pairs.iter().filter_map(|(own, with, _)| with.turn_of(*own, skill)).collect();
             learnt.sort_unstable();
             println!(
                 "{:<9} {size:>4}  {:>4} %, {:>7}  {:>6} %, {:>5} %  {:>7} %, {:>10} %  {:>7} %, {:>5} %  {:>5}",

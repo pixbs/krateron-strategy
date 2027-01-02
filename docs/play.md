@@ -402,7 +402,7 @@ A planet from a number, `crates/rules/src/make.rs`. Size, rivals and how sharp t
 - **Fair.** The ball is turned or mirrored so that one side lies on the next: every side sees the same land, spires, base and unit. What is left is who begins.
 - Bases lie as far apart as all of them fit within 50° of the middle. On size 4 that is too near for four sides: whoever began won 58 %, the one beside it 2 %. So size 4 has two rivals at most.
 - 36 to 44 % of the ball is land. One continent, or in 4 of 10 a strait between the sides with one bridge over the middle. All land is in reach on foot. About one tile in nine is spires, in groups.
-- All ten skills for every side, also those red has not found. One unit of rank 1, 5 ore and 5 energy for each side.
+- All twenty skills for every side, also those red has not found. The weekly planet keeps the first ten, so that all play the same one. One unit of rank 1, 5 ore and 5 energy for each side.
 - Red has the look he has chosen. Each rival gets one of the other five races from the number of the planet, no two the same: `scenery` in `crates/game/src/free.rs`. A kept match keeps its races and its planet. One that was left goes on: free play opens on its planet, and Play leads back into it.
 - Every number stands on ice, until a planet of another race is bought and chosen in the store: then every new match stands on that one. Free play has no key for it. The number does not hold it: the same number stays the same match.
 - Sharp 1: random, hostility 30. 2: short, 40. 3: greedy, 50, as good as the good bot, which then wins its share and not 60 %.

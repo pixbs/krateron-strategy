@@ -83,6 +83,7 @@ key.rank: Ранг {rank}
 key.base: База
 key.build: Строить
 key.move-again: Ещё ход
+key.barter: Обмен
 key.skills: Навыки
 key.learn: Изучить
 key.achievements: Достижения
@@ -173,6 +174,7 @@ takes.spires: шпили
 takes.panels: панели
 takes.rank-1: отряды ранга 1
 takes.drills: буры
+takes.towers: башни
 takes.bases: базы
 takes.all: всё
 takes.all-but-high: всё, кроме высокой башни
@@ -186,7 +188,7 @@ unit.done: На этом ходу он уже сходил.
 
 buy.rank-2: Берёт {what}.
 buy.rank-3: Берёт {what}. Ест 1 руду за ход.
-buy.panels: Построй панели. Они дают 2 энергии за ход.
+buy.panels: Построй панели. Они дают {energy} энергии за ход.
 buy.drill: Построй бур. Он делает из 3 энергии {ore} руды.
 buy.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
 buy.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
@@ -219,12 +221,15 @@ base.gives-ore: Даёт 1 руду за ход.
 base.seat: Сердце твоей земли.
 base.units: Отсюда выходят отряды.
 base.new-unit: На своей земле новый отряд ходит сразу, на чужой — со следующего хода.
-panels.text: Дают 2 энергии за ход.
+base.lands: И на своей земле, и на чужой новый отряд ходит сразу.
+panels.text: Дают {energy} энергии за ход.
 drill.text: Делает из 3 энергии {ore} руды за ход.
 tower.text: Защищает эту клетку и соседние от отрядов рангов 1 и 2.
 high-tower.text: Не пускает никого сюда и рядом. Ест {energy} энергии за ход.
 again.name: Ещё ход
 again.text: Отряд ходит ещё раз за {energy} энергии.
+barter.name: Обмен
+barter.text: Даёт 1 руду за {energy} энергии.
 
 # Why a tap did nothing.
 far.name: Слишком далеко
@@ -419,6 +424,16 @@ skill.harvest: Добыча
 skill.deep-drill: Глубокий бур
 skill.tower: Башня
 skill.high-tower: Высокая башня
+skill.gate: Врата
+skill.long-walk: Дальний поход
+skill.ram: Таран
+skill.landing: Десант
+skill.bright-panels: Яркие панели
+skill.ember: Уголёк
+skill.gardener: Садовник
+skill.salvage: Трофеи
+skill.barter: Обмен
+skill.call-up: Рекруты
 skill-text.rank-2: Повысь отряд. Он берёт отряды ранга 1, буры и базы.
 skill-text.rank-3: Берёт всё и ест 1 руду за ход.
 skill-text.panels: Построй панели. Они дают 2 энергии за ход.
@@ -429,6 +444,16 @@ skill-text.harvest: Снос шпиля даёт 2 руды.
 skill-text.deep-drill: Каждый бур даёт 3 руды вместо 2.
 skill-text.tower: Защищает свою клетку и соседние от отрядов рангов 1 и 2.
 skill-text.high-tower: Надстрой башню. Не пустит никого, пока есть энергия.
+skill-text.gate: Отряд у твоей башни дойдёт до любой другой твоей башни.
+skill-text.long-walk: На своей земле отряды ходят на 6 клеток вместо 4.
+skill-text.ram: Отряд ранга 2 берёт и башни.
+skill-text.landing: Новый отряд ходит сразу и на чужой земле.
+skill-text.bright-panels: Панели дают 3 энергии вместо 2.
+skill-text.ember: Отряд без энергии гаснет на ход позже.
+skill-text.gardener: На твоей земле не растут шпили.
+skill-text.salvage: Взятие бура, башни или панелей даёт 2 руды.
+skill-text.barter: На базе можно обменять 4 энергии на 1 руду.
+skill-text.call-up: Новый отряд стоит не больше 4 руды.
 skill.learnt: Изучено.
 skill.you-have: У тебя {ore}.
 skill.learn-first: Сначала изучи: {skill}.

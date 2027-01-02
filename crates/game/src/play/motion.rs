@@ -417,7 +417,10 @@ fn finish(state: &mut State, event: &Event) {
             Purchase::Drill => tiles[at].cover = Cover::Drill,
             Purchase::Tower => tiles[at].cover = Cover::Tower,
             Purchase::High => tiles[at].cover = Cover::High,
-            _ => tiles[at].unit = Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false, ember: false }),
+            _ => {
+                tiles[at].unit =
+                    Some(rules::Unit { side, rank: Rank::One, born: state.turn, acted: false, ember: false })
+            }
         },
         Event::Ranked { at, rank, .. } => {
             tiles[at].unit = tiles[at].unit.map(|unit| rules::Unit { rank, acted: true, ..unit });

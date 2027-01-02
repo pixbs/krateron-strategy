@@ -100,6 +100,7 @@ key.rank: Rango {rank}
 key.base: Base
 key.build: Construir
 key.move-again: Mover otra vez
+key.barter: Trueque
 key.skills: Habilidades
 key.learn: Aprender
 key.achievements: Logros
@@ -205,6 +206,7 @@ takes.spires: agujas
 takes.panels: paneles
 takes.rank-1: rango 1
 takes.drills: taladros
+takes.towers: torres
 takes.bases: bases
 takes.all: todo
 takes.all-but-high: todo menos una torre alta
@@ -218,7 +220,7 @@ unit.done: Ya jugó este turno.
 
 buy.rank-2: Podrá tomar {what}.
 buy.rank-3: Podrá tomar {what}, y comerá 1 de mineral por turno.
-buy.panels: Construye paneles. Dan 2 de energía por turno.
+buy.panels: Construye paneles. Dan {energy} de energía por turno.
 buy.drill: Construye un taladro. Convierte 3 de energía en {ore} de mineral.
 buy.tower: Detiene a los rangos 1 y 2 en su casilla y en las vecinas.
 buy.high-tower: Eleva una torre. Detiene a todos mientras tengas energía.
@@ -266,12 +268,15 @@ base.gives-ore: Da 1 de mineral por turno.
 base.seat: El corazón de tu territorio.
 base.units: De aquí salen tus unidades.
 base.new-unit: Si la unidad sale en tu territorio, aún puede moverse. Si sale fuera, ya no.
-panels.text: Dan 2 de energía por turno.
+base.lands: Una unidad nueva aún puede moverse, dentro o fuera de tu territorio.
+panels.text: Dan {energy} de energía por turno.
 drill.text: Convierte 3 de energía en {ore} de mineral por turno.
 tower.text: Detiene a los rangos 1 y 2, aquí y en las casillas vecinas.
 high-tower.text: Detiene a todos, aquí y al lado. Come {energy} de energía por turno.
 again.name: Mover otra vez
 again.text: Una unidad se mueve una vez más por {energy} de energía.
+barter.name: Trueque
+barter.text: Cambia {energy} de energía por 1 de mineral.
 
 far.name: Demasiado lejos
 far.text: Una unidad cruza tu territorio y da un paso fuera.
@@ -411,6 +416,16 @@ skill.harvest: Cantera
 skill.deep-drill: Taladro profundo
 skill.tower: Torre
 skill.high-tower: Torre alta
+skill.gate: Portal
+skill.long-walk: Paso largo
+skill.ram: Ariete
+skill.landing: Avanzada
+skill.bright-panels: Pleno sol
+skill.ember: Rescoldo
+skill.gardener: Sin maleza
+skill.salvage: Chatarra
+skill.barter: Trueque
+skill.call-up: Refuerzos
 skill-text.rank-2: Asciende una unidad al rango 2. Puede tomar rango 1, taladros y bases.
 skill-text.rank-3: Puede tomarlo todo, y come 1 de mineral por turno.
 skill-text.panels: Construye paneles. Dan 2 de energía por turno.
@@ -421,6 +436,16 @@ skill-text.harvest: Despejar agujas paga 2 de mineral.
 skill-text.deep-drill: Cada taladro da 3 de mineral en vez de 2.
 skill-text.tower: Detiene a los rangos 1 y 2 en su casilla y en las vecinas.
 skill-text.high-tower: Eleva una torre. Detiene a todos mientras tengas energía.
+skill-text.gate: Una unidad junto a una torre tuya puede ir a cualquier otra.
+skill-text.long-walk: Tus unidades recorren 6 casillas por tu territorio en vez de 4.
+skill-text.ram: El rango 2 también puede tomar torres.
+skill-text.landing: Una unidad que compres fuera de tu territorio aún puede moverse.
+skill-text.bright-panels: Los paneles dan 3 de energía en vez de 2.
+skill-text.ember: Una unidad sin energía aguanta un turno más.
+skill-text.gardener: En tu territorio ya no crecen agujas.
+skill-text.salvage: Cada taladro, torre o panel que tomes paga 2 de mineral.
+skill-text.barter: En tu base puedes cambiar 4 de energía por 1 de mineral.
+skill-text.call-up: Una unidad nueva nunca cuesta más de 4 de mineral.
 skill.learnt: Aprendida.
 skill.you-have: Tienes {ore}.
 skill.learn-first: Aprende antes {skill}.
